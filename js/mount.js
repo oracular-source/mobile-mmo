@@ -97,13 +97,13 @@ function horsePuffDraw(){
 // What he says goes in the talk panel (js/talk.js), matched to where you are; the window holds only the facts and the button
 // (owner, Dec 15: nobody says two things at once).
 const stableSay=()=>horse.own?pick(["Settled in fine. Whistle and she comes.","Mind the back end of that one. She kicks."]):
-  malrecDown()?"So Malrec's done for. Right, then: one horse. Not cheap. Worth every coin.":
-  "Save up enough coin and one of these fine steeds could be yours. Not while Brother Malrec's about, mind. No horse of mine goes out on those roads till he's dealt with.";
+  malrecDown()?"So Iris's done for. Right, then: one horse. Not cheap. Worth every coin.":
+  "Save up enough coin and one of these fine steeds could be yours. Not while Brother Iris's about, mind. No horse of mine goes out on those roads till he's dealt with.";
 function horseCard(){const num=n=>n.toLocaleString('en-US'),row=(a,b,c)=>'<div class="qrow"><span>'+a+'</span><span'+(c?' class="'+c+'"':'')+'>'+b+'</span></div>';
   if(horse.own)return '<h2>Your horse</h2>'+row('Speed',MOUNT_X+'x')+'<p class="hint">Tap <b>Mount</b> (top right) or stay out of fights for '+HORSE.autoMount+' seconds and you climb on by yourself. A hit, a spell or an attack gets you off.</p>';
   const dead=malrecDown(),short=HORSE.price-inv.copper;
   return '<h2>A horse</h2>'+row('Speed',MOUNT_X+'x, comes when you call')+row('Price',num(HORSE.price)+' copper','cop')+
-    row('You have',num(inv.copper)+' copper'+(short>0?' · '+num(short)+' to go':''),short>0?'need':'ok')+row('Brother Malrec',dead?'Dead':'Must be killed first',dead?'ok':'need')+
+    row('You have',num(inv.copper)+' copper'+(short>0?' · '+num(short)+' to go':''),short>0?'need':'ok')+row('Brother Iris',dead?'Dead':'Must be killed first',dead?'ok':'need')+
     '<button data-act="horsebuy" class="sellall"'+(dead&&short<=0?'':' disabled')+'>Buy horse</button>'}
 function renderStable(){$('stablebox').innerHTML=horseCard()}
 function horseBuy(){if(horse.own||!malrecDown())return;

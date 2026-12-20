@@ -72,7 +72,7 @@ const TYPES={
   deacon:{name:'a cult deacon',img:'deacon',reach:17,numUp:10,death:'flip',shadow:8,lv:[15,15],hp:55,hpl:22,dmg:3.2,dmgl:1.45,spd:27,aggro:56,armor:0.15},
   prior:{name:'the Drowned Prior',img:'prior',reach:21,lv:[15,15],hp:230,hpl:58,dmg:5,dmgl:2,spd:23,aggro:60,undead:1,armor:0.1,named:1,grasp:1,vanish:1,glow:38,zone:'Dungeon 1'},
   bellringer:{name:'the Bellringer',img:'bellringer',reach:20,lunge:2,lv:[15,15],hp:210,hpl:54,dmg:5.6,dmgl:2.2,spd:25,aggro:58,armor:0.15,named:1,toll:1,vanish:1,zone:'Dungeon 1'},
-  malrec:{name:'Brother Malrec',img:'malrec',reach:26,death:'flip',shadow:17,lv:[15,15],hp:240,hpl:60,dmg:4.2,dmgl:1.6,spd:26,aggro:70,armor:0.1,named:1,end:1,wake:1,zone:'Dungeon 1',
+  malrec:{name:'Brother Iris',img:'malrec',reach:26,death:'flip',shadow:17,lv:[15,15],hp:240,hpl:60,dmg:4.2,dmgl:1.6,spd:26,aggro:70,armor:0.1,named:1,end:1,wake:1,zone:'Dungeon 1',
     heal:{name:'Rite of Mending',first:5,every:10,dur:2,x:0.25,below:0.5,col:'#ffd27a',boss:1},
     cast:{name:'Ash Bolt',first:4,every:6,dur:1.6,range:140,far:14,fling:1,boss:1,col:'#ff9a4a'}}, // MALREC10: a thrown fireball at anyone out of his reach (far), more often and from further (was first 6, every 9, cast 2, range 110, cast up close too)
   // Dungeon 1 rebuild (v0.66). gwisp = a great ash wisp: hovers with its pack (camp) and joins the pull; burn = every so often

@@ -4,6 +4,13 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 19',items:[
+    'Dungeon 1\'s boss has his real name now: Brother Iris.',
+    'Brother Iris no longer stutters when he tears open at half health.',
+    'Druid: Thornlash hits 15% harder on a tangled or slowed enemy, and a small green SNARED shows when it does.',
+    'Druid: Thornskin is instant now, so you can put it on mid-fight.',
+    'Crown Shards drop less often: about one per trip through the crypt.',
+    'The Seeing Stone by your quest line sits a little lower, clear of your effect icons, and flashes when the wizard has news.',
+    'The eye over your head stays longer when the wizard has news, glancing up at the Seeing Stone and back at you before it goes.',
     'Wolfwood has a new forest floor: drifts of fallen needles, soft moss cushions, scuffed earth along the paths and the odd pine cone, and its road is the same worn dirt as the crossroads with a few dark damp patches.',
     'Brother Malrec: his two fires now breathe out across the room and back in, stopping close, then in the middle, then far in turn, quicker after half health: no spot stays safe, so keep moving.',
     'Walking into a headstone, post or other small thing no longer glues you to it: push along it and you slide round it.',

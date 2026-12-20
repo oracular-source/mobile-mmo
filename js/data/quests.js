@@ -28,9 +28,9 @@ const QUESTS=[
     intro:"Fen cultists hold the Ruined Chapel. Break them, and find Brother Tallow, who births their fire.",
     boss:{kinds:['acolyte'],n:1,text:'Kill Brother Tallow',mark:{area:'chapel',x:13,y:10}},
     side:{kinds:['zealot','ashcaller','chanter'],n:10,text:'Kill 10 fen cultists',mark:{area:'chapel',x:14,y:31}},
-    done:"Tallow served Brother Malrec. He waits below the chapel. End this."},
-  {id:'malrec',lvl:14,name:'Brother Malrec',
-    intro:"Brother Malrec raises the dead from beneath the chapel. Go down and stop him.",
-    boss:{kinds:['malrec'],n:1,text:'Kill Brother Malrec',mark:{area:'d2',x:16,y:4}},
+    done:"Tallow served Brother Iris. He waits below the chapel. End this."},
+  {id:'malrec',lvl:14,name:'Brother Iris',
+    intro:"Brother Iris raises the dead from beneath the chapel. Go down and stop him.",
+    boss:{kinds:['malrec'],n:1,text:'Kill Brother Iris',mark:{area:'d2',x:16,y:4}},
     side:null,
-    done:"Malrec is gone... but he wasn't working alone. Something gave him orders. Rest for now. I'll call you."}];
+    done:"Iris is gone... but he wasn't working alone. Something gave him orders. Rest for now. I'll call you."}];

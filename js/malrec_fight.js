@@ -1,4 +1,4 @@
-// Brother Malrec's fight (Art 2, Dec 16; the puppet's looks, MALREC7): two coal orbs circle him, he shoots fire from a sleeve and sweeps the room with the orbs; at half health a second pair of sleeves rips out and the room's candles fly to him, and the same two orbs sweep faster and more often (owner, Dec 19: four orbs got messy).
+// Brother Iris's fight (Art 2, Dec 16; the puppet's looks, MALREC7): two coal orbs circle him, he shoots fire from a sleeve and sweeps the room with the orbs; at half health a second pair of sleeves rips out and the room's candles fly to him, and the same two orbs sweep faster and more often (owner, Dec 19: four orbs got messy).
 'use strict';
 /* Owner, Dec 16: "It breaks into 4, and then ... it creates 2 more orbs. Maybe he takes the fire from the candles"; single
    candlesticks "floating around him"; the sweep "needs to go faster ... too close, too far, alternating"; candles
@@ -46,7 +46,7 @@ function malTell(m,d){if(net.state==='on'&&net.role==='host')netZone(Object.assi
 function malStart(m,k,g,a){const F=malF(m);if(k==='stop'){F.mv=null;return}if(k==='burn'){malBurn(m,F,a);return}
   F.mv={k:k,t:0};castPlay2(m);
   floatText(m.x,m.y-46,k==='twin'?'Four Fires!':'Ring of Fire!','#ffb060',true);
-  log(k==='twin'?'All four fires tear loose from Brother Malrec, two one way and two the other!':'Brother Malrec draws his fires in, then flings them out across the room. Walk between them!','#ffb060')}
+  log(k==='twin'?'All four fires tear loose from Brother Iris, two one way and two the other!':'Brother Iris draws his fires in, then flings them out across the room. Walk between them!','#ffb060')}
 // Candlestick j burns out: every phone shows it, the host heals him once its light has reached him (malClock).
 function malBurn(m,F,j){if(F.bt[j]==null){F.bt[j]=F.p2;if(!logMute)sfxMove('candle_wake',m)}}
 function castPlay2(m){if(!logMute)sfxMove('ash_bolt',m,0.7)}
@@ -55,21 +55,21 @@ function malClock(m,dt){
   if(!m.mf&&!m.malIn){m.malIn=1;malReset(m)} // a fresh Malrec: every candlestick back on its spot
   const calm=m.state!=='chase'&&m.state!=='drift';
   if(m.mf&&calm&&!m.ent&&m.hp>=m.maxhp*0.99&&(m.mf.p2>=0||m.mf.mv))malReset(m); // the fight was lost: back to how it was
-  const F=malF(m),held=m.stun>0||m.mez>0||m.fear>0,EP=MALREC_ENTRANCE.pose;F.t+=dt;F.cd-=dt;F.ouch=Math.max(-0.5,(F.ouch||0)-dt);if(m.hp<F.hp0&&F.ouch<=-0.5)F.ouch=0.14;F.hp0=m.hp; // every hit makes him wince, so you can see it lands (also while he breaks open)
+  const F=malF(m),held=m.stun>0||m.mez>0||m.fear>0,EP=MALREC_ENTRANCE.pose;F.t+=dt;malWarm(F);F.cd-=dt;F.ouch=Math.max(-0.5,(F.ouch||0)-dt);if(m.hp<F.hp0&&F.ouch<=-0.5)F.ouch=0.14;F.hp0=m.hp; // every hit makes him wince, so you can see it lands (also while he breaks open)
   
   F.fire+=((m.ent?m.ent.st==='rise'?malEase((m.ent.t-EP.fire[0])/(EP.fire[1]-EP.fire[0])):0:1)-F.fire)*Math.min(1,dt*8);
   if((held||calm)&&F.mv&&!m.mirror){F.mv=null;malTell(m,{k:'stop'});if(held)floatText(m.x,m.y-46,'his fires falter','#cfc8b2')}
   // ---- half health: he breaks open ----
   if(F.p2<0&&!calm&&!m.ent&&m.hp<=m.maxhp*0.5){F.p2=0;F.mv=null;m.casting=null;F.sc=MFT.sweep2.first;if(m.mirror&&F.t<1)MFT.candles.at.forEach((h,k)=>{if(m.hp<m.maxhp*h)F.bt[MFT.candles.order[k]]=-9}); // joined late: those are out already
     
-    log('Cloth tears. A second pair of arms claws its way out of Brother Malrec\'s robe!','#ff8a5a');shake(3,0.6);if(!logMute)sfxMove('dead_rise',m,0.8)}
+    log('Cloth tears. A second pair of arms claws its way out of Brother Iris\'s robe!','#ff8a5a');shake(3,0.6);if(!logMute)sfxMove('dead_rise',m,0.8)}
   if(F.p2>=0){const was=F.p2,T=MFT.turn,C=malCands(m);F.p2+=dt;
     if(was<T.arms&&F.p2>=T.arms){if(F.o&&!logMute)F.o.forEach(o=>burst(o.x,o.y-o.h,'#ffd070',8)); // the fires flare as they speed up (MALREC10)
       for(let i=0;i<14&&!logMute;i++)parts.push({x:m.x+(i%2?1:-1)*fr(9,14),y:m.y-fr(12,20),vx:(i%2?1:-1)*fr(12,38),vy:-fr(8,34),t:0,life:fr(0.4,0.9),col:['#2a1d22','#43303a','#ff8a3c','#ffd070'][i%4]});shake(3,0.3)}
     C.forEach((o,j)=>{if(!o.up&&F.p2>=T.lift+j*T.gap){malCandSet(o,true);if(j%3===0&&!logMute)sfxMove('candle_wake',{x:o.x*T2+8,y:o.y*T2})}});
     
     const H=MFT.candles;if(!m.mirror&&!calm&&F.p2>T.orbs+1){const k=C.findIndex((o,i)=>F.bt[H.order[i]]==null);if(k>=0&&m.hp<=m.maxhp*H.at[k]&&F.p2-(F.bl||0)>=H.gap){F.bl=F.p2;malBurn(m,F,H.order[k]);malTell(m,{k:'burn',a:H.order[k]})}}
-    if(!m.mirror)C.forEach((o,j)=>{const at=F.bt[j]+H.run;if(was<at&&F.p2>=at){const n=Math.round(m.maxhp*H.heal);m.hp=Math.min(m.maxhp,m.hp+n);floatText(m.x,m.y-44,'+'+n,'#ffd27a');log('A candle gutters out, and its light runs into Brother Malrec. He heals for '+n+'.','#ffd27a')}})}
+    if(!m.mirror)C.forEach((o,j)=>{const at=F.bt[j]+H.run;if(was<at&&F.p2>=at){const n=Math.round(m.maxhp*H.heal);m.hp=Math.min(m.maxhp,m.hp+n);floatText(m.x,m.y-44,'+'+n,'#ffd27a');log('A candle gutters out, and its light runs into Brother Iris. He heals for '+n+'.','#ffd27a')}})}
   // ---- arms ----
   const pray=m.ent&&m.ent.st==='pray',wantUp=pray?0:m.ent?malEase((m.ent.t-EP.arms[0])/(EP.arms[1]-EP.arms[0])):F.mv&&F.mv.t<malPull(F.mv)?1-malEase(F.mv.t/0.4):1;
   F.up+=(wantUp-F.up)*Math.min(1,dt*14);F.low=F.p2<0?0:F.p2<MFT.turn.arms?0.06*(F.p2>0.3?1:0):Math.min(1,malEase((F.p2-MFT.turn.arms)/0.25));

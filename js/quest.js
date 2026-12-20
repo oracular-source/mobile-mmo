@@ -19,7 +19,7 @@ function questKill(m){const q=questCur();if(!q||simState.busy)return;let hit=nul
   else if(q.side&&!quest.sIn&&q.side.kinds.includes(m.type)&&quest.s<q.side.n){quest.s++;hit='side'}
   if(!hit)return;saveQuest();
   const p=q[hit],n=hit==='boss'?quest.b:quest.s;
-  if(n>=p.n){banner('Quest complete',p.text+': turn it in at the Seeing Stone',RAR.orb);log(p.text+': done! Open the Seeing Stone to turn it in.',RAR.orb,'main');questMark()}
+  if(n>=p.n){banner('Quest complete',p.text+': turn it in at the Seeing Stone',RAR.orb);log(p.text+': done! Open the Seeing Stone to turn it in.',RAR.orb,'main');questMark();questEyeShow()} // the wizard has news: the eye nudges you up to the stone (PLAY3.4)
   else if(p.n>1){log(p.text+': '+n+'/'+p.n,'#c9b6ff');if(hit==='side'&&questDone(q,'boss'))questMark()}}
 // Turning a part in pays its XP; with both parts in, the step closes and the next one starts.
 function questTurnIn(part){const q=questCur();if(!q||!questDone(q,part)||(part==='boss'?quest.bIn:quest.sIn))return;
@@ -53,7 +53,7 @@ setTimeout(questMark,0); // after every script has loaded (mapMarks lives in min
 // The Quest card in the orb panel.
 function questCard(){const q=questCur();
   if(!wiz.orb)return '';
-  if(!q)return '<h2>Quest</h2><div class="questph">Brother Malrec is gone. The wizard will call you when he needs you again.</div>';
+  if(!q)return '<h2>Quest</h2><div class="questph">Brother Iris is gone. The wizard will call you when he needs you again.</div>';
   if(!quest.seen){quest.seen=1;saveQuest()}
   const row=part=>{const p=q[part];if(!p)return '';const n=Math.min(part==='boss'?quest.b:quest.s,p.n),inn=part==='boss'?quest.bIn:quest.sIn,ok=n>=p.n;
     return '<div class="qrow'+(inn?' qin':'')+'"><span>'+(inn?'✓ ':'')+p.text+(p.n>1?' '+n+'/'+p.n:'')+'</span>'+

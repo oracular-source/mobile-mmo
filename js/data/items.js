@@ -120,11 +120,11 @@ const ITEMS={
   waxscep:{name:'Candlewax Scepter',slot:'weapon',rar:'uncommon',int:3,wis:1,value:40,cls:'caster',wt:'scepter',look:2},
   emberscep:{name:'Emberglass Scepter',slot:'weapon',rar:'rare',int:5,sta:2,wis:1,value:90,cls:'caster',wt:'scepter',look:3},
   b1scepter:{name:"Skeleton King's Scepter",slot:'weapon',rar:'named',dex:1,int:6,wis:2,sta:1,value:120,cls:'caster',wt:'scepter',look:3},
-  malscepter:{name:"Malrec's Thurible",slot:'weapon',rar:'named',dex:1,int:7,wis:2,sta:2,value:200,cls:'caster',wt:'scepter',look:4},
+  malscepter:{name:"Iris's Thurible",slot:'weapon',rar:'named',dex:1,int:7,wis:2,sta:2,value:200,cls:'caster',wt:'scepter',look:4},
   gcrook:{name:'Gnarled Crook',slot:'weapon',rar:'common',int:1,wis:1,value:8,cls:'caster',wt:'crook',look:1},
   mosscrook:{name:'Mossheart Crook',slot:'weapon',rar:'rare',int:4,wis:3,sta:1,value:90,cls:'caster',wt:'crook',look:3},
   b1crook:{name:"Skeleton King's Crook",slot:'weapon',rar:'named',dex:1,int:5,wis:3,sta:1,value:120,cls:'caster',wt:'crook',look:3},
-  malcrook:{name:"Malrec's Briar Crook",slot:'weapon',rar:'named',dex:1,int:6,wis:4,sta:1,value:200,cls:'caster',wt:'crook',look:4},
+  malcrook:{name:"Iris's Briar Crook",slot:'weapon',rar:'named',dex:1,int:6,wis:4,sta:1,value:200,cls:'caster',wt:'crook',look:4},
   wolfspear:{name:'Wolfbone Spear',slot:'weapon',rar:'rare',int:5,wis:2,sta:1,value:90,cls:'shaman',wt:'spear',look:3},
   gwblade:{name:'Gravewarden Blade',slot:'weapon',rar:'rare',str:5,sta:3,value:90,cls:'warrior',wt:'sword',look:3},
   vigilmace:{name:'Vigil Mace',slot:'weapon',rar:'rare',str:3,wis:3,sta:2,value:90,cls:'cleric',wt:'mace',look:3},
@@ -173,27 +173,27 @@ const ITEMS={
   // Malrec's second pink (v0.131, owner Nov 27): a chest piece for each gear group beside his weapon. His chest shows both; take one,
   // and run him again for the other. Only Malrec has two pinks in Zone 1. retired:1 = kept for anyone who has it, never drops again
   // (the Skeleton King now drops only his weapon as a pink; Greyfang only his ring).
-  malrobe:{name:"Malrec's Vesper Robe",slot:'chest',rar:'named',dex:1,ac:5,sta:3,wis:3,int:2,value:200,cls:'caster'},
-  malplate:{name:"Malrec's Ashen Plate",slot:'chest',rar:'named',dex:1,ac:8,sta:4,str:3,value:200,cls:'warrior'},
-  maljerkin:{name:"Malrec's Smokeweave Jerkin",slot:'chest',rar:'named',dex:3,ac:6,str:5,sta:3,value:200,cls:'rogue'},
-  malvest:{name:"Malrec's Ember Vestments",slot:'chest',rar:'named',dex:1,ac:6,wis:4,sta:3,int:1,value:200,cls:'cleric'},
-  malcloak:{name:"Malrec's Pyrewood Cloak",slot:'chest',rar:'named',dex:3,ac:6,str:5,sta:3,value:200,cls:'ranger'},
-  malgi:{name:"Malrec's Penitent Gi",slot:'chest',rar:'named',dex:3,ac:6,str:4,sta:4,value:200,cls:'monk'},
-  malmantle:{name:"Malrec's Censer Mantle",slot:'chest',rar:'named',dex:1,ac:5,int:3,wis:2,sta:3,value:200,cls:'shaman'},
-  malcoat:{name:"Malrec's Choir Coat",slot:'chest',rar:'named',dex:3,ac:6,sta:4,str:2,wis:2,value:200,cls:'bard'},
+  malrobe:{name:"Iris's Vesper Robe",slot:'chest',rar:'named',dex:1,ac:5,sta:3,wis:3,int:2,value:200,cls:'caster'},
+  malplate:{name:"Iris's Ashen Plate",slot:'chest',rar:'named',dex:1,ac:8,sta:4,str:3,value:200,cls:'warrior'},
+  maljerkin:{name:"Iris's Smokeweave Jerkin",slot:'chest',rar:'named',dex:3,ac:6,str:5,sta:3,value:200,cls:'rogue'},
+  malvest:{name:"Iris's Ember Vestments",slot:'chest',rar:'named',dex:1,ac:6,wis:4,sta:3,int:1,value:200,cls:'cleric'},
+  malcloak:{name:"Iris's Pyrewood Cloak",slot:'chest',rar:'named',dex:3,ac:6,str:5,sta:3,value:200,cls:'ranger'},
+  malgi:{name:"Iris's Penitent Gi",slot:'chest',rar:'named',dex:3,ac:6,str:4,sta:4,value:200,cls:'monk'},
+  malmantle:{name:"Iris's Censer Mantle",slot:'chest',rar:'named',dex:1,ac:5,int:3,wis:2,sta:3,value:200,cls:'shaman'},
+  malcoat:{name:"Iris's Choir Coat",slot:'chest',rar:'named',dex:3,ac:6,sta:4,str:2,wis:2,value:200,cls:'bard'},
   // Dungeon 1 (v0.63). The Drowned Prior and the Bellringer each drop one item any class can wear; Brother Malrec's chest holds
   // one for your gear group (a step above the Skeleton King's). Placeholder names until the setting is decided.
   dcultjunk:{name:'Waterlogged Psalter',rar:'junk',value:11,stack:true},
   priorcowl:{name:"Drowned Prior's Cowl",slot:'head',rar:'named',dex:1,ac:4,sta:3,wis:2,value:150},
   bellband:{name:"Bellringer's Band",slot:'ring',rar:'named',dex:1,sta:3,str:2,int:1,value:150},
-  malstaff:{name:"Malrec's Censer-staff",slot:'weapon',rar:'named',dex:1,int:7,wis:3,sta:1,value:200,cls:'caster',wt:'staff',look:4},
-  malaxe:{name:"Malrec's Headsman Blade",slot:'weapon',rar:'named',dex:1,str:7,sta:4,value:200,cls:'warrior',wt:'sword',look:4},
-  malknife:{name:"Malrec's Ritual Knife",slot:'weapon',rar:'named',dex:3,value:200,cls:'rogue',wt:'dagger',look:4,str:8,sta:3},
-  malmace:{name:"Malrec's Ember Mace",slot:'weapon',rar:'named',dex:1,value:200,cls:'cleric',wt:'mace',look:4,str:5,wis:4,sta:2},
-  malbow:{name:"Malrec's Pyre Bow",slot:'weapon',rar:'named',dex:3,value:200,cls:'ranger',wt:'bow',look:4,str:8,sta:3},
-  malwraps:{name:"Malrec's Penitent Wraps",slot:'weapon',rar:'named',dex:3,value:200,cls:'monk',wt:'wraps',look:4,str:8,sta:3},
-  malspear:{name:"Malrec's Smoke Spear",slot:'weapon',rar:'named',dex:1,value:200,cls:'shaman',wt:'spear',look:4,int:7,wis:3,sta:1},
-  malrapier:{name:"Malrec's Vesper Rapier",slot:'weapon',rar:'named',dex:3,value:200,cls:'bard',wt:'rapier',look:4,str:7,sta:3,wis:1}
+  malstaff:{name:"Iris's Censer-staff",slot:'weapon',rar:'named',dex:1,int:7,wis:3,sta:1,value:200,cls:'caster',wt:'staff',look:4},
+  malaxe:{name:"Iris's Headsman Blade",slot:'weapon',rar:'named',dex:1,str:7,sta:4,value:200,cls:'warrior',wt:'sword',look:4},
+  malknife:{name:"Iris's Ritual Knife",slot:'weapon',rar:'named',dex:3,value:200,cls:'rogue',wt:'dagger',look:4,str:8,sta:3},
+  malmace:{name:"Iris's Ember Mace",slot:'weapon',rar:'named',dex:1,value:200,cls:'cleric',wt:'mace',look:4,str:5,wis:4,sta:2},
+  malbow:{name:"Iris's Pyre Bow",slot:'weapon',rar:'named',dex:3,value:200,cls:'ranger',wt:'bow',look:4,str:8,sta:3},
+  malwraps:{name:"Iris's Penitent Wraps",slot:'weapon',rar:'named',dex:3,value:200,cls:'monk',wt:'wraps',look:4,str:8,sta:3},
+  malspear:{name:"Iris's Smoke Spear",slot:'weapon',rar:'named',dex:1,value:200,cls:'shaman',wt:'spear',look:4,int:7,wis:3,sta:1},
+  malrapier:{name:"Iris's Vesper Rapier",slot:'weapon',rar:'named',dex:3,value:200,cls:'bard',wt:'rapier',look:4,str:7,sta:3,wis:1}
 };
 // Which mobs drop which summon key, by area (zone id -> mob type -> key). One in KEY_CHANCE kills drops one.
 // Pink tricks (v0.121, Items lane, owner Nov 27): each pink does one small thing on top of its stats. Tiny on purpose in Zone 1,
@@ -242,8 +242,10 @@ const WPN_OF={wizard:'staff',necro:'staff',magician:'scepter',enchanter:'scepter
   shadowknight:'sword',cleric:'mace',paladin:'mace',bard:'rapier',rogue:'dagger',ranger:'bow',monk:'wraps'};
 const KEY_DROPS={tunnel:{trat:'severed_paw',brat:'severed_paw'},crypt:{cskel:'crown_shard'}};
 // Per key (PT3.8, owner Dec 13): a tunnel pass gave 6-7 paws at 10%; ~65 rats a pass x 2.3% = about 1.5 paws, still farmable
-// by grinding. Crown shards unchanged.
-const KEY_CHANCE={severed_paw:0.065,crown_shard:0.2};
+// by grinding. Crown shards (PLAY3.2, owner Dec 18: "too many crown drops"): at 0.2 that was 1 shard in 5 kills, and the crypt's
+// 13 skeletons gave about 2.6 shards a clear (two or three King summons from one walk to the throne). At 0.067, 1 in 15 kills like
+// the paw: about 0.9 a clear (13 x 0.067), so roughly one summon per full crypt clear.
+const KEY_CHANCE={severed_paw:0.065,crown_shard:0.067};
 // Hidden chests (v0.32): each opening rolls one piece of gear your class can use. Chance of uncommon and rare by area (the rest is common), plus copper.
 // Deeper areas pay better. An opened chest fills again after CHEST_REFILL seconds.
 // lv (v0.214): the item level of what a chest gives, about the area's mob level.

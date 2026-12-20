@@ -319,7 +319,7 @@ function checkPortals(){
       // Built areas link straight through. You can leave with mobs on you (owner, Nov 19): reaching the edge is fair, and they reset behind you.
       if(ZONE_OF[ex.to]){if(inCombat())log('You slip away. What was chasing you loses your trail.','#9aa');if(ex.join)joinCross(A,ex);else enterZone(ZONE_OF[ex.to],A.id,ex.at,ex.land)}
       else if(ex.to==='chapel')log('The road north leads on to an old chapel. It is not built yet.','#9aa');
-      else if(ex.to==='dungeon1_old')log('The chapel door is barred from within. Chanting carries through the wood. (Brother Malrec\'s halls come in the next release.)','#f0c890');
+      else if(ex.to==='dungeon1_old')log('The chapel door is barred from within. Chanting carries through the wood. (Brother Iris\'s halls come in the next release.)','#f0c890');
       else log('This way is not built yet.','#9aa');}}
     return}
   const t=tileAt(player.x,player.y);
@@ -792,7 +792,7 @@ function candleWake(m,dt){m.wakes=m.wakes||0;
     const lit=cs.filter(o=>!o.wisp||o.wisp.dead),pool=lit.length?lit:cs; // a dark candle already has its wisp out
     const c=pool.length?pool[(m.wakes*3)%pool.length]:null,an=rng()*6.283,x=c?c.x*T+8:m.x+Math.cos(an)*70,y=c?c.y*T+12:m.y+Math.sin(an)*50;
     (m.wakeQ=m.wakeQ||[]).push({c:c,x:x,y:y,t:WAKE.form});castPlay(m,'wake');wakeFx(m,x,y);
-    log('Brother Malrec lifts his empty sleeves, and a candle flares! A wisp of flame drifts toward him. Stop it before it reaches him.','#ffd27a')}
+    log('Brother Iris lifts his empty sleeves, and a candle flares! A wisp of flame drifts toward him. Stop it before it reaches him.','#ffd27a')}
   if(m.wakeQ&&m.wakeQ.length)for(let i=m.wakeQ.length-1;i>=0;i--){const q=m.wakeQ[i];q.t-=dt;if(q.t>0)continue;m.wakeQ.splice(i,1);
     const sp={type:'cwisp',x:q.x,y:q.y,timer:0,mob:null,group:null,lv:[m.lv,m.lv],noRespawn:true},w=spawn(sp);w.lord=m;w.state='drift';
     if(q.c){q.c.wisp=w;const A=curArea();if(A)A.flames.forEach(f=>{if(f.cand===q.c||Math.abs(f.x-(q.c.x*T+8))<7&&Math.abs(f.y-(q.c.y*T+10))<6)f.out=w})}}}
@@ -855,7 +855,7 @@ function startFinale(x,y,lv){const A=curArea();finale.A=A;finale.on=true;finale.
     b.finale=1;b.noLoot=1;b.maxhp=Math.round(b.maxhp*FINALE.hp);b.hp=b.maxhp;b.state='chase';b.threat.p=1;addAggro(b,null);b.graspCd=99;b.tollCd=99;finale.mobs.push(b);
     b.rising=finSoul(b,i?'prior':'bell',body.x,body.y)}); // v0.303: each one's soul flies to him and wraps into him (was BOSS_FX prior_return / bellringer_return, v0.194)
   finEyeStart(body.x,body.y); // the watching eye rises from the robes (js/malrec_finale.js)
-  shake(3,0.5);log('Brother Malrec falls, and the bell tolls by itself. Out of the dark and the water they come back for him: the Bellringer and the Drowned Prior!','#d8e0ff');
+  shake(3,0.5);log('Brother Iris falls, and the bell tolls by itself. Out of the dark and the water they come back for him: the Bellringer and the Drowned Prior!','#d8e0ff');
   banner('They return','The Bellringer and the Drowned Prior','#9fd8c0');
   // The flood (an instance only): every open floor tile in the sanctum floods except a ring round the middle. Farthest
   // from the middle first, the doorway sooner, so water pours in at the door and the dry ground closes in, then holds.
@@ -900,7 +900,7 @@ function finaleAbort(){if(!finale.on)return;finFxClear();finale.mobs.forEach(o=>
   finale.mobs=[];finaleDrain(finale.A);finale.on=false;finale.armed=true}
 // The end of the dungeon: Malrec's chest where he fell and the way out behind it (moved here from killMob in v0.79).
 function dungeonCleared(x,y){const A=curArea();if(net.role==='host'&&net.shared)netZone({t:'dc',x:Math.round(x),y:Math.round(y)}); // multiplayer: everyone gets their own chest and the stairs
-  floatText(player.x,player.y-40,A.name+' cleared!','#ffd27a',true);log('A chest appears where Brother Malrec fell.','#ffd27a');
+  floatText(player.x,player.y-40,A.name+' cleared!','#ffd27a',true);log('A chest appears where Brother Iris fell.','#ffd27a');
   run.chest={x:x,y:y+14,open:false};
   // v0.140 (owner, Nov 27): no more glowing ring. If the map marks a spot (outstairs), the floor there splits and a stair
   // climbs out of it up to the daylight, a few seconds of grinding stone; walk onto it to leave. Otherwise the old ring.

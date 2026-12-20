@@ -31,7 +31,7 @@ function devAct(a){
   else if(a==='wpns'){Object.keys(ITEMS).filter(id=>ITEMS[id].slot==='weapon'&&forMe(id)).sort((x,y)=>(ITEMS[x].look||0)-(ITEMS[y].look||0)).forEach((id,i)=>giveItem(id,1,i));saveInv()}
   else if(a==='rare'){giveItem(pick(RARES));saveInv()}
   else if(a==='boss'){giveItem(pick(BOSS1));saveInv()}
-  else if(a==='malrecdone'){lootMem.first.malrec=1;saveLoot();log('Dev: Malrec counts as killed: the stable master will sell you the horse.','#ff8a80')}
+  else if(a==='malrecdone'){lootMem.first.malrec=1;saveLoot();log('Dev: Iris counts as killed: the stable master will sell you the horse.','#ff8a80')}
   else if(a==='horsegive'){if(dev.mount)toggleMount();horse.own=1;saveHorse();mountBtnSync();log('Dev: you own the real horse: it comes by itself after a few calm seconds and a hit gets you off.','#ff8a80')} // UI5: the real rules, not the DEV mount
   else if(a==='horsereset'){horseOff('quiet');horse.own=0;saveHorse();mountBtnSync();log('Dev: you no longer own a horse.','#ff8a80')}
   else if(a==='copper5k'){inv.copper+=5000;saveInv();log('Dev: +5000 copper.','#ff8a80')}
@@ -94,7 +94,7 @@ function renderDev(){
   $('devbox').innerHTML=
     sec('char','Character',g(b('lvldn','Level −'),b('lvlup','Level +'),b('heal','Full heal'),b('cds','Reset cooldowns'),b('god','God mode'),b('mount','Mount'),b('kill','Kill target'),b('die','Die here (soul test)'),b('soultip','Soul tip again')))+
     sec('loot','Loot',g(b('white','White'),b('gear','Green'),b('rare','Blue'),b('pink','Pink'),b('boss','Skeleton King item'),b('wpns','All my weapons'),b('copper','+500 copper'),b('orbs','+5 orbs')))+'<div class="dgrid"><input id="devgive" placeholder="Item name or id" style="grid-column:span 2">'+b('give','Give item')+'</div>'+
-    sec('tp','Teleport',g(b('town','Town 1'),b('cross','Crossroads'),b('tunnel','Rat tunnel'),b('den','Gnawbone den'),b('gy','Graveyard'),b('crypt','Crypt'),b('wolf','Wolfwood'),b('chapel','Chapel'),b('d1','Dungeon 1'),b('prior','Drowned Prior'),b('bell','Bellringer'),b('malrec','Malrec')))+
+    sec('tp','Teleport',g(b('town','Town 1'),b('cross','Crossroads'),b('tunnel','Rat tunnel'),b('den','Gnawbone den'),b('gy','Graveyard'),b('crypt','Crypt'),b('wolf','Wolfwood'),b('chapel','Chapel'),b('d1','Dungeon 1'),b('prior','Drowned Prior'),b('bell','Bellringer'),b('malrec','Iris')))+
     // Old Zone (owner, Nov 27): the first build (Gate Road, guards, the first crypt), kept only to compare then and now.
     // Frozen: not part of the game, nobody works on it.
     sec('old','Old Zone (first build, frozen)',g(b('gate','Old gate'),b('door','Old crypt door'),b('dun','Old crypt'),b('bossroom','Old boss room')))+
@@ -102,7 +102,7 @@ function renderDev(){
       '<p class="hint" style="margin:8px 0 4px">Spawn a test fight:</p>'+g(...SIM_FIGHTS.map(f=>b('sp-'+f.id,f.name.replace(' (armored)','').replace(' (lvl 7)',''))))+
       '<div id="simout" class="simout">'+(!BOTS[CLS]?'No playbook bot for '+C.name+' yet.':simState.lastPace&&simState.lastPace.cls===CLS&&(!simState.last||simState.lastPaceAt>simState.lastAt)?paceSummary(simState.lastPace):simState.last&&simState.last.cls===CLS?'<p><b>'+simSummary(simState.last)+'</b></p>'+simTable(simState.last,true):'Mobs spawn at your level. The sim fights each one '+SIM_SEEDS+' times at every level from 1 to 10, the Skeleton King from level 6 (a few minutes).')+'</div>')+
     sec('look','Look and galleries',g(b('old','Old look'),b('skin','Default skin'))+'<p class="hint" style="margin:8px 0 0">Classes</p><div id="skingal" class="skingal"></div><p class="hint" style="margin:8px 0 0">Monsters</p><div id="mobgal" class="skingal"></div>')+
-    sec('world','World',g(b('grp2',partyN>1?'Group of '+partyN+' (tap: '+({1:2,2:4,4:8}[partyN]||1)+')':'Group of 2'),b('gnaw','Spawn Gnawbone'),b('keys','Summon keys'),b('rarespawn','Rare here'),b('mark','Map marker'),b('unmark','Clear markers'),b('qnext','Finish quest step'),b('wizwalk','Wizard walk (town)'),b('malrecdone','Malrec killed (horse)'),b('horsegive','Give me my horse'),b('horsereset','Forget my horse'),b('copper5k','+5000 copper'),b('wipe',devAct.armed?'Tap again to wipe':'Wipe all saves')));
+    sec('world','World',g(b('grp2',partyN>1?'Group of '+partyN+' (tap: '+({1:2,2:4,4:8}[partyN]||1)+')':'Group of 2'),b('gnaw','Spawn Gnawbone'),b('keys','Summon keys'),b('rarespawn','Rare here'),b('mark','Map marker'),b('unmark','Clear markers'),b('qnext','Finish quest step'),b('wizwalk','Wizard walk (town)'),b('malrecdone','Iris killed (horse)'),b('horsegive','Give me my horse'),b('horsereset','Forget my horse'),b('copper5k','+5000 copper'),b('wipe',devAct.armed?'Tap again to wipe':'Wipe all saves')));
   // Every class in rags (gear tier 0) side by side, so colours can be compared on the phone.
   $('skingal').innerHTML=Object.keys(RAGS).map(id=>{const im=mkRags(id);return '<figure><img src="'+im.c.toDataURL()+'" alt=""><figcaption>'+(CLASSES[id]?CLASSES[id].name:id[0].toUpperCase()+id.slice(1).replace('knight',' Knight'))+'</figcaption></figure>'}).join('');
   // Every monster type as it draws in the game (list and status in docs/monsters.md).

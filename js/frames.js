@@ -84,12 +84,17 @@ function stoneSize(z){const s=document.documentElement.style;[2,3].forEach(n=>s.
 // The quest orb (owner, Dec 14): one line under your frame that starts with the wizard's orb. What's ready to turn in comes
 // first, then the side task while it's open, then the boss. Tap it to open the wizard's panel (tap again to close it).
 let qFlip=0; // tap the words for the other quest (UI4); the stone opens the wizard's panel
+// PLAY3.3 (owner, Dec 18: flash it when something new comes up): a short bright flash, its own drawn frames, when news lands
+// (the line turns teal, or the eye pops over your head). The slow pulse carries on after it while there's news.
+let qNews=false,qFlashT=0;
+function stoneFlash(){const e=$('qline');if(!e)return;e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash');
+  clearTimeout(qFlashT);qFlashT=setTimeout(()=>e.classList.remove('flash'),1700)}
 function questLine(){const q=questCur(),e=$('qline');let s='';const open=part=>!!q[part]&&!quest[part==='side'?'sIn':'bIn'];
   if(tutOn()){if(wiz.orb&&!['hi','ask'].includes(tut.s))s=tutGoal()}
   else if(wiz.orb){const L=q?['side','boss'].filter(open).sort((a,b)=>questDone(q,b)-questDone(q,a)):[],now=L.length?L[qFlip%L.length]:null,ready=now&&questDone(q,now)?now:null,part=ready?null:now;
     if(tenDue())s='The wizard calls';else if(!wiz.seen)s='Tap the Seeing Stone';else if(ready)s='Turn in: '+q[ready].text.replace(/^Kill (\d+ |the )?/,'');else if(q&&!quest.seen)s='New quest: '+q.name;
     else if(part){const n=part==='side'?quest.s:quest.b;s=q[part].text+(q[part].n>1?' '+n+'/'+q[part].n:'')}else s='Seeing Stone'}
-  const d=s?'flex':'none';if(e.style.display!==d)e.style.display=d;e.classList.toggle('due',orbGlow());e.classList.toggle('call',tenDue());const t=e.lastChild;if(t.textContent!==s)t.textContent=s}
+  const d=s?'flex':'none';if(e.style.display!==d)e.style.display=d;const news=!!s&&orbGlow();if(news&&!qNews)stoneFlash();qNews=news;e.classList.toggle('due',orbGlow());e.classList.toggle('call',tenDue());const t=e.lastChild;if(t.textContent!==s)t.textContent=s}
 $('qline').addEventListener('click',e=>{e.stopPropagation();if(arranging)return;if(tutOn()){tutStoneTap();return}if(tenDue()){tutTenTalk();return}
   const q=questCur();if(e.target.tagName==='SPAN'&&q&&quest.seen&&wiz.seen&&q.boss&&q.side&&!quest.bIn&&!quest.sIn){qFlip^=1;questLine();return}
   const o=$('orbUI');if(o.classList.contains('show'))o.querySelector('[data-close]').click();else orbOpen()});

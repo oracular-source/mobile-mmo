@@ -452,7 +452,7 @@ ul.keys{list-style:none;padding:0;margin:4px 0 6px;font-size:12px}ul.keys li{mar
 .fxmore{font-size:10px;line-height:16px;text-align:center;color:#e8e4da}
 /* The quest orb (owner, Dec 14): the wizard's orb starts the quest line; tap either to open it. It flashes and the line turns
    teal when there's something to turn in or read. Taller than it looks, so a thumb can hit it. */
-#qline{display:none;align-items:center;gap:7px;margin:2px 0 -2px;padding:0 10px 0 3px;height:28px;width:max-content;max-width:calc(100vw - 24px);font-size:13px;color:#e8e4da;white-space:nowrap;text-shadow:0 1px 2px #000,0 0 3px #000,0 0 2px #000;pointer-events:auto;cursor:pointer}
+#qline{display:none;align-items:center;gap:7px;margin:7px 0 -2px;padding:0 10px 0 3px;height:28px;width:max-content;max-width:calc(100vw - 24px);font-size:13px;color:#e8e4da;white-space:nowrap;text-shadow:0 1px 2px #000,0 0 3px #000,0 0 2px #000;pointer-events:auto;cursor:pointer}
 #qline span{min-width:0;overflow:hidden;text-overflow:ellipsis;line-height:20px}
 body:not(.land):not(.pcz) #banner.withstone{left:calc(50% - 27px)} /* upright phone: clear of the sword button */
 /* The Seeing Stone's own picture (ORB1): a strip of four drawn frames, 15 x 15 pixels each, --st page pixels per pixel. It pulses by
@@ -463,6 +463,13 @@ body:not(.land):not(.pcz) #banner.withstone{left:calc(50% - 27px)} /* upright ph
 .stone.on,#qline.due .stone{animation:stonepulse .9s steps(1) infinite}
 #qline .stone{margin:-4px -4px -4px -3px} /* its clear margin hangs over, so the line keeps its height */
 #qline.due span{color:#8fe6de}
+/* PLAY3.3: news flash: about 1.6 s of quick steps between rest and the brightest frame with its light outline, the words
+   flickering white with it; same size, never a glow or filter. margin-top 7px (was 2px, owner Dec 18: "it's going over the
+   actives"): the stone's clear margin and its rays no longer reach the effect icons' timers above. */
+@keyframes stoneflash{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+@keyframes qflashtxt{0%,100%{color:#fff}50%{color:#8fe6de}}
+#qline.flash .stone{animation:stoneflash .2s steps(1) 8}
+#qline.flash span{animation:qflashtxt .2s steps(1) 8}
 #petrow,.prow{background:rgba(17,17,21,.8);border:1px solid #45454c;border-radius:2px;margin-top:4px;padding:2px 5px 4px;font-size:10px}
 #petrow .row{line-height:12px}#petrow #petnm{color:#ddd}#petrow #pettg{color:#a19d93}
 /* ---------- The talk panel (TU1a, js/talk.js): the top frames' Grave-iron look; gold only for the name and the portrait's frame.
@@ -490,4 +497,4 @@ body.pcz #talk{zoom:var(--uiz)}
 /* The stone itself never gets the round glow: its own frames, with a light outline drawn in. */
 #qline.tutglow{animation:none!important}#qline.tutglow .stone,.stone.tutglow{animation:stonetap 1s steps(1) infinite!important}
 /* Level 10: 3 px pixels instead of 2. The room for it is made once, when the call starts; the pulse never moves the words. */
-#qline.call .stone{--st:var(--st3,3px);margin:-12px -4px -11px -5px;position:relative;z-index:2}
+#qline.call .stone{--st:var(--st3,3px);margin:-6px -4px -17px -5px;position:relative;z-index:2} /* PLAY3.3: hangs down, not up into the effect icons (was -12px top) */

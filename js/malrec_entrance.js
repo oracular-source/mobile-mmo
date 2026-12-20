@@ -1,4 +1,4 @@
-// Brother Malrec's entrance (take A, owner Nov 30): the sanctum waits dark, he kneels at the altar with his back to you, and when a player comes close he rises, opens his arms, his fires catch, the candles relight in a ripple toward you and he turns round.
+// Brother Iris's entrance (take A, owner Nov 30): the sanctum waits dark, he kneels at the altar with his back to you, and when a player comes close he rises, opens his arms, his fires catch, the candles relight in a ripple toward you and he turns round.
 'use strict';
 // How it works (frames and numbers in js/data/malrec_entrance.js):
 // - Dungeon 1 floor 2 ('d2') only, once per run (run.malStage, reset on a fresh run in enterZone). The sanctum's candles
@@ -55,7 +55,7 @@ function malrecEntTick(m,dt){
 function malEntStart(m,by){const e=m.ent;if(!e||e.st!=='pray')return;e.st='rise';e.t=0;e.by=by;
   const w=by?peers.get(by):player;if(w)m.dir=w.x>=m.x?1:-1;
   run.malStage=run.malStage|0;
-  if(!m.mirror){netTell(m,'malent');log('Brother Malrec lifts his head from his prayers and rises, his back to you.','#ffd27a')}}
+  if(!m.mirror){netTell(m,'malent');log('Brother Iris lifts his head from his prayers and rises, his back to you.','#ffd27a')}}
 // The rise: frames by time; each new ripple stage lights its candles (a little flare at each), then the fight starts.
 function malEntRise(m,e,dt){e.t+=dt;const f=mentFrame(MALREC_ENTRANCE.rise,e.t,false);
   if(f.stage>(run.malStage|0)){const A=curArea();run.malStage=f.stage;
@@ -66,7 +66,7 @@ function malEntRise(m,e,dt){e.t+=dt;const f=mentFrame(MALREC_ENTRANCE.rise,e.t,f
   mobs.forEach(o=>{if(o.entHold===m)o.entHold=null});
   if(e.by){if(peers.get(e.by))engage(m,false,e.by)}
   else if(m.state==='chase'||!(hidden()||player.fd>0))engage(m); // a hidden player who only walked close stays unseen
-  if(!m.mirror)log('Brother Malrec turns round, his eye burning.','#ffb37a')}
+  if(!m.mirror)log('Brother Iris turns round, his eye burning.','#ffb37a')}
 // Host's tell on a guest (net.js 'cp' 'malent'): play the rise on the copy.
 function malrecEntGuest(m){if(!m.ent)m.ent={st:'pray',t:0};malEntStart(m,null)}
 // Draw hook (render.js): true while the prayer or the rise is drawn instead of his normal body. The puppet (MALREC7, front

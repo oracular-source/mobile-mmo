@@ -8,7 +8,7 @@
    (lit from his left): every picture is symmetric round his middle with an odd width, and its flipped canvas is itself.
    Looks only: nothing here reads or changes a game rule. */
 const malEase=u=>u<0?0:u>1?1:u*u*(3-2*u);
-const M8={pal:null,rows:{},pics:new Map()};
+const M8={pal:null,rows:{},pics:new Map(),keep:new Map()}; // keep: the pictures malWarm drew ahead (never cleared)
 function m8Pal(){return M8.pal||(M8.pal=Object.assign({},PAL,MALREC8.pal))}
 function m8Apply(base,P){const o=base.slice();P.forEach(([y,x,s])=>{o[y]=o[y].slice(0,x)+s+o[y].slice(x+s.length)});return o}
 // Rows of frame i of a sequence: its frame 0 is the base plus patches, later frames are frame 0 plus patches.
@@ -19,9 +19,21 @@ function m8Eye(rows,look){const E=MALREC8.eye,B=MALREC8.box,L=E[look==null?'n':S
   L.forEach((r,j)=>{let s=o[r0+j];for(let i=0;i<r.length;i++)if(r[i]!=='.')s=s.slice(0,c0+i)+r[i]+s.slice(c0+i+1);o[r0+j]=s});return o}
 function m8Im(rows){const im=mk(rows,m8Pal());im.f=im.c;return im} // never mirrored
 // A pose for drawPose (js/render.js): frame i of sequence k, the eye looking 'look'. by: his bob and the reveal's shake ride on it.
-function malPose(k,i,look){const S=MALREC8.seq[k];i=Math.max(0,Math.min(S.length-1,i|0));const K=k+'|'+i+'|'+look;let im=M8.pics.get(K);
+function malPose(k,i,look){const S=MALREC8.seq[k];i=Math.max(0,Math.min(S.length-1,i|0));const K=k+'|'+i+'|'+look;let im=M8.keep.get(K)||M8.pics.get(K);
   if(!im){if(M8.pics.size>400)M8.pics.clear();im=m8Im(m8Eye(m8Rows(k,i),look));M8.pics.set(K,im)}
   const B=MALREC8.box,o=(MALREC8.off[k]||[])[i]||[0,0];return{im:im,ax:-B[0]-o[0],by:B[1]+B[3]-1+o[1]}}
+/* FPS10 (owner's phone, Dec 19: a big lag spike as he breaks open at half health). Every picture of that moment (straining,
+   ripping, the new sleeves coming out, his four-armed hover, for each way his eye can look) and the floating candles' new light
+   pools used to be drawn the first time they showed, a few in the same breath. Now they are drawn ahead, one a frame, while
+   he is alive in his room and still whole (malClock calls this), and kept where the picture cache's clear-out can't drop them.
+   Looks only: the same pictures, just made earlier. */
+const MAL_WARM={n:0,list:null};
+function malWarm(F){if(F.p2>=0||logMute||MAL_WARM.list&&MAL_WARM.n>=MAL_WARM.list.length)return;const A=curArea();if(!A||A.id!=='dungeon1_f2')return;
+  if(!MAL_WARM.list){const L=MAL_WARM.list=[];[0,-1,1,-2,2].forEach(look=>['strain','rip','emerge','idle4'].forEach(k=>MALREC8.seq[k].forEach((s,i)=>L.push([k,i,look]))));
+    [19,20,21,36,37,38,39,40].forEach(r=>{L.push(['cut',r],['warm',r],['warm',Math.max(6,Math.round(r*0.45))])})} // the candles' lights (r 20 and 38 hot, with the flicker), as js/render.js stamps them
+  const q=MAL_WARM.list[MAL_WARM.n++];
+  if(q.length===2){const AT=AREA_TINT[A.tint];lightStamp(q[1],AT?AT.amb:0.38,q[0]);return} // same amb as the lighting step
+  const K=q.join('|');if(M8.keep.has(K))return;const im=M8.pics.get(K)||m8Im(m8Eye(m8Rows(q[0],q[1]),q[2]));M8.keep.set(K,im)}
 // Remember where this pose lands in the world (malCovers), and hand it back.
 function malSet(m,p){m.malP={im:p.im,x0:Math.round(m.x)-p.ax,y0:Math.round(m.y+1)-p.im.h+p.by};return p}
 // Is this spot in the world covered by his body this frame? (Orbs and candles passing behind him are hidden there.)

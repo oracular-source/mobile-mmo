@@ -758,7 +758,7 @@ function applyAbilityCore(a,t,fromHide){
   if(a.interrupt&&t){if(t.mirror)netSend({t:'fx',l:[[t.nid,'brk',1]]});else interruptCast(t)}
   if(a.kind==='nuke'||a.kind==='stun'){
     // Druid (PASS1a, owner Dec 16): Thornlash bites harder on an enemy you hold. The bigger one counts, they don't add up.
-    if(a.vsRoot&&t.root>0){mult*=a.vsRoot;if(!logMute){burst(t.x,t.y-6,'#c8f08a',10,true);floatText(t.x+8,t.y-30,'ROOTED','#c8f08a',0,'small')}}else if(a.vsSnare&&t.snare>0)mult*=a.vsSnare;
+    if(a.vsRoot&&t.root>0){mult*=a.vsRoot;if(!logMute){burst(t.x,t.y-6,'#c8f08a',10,true);floatText(t.x+8,t.y-30,'ROOTED','#c8f08a',0,'small')}}else if(a.vsSnare&&(t.snare>0||t.aslow>0||t.chill>0)){mult*=a.vsSnare;if(!logMute)floatText(t.x+8,t.y-30,'SNARED','#8fcf6a',0,'small')} // quieter than ROOTED: no burst; tangled/snared, attack-slowed or chilled all count (PLAY3.1, owner Dec 19: 15%)
     mult*=passMult(a,t); // PASS2: Warrior out of stance, Ranger at range, Shaman per poison
     if(a.dash)dashTo(t); // Monk's Flying Kick: leap in first
     // Crane Kick (Monk fork): the landing stuns every mob around you. Tiger Leap: the kick comes back if this mob dies soon.
