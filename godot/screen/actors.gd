@@ -1,0 +1,74 @@
+extends Node
+## Keeps one ActorView per player and monster in the game state: adds views for new ones, moves bodies to the floor
+## when they fall, lets a removed body finish its death and fade. Answers "which monster is under this spot?" for the
+## input router. Reads the state only.
+
+const WARRIOR_PICS := "res://assets/warrior/armed/warrior.json"
+const MOB_PICS := "res://assets/%s/%s.json"
+
+var state: GameState
+var world: Node2D                 # world_view.gd
+var views := {}                   # model id -> ActorView
+var _bodies: Array[ActorView] = []
+
+
+func setup(s: GameState, w: Node2D) -> void:
+	state = s
+	world = w
+
+
+func view(id: int) -> ActorView:
+	return views.get(id)
+
+
+func sync(delta: float) -> void:
+	var seen := {}
+	for pid: int in state.players:
+		seen[pid] = true
+		_ensure(state.players[pid], WARRIOR_PICS).update_view(delta)
+	for m in state.mobs:
+		seen[m.id] = true
+		var look := String(m.def.look_id if m.def.look_id != &"" else m.type)
+		var v := _ensure(m, MOB_PICS % [look, look])
+		if m.dead and v.get_parent() != world.floor_layer:
+			v.reparent(world.floor_layer)
+		v.update_view(delta)
+	for id: int in views.keys():
+		if not seen.has(id):
+			var v: ActorView = views[id]
+			views.erase(id)
+			v.gone = true
+			if v.get_parent() != world.floor_layer:
+				v.reparent(world.floor_layer)
+			_bodies.append(v)
+	for b in _bodies.duplicate():
+		b.update_view(delta)
+		if b.modulate.a <= 0.0:
+			_bodies.erase(b)
+			b.queue_free()
+
+
+func _ensure(m: Actor, pics: String) -> ActorView:
+	var v: ActorView = views.get(m.id)
+	if v == null:
+		v = ActorView.new()
+		world.sorted.add_child(v)
+		v.setup(m, state, world.origin, SpriteSet.get_set(pics))
+		views[m.id] = v
+	return v
+
+
+## The living monster under a map spot, nearest first (web input.js mobAt: room = max(12, height*0.8) round its middle).
+func mob_at(p: Vector2, room := 1.0) -> MobModel:
+	var best: MobModel = null
+	var bd := INF
+	for m in state.mobs:
+		if m.dead:
+			continue
+		var v := view(m.id)
+		var h := v.height() if v else 12.0
+		var d := p.distance_to(Vector2(m.x, m.y - h / 2.0))
+		if d < maxf(12.0, h * 0.8) * room and d < bd:
+			bd = d
+			best = m
+	return best

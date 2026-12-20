@@ -79,6 +79,8 @@ static func try_cast(s: GameState, p: PlayerModel, a: AbilityDef, source: Source
 		return why
 	if t and t.x != p.x:
 		p.dir = 1 if t.x > p.x else -1
+	if t and t.pos() != p.pos():
+		p.face = (t.pos() - p.pos()).normalized()   # the screen's 8-way picture turns to what you hit (rules own facing)
 	p.sit = false
 	if shared_clock and not a.off_gcd:
 		p.gcd = s.tuning.gcd
@@ -126,6 +128,7 @@ static func tick(s: GameState, p: PlayerModel, dt: float, moving: bool) -> void:
 			var t := s.mob(p.cast.target)
 			if t and not t.dead and absf(t.x - p.x) > 3.0:
 				p.dir = 1 if t.x > p.x else -1
+				p.face = (t.pos() - p.pos()).normalized()
 			if p.cast.time >= a.cast_time:
 				p.cast = {}
 				if a.targeted and (t == null or t.dead):

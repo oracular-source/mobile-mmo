@@ -1,0 +1,138 @@
+class_name ActorView
+extends Node2D
+## One player or monster on screen. Reads its model (position, face, dir, pose, pose_at, walk clock, stun) and picks
+## the picture; never changes the model. The rules decide facing and the pose beat; this only maps them to a frame.
+## No name over the head (owner rule). With no exported pictures it draws a coloured placeholder.
+
+const PLACEHOLDER := {&"rat": Color("#7a5a44"), &"beetle": Color("#3f5a3a"), &"ironshell": Color("#6d7076")}
+
+var model: Actor
+var pics: SpriteSet
+var state: GameState
+var origin := Vector2.ZERO
+var gone := false                 # the rules removed it (a body): it plays its death out on its own clock, then fades
+var _d := "se"                    # the 8-way view showing now
+var _dead_t := -1.0               # real seconds since it fell (bodies outlive the model by a moment)
+var _phase := 0.0                 # idle loop phase (from the spawn spot, so a camp doesn't breathe in step)
+var _shadow := Sprite2D.new()
+var _body := Sprite2D.new()
+
+
+func setup(m: Actor, s: GameState, o: Vector2, sprites: SpriteSet) -> void:
+	model = m
+	state = s
+	origin = o
+	pics = sprites
+	_d = "se" if m.dir >= 0 else "sw"
+	for sp in [_shadow, _body]:
+		sp.centered = false
+		add_child(sp)
+	_shadow.modulate = Color(1, 1, 1, 1)
+	if m is MobModel:
+		_phase = fmod(absf((m as MobModel).hx * 0.37 + (m as MobModel).hy * 0.61), 3.0)
+	update_view(0.0)
+
+
+## Picture height in game pixels: where bars and numbers sit, and the tap room.
+func height() -> float:
+	return float(pics.height) if pics else 12.0
+
+
+func feet() -> Vector2:
+	return (model.pos() + origin).round()
+
+
+func update_view(delta: float) -> void:
+	position = feet()
+	if model.pose == &"dead" or gone:
+		_dead_t = 0.0 if _dead_t < 0.0 else _dead_t + delta
+	else:
+		_dead_t = -1.0
+		modulate.a = 1.0
+	if pics == null:
+		queue_redraw()
+		if _dead_t >= 0.0:
+			modulate.a = clampf(1.0 - _dead_t / 0.6, 0.0, 1.0)
+		return
+	_pick_dir()
+	if model is MobModel:
+		_show_mob(model as MobModel)
+	else:
+		_show_player(model as PlayerModel)
+
+
+## 8 equal sectors on the rules' facing, staying in a sector until 6 degrees past its edge (no flicker).
+func _pick_dir() -> void:
+	var f := model.face
+	if f.length() < 0.01:
+		return
+	var a := atan2(f.y, f.x)
+	var cur := SpriteSet.ORDER.find(_d)
+	var off := absf(wrapf(a - cur * PI / 4.0, -PI, PI))
+	if cur < 0 or off > PI / 8.0 + deg_to_rad(6.0):
+		_d = SpriteSet.ORDER[posmod(roundi(a / (PI / 4.0)), 8)]
+
+
+func _show(tex: Texture2D, anchor: Vector2, shadow: Texture2D, shadow_off: Vector2, nudge := Vector2.ZERO) -> void:
+	_body.texture = tex
+	_body.offset = -anchor
+	_body.position = nudge.round()
+	_shadow.texture = shadow
+	_shadow.position = shadow_off
+	_shadow.visible = shadow != null
+
+
+func _show_player(p: PlayerModel) -> void:
+	var e := pics.dir(_d)
+	var list: Array = e.walk if p.pose == &"walk" and not e.walk.is_empty() else e.stand
+	var i := int(p.walk / pics.walk_frame_s) % list.size() if p.pose == &"walk" else 0
+	_show(list[i], e.anchor, e.shadow, e.shadow_off)
+	# No sit / swing / death pictures exported for him yet: lie him down when dead, sink a pixel when sitting.
+	_body.rotation = PI / 2.0 if p.dead else 0.0
+	_body.modulate = Color(0.6, 0.6, 0.6) if p.dead else Color.WHITE
+	if p.pose == &"sit":
+		_body.position.y += 2
+
+
+func _show_mob(m: MobModel) -> void:
+	var side := "e" if m.dir >= 0 else "w"
+	if _dead_t >= 0.0 and not pics.dead.is_empty():
+		var frames: Array = pics.dead[side]
+		var i := SpriteSet.frame_at(pics.dead_frame_s, _dead_t, false)
+		var total := 0.0
+		for x in pics.dead_frame_s:
+			total += float(x)
+		_show(frames[mini(i, frames.size() - 1)], pics.dir(side).anchor, pics.dead_shadow, pics.dead_shadow_off)
+		modulate.a = clampf(1.0 - (_dead_t - total - pics.dead_hold_s) / maxf(0.01, pics.dead_fade_s), 0.0, 1.0)
+		return
+	var e := pics.dir(_d)
+	if (m.stun > 0.0 or m.mez > 0.0) and not pics.stun.is_empty():
+		_show(pics.stun[side], e.anchor, e.shadow, e.shadow_off)
+		return
+	var bt: Dictionary = pics.bite_t
+	var since := state.time - m.pose_at
+	if m.pose == &"swing" and since < float(bt.smear) + float(bt.hit) + float(bt.rec) and e.bite.size() >= 4:
+		var k := 1 if since < float(bt.smear) else (2 if since < float(bt.smear) + float(bt.hit) else 3)
+		var push: float = [0.0, 0.5, 1.0, 0.35][k] * pics.lunge_px
+		var nudge := Vector2(m.face.x, m.face.y * 0.7) * push
+		_show(e.bite[k], e.anchor, pics.bite_shadow.get(e.bite_view, e.shadow), e.shadow_off, nudge)
+		return
+	if m.state == &"chase" and not m.moved and m.atk < float(bt.wind) and e.bite.size() >= 4:
+		_show(e.bite[0], e.anchor, pics.bite_shadow.get(e.bite_view, e.shadow), e.shadow_off)
+		return
+	if m.pose == &"walk" and not e.walk.is_empty():
+		_show(e.walk[int(m.walk / pics.walk_frame_s) % e.walk.size()], e.anchor, e.shadow, e.shadow_off)
+		return
+	if (_d == "e" or _d == "w") and not pics.idle.is_empty():
+		var fr: Array = pics.idle[_d]
+		_show(fr[SpriteSet.frame_at(pics.idle_frame_s, state.time + _phase, true)], e.anchor, e.shadow, e.shadow_off)
+		return
+	_show(e.stand[0], e.anchor, e.shadow, e.shadow_off)
+
+
+func _draw() -> void:
+	if pics != null:
+		return
+	var c: Color = PLACEHOLDER.get((model as MobModel).type if model is MobModel else &"", Color("#c8b48a"))
+	draw_rect(Rect2(-5, -1, 11, 2), Color(0, 0, 0, 0.5))
+	draw_rect(Rect2(-5, -8, 11, 8), c)

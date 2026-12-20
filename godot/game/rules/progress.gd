@@ -3,7 +3,8 @@ extends RefCounted
 ## Levels (combat.js:170 levelUps): XP in hand past the level's need turns into levels, new spells and full health.
 
 
-static func level_ups(s: GameState, p: PlayerModel) -> Array[int]:
+## quiet: the caller sends the level_up events itself (a kill sends them after its mob_killed, so XP shows first).
+static func level_ups(s: GameState, p: PlayerModel, quiet := false) -> Array[int]:
 	var t := s.tuning
 	var gained: Array[int] = []
 	while p.lvl < t.level_cap and p.xp >= t.need(p.lvl):
@@ -12,14 +13,19 @@ static func level_ups(s: GameState, p: PlayerModel) -> Array[int]:
 		p.hp = Rules.max_hp(p.cls, p.lvl)
 		p.mp = Rules.max_mp(p.cls, p.lvl)
 		p.rebuild_abilities()
-		var learned: Array[StringName] = []
-		for a in p.cls.abilities:
-			if a.level == p.lvl:
-				learned.append(a.id)
 		p.sync_bar()
 		gained.append(p.lvl)
-		s.events.emit(&"level_up", {"player": p.id, "lv": p.lvl, "learned": learned})
+		if not quiet:
+			emit_level(s, p, p.lvl)
 	return gained
+
+
+static func emit_level(s: GameState, p: PlayerModel, lv: int) -> void:
+	var learned: Array[StringName] = []
+	for a in p.cls.abilities:
+		if a.level == lv:
+			learned.append(a.id)
+	s.events.emit(&"level_up", {"player": p.id, "lv": lv, "learned": learned})
 
 
 ## A new character of a class at a level (the sim's resetPlayer, a fresh save): full health, main attack on the bar.

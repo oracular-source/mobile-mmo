@@ -1,0 +1,87 @@
+extends Control
+## Floating numbers and words over heads (damage, misses, heals, "Stunned", "Level 4!"), a listener on GameState.events.
+## A monster's hit shows when its bite picture lands (the smear beat after the damage tick), not on the tick itself.
+## Screen space: placed through the camera each frame, so text stays crisp at any zoom.
+
+const RISE := 14.0                # game px a number floats up
+const LIFE := 1.0
+
+var state: GameState
+var actors: Node
+var me := -1
+var ui := 1.0                     # HUD scale (hud.gd)
+var _wait: Array = []             # [show at (game time), id, text, colour, size]
+var _live: Array = []             # [Label, world feet, height, age, id]
+
+
+func setup(s: GameState, a: Node, player_id: int) -> void:
+	state = s
+	actors = a
+	me = player_id
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	s.events.listen(_on_event)
+
+
+func _on_event(kind: StringName, d: Dictionary) -> void:
+	match kind:
+		&"hit":
+			if d.player == me:
+				_add(0.0, d.mob, str(int(round(d.dmg))) + ("!" if d.crit else ""), Color("#ffe066") if d.crit else Color.WHITE, 30 if d.crit else 24)
+		&"hurt":
+			if d.player == me:
+				var v: ActorView = actors.view(d.mob)
+				var late: float = float(v.pics.bite_t.smear) if v and v.pics else 0.0
+				_add(late, me, str(int(round(d.dmg))), Color("#ff6b5b"), 24)
+		&"miss":
+			if d.player == me:
+				_add(0.0, d.mob, "miss", Color("#b8b8b8"), 20)
+		&"healed":
+			if d.player == me:
+				_add(0.0, me, "+%d" % int(round(d.amount)), Color("#7ee081"), 24)
+		&"stunned":
+			_add(0.0, d.mob, "Stunned", Color("#9fb4ee"), 20)
+		&"level_up":
+			if d.player == me:
+				_add(0.0, me, "Level %d!" % d.lv, Color("#ffd35a"), 34)
+
+
+func _add(delay: float, id: int, text: String, col: Color, size: int) -> void:
+	_wait.append([state.time + delay, id, text, col, size])
+
+
+func _process(delta: float) -> void:
+	for w in _wait.duplicate():
+		if state.time >= w[0]:
+			_wait.erase(w)
+			_spawn(w[1], w[2], w[3], w[4])
+	var ct := get_viewport().get_canvas_transform()
+	for p in _live.duplicate():
+		p[3] += delta
+		var l: Label = p[0]
+		var at: Vector2 = ct * (p[1] + Vector2(0, -p[2] - 4.0 - RISE * p[3]))
+		l.position = at - l.size * 0.5
+		l.modulate.a = clampf(1.6 - p[3] * 1.6, 0.0, 1.0)
+		if p[3] > LIFE:
+			l.queue_free()
+			_live.erase(p)
+
+
+func _spawn(id: int, text: String, col: Color, size: int) -> void:
+	var v: ActorView = actors.view(id)
+	if v == null:
+		return
+	var l := Label.new()
+	l.text = text
+	l.add_theme_font_size_override("font_size", int(size * ui))
+	l.add_theme_color_override("font_color", col)
+	l.add_theme_color_override("font_outline_color", Color.BLACK)
+	l.add_theme_constant_override("outline_size", int(6 * ui))
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(l)
+	# Words over the same head close together stack upward instead of on top of each other.
+	var lift := 0.0
+	for q in _live:
+		if q[4] == id and q[3] < 0.5:
+			lift += 9.0
+	_live.append([l, v.feet() - Vector2(0, lift), v.height(), 0.0, id])

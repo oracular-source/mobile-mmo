@@ -50,7 +50,7 @@ static func _payout(s: GameState, m: MobModel, p: PlayerModel) -> Dictionary:
 	if p.target_id == m.id:
 		p.target_id = -1
 	if not p.xp_frozen:
-		out.levels = Progress.level_ups(s, p)
+		out.levels = Progress.level_ups(s, p, true)
 	return out
 
 
@@ -58,6 +58,8 @@ static func _notice(s: GameState, m: MobModel, p: PlayerModel, pay: Dictionary) 
 	var data := {"mob": m.id, "type": m.type, "lv": m.lv, "player": p.id}
 	data.merge(pay)
 	s.events.emit(&"mob_killed", data)
+	for lv: int in pay.get("levels", []):
+		Progress.emit_level(s, p, lv)
 
 
 static func _world_reactions(s: GameState, m: MobModel, p: PlayerModel) -> void:

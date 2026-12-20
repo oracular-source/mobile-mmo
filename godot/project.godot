@@ -5,19 +5,19 @@ config_version=5
 [application]
 
 config/name="Oren's Eye (Godot pilot)"
-run/main_scene="res://pilot/crossroads.tscn"
+run/main_scene="res://screen/slice.tscn"
 config/features=PackedStringArray("4.8")
 boot_splash/bg_color=Color(0.0196, 0.0196, 0.0275, 1)
 
 [display]
 
-; Landscape phone screen; stretch keeps the pixel art crisp at any size.
-window/size/viewport_width=1280
-window/size/viewport_height=720
+; Portrait phone screen (Nov 17 decision), 720x1280; the camera zooms in whole steps, so pixel art stays crisp.
+window/size/viewport_width=720
+window/size/viewport_height=1280
 ; No stretching: the camera zooms in whole steps like the web game, so every game pixel is a crisp square.
 window/stretch/mode="disabled"
 window/dpi/allow_hidpi=true
-window/handheld/orientation=4
+window/handheld/orientation=1
 
 [rendering]
 
