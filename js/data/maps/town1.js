@@ -64,12 +64,12 @@ obj barrels 18 15
 obj bank 22 3
 # ED1b (Dec 18, audit: the bank was the only bare yard): his stores stacked by the east corner and a lamp post by his trail (a tile clear of the walls, mapcheck rule)
 obj barrels 28 5
-obj lantern 25 7 w   # ED1c (owner, Dec 18): hung out west over the stone walk to his door
+obj lantern 28 6 look=B   # OLD1 (owner, Dec 20): the stone lantern beside the bank, by the end of his stone walk (was hung out west over it, 25,7)
 # west of the square: the gem cutter's stall on a trodden patch, him under the lamppost (its moths give him away);
 # Marrow the Peddler's wagon tucked in the corner between the tower and the gems (sell junk, buy orbs)
 obj gem_table 14 10
 obj wagon 11 6
-obj lantern 13 9
+obj lantern 13 9 look=A
 # south: the well (paths from the square and on to the herb garden, a nook to meet at); townhouse cut (owner)
 obj well 19 17
 # north-west, beside the gate: the wizard's tower, taller, its door facing the square; he stands on the worn dirt

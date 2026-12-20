@@ -170,8 +170,7 @@ function* buildAreaGen(id){
     if(o.kind==='torch'){A.lights.push({x:cx,y:o.y*T-6,r:58,w:34});A.flames.push({x:cx,y:o.y*T-4,big:0})}
     if(o.kind==='town_gate'){const m=o.x*T+o.w*T/2,B=(o.y+o.h)*T;[m-22,m+23].forEach(x=>{A.lights.push({x:x,y:B-26,r:48,w:30});A.flames.push({x:x-6,y:B-22,big:0,lamp:1})});A.lights.push({x:m,y:B-6,r:34,w:22})} // v0.168: plus the town's glow through the open arch
     if(o.kind==='ground_lantern'){A.lights.push({x:o.x*T+8,y:o.y*T+9,r:30,w:24});A.flames.push({x:o.x*T+7,y:o.y*T+10,big:0,tiny:1,by:o.y*T+13})} // the gravedigger's lantern, left burning (v0.111)
-    if(o.kind==='lantern'&&lamp2Take()){const L=lamp2Take(),w=o.opt==='w',fw=L.flame[0][0].length,gx=w?16-L.fx-(fw%2?0:1):L.fx;A.lights.push({x:o.x*T+gx,y:o.y*T+L.fy-3,r:44,w:26});A.flames.push({x:o.x*T+gx,y:o.y*T+L.fy,big:0,lamp:1,l2:1,lw:w})}else // OLD1 lantern pilot: light and flame at the take's glass
-    if(o.kind==='lantern'){const w=o.opt==='w';A.lights.push({x:w?cx-6:cx,y:o.y*T-4,r:44,w:26});A.flames.push({x:w?cx-10:cx,y:o.y*T-1,big:0,lamp:1})} // 'w': hung out west, its glow and flame go with it
+    if(o.kind==='lantern'){const L=lamp2Take(o.look),w=o.opt==='w',fw=L.flame[0][0].length,gx=w?16-L.fx-(fw%2?0:1):L.fx;A.lights.push({x:o.x*T+gx,y:o.y*T+L.fy-3,r:44,w:26});A.flames.push({x:o.x*T+gx,y:o.y*T+L.fy,big:0,lamp:1,l2:1,lw:w,look:o.look})} // OLD1 lanterns: light and flame at the look's glass
     // Wolfwood heart pass (v0.81): low gold dusk light through gaps in the canopy (more near the crossroads, fewer deeper in),
     // and foxfire's cold glow round the blight. Both drawn live too (world.js drawGlows).
     if(o.kind==='sunbeam'){A.lights.push({x:cx,y:o.y*T+8,r:46,w:20});(A.beams=A.beams||[]).push({x:cx,y:o.y*T+12,ph:ah(o.x,o.y,63)*6.3})}
@@ -821,9 +820,10 @@ function mixHex(a,b,t){const A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16)
 function shiftCol(hex,d){const n=parseInt(hex.slice(1),16),c=[n>>16,(n>>8)&255,n&255].map((v,i)=>Math.max(0,Math.min(255,v+d[i]+(d[i]&&v>60?Math.round(d[i]*(v-60)/120):0))));
   return '#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')}
 function pickByWeight(list,r){for(const [k,w] of list){if(r<w)return k;r-=w}return list[list.length-1][0]}
-// OLD1 lantern pilot (Art 1 DRAFT, Dec 20, owner: "too cute and basic"): ?lamp=A|B|C draws that take (js/data/lantern2.js, tools/lantern2/draw.py).
+// OLD1 lanterns (Art 1, Dec 20, owner: "too cute and basic", then his set): three lantern posts as pictures (js/data/lantern2.js,
+// tools/lantern2/draw.py); each lantern picks one with look=A|B|C on its map line (A if none); ?lamp=X shows that one everywhere.
 const LAMP2_TAKE=typeof location!=='undefined'&&(location.search.match(/[?&]lamp=([ABC])/)||[])[1];
-function lamp2Take(){return LAMP2_TAKE&&typeof LANTERN2!=='undefined'?LANTERN2.takes[LAMP2_TAKE]:null}
+function lamp2Take(look){const T2=LANTERN2.takes;return T2[LAMP2_TAKE||look]||T2.A}
 // OLD1 campfires (Art 1, Dec 20, owner: "keep them all"): four fire pits as pictures (js/data/campfire2.js, tools/campfire2/draw.py);
 // each campfire picks one with look=A|C|D|E on its map line (A if none); ?fire=X shows that one everywhere (for comparing).
 const CF2_TAKE=typeof location!=='undefined'&&(location.search.match(/[?&]fire=([ACDE])/)||[])[1];
@@ -2855,11 +2855,8 @@ function drawObj(g,R,o){
   if(k==='sconce'){R(X+5,Y+9,6,6,AP.out);R(X+6,Y+10,4,4,AP.iron);R(X+6,Y+10,4,1,AP.ironHi);R(X+7,Y+11,2,2,AP.ironTip);
     R(X+6,Y+3,4,8,AP.out);R(X+7,Y+4,2,7,AP.woodDk);R(X+7,Y+4,1,7,AP.wood);R(X+5,Y+2,6,3,AP.out);R(X+6,Y+3,4,1,AP.ironHi);R(X+5,Y+8,6,1,AP.out);return}
   if(k==='torch'){R(X+6,Y-6,4,22,AP.out);R(X+7,Y-5,2,20,AP.woodDk);R(X+7,Y-5,1,20,AP.wood);R(X+5,Y-6,6,3,AP.out);R(X+6,Y-5,4,1,AP.ironHi);shadow(X+5,Y+14,7,2);return}
-  if(k==='lantern'&&lamp2Take()){const L=lamp2Take(),B=L.base,P=LANTERN2.pal,w=o.opt==='w',bw=B.rows[0].length; // OLD1 pilot (draft, ?lamp=A|B|C): the take's picture, mirrored for 'w'
+  if(k==='lantern'){const L=lamp2Take(o.look),B=L.base,P=LANTERN2.pal,w=o.opt==='w',bw=B.rows[0].length; // OLD1: the look's picture, mirrored for 'w'
     B.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(w?X+16-B.ox-bw+(bw-1-x):X+B.ox+x,Y+B.oy+y,1,1,P[r[x]])});return}
-  if(k==='lantern'){R(X+7,Y-8,2,24,AP.out);R(X+7,Y-8,1,23,AP.woodHi);
-    if(o.opt==='w'){R(X+3,Y-8,5,2,AP.out);R(X+1,Y-6,4,6,AP.out);R(X+2,Y-5,2,4,'#ffb860');return} // 'w' (ED1c): the arm and lantern hang out to the west, mirrored
-    R(X+8,Y-8,5,2,AP.out);R(X+11,Y-6,4,6,AP.out);R(X+12,Y-5,2,4,'#ffb860');return}
   if(k==='candlestand'){const x=X+7,y=Y+14; // a tall brass candlestick with one fat candle: foot, knotted stem, drip tray
     shadow(X+8,y+1,4,2);R(x-4,y-1,9,3,AP.out);R(x-1,y-13,3,13,AP.out);R(x-3,y-14,7,3,AP.out);R(x-1,y-20,3,7,AP.out);
     R(x-3,y,7,1,AP.bell);R(x-2,y-1,4,1,AP.bellHi);R(x,y-12,1,12,AP.bell);R(x-1,y-7,3,2,AP.bellHi);R(x-2,y-13,5,1,AP.bellHi);R(x,y-19,1,6,'#e8e0c8');R(x+1,y-17,1,3,'#b8ad94');return true}

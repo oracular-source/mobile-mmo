@@ -469,7 +469,7 @@ for _k,(_a,_x,_y) in {'firecross':('crossroads',20,25),'firechap':('chapel',16,3
   SETUP[_k]="G.mobs.forEach(o=>o.dead=true);P.x=%s*16+30;P.y=%s*16+14;P.dir=-1;P.tx=null;W.god=1;W.focus={x:%s*16+8,y:%s*16+4};W.crop=[96,64];W.n=60;"%(_x,_y,_x,_y);AREA[_k]=_a
 
 # OLD1 lantern pilot (Art 1, Dec 20): one lantern up close at true light, you beside it. FILM_QS='&lamp=A' (B, C) films a take.
-for _k,(_a,_x,_y) in {'lampcross':('crossroads',4,28),'lampgrave':('graveyard',7,28),'lamptown':('town',25,7)}.items():
+for _k,(_a,_x,_y) in {'lampcross':('crossroads',4,28),'lampgrave':('graveyard',7,28),'lamptown':('town',25,7),'lampsink':('crossroads',37,24),'lampgy2':('graveyard',37,30),'lampgy3':('graveyard',21,24),'lampbank':('town',28,6),'lampgem':('town',13,9),'lampwolf':('wolfwood',38,7)}.items():
   SETUP[_k]="G.mobs.forEach(o=>o.dead=true);P.x=%s*16+30;P.y=%s*16+14;P.dir=-1;P.tx=null;W.god=1;W.focus={x:%s*16+8,y:%s*16};W.crop=[96,72];W.n=60;"%(_x,_y,_x,_y);AREA[_k]=_a
 
 async def main(scene):

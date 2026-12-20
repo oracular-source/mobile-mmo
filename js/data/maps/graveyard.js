@@ -74,7 +74,9 @@ obj mausoleum 27 15
 obj dead_oak 18 16
 obj statue 25 28
 obj shack 2 26
-obj lantern 7 28
+obj lantern 7 28 look=A   # OLD1 (owner, Dec 20): the wooden post by the gravedigger
+obj lantern 37 30 look=B   # OLD1 (owner, Dec 20: stone lanterns on stone footings in the graveyard): where the path from the east gate bends
+obj lantern 21 24 look=B   # and beside the middle path
 obj cart 6 24
 obj torch 42 30
 obj torch 42 35

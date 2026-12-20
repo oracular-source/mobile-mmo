@@ -71,7 +71,7 @@ MAPS.wolfwood = {
 # banner by the north road a few steps before the chapel (the first hint of the cult).
 obj torn_banner 41 6
 # a pilgrim's lantern on a post by the chapel road (moved in from the border, v0.578: its glow must not reach the shared line)
-obj lantern 38 7
+obj lantern 38 7 look=C
 # landmarks and props
 obj giant_tree 29 15
 # the crypt tunnel comes up through a rock face in the hillside (v0.118, owner's pick D)
@@ -87,7 +87,7 @@ obj fallen_log 36 27
 obj fallen_log 18 33
 obj stump 43 37
 obj stump 21 20
-obj lantern 58 44
+obj lantern 58 44 look=C
 # Heart pass (v0.81, docs/research/map-design.md "Wolfwood heart pass"): three small stories, light that has a reason, life everywhere.
 # Story 1, the hunter who didn't come back: his things on Greyfang's trail by the den; at his camp the fire is still kept,
 # a stew pot still hangs over the fire (v0.87; the second bedroll and the camp kit were cut: they did not read).

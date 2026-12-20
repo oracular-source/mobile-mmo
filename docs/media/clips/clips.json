@@ -25809,7 +25809,8 @@
   "tag": "live",
   "file": "v0.866-fires-live.gif",
   "title": "IN GAME: the four fire pits where they live",
-  "note": "Your \"keep them all\". Top left the crossroads (A, stone ring), top right the chapel's cult camp (E, old mossy pit), bottom left the Wolfwood hunters' fire with its pot (D, river stones), bottom right Town 1's hearth (C, low pit). True light, 3x."
+  "note": "Your \"keep them all\". Top left the crossroads (A, stone ring), top right the chapel's cult camp (E, old mossy pit), bottom left the Wolfwood hunters' fire with its pot (D, river stones), bottom right Town 1's hearth (C, low pit). True light, 3x.",
+  "passed": true
  },
  {
   "version": "v0.866",
@@ -25818,7 +25819,8 @@
   "tag": "live",
   "file": "v0.866-pot-tripod.gif",
   "title": "IN GAME: the Wolfwood hunters' pot on three long sticks",
-  "note": "Your note: a leg stood in the fire. Now three longer sticks planted outside the stones (one behind), the pot hangs higher over the flame, the steam rises from it. True light, 4x."
+  "note": "Your note: a leg stood in the fire. Now three longer sticks planted outside the stones (one behind), the pot hangs higher over the flame, the steam rises from it. True light, 4x.",
+  "passed": true
  },
  {
   "version": "v0.865",
@@ -25882,7 +25884,9 @@
   "tag": "draft",
   "file": "v0.868-lamp-old.gif",
   "title": "DRAFT (for comparison): the lantern as it is today",
-  "note": "Crossroads, graveyard, and Town 1's lantern hung out west. True light, 3x."
+  "note": "Crossroads, graveyard, and Town 1's lantern hung out west. True light, 3x.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.868",
@@ -25894,7 +25898,9 @@
   "note": "A square post with grain, a knot and rot at the foot, a crossarm with a brace, an iron hook and a cage lantern with a peaked cap. Same three spots.",
   "ask": [
    "1. Lanterns: which one, A wooden gallows post, B iron post on a stone footing, or C crooked rope-lashed post? Or a set like the campfires (e.g. A on the roads, B in town, C in the woods)? My pick: a set, A roads, B town, C Wolfwood."
-  ]
+  ],
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.868",
@@ -25903,7 +25909,9 @@
   "tag": "draft",
   "file": "v0.868-lamp-b.gif",
   "title": "DRAFT: lantern B, iron post on a stone footing",
-  "note": "An iron post with collars and rust, scroll brackets, a caged lantern on top, a cracked stone footing with moss. Stands straight up (no arm), so it doesn't lean out over a path."
+  "note": "An iron post with collars and rust, scroll brackets, a caged lantern on top, a cracked stone footing with moss. Stands straight up (no arm), so it doesn't lean out over a path.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.868",
@@ -25912,7 +25920,9 @@
   "tag": "draft",
   "file": "v0.868-lamp-c.gif",
   "title": "DRAFT: lantern C, the crooked post",
-  "note": "A leaning post with a rope-lashed splint, a bent arm tied on with rope, a squat lantern on a short chain with soot-stained glass and a dimmer glow."
+  "note": "A leaning post with a rope-lashed splint, a bent arm tied on with rope, a squat lantern on a short chain with soot-stained glass and a dimmer glow.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.869",
@@ -25946,5 +25956,14 @@
    "2. How tough: A, B or C? My pick: B. It sits between Greyfang and the Bellringer, and dodging is the whole fight with a little time to spare on a phone.",
    "3. Four small rules, all yes? (a) he aims his charge at you, never at your pet; (b) a stun or root during his wind-up cancels that charge, and he tries again 3 s later; (c) the 3 boars do not come back while you fight him; (d) the tusk that summons him drops 1 in 15 from every boar in Wolfwood, not just the 3 in the cave (from those 3 alone you would almost never get one). My pick: yes to all four."
   ]
+ },
+ {
+  "version": "v0.872",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "live",
+  "file": "v0.872-lamps-live.gif",
+  "title": "IN GAME: the lanterns, a set with flavour",
+  "note": "Your picks. Top row: crossroads road west (A wooden post), by Gnawbone's sinkhole (C crooked), the gravedigger (A), graveyard where the east path bends (B stone). Bottom row: graveyard by the middle path (B, new), the gem cutter (A), beside the bank, moved to the end of his stone walk (B), Wolfwood by the chapel road (C; the other Wolfwood one by the south road is C too). True light, 3x."
  }
 ]

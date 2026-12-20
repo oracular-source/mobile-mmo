@@ -69,8 +69,8 @@ obj fisher_kit 33 8   # v0.193: his bucket (a fish poking out) and a closed tack
 obj campfire 20 25 look=A
 obj signpost 27 29
 obj sinkhole 39 22
-obj lantern 37 24   # v0.64: moved to the path side (it boxed you in north of the sinkhole)
-obj lantern 4 28   # v0.123 (love pass X1): a lantern on a post marks the road west to the graveyard (was a lone torch; ED1: 2 tiles further in, so its glow isn't cut at the border)
+obj lantern 37 24 look=C   # v0.64: moved to the path side (it boxed you in north of the sinkhole)
+obj lantern 4 28 look=A   # v0.123 (love pass X1): a lantern on a post marks the road west to the graveyard (was a lone torch; ED1: 2 tiles further in, so its glow isn't cut at the border)
 # ways in and out
 exit south 25 44 to=town1 at=north land=21,2.5   # ED1 (owner, Dec 15): one for one; you cross two steps inside the gate, on the same tile
 exit west 0 30 to=graveyard

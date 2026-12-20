@@ -3,62 +3,61 @@
  "title": "Art lane",
  "clips": [
   {
-   "version": "v0.864",
+   "version": "v0.868",
    "date": "2026-12-20",
    "lane": "animation",
    "tag": "draft",
-   "file": "v0.864-fire-d.gif",
-   "title": "DRAFT: campfire D, river-stone pit (between A and C)",
-   "note": "Smooth round blue-grey river stones, sunk low like C, two logs crossed like A, a middle-height flame. Crossroads, true light, 4x."
+   "file": "v0.868-lamp-old.gif",
+   "title": "DRAFT (for comparison): the lantern as it is today",
+   "note": "Crossroads, graveyard, and Town 1's lantern hung out west. True light, 3x."
   },
   {
-   "version": "v0.864",
+   "version": "v0.868",
    "date": "2026-12-20",
    "lane": "animation",
    "tag": "draft",
-   "file": "v0.864-fire-e.gif",
-   "title": "DRAFT: campfire E, the old mossy pit (between A and C)",
-   "note": "Broken slabs and field stones with moss on their tops, one stone fallen out of the ring, a single log burning across the ash, a low flame. Crossroads, true light, 4x."
-  },
-  {
-   "version": "v0.864",
-   "date": "2026-12-20",
-   "lane": "animation",
-   "tag": "draft",
-   "file": "v0.864-fire-cross-acde.gif",
-   "title": "DRAFT: the set side by side at the crossroads: A, C, D, E",
-   "note": "Left to right: A stone ring, C low pit, D river stones, E old mossy pit. B is gone (its logs didn't read). 3x, true light.",
+   "file": "v0.868-lamp-a.gif",
+   "title": "DRAFT: lantern A, the wooden gallows post",
+   "note": "A square post with grain, a knot and rot at the foot, a crossarm with a brace, an iron hook and a cage lantern with a peaked cap. Same three spots.",
    "ask": [
-    "1. Keep all four (A, C, D, E) as our set of fire pits to reuse round the world? My pick: yes.",
-    "2. Where each goes: crossroads A (the main road's fire), the chapel's cult camp E (old and mossy), Town 1's hearth C (low and well used), the Wolfwood hunters' fire with its pot D. OK? My pick: yes."
+    "1. Lanterns: which one, A wooden gallows post, B iron post on a stone footing, or C crooked rope-lashed post? Or a set like the campfires (e.g. A on the roads, B in town, C in the woods)? My pick: a set, A roads, B town, C Wolfwood."
    ]
   },
   {
-   "version": "v0.864",
+   "version": "v0.868",
    "date": "2026-12-20",
    "lane": "animation",
    "tag": "draft",
-   "file": "v0.864-fire-camp-acde.gif",
-   "title": "DRAFT: the same four at the chapel's cult camp (darker)",
-   "note": "A, C, D, E at the camp below the chapel wall, true light, 3x."
+   "file": "v0.868-lamp-b.gif",
+   "title": "DRAFT: lantern B, iron post on a stone footing",
+   "note": "An iron post with collars and rust, scroll brackets, a caged lantern on top, a cracked stone footing with moss. Stands straight up (no arm), so it doesn't lean out over a path."
   },
   {
-   "version": "v0.860",
+   "version": "v0.868",
    "date": "2026-12-20",
    "lane": "animation",
    "tag": "draft",
-   "file": "v0.860-fire-a.gif",
-   "title": "DRAFT: campfire A, the stone ring",
-   "note": "Eight field stones of mixed size with gaps (the back ones catch the fire on their faces), a pale ash bed with embers, two logs crossed, charred where they burn. Flame: 6 pictures looping, tongues that rise and split. Crossroads, you beside it for scale. True light, 4x."
+   "file": "v0.868-lamp-c.gif",
+   "title": "DRAFT: lantern C, the crooked post",
+   "note": "A leaning post with a rope-lashed splint, a bent arm tied on with rope, a squat lantern on a short chain with soot-stained glass and a dimmer glow."
   },
   {
-   "version": "v0.860",
+   "version": "v0.866",
    "date": "2026-12-20",
    "lane": "animation",
-   "tag": "draft",
-   "file": "v0.860-fire-c.gif",
-   "title": "DRAFT: campfire C, the low pit",
-   "note": "Flat slabs round a shallow pit of embers, one log burning down across it, a low wide flame. Quieter: an old fire people have sat at for a while."
+   "tag": "live",
+   "file": "v0.866-fires-live.gif",
+   "title": "IN GAME: the four fire pits where they live",
+   "note": "Your \"keep them all\". Top left the crossroads (A, stone ring), top right the chapel's cult camp (E, old mossy pit), bottom left the Wolfwood hunters' fire with its pot (D, river stones), bottom right Town 1's hearth (C, low pit). True light, 3x."
+  },
+  {
+   "version": "v0.866",
+   "date": "2026-12-20",
+   "lane": "animation",
+   "tag": "live",
+   "file": "v0.866-pot-tripod.gif",
+   "title": "IN GAME: the Wolfwood hunters' pot on three long sticks",
+   "note": "Your note: a leg stood in the fire. Now three longer sticks planted outside the stones (one behind), the pot hangs higher over the flame, the steam rises from it. True light, 4x."
   },
   {
    "version": "v0.838",

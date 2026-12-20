@@ -116,8 +116,8 @@ function drawCritters(){
 // Drawn after lighting, so they glow in the dark.
 const flame=(x,y,big)=>{const k=Math.floor(time*8)%3;lx.fillStyle='#e0611f';lx.fillRect(x-1,y-4-(k===1?1:0),3,4);if(big){lx.fillRect(x-2,y-2,5,2)}lx.fillStyle='#ffb347';lx.fillRect(x,y-3,1,2);if(k!==2){lx.fillStyle='#ffe9a8';lx.fillRect(x,y-2,1,1)}};
 // Each glowing thing on its own, so one somebody stands in front of can be drawn by itself (flmUncover, js/render.js).
-// OLD1 lantern pilot (draft): the take's glow pictures in its glass, 5 frames at 6 a second, mirrored for 'w'.
-function lamp2Flame(f){const L=lamp2Take();if(!L)return false;const F=L.flame,P=LANTERN2.pal,im=F[Math.floor(time*6+f.x*0.29)%F.length],h=im.length,w=im[0].length,x0=f.x-(w>>1),y0=f.y-h;
+// OLD1 lanterns: the look's glow pictures in its glass, 5 frames at 6 a second, mirrored for 'w'.
+function lamp2Flame(f){if(typeof LANTERN2==='undefined')return false;const L=lamp2Take(f.look);const F=L.flame,P=LANTERN2.pal,im=F[Math.floor(time*6+f.x*0.29)%F.length],h=im.length,w=im[0].length,x0=f.x-(w>>1),y0=f.y-h;
   for(let y=0;y<h;y++){const r=im[y];for(let x=0;x<w;x++){const c=r[f.lw?w-1-x:x];if(c!=='.'){lx.fillStyle=P[c];lx.fillRect(x0+x,y0+y,1,1)}}}return true}
 // OLD1 campfires: the look's flame pictures, 6 frames at 9 a second, bottom-middle on the fire (js/area.js cf2Take).
 function cf2Flame(f){if(typeof CAMPFIRE2==='undefined')return false;const CF=cf2Take(f.look);const F=CF.flame,P=CAMPFIRE2.pal,im=F[Math.floor(time*9+f.x*0.37)%F.length],h=im.length,w=im[0].length;
