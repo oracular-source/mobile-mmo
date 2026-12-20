@@ -25288,7 +25288,10 @@
   "tag": "draft",
   "file": "v0.848-chapel1-before.png",
   "title": "DRAFT: the Ruined Chapel from above, today",
-  "note": "The whole area at true game pixels and light (no monsters shown). The way in comes up from Wolfwood at the bottom, runs west along the strip under the chapel wall, then north up the west path to the wall gap, where your screenshot was."
+  "note": "The whole area at true game pixels and light (no monsters shown). The way in comes up from Wolfwood at the bottom, runs west along the strip under the chapel wall, then north up the west path to the wall gap, where your screenshot was.",
+  "answered": true,
+  "passed": true,
+  "reply": "Seen."
  },
  {
   "version": "v0.848",
@@ -25300,7 +25303,10 @@
   "note": "The three solid fir columns down the west path broken into clumps of 2-3, with dead oaks at the gaps' edges. The two firs right in front of the chapel gone, so its lit steeple shows from the way in. The empty strip under the wall is now the cult's woodcutter camp: campfire, cart, log stack, chopping block, saw log, stumps, bedrolls, three cultists at the fire. East of the road in, the pine mass thinned with dead oaks at its edge; a pair of cultists at the wayside shrine and a pair partway up the west path. Before: 3 packs on the way to the gate; after: 5.",
   "ask": [
    "40. Is this the right direction (clumps and dead oaks instead of a wall, the camp, more packs on the way)? My pick: yes, then I build it for real."
-  ]
+  ],
+  "answered": true,
+  "passed": true,
+  "reply": "Owner Dec 20 12:18: right direction, but not enough; shed more trees, more mobs along the way."
  },
  {
   "version": "v0.848",
@@ -25312,7 +25318,10 @@
   "note": "The west path by the wall gap, 2x. Dead oaks and gaps now, but most of the dark wall on the left is the closed wood drawn past the map's west edge, not trees on the map, so thinning the map's own trees only helps so much.",
   "ask": [
    "41. The wall on the left: (A) widen the chapel area 4-6 tiles west so the path has open woods beside it, with room for a pack; (B) let that one stretch of closed wood thin out into clumps and dead oaks too; (C) leave it. My pick: B. It fixes the look without moving any borders; A is the bigger change."
-  ]
+  ],
+  "answered": true,
+  "passed": true,
+  "reply": "Owner Dec 20 12:18: B."
  },
  {
   "version": "v0.848",
@@ -25325,6 +25334,52 @@
   "ask": [
    "42. The thick pines along the bottom are the rows the chapel shares with Wolfwood (a border, one for one). Thin them into clumps on both sides together, so the way up opens from the start? My pick: yes, matched on both maps.",
    "43. The chapel grounds (your \"not that fun\"): which to add? (a) a cult rite in progress at the ash circle you can break up, (b) a first-visit moment (the doors bang, smoke rolls out, the eye glimpsed), (c) a hidden chest somewhere new. My pick: (a), it gives the grounds a fight that tells a story."
+  ],
+  "answered": true,
+  "passed": true,
+  "reply": "Owner Dec 20 12:18: 42 yes (bottom left and right too many trees, covers the path); 43 (a), with the ashen one as the boss at the Ring of Ash."
+ },
+ {
+  "version": "v0.849",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "draft",
+  "file": "v0.849-chapel1-r2-after.png",
+  "title": "DRAFT round 2: the Ruined Chapel from above, on your notes",
+  "note": "Bottom left and bottom right shed: the solid pine rows along the Wolfwood border are clumps now (Wolfwood's side matched one for one), and the closed wood past the south edge thins out with dead oaks, so the path is clear from the border to the camp. The wall on the west path thinned the same way (your B). The camp stays. Brother Tallow left the top-left corner for the Ring of Ash.",
+  "ask": [
+   "44. Enough opened up now, or shed even more (I can take the closed wood thinner, or open the corners too)? My pick: this, then judge it walking in the game."
   ]
+ },
+ {
+  "version": "v0.849",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "draft",
+  "file": "v0.849-chapel1-r2-levels.png",
+  "title": "DRAFT round 2: every pack, coloured by level",
+  "note": "Green 10-11, yellow 12, orange 13, red 14. The way in is all green: a new low pair in the opened south-west, two lone wanderers south-east, the camp of three, the shrine pair, two pairs up the west path. Inside, the west side drops a level (11-12, plus a low pack where Tallow stood); orange through the middle; Tallow (13) leads the rite at the Ring of Ash with two chanters at the circle and a zealot guarding; red only at the top and far east. 8 packs on the way to the gate before, now 11.",
+  "ask": [
+   "45. Does the climb feel right: green on the way in and the west side, red only deep in the north and east? My pick: yes.",
+   "46. The rite: Tallow and the two chanters stand round the ash circle chanting (the chanters' own chant, his candle-crown glow) until you pull them, then fight. Build it like that? My pick: yes."
+  ]
+ },
+ {
+  "version": "v0.849",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "draft",
+  "file": "v0.849-chapel1-r2-west.png",
+  "title": "DRAFT round 2: your screenshot spot, today (top) and round 2 (bottom)",
+  "note": "The closed wood past the west edge is a third as thick now, with dead oaks in it, so the west path has woods beside it, not a wall. 2x."
+ },
+ {
+  "version": "v0.849",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "draft",
+  "file": "v0.849-chapel1-r2-camp.png",
+  "title": "DRAFT round 2: the way in by the camp, today (top) and round 2 (bottom)",
+  "note": "The pines that covered the path south of the camp are gone; you can see the road from the Wolfwood border to the fire. 2x."
  }
 ]

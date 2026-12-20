@@ -8,6 +8,9 @@
 MAPS.chapel = {
   // v0.177 seamless borders: near an edge the light fades toward the next area's
   blend: [['south','wood',12]],
+  // CHAPEL1 (owner Dec 20, 41 B): the closed wood past the west edge thins along the west path, dead oaks among the firs
+  // and past the south edge (left and right of the road in), where Wolfwood beyond is mostly open ground anyway (42)
+  edgeThin: [['west', 4, 30, 0.3, 0.3], ['south', -22, 25, 0.25, 0.3], ['south', 30, 69, 0.25, 0.3]],
   levels: [10, 14], // shown on the map when you tap a way in (js/minimap.js)
   name: 'Ruined Chapel', zone: [32, -24], tint: 'chapel', start: 'south', rules: '', wade: 1,
   enter: 'The firs open onto a low stone wall. Candles burn on it, and smoke hangs over the grass.',
@@ -45,17 +48,17 @@ MAPS.chapel = {
     'Fnnnnn:naFWqq++o+++aaqaaqaqaqqqaaaqaqaaaaqaaWOOF',
     'nntnvn:anFWaTaaqaaaqqqaaaaaaaaaaaaqaaaaqaaaaWOOO',
     'nnnnn::vnFWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWbbF',
-    'vFFFnn:naaatnvvvnnvfvnnfvnnfvnnfvFnnvnnnnnnbbbbF',
+    'vFFFnn:naaatnvvvnnvfvnnfvnnfvnnfvnnnvnnnnnnbbbbF',
     'nFFvvn:antaFvnnnnnnnfvnvftvnfvnnfvnnftnvnnvnnFFF',
-    'nFnfnv:fnnFannnvvnvnvnnnnnnvvnnnnnfaavFnaannvFFF',
-    'nnnFn::ffnvnvnnvffvnnvnvnnnnnnvnnvnnnfnnnnnnnFFF',
-    'FnFFnn:fnn:fnnn:nvnn:vnfn:nnnnnnnnn::vnntnnnnFFF',
-    'FnFnnn:::::::::::::::::::::::nnnnnnnnnfvnnnnnFFF',
-    'nvFnvnnffftnnnnnnnvffntnfnn::nnnnnnntnffnnnnnFFF',
-    'FFFvntnnnfvnnvftnvfnnfnfnnn::nnnnnnnnfnvnnFnFFFF',
-    'FFFFFFFFFFFFFFFFFFFnfnFnnvn::nnnnfFnFFFFFFFFFFFF',
-    'FFFFFFFFFFFFFnFFFFFFFFfnnFn::nnnFFFFFFnfnFFFFFFF',
-    'FFFFFFnFFFFFOnnFnnFOFFfFnnF::nnFFFFFFFFFnFnFFFFF',
+    'nnnfnv:fnnFannnvvnvnvnnnnnnvvnnnnnfaavvFaannvFFF',
+    'nnnnn::ffnvnvnnvffvnnvnvnnnnnnvnnvnnnfnnnnnnnFFF',
+    'Fnnnnn:fnn:fnnn:nvnn:vnfn:nnnnnnnnn::vnntnntnFFF',
+    'Fnnnnn:::::::::::::::::::::::nnnnnnnnnfvnnnnnnnv',
+    'nvntvnnffftnnnnnnnvffntnfnn::nnnnnnntnffnnnnnnFF',
+    'vnnvntnnntvnnvftnvfnnfnfnnn::nnnnnnnnftvnnvnnvFF',
+    'FFvnnvnnvnnvnnvnntnnfnnnnvn::nnnnfnnnnvnnFFnvtnF',
+    'FFnnvtnvnnvnnFFnvnnvFnfntvn::nntnFFnnvnfnnFvnnvF',
+    'FFFvnnnnnvnnOFFFnnvOFFfnnnn::nnnnvFnvtnvnnnntvFF',
   ],
   things: `
 # landmarks and props
@@ -117,7 +120,6 @@ bar 44 18 chapel_east_gate W
 # 8, CAMP_CALL), so a pull is one camp. The lost kills are paid back by AREA_XP chapel (js/data/mobs.js).
 # on the road in: lone wisps and the first camp, a pair (10)
 spawn ash_wisp 10 35 36
-spawn ash_wisp 10 20 36
 # CHAPEL1 draft: the cult's woodcutter camp in the clearing below the wall (fire, cart, logs, stumps), three at the fire (10)
 spawn cult_zealot 10 15 32
 spawn cult_ashcaller 10 18 30
@@ -127,18 +129,23 @@ spawn cult_zealot 10-11 31 32
 spawn cult_chanter 10-11 33 31
 spawn cult_zealot 11 3 24
 spawn cult_ashcaller 11 4 23
+# CHAPEL1 round 2: a low pair in the opened south-west, lone wanderers south-east (owner: steadily more to fight on the way)
+spawn cult_zealot 10 8 36
+spawn cult_chanter 10 10 37
+spawn cult_zealot 10-11 39 35
+spawn ash_wisp 11 43 30
 # up the west side, outside the wall, a pair (11)
 spawn cult_zealot 11 3 15
 spawn cult_chanter 11 2 14
 spawn ash_wisp 11 8 9
 spawn ash_wisp 12-13 12 1
 # inside the gap: the monks' plot, a pair (12)
-spawn cult_zealot 12 13 24
-spawn cult_ashcaller 12 15 24
+spawn cult_zealot 11 13 24
+spawn cult_ashcaller 11 15 24
 spawn ash_wisp 12 21 21
 # herb garden, the quiet corner, a pair (12-13)
-spawn cult_zealot 12-13 13 6
-spawn cult_chanter 12-13 15 6
+spawn cult_zealot 12 13 6
+spawn cult_chanter 12 15 6
 # courtyard by the well, up by the pond's end (13)
 spawn cult_zealot 13 20 14
 spawn cult_ashcaller 13 19 15
@@ -146,9 +153,11 @@ spawn cult_chanter 13 21 15
 spawn ash_wisp 13 31 26
 spawn ash_wisp 14 42 23
 # the ash circle: the cult's ritual (13-14)
-spawn cult_zealot 13-14 35 22
-spawn cult_ashcaller 13-14 36 20
-spawn cult_chanter 13-14 37 22
+# CHAPEL1 (owner Dec 20, 43): the rite at the Ring of Ash, Brother Tallow leading it with chanters round the circle
+rare ashen_acolyte 13 36 19
+spawn cult_chanter 13 33 21
+spawn cult_chanter 13 38 21
+spawn cult_zealot 13-14 36 23
 # cloister round the fallen bell, its east side (13-14)
 spawn cult_zealot 13-14 39 9
 spawn cult_ashcaller 13-14 40 8
@@ -158,7 +167,9 @@ spawn cult_zealot 14 27 6
 spawn cult_ashcaller 14 28 7
 spawn cult_chanter 14 26 7
 spawn ash_wisp 14 22 6
-rare ashen_acolyte 13 10
+# CHAPEL1: Brother Tallow moved to the Ring of Ash (owner: a boss here felt out of place); a low pack in his old spot
+spawn cult_zealot 11-12 13 11
+spawn cult_ashcaller 11-12 15 10
 # secret: under the fallen bell's lip
 chest 38 7
 # something alive in every screen

@@ -379,6 +379,7 @@ function* edgeWoodsGen(A){ // pauses after each row of edge trees
     {n:W,lo:0,hi:W,src:(i,k)=>nm(i,H-k),at:(i,k)=>[i,H-1+k],cv:wd.edgeBot,shp:(x,y)=>[x,wd.edgeBot.height-(y-H*T)]},
     {n:H,lo:-EDGE_DEPTH,hi:H+EDGE_DEPTH,src:(i,k)=>nm(k-1,i),at:(i,k)=>[-k,i],cv:wd.edgeLeft,shp:(x,y)=>[-x,y]},
     {n:H,lo:-EDGE_DEPTH,hi:H+EDGE_DEPTH,src:(i,k)=>nm(W-k,i),at:(i,k)=>[W-1+k,i],cv:wd.edgeRight,shp:(x,y)=>[wd.edgeRight.width-(x-W*T),y]}];
+  const THIN=(MAPS[A.id]&&MAPS[A.id].edgeThin)||[],thinOf=(si,i)=>THIN.find(t=>['north','south','west','east'].indexOf(t[0])===si&&i>=t[1]&&i<=t[2]);
   for(let si=0;si<SIDES.length;si++){const S=SIDES[si];
     // The kind of wood an edge has: whatever tree is most common in its first few rows.
     const kindNear=i=>{const c={};for(let j=1;j<=4;j++)for(let d=-4;d<=4;d++){const n=S.src(i+d,j);if(treeN[n])c[n]=(c[n]||0)+1}
@@ -390,15 +391,20 @@ function* edgeWoodsGen(A){ // pauses after each row of edge trees
       if(roads){
         if(roads.some(r=>Math.abs((i+0.5)*T-(r.a+r.b)/2-roadBend(r,(k-0.5)*T))<(r.b-r.a)/2+r.pad))continue;
         if(k>1&&ah(i,k,160+si*7)>(k===2?0.95:0.82))continue; // the first row has no gaps
+        const th=thinOf(si,i);if(th&&ah(i,k,171+si*7)>th[3])continue; // CHAPEL1: edgeThin opens this stretch (first row too)
         const [tx,ty]=S.at(i,k),out=k===1?Math.floor(ah(i>>2,k,165+si*7)*8+ah(i,k,166+si*7)*4):0,al=Math.floor(ah(i,k,168+si*7)*7)-3, // uneven, so the tree line isn't ruled
           dx=k===1?0:Math.floor(ah(i,k,174+si*7)*11)-5,
-          bx=tx*T+(si===2?-out+dx:si===3?out+dx:al+(k>1?al:0)),by=ty*T+(si===0?-out+dx:si===1?out+dx:al+(k>1?al:0)),im=pickTree(A,kindMix(i,k),tx,ty);
+          bx=tx*T+(si===2?-out+dx:si===3?out+dx:al+(k>1?al:0)),by=ty*T+(si===0?-out+dx:si===1?out+dx:al+(k>1?al:0)),im=pickTree(A,th&&ah(i,k,169+si*7)<th[4]?'dead_tree':kindMix(i,k),tx,ty);
         if(ty>=0&&ty<H||si<2){const [sx,sy]=S.shp(bx+8+im.shx,by+14);sh(S.cv,sx,sy,im.sh)}
         A.trees.push(treeAt(im,bx,by,by+13));yield;continue}
       const src=S.src(i,k);let n=null;
-      if(treeN[src])n=ah(i,k,160+si*7)<0.9?src:null; // the edge's own trees carry on (one in ten left out, so it isn't a mirror)
-      else if(k>=2&&open(src)&&[-1,0,1].every(d=>open(S.src(i+d,k))&&open(S.src(i+d,1)))&&ah(i,k,162+si*7)<Math.min(0.85,0.12+0.1*k))n=kindNear(i); // gaps close up further out, a few clearings stay
+      // CHAPEL1 (owner, Dec 20): a map's edgeThin [[side, from, to, keep, dead]] thins its closed wood along one stretch (keep =
+      // share of the trees left) and turns a share of what's left into dead oaks, so a path beside the edge isn't a solid wall.
+      const th=thinOf(si,i),keep=th?th[3]:1;
+      if(treeN[src])n=ah(i,k,160+si*7)<0.9*keep?src:null; // the edge's own trees carry on (one in ten left out, so it isn't a mirror)
+      else if(k>=2&&open(src)&&[-1,0,1].every(d=>open(S.src(i+d,k))&&open(S.src(i+d,1)))&&ah(i,k,162+si*7)<Math.min(0.85,0.12+0.1*k)*keep)n=kindNear(i); // gaps close up further out, a few clearings stay
       if(!n)continue;if(n==='tree'&&ah(i,k,164+si*7)<0.05)n='dead_tree'; // now and then a dead snag
+      if(th&&n!=='dead_tree'&&ah(i,k,169+si*7)<th[4])n='dead_tree';
       const [tx,ty]=S.at(i,k),bx=tx*T,by=ty*T,im=pickTree(A,n,tx,ty);
       if(ty>=0&&ty<H||si<2){const [sx,sy]=S.shp(bx+8+im.shx,by+14);sh(S.cv,sx,sy,im.sh)} // corner shadows fall outside the strips
       A.trees.push(treeAt(im,bx,by,by+13));HB_CUR=null;yield}}}
