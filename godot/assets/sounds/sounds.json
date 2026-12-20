@@ -1,0 +1,2286 @@
+{
+ "made_by": "tools/godot_record_sounds.py",
+ "sample_rate": 44100,
+ "format": "wav 16-bit mono (left channel of the game mix)",
+ "settings": "game defaults: sliders 70, Master 70 (boost 2.4), compressor + limiter baked",
+ "game": {
+  "mob_sfx": {
+   "rat": {
+    "fam": "rat"
+   },
+   "trat": {
+    "fam": "rat",
+    "p": 0.95
+   },
+   "crat": {
+    "fam": "rat",
+    "p": 0.93
+   },
+   "brat": {
+    "fam": "rat",
+    "p": 0.8
+   },
+   "palerat": {
+    "fam": "rat",
+    "p": 1.12
+   },
+   "gnaw": {
+    "fam": "rat",
+    "p": 0.6,
+    "v": 1.3
+   },
+   "wolf": {
+    "fam": "wolf"
+   },
+   "oldscar": {
+    "fam": "wolf",
+    "p": 0.9,
+    "v": 1.1
+   },
+   "greyfang": {
+    "fam": "wolf",
+    "p": 0.82,
+    "v": 1.25
+   },
+   "cskel": {
+    "fam": "skel"
+   },
+   "beetle": {
+    "fam": "beetle"
+   },
+   "ironshell": {
+    "fam": "beetle",
+    "p": 0.75,
+    "v": 1.25
+   },
+   "boar": {
+    "fam": "boar"
+   },
+   "dead": {
+    "fam": "dead"
+   },
+   "bride": {
+    "fam": "bride",
+    "v": 1.1
+   },
+   "zealot": {
+    "fam": "cult"
+   },
+   "ashcaller": {
+    "fam": "cult",
+    "p": 1.07
+   },
+   "chanter": {
+    "fam": "cult",
+    "p": 1.15
+   },
+   "summoner": {
+    "fam": "cult",
+    "p": 0.93
+   },
+   "mender": {
+    "fam": "cult",
+    "p": 1.23
+   },
+   "deacon": {
+    "fam": "cult",
+    "p": 0.86
+   },
+   "acolyte": {
+    "fam": "cult",
+    "p": 0.8,
+    "v": 1.15
+   },
+   "prior": {
+    "fam": "cult",
+    "p": 0.68,
+    "v": 1.25
+   },
+   "bellringer": {
+    "fam": "cult",
+    "p": 0.62,
+    "v": 1.25
+   },
+   "malrec": {
+    "fam": "cult",
+    "p": 0.74,
+    "v": 1.3
+   },
+   "boss1": {
+    "fam": "king"
+   },
+   "wisp": {
+    "fam": "wisp"
+   },
+   "gwisp": {
+    "fam": "wisp",
+    "p": 0.8,
+    "v": 1.2
+   },
+   "cwisp": {
+    "fam": "wisp",
+    "p": 1.2,
+    "v": 0.8
+   }
+  },
+  "amb_reach": {
+   "whisper": {
+    "range": 3,
+    "ref": 0.5,
+    "roll": 2
+   },
+   "close": {
+    "range": 5,
+    "ref": 0.75,
+    "roll": 1.2
+   },
+   "near": {
+    "range": 9,
+    "ref": 1,
+    "roll": 1
+   },
+   "far": {
+    "range": 16,
+    "ref": 1.5,
+    "roll": 0.6
+   },
+   "distant": {
+    "range": 45,
+    "ref": 4,
+    "roll": 0.9
+   }
+  },
+  "amb_dist": {
+   "ref": 1.5,
+   "roll": 0.6,
+   "lpNear": 14000,
+   "lpFar": 1600,
+   "pan": 0.8,
+   "edge": 2,
+   "voices": 14,
+   "wallVol": 0.5,
+   "wallLp": 900
+  },
+  "amb_far": {
+   "vol": 0.4,
+   "lp": 1100,
+   "rev": 0.25
+  },
+  "hurt_under": 0.55,
+  "mob_cry": 0.8,
+  "others": {
+   "vol": 0.25,
+   "lp": 900,
+   "range": 160
+  },
+  "limit": 14,
+  "loot": {
+   "wait": 0.35,
+   "beat": 0.08,
+   "cd": 1.5
+  }
+ },
+ "sounds": [
+  {
+   "name": "hit_blade",
+   "what": "Warrior hit with a sword or axe (Strike, Shield Bash, Cleave, Hamstring)",
+   "kind": "sfx",
+   "recipe": "SOUNDS.hit_blade",
+   "variants": 4,
+   "files": [
+    "hit_blade_1.wav",
+    "hit_blade_2.wav",
+    "hit_blade_3.wav",
+    "hit_blade_4.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -1.59,
+     "rms50_db": -18.1,
+     "pitch": 0.9625,
+     "len_s": 0.183
+    },
+    {
+     "peak_db": -1.82,
+     "rms50_db": -17.7,
+     "pitch": 0.9875,
+     "len_s": 0.183
+    },
+    {
+     "peak_db": -2.47,
+     "rms50_db": -18.5,
+     "pitch": 1.0125,
+     "len_s": 0.182
+    },
+    {
+     "peak_db": -2.01,
+     "rms50_db": -17.35,
+     "pitch": 1.0375,
+     "len_s": 0.183
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 1.17,
+   "baked_level": 0.819,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 1.17,
+     "jit": 0.05,
+     "max": 3,
+     "gap": 0.04,
+     "rev": 0.05
+    },
+    "slider": "sfxVol"
+   }
+  },
+  {
+   "name": "crit_blade",
+   "what": "Warrior critical hit with a blade",
+   "kind": "sfx",
+   "recipe": "SOUNDS.crit_blade",
+   "variants": 4,
+   "files": [
+    "crit_blade_1.wav",
+    "crit_blade_2.wav",
+    "crit_blade_3.wav",
+    "crit_blade_4.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -0.51,
+     "rms50_db": -13.43,
+     "pitch": 0.9775,
+     "len_s": 0.219
+    },
+    {
+     "peak_db": -0.49,
+     "rms50_db": -14.39,
+     "pitch": 0.9925,
+     "len_s": 0.221
+    },
+    {
+     "peak_db": -0.44,
+     "rms50_db": -14.96,
+     "pitch": 1.0075,
+     "len_s": 0.222
+    },
+    {
+     "peak_db": -1.49,
+     "rms50_db": -13.88,
+     "pitch": 1.0225,
+     "len_s": 0.22
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.871,
+   "baked_level": 0.6097,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.871,
+     "jit": 0.03,
+     "max": 2,
+     "gap": 0.05,
+     "rev": 0.06
+    },
+    "slider": "sfxVol"
+   }
+  },
+  {
+   "name": "hit_blunt",
+   "what": "Warrior hit with a mace or staff",
+   "kind": "sfx",
+   "recipe": "SOUNDS.hit_blunt",
+   "variants": 4,
+   "files": [
+    "hit_blunt_1.wav",
+    "hit_blunt_2.wav",
+    "hit_blunt_3.wav",
+    "hit_blunt_4.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -0.42,
+     "rms50_db": -16.65,
+     "pitch": 0.9625,
+     "len_s": 0.142
+    },
+    {
+     "peak_db": -2.41,
+     "rms50_db": -16.38,
+     "pitch": 0.9875,
+     "len_s": 0.149
+    },
+    {
+     "peak_db": 0.28,
+     "rms50_db": -17.95,
+     "pitch": 1.0125,
+     "len_s": 0.158
+    },
+    {
+     "peak_db": -1.16,
+     "rms50_db": -16.5,
+     "pitch": 1.0375,
+     "len_s": 0.156
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 1.63,
+   "baked_level": 1.141,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 1.63,
+     "jit": 0.05,
+     "max": 3,
+     "gap": 0.04,
+     "rev": 0.05
+    },
+    "slider": "sfxVol"
+   }
+  },
+  {
+   "name": "crit_blunt",
+   "what": "Warrior critical hit with a mace or staff",
+   "kind": "sfx",
+   "recipe": "SOUNDS.crit_blunt",
+   "variants": 4,
+   "files": [
+    "crit_blunt_1.wav",
+    "crit_blunt_2.wav",
+    "crit_blunt_3.wav",
+    "crit_blunt_4.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": 0.41,
+     "rms50_db": -16.02,
+     "pitch": 0.9775,
+     "len_s": 0.179
+    },
+    {
+     "peak_db": -0.06,
+     "rms50_db": -14.9,
+     "pitch": 0.9925,
+     "len_s": 0.177
+    },
+    {
+     "peak_db": -0.45,
+     "rms50_db": -13.97,
+     "pitch": 1.0075,
+     "len_s": 0.188
+    },
+    {
+     "peak_db": 0.01,
+     "rms50_db": -14.45,
+     "pitch": 1.0225,
+     "len_s": 0.176
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 1.54,
+   "baked_level": 1.078,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 1.54,
+     "jit": 0.03,
+     "max": 2,
+     "gap": 0.05,
+     "rev": 0.06
+    },
+    "slider": "sfxVol"
+   }
+  },
+  {
+   "name": "hit_fist",
+   "what": "Throw Stone landing (counts as a fist hit)",
+   "kind": "sfx",
+   "recipe": "SOUNDS.hit_fist",
+   "variants": 4,
+   "files": [
+    "hit_fist_1.wav",
+    "hit_fist_2.wav",
+    "hit_fist_3.wav",
+    "hit_fist_4.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -0.11,
+     "rms50_db": -21.04,
+     "pitch": 0.955,
+     "len_s": 0.117
+    },
+    {
+     "peak_db": -0.41,
+     "rms50_db": -18.23,
+     "pitch": 0.985,
+     "len_s": 0.117
+    },
+    {
+     "peak_db": 0.48,
+     "rms50_db": -21.9,
+     "pitch": 1.015,
+     "len_s": 0.125
+    },
+    {
+     "peak_db": 0.22,
+     "rms50_db": -21.29,
+     "pitch": 1.045,
+     "len_s": 0.129
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 2.48,
+   "baked_level": 1.736,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 2.48,
+     "jit": 0.06,
+     "max": 3,
+     "gap": 0.04,
+     "rev": 0.03
+    },
+    "slider": "sfxVol"
+   }
+  },
+  {
+   "name": "crit_fist",
+   "what": "Throw Stone critical",
+   "kind": "sfx",
+   "recipe": "SOUNDS.crit_fist",
+   "variants": 4,
+   "files": [
+    "crit_fist_1.wav",
+    "crit_fist_2.wav",
+    "crit_fist_3.wav",
+    "crit_fist_4.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": 0.5,
+     "rms50_db": -17.68,
+     "pitch": 0.97,
+     "len_s": 0.155
+    },
+    {
+     "peak_db": 0.46,
+     "rms50_db": -17.66,
+     "pitch": 0.99,
+     "len_s": 0.161
+    },
+    {
+     "peak_db": -0.18,
+     "rms50_db": -16.0,
+     "pitch": 1.01,
+     "len_s": 0.161
+    },
+    {
+     "peak_db": -0.14,
+     "rms50_db": -17.86,
+     "pitch": 1.03,
+     "len_s": 0.153
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 2.51,
+   "baked_level": 1.757,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 2.51,
+     "jit": 0.04,
+     "max": 2,
+     "gap": 0.05,
+     "rev": 0.04
+    },
+    "slider": "sfxVol"
+   }
+  },
+  {
+   "name": "hurt",
+   "what": "something hits you: the muffled thud (alone, or under a monster attack at 0.55)",
+   "kind": "mob",
+   "recipe": "SOUNDS.hurt",
+   "variants": 4,
+   "files": [
+    "hurt_1.wav",
+    "hurt_2.wav",
+    "hurt_3.wav",
+    "hurt_4.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -5.65,
+     "rms50_db": -17.56,
+     "pitch": 0.955,
+     "len_s": 0.166
+    },
+    {
+     "peak_db": -4.41,
+     "rms50_db": -17.17,
+     "pitch": 0.985,
+     "len_s": 0.166
+    },
+    {
+     "peak_db": -4.23,
+     "rms50_db": -17.41,
+     "pitch": 1.015,
+     "len_s": 0.192
+    },
+    {
+     "peak_db": -6.68,
+     "rms50_db": -17.21,
+     "pitch": 1.045,
+     "len_s": 0.168
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.594,
+   "baked_level": 0.4158,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.594,
+     "jit": 0.06,
+     "max": 2,
+     "gap": 0.08,
+     "rev": 0.05
+    },
+    "slider": "mobVol"
+   }
+  },
+  {
+   "name": "level_up",
+   "what": "level up: three music-box notes over a low bell",
+   "kind": "sfx",
+   "recipe": "SOUNDS.level_up",
+   "variants": 1,
+   "files": [
+    "level_up_1.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -9.01,
+     "rms50_db": -16.19,
+     "pitch": 1.0,
+     "len_s": 1.496
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "none: one fixed take",
+   "base_volume": 0.22,
+   "baked_level": 0.154,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.22,
+     "rev": 0.14
+    },
+    "slider": "sfxVol"
+   }
+  },
+  {
+   "name": "notice_rat",
+   "what": "a rat spots you (eek-eek)",
+   "kind": "mob",
+   "recipe": "SOUNDS.notice_rat",
+   "variants": 4,
+   "files": [
+    "notice_rat_1.wav",
+    "notice_rat_2.wav",
+    "notice_rat_3.wav",
+    "notice_rat_4.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -9.98,
+     "rms50_db": -24.02,
+     "pitch": 0.955,
+     "len_s": 0.323
+    },
+    {
+     "peak_db": -9.95,
+     "rms50_db": -24.04,
+     "pitch": 0.985,
+     "len_s": 0.323
+    },
+    {
+     "peak_db": -9.87,
+     "rms50_db": -24.03,
+     "pitch": 1.015,
+     "len_s": 0.323
+    },
+    {
+     "peak_db": -10.07,
+     "rms50_db": -24.07,
+     "pitch": 1.045,
+     "len_s": 0.323
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.376,
+   "baked_level": 0.2106,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.376,
+     "jit": 0.06,
+     "max": 2,
+     "gap": 0.3,
+     "rev": 0.04
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    }
+   }
+  },
+  {
+   "name": "attack_rat",
+   "what": "a rat bites you",
+   "kind": "mob",
+   "recipe": "SOUNDS.attack_rat",
+   "variants": 4,
+   "files": [
+    "attack_rat_1.wav",
+    "attack_rat_2.wav",
+    "attack_rat_3.wav",
+    "attack_rat_4.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -9.3,
+     "rms50_db": -24.26,
+     "pitch": 0.94,
+     "len_s": 0.108
+    },
+    {
+     "peak_db": -9.26,
+     "rms50_db": -24.39,
+     "pitch": 0.98,
+     "len_s": 0.108
+    },
+    {
+     "peak_db": -9.29,
+     "rms50_db": -24.46,
+     "pitch": 1.02,
+     "len_s": 0.114
+    },
+    {
+     "peak_db": -9.47,
+     "rms50_db": -24.39,
+     "pitch": 1.06,
+     "len_s": 0.108
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.484,
+   "baked_level": 0.3388,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.484,
+     "jit": 0.08,
+     "max": 2,
+     "gap": 0.08,
+     "rev": 0.03
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    }
+   }
+  },
+  {
+   "name": "die_rat",
+   "what": "a rat dies",
+   "kind": "mob",
+   "recipe": "SOUNDS.die_rat",
+   "variants": 4,
+   "files": [
+    "die_rat_1.wav",
+    "die_rat_2.wav",
+    "die_rat_3.wav",
+    "die_rat_4.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -13.93,
+     "rms50_db": -22.49,
+     "pitch": 0.955,
+     "len_s": 0.302
+    },
+    {
+     "peak_db": -13.81,
+     "rms50_db": -22.46,
+     "pitch": 0.985,
+     "len_s": 0.302
+    },
+    {
+     "peak_db": -13.86,
+     "rms50_db": -22.44,
+     "pitch": 1.015,
+     "len_s": 0.302
+    },
+    {
+     "peak_db": -14.11,
+     "rms50_db": -22.44,
+     "pitch": 1.045,
+     "len_s": 0.302
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.257,
+   "baked_level": 0.1439,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.257,
+     "jit": 0.06,
+     "max": 2,
+     "gap": 0.1,
+     "rev": 0.05
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    }
+   }
+  },
+  {
+   "name": "notice_beetle",
+   "what": "a beetle spots you",
+   "kind": "mob",
+   "recipe": "SOUNDS.notice_beetle",
+   "variants": 4,
+   "files": [
+    "notice_beetle_1.wav",
+    "notice_beetle_2.wav",
+    "notice_beetle_3.wav",
+    "notice_beetle_4.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -7.71,
+     "rms50_db": -22.26,
+     "pitch": 0.9625,
+     "len_s": 0.333
+    },
+    {
+     "peak_db": -6.76,
+     "rms50_db": -20.95,
+     "pitch": 0.9875,
+     "len_s": 0.318
+    },
+    {
+     "peak_db": -5.78,
+     "rms50_db": -22.06,
+     "pitch": 1.0125,
+     "len_s": 0.32
+    },
+    {
+     "peak_db": -4.13,
+     "rms50_db": -21.21,
+     "pitch": 1.0375,
+     "len_s": 0.344
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 2.291,
+   "baked_level": 1.283,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 2.291,
+     "jit": 0.05,
+     "max": 2,
+     "gap": 0.3,
+     "rev": 0.04
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    }
+   }
+  },
+  {
+   "name": "attack_beetle",
+   "what": "a beetle bites you",
+   "kind": "mob",
+   "recipe": "SOUNDS.attack_beetle",
+   "variants": 4,
+   "files": [
+    "attack_beetle_1.wav",
+    "attack_beetle_2.wav",
+    "attack_beetle_3.wav",
+    "attack_beetle_4.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -3.05,
+     "rms50_db": -24.73,
+     "pitch": 0.955,
+     "len_s": 0.138
+    },
+    {
+     "peak_db": -2.97,
+     "rms50_db": -24.75,
+     "pitch": 0.985,
+     "len_s": 0.138
+    },
+    {
+     "peak_db": -2.98,
+     "rms50_db": -24.78,
+     "pitch": 1.015,
+     "len_s": 0.159
+    },
+    {
+     "peak_db": -2.94,
+     "rms50_db": -24.84,
+     "pitch": 1.045,
+     "len_s": 0.148
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 1.108,
+   "baked_level": 0.7756,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 1.108,
+     "jit": 0.06,
+     "max": 2,
+     "gap": 0.08,
+     "rev": 0.03
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    }
+   }
+  },
+  {
+   "name": "die_beetle",
+   "what": "a beetle dies",
+   "kind": "mob",
+   "recipe": "SOUNDS.die_beetle",
+   "variants": 4,
+   "files": [
+    "die_beetle_1.wav",
+    "die_beetle_2.wav",
+    "die_beetle_3.wav",
+    "die_beetle_4.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -4.97,
+     "rms50_db": -22.53,
+     "pitch": 0.9625,
+     "len_s": 0.422
+    },
+    {
+     "peak_db": -7.67,
+     "rms50_db": -23.77,
+     "pitch": 0.9875,
+     "len_s": 0.426
+    },
+    {
+     "peak_db": -7.65,
+     "rms50_db": -23.59,
+     "pitch": 1.0125,
+     "len_s": 0.424
+    },
+    {
+     "peak_db": -7.36,
+     "rms50_db": -24.27,
+     "pitch": 1.0375,
+     "len_s": 0.425
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 1.679,
+   "baked_level": 0.9402,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 1.679,
+     "jit": 0.05,
+     "max": 2,
+     "gap": 0.1,
+     "rev": 0.05
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    }
+   }
+  },
+  {
+   "name": "chime_blue",
+   "what": "blue (rare) drop: a small silver bell struck twice",
+   "kind": "sfx",
+   "recipe": "SOUNDS.chime_blue",
+   "variants": 4,
+   "files": [
+    "chime_blue_1.wav",
+    "chime_blue_2.wav",
+    "chime_blue_3.wav",
+    "chime_blue_4.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -7.34,
+     "rms50_db": -19.96,
+     "pitch": 0.9925,
+     "len_s": 1.066
+    },
+    {
+     "peak_db": -8.08,
+     "rms50_db": -20.12,
+     "pitch": 0.9975,
+     "len_s": 1.066
+    },
+    {
+     "peak_db": -9.15,
+     "rms50_db": -20.09,
+     "pitch": 1.0025,
+     "len_s": 1.066
+    },
+    {
+     "peak_db": -8.33,
+     "rms50_db": -20.0,
+     "pitch": 1.0075,
+     "len_s": 1.066
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.59,
+   "baked_level": 0.413,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.59,
+     "jit": 0.01,
+     "max": 1,
+     "gap": 0.3,
+     "rev": 0.1
+    },
+    "slider": "sfxVol"
+   }
+  },
+  {
+   "name": "chime_pink",
+   "what": "pink (named) drop: a church bell",
+   "kind": "sfx",
+   "recipe": "SOUNDS.chime_pink",
+   "variants": 4,
+   "files": [
+    "chime_pink_1.wav",
+    "chime_pink_2.wav",
+    "chime_pink_3.wav",
+    "chime_pink_4.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -9.66,
+     "rms50_db": -19.03,
+     "pitch": 0.9925,
+     "len_s": 1.956
+    },
+    {
+     "peak_db": -9.46,
+     "rms50_db": -19.22,
+     "pitch": 0.9975,
+     "len_s": 1.953
+    },
+    {
+     "peak_db": -9.49,
+     "rms50_db": -19.03,
+     "pitch": 1.0025,
+     "len_s": 1.955
+    },
+    {
+     "peak_db": -9.38,
+     "rms50_db": -19.04,
+     "pitch": 1.0075,
+     "len_s": 1.955
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.62,
+   "baked_level": 0.434,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.62,
+     "jit": 0.01,
+     "max": 1,
+     "gap": 0.5,
+     "rev": 0.18
+    },
+    "slider": "sfxVol"
+   }
+  },
+  {
+   "name": "loot_key",
+   "what": "a summon key drops",
+   "kind": "sfx",
+   "recipe": "SOUNDS.loot_key",
+   "variants": 4,
+   "files": [
+    "loot_key_1.wav",
+    "loot_key_2.wav",
+    "loot_key_3.wav",
+    "loot_key_4.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -3.37,
+     "rms50_db": -17.12,
+     "pitch": 0.97,
+     "len_s": 0.356
+    },
+    {
+     "peak_db": -3.47,
+     "rms50_db": -17.12,
+     "pitch": 0.99,
+     "len_s": 0.356
+    },
+    {
+     "peak_db": -3.25,
+     "rms50_db": -16.99,
+     "pitch": 1.01,
+     "len_s": 0.356
+    },
+    {
+     "peak_db": -3.08,
+     "rms50_db": -16.82,
+     "pitch": 1.03,
+     "len_s": 0.356
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 1.27,
+   "baked_level": 0.889,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 1.27,
+     "jit": 0.04,
+     "max": 2,
+     "gap": 0.08,
+     "rev": 0.06
+    },
+    "slider": "sfxVol"
+   }
+  },
+  {
+   "name": "loot_orb",
+   "what": "an enchant orb drops",
+   "kind": "sfx",
+   "recipe": "SOUNDS.loot_orb",
+   "variants": 4,
+   "files": [
+    "loot_orb_1.wav",
+    "loot_orb_2.wav",
+    "loot_orb_3.wav",
+    "loot_orb_4.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -7.08,
+     "rms50_db": -21.12,
+     "pitch": 0.985,
+     "len_s": 1.096
+    },
+    {
+     "peak_db": -7.37,
+     "rms50_db": -20.52,
+     "pitch": 0.995,
+     "len_s": 1.096
+    },
+    {
+     "peak_db": -7.68,
+     "rms50_db": -21.02,
+     "pitch": 1.005,
+     "len_s": 1.096
+    },
+    {
+     "peak_db": -7.05,
+     "rms50_db": -20.98,
+     "pitch": 1.015,
+     "len_s": 1.096
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.52,
+   "baked_level": 0.364,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.52,
+     "jit": 0.02,
+     "max": 1,
+     "gap": 0.3,
+     "rev": 0.15
+    },
+    "slider": "sfxVol"
+   }
+  },
+  {
+   "name": "loot_dust",
+   "what": "the Wizard's Orb breaks an item into dust",
+   "kind": "sfx",
+   "recipe": "SOUNDS.loot_dust",
+   "variants": 4,
+   "files": [
+    "loot_dust_1.wav",
+    "loot_dust_2.wav",
+    "loot_dust_3.wav",
+    "loot_dust_4.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -4.42,
+     "rms50_db": -20.91,
+     "pitch": 0.9625,
+     "len_s": 0.316
+    },
+    {
+     "peak_db": -5.84,
+     "rms50_db": -21.81,
+     "pitch": 0.9875,
+     "len_s": 0.316
+    },
+    {
+     "peak_db": -3.7,
+     "rms50_db": -20.63,
+     "pitch": 1.0125,
+     "len_s": 0.316
+    },
+    {
+     "peak_db": -4.42,
+     "rms50_db": -21.07,
+     "pitch": 1.0375,
+     "len_s": 0.316
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 1.7,
+   "baked_level": 1.19,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 1.7,
+     "jit": 0.05,
+     "max": 1,
+     "gap": 0.1,
+     "rev": 0.06
+    },
+    "slider": "sfxVol"
+   }
+  },
+  {
+   "name": "coins",
+   "what": "buy or sell at a shop (cha-ching)",
+   "kind": "sfx",
+   "recipe": "SOUNDS.coins",
+   "variants": 4,
+   "files": [
+    "coins_1.wav",
+    "coins_2.wav",
+    "coins_3.wav",
+    "coins_4.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -4.63,
+     "rms50_db": -19.22,
+     "pitch": 0.97,
+     "len_s": 0.916
+    },
+    {
+     "peak_db": -5.07,
+     "rms50_db": -19.93,
+     "pitch": 0.99,
+     "len_s": 0.915
+    },
+    {
+     "peak_db": -4.81,
+     "rms50_db": -20.26,
+     "pitch": 1.01,
+     "len_s": 0.9
+    },
+    {
+     "peak_db": -4.52,
+     "rms50_db": -20.03,
+     "pitch": 1.03,
+     "len_s": 0.916
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 1,
+   "baked_level": 0.7,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 1,
+     "jit": 0.04,
+     "max": 1,
+     "gap": 0.15,
+     "rev": 0.06
+    },
+    "slider": "sfxVol"
+   }
+  },
+  {
+   "name": "nope",
+   "what": "can't do that (not ready, no mana, bags full): wooden tok-tok",
+   "kind": "sfx",
+   "recipe": "SOUNDS.nope",
+   "variants": 4,
+   "files": [
+    "nope_1.wav",
+    "nope_2.wav",
+    "nope_3.wav",
+    "nope_4.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": 0.42,
+     "rms50_db": -18.7,
+     "pitch": 1.0,
+     "len_s": 0.226
+    },
+    {
+     "peak_db": -1.75,
+     "rms50_db": -18.91,
+     "pitch": 1.0,
+     "len_s": 0.208
+    },
+    {
+     "peak_db": -0.15,
+     "rms50_db": -19.22,
+     "pitch": 1.0,
+     "len_s": 0.21
+    },
+    {
+     "peak_db": -4.16,
+     "rms50_db": -22.05,
+     "pitch": 1.0,
+     "len_s": 0.184
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 3.7,
+   "baked_level": 2.59,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 3.7,
+     "jit": 0,
+     "max": 1,
+     "gap": 0.1,
+     "cd": 1.5,
+     "rev": 0.05
+    },
+    "slider": "sfxVol"
+   }
+  },
+  {
+   "name": "amb_chirp",
+   "what": "crossroads songbird in the trees (spot)",
+   "kind": "amb",
+   "recipe": "AMB_SOUNDS.amb_chirp",
+   "variants": 4,
+   "files": [
+    "amb_chirp_1.wav",
+    "amb_chirp_2.wav",
+    "amb_chirp_3.wav",
+    "amb_chirp_4.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -22.51,
+     "rms50_db": -35.08,
+     "pitch": 0.9313,
+     "len_s": 0.243
+    },
+    {
+     "peak_db": -22.44,
+     "rms50_db": -35.09,
+     "pitch": 0.9938,
+     "len_s": 0.241
+    },
+    {
+     "peak_db": -22.46,
+     "rms50_db": -35.08,
+     "pitch": 1.0562,
+     "len_s": 0.241
+    },
+    {
+     "peak_db": -22.56,
+     "rms50_db": -35.08,
+     "pitch": 1.1187,
+     "len_s": 0.241
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "pitch roll at the call",
+   "base_volume": 0.1,
+   "baked_level": 0.07,
+   "play": {
+    "vol_wobble": 0,
+    "limits": {
+     "vol": 0.1,
+     "rev": 0.08
+    },
+    "reach": {
+     "range": 9,
+     "ref": 1,
+     "roll": 1
+    },
+    "tier": "near",
+    "vol_roll": [
+     0.6,
+     1
+    ],
+    "spot": {
+     "every": [
+      6,
+      14
+     ],
+     "pitch": [
+      0.9,
+      1.15
+     ],
+     "vol": [
+      0.6,
+      1
+     ],
+     "burst": [
+      1,
+      3
+     ],
+     "burstGap": [
+      0.25,
+      0.6
+     ],
+     "at": "tile:T"
+    }
+   }
+  },
+  {
+   "name": "amb_tw_crackle",
+   "what": "campfire crackle (spot)",
+   "kind": "amb",
+   "recipe": "AMB_SOUNDS.amb_tw_crackle",
+   "variants": 4,
+   "files": [
+    "amb_tw_crackle_1.wav",
+    "amb_tw_crackle_2.wav",
+    "amb_tw_crackle_3.wav",
+    "amb_tw_crackle_4.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -8.69,
+     "rms50_db": -32.39,
+     "pitch": 0.9313,
+     "len_s": 1.637
+    },
+    {
+     "peak_db": -8.06,
+     "rms50_db": -32.67,
+     "pitch": 0.9938,
+     "len_s": 1.683
+    },
+    {
+     "peak_db": -9.21,
+     "rms50_db": -32.62,
+     "pitch": 1.0562,
+     "len_s": 1.676
+    },
+    {
+     "peak_db": -8.72,
+     "rms50_db": -31.5,
+     "pitch": 1.1187,
+     "len_s": 1.647
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.6,
+   "baked_level": 0.42,
+   "play": {
+    "vol_wobble": 0,
+    "limits": {
+     "vol": 0.6,
+     "rev": 0.04
+    },
+    "reach": {
+     "range": 5,
+     "ref": 0.75,
+     "roll": 1.2
+    },
+    "tier": "close",
+    "vol_roll": [
+     0.35,
+     0.9
+    ],
+    "spot": {
+     "every": [
+      0.35,
+      1
+     ],
+     "pitch": [
+      0.9,
+      1.15
+     ],
+     "vol": [
+      0.35,
+      0.9
+     ],
+     "burst": null,
+     "burstGap": null,
+     "at": "obj:campfire"
+    }
+   }
+  },
+  {
+   "name": "brook_d",
+   "what": "the creek rolling, heard only at the bank (spot, plays in pairs)",
+   "kind": "amb",
+   "recipe": "AMB_SOUNDS.brook_d",
+   "variants": 4,
+   "files": [
+    "brook_d_1.wav",
+    "brook_d_2.wav",
+    "brook_d_3.wav",
+    "brook_d_4.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -27.89,
+     "rms50_db": -39.6,
+     "pitch": 0.8875,
+     "len_s": 1.168
+    },
+    {
+     "peak_db": -26.88,
+     "rms50_db": -38.99,
+     "pitch": 0.9625,
+     "len_s": 1.168
+    },
+    {
+     "peak_db": -28.18,
+     "rms50_db": -39.57,
+     "pitch": 1.0375,
+     "len_s": 1.177
+    },
+    {
+     "peak_db": -27.71,
+     "rms50_db": -39.13,
+     "pitch": 1.1125,
+     "len_s": 1.168
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "pitch roll at the call",
+   "base_volume": 0.046,
+   "baked_level": 0.0322,
+   "play": {
+    "vol_wobble": 0,
+    "limits": {
+     "vol": 0.046,
+     "rev": 0.1
+    },
+    "reach": {
+     "range": 3,
+     "ref": 0.5,
+     "roll": 2
+    },
+    "tier": "whisper",
+    "vol_roll": [
+     0.6,
+     1
+    ],
+    "spot": {
+     "every": [
+      0.45,
+      0.6
+     ],
+     "pitch": [
+      0.85,
+      1.15
+     ],
+     "vol": [
+      0.6,
+      1
+     ],
+     "burst": [
+      2,
+      2
+     ],
+     "burstGap": [
+      0.2,
+      0.3
+     ],
+     "at": "tile:~"
+    }
+   }
+  },
+  {
+   "name": "crit_buzz",
+   "what": "moths buzzing round a lantern (spot)",
+   "kind": "amb",
+   "recipe": "AMB_SOUNDS.crit_buzz",
+   "variants": 4,
+   "files": [
+    "crit_buzz_1.wav",
+    "crit_buzz_2.wav",
+    "crit_buzz_3.wav",
+    "crit_buzz_4.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -28.84,
+     "rms50_db": -41.15,
+     "pitch": 0.9313,
+     "len_s": 1.844
+    },
+    {
+     "peak_db": -28.82,
+     "rms50_db": -41.03,
+     "pitch": 0.9938,
+     "len_s": 1.821
+    },
+    {
+     "peak_db": -29.06,
+     "rms50_db": -40.84,
+     "pitch": 1.0562,
+     "len_s": 1.844
+    },
+    {
+     "peak_db": -29.02,
+     "rms50_db": -40.94,
+     "pitch": 1.1187,
+     "len_s": 1.82
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "pitch roll at the call",
+   "base_volume": 0.09,
+   "baked_level": 0.063,
+   "play": {
+    "vol_wobble": 0,
+    "limits": {
+     "vol": 0.09,
+     "rev": 0.03
+    },
+    "reach": {
+     "range": 3,
+     "ref": 0.5,
+     "roll": 2
+    },
+    "tier": "whisper",
+    "vol_roll": [
+     0.19,
+     0.32
+    ],
+    "spot": {
+     "every": [
+      0.8,
+      1.4
+     ],
+     "pitch": [
+      0.9,
+      1.15
+     ],
+     "vol": [
+      0.19,
+      0.32
+     ],
+     "burst": null,
+     "burstGap": null,
+     "at": "crit:moth"
+    }
+   }
+  },
+  {
+   "name": "crit_caw",
+   "what": "a crow caws as it takes off",
+   "kind": "crit",
+   "recipe": "AMB_SOUNDS.crit_caw",
+   "variants": 4,
+   "files": [
+    "crit_caw_1.wav",
+    "crit_caw_2.wav",
+    "crit_caw_3.wav",
+    "crit_caw_4.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -17.62,
+     "rms50_db": -30.46,
+     "pitch": 0.94,
+     "len_s": 0.32
+    },
+    {
+     "peak_db": -18.25,
+     "rms50_db": -30.43,
+     "pitch": 0.98,
+     "len_s": 0.318
+    },
+    {
+     "peak_db": -18.21,
+     "rms50_db": -30.84,
+     "pitch": 1.02,
+     "len_s": 0.319
+    },
+    {
+     "peak_db": -18.26,
+     "rms50_db": -30.67,
+     "pitch": 1.06,
+     "len_s": 0.319
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.34,
+   "baked_level": 0.238,
+   "play": {
+    "vol_wobble": 0,
+    "limits": {
+     "vol": 0.34,
+     "rev": 0.08
+    },
+    "reach": {
+     "range": 9,
+     "ref": 1,
+     "roll": 1
+    },
+    "tier": "near",
+    "critters": [
+     "crow"
+    ],
+    "critter": {
+     "max": 4,
+     "win": 0.8,
+     "delay": [
+      0,
+      0.35
+     ],
+     "with": [
+      "crit_caw",
+      "crit_wings"
+     ],
+     "at": [
+      0,
+      0.05
+     ],
+     "chance": [
+      1,
+      0.8
+     ]
+    }
+   }
+  },
+  {
+   "name": "crit_wings",
+   "what": "a crow's wings as it lifts off",
+   "kind": "crit",
+   "recipe": "AMB_SOUNDS.crit_wings",
+   "variants": 4,
+   "files": [
+    "crit_wings_1.wav",
+    "crit_wings_2.wav",
+    "crit_wings_3.wav",
+    "crit_wings_4.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -21.61,
+     "rms50_db": -37.36,
+     "pitch": 0.94,
+     "len_s": 0.396
+    },
+    {
+     "peak_db": -23.52,
+     "rms50_db": -38.05,
+     "pitch": 0.98,
+     "len_s": 0.403
+    },
+    {
+     "peak_db": -22.56,
+     "rms50_db": -38.28,
+     "pitch": 1.02,
+     "len_s": 0.397
+    },
+    {
+     "peak_db": -21.64,
+     "rms50_db": -37.62,
+     "pitch": 1.06,
+     "len_s": 0.398
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.36,
+   "baked_level": 0.252,
+   "play": {
+    "vol_wobble": 0,
+    "limits": {
+     "vol": 0.36,
+     "rev": 0.04
+    },
+    "reach": {
+     "range": 9,
+     "ref": 1,
+     "roll": 1
+    },
+    "critters": [
+     "crow",
+     "songbird_a",
+     "songbird_b"
+    ],
+    "critter": {
+     "max": 4,
+     "win": 0.8,
+     "delay": [
+      0,
+      0.35
+     ],
+     "with": [
+      "crit_caw",
+      "crit_wings"
+     ],
+     "at": [
+      0,
+      0.05
+     ],
+     "chance": [
+      1,
+      0.8
+     ]
+    }
+   }
+  },
+  {
+   "name": "crit_chirp_a",
+   "what": "a songbird chirp, take A (perched or taking off)",
+   "kind": "crit",
+   "recipe": "AMB_SOUNDS.crit_chirp_a",
+   "variants": 4,
+   "files": [
+    "crit_chirp_a_1.wav",
+    "crit_chirp_a_2.wav",
+    "crit_chirp_a_3.wav",
+    "crit_chirp_a_4.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -24.39,
+     "rms50_db": -35.92,
+     "pitch": 0.94,
+     "len_s": 0.278
+    },
+    {
+     "peak_db": -24.36,
+     "rms50_db": -35.91,
+     "pitch": 0.98,
+     "len_s": 0.278
+    },
+    {
+     "peak_db": -24.38,
+     "rms50_db": -35.9,
+     "pitch": 1.02,
+     "len_s": 0.278
+    },
+    {
+     "peak_db": -24.36,
+     "rms50_db": -35.93,
+     "pitch": 1.06,
+     "len_s": 0.278
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "pitch roll at the call",
+   "base_volume": 0.065,
+   "baked_level": 0.0455,
+   "play": {
+    "vol_wobble": 0,
+    "limits": {
+     "vol": 0.065,
+     "rev": 0.08
+    },
+    "reach": {
+     "range": 9,
+     "ref": 1,
+     "roll": 1
+    },
+    "tier": "near",
+    "critters": [
+     "songbird_a",
+     "songsit_a"
+    ],
+    "critter": {
+     "max": 4,
+     "win": 0.8,
+     "delay": [
+      0,
+      0.35
+     ],
+     "with": [
+      "crit_chirp_a",
+      "crit_wings"
+     ],
+     "at": [
+      0,
+      0.05
+     ],
+     "chance": [
+      1,
+      0.8
+     ]
+    }
+   }
+  },
+  {
+   "name": "crit_chirp_b",
+   "what": "a songbird chirp, take B",
+   "kind": "crit",
+   "recipe": "AMB_SOUNDS.crit_chirp_b",
+   "variants": 4,
+   "files": [
+    "crit_chirp_b_1.wav",
+    "crit_chirp_b_2.wav",
+    "crit_chirp_b_3.wav",
+    "crit_chirp_b_4.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -27.02,
+     "rms50_db": -34.79,
+     "pitch": 0.94,
+     "len_s": 0.392
+    },
+    {
+     "peak_db": -27.08,
+     "rms50_db": -34.83,
+     "pitch": 0.98,
+     "len_s": 0.392
+    },
+    {
+     "peak_db": -27.05,
+     "rms50_db": -34.82,
+     "pitch": 1.02,
+     "len_s": 0.392
+    },
+    {
+     "peak_db": -27.0,
+     "rms50_db": -34.8,
+     "pitch": 1.06,
+     "len_s": 0.392
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "pitch roll at the call",
+   "base_volume": 0.058,
+   "baked_level": 0.0406,
+   "play": {
+    "vol_wobble": 0,
+    "limits": {
+     "vol": 0.058,
+     "rev": 0.08
+    },
+    "reach": {
+     "range": 9,
+     "ref": 1,
+     "roll": 1
+    },
+    "tier": "near",
+    "critters": [
+     "songbird_b",
+     "songsit_b"
+    ],
+    "critter": {
+     "max": 4,
+     "win": 0.8,
+     "delay": [
+      0,
+      0.35
+     ],
+     "with": [
+      "crit_chirp_b",
+      "crit_wings"
+     ],
+     "at": [
+      0,
+      0.05
+     ],
+     "chance": [
+      1,
+      0.8
+     ]
+    }
+   }
+  },
+  {
+   "name": "crit_frog",
+   "what": "a frog croaks on the creek bank",
+   "kind": "crit",
+   "recipe": "AMB_SOUNDS.crit_frog",
+   "variants": 4,
+   "files": [
+    "crit_frog_1.wav",
+    "crit_frog_2.wav",
+    "crit_frog_3.wav",
+    "crit_frog_4.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -15.96,
+     "rms50_db": -32.64,
+     "pitch": 0.9275,
+     "len_s": 0.375
+    },
+    {
+     "peak_db": -15.18,
+     "rms50_db": -32.75,
+     "pitch": 0.9825,
+     "len_s": 0.378
+    },
+    {
+     "peak_db": -15.11,
+     "rms50_db": -32.59,
+     "pitch": 1.0375,
+     "len_s": 0.378
+    },
+    {
+     "peak_db": -15.57,
+     "rms50_db": -32.5,
+     "pitch": 1.0925,
+     "len_s": 0.377
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "pitch roll at the call",
+   "base_volume": 0.5,
+   "baked_level": 0.35,
+   "play": {
+    "vol_wobble": 0,
+    "limits": {
+     "vol": 0.5,
+     "rev": 0.06
+    },
+    "reach": {
+     "range": 5,
+     "ref": 0.75,
+     "roll": 1.2
+    },
+    "tier": "close",
+    "vol_roll": [
+     0.6,
+     1
+    ],
+    "critters": [
+     "frog"
+    ],
+    "critter": {
+     "max": 2,
+     "win": 1,
+     "delay": null,
+     "with": [
+      "crit_frog"
+     ],
+     "at": null,
+     "chance": null
+    }
+   }
+  },
+  {
+   "name": "crit_plop",
+   "what": "a frog lands in the water",
+   "kind": "crit",
+   "recipe": "AMB_SOUNDS.crit_plop",
+   "variants": 4,
+   "files": [
+    "crit_plop_1.wav",
+    "crit_plop_2.wav",
+    "crit_plop_3.wav",
+    "crit_plop_4.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -24.14,
+     "rms50_db": -38.76,
+     "pitch": 0.8875,
+     "len_s": 0.147
+    },
+    {
+     "peak_db": -24.0,
+     "rms50_db": -38.69,
+     "pitch": 0.9625,
+     "len_s": 0.151
+    },
+    {
+     "peak_db": -24.31,
+     "rms50_db": -40.3,
+     "pitch": 1.0375,
+     "len_s": 0.154
+    },
+    {
+     "peak_db": -23.61,
+     "rms50_db": -38.21,
+     "pitch": 1.1125,
+     "len_s": 0.147
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.2,
+   "baked_level": 0.14,
+   "play": {
+    "vol_wobble": 0,
+    "limits": {
+     "vol": 0.2,
+     "rev": 0.08
+    },
+    "reach": {
+     "range": 5,
+     "ref": 0.75,
+     "roll": 1.2
+    },
+    "tier": "close",
+    "vol_roll": [
+     0.6,
+     1
+    ],
+    "critters": [
+     "frog_plop"
+    ],
+    "critter": {
+     "max": 2,
+     "win": 1,
+     "delay": null,
+     "with": [
+      "crit_plop"
+     ],
+     "at": null,
+     "chance": null
+    }
+   }
+  },
+  {
+   "name": "amb_ww_owl",
+   "what": "the owl in the birch hoots",
+   "kind": "crit",
+   "recipe": "AMB_SOUNDS.amb_ww_owl",
+   "variants": 4,
+   "files": [
+    "amb_ww_owl_1.wav",
+    "amb_ww_owl_2.wav",
+    "amb_ww_owl_3.wav",
+    "amb_ww_owl_4.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -27.55,
+     "rms50_db": -33.36,
+     "pitch": 0.9625,
+     "len_s": 1.566
+    },
+    {
+     "peak_db": -27.19,
+     "rms50_db": -32.5,
+     "pitch": 0.9875,
+     "len_s": 1.566
+    },
+    {
+     "peak_db": -26.83,
+     "rms50_db": -32.74,
+     "pitch": 1.0125,
+     "len_s": 1.566
+    },
+    {
+     "peak_db": -26.88,
+     "rms50_db": -33.02,
+     "pitch": 1.0375,
+     "len_s": 1.566
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.058,
+   "baked_level": 0.0406,
+   "play": {
+    "vol_wobble": 0,
+    "limits": {
+     "vol": 0.058,
+     "rev": 0.2
+    },
+    "reach": {
+     "range": 16,
+     "ref": 1.5,
+     "roll": 0.6
+    },
+    "tier": "far",
+    "critters": [
+     "owl"
+    ],
+    "critter": {
+     "max": 2,
+     "win": 1,
+     "delay": null,
+     "with": [
+      "amb_ww_owl"
+     ],
+     "at": null,
+     "chance": null
+    }
+   }
+  },
+  {
+   "name": "spark_pop",
+   "what": "the campfire throws up sparks",
+   "kind": "crit",
+   "recipe": "AMB_SOUNDS.spark_pop",
+   "variants": 4,
+   "files": [
+    "spark_pop_1.wav",
+    "spark_pop_2.wav",
+    "spark_pop_3.wav",
+    "spark_pop_4.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -18.45,
+     "rms50_db": -40.76,
+     "pitch": 0.9313,
+     "len_s": 0.137
+    },
+    {
+     "peak_db": -17.09,
+     "rms50_db": -40.95,
+     "pitch": 0.9938,
+     "len_s": 0.137
+    },
+    {
+     "peak_db": -14.83,
+     "rms50_db": -39.35,
+     "pitch": 1.0562,
+     "len_s": 0.137
+    },
+    {
+     "peak_db": -15.35,
+     "rms50_db": -39.56,
+     "pitch": 1.1187,
+     "len_s": 0.137
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.55,
+   "baked_level": 0.385,
+   "play": {
+    "vol_wobble": 0,
+    "limits": {
+     "vol": 0.55,
+     "rev": 0.05
+    },
+    "reach": {
+     "range": 5,
+     "ref": 0.75,
+     "roll": 1.2
+    },
+    "tier": "close",
+    "vol_roll": [
+     0.6,
+     1
+    ],
+    "critters": [
+     "spark"
+    ],
+    "critter": {
+     "max": 4,
+     "win": 1,
+     "delay": null,
+     "with": [
+      "spark_pop"
+     ],
+     "at": null,
+     "chance": null
+    }
+   }
+  }
+ ]
+}
