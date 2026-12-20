@@ -25420,7 +25420,8 @@
   "tag": "live",
   "file": "v0.850-chapel1-live.png",
   "title": "IN GAME: the Ruined Chapel, the new way in",
-  "note": "Your round 2, shipped: trees shed, the closed wood thinned west and south with dead oaks, 11 packs on the way climbing green to red, Brother Tallow at the Ring of Ash."
+  "note": "Your round 2, shipped: trees shed, the closed wood thinned west and south with dead oaks, 11 packs on the way climbing green to red, Brother Tallow at the Ring of Ash.",
+  "passed": true
  },
  {
   "version": "v0.850",
@@ -25433,7 +25434,8 @@
   "ask": [
    "46. (still open) The rite: Tallow and the two chanters chant round the ash circle until you pull them, then fight. Build it? My pick: yes. Today they just stand there."
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.849",
@@ -25526,7 +25528,8 @@
    "2. Art 1's own list is empty. Take OLD1's pilots off Art 2 (campfire first, then the stable; one pilot each for your OK)? My pick: yes."
   ],
   "answered": true,
-  "reply": "Owner Dec 20 13:21: \"Yep, this reads right.\" 2: yes, take OLD1's pilots."
+  "reply": "Owner Dec 20 13:21: \"Yep, this reads right.\" 2: yes, take OLD1's pilots.",
+  "passed": true
  },
  {
   "version": "v0.857",
@@ -25571,7 +25574,8 @@
   "file": "v0.860-fire-old.gif",
   "title": "DRAFT (for comparison): the campfire as it is today (crossroads)",
   "note": "For comparison: six grey stones, two logs and a 5-pixel flame. True light, 4x.",
-  "passed": true
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.860",
@@ -25580,7 +25584,9 @@
   "tag": "draft",
   "file": "v0.860-fire-a.gif",
   "title": "DRAFT: campfire A, the stone ring",
-  "note": "Eight field stones of mixed size with gaps (the back ones catch the fire on their faces), a pale ash bed with embers, two logs crossed, charred where they burn. Flame: 6 pictures looping, tongues that rise and split. Crossroads, you beside it for scale. True light, 4x."
+  "note": "Eight field stones of mixed size with gaps (the back ones catch the fire on their faces), a pale ash bed with embers, two logs crossed, charred where they burn. Flame: 6 pictures looping, tongues that rise and split. Crossroads, you beside it for scale. True light, 4x.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.860",
@@ -25590,7 +25596,8 @@
   "file": "v0.860-fire-b.gif",
   "title": "DRAFT: campfire B, the tepee",
   "note": "Three logs leaned together into a cone over the fire, seven rounded stones, the flame inside the cone. Reads as a campfire from the furthest away of the three.",
-  "passed": true
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.860",
@@ -25599,7 +25606,9 @@
   "tag": "draft",
   "file": "v0.860-fire-c.gif",
   "title": "DRAFT: campfire C, the low pit",
-  "note": "Flat slabs round a shallow pit of embers, one log burning down across it, a low wide flame. Quieter: an old fire people have sat at for a while."
+  "note": "Flat slabs round a shallow pit of embers, one log burning down across it, a low wide flame. Quieter: an old fire people have sat at for a while.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.860",
@@ -25623,7 +25632,9 @@
   "tag": "draft",
   "file": "v0.864-fire-d.gif",
   "title": "DRAFT: campfire D, river-stone pit (between A and C)",
-  "note": "Smooth round blue-grey river stones, sunk low like C, two logs crossed like A, a middle-height flame. Crossroads, true light, 4x."
+  "note": "Smooth round blue-grey river stones, sunk low like C, two logs crossed like A, a middle-height flame. Crossroads, true light, 4x.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.864",
@@ -25632,7 +25643,9 @@
   "tag": "draft",
   "file": "v0.864-fire-e.gif",
   "title": "DRAFT: campfire E, the old mossy pit (between A and C)",
-  "note": "Broken slabs and field stones with moss on their tops, one stone fallen out of the ring, a single log burning across the ash, a low flame. Crossroads, true light, 4x."
+  "note": "Broken slabs and field stones with moss on their tops, one stone fallen out of the ring, a single log burning across the ash, a low flame. Crossroads, true light, 4x.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.864",
@@ -25645,7 +25658,9 @@
   "ask": [
    "1. Keep all four (A, C, D, E) as our set of fire pits to reuse round the world? My pick: yes.",
    "2. Where each goes: crossroads A (the main road's fire), the chapel's cult camp E (old and mossy), Town 1's hearth C (low and well used), the Wolfwood hunters' fire with its pot D. OK? My pick: yes."
-  ]
+  ],
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.864",
@@ -25654,6 +25669,7 @@
   "tag": "draft",
   "file": "v0.864-fire-camp-acde.gif",
   "title": "DRAFT: the same four at the chapel's cult camp (darker)",
+<<<<<<< HEAD
   "note": "A, C, D, E at the camp below the chapel wall, true light, 3x."
  },
  {
@@ -25718,5 +25734,19 @@
   "file": "v0.860-boarboss-skidstun.gif",
   "title": "DRAFT: Boar boss skid + open (left) and stun (right), side by side",
   "note": "Left: skid with braced front legs and dust, then panting with his head low (the 2 s you get free hits). Right: stunned, legs splayed, swaying, eye dimmed."
+=======
+  "note": "A, C, D, E at the camp below the chapel wall, true light, 3x.",
+  "answered": true,
+  "passed": true
+ },
+ {
+  "version": "v0.866",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "live",
+  "file": "v0.866-fires-live.gif",
+  "title": "IN GAME: the four fire pits where they live",
+  "note": "Your \"keep them all\". Top left the crossroads (A, stone ring), top right the chapel's cult camp (E, old mossy pit), bottom left the Wolfwood hunters' fire with its pot (D, river stones), bottom right Town 1's hearth (C, low pit). True light, 3x."
+>>>>>>> 2459cda (Art 1: OLD1 campfires live: four fire pits as pictures, a look per campfire (look=A|C|D|E))
  }
 ]

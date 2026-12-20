@@ -116,8 +116,8 @@ function drawCritters(){
 // Drawn after lighting, so they glow in the dark.
 const flame=(x,y,big)=>{const k=Math.floor(time*8)%3;lx.fillStyle='#e0611f';lx.fillRect(x-1,y-4-(k===1?1:0),3,4);if(big){lx.fillRect(x-2,y-2,5,2)}lx.fillStyle='#ffb347';lx.fillRect(x,y-3,1,2);if(k!==2){lx.fillStyle='#ffe9a8';lx.fillRect(x,y-2,1,1)}};
 // Each glowing thing on its own, so one somebody stands in front of can be drawn by itself (flmUncover, js/render.js).
-// OLD1 campfire pilot (draft, ?fire=A|B|C): the take's flame pictures, 6 frames at 9 a second, bottom-middle on the fire.
-function cf2Flame(f){const CF=cf2Take();if(!CF)return false;const F=CF.flame,P=CAMPFIRE2.pal,im=F[Math.floor(time*9+f.x*0.37)%F.length],h=im.length,w=im[0].length;
+// OLD1 campfires: the look's flame pictures, 6 frames at 9 a second, bottom-middle on the fire (js/area.js cf2Take).
+function cf2Flame(f){if(typeof CAMPFIRE2==='undefined')return false;const CF=cf2Take(f.look);const F=CF.flame,P=CAMPFIRE2.pal,im=F[Math.floor(time*9+f.x*0.37)%F.length],h=im.length,w=im[0].length;
   const x0=Math.round(f.x-8+CF.fx-(w>>1)),y0=Math.round(f.y-11+CF.fy-h+1);for(let y=0;y<h;y++){const r=im[y];for(let x=0;x<w;x++){const c=r[x];if(c!=='.'){lx.fillStyle=P[c];lx.fillRect(x0+x,y0+y,1,1)}}}return true}
 function glowFlame(f){if(f.hid||(f.ent&&!malEntLit(f)))return;if(f.camp&&cf2Flame(f))return;if(f.out&&!f.out.dead){if(Math.floor(time*3+f.x)%2){lx.fillStyle='#8a8690';lx.fillRect(f.x,f.y-3,1,1);lx.fillRect(f.x+(Math.floor(time*1.5)%2),f.y-5,1,1)}return}if(f.tiny){const k=Math.floor(time*6+f.x)%3;lx.fillStyle='#ffb347';lx.fillRect(f.x,f.y-2-(k===1?1:0),1,2);lx.fillStyle='#ffe9a8';lx.fillRect(f.x,f.y-1,1,1)}else if(f.lamp){lx.fillStyle=Math.floor(time*5)%4?'#ffd27a':'#ffb347';lx.fillRect(f.x+4,f.y-4,2,3)}else flame(f.x,f.y,f.big)}
 function glowCap(c){c.spots.forEach(([x,y],i)=>{const p=0.5+0.5*Math.sin(time*0.8+c.ph+i*1.3);lx.globalAlpha=0.45+0.55*p;lx.fillStyle='#b8fff0';lx.fillRect(c.x+x,c.y+y-2,1,1);if(p>0.7){lx.globalAlpha=0.5*p;lx.fillRect(c.x+x-1,c.y+y-2,3,1)}});

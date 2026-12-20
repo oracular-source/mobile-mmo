@@ -66,7 +66,7 @@ npc fisher 34.8 8.85
 obj fisher_kit 33 8   # v0.193: his bucket (a fish poking out) and a closed tackle box beside him
 # v0.183 seamless border with the graveyard (owner: one or two staggered hints, not a forest of them): two dead trees by the
 # west road, one each side, a few steps in from the edge (tiles 8,26 and 5,35). The edge itself matches the graveyard's.
-obj campfire 20 25
+obj campfire 20 25 look=A
 obj signpost 27 29
 obj sinkhole 39 22
 obj lantern 37 24   # v0.64: moved to the path side (it boxed you in north of the sinkhole)

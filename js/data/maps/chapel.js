@@ -97,7 +97,7 @@ obj bedroll 41 14
 obj bedroll 29 9
 obj fallen_log 22 31
 # CHAPEL1 (owner Dec 20): the cult's camp below the wall: just the fire, their hand cart and a couple of bedrolls ("they're not loggers")
-obj campfire 16 31
+obj campfire 16 31 look=E
 obj cart 19 29
 obj bedroll 17 33
 obj bedroll 14 30

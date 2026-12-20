@@ -78,7 +78,7 @@ obj giant_tree 29 15
 obj hill_face 5 10
 obj wolf_den 26 4
 obj cot 53 26
-obj campfire 53 29 pot
+obj campfire 53 29 pot look=D
 # Hunter's camp laid out symmetrically round the fire (v0.85, owner): cot at the back, tripod and tanning frame either side, a stew pot hung over the fire, the two traps side by side; his woodpile against the treeline to the north (v0.86).
 obj drying_rack 57 28
 obj trap 55 31

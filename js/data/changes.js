@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 20',items:[
+    'Campfires got a love pass: four different fire pits (a stone ring, a low pit, river stones and an old mossy pit) with livelier flames, at the crossroads, the chapel camp, Town 1 and the Wolfwood hunters\' camp, where the stew pot now hangs on three long sticks clear of the fire.',
     'Warrior: Defensive Stance is now a switch. Tap it to go between Battle Stance (you hit harder) and Defensive Stance (you take 25% less damage and hold the monsters\' attention twice as well). 3 seconds between swaps.',
     'Warrior: Shield Bash and the stance fire the moment you tap them, even mid-swing, so you choose when the stun lands.',
     'Warrior: Hamstring also slows the enemy\'s swings and makes it bleed. In Battle Stance, Cleave hits stunned enemies 20% harder, so Shield Bash into Cleave pays off.',

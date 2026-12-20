@@ -53,7 +53,7 @@ MAPS.town1 = {
 # Dec 15: the map was cut 10 rows at the top (the old woods and second gatehouse), so older notes' rows are 10 too high.
 exit north 20 0 to=crossroads land=26,41
 # the hearth: start, rest, swap forks (what campfires do today)
-obj campfire 20 10 half
+obj campfire 20 10 half look=C
 obj bench 18 13
 obj bench 23 11
 # south-west: the smith on a packed-dirt work yard; his barrels at its edge

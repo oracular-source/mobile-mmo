@@ -465,7 +465,7 @@ AREA['rite46']='chapel';CLASS['rite46']='warrior'
 
 # OLD1 campfire pilot (Art 1, Dec 20): one campfire up close at true light, you standing beside it for scale. FILM_QS='&fire=A' (B, C)
 # films that take; without it, today's campfire. firecross: the crossroads fire; firechap: the cult camp below the chapel wall.
-for _k,(_a,_x,_y) in {'firecross':('crossroads',20,25),'firechap':('chapel',16,31)}.items():
+for _k,(_a,_x,_y) in {'firecross':('crossroads',20,25),'firechap':('chapel',16,31),'firewolf':('wolfwood',53,29),'firetown':('town',20.5,10)}.items():
   SETUP[_k]="G.mobs.forEach(o=>o.dead=true);P.x=%s*16+30;P.y=%s*16+14;P.dir=-1;P.tx=null;W.god=1;W.focus={x:%s*16+8,y:%s*16+4};W.crop=[96,64];W.n=60;"%(_x,_y,_x,_y);AREA[_k]=_a
 
 async def main(scene):
