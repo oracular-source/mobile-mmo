@@ -31,6 +31,7 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 @media(max-width:600px){.pair{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){button.on{transform:none}}
 </style></head><body>
+<div class="band" style="padding-bottom:0"><p class="tag"><b>Newest first.</b> Open now: the chapel&#39;s full song (draft 2) and the Dungeon 1 picks. Everything you&#39;ve finished (the slower Ash hymn speeds, the first chapel and Dungeon 1 samples, Wolfwood, the tunnel, the town, the crossroads, the graveyard and older sound rounds) is folded under &quot;Earlier rounds&quot; at the bottom.</p></div>
 <div class="band" id="mus10f">
 <p class="tag">Sound chat · the chapel, Ash hymn full song · Dec 20 · <b>draft 2, a little more ominous: waiting on you</b></p>
 <h2>The Ruined Chapel: Ash hymn, full length (4:41)</h2>
@@ -40,14 +41,6 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 </div>
 <div class="ask"><b>Question</b><ol start="7"><li>Into the game for the chapel? <i>My pick: yes. Give a time if any stretch drags or an instrument sticks out.</i></li></ol></div>
 <script>document.querySelectorAll('#mus10f .song').forEach(function(x){var a=x.querySelector('audio'),v=x.querySelector('video');a.addEventListener('play',function(){document.querySelectorAll('audio').forEach(function(b){if(b!==a)b.pause()});v.play().catch(function(){})});a.addEventListener('pause',function(){v.pause()})})</script>
-</div>
-<div class="band" id="mus10s">
-<p class="tag">Sound chat · the chapel, Ash hymn slower · Dec 19 · <b>you: 88</b></p>
-<h2>Ash hymn, slower (your lean)</h2>
-<p>The same take with the new chapel instruments (clean hollow voice), only the speed changed. It was 108 beats a minute.</p>
-<div class="clips" style="grid-template-columns:minmax(0,1fr)"><figure class="clip song"><video src="docs/media/clips/v0.627-stroll-chapel.mp4#t=0.1" muted loop playsinline preload="metadata"></video><audio src="docs/media/clips/mus10-chapel-ashhymn-96.mp3" controls preload="none" style="width:100%;margin-top:6px"></audio><figcaption><b>96 beats a minute</b> (1:33) a little slower, still a march.</figcaption></figure><figure class="clip song"><video src="docs/media/clips/v0.627-stroll-chapel.mp4#t=0.1" muted loop playsinline preload="metadata"></video><audio src="docs/media/clips/mus10-chapel-ashhymn-88.mp3" controls preload="none" style="width:100%;margin-top:6px"></audio><figcaption><b>88 beats a minute</b> (1:42) clearly slower, more of a procession.</figcaption></figure></div>
-<div class="ask"><b>Question</b><ol start="6"><li>Answered: 88.</li></ol></div>
-<script>document.querySelectorAll('#mus10s audio').forEach(function(a){var v=a.closest('.song').querySelector('video');a.addEventListener('play',function(){document.querySelectorAll('audio').forEach(function(b){if(b!==a)b.pause()});v.play().catch(function(){})});a.addEventListener('pause',function(){v.pause()})})</script>
 </div>
 <div class="band" id="mus10n">
 <p class="tag">Sound chat · new instruments for the chapel and Dungeon 1 · Dec 19 · <b>you: &quot;this all sounds good&quot;, hollow voice cleaned; picks waiting</b></p>
@@ -67,6 +60,15 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 <li>Should the music box stay on the tune here too, or give the dungeon a new lead voice of its own (the low bow or the sunken keys)? <i>My pick: keep the music box so it still sounds like our game; say if it's too sweet for the dungeon.</i></li>
 </ol></div>
 <script>document.querySelectorAll('#mus10n audio').forEach(function(a){var f=a.closest('.song'),v=f&&f.querySelector('video');a.addEventListener('play',function(){document.querySelectorAll('audio').forEach(function(b){if(b!==a)b.pause()});if(v)v.play().catch(function(){})});a.addEventListener('pause',function(){if(v)v.pause()})})</script>
+</div>
+<div class="band"><details><summary style="cursor:pointer;font-family:'Pixelify Sans',Inter,sans-serif;font-size:22px">Earlier rounds (done)</summary>
+<div class="band" id="mus10s">
+<p class="tag">Sound chat · the chapel, Ash hymn slower · Dec 19 · <b>you: 88</b></p>
+<h2>Ash hymn, slower (your lean)</h2>
+<p>The same take with the new chapel instruments (clean hollow voice), only the speed changed. It was 108 beats a minute.</p>
+<div class="clips" style="grid-template-columns:minmax(0,1fr)"><figure class="clip song"><video src="docs/media/clips/v0.627-stroll-chapel.mp4#t=0.1" muted loop playsinline preload="metadata"></video><audio src="docs/media/clips/mus10-chapel-ashhymn-96.mp3" controls preload="none" style="width:100%;margin-top:6px"></audio><figcaption><b>96 beats a minute</b> (1:33) a little slower, still a march.</figcaption></figure><figure class="clip song"><video src="docs/media/clips/v0.627-stroll-chapel.mp4#t=0.1" muted loop playsinline preload="metadata"></video><audio src="docs/media/clips/mus10-chapel-ashhymn-88.mp3" controls preload="none" style="width:100%;margin-top:6px"></audio><figcaption><b>88 beats a minute</b> (1:42) clearly slower, more of a procession.</figcaption></figure></div>
+<div class="ask"><b>Question</b><ol start="6"><li>Answered: 88.</li></ol></div>
+<script>document.querySelectorAll('#mus10s audio').forEach(function(a){var v=a.closest('.song').querySelector('video');a.addEventListener('play',function(){document.querySelectorAll('audio').forEach(function(b){if(b!==a)b.pause()});v.play().catch(function(){})});a.addEventListener('pause',function(){v.pause()})})</script>
 </div>
 <div class="band" id="mus10">
 <p class="tag">Sound chat · the Ruined Chapel and Dungeon 1, three samples each · Dec 19 · <b>you: samey, new instruments above</b></p>
@@ -1648,4 +1650,5 @@ var ITEMS={o:{rar:'orb'},k:{rar:'key'},w:{rar:'rare',slot:'weapon'}};var cur='of
   });
 }
 </script>
+</details></div>
 </body></html>
