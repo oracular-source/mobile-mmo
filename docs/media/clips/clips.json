@@ -25107,5 +25107,59 @@
   "file": "v0.838-loot2a-sack-final.gif",
   "title": "DRAFT: the loot sack at your size (A1), with the pouch and bundle for reference",
   "note": "Your pick saved as the sack: 8x9, glow as is. Top row is the sack. Waits for Code to build the pickup (LOOT2), then it goes in and the kill's light column goes."
- }
+ },
+{
+ "version": "v0.839",
+ "date": "2026-12-20",
+ "tag": "draft",
+ "lane": "art2",
+ "file": "v0.839-boar1-room2.gif",
+ "title": "DRAFT: the boar cave inside, round 2",
+ "note": "Your notes: solid dirt-and-rock pillars (no twisting), the two back ones moved in toward the middle; boulders redone as broken rock with flat faces and edges; the back a step darker; 3 boars (a pair and a single); normal red eyes. The boss is still a stand-in; his new look is below.",
+ "ask": [
+  "51. Pillars: solid enough now, like dirt and rock? Recommendation: yes.",
+  "52. Boulders: do they read as rock now, not pillows? Recommendation: yes; a love pass later if you want them rougher.",
+  "53. Levels: you wanted the 3 boars higher and tougher. Boars 13 and the boss 14 (today 12 and 13; Zone 1 tops out at 15)? Recommendation: yes; I'll do the fight numbers with math first before it goes in."
+ ]
+},
+{
+ "version": "v0.839",
+ "date": "2026-12-20",
+ "tag": "draft",
+ "lane": "art2",
+ "file": "v0.839-boarboss-lineup.gif",
+ "title": "DRAFT: Boar boss, three looks side by side",
+ "note": "Left to right: you, a normal boar, then takes A, B and C. He's about 1.75x a normal boar (56x33 px), same species: red eye, snout, tusks.",
+ "ask": [
+  "54. Which look? A the old scarred tusker (huge curled tusk, one snapped, grey mane, claw scars), B the thornback giant (bone thorns down his back, blight moss), C the mud-caked brute. Recommendation: A, with a few of B's thorns along his mane: the tusk is the hero of a charge fight and it says 'old king of the boars'.",
+  "55. Size about right (big, but still well under Brother Iris)? Recommendation: yes."
+ ]
+},
+{
+ "version": "v0.839",
+ "date": "2026-12-20",
+ "tag": "draft",
+ "lane": "art2",
+ "file": "v0.839-boarboss-a.gif",
+ "title": "DRAFT: Boar boss A, the old scarred tusker",
+ "note": "Idle (breathing, ear flick, snort), then the wind-up (head down, hoof scrapes twice), then the charge. Side view only for now; the other directions come once you pick."
+},
+{
+ "version": "v0.839",
+ "date": "2026-12-20",
+ "tag": "draft",
+ "lane": "art2",
+ "file": "v0.839-boarboss-b.gif",
+ "title": "DRAFT: Boar boss B, the thornback giant",
+ "note": "Same moves. Thorns with briar wraps down the spine, a mat of blight moss."
+},
+{
+ "version": "v0.839",
+ "date": "2026-12-20",
+ "tag": "draft",
+ "lane": "art2",
+ "file": "v0.839-boarboss-c.gif",
+ "title": "DRAFT: Boar boss C, the mud-caked brute",
+ "note": "Same moves. Lower and squarer, dried mud plates on the shoulders and back."
+}
 ]

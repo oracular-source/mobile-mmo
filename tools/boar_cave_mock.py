@@ -3,11 +3,16 @@
 A still picture drawn pixel by pixel at game size (1 image px = 1 game px, tiles 16 px), for the owner to OK the
 look before anything is built. Not game code.
 
-  python3 tools/boar_cave_mock.py      ->  /tmp/boarmock/room.png (1x) and /tmp/boarmock/room_x3.gif (3x, nearest pixel)
+  python3 tools/boar_cave_mock.py      ->  /tmp/boarmock2/room.png (1x), room_x3.gif / room_x3.png (3x, nearest pixel),
+                                           rocks_x4.png (pillar + two boulders cut from the room at true light, 4x)
+
+Round 2 (owner, Dec 20): pillars are solid packed earth-and-rock (layers, bedded stones), not twisted roots; boulders are
+broken angular rock with flat faces (they read as pillows); back of the room a step darker; boars keep the game's red
+eyes; 3 normal boars (a pair west, a single east); the two back pillars moved down and inward toward the middle.
 
 The room: one big dirt burrow, about 2/3 of Gnawbone's den. The way in is at the bottom (south): daylight seeps in
 from the mouth and fades, so the back (north), where the boss sleeps, is dim. No torches, no glow caps, no glowing eyes.
-Solid things to bait the charging boss into: 3 thick root pillars (floor to ceiling) and 4 boulders, open floor between.
+Solid things to bait the charging boss into: 3 thick earth pillars (floor to ceiling) and 4 boulders, open floor between.
 
 Colours and wall recipe follow the game: the AP table and paintEarthWalls in js/area.js (soil face 10 px, dark foot line,
 lit lip, wavy darker layer, damp shadow at the foot, hanging roots), the earth tint (amb 0.34, darkness colour 6,8,8),
@@ -27,7 +32,7 @@ import math, os, random, re, json
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = '/tmp/boarmock'
+OUT = '/tmp/boarmock2'
 T = 16
 TW, TH = 18, 14            # picture size in tiles
 W, H = TW * T, TH * T
@@ -91,7 +96,8 @@ def light(px, py):
     cone = max(0.0, 1 - (ang / 1.05) ** 2)             # a soft wedge spreading in
     fall = math.exp(-(dist / 75.0) ** 1.3)
     spill = 0.06 * math.exp(-dist / 120.0)             # bounce light softening the whole front half
-    L = AMB_BACK + 1.25 * fall * (0.3 + 0.7 * cone) + spill
+    t = max(0.0, min(1.0, (8 * T - py) / (4.5 * T))); back = 0.09 * t * t * (3 - 2 * t)   # round 2: a step darker at the back only
+    L = AMB_BACK + 1.25 * fall * (0.3 + 0.7 * cone) + spill - back
     if py > H - 16: L += (py - (H - 16)) / 16 * 0.35   # the mouth itself: open daylight
     return min(1.6, L)
 
@@ -160,7 +166,7 @@ def nest(cx, cy, rw, rh, s):
         for k in range(L):
             put(int(x0 + math.cos(a) * k), int(y0 + math.sin(a) * k * 0.5), AP['strawHi'] if k == 0 else AP['straw'])
 
-NESTS = [(9.0, 3.4, 22, 8), (4.4, 8.0, 10, 4), (13.8, 7.4, 10, 4), (6.6, 4.9, 7, 3)]
+NESTS = [(9.0, 3.4, 22, 8), (4.6, 8.0, 12, 4), (14.2, 8.0, 8, 3)]
 for i, (tx, ty, rw, rh) in enumerate(NESTS): nest(int(tx * T), int(ty * T), rw, rh, 30 + i)
 
 # ---------------- walls: one shape, soil face, rims (paintEarthWalls recipe) ----------------
@@ -226,104 +232,179 @@ for s in range(26):
 # ---------------- props, drawn back to front ----------------
 props = []   # (foot y, draw fn)
 
-def boulder(cx, cy, rw, rh, s):
-    """A big rock: a lumpy dome cut into a few flat facets (lit top-left, body, dark side, darker base band), a black
-    edge, a contact shadow and dirt banked at its foot. Facets are big on purpose so it never reads as cobbles."""
-    seeds = [(cx + (ah(i, s, 53) - 0.5) * rw * 1.6, cy - rh * (0.3 + ah(i, s, 54) * 1.2), (ah(i, s, 55) - 0.5) * 0.7) for i in range(6)]
-    top = int(rh * 1.9)
+def in_poly(x, y, pts):
+    inside = False
+    for i in range(len(pts)):
+        (x1, y1), (x2, y2) = pts[i], pts[i - 1]
+        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1: inside = not inside
+    return inside
+
+def lerp_line(pts, x):  # y of a piecewise straight line at x
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+        if x1 <= x <= x2: return y1 + (y2 - y1) * (x - x1) / max(1e-6, x2 - x1)
+    return pts[0][1] if x < pts[0][0] else pts[-1][1]
+
+def boulder(cx, cy, rw, hgt, s, shape=0):
+    """A big broken rock (round 2, owner: the round domes read as pillows). An angular silhouette of straight cuts, and
+    three flat faces with hard edges: a lit top face, a mid front face, a dark right side face, a darker band where it
+    sits in the dirt. A bright 1 px rim along the top face's front edge sells the hard edge. A crack or two, chips at
+    the foot, a contact shadow and dirt banked against it."""
+    j = lambda i, k: (ah(i, k, s) - 0.5) * 3
+    shapes = [  # silhouettes as fractions of (rw, hgt), going round from the bottom left; a few kinds so they differ
+        [(-1.0, 0), (-1.05, -0.42), (-0.72, -0.86), (-0.12, -1.0), (0.48, -0.92), (0.92, -0.58), (1.0, -0.2), (0.9, 0)],
+        [(-1.0, 0), (-0.9, -0.55), (-0.45, -0.95), (0.25, -1.0), (0.8, -0.78), (1.02, -0.35), (0.95, 0)],
+        [(-0.95, 0), (-1.02, -0.3), (-0.8, -0.72), (-0.3, -0.92), (0.05, -1.0), (0.62, -0.88), (1.0, -0.45), (0.98, 0)],
+    ][shape]
+    pts = [(cx + fx * rw + j(i, 1), cy + fy * hgt + (j(i, 2) if fy < -0.1 else 0)) for i, (fx, fy) in enumerate(shapes)]
+    ridge = [(cx - rw - 2, cy - hgt * (0.42 + ah(1, s, 90) * 0.1)), (cx - rw * 0.35, cy - hgt * (0.55 + ah(2, s, 90) * 0.08)),
+             (cx + rw * 0.3, cy - hgt * (0.5 + ah(3, s, 90) * 0.1)), (cx + rw + 2, cy - hgt * (0.32 + ah(4, s, 90) * 0.1))]
+    split = rw * (0.25 + ah(5, s, 90) * 0.2)       # front face | side face, leaning right as it goes down
+    def face(x, y):
+        rx, ry = lerp_line(ridge, x), cx + split + (y - (cy - hgt)) * 0.18
+        if y < rx: return 'top'
+        if x > ry: return 'side'
+        return 'front'
     def draw():
-        for y in range(-2, 3):  # contact shadow
-            for x in range(-rw - 2, rw + 4):
-                if x * x / ((rw + 3) ** 2) + (y * y) / 6 <= 1: put(cx + x + 1, cy + y + 1, AP['mudDk'])
-        for y in range(-top - 1, 2):
-            for x in range(-rw - 1, rw + 2):
-                yy = (y + top * 0.45) / (top * 0.55 + 1)
-                if yy > 0: yy *= 1.6                       # flat-ish bottom where it sits in the dirt
-                lump = (vnoise(cx + x, cy + y, 7, s) - 0.5) * 0.35 + (vnoise(cx + x, cy + y, 3, s + 9) - 0.5) * 0.12
-                d = (x / rw) ** 2 + yy ** 2 + lump
-                if d > 1.0: continue
-                px, py = cx + x, cy + y
-                if d > 0.84 or (y >= 0): put(px, py, AP['out']); continue
-                f = min(seeds, key=lambda q: (q[0] - px) ** 2 + ((q[1] - py) * 1.3) ** 2)[2]   # facet offset
-                lit = (-x / rw * 0.7 - yy * 1.0) + f
-                c = AP['bouldHi'] if lit > 0.55 else AP['bould'] if lit > -0.25 else AP['bouldDk'] if lit > -0.95 else AP['bouldDk2']
-                if y > -3 and c != AP['bouldDk2']: c = AP['bouldDk'] if c != AP['bouldHi'] else AP['bould']   # base band
-                put(px, py, c)
-        # a crack running down from the top
-        x0 = cx + int((ah(cx, cy, s) - 0.3) * rw * 0.6)
-        for i in range(5):
-            put(x0 + (1 if i in (2, 3) else 0), cy - top + 4 + i, AP['bouldDk2'])
-        # dirt banked against the foot
-        for x in range(-rw + 1, rw):
-            if ah(cx + x, cy, s + 2) < 0.55: put(cx + x, cy + 1, AP['caveHi'] if ah(cx + x, cy, s + 3) < 0.5 else AP['cave'][2])
-            if ah(cx + x, cy, s + 4) < 0.25: put(cx + x, cy, AP['cave'][2])
+        for y in range(0, 3):  # contact shadow, pushed right (light from the top left)
+            for x in range(-rw, rw + 5):
+                if (x - 2) ** 2 / ((rw + 2) ** 2) + y * y / 5 <= 1: put(cx + x, cy + y + 1, AP['mudDk'])
+        inside = {(x, y) for y in range(cy - hgt - 3, cy + 1) for x in range(cx - rw - 3, cx + rw + 4) if in_poly(x + 0.5, y + 0.5, pts)}
+        for (x, y) in inside:
+            edge = any((x + ox, y + oy) not in inside for ox, oy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+            if edge: put(x, y, AP['out']); continue
+            f = face(x, y)
+            base_band = y >= cy - 2
+            if f == 'top':
+                c = AP['bouldHi'] if ah(x, y, s + 5) > 0.06 else AP['bould']
+                if face(x, y + 1) != 'top': c = hx('#97968a')                 # the hard front edge catches the light
+                if x > cx + rw * 0.55: c = AP['bould']                         # top face turning away at the right
+            elif f == 'front':
+                c = AP['bould'] if ah(x // 2, y, s + 6) > 0.12 else hx('#4c4c47')
+                if base_band: c = AP['bouldDk']
+            else:
+                c = AP['bouldDk'] if ah(x // 2, y, s + 7) > 0.1 else AP['bouldDk2']
+                if base_band: c = AP['bouldDk2']
+            put(x, y, c)
+        # side face's front edge: a darker crease where front meets side
+        for y in range(cy - hgt, cy):
+            x = int(round(cx + split + (y - (cy - hgt)) * 0.18))
+            if (x, y) in inside and face(x, y) != 'top' and (x + 1, y) in inside and (x - 1, y) in inside: put(x, y, AP['bouldDk2'])
+        # cracks: a dark zigzag with a lit pixel on its upper-left side
+        for k in range(1 + (rw > 12)):
+            x = cx + int((ah(k, s, 91) - 0.6) * rw * 0.9); y = int(lerp_line(ridge, x)) - 3 - int(ah(k, s, 92) * 3)
+            for i in range(6 + int(ah(k, s, 93) * 6)):
+                if (x, y) not in inside or (x, y + 1) not in inside: break
+                put(x, y, AP['bouldDk2'])
+                if (x - 1, y) in inside and face(x - 1, y) != 'side': put(x - 1, y, hx('#97968a') if face(x - 1, y) == 'top' else AP['bouldHi'])
+                y += 1
+                if ah(k, i, s + 94) < 0.4: x += 1 if ah(k, i, s + 95) < 0.6 else -1
+        # chips and broken bits at the foot: little angular stones, each with its own edge and shadow
+        for i in range(2 + (rw > 13)):
+            side = -1 if i % 2 == 0 else 1
+            w = 2 + int(ah(i, s, 98) * 2)
+            x = (cx - rw - w - int(ah(i, s, 96) * 3)) if side < 0 else (cx + rw + 1 + int(ah(i, s, 96) * 3)); y = cy + int(ah(i, s, 97) * 2)
+            for xx in range(w): put(x + xx, y + 1, AP['out']); put(x + xx, y, AP['bouldDk']); put(x + xx, y - 1, AP['bouldHi'] if xx < w - 1 else AP['bould'])
+            for yy in (y - 1, y): put(x - 1, yy, AP['out']); put(x + w, yy, AP['out'])
+            for xx in range(1, w): put(x + xx - (side > 0), y - 2, AP['out'])
+        # dirt banked against the foot in a few clumps (a dotted row read as a rail)
+        for k in range(3 + (rw > 12)):
+            x0 = cx - rw + 2 + int((k + ah(k, s, 2)) * (2 * rw - 4) / (3 + (rw > 12))); w = 3 + int(ah(k, s, 3) * 3)
+            for x in range(x0, x0 + w):
+                put(x, cy, AP['cave'][2] if ah(x, cy, s + 4) < 0.6 else AP['caveHi'])
+                if x0 < x < x0 + w - 1: put(x, cy - 1, AP['caveHi'] if x < x0 + 2 else AP['cave'][2])
     props.append((cy, draw))
 
-def root_pillar(cx, cy, s, h=None):
-    """A thick braid of roots from the floor up into the dark: 4 strands winding round each other (lit left edge, dark
-    right, black gaps), knotted side roots, a flared foot with tendrils across the floor, and the top splaying out and
-    dissolving into the ceiling dark."""
-    hgt = h or 44; half = 7
+def earth_pillar(cx, cy, s, h=None):
+    """A solid pillar of packed earth and rock (round 2, owner: the root braid read as "good pillars for dirt or rocks",
+    so make them that). Chunky layers of packed dirt stacked up, each layer jutting a pixel in or out so the edges step
+    like a cut bank; lit left, dark right, black outline; stones bedded in the layers; flaring wide where it meets floor
+    and ceiling; one or two roots poking out; the top dissolving into the ceiling dark."""
+    hgt = h or 44; half = 8
+    # layers: (height, edge jut left, edge jut right, tone)
+    layers, y = [], 0
+    i = 0
+    while y < hgt + 4:
+        lh = 2 + int(ah(i, s, 100) * 7)
+        layers.append((y, lh, int(round((ah(i, s, 101) - 0.5) * 5)), int(round((ah(i, s, 102) - 0.5) * 5)), ah(i, s, 103)))
+        y += lh; i += 1
+    def layer_at(dy):
+        for L in layers:
+            if L[0] <= dy < L[0] + L[1]: return L
+        return layers[-1]
+    def edges(dy):  # dy = height above the foot
+        t = dy / hgt
+        foot = (1 - t / 0.25) ** 2 * (t < 0.25); top = max(0, t - 0.7) ** 2 * 70
+        L = layer_at(dy); n = (vnoise(cx, cy - dy, 3, s) - 0.5) * 2      # a little crumble row to row
+        return int(round(cx - half - foot * 8 - top + L[2] + n)), int(round(cx + half + foot * 5 + top * 0.8 + L[3] - n))
     def draw():
         before = [row[:] for row in base]
-        for y in range(-2, 3):   # shadow
-            for x in range(-half - 6, half + 8):
-                if (x * x) / ((half + 6) ** 2) + y * y / 6 <= 1: put(cx + x + 1, cy + y + 1, AP['mudDk'])
-        # tendrils spreading on the floor (drawn first, under the foot)
-        for i in range(8):
-            a = math.pi * (-0.02 + 1.04 * i / 7) + (ah(i, s, 50) - 0.5) * 0.25
-            L = 6 + int(ah(i, s, 51) * 9)
-            x, y = cx + math.cos(a) * half, cy - 2 + math.sin(a) * 1.5
-            for k in range(L):
-                x += math.cos(a) * 1.0; y += math.sin(a) * 0.35 + (ah(i, k, s) - 0.5) * 0.4
-                put(int(x), int(y), AP['root'] if k < L - 2 else AP['earthFace2'])
-                if k < L - 3: put(int(x), int(y) - 1, AP['rootHi'] if k < 4 else AP['root'])
-                if k < 4: put(int(x), int(y) + 1, AP['out'])
-        N = 4
-        for y in range(-hgt, 1):
-            t = -y / hgt
-            spread = (1 - t) ** 5 * 7 + max(0, t - 0.7) ** 2 * 60   # flared foot, splayed top
-            sway = math.sin(t * 4 + s) * 1.5
-            cells = []
-            for i in range(N):
-                ph = t * 9.0 + i * math.tau / N + s
-                off = math.sin(ph) * (half - 2 + spread * 0.8) * (0.55 + 0.45 * ((i % 2) * 2 - 1) * 0.2) + (i - 1.5) * spread * 0.5
-                depth = math.cos(ph)                           # strands at the back drawn first
-                cells.append((depth, cx + sway + off, i))
-            cells.sort()
-            for depth, x, i in cells:
-                wdt = 3.4 - t * 1.0 + (1.0 if t < 0.12 else 0)
-                for dx in range(int(-wdt) - 1, int(wdt) + 2):
-                    px = int(round(x + dx)); u = dx / wdt
-                    if abs(u) > 1.25: continue
-                    if abs(u) > 1.0: c = AP['out']
-                    elif u < -0.4: c = AP['rootHi'] if depth > -0.3 else AP['root']
-                    elif u < 0.4: c = AP['root'] if depth > -0.5 else AP['earthFace2']
-                    else: c = AP['earthFace2'] if depth > 0 else hx('#2e2419')
-                    put(px, cy + y, c)
+        for y in range(-2, 3):   # contact shadow
+            for x in range(-half - 9, half + 12):
+                if (x - 2) ** 2 / ((half + 9) ** 2) + y * y / 6 <= 1: put(cx + x, cy + y + 1, AP['mudDk'])
+        for dy in range(0, hgt + 1):
+            yy = cy - dy; xl, xr = edges(dy)
+            for x in range(xl, xr + 1):
+                dw = dy + int(round((vnoise(x, 0, 5, s + 3) - 0.5) * 4))   # wavy, uneven seams, not planks
+                L = layer_at(dw); top_row = dw == L[0] + L[1] - 1; bot_row = dw == L[0]
+                u = (x - xl) / max(1, xr - xl)
+                if x in (xl, xr): put(x, yy, AP['out']); continue
+                if u < 0.2: c = AP['earthFace'] if ah(x, yy, s + 10) > 0.15 else hx('#4a3b2b')
+                elif u < 0.6: c = hx('#4a3b2b') if (L[4] > 0.45) else AP['earthFace2']
+                elif u < 0.84: c = AP['earthFace2'] if L[4] > 0.3 else hx('#33281e')
+                else: c = hx('#241c15')
+                if bot_row and dy > 0 and ah(x // 3, L[0], s + 12) > 0.2: c = hx('#241c15') if u > 0.5 else hx('#33281e')   # seam (broken)
+                elif top_row and u < 0.75: c = AP['pathHi'] if u < 0.25 else AP['earthFace']    # its lit lip
+                if ah(x, yy, s + 11) < 0.05: c = hx('#241c15')                                    # grit
+                put(x, yy, c)
+            # where a layer juts past the one above, its top gets a lit ledge
+            if dy > 0:
+                pxl, pxr = edges(dy + 1) if dy < hgt else (xl, xr)
+                for x in range(xl + 1, min(pxl, xr) + 1):
+                    if x < xr: put(x, yy - 0, AP['pathHi'])
         mine = {(x, y) for y in range(H) for x in range(W) if base[y][x] is not before[y][x]}
-        # knots and short side roots
-        for i in range(4):
-            ky = cy - int(hgt * (0.25 + 0.5 * ah(i, s, 56))); side = 1 if i % 2 else -1
-            for k in range(3 + int(ah(i, s, 57) * 4)):
-                put(cx + side * (half + k), ky + k // 2, AP['root']); put(cx + side * (half + k), ky + k // 2 - 1, AP['out'])
+        # stones bedded in the layers
+        for k in range(9):
+            dy = 3 + int(ah(k, s, 104) * (hgt - 14)); xl, xr = edges(dy)
+            w, hh = 3 + int(ah(k, s, 106) * 4), 2 + int(ah(k, s, 107) * 3)
+            sx = xl + int(ah(k, s, 105) * max(1, xr - xl - w + 3)) - 1; sy = cy - dy   # some sit proud of the edge
+            for y in range(hh):
+                for x in range(w):
+                    if (x in (0, w - 1)) and (y in (0, hh - 1)): continue
+                    c = AP['bouldHi'] if (y == 0 and x < w - 1) else AP['bouldDk'] if (x == w - 1 or y == hh - 1) else AP['bould']
+                    if sx + x >= cx + 3: c = AP['bouldDk'] if c != AP['bouldDk'] else AP['bouldDk2']   # shaded side
+                    put(sx + x, sy + y, c)
+            for x in range(1, w - 1): put(sx + x, sy + hh, AP['out']); put(sx + x, sy - 1, AP['out'] if ah(x, k, s) < 0.5 else base[sy - 1][sx + x])
+            for y in range(1, hh - 1): put(sx - 1, sy + y, AP['out']); put(sx + w, sy + y, AP['out'])
+        # a root or two poking out of the side and hanging a little
+        for k in range(2):
+            side = -1 if k == 0 else 1; dy = int(hgt * (0.3 + 0.35 * ah(k, s, 108))); xl, xr = edges(dy)
+            x = xl if side < 0 else xr; y = cy - dy
+            for i in range(3 + int(ah(k, s, 109) * 3)):
+                x += side; put(x, y, AP['root']); put(x, y - 1, AP['out']); put(x, y + 1, AP['out'])
+            for i in range(2 + int(ah(k, s, 110) * 3)):
+                y += 1; put(x, y, AP['root'] if i % 2 else AP['rootHi']); put(x + side, y, AP['out'])
+        # crumbs and clods fallen at the foot
+        for k in range(10):
+            x = cx + int((ah(k, s, 111) - 0.5) * (half * 2 + 20)); y = cy - 1 + int(ah(k, s, 112) * 4)
+            if (x, y) in mine and abs(x - cx) < half + 4: continue
+            put(x, y, AP['earthFace'] if ah(k, s, 113) < 0.5 else AP['caveHi']); put(x + 1, y, AP['earthFace2']); put(x, y + 1, AP['out'])
         # the top dissolves into the ceiling dark (only the pillar's own pixels)
-        for y in range(-hgt - 1, -hgt + 20):
-            for x in range(-half - 14, half + 15):
+        for y in range(-hgt - 1, -hgt + 18):
+            for x in range(-half - 24, half + 25):
                 X, Y = cx + x, cy + y
                 if (X, Y) not in mine: continue
-                f = max(0.0, min(1.0, ((-hgt + 20) - y) / 21 + (vnoise(X, 0, 3, 58) - 0.5) * 0.5))   # 1 at the top
+                f = max(0.0, min(1.0, ((-hgt + 18) - y) / 19 + (vnoise(X, 0, 3, 58) - 0.5) * 0.5))
                 if f <= 0: continue
                 if ah(X, Y, 52) < f * f: put(X, Y, AP['earth'] if f > 0.75 else hx('#1a140f'))
                 else: put(X, Y, tuple(int(base[Y][X][i] * (1 - 0.6 * f) + AP['earth'][i] * 0.6 * f) for i in range(3)))
     props.append((cy, draw))
 
-# boulders (foot x,y in px) and pillars; open floor kept between for dodging
-BOULDERS = [(3.8, 5.7, 15, 9), (14.5, 5.4, 14, 10), (7.0, 9.0, 14, 8), (12.1, 9.7, 13, 8)]
-PILLARS = [(5.6, 3.5, 42), (12.6, 3.6, 42), (10.4, 7.0, 46)]
-for i, (tx, ty, rw, rh) in enumerate(BOULDERS): boulder(int(tx * T), int(ty * T), rw, rh, 60 + i)
-boulder(int(3.8 * T) + 15, int(5.7 * T) + 3, 6, 4, 80); boulder(int(12.1 * T) - 13, int(9.7 * T) + 2, 5, 3, 81)   # rubble beside two of them
-for i, (tx, ty, h) in enumerate(PILLARS): root_pillar(int(tx * T), int(ty * T), 70 + i, h)
+# boulders (foot x,y in tiles, half width, height px, shape) and pillars (foot x,y in tiles, height); open lanes between
+BOULDERS = [(3.6, 5.9, 14, 18, 0), (14.7, 6.3, 13, 19, 1), (6.4, 9.5, 14, 16, 2), (12.4, 9.8, 13, 16, 0)]
+PILLARS = [(6.6, 5.5, 46), (11.9, 5.2, 46), (10.4, 7.0, 46)]
+for i, (tx, ty, rw, hg, sh) in enumerate(BOULDERS): boulder(int(tx * T), int(ty * T), rw, hg, 60 + i, sh)
+boulder(int(3.6 * T) + 17, int(5.9 * T) + 3, 6, 7, 80, 1); boulder(int(12.4 * T) - 17, int(9.8 * T) + 2, 5, 6, 81, 2)   # broken-off pieces
+for i, (tx, ty, h) in enumerate(PILLARS): earth_pillar(int(tx * T), int(ty * T), 70 + i, h)
 
 # ---------------- creatures ----------------
 src = open(os.path.join(ROOT, 'js/data/sprites.js')).read()
@@ -331,7 +412,6 @@ redo = json.loads(re.search(r'const REDO_SPR=(\{.*?\});\n', src).group(1))
 pal = json.loads(re.search(r'const REDO_PAL=(\{.*?\});\n', src).group(1))
 BOAR, BOARSTEP = redo['boar'], redo['boarstep']
 BPAL = {k: hx(v) for k, v in pal['boar'].items()}
-BPAL['e'] = hx('#2a1410')   # owner (Dec 20): no glowing eyes in here; a dark eye that just catches the room light
 
 def sprite_pixels(rows, flip=False):
     out = []
@@ -400,11 +480,9 @@ def draw_player(fx, fy):
 props.sort(key=lambda p: p[0])
 creatures = [  # (foot y, fn) so they sort with props
     (int(3.7 * T), lambda: draw_sprite(BOSS, int(9.0 * T), int(3.7 * T), flip=True)),           # boss asleep-ish on the big bed
-    (int(7.9 * T), lambda: draw_sprite(BOAR, int(5.0 * T), int(7.9 * T))),                      # pack A (west)
-    (int(7.2 * T), lambda: draw_sprite(BOARSTEP, int(3.8 * T), int(7.2 * T), flip=True)),
-    (int(7.6 * T), lambda: draw_sprite(BOAR, int(13.0 * T), int(7.6 * T), flip=True)),          # pack B (east)
-    (int(8.3 * T), lambda: draw_sprite(BOARSTEP, int(14.4 * T), int(8.3 * T), flip=True)),
-    (int(6.8 * T), lambda: draw_sprite(BOAR, int(14.2 * T), int(6.8 * T), flip=False)),
+    (int(8.2 * T), lambda: draw_sprite(BOAR, int(5.2 * T), int(8.2 * T))),                      # the pair (west)
+    (int(7.7 * T), lambda: draw_sprite(BOARSTEP, int(3.7 * T), int(7.7 * T), flip=True)),
+    (int(8.1 * T), lambda: draw_sprite(BOAR, int(14.2 * T), int(8.1 * T), flip=True)),          # the single (east)
     (int(11.6 * T), lambda: draw_player(int(9.0 * T), int(11.6 * T))),                         # player in the mouth
 ]
 # floor and walls first, lit per pixel
@@ -432,4 +510,11 @@ big = img.resize((W * 3, H * 3), Image.NEAREST)
 img.quantize(colors=255, method=Image.Quantize.MAXCOVERAGE, dither=Image.Dither.NONE).resize((W * 3, H * 3), Image.NEAREST).save(os.path.join(OUT, 'room_x3.gif'))
 big.save(os.path.join(OUT, 'room_x3.png'))
 floor = sum(1 for y in range(H) for x in range(W) if not M[y][x] and y < H - 2 * T) / (T * T)
+# close-up for judging the rocks: middle pillar and the two front boulders, cut from the room at true light, 4x
+crops = [(int(10.4 * T) - 22, int(7.0 * T) - 52, 44, 58), (int(6.4 * T) - 20, int(9.5 * T) - 22, 44, 28), (int(12.4 * T) - 24, int(9.8 * T) - 22, 44, 28)]
+sheet = Image.new('RGB', (sum(c[2] for c in crops) + 4 * (len(crops) + 1), 58 + 8), AP['out'])
+ox = 4
+for x0, y0, w, h in crops:
+    sheet.paste(img.crop((x0, y0, x0 + w, y0 + h)), (ox, 4 + (58 - h))); ox += w + 4
+sheet.resize((sheet.width * 4, sheet.height * 4), Image.NEAREST).save(os.path.join(OUT, 'rocks_x4.png'))
 print('room', W, 'x', H, 'px; open floor about', round(floor), 'tiles (inside the room, passage excluded)')
