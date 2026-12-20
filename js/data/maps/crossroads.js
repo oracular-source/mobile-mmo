@@ -134,7 +134,7 @@ critter frog 39.5 9.6
 critter frog 18.5 14.4
 critter frog 9.5 16.6
 critter frog 4.5 17.6
-critter owl 28.5 22.6
+critter owl 28.5 21.5   # higher in its birch since the taller trees (TREE1)
 critter firefly 8 13 6
 critter firefly 15 12.5 5
 critter firefly 33 8 4

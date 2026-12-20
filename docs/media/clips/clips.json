@@ -23886,7 +23886,8 @@
   "ask": [
    "13. Sizes: most trees now 2.5 to 4 times a rider's height. About right, taller, or a bit shorter? Recommendation: about right.",
    "14. Any kind you don't like the look of (oak, birch, poplar, fir, spruce, pine, dead fir)? Recommendation: all keep; the small spruce is the weakest."
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.792",
@@ -23895,11 +23896,12 @@
   "tag": "Trees: crossroads pilot",
   "file": "v0.792-tree1-ta.gif",
   "title": "DRAFT: new trees, the wood east of the north road (on a horse)",
-  "note": "Riding past the wood beside the north road, flipping between today and the new trees. Taller oaks and birches with real clumps of leaves, so a rider no longer looks tree-height. The tree you ride behind still fades so you can see yourself, and trunks still block where they did (same spot, same hitbox). True game light, nothing brightened. Draft only, crossroads only.",
+  "note": "Riding past the wood beside the north road, flipping between today and the new trees. Taller oaks and birches with real clumps of leaves, so a rider no longer looks tree-height. The tree you ride behind still fades so you can see yourself, and trunks still block where they did (same spot, same hitbox). True game light, nothing brightened. Draft only, crossroads only. LIVE in the crossroads (owner, Dec 19 22:26: \"these all look fantastic\").",
   "ask": [
    "15. Put the new trees live in the crossroads as they are? Recommendation: yes.",
    "16. The new crowns are a touch lighter than today's near-black trees, so the clumps read. Keep, or one step darker? Recommendation: keep."
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.792",
@@ -23911,7 +23913,8 @@
   "note": "The north road over the creek, where the leafy trees turn into Wolfwood's firs, spruces and pines. Flips today and new. The firs droop in tiers, the spruces are narrow dark spires, the Scots pines have tall bare orange trunks with flat pads of needles at the top. True game light. Draft only.",
   "ask": [
    "17. The spruces are darker and bluer than the rest on purpose. Keep, or a step lighter? Recommendation: keep."
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.792",
@@ -23922,8 +23925,9 @@
   "title": "DRAFT: new trees, the west road by the wagon",
   "note": "The west road toward the graveyard by the broken wagon: birch stands and oaks, today and new. The owl over the crossing now sits a little low inside its birch's crown; I'll lift it when this goes live. True game light. Draft only.",
   "ask": [
-   "18. Next area after the crossroads: Wolfwood (with the rusty needle clumps under the pines), then the graveyard? Recommendation: yes, Wolfwood next."
-  ]
+   "18. Next area: Wolfwood (with rusty needle clumps under the pines), then the graveyard? Recommendation: yes, Wolfwood next."
+  ],
+  "answered": false
  },
  {
   "file": "v0.793-robeprior.gif",

@@ -814,8 +814,8 @@ function shiftCol(hex,d){const n=parseInt(hex.slice(1),16),c=[n>>16,(n>>8)&255,n
   return '#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')}
 function pickByWeight(list,r){for(const [k,w] of list){if(r<w)return k;r-=w}return list[list.length-1][0]}
 // TREE1 (Art 2 DRAFT, Dec 19): the new trees, drawn as pixel pictures in tools/trees2/ (js/data/trees2.js): taller, in a range
-// of sizes, crowns of lit clumps. Only with ?trees2, only in the crossroads (the pilot) until the owner passes it.
-const TREES2_ON=typeof location!=='undefined'&&/[?&]trees2\b(?!=0)/.test(location.search)&&typeof TREES2!=='undefined';
+// of sizes, crowns of lit clumps. Live in the crossroads (his OK, Dec 19); other areas join TREES2_AREAS one at a time.
+const TREES2_ON=typeof TREES2!=='undefined'&&!(typeof location!=='undefined'&&/[?&]trees2=0/.test(location.search)); // live (owner, Dec 19 22:26: "these look fantastic"); ?trees2=0 shows the old trees
 const TREES2_AREAS={crossroads:1};
 let T2_NOW=false; // set by pickTree for the area being built, read by treeImg
 function tree2Img(kind,size,shade,v){
