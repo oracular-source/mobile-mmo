@@ -4,6 +4,10 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 19',items:[
+    'Monk: you learn your skills in a new order, hitting and defending in turn: Dragon Strike at level 7 (was 11), Feign Death 8, Leg Sweep 9, Deflect 11.',
+    'Monk: every Palm Strike that lands takes a second off Flurry\'s cooldown.',
+    'Shaman: each Spear Jab that lands makes every poison on the target tick once more on the spot (it used to hit harder per poison instead).',
+    'Bard: every second Slash (was every third) makes your songs\' next pulse 50% stronger.',
     'Every tree in Zone 1 is new now: the chapel and Town 1 get the taller trees too, the big old dead oak by the graveyard\'s crypt and Wolfwood\'s pale dead giant are redrawn, and the dead trees in the crossroads and Wolfwood\'s blight match the rest.',
     'Dungeon 1: behind the Bellringer\'s fallen bell only the part round you goes see-through; the knocked-over candlesticks by Brother Iris\'s altar and the moths in his room are gone.',
     'Wolfwood is a pine wood now: tall Scots pines with orange trunks, big drooping firs and dark spruces, rusty fallen needles and pine cones under them.',

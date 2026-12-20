@@ -354,7 +354,7 @@ New rules this batch needs:
 **Between fights:** sit until health and mana are about 80%; lay a new trap.
 
 ### Monk: the split puller
-**Levels since v0.661 (owner, Dec 17):** Palm Strike and Flying Kick 1, Flurry 3, Mend 5, Feign Death 7, Leg Sweep 8, Deflect 9, Dragon Strike 11 (the table's level column is older).
+**Levels since MONK2 (owner, Dec 19 23:07: hit, defence, hit, defence):** Palm Strike and Flying Kick 1, Flurry 3, Mend 5, Dragon Strike 7, Feign Death 8, Leg Sweep 9, Deflect 11 (the table's level column is older). **Palm Strike that lands takes 1 s off Flurry's cooldown** (BAL2), so between skills, punching brings Flurry back sooner.
 **Idea:** fast fists, great dodging, no armor. Fights one mob at a time because it **makes** it one at a time.
 **Twist: split with a fake death.** The Monk can pull a whole group, then drop with Feign Death: every mob forgets it and walks home, **except the one you're targeting**, which keeps coming. A pack becomes a single, every time. (EverQuest's classic Monk pull.)
 

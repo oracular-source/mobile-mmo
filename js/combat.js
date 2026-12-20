@@ -734,9 +734,15 @@ function tickLateHits(dt){if(!lateHits.length)return;
 // Main-attack passives (PASS2, owner Dec 18: "not too much, but that extra spice and flair"; C.pass in js/data/classes.js).
 // Every one has a hard cap; BAL2 tunes the numbers. player.pb = the build-up (the three marks by your character, js/render.js).
 const PASS_FADE=10; // build-ups fade if you stop using your main attack for this long
-function passHit(a){const P=C.pass;if(!P||a.id!==P.main||!P.max||P.kind==='stack'||P.kind==='steal')return;player.pbT=time;
+function passHit(a){const P=C.pass;if(!P||a.id!==P.main||!P.max||P.kind==='stack'||P.kind==='pulse'||P.kind==='steal')return;player.pbT=time;
   if(P.kind==='note'){player.pb=(player.pb||0)+1;if(player.pb>=P.max){player.pb=0;player.noteUp=1;if(!logMute){songNotes(a,1);sfxKind('note')}}return}
   const was=player.pb||0;player.pb=Math.min(P.max,was+1);if(player.pb>=P.max&&was<P.max&&!logMute&&P.kind!=='grace')burst(player.x,player.y-14,P.col,6,true)}
+// BAL2 (owner, Dec 19 23:07, his pick A): the Shaman's Jab makes each of your poisons on the target tick once more, at P.x of a
+// tick, up to P.max poisons. The poisons' own clocks don't move (so it never speeds them up), it's an extra hit on top.
+function passPulse(a,t){const P=C.pass;if(!P||P.kind!=='pulse'||a.id!==P.main||!t||t.dead)return;
+  const ds=t.dots.filter(d=>!d.pet&&d.dmg>0).slice(0,P.max);if(!ds.length)return;
+  const all=t.dots.filter(o=>!o.pet).reduce((n,o)=>n+(o.cnt||1),0);
+  ds.forEach(d=>{if(t.dead)return;const sx=C.dotStack?1+C.dotStack*(all-(d.cnt||1)):1;hitBonus=time;hitMob(t,d.dmg*sx*P.x*rr(ROLL.soft[0],ROLL.soft[1]),'dot',d.name||'Poison')})}
 function passMult(a,t){const P=C.pass;if(!P||a.id!==P.main||!t)return 1;
   if(P.kind==='open')return player.buffs.stance>0?1:P.x;
   if(P.kind==='far'){const f=Math.max(0,Math.min(1,(dist(player,t)-18)/Math.max(1,a.range-18)));return 1+P.x*f}
@@ -759,6 +765,8 @@ function applyAbilityCore(a,t,fromHide){
     floatText(t.x,t.y-18,a.melee?'MISS':'RESIST',a.melee?'#cfd6e0':'#c8a0ff');
     log(a.melee?'You miss '+t.def.name+' with '+a.name+'.':cap(t.def.name)+' resists your '+a.name+'!',a.melee?'#9aa':'#c8a0ff',a.melee?'fight':'main');engage(t);return 'miss';}
   passHit(a); // PASS2: a main attack that lands builds up
+  passPulse(a,t); // BAL2: Shaman's Jab ticks every poison once more
+  if(C.combo&&C.combo.cut&&a.id===C.combo.main)for(const k in C.combo.cut)if(player.cds[k]>0)player.cds[k]=Math.max(0,player.cds[k]-C.combo.cut[k]); // BAL2: Palm Strike shaves Flurry's cooldown
   // Ability field interrupt:1 (Wizard's Freeze, owner Nov 29): landing it breaks off the target's cast, like a stun does.
   // A resisted one doesn't. On a guest's copy of a host monster the host breaks the cast (js/net.js authIn, 'brk').
   if(a.interrupt&&t){if(t.mirror)netSend({t:'fx',l:[[t.nid,'brk',1]]});else interruptCast(t)}
