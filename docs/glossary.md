@@ -185,3 +185,9 @@ The boar cave's summon key, dropped by its boars.
 
 **Play stats**:
 The anonymous visit counter on the live game (card STATS1): devices, session length, how far they get; never names.
+
+**Wallowed Boots**:
+The **Boar boss**'s pink (feet): your next hit lands harder after a wind-up attack misses you.
+
+**Full kit**:
+One Zone 1 pink in every gear slot, one per named (card KIT1).

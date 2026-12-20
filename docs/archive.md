@@ -2167,3 +2167,5 @@ ORB1. ✅ **The Seeing Stone with the eye, live v0.620** (owner's pick B): the q
 - v0.798 Code: Druid's Starfire hits 50% harder on a rooted mob, so stopping to cast it pays (BAL2, his pick)
 - Sound Dec 19: Wolfwood, three samples with no waltz, each its own four-beat groove and chords (MUS9, his note, showcase only)
 - Art 2: the crossroads' new trees are live: taller, every kind in three sizes, leafier crowns; the owl up in its birch (TREE1, his OK)
+
+- Sound Dec 19: Wolfwood's new song (The hollow, half-time, no waltz) in the game; the off-sounding chords from 2:33 fixed (MUS9, his OK)
