@@ -27,14 +27,15 @@ Flag any feature that breaks one.
 Monetization: free to play, with paid extra bank and inventory space. Never sell power, XP boosts, or loot boxes.
 
 ## The chats
-**Five chats: Code, Art 1, Art 2, Sound, Desk** (start phrase "Connect to GitHub. <name> chat."). Start by reading `docs/status.md`, then your list in the board's Now (`docs/board.md`), top to bottom, defects first, and the Project doc `claude/desk-handoff.md` (put any notes there on the board, then clear them).
+**Six chats: Code, Art 1, Art 2, Sound, Godot, Desk** (start phrase "Connect to GitHub. <name> chat."). Start by reading `docs/status.md`, then your list in the board's Now (`docs/board.md`), top to bottom, defects first, and the Project doc `claude/desk-handoff.md` (put any notes there on the board, then clear them).
 | Chat | Covers |
 | --- | --- |
 | Code | bugs, balance, multiplayer, maps, items, mounts code, optimization; game rules, data numbers, `net.js`, the sim |
 | Art 1 | player characters (bodies, poses, attacks, casts, gear looks). **Takes Art 2's overflow when its own list runs dry** (owner, Dec 20: near the end of Zone 1 it has: Dungeon 1's bosses and the chapel cult today) |
 | Art 2 | the world and creatures: monsters, mounts, buildings, props, ground, trees, critters |
 | Sound | sound effects, music, ambience, Settings → Sound |
-| Desk | my notes, ideas, design talks, what's waiting on me; watches every lane's queue and calls out backups; **never touches game code** |
+| Godot | the Godot move (ENG1): the port plan (`docs/specs/GODOT2.md`), the tools that carry art, maps and data over, the Godot build. **Owns engine and port decisions (owner, Dec 20 14:18: "I want you to take as much control as the desk lane ... you're gonna have the most context with Godot"):** Desk leaves those calls to it |
+| Desk | my notes, ideas, design talks, what's waiting on me; watches every lane's queue and calls out backups; **never touches game code**; engine and port calls go to Godot |
 - Code, Art and Sound only build. When a talk there runs long, say "This is getting long, I'm moving it to Desk. Pick it up there with 'Connect to GitHub. Desk chat.'", add a Desk card, keep building.
 - **One feature, one chat:** a card needing code and art is done end to end by one chat (helper for the other half), one push.
 - **A note for another lane goes on that lane's card in my words (Dec 20 retro).** If I tell you something another chat owns, write it on that chat's card word for word, so I never have to repeat it.
