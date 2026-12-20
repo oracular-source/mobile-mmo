@@ -80,6 +80,9 @@ func _process(delta: float) -> void:
 	var v: ActorView = actors.view(me)
 	# The camera sits on his drawn feet (whole screen pixels), so he never shakes against the world around him.
 	cam.position = v.feet() if v else cam.position
+	# Apply it now: Camera2D otherwise applies its move in its own update, which can run before this one, so the
+	# view trails him by a frame and he jitters against the screen while walking (his report, Dec 20 16:38).
+	cam.force_update_scroll()
 	world.animate(delta, cam.position)
 	ring.follow()
 	hud.refresh()
