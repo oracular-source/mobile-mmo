@@ -24637,6 +24637,9 @@
  "tag": "draft",
  "lane": "animation",
  "note": "Facing north and north-west his arm now stays behind his body: it rises at the shoulder beside the hood (never over it), the flask tips forward and sinks out of sight, only the splash shows ahead of him. Every other view unchanged.",
+ "answered": true,
+ "passed": true,
+ "reply": "Owner Dec 20 00:17: this looks a lot better.",
  "ask": [
   "33. Mender from behind, no clipping now? yes / no"
  ]

@@ -3,18 +3,6 @@
  "title": "Art lane",
  "clips": [
   {
-   "file": "v0.822-cult8r3-mender-attack.gif",
-   "title": "DRAFT round 3: the mender's flask from behind, no clipping",
-   "version": "v0.822",
-   "date": "2026-12-20",
-   "tag": "draft",
-   "lane": "animation",
-   "note": "Facing north and north-west his arm now stays behind his body: it rises at the shoulder beside the hood (never over it), the flask tips forward and sinks out of sight, only the splash shows ahead of him. Every other view unchanged.",
-   "ask": [
-    "33. Mender from behind, no clipping now? yes / no"
-   ]
-  },
-  {
    "file": "v0.808-bell-window.gif",
    "title": "IN GAME: the bell only goes see-through round you",
    "version": "v0.808",
