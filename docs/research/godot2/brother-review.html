@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Architecture review — Ashfen Hollow (Mobile MMO prototype)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="module">
+      import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+      mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "loose" });
+    </script>
+    <style>
+      .seam { stroke-dasharray: 4 4; }
+      .deep { background: linear-gradient(135deg, #0f172a, #1e293b); }
+      .band { border-left-width: 4px; }
+      .chip { font-variant-numeric: tabular-nums; }
+    </style>
+  </head>
+  <body class="bg-stone-50 text-slate-900 font-sans">
+    <main class="max-w-5xl mx-auto px-6 py-12 space-y-14">
+
+      <!-- ============ HEADER ============ -->
+      <header class="space-y-4">
+        <h1 class="font-serif text-4xl">Architecture review — Ashfen Hollow</h1>
+        <p class="text-sm text-slate-500">Mobile MMO prototype · 2026-12-20 · ~21,700 lines of plain JavaScript, one shared scope, no build step</p>
+        <div class="flex flex-wrap gap-4 text-xs text-slate-600 items-center">
+          <span class="inline-flex items-center gap-2"><span class="w-5 h-4 border-2 border-slate-700 inline-block rounded-sm"></span> module</span>
+          <span class="inline-flex items-center gap-2"><span class="w-5 h-0 border-t-2 border-dashed border-slate-500 inline-block"></span> seam</span>
+          <span class="inline-flex items-center gap-2"><span class="w-5 h-1 bg-red-600 inline-block rounded"></span> leakage</span>
+          <span class="inline-flex items-center gap-2"><span class="w-5 h-4 deep inline-block rounded-sm"></span> deep module</span>
+        </div>
+        <p class="text-sm text-slate-600 max-w-3xl">Three helper agents walked the codebase: the visual pipeline (area.js, render.js, anim.js), the rules core (combat.js, update.js, world.js, sim.js), and the shell and network (ui.js, input.js, net.js, index.html). Every file:line claim below was checked against source. Terms follow the design vocabulary: <b>module</b>, <b>interface</b>, <b>implementation</b>, <b>depth</b>, <b>seam</b>, <b>adapter</b>, <b>leverage</b>, <b>locality</b>.</p>
+      </header>
+
+      <!-- ============ CANDIDATES ============ -->
+      <section id="candidates" class="space-y-12">
+
+        <h2 class="font-serif text-2xl border-b border-slate-300 pb-2">Candidates</h2>
+
+        <!-- ======== CARD 1: ability kinds ======== -->
+        <article id="c1" class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-5">
+          <div class="space-y-2">
+            <h3 class="font-serif text-xl">1. Ability kinds are dispatched in four modules</h3>
+            <div class="flex gap-2 text-xs">
+              <span class="bg-emerald-600 text-white px-2 py-0.5 rounded-full font-medium">Strong</span>
+              <span class="bg-slate-200 text-slate-700 px-2 py-05 rounded-full py-0.5">in-process</span>
+            </div>
+          </div>
+          <p class="font-mono text-sm text-slate-600">js/data/classes.js · js/combat.js:632-712, 747-935 · js/spellinfo.js:35-299 · js/net.js:295-348 · js/anim.js:447, 607, 696, 721, 867</p>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="rounded-lg border border-slate-200 bg-stone-50 p-4">
+              <p class="text-xs uppercase tracking-wider text-slate-500 mb-2">Before — one kind, four files</p>
+              <pre class="mermaid">
+flowchart TD
+    NEW["Add one new ability kind<br/>(the documented way to add class behavior)"]
+    NEW -->|edit 1| C1["combat.js<br/>cast() gates + applyAbilityCore<br/>60 kind checks (verified)"]
+    NEW -->|edit 2| C2["spellinfo.js<br/>switch(a.kind): text + crit rules"]
+    NEW -->|edit 3| C3["net.js netCast<br/>wire fields per kind<br/>(detonate, cleave, nova)"]
+    NEW -->|edit 4| C4["anim.js<br/>move + fx branches per kind<br/>(song, detonate, cleave, snare)"]
+    DATA["classes.js: kinds are data<br/>(the design doc says:<br/>data, not new code paths)"] -.->|"but the rules are code,<br/>in 4 places"| C1
+    classDef leak stroke:#dc2626,stroke-width:2px;
+    class C1,C2,C3,C4 leak
+              </pre>
+            </div>
+            <div class="rounded-lg border border-slate-200 bg-stone-50 p-4">
+              <p class="text-xs uppercase tracking-wider text-slate-500 mb-2">After — one record, four readers</p>
+              <div class="space-y-2 text-xs">
+                <div class="deep text-stone-100 rounded-lg p-3 space-y-2">
+                  <p class="uppercase tracking-wider text-stone-300">Kind record (deep module)</p>
+                  <p class="font-mono">castable · apply · describe · crit · visual · wire</p>
+                  <p class="text-stone-400">One entry per kind. Data plus the implementation, together.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="border border-slate-300 rounded p-2 bg-white">combat.js<br/><span class="text-slate-500">reads the record</span></div>
+                  <div class="border border-slate-300 rounded p-2 bg-white">spellinfo.js<br/><span class="text-slate-500">reads the record</span></div>
+                  <div class="border border-slate-300 rounded p-2 bg-white">netCast<br/><span class="text-slate-500">reads the record</span></div>
+                  <div class="border border-slate-300 rounded p-2 bg-white">anim.js<br/><span class="text-slate-500">reads the record</span></div>
+                </div>
+                <p class="text-slate-600">A new kind is one entry. The four modules stop re-deriving kind rules.</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-sm"><b>Problem:</b> adding one ability kind means coordinated edits in four files, and each file re-derives the same kind rules.</p>
+          <p class="text-sm"><b>Solution:</b> move kind behavior into one record per kind; combat.js, spellinfo.js, netCast and anim.js read the record instead of switching on the kind string.</p>
+          <ul class="text-sm text-slate-700 list-disc ml-5 space-y-1">
+            <li>locality: kind rules live in one place</li>
+            <li>leverage: one record, four readers</li>
+            <li>the documented promise becomes true: data, not code paths</li>
+            <li>tests can exercise a kind directly</li>
+          </ul>
+        </article>
+
+        <!-- ======== CARD 2: draw pass ======== -->
+        <article id="c2" class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-5">
+          <div class="space-y-2">
+            <h3 class="font-serif text-xl">2. The draw pass decides, mutates and dispatches</h3>
+            <div class="flex gap-2 text-xs">
+              <span class="bg-emerald-600 text-white px-2 py-0.5 rounded-full font-medium">Strong</span>
+              <span class="bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full">in-process</span>
+            </div>
+          </div>
+          <p class="font-mono text-sm text-slate-600">js/render.js:1566-1697 (drawEnt), :128-133 (mobMoveTrack), :204-210 (mobDirView), :223-231 (dirBite) · js/anim.js:193-200 (poseFrame) · js/net.js:580 (windLead)</p>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="rounded-lg border border-slate-200 bg-stone-50 p-4">
+              <p class="text-xs uppercase tracking-wider text-slate-500 mb-2">Before — view state is written during draw</p>
+              <pre class="mermaid">
+sequenceDiagram
+    participant U as update.js (tick)
+    participant R as render.js drawEnt
+    participant A as anim.js poseFrame
+    participant N as net.js
+    U->>R: draw pass runs
+    R->>R: writes m._nsv, m._mv (facing)
+    R->>A: poseFrame(m)
+    A->>A: writes m.pfL (which frame)
+    R->>R: writes m._bf (rend frames)
+    Note over R,A: the truth about facing and<br/>swing timing lives in draw state
+    N->>N: windLead() re-derives timing<br/>from the same draw state
+    Note over U,N: sim.js never runs the draw pass.<br/>None of this is tested.
+              </pre>
+            </div>
+            <div class="rounded-lg border border-slate-200 bg-stone-50 p-4">
+              <p class="text-xs uppercase tracking-wider text-slate-500 mb-2">After — one view computation, pure draw</p>
+              <div class="space-y-3 text-xs">
+                <div class="flex items-center gap-2">
+                  <div class="border border-slate-300 rounded p-2 bg-white flex-1">update.js tick</div>
+                  <span class="text-slate-400">→</span>
+                  <div class="deep text-stone-100 rounded-lg p-2 flex-1">
+                    <p class="uppercase tracking-wider text-stone-300">mobView(m)</p>
+                    <p class="font-mono">{dir, frame, fx}</p>
+                    <p class="text-stone-400">computed in the tick, headless</p>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="border border-slate-300 rounded p-2 bg-white">drawEnt<br/><span class="text-slate-500">pure consumer:<br/>reads the view, blits</span></div>
+                  <div class="border border-slate-300 rounded p-2 bg-white">net.js<br/><span class="text-slate-500">reads the same view<br/>for swing timing</span></div>
+                </div>
+                <p class="text-slate-600">The sim runs the same computation. Frame choice becomes testable without a phone.</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-sm"><b>Problem:</b> which direction and which frame a mob shows is decided by mutating five per-mob fields inside drawing code, so the sim never exercises it and net.js must re-derive swing timing.</p>
+          <p class="text-sm"><b>Solution:</b> compute the mob view in the tick behind one interface; the draw pass becomes a pure consumer of it.</p>
+          <ul class="text-sm text-slate-700 list-disc ml-5 space-y-1">
+            <li>frame choice testable headless</li>
+            <li>locality: view state in one place</li>
+            <li>draw pass stops mutating game state</li>
+            <li>net reads the truth, stops re-deriving</li>
+          </ul>
+        </article>
+
+        <!-- ======== CARD 3: cast lifecycle ======== -->
+        <article id="c3" class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-5">
+          <div class="space-y-2">
+            <h3 class="font-serif text-xl">3. A cast has no single module</h3>
+            <div class="flex gap-2 text-xs">
+              <span class="bg-emerald-600 text-white px-2 py-0.5 rounded-full font-medium">Strong</span>
+              <span class="bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full">in-process</span>
+            </div>
+          </div>
+          <p class="font-mono text-sm text-slate-600">js/ui.js:259-283 · js/input.js:148 · js/update.js:41-64 · js/combat.js:632-728 · js/anim.js · js/audio.js · js/net.js:295, 311-350</p>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="rounded-lg border border-slate-200 bg-stone-50 p-4">
+              <p class="text-xs uppercase tracking-wider text-slate-500 mb-2">Before — one action, eight files, three gates</p>
+              <div class="space-y-1.5 text-xs">
+                <div class="band border-red-400 bg-white rounded-r p-2">3 entry points, each repeats its own gate<br/><span class="font-mono text-slate-500">ui.js pad · input.js keys · update.js auto</span></div>
+                <div class="band border-slate-400 bg-white rounded-r p-2">combat.js cast() — cooldowns, mana, target, range, sight</div>
+                <div class="band border-slate-400 bg-white rounded-r p-2">update.js — the cast clock, the queue drain, auto-cast</div>
+                <div class="band border-slate-400 bg-white rounded-r p-2">combat.js applyAbilityCore — the effect</div>
+                <div class="band border-slate-400 bg-white rounded-r p-2">anim.js pose · audio.js sound</div>
+                <div class="band border-slate-400 bg-white rounded-r p-2">net.js netCast — the wire notice</div>
+                <div class="band border-red-400 bg-white rounded-r p-2">net.js peerMove — remote players re-derive the look</div>
+                <p class="text-slate-600 pt-1">Implicit order: netCast must run before the effect code, or remote players see the hit before the pose.</p>
+              </div>
+            </div>
+            <div class="rounded-lg border border-slate-200 bg-stone-50 p-4">
+              <p class="text-xs uppercase tracking-wider text-slate-500 mb-2">After — one module owns the cast</p>
+              <div class="space-y-1.5 text-xs">
+                <div class="band border-slate-300 bg-white rounded-r p-2">ui.js · input.js · update.js auto → <span class="font-mono">cast.begin(slot)</span></div>
+                <div class="deep text-stone-100 rounded-lg p-4 space-y-2 my-2">
+                  <p class="uppercase tracking-wider text-stone-300">Cast module (deep)</p>
+                  <p class="font-mono">begin(a) · tick(dt) · show()</p>
+                  <p class="text-stone-400">rules, clock, queue, gating and the remote notice live together, in one order that is written once</p>
+                </div>
+                <div class="band border-slate-400 bg-white rounded-r p-2">applyAbilityCore — the effect (unchanged)</div>
+                <div class="band border-slate-400 bg-white rounded-r p-2">anim.js · audio.js — presentation (unchanged)</div>
+                <p class="text-slate-600 pt-1">Remote replay reads one notice from the same seam.</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-sm"><b>Problem:</b> the concept "the player cast a spell" is spread over eight files; three callers each repeat their own gate, and the cast clock lives in a different file from the cast rules.</p>
+          <p class="text-sm"><b>Solution:</b> one module owns start, advance and show of a cast; callers make one call, and the ordering rule is written once.</p>
+          <ul class="text-sm text-slate-700 list-disc ml-5 space-y-1">
+            <li>one interface for one action</li>
+            <li>locality: rules and clock together</li>
+            <li>three gates become one</li>
+            <li>remote replay shares the seam</li>
+          </ul>
+        </article>
+
+        <!-- ======== CARD 4: simState.busy ======== -->
+        <article id="c4" class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-5">
+          <div class="space-y-2">
+            <h3 class="font-serif text-xl">4. The testing-grounds mode is a boolean, not an interface</h3>
+            <div class="flex gap-2 text-xs">
+              <span class="bg-amber-500 text-white px-2 py-0.5 rounded-full font-medium">Worth exploring</span>
+              <span class="bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full">local-substitutable</span>
+            </div>
+          </div>
+          <p class="font-mono text-sm text-slate-600">js/sim.js:751-762 (simBegin/simEnd swap globals) · 47 checks in 16 files (verified): net.js 11, combat.js 7, sim.js 7, dev.js 3, main.js 3, area.js 2, update.js 2, world.js 2, tutorial.js 2, audio.js 1, minimap.js 1, mount.js 1, quest.js 1, render.js 1, state.js 1, ui.js 1</p>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="rounded-lg border border-slate-200 bg-stone-50 p-4">
+              <p class="text-xs uppercase tracking-wider text-slate-500 mb-2">Before — a flag every module must remember</p>
+              <div class="space-y-2 text-xs">
+                <div class="border-2 border-red-500 bg-red-50 text-red-800 rounded-lg p-2 text-center font-medium">simState.busy (boolean)<br/><span class="font-normal text-red-600">forget the check → numbers move silently</span></div>
+                <div class="grid grid-cols-4 gap-1.5">
+                  <div class="chip border border-red-300 bg-white rounded p-1 text-center">net.js<br/><b>11</b></div>
+                  <div class="chip border border-red-300 bg-white rounded p-1 text-center">combat.js<br/><b>7</b></div>
+                  <div class="chip border border-red-300 bg-white rounded p-1 text-center">sim.js<br/><b>7</b></div>
+                  <div class="chip border border-red-300 bg-white rounded p-1 text-center">dev.js<br/><b>3</b></div>
+                  <div class="chip border border-red-300 bg-white rounded p-1 text-center">main.js<br/><b>3</b></div>
+                  <div class="chip border border-red-200 bg-white rounded p-1 text-center">area.js<br/><b>2</b></div>
+                  <div class="chip border border-red-200 bg-white rounded p-1 text-center">update.js<br/><b>2</b></div>
+                  <div class="chip border border-red-200 bg-white rounded p-1 text-center">world.js<br/><b>2</b></div>
+                  <div class="chip border border-red-200 bg-white rounded p-1 text-center">tutorial.js<br/><b>2</b></div>
+                  <div class="chip border border-red-200 bg-white rounded p-1 text-center">audio.js<br/><b>1</b></div>
+                  <div class="chip border border-red-200 bg-white rounded p-1 text-center">minimap.js<br/><b>1</b></div>
+                  <div class="chip border border-red-200 bg-white rounded p-1 text-center">mount.js<br/><b>1</b></div>
+                  <div class="chip border border-red-200 bg-white rounded p-1 text-center">quest.js<br/><b>1</b></div>
+                  <div class="chip border border-red-200 bg-white rounded p-1 text-center">render.js<br/><b>1</b></div>
+                  <div class="chip border border-red-200 bg-white rounded p-1 text-center">state.js<br/><b>1</b></div>
+                  <div class="chip border border-red-200 bg-white rounded p-1 text-center">ui.js<br/><b>1</b></div>
+                </div>
+                <p class="text-slate-600">simBegin also swaps store.set, gear, autoCast and dev.god behind the flag.</p>
+              </div>
+            </div>
+            <div class="rounded-lg border border-slate-200 bg-stone-50 p-4">
+              <p class="text-xs uppercase tracking-wider text-slate-500 mb-2">After — one seam, two adapters</p>
+              <div class="space-y-2 text-xs">
+                <div class="deep text-stone-100 rounded-lg p-3">
+                  <p class="uppercase tracking-wider text-stone-300">Grounds mode (interface)</p>
+                  <p class="text-stone-400">"am I in the testing grounds?" — asked once; stand-downs are named, not scattered</p>
+                </div>
+                <div class="text-center text-slate-400">↓ two adapters, so the seam is real ↓</div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="border border-slate-300 rounded p-2 bg-white">Play adapter<br/><span class="text-slate-500">everything runs, saving on</span></div>
+                  <div class="border border-slate-300 rounded p-2 bg-white">Sim adapter<br/><span class="text-slate-500">save, net, audio,<br/>tutorial stand down</span></div>
+                </div>
+                <p class="text-slate-600">Modules declare what they stand down from, once. A missing check fails loudly instead of moving the baseline.</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-sm"><b>Problem:</b> every module that touches net, saving, audio, mounts or the tutorial must remember to check the flag, or the sim baseline moves without an error.</p>
+          <p class="text-sm"><b>Solution:</b> consolidate the 47 checks behind one mode interface with named stand-downs; the flag stops being the seam.</p>
+          <ul class="text-sm text-slate-700 list-disc ml-5 space-y-1">
+            <li>leverage: one mode, 47 call sites</li>
+            <li>a missing check fails loudly</li>
+            <li>the baseline is protected by an interface</li>
+            <li>two adapters justify the seam</li>
+          </ul>
+        </article>
+
+        <!-- ======== CARD 5: Authority ======== -->
+        <article id="c5" class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-5">
+          <div class="space-y-2">
+            <h3 class="font-serif text-xl">5. Authority is marked, but not sealed</h3>
+            <div class="flex gap-2 text-xs">
+              <span class="bg-amber-500 text-white px-2 py-0.5 rounded-full font-medium">Worth exploring</span>
+              <span class="bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full">ports &amp; adapters</span>
+            </div>
+          </div>
+          <p class="font-mono text-sm text-slate-600">js/net.js:497-563 (Authority block), :280 (dispatch), :311-350 (peerMove/peerShot draw) · js/combat.js:37, 88, 121, 284 · js/update.js:126-165 · js/world.js:834, 902 · js/malrec_fight.js:44 · js/past.js:30-50</p>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="rounded-lg border border-slate-200 bg-stone-50 p-4">
+              <p class="text-xs uppercase tracking-wider text-slate-500 mb-2">Before — protocol in one file, rules in six</p>
+              <pre class="mermaid">
+flowchart LR
+    H["Host phone<br/>AUTHORITY block<br/>net.js:497-563<br/>wire protocol: one place"]
+    H -->|monster state| G1["Guest g1<br/>Mirror copies"]
+    H -->|monster state| G2["Guest g2<br/>Mirror copies"]
+    C["combat.js<br/>role + mirror checks<br/>:37, :88, :121, :284"] -.->|combat rules split| H
+    UP["update.js<br/>mirror tick checks<br/>:126-165"] -.->|rules split| H
+    W["world.js · malrec_fight.js · past.js<br/>host-only sends, mirror swaps"] -.->|rules split| H
+    DR["net.js peerMove / peerShot<br/>poses, beams, sounds:<br/>drawing inside the protocol"] -.->|look code stuck to wire| H
+    classDef leak stroke:#dc2626,stroke-width:2px;
+    class C,UP,W,DR leak
+              </pre>
+            </div>
+            <div class="rounded-lg border border-slate-200 bg-stone-50 p-4">
+              <p class="text-xs uppercase tracking-wider text-slate-500 mb-2">After — one seam, two adapters</p>
+              <div class="space-y-2 text-xs">
+                <div class="deep text-stone-100 rounded-lg p-3 space-y-1">
+                  <p class="uppercase tracking-wider text-stone-300">Authority (deep module)</p>
+                  <p class="font-mono">tick(area, players) · apply(action) · broadcast(msg)</p>
+                  <p class="text-stone-400">"who does this monster attack" is decided here, not in combat.js</p>
+                </div>
+                <div class="text-center text-slate-400">↓ two adapters justify the seam ↓</div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="border border-slate-300 rounded p-2 bg-white">Host-phone adapter<br/><span class="text-slate-500">today</span></div>
+                  <div class="border border-dashed border-slate-400 rounded p-2 bg-white">Server adapter<br/><span class="text-slate-500">step 4, when you say</span></div>
+                </div>
+                <p class="text-slate-600">combat.js asks Authority instead of checking roles. Drawing moves out of net.js. Solo play keeps the same baseline.</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-sm"><b>Problem:</b> the wire protocol is centralized, but the rules ("who does this monster attack") are computed in six other files that check role and mirror flags, and drawing sits inside the protocol.</p>
+          <p class="text-sm"><b>Solution:</b> put the authority decisions behind one interface; the host phone is today's adapter, a real server is step 4's adapter.</p>
+          <ul class="text-sm text-slate-700 list-disc ml-5 space-y-1">
+            <li>step 4 attaches at one seam</li>
+            <li>locality: role rules in one module</li>
+            <li>drawing leaves the protocol</li>
+            <li>solo baseline unchanged</li>
+          </ul>
+          <div class="bg-amber-50 border border-amber-300 rounded-lg p-3 text-sm text-amber-900">
+            <b>Context, not a conflict:</b> no ADR exists. CLAUDE.md says step 4 (real server) comes later and "no accounts or server code until I say". This card only prepares the seam; it ships nothing server-side. The friction is real today: every new combat rule must remember the mirror and role branches.
+          </div>
+        </article>
+
+        <!-- ======== CARD 6: effect queues ======== -->
+        <article id="c6" class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-5">
+          <div class="space-y-2">
+            <h3 class="font-serif text-xl">6. Effect queues: a one-line interface, a protocol spread over files</h3>
+            <div class="flex gap-2 text-xs">
+              <span class="bg-amber-500 text-white px-2 py-0.5 rounded-full font-medium">Worth exploring</span>
+              <span class="bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full">in-process</span>
+            </div>
+          </div>
+          <p class="font-mono text-sm text-slate-600">js/anim.js:11-24 (queues), :271-300, :339+, :360+ (dispatch), :296 (bellSolid writes map.hit) · js/render.js:1542, 1562 (draw pass knows queue kinds) · push sites: world.js:177, 745, 769 · kinghead.js · net.js:339 · malrec_fight.js · malrec_finale.js</p>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="rounded-lg border border-slate-200 bg-stone-50 p-4">
+              <p class="text-xs uppercase tracking-wider text-slate-500 mb-2">Before — strings are the protocol</p>
+              <pre class="mermaid">
+flowchart TD
+    P["Push sites (6+ files)<br/>anim.js · world.js · kinghead.js ·<br/>net.js · render.js draw pass ·<br/>malrec_fight.js · malrec_finale.js"]
+    P --> Q["4 effect queues<br/>parts · fxo · hazards · rings<br/>kinds are bare strings"]
+    Q --> X["anim.js dispatch<br/>fxTick, fxDraw, fxDrawLit:<br/>3 if-chains on strings"]
+    X --> RD["render.js:1542, 1562<br/>the draw pass knows queue kinds<br/>('flip'+'up' join the depth sort)"]
+    X -.->|"bellSolid (anim.js:296)<br/>writes the collision grid"| M["map.hit<br/>owned by map.js, built by area.js"]
+    classDef leak stroke:#dc2626,stroke-width:2px;
+    class RD,M leak
+              </pre>
+            </div>
+            <div class="rounded-lg border border-slate-200 bg-stone-50 p-4">
+              <p class="text-xs uppercase tracking-wider text-slate-500 mb-2">After — registered kinds, one owner</p>
+              <div class="space-y-2 text-xs">
+                <div class="deep text-stone-100 rounded-lg p-3 space-y-1">
+                  <p class="uppercase tracking-wider text-stone-300">Effects module (deep)</p>
+                  <p class="font-mono">registered kind: {tick, draw, lit, sort}</p>
+                  <p class="text-stone-400">adding an effect = registering one kind; the queue and the dispatch stay private</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <div class="border border-slate-300 rounded p-2 bg-white flex-1">pushers: one call,<br/>no string protocol</div>
+                  <span class="text-slate-400">→</span>
+                  <div class="border border-slate-300 rounded p-2 bg-white flex-1">collision writes go<br/>through a map.js setter</div>
+                </div>
+                <p class="text-slate-600">The draw pass stops knowing queue kinds; bellSolid stops writing map.hit directly.</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-sm"><b>Problem:</b> adding one effect means editing up to five files that each know a different slice of the same protocol, and a death animation can silently alter collision.</p>
+          <p class="text-sm"><b>Solution:</b> replace string-keyed queues with registered kind objects behind one interface; collision writes get one owner.</p>
+          <ul class="text-sm text-slate-700 list-disc ml-5 space-y-1">
+            <li>one protocol, one owner</li>
+            <li>locality: an effect lives in one kind</li>
+            <li>collision writes get one owner</li>
+            <li>new effect = one registered kind</li>
+          </ul>
+        </article>
+
+        <!-- ======== CARD 7: kill payout hub ======== -->
+        <article id="c7" class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-5">
+          <div class="space-y-2">
+            <h3 class="font-serif text-xl">7. The kill payout is an implicit-contract hub</h3>
+            <div class="flex gap-2 text-xs">
+              <span class="bg-amber-500 text-white px-2 py-0.5 rounded-full font-medium">Worth exploring</span>
+              <span class="bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full">in-process</span>
+            </div>
+          </div>
+          <p class="font-mono text-sm text-slate-600">js/combat.js:180-224 (killMob, mobPay), :162-178 (levelUps calls UI and tutorial) · js/world.js:337-343 (checkPortals reads run.chest/run.portal written in combat.js:212) · js/quest.js · js/net.js:572 (netKill)</p>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="rounded-lg border border-slate-200 bg-stone-50 p-4">
+              <p class="text-xs uppercase tracking-wider text-slate-500 mb-2">Before — one kill, ten owners</p>
+              <pre class="mermaid">
+flowchart LR
+    K["killMob + mobPay<br/>combat.js:180-224"]
+    K --> XP["XP, levelUps<br/>calls applyForks, syncBar,<br/>buildControls, newSpell, tutTen"]
+    K --> L["loot: rollLoot, giveItem,<br/>bags, copper, save()"]
+    K --> QQ["quest.js credit,<br/>journal, kills counter"]
+    K --> RP["run.chest, run.portal<br/>written in combat.js:212"]
+    RP -.->|read far away, no interface| CP["world.js checkPortals:337"]
+    K --> F["seals, finale<br/>(world.js)"]
+    K --> N["netKill (net.js)"]
+    K --> S["sim recording"]
+    classDef leak stroke:#dc2626,stroke-width:2px;
+    class CP leak
+              </pre>
+            </div>
+            <div class="rounded-lg border border-slate-200 bg-stone-50 p-4">
+              <p class="text-xs uppercase tracking-wider text-slate-500 mb-2">After — same one call, named steps inside</p>
+              <div class="space-y-2 text-xs">
+                <div class="border-2 border-slate-700 rounded-lg p-3 bg-white">
+                  <p class="font-mono text-slate-800">killMob(m, how) — callers still make one call</p>
+                  <div class="grid grid-cols-2 gap-2 mt-2">
+                    <div class="border border-slate-300 rounded p-2 bg-stone-50 text-slate-500">Payout<br/><span class="text-slate-400">XP, loot, journal</span></div>
+                    <div class="border border-slate-300 rounded p-2 bg-stone-50 text-slate-500">Presentation<br/><span class="text-slate-400">anim, sfx</span></div>
+                    <div class="border border-slate-300 rounded p-2 bg-stone-50 text-slate-500">Notice<br/><span class="text-slate-400">net, sim</span></div>
+                    <div class="border border-slate-300 rounded p-2 bg-stone-50 text-slate-500">World reactions<br/><span class="text-slate-400">seal, finale, portal</span></div>
+                  </div>
+                </div>
+                <p class="text-slate-600">run.chest readers and writers share one seam. Level-up stops driving the UI and the tutorial from inside combat.js.</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-sm"><b>Problem:</b> one function pays out XP, loot, quest credit, seals, finale, net, sim recording and UI; some of its outputs are read in other files with no interface between them.</p>
+          <p class="text-sm"><b>Solution:</b> split the interior into named steps (payout, presentation, notice, world reactions); killMob stays one call for callers.</p>
+          <ul class="text-sm text-slate-700 list-disc ml-5 space-y-1">
+            <li>locality: the payout contract in one module</li>
+            <li>run.chest readers share the seam</li>
+            <li>combat.js stops calling the UI directly</li>
+            <li>reward changes touch one step</li>
+          </ul>
+        </article>
+
+      </section>
+
+      <!-- ============ SMALLER NOTES ============ -->
+      <section class="space-y-4">
+        <h2 class="font-serif text-2xl border-b border-slate-300 pb-2">Smaller notes (speculative)</h2>
+        <p class="text-sm text-slate-600">Real friction, small fixes. Not full candidates yet.</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <thead>
+              <tr class="text-left text-xs uppercase tracking-wider text-slate-500 border-b border-slate-300">
+                <th class="py-2 pr-4">Friction</th>
+                <th class="py-2 pr-4 font-mono">Where</th>
+                <th class="py-2">Fix direction</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr><td class="py-2 pr-4">Mob attack timing lives in three tables; one silently shadows the others</td><td class="py-2 pr-4 font-mono text-xs">anim.js:180 EATK_T · sprites.js MOB_POSES.t · mob_dirs.js boss8 "t"</td><td class="py-2">One timing per mob in the pose data; delete the shadow table and the merge</td></tr>
+              <tr><td class="py-2 pr-4">Tree new/old fallback copied at every call site</td><td class="py-2 pr-4 font-mono text-xs">area.js:778, 780, 861, 869</td><td class="py-2">One treeFor(A, kind, tx, ty, shade) interface; retiring TREES1 becomes one line</td></tr>
+              <tr><td class="py-2 pr-4">withPet2 swaps a global to reuse pet code; the invariant is kept by hand</td><td class="py-2 pr-4 font-mono text-xs">combat.js:40, 296</td><td class="py-2">Pass the pet as a parameter; delete the swap. Cheapest fix on this page</td></tr>
+              <tr><td class="py-2 pr-4">Death writes DOM from rules code; respawn duplicates zone placement</td><td class="py-2 pr-4 font-mono text-xs">combat.js:290, 410 · world.js:236-244</td><td class="py-2">DOM writes move to ui.js; respawn asks enterZone for placement</td></tr>
+              <tr><td class="py-2 pr-4">Save key scheme written three times</td><td class="py-2 pr-4 font-mono text-xs">save.js upgrade steps · main.js:66 · tutorial.js:18</td><td class="py-2">One schema/keys module used by all three</td></tr>
+              <tr><td class="py-2 pr-4">Version number in four places, read back by regex</td><td class="py-2 pr-4 font-mono text-xs">index.html (62 tags) · main.js:125 · net.js:42 · changes.js</td><td class="py-2">One stamp source; tags generated from it</td></tr>
+              <tr><td class="py-2 pr-4">DEV panel re-implements game rules</td><td class="py-2 pr-4 font-mono text-xs">dev.js:9 (duplicates levelUps) · dev.js:44-58 (teleports)</td><td class="py-2">DEV calls the real functions; breaks loudly instead of silently</td></tr>
+              <tr><td class="py-2 pr-4">Mount button polled by a timer; a second mount implementation lives in dev.js</td><td class="py-2 pr-4 font-mono text-xs">mount.js:125 · dev.js:113 · ui.js:196 · pc.js:15</td><td class="py-2">One owner of the mount UI; no polling</td></tr>
+              <tr><td class="py-2 pr-4">Tutorial "am I running?" flag read in five files</td><td class="py-2 pr-4 font-mono text-xs">combat.js:80 · frames.js:93 · quest.js:47 · ui.js:684</td><td class="py-2">One query for the wizard tour state</td></tr>
+              <tr><td class="py-2 pr-4">Build scheduler knows four modules' generators</td><td class="py-2 pr-4 font-mono text-xs">area.js:56-77</td><td class="py-2">A job-queue interface; the buildArea facade is clean — keep it</td></tr>
+              <tr><td class="py-2 pr-4">UI geometry constants read by other files; DOM created in ui.js moved by others</td><td class="py-2 pr-4 font-mono text-xs">ui.js:8-19 · pc.js:12-16 · mount.js:122 · main.js:21</td><td class="py-2">One owner of button geometry</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ ALREADY DEEP ============ -->
+      <section class="space-y-4">
+        <h2 class="font-serif text-2xl border-b border-slate-300 pb-2">Already deep — keep as they are</h2>
+        <ul class="text-sm space-y-2 ml-5 list-disc text-slate-700">
+          <li><b>spellinfo.js</b> — one interface, <span class="font-mono text-xs">spellInfo(a, o)</span>, hides 310 lines of number derivation; three callers. A textbook deep module.</li>
+          <li><b>critters.js</b> — <span class="font-mono text-xs">furTick / drawFur</span> hide a BFS, occlusion masks and a five-state machine. Deep.</li>
+          <li><b>area.js buildArea</b> — a clean facade over the generator build; callers never see generators. Keep the facade.</li>
+          <li><b>sim.js rules sharing</b> — the sim drives the real <span class="font-mono text-xs">update()</span>, <span class="font-mono text-xs">cast()</span>, <span class="font-mono text-xs">hitMob()</span> and <span class="font-mono text-xs">killMob()</span>. Only the decision layer (BOTS playbooks) is parallel. That is one shared seam for rules — good design, keep it.</li>
+          <li><b>fx.js</b> — deep, but mis-filed: <span class="font-mono text-xs">moveToward</span> (fx.js:66-99) holds movement physics used by mobs, pets, follow and the sim, while the header says "floating numbers and log". A locality note, not a shallowness problem.</li>
+        </ul>
+        <p class="text-sm text-slate-600"><b>No automated coverage today:</b> loot distributions, souls, save upgrades, multiplayer play, boss finale/seals/locks, the quest line, tutorial, mount and critters. check.py covers maps, load, areas, every class casting, and the sim baseline. The only test seam, <span class="font-mono text-xs">window.__game</span> (main.js:36), exposes ~50 internals rather than an interface, so tests pin internals.</p>
+      </section>
+
+      <!-- ============ TOP RECOMMENDATION ============ -->
+      <section id="top-recommendation" class="deep text-stone-100 rounded-xl p-8 space-y-3">
+        <p class="text-xs uppercase tracking-wider text-stone-400">Top recommendation</p>
+        <h2 class="font-serif text-3xl"><a href="#c1" class="underline decoration-stone-500 hover:decoration-stone-300">1. Ability kinds are dispatched in four modules</a></h2>
+        <p class="text-stone-300 text-sm max-w-3xl">It is the documented extension point — "add a class by adding data, not new code paths" — and today adding one kind means editing combat.js, spellinfo.js, net.js and anim.js together. A per-kind record makes the promise true, gives locality to every future ability, and lets tests exercise a kind without casting through the whole game. The move is additive: readers can adopt the record first while combat.js migrates gradually. Runner-up: <a href="#c2" class="underline decoration-stone-500">candidate 2</a> is the biggest testability win — the draw pass is the only place frame choice exists, so none of it is tested.</p>
+      </section>
+
+      <footer class="text-xs text-slate-400 pb-8">Generated 2026-12-20 · three scout agents + manual verification against source · no files in the repo were changed</footer>
+    </main>
+  </body>
+</html>
