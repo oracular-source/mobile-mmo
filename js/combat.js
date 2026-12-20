@@ -756,6 +756,10 @@ function passMult(a,t){const P=C.pass;if(!P||a.id!==P.main||!t)return 1;
   if(P.kind==='far'){const f=Math.max(0,Math.min(1,(dist(player,t)-18)/Math.max(1,a.range-18)));return 1+P.x*f}
   if(P.kind==='stack'){const ids=new Set();t.dots.forEach(d=>{if(!d.pet)ids.add(d.id)});return 1+P.x*Math.min(P.max,ids.size+(t.aslow>0?1:0))}
   return 1}
+// A light attack slow from a hit (Mind Lash, BAL2 Dec 20). Skipped while a stronger slow (Slow Mind, Drowsy) is on,
+// so it never waters one down.
+function hitSlowOn(t,h){if(t.aslow>0&&(t.aslowX||MOBX.aslow)>h.x)return;
+  t.aslow=Math.max(t.aslow||0,h.dur*durMult(t));t.aslowX=h.x;t.slowCast=0} // swings only, never casts
 // Cleric's Grace, spent by a direct heal as it starts: quicker (cast clock runs faster) and cheaper.
 function graceTake(a){const P=C.pass;if(!P||P.kind!=='grace'||a.kind!=='heal'||!(player.pb>0))return null;const n=player.pb;player.pb=0;return {spd:1/Math.max(0.2,1-P.spd*n),mx:1-P.mana*n}}
 function applyAbilityCore(a,t,fromHide){
@@ -787,6 +791,7 @@ function applyAbilityCore(a,t,fromHide){
     // Crane Kick (Monk fork): the landing stuns every mob around you. Tiger Leap: the kick comes back if this mob dies soon.
     if(a.crane)mobs.filter(m=>!m.dead&&dist(m,player)<=a.craneR+pad(m)).forEach(m=>{m.stun=Math.max(m.stun||0,a.crane*(m.def.boss?0.5:1)*durMult(m));m.mez=0;floatText(m.x,m.y-26,'STUN','#9fb8e0')});
     if(a.tiger)t.tiger=a.tiger;
+    if(a.hitSlow&&!t.dead)hitSlowOn(t,a.hitSlow); // Mind Lash's light attack slow (BAL2, Dec 20)
     // Owner (Nov 28): a Ranger with no bow throws a rock for Shoot (looks only, same hit); bare-handed hits show no sparkles.
     const rock=a.shot&&!hasBow(),bare=rock||a.melee||a.shot; // owner (Nov 28): no generic hit sparkles on any weapon hit (punch, sword, rapier, arrow, rock); each attack gets its own impact look later
     const arrow=a.shot&&!rock; // with a bow: a real arrow flies from the bow at the release (owner, Nov 28), not a line

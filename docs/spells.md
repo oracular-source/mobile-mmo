@@ -35,9 +35,9 @@ Rules for every ability (from the code, not repeated below):
 | Tanglefoot | snare | 1 | 6→14 | 0 | 18→10 | 5 | 24→38 | 24s snare | 28s snare | 33s snare | 38s snare |
 | Creeping Rot | dot | 5 | 11→19 | 0 | 12→6 | 5 | 18→23 | — | 10–12/tick ×6 ≈66 | 17–21/tick ×6 ≈114 | 24–30/tick ×7 ≈189 |
 | Rootgrip | root | 7 | 11→17 | 0.6 | 24→12 | 5 | 12→16 | — | — | 13.5s hold | 16s hold |
-| Barkskin | buff | 8 | 17→24 | 0 | 30→15 | — | 120 | — | — | 120s | 120s |
+| Barkskin | buff | 9 | 18→24 | 0 | 30→15 | — | 120 | — | — | 120s | 120s |
 | Thornskin | buff | 11 | 20→24 | 0 | 6 | — | 120 | — | — | — | 4–5 per hit |
-| Starfire | nuke | 9 | 18→24 | 2.5 | 8→5 | 5 | — | — | — | 71–97 | 99–135 |
+| Starfire | nuke | 8 | 17→24 | 2.5 | 8→5 | 5 | — | — | — | 71–97 | 99–135 |
 | Tanglefoot → **Thornsnare** | snare | 10 | 11→14 | 0 | 10 | 5 | 33→38 | — | — | 33s snare | 38s snare |
 | Tanglefoot → **Tangle Field** | snare | 10 | 11→14 | 0 | 10 | 5 | 33→38 | — | — | 33s snare | 38s snare |
 | Creeping Rot → **Sap Strength** | dot | 12 | 17→19 | 0 | 6.8→6 | 5 | 21.5→23 | — | — | — | 26–32/tick ×7 ≈201 |
@@ -86,19 +86,19 @@ Rules for every ability (from the code, not repeated below):
 | Ability | Kind | Lv | Mana | Cast | CD | Range | Dur | Lv 1 | Lv 5 | Lv 10 | Lv 15 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Strike | nuke | 1 | 0 | 0 | — | 1.1 | — | 9–12 | 19–25 | 31–43 | 44–60 |
-| Bandage | heal | 3 | 0 | 2 | 20→12 | — | — | — | 33–41 | 56–68 | 78–96 |
-| Throw Stone | nuke | 8 | 0 | 0 | 6→4 | 5 | — | — | — | 11–15 | 15–21 |
+| Bandage | heal | 5 | 0 | 2 | 20→12 | — | — | — | 33–41 | 56–68 | 78–96 |
+| Throw Stone | nuke | 9 | 0 | 0 | 6→4 | 5 | — | — | — | 11–15 | 15–21 |
 | Shield Bash | stun | 1 | 0 | 0 | 12→8 | 1.1 | 2→3.4 | 4–6, stun 2s | 8–10, stun 2.4s | 12–16, stun 2.9s | 16–22, stun 3.4s |
-| Hamstring | snare | 5 | 0 | 0 | 18→10 | 1.1 | 16→26 | — | 16s snare | 21s snare | 26s snare |
-| Defensive Stance | buff | 7 | 0 | 0 | 45→30 | — | 10→14 | — | — | 11.5s | 14s |
-| Cleave | cleave | 9 | 0 | 0 | 10→6 | — | — | — | — | 26–36 each | 37–50 each |
+| Hamstring | snare | 7 | 0 | 0 | 18→10 | 1.1 | 16→24 | — | — | 19s snare | 24s snare |
+| Defensive Stance | buff | 8 | 0 | 0 | 45→30 | — | 10→13.5 | — | — | 11s | 13.5s |
+| Cleave | cleave | 3 | 0 | 0 | 10→6 | — | — | — | 16–21 each | 26–36 each | 37–50 each |
 | Taunt | taunt | 11 | 0 | 0 | 8→6 | 2.5 | — | — | — | — | — |
 | Shield Bash → **Shield Slam** | stun | 10 | 0 | 0 | 8 | 1.1 | 4.6→5.4 | — | — | 12–16, stun 4.6s | 16–22, stun 5.4s |
 | Shield Bash → **Shield Sweep** | stun | 10 | 0 | 0 | 8 | 1.1 | 2.9→3.4 | — | — | 12–16, stun 2.9s | 16–22, stun 3.4s |
-| Cleave → **Whirlwind** | cleave | 12 | 0 | 0 | 8.5→6 | — | — | — | — | — | 41–55 each |
-| Cleave → **Sunder** | cleave | 12 | 0 | 0 | 8.5→6 | — | — | — | — | — | 37–50 each |
-| Defensive Stance → **Iron Stance** | buff | 14 | 0 | 0 | 34.5→30 | — | 18.2→18.8 | — | — | — | 18.8s |
-| Defensive Stance → **Retaliation** | buff | 14 | 0 | 0 | 34.5→30 | — | 8.1→8.4 | — | — | — | 8.4s |
+| Cleave → **Whirlwind** | cleave | 12 | 0 | 0 | 6 | — | — | — | — | — | 41–55 each |
+| Cleave → **Sunder** | cleave | 12 | 0 | 0 | 6 | — | — | — | — | — | 37–50 each |
+| Defensive Stance → **Iron Stance** | buff | 14 | 0 | 0 | 36→30 | — | 17.6→18.2 | — | — | — | 18.2s |
+| Defensive Stance → **Retaliation** | buff | 14 | 0 | 0 | 36→30 | — | 7.8→8.1 | — | — | — | 8.1s |
 
 ### Warrior: rules
 
@@ -130,7 +130,7 @@ Rules for every ability (from the code, not repeated below):
   - Each mob rolls its own resist.
 - **Defensive Stance → Iron Stance (lv 14 choice for Defensive Stance)** (Defense). You take 65% less damage from every hit. Your melee hits 25% softer. Stacking: Recast refreshes it.
 - **Defensive Stance → Retaliation (lv 14 choice for Defensive Stance)** (Defense). You take 50% less damage from every hit. Stacking: Recast refreshes it.
-  - Retaliation: every hit you take strikes back for 17.
+  - Retaliation: every hit you take strikes back for 15.
 
 ## Rogue
 
@@ -139,8 +139,8 @@ Rules for every ability (from the code, not repeated below):
 | Ability | Kind | Lv | Mana | Cast | CD | Range | Dur | Lv 1 | Lv 5 | Lv 10 | Lv 15 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Stab | nuke | 1 | 0 | 0 | — | 1.1 | — | 4–6 ×2 | 9–12 ×2 | 15–20 ×2 | 21–28 ×2 |
-| Backstab | backstab | 1 | 0 | 0 | 10→6 | 1.1 | — | behind 29–35 / Hide 43–53 | behind 72–88 / Hide 108–132 | behind 126–154 / Hide 189–231 | behind 180–220 / Hide 270–330 |
-| Hide | stealth | 2 | 0 | 0 | 6→3 | — | — | — | — | — | — |
+| Backstab | backstab | 2 | 0 | 0 | 10→6 | 1.1 | — | — | behind 72–88 / Hide 108–132 | behind 126–154 / Hide 189–231 | behind 180–220 / Hide 270–330 |
+| Hide | stealth | 1 | 0 | 0 | 6→3 | — | — | — | — | — | — |
 | Throwing Knife | nuke | 5 | 0 | 0 | 6→4 | 5 | — | — | 8–10 | 13–17 | 18–24 |
 | Gouge | stun | 8 | 0 | 0 | 10→6 | 1.1 | 3.5→4.2 | — | — | 11–15, stun 3.7s | 15–21, stun 4.2s |
 | Rend | dot | 9 | 0 | 0 | 12→6 | 1.1 | 15→18 | — | — | 22–26/tick ×5 ≈120 | 31–37/tick ×6 ≈204 |
@@ -201,10 +201,10 @@ Rules for every ability (from the code, not repeated below):
 | Lifetap | lifetap | 1 | 4→9 | 0 | — | 3.8 | — | 7–10 | 15–21 | 26–35 | 36–48 |
 | Raise Bones | pet | 3 | 17→30 | 3 | 30→15 | — | — | — | 86 hp, 9–13/1.8s | 146 hp, 15–23/1.8s | 206 hp, 22–32/1.8s |
 | Siphon Plague | dot | 1 | 9→18 | 0 | 10→5 | 5 | 18→25 | 5–7/tick ×6 ≈36 | 13–15/tick ×6 ≈84 | 22–26/tick ×7 ≈168 | 31–37/tick ×8 ≈272 |
-| Dread | fear | 7 | 11→16 | 0 | 20→12 | 5 | 6→8.4 | — | — | 6.9s | 8.4s |
+| Dread | fear | 8 | 12→16 | 0 | 20→12 | 5 | 6→8.1 | — | — | 6.6s | 8.1s |
 | Grave Shroud | feign | 9 | 8→10 | 0 | 60→35 | — | — | — | — | 8s on the pet | 8s on the pet |
-| Mend Bones | petheal | 5 | 13→20 | 1 | 10→6 | — | — | — | 54–66 | 90–110 | 126–154 |
-| Clinging Darkness | snare | 8 | 14→18 | 0 | 12→8 | 5 | 18→21.5 | — | — | 19s snare, 13–16/tick ×6 | 21.5s snare, 18–23/tick ×7 |
+| Mend Bones | petheal | 7 | 14→20 | 1 | 10→6 | — | — | — | — | 90–110 | 126–154 |
+| Clinging Darkness | snare | 5 | 12→18 | 0 | 12→8 | 5 | 18→23 | — | 18s snare, 8–9/tick ×6 | 20.5s snare, 13–16/tick ×6 | 23s snare, 18–23/tick ×7 |
 | Bone Shield | buff | 11 | 17→20 | 0 | 20→12 | — | 30 | — | — | — | 3 hits, up to 22 each |
 | Raise Bones → **Bone Pair** | pet | 10 | 25→30 | 3 | 19.5→15 | — | — | — | — | 88 hp, 10–16/1.8s | 124 hp, 15–22/1.8s |
 | Raise Bones → **Bone Knight** | pet | 10 | 25→30 | 3 | 19.5→15 | — | — | — | — | 219 hp, 15–23/1.8s | 309 hp, 22–33/1.8s |
@@ -333,6 +333,7 @@ Rules for every ability (from the code, not repeated below):
 ### Enchanter: rules
 
 - **Mind Lash** (Nuke). Hits your target.
+  - Each hit slows the enemy's attacks by 9% for 6s (not on top of a stronger slow).
   - Your summon steals speed from what you slow: it attacks up to 70% faster against a slowed enemy, and keeps it for 4s after.
 - **Mind Rot** (DoT). Poisons your target: it takes damage every 3s. Stacking: Recast replaces it (restarts the timer; no stacking).
   - Lasts longer on lower-level mobs, shorter on higher ones. Ticks can crit and don't break roots.
@@ -501,15 +502,15 @@ Rules for every ability (from the code, not repeated below):
 | Ability | Kind | Lv | Mana | Cast | CD | Range | Dur | Lv 1 | Lv 5 | Lv 10 | Lv 15 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Frost Bolt | nuke | 1 | 5→13 | 0 | — | 5 | — | 8–11 | 17–23 | 29–39 | 40–54 |
-| Blink | blink | 3 | 6→12 | 0 | 12→6 | — | — | — | — | — | — |
+| Blink | blink | 5 | 7→12 | 0 | 12→6 | — | — | — | — | — | — |
 | Freeze | root | 1 | 7→17 | 0 | 14→8 | 5 | 8→13.6 | 8s hold | 9.6s hold | 11.6s hold | 13.6s hold |
-| Shatter | nuke | 5 | 10→17 | 0 | 10→6 | 5 | — | — | 60–82 | 99–133 | 137–185 |
+| Shatter | nuke | 3 | 8→17 | 0 | 10→6 | 5 | — | — | 60–82 | 99–133 | 137–185 |
 | Fireball | nuke | 8 | 27→38 | 2 | 8→5 | 5 | — | — | — | 73–99 | 102–137 |
 | Frost Nova | cleave | 7 | 22→34 | 0 | 20→12 | — | — | — | — | 26–35 each, root 3.6s | 36–48 each, root 4.6s |
 | Mana Shield | buff | 9 | 18→24 | 0 | 24→15 | — | 12→15.6 | — | — | 12.6s | 15.6s |
 | Flame Wall | ground | 11 | 36→43 | 0 | 24→16 | 5 | 8 | — | — | — | 12–14/tick ×8 ≈104 |
-| Shatter → **Deep Shatter** | nuke | 10 | 13→17 | 0 | 8→6 | 5 | — | — | — | 169–229 | 235–318 |
-| Shatter → **Shatter Burst** | nuke | 10 | 13→17 | 0 | 8→6 | 5 | — | — | — | 99–133 | 137–185 |
+| Shatter → **Deep Shatter** | nuke | 10 | 13→17 | 0 | 7.2→6 | 5 | — | — | — | 169–229 | 235–318 |
+| Shatter → **Shatter Burst** | nuke | 10 | 13→17 | 0 | 7.2→6 | 5 | — | — | — | 99–133 | 137–185 |
 | Frost Nova → **Deep Freeze** | cleave | 12 | 29→34 | 0 | 16→12 | — | — | — | — | — | 36–48 each, root 9.2s |
 | Frost Nova → **Nova Blast** | cleave | 12 | 29→34 | 0 | 16→12 | — | — | — | — | — | 54–72 each, root 2.3s |
 | Fireball → **Pyroblast** | nuke | 14 | 64→67 | 3 | 6.2→5 | 5 | — | — | — | — | 203–275 |
@@ -553,18 +554,18 @@ Rules for every ability (from the code, not repeated below):
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Elemental Lash | nuke | 1 | 5→13 | 0 | — | 2.5 | — | 6–8 | 13–17 | 21–29 | 30–40 |
 | Summon Earth | pet | 1 | 15→36 | 3 | 8→5 | — | — | 49 hp, 3–5/2s | 109 hp, 7–11/2s | 184 hp, 12–19/2s | 259 hp, 18–26/2s |
-| Summon Fire | pet | 5 | 21→36 | 3 | 8→5 | — | — | — | 58 hp, 11–17/1.6s | 98 hp, 19–29/1.6s | 138 hp, 27–41/1.6s |
-| Mend Elemental | petheal | 3 | 11→22 | 1 | 8→5 | — | — | — | 46–56 | 77–95 | 109–133 |
-| Burnout | petbuff | 8 | 14→19 | 0 | 30→20 | — | 20 | — | — | 20s | 20s |
+| Summon Fire | pet | 3 | 18→36 | 3 | 8→5 | — | — | — | 58 hp, 11–17/1.6s | 98 hp, 19–29/1.6s | 138 hp, 27–41/1.6s |
+| Mend Elemental | petheal | 5 | 13→22 | 1 | 8→5 | — | — | — | 46–56 | 77–95 | 109–133 |
+| Burnout | petbuff | 7 | 13→19 | 0 | 30→20 | — | 20 | — | — | 20s | 20s |
 | Detonate | detonate | 9 | 18→24 | 0 | 20→12 | — | — | — | — | earth 43–57 / fire 111–150 | earth 60–81 / fire 155–209 |
-| Flame Shield | buff | 7 | 19→29 | 1 | 10 | — | until death | — | — | 4–5 per hit | 8–9 per hit |
+| Flame Shield | buff | 8 | 20→29 | 1 | 10 | — | until death | — | — | 3–4 per hit | 7–8 per hit |
 | Elemental Link | buff | 11 | 20→24 | 0 | 45→30 | — | 10 | — | — | — | 10s |
 | Detonate → **Volatile** | detonate | 10 | 19→24 | 0 | 19.2→12 | — | — | — | — | earth 72–97 / fire 187–253 | earth 101–136 / fire 261–354 |
 | Detonate → **Rebirth** | detonate | 10 | 19→24 | 0 | 19.2→12 | — | — | — | — | earth 38–52 / fire 99–135 | earth 54–72 / fire 139–188 |
-| Burnout → **Overdrive** | petbuff | 12 | 17→19 | 0 | 26→20 | — | 10 | — | — | — | 10s |
-| Burnout → **Wildfire** | petbuff | 12 | 17→19 | 0 | 26→20 | — | 20 | — | — | — | 20s |
-| Flame Shield → **Inferno Shield** | buff | 14 | 28→29 | 1 | 10 | — | until death | — | — | — | 11–14 per hit |
-| Flame Shield → **Shared Flames** | buff | 14 | 28→29 | 1 | 10 | — | until death | — | — | — | 10–12 per hit |
+| Burnout → **Overdrive** | petbuff | 12 | 17→19 | 0 | 25→20 | — | 10 | — | — | — | 10s |
+| Burnout → **Wildfire** | petbuff | 12 | 17→19 | 0 | 25→20 | — | 20 | — | — | — | 20s |
+| Flame Shield → **Inferno Shield** | buff | 14 | 28→29 | 1 | 10 | — | until death | — | — | — | 10–13 per hit |
+| Flame Shield → **Shared Flames** | buff | 14 | 28→29 | 1 | 10 | — | until death | — | — | — | 9–11 per hit |
 
 ### Magician: rules
 
@@ -610,10 +611,10 @@ Rules for every ability (from the code, not repeated below):
 | Ability | Kind | Lv | Mana | Cast | CD | Range | Dur | Lv 1 | Lv 5 | Lv 10 | Lv 15 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Shoot | nuke | 1 | 0 | 0 | — | 5 | — | 8–11 | 18–24 | 30–40 | 42–56 |
-| Hunter's Mark | mark | 7 | 6→10 | 0 | 6→4 | 5 | — | — | — | +20% | +20% |
+| Hunter's Mark | mark | 3 | 5→10 | 0 | 6→4 | 5 | — | — | +20% | +20% | +20% |
 | Ensnaring Shot | snare | 1 | 5→12 | 0 | 14→8 | 5 | 14→25.2 | 4–5 + 14s snare | 8–10 + 17.2s snare | 13–17 + 21.2s snare | 18–24 + 25.2s snare |
 | Spike Trap | trap | 8 | 10→14 | 0 | 8→5 | — | — | — | — | 25–31 + bleed ≈23 | 52–64 + bleed ≈51 |
-| Disengage | blink | 3 | 0 | 0 | 12→8 | — | — | — | — | — | — |
+| Disengage | blink | 7 | 0 | 0 | 12→8 | — | — | — | — | — | — |
 | Salve | heal | 5 | 11→19 | 1.5 | 8→5 | — | — | — | 41–51 | 68–84 | 95–117 |
 | Volley | ground | 9 | 18→24 | 0 | 20→12 | 5 | 4 | — | — | 5–6/tick ×4 ≈22 | 12–15/tick ×4 ≈54 |
 | Rapid Fire | buff | 11 | 0 | 0 | 40→25 | — | 6 | — | — | — | 6s |
@@ -621,8 +622,8 @@ Rules for every ability (from the code, not repeated below):
 | Spike Trap → **Blast Trap** | trap | 10 | 11→14 | 0 | 7.4→5 | — | — | — | — | 25–31 + bleed ≈23 | 52–64 + bleed ≈51 |
 | Volley → **Rain of Arrows** | ground | 12 | 21→24 | 0 | 17.6→12 | 5 | 6 | — | — | — | 10–12/tick ×6 ≈66 |
 | Volley → **Pinning Volley** | ground | 12 | 21→24 | 0 | 17.6→12 | 5 | 4 | — | — | — | 13–16/tick ×4 ≈58 |
-| Disengage → **Recoil Shot** | blink | 14 | 0 | 0 | 8 | — | — | — | — | — | — |
-| Disengage → **Double Hop** | blink | 14 | 0 | 0 | 8 | — | — | — | — | — | — |
+| Disengage → **Recoil Shot** | blink | 14 | 0 | 0 | 9.2→8 | — | — | — | — | — | — |
+| Disengage → **Double Hop** | blink | 14 | 0 | 0 | 9.2→8 | — | — | — | — | — | — |
 
 ### Ranger: rules
 
@@ -660,29 +661,29 @@ Rules for every ability (from the code, not repeated below):
 
 | Ability | Kind | Lv | Mana | Cast | CD | Range | Dur | Lv 1 | Lv 5 | Lv 10 | Lv 15 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Palm Strike | nuke | 1 | 0 | 0 | — | 1.1 | — | 10–14 | 20–26 | 31–43 | 43–59 |
+| Palm Strike | nuke | 1 | 0 | 0 | — | 1.1 | — | 10–14 | 20–27 | 33–44 | 45–61 |
 | Mend | heal | 5 | 0 | 0 | 40→25 | — | — | — | 48–58 | 79–97 | 111–135 |
-| Flying Kick | nuke | 1 | 0 | 0 | 12→8 | 3.8 | — | 7–10 | 15–21 | 26–35 | 36–48 |
+| Flying Kick | nuke | 1 | 0 | 0 | 12→8 | 3.8 | — | 7–10 | 16–21 | 26–36 | 37–50 |
 | Feign Death | feign | 8 | 0 | 0 | 20→12 | — | — | — | — | — | — |
-| Leg Sweep | stun | 9 | 0 | 0 | 10→6 | 1.1 | 2→2.6 | — | — | 11–15, stun 2.1s | 15–21, stun 2.6s |
-| Flurry | nuke | 3 | 0 | 0 | 14→9 | 1.1 | — | — | 8–10 ×5 | 13–17 ×5 | 18–24 ×5 |
+| Leg Sweep | stun | 9 | 0 | 0 | 10→6 | 1.1 | 2→2.6 | — | — | 11–15, stun 2.1s | 16–21, stun 2.6s |
+| Flurry | nuke | 3 | 0 | 0 | 14→9 | 1.1 | — | — | 8–11 ×5 | 13–18 ×5 | 18–25 ×5 |
 | Deflect | buff | 11 | 0 | 0 | 40→28 | — | 3→3.4 | — | — | — | 3.4s |
-| Dragon Strike | nuke | 7 | 0 | 0 | 16→10 | 1.1 | — | — | — | 66–90 | 92–124 |
+| Dragon Strike | nuke | 7 | 0 | 0 | 16→10 | 1.1 | — | — | — | 69–93 | 95–129 |
 | Feign Death → **Perfect Split** | feign | 10 | 0 | 0 | 18.8→12 | — | — | — | — | — | — |
 | Feign Death → **Still Water** | feign | 10 | 0 | 0 | 18.8→12 | — | — | — | — | — | — |
-| Flurry → **Hundred Fists** | nuke | 12 | 0 | 0 | 9.5→9 | 1.1 | — | — | — | — | 15–20 ×7 |
-| Flurry → **Whirling Flurry** | nuke | 12 | 0 | 0 | 9.5→9 | 1.1 | — | — | — | — | 18–24 ×6 |
-| Flying Kick → **Tiger Leap** | nuke | 14 | 0 | 0 | 8 | 3.8 | — | — | — | — | 39–52 |
-| Flying Kick → **Crane Kick** | nuke | 14 | 0 | 0 | 8 | 3.8 | — | — | — | — | 18–24 ×2 |
+| Flurry → **Hundred Fists** | nuke | 12 | 0 | 0 | 9.5→9 | 1.1 | — | — | — | — | 15–21 ×7 |
+| Flurry → **Whirling Flurry** | nuke | 12 | 0 | 0 | 9.5→9 | 1.1 | — | — | — | — | 18–25 ×6 |
+| Flying Kick → **Tiger Leap** | nuke | 14 | 0 | 0 | 8 | 3.8 | — | — | — | — | 40–54 |
+| Flying Kick → **Crane Kick** | nuke | 14 | 0 | 0 | 8 | 3.8 | — | — | — | — | 18–25 ×2 |
 
 ### Monk: rules
 
 - **Palm Strike** (Melee). Hits your target.
   - Each hit that lands takes 1s off Flurry's cooldown.
-  - Your next skill is quicker: you wait 1s after it instead of 1.5s. That skill doesn't set it up again.
+  - Your next skill is quicker: you wait 1.05s after it instead of 1.5s. That skill doesn't set it up again.
 - **Mend** (Instant heal). Heals you (or the player you picked in a group).
 - **Flying Kick** (Leap + kick). Leap to your target and kick it.
-  - Your next skill is quicker: you wait 1s after it instead of 1.5s. That skill doesn't set it up again.
+  - Your next skill is quicker: you wait 1.05s after it instead of 1.5s. That skill doesn't set it up again.
   - You leap next to the target first (stops at walls).
 - **Feign Death** (Split the pull). Drop to the ground: every mob fighting you walks home except your target. Alone with one mob: it drops that one too.
   - Mobs sent home stay calm for 10s.
@@ -708,11 +709,11 @@ Rules for every ability (from the code, not repeated below):
   - The punches go round every mob within 1.5 tiles of you, your target first.
   - Each hit lands on its own frame of the move.
 - **Flying Kick → Tiger Leap (lv 14 choice for Flying Kick)** (Leap + kick). Leap to your target and kick it.
-  - Your next skill is quicker: you wait 1s after it instead of 1.5s. That skill doesn't set it up again.
+  - Your next skill is quicker: you wait 1.05s after it instead of 1.5s. That skill doesn't set it up again.
   - You leap next to the target first (stops at walls).
   - If the mob dies within 3s, Flying Kick is ready again.
 - **Flying Kick → Crane Kick (lv 14 choice for Flying Kick)** (Leap + kick). Several quick hits on your target, each with its own roll and crit.
-  - Your next skill is quicker: you wait 1s after it instead of 1.5s. That skill doesn't set it up again.
+  - Your next skill is quicker: you wait 1.05s after it instead of 1.5s. That skill doesn't set it up again.
   - You leap next to the target first (stops at walls).
   - Landing stuns every mob within 1.5 tiles for 1.5s (half on bosses).
   - Each hit lands on its own frame of the move.
@@ -725,16 +726,16 @@ Rules for every ability (from the code, not repeated below):
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Spear Jab | nuke | 1 | 0 | 0 | — | 1.1 | — | 7–10 | 15–21 | 26–35 | 36–48 |
 | Sicken | dot | 1 | 7→17 | 0 | 8→5 | 5 | 18→25 | 5–7/tick ×6 ≈36 | 13–15/tick ×6 ≈84 | 22–26/tick ×7 ≈168 | 31–37/tick ×8 ≈272 |
-| Minor Healing | heal | 3 | 9→18 | 1.5 | 6→3 | — | — | — | 40–48 | 67–81 | 94–114 |
-| Drowsy | slow | 5 | 8→14 | 0 | 12→8 | 5 | 24→34 | — | 30% slower, 24s | 30% slower, 29s | 30% slower, 34s |
-| Swarm | dot | 7 | 13→19 | 0 | 10→6 | 5 | 15→19 | — | — | 22–26/tick ×5 ≈120 | 31–37/tick ×6 ≈204 |
+| Minor Healing | heal | 5 | 11→18 | 1.5 | 6→3 | — | — | — | 40–48 | 67–81 | 94–114 |
+| Drowsy | slow | 7 | 10→14 | 0 | 12→8 | 5 | 24→32 | — | — | 30% slower, 27s | 30% slower, 32s |
+| Swarm | dot | 3 | 10→19 | 0 | 10→6 | 5 | 15→21 | — | 13–15/tick ×5 ≈70 | 22–26/tick ×6 ≈144 | 31–37/tick ×7 ≈238 |
 | Venom Totem | ground | 8 | 17→24 | 0 | 24→16 | — | 20 | — | — | 6–8/tick ×10 ≈72 | 14–17/tick ×10 ≈152 |
 | Spirit Ward | buff | 9 | 25→34 | 1.5 | 10 | — | until death | — | — | until death | until death |
 | Spirit Offering | canni | 11 | 0 | 0 | 8→5 | — | — | — | — | — | 33 hp → 40 mana |
-| Drowsy → **Torpor** | slow | 10 | 11→14 | 0 | 10→8 | 5 | 29→34 | — | — | 43% slower, 29s | 43% slower, 34s |
-| Drowsy → **Drowsy Cloud** | slow | 10 | 11→14 | 0 | 10→8 | 5 | 29→34 | — | — | 23% slower, 29s | 23% slower, 34s |
-| Swarm → **Locust Swarm** | dot | 12 | 17→19 | 0 | 8→6 | 5 | 17.5→19 | — | — | — | 31–37/tick ×6 ≈204 |
-| Swarm → **Stinging Swarm** | dot | 12 | 17→19 | 0 | 8→6 | 5 | 17.5→19 | — | — | — | 34–41/tick ×6 ≈224 |
+| Drowsy → **Torpor** | slow | 10 | 11→14 | 0 | 10.8→8 | 5 | 27→32 | — | — | 43% slower, 27s | 43% slower, 32s |
+| Drowsy → **Drowsy Cloud** | slow | 10 | 11→14 | 0 | 10.8→8 | 5 | 27→32 | — | — | 23% slower, 27s | 23% slower, 32s |
+| Swarm → **Locust Swarm** | dot | 12 | 17→19 | 0 | 6.4→6 | 5 | 19.5→21 | — | — | — | 31–37/tick ×7 ≈238 |
+| Swarm → **Stinging Swarm** | dot | 12 | 17→19 | 0 | 6.4→6 | 5 | 19.5→21 | — | — | — | 34–41/tick ×7 ≈262 |
 | Venom Totem → **Toxic Totem** | ground | 14 | 23→24 | 0 | 19.2→16 | — | 20 | — | — | — | 18–22/tick ×10 ≈199 |
 | Venom Totem → **Mending Totem** | ground | 14 | 23→24 | 0 | 19.2→16 | — | 20 | — | — | — | 14–17/tick ×10 ≈152 + heal 11/tick |
 
@@ -782,14 +783,14 @@ Rules for every ability (from the code, not repeated below):
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Slash | nuke | 1 | 0 | 0 | — | 1.1 | — | 11–14 | 23–31 | 38–52 | 54–72 |
 | Song of Mending | song | 3 | 6→12 | 0 | 2 | — | — | — | 5/pulse | 11/pulse | 17/pulse |
-| Dirge | song | 1 | 5→12 | 0 | 2 | — | — | 6–7/pulse | 16–20/pulse | 30–37/pulse | 43–53/pulse |
-| Song of Travel | song | 5 | 4→7 | 0 | 2 | — | — | — | +60% run | +60% run | +60% run |
-| Lullaby | mez | 7 | 13→19 | 0 | 10→7 | 4.4 | 9→10.6 | — | — | 9.6s | 10.6s |
-| Chant of Blades | song | 8 | 8→12 | 0 | 2 | — | — | — | — | 25% faster swings | 25% faster swings |
-| Discord | song | 9 | 9→12 | 0 | 2 | — | — | — | — | mobs swing 2.5s | mobs swing 2.5s |
-| Crescendo | crescendo | 11 | 23→28 | 0 | 60→40 | — | — | — | — | — | 4× |
-| Crescendo → **Finale** | crescendo | 11 | 23→28 | 0 | 60→40 | — | — | — | — | — | 5.5× |
-| Crescendo → **Encore** | crescendo | 11 | 23→28 | 0 | 60→40 | — | — | — | — | — | 2.6× |
+| Dirge | song | 1 | 5→12 | 0 | 2 | — | — | 5–6/pulse | 15–18/pulse | 27–33/pulse | 39–48/pulse |
+| Song of Travel | song | 7 | 5→7 | 0 | 2 | — | — | — | — | +60% run | +60% run |
+| Lullaby | mez | 9 | 14→19 | 0 | 10→7 | 4.4 | 9→10.2 | — | — | 9.2s | 10.2s |
+| Chant of Blades | song | 5 | 7→12 | 0 | 2 | — | — | — | 25% faster swings | 25% faster swings | 25% faster swings |
+| Discord | song | 11 | 10→12 | 0 | 2 | — | — | — | — | — | mobs swing 2.5s |
+| Crescendo | crescendo | 8 | 20→28 | 0 | 60→40 | — | — | — | — | 4× | 4× |
+| Crescendo → **Finale** | crescendo | 10 | 22→28 | 0 | 56→40 | — | — | — | — | 5.5× | 5.5× |
+| Crescendo → **Encore** | crescendo | 10 | 22→28 | 0 | 56→40 | — | — | — | — | 2.6× | 2.6× |
 | Chant of Blades → **Bladesong** | song | 12 | 10→12 | 0 | 2 | — | — | — | — | — | 25% faster swings |
 | Chant of Blades → **Battle Tempo** | song | 12 | 10→12 | 0 | 2 | — | — | — | — | — | 25% faster swings |
 | Dirge → **Dirge of Ruin** | song | 14 | 11→12 | 0 | 2 | — | — | — | — | — | 40–49/pulse |

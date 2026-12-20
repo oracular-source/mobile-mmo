@@ -78,13 +78,13 @@ Armored tank with no mana: every skill runs on its own cooldown. High HP (60 + 1
 | Level | Skill | Type | What it does |
 | --- | --- | --- | --- |
 | 1 | Strike | Melee | Main attack, global cooldown only (auto-cast) |
-| 1 | Bandage | Heal | 2s cast standing still, then heals; 20s cooldown, down to 12s |
-| 1 | Throw Stone | Pull | Ranged poke to pull mobs; not in the default loadout |
-| 2 | Shield Bash | Stun | Small hit plus a 2s stun; 12s cooldown, down to 8s |
-| 3 | Hamstring | Snare | Slows the target; 18s cooldown, down to 10s |
-| 5 | Taunt | Taunt | Pulls a mob off an ally: its threat on you goes above everyone else's (B2, Dec 6; level is a placeholder) |
-| 6 | Defensive Stance | Defense | Half damage taken for 10s; 45s cooldown, down to 30s |
-| 8 | Cleave | Area | Hits every enemy next to you; 10s cooldown, down to 6s |
+| 1 | Shield Bash | Stun | Small hit plus a 2s stun; 12s cooldown, down to 8s |
+| 3 | Cleave | Area | Hits every enemy next to you; 10s cooldown, down to 6s |
+| 5 | Bandage | Heal | 2s cast standing still, then heals; 20s cooldown, down to 12s |
+| 7 | Hamstring | Snare | Slows the target; 18s cooldown, down to 10s |
+| 8 | Defensive Stance | Defense | Half damage taken for 10s; 45s cooldown, down to 30s |
+| 9 | Throw Stone | Pull | Ranged poke to pull mobs; not in the default loadout |
+| 11 | Taunt | Taunt | Pulls a mob off an ally: its threat on you goes above everyone else's (B2, Dec 6; level is a placeholder) |
 
 ### Rogue (playable)
 
@@ -93,13 +93,13 @@ Sneaky melee damage with no mana: every skill runs on its own cooldown. HP 48 + 
 | Level | Skill | Type | What it does |
 | --- | --- | --- | --- |
 | 1 | Stab | Melee | Main attack, global cooldown only (auto-cast). From Hide it becomes Backstab if that's ready |
-| 1 | Backstab | Backstab | Triple damage that can't miss from Hide or on an Evaded mob; double from behind or on a stunned mob. From Hide it one-shots most mobs a level or two below you. 10s cooldown, down to 6s |
 | 1 | Hide | Stealth | Mobs don't notice you; you sneak at 70% speed. Using any skill or getting hit ends it. Can't hide while something is fighting you |
-| 1 | Throwing Knife | Pull | Ranged poke to pull mobs |
-| 2 | Gouge | Stun | Small hit plus a 2.5s stun: step behind the mob for a Backstab |
-| 3 | Rend | Bleed | Melee damage over time |
-| 5 | Evade | Drop aggro | Mobs fighting you forget you and stand confused for about 3s (half on bosses). Hide during it and they walk home; hit them directly and they fight again. Bleed ticks don't wake them |
-| 7 | Sprint | Speed | +50% run speed for 8s |
+| 2 | Backstab | Backstab | Triple damage that can't miss from Hide or on an Evaded mob; double from behind or on a stunned mob. From Hide it one-shots most mobs a level or two below you. 10s cooldown, down to 6s |
+| 5 | Throwing Knife | Pull | Ranged poke to pull mobs |
+| 7 | Evade | Drop aggro | Mobs fighting you forget you and stand confused for about 3s (half on bosses). Hide during it and they walk home; hit them directly and they fight again. Bleed ticks don't wake them |
+| 8 | Gouge | Stun | Small hit plus a 2.5s stun: step behind the mob for a Backstab |
+| 9 | Rend | Bleed | Melee damage over time |
+| 11 | Sprint | Speed | +50% run speed for 8s |
 
 **Behind:** mobs face left or right; you're behind a mob when you're on the side its back faces. A stunned or Evaded mob isn't watching you, so Backstab works from any side (stepping behind in a 2s stun is too fiddly on a phone).
 
@@ -112,13 +112,13 @@ Dark caster with an undead pet. Low HP, mana like the Druid, and caster gear (sh
 | Level | Spell | Type | What it does |
 | --- | --- | --- | --- |
 | 1 | Lifetap | Lifetap | Main attack; heals you for the damage dealt |
-| 1 | Raise Bones | Pet | 3s cast; summons a skeleton (HP 30 + 14 per level) that follows you, attacks your target and holds aggro |
-| 2 | Siphon Plague | DoT | Stronger DoT than the Druid's |
-| 3 | Dread | Fear | The target runs away from you for a few seconds, zig-zagging and steering clear of other camps (v0.104) |
+| 1 | Siphon Plague | DoT | Stronger DoT than the Druid's |
+| 3 | Raise Bones | Pet | 3s cast; summons a skeleton (HP 30 + 14 per level) that follows you, attacks your target and holds aggro |
 | 5 | Clinging Darkness | Snare + DoT | Slows the target and ticks shadow damage while the snare holds (B2, Dec 6; level is a placeholder) |
-| 6 | Feign Death | Escape | Mobs forget you and stay where they are (no heal, no reset); your pet keeps fighting |
-| 7 | Bone Shield | Buff | Bones soak the next 3 hits on you, up to a set amount each, for 30s (B2, Dec 6; level is a placeholder) |
-| 8 | Mend Bones | Pet heal | Heals your skeleton |
+| 7 | Mend Bones | Pet heal | Heals your skeleton |
+| 8 | Dread | Fear | The target runs away from you for a few seconds, zig-zagging and steering clear of other camps (v0.104) |
+| 9 | Grave Shroud | Pet tank | Pet tank |
+| 11 | Bone Shield | Buff | Bones soak the next 3 hits on you, up to a set amount each, for 30s (B2, Dec 6; level is a placeholder) |
 
 **Threat:** every mob tracks threat from you and from your pet and attacks whoever has more. Damage adds threat; the pet's hits count triple, plus a bonus on its first hit, so it can tank.
 
@@ -163,24 +163,13 @@ The Druid is the prototype class because it touches every system at once: damage
 | Level | Ability | Type | What it does | Source |
 | --- | --- | --- | --- | --- |
 | 1 | Thornlash | Nuke | Small nature damage, fast cast | Starting |
-| 1 | Mending Touch | Heal | Single-target heal | Starting |
-| 2 | Creeping Rot | DoT | Nature damage over 18 seconds | Trainer |
-| 3 | Tanglefoot | Snare | Slows target movement by 50% | Trainer |
-| 5 | Thornskin | Buff | Damage shield on yourself or the player you picked: attackers take damage (B2, Dec 6; was "Thorn Aura" at 10) | Trainer |
-| 6 | Rootgrip | Crowd control | Roots target in place; can break when it takes damage | Trainer |
-| 7 | Starfire | Nuke | 2.5s cast, hard single hit: root the mob, then land it (B2, Dec 6) | Trainer |
-| 8 | Barkskin | Buff | Raises armor on self or an ally | Trainer |
-| 12 | Wild Regrowth | Heal | Heal over time | Trainer |
-| 14 | Cleanse | Cure | Removes poison or disease | Trainer |
-| 15 | Stormcall | Nuke | Big lightning hit, long cooldown, outdoors only | Trainer |
-| 16 | Wolf Form | Utility | Self run speed boost; drops on attack | Trainer |
-| 18 | Nature's Sight | Utility | Shows nearby creatures on the minimap | Trainer |
-| 20 | Circle Port | Travel | Teleports the group to the zone's druid circle, outdoors only | Quest |
-| 20 | Mending Rain | Heal | Group heal | Trainer |
-| 22 | Sap Strength | Debuff | Lowers target's attack damage | Trainer |
-| 24 | Pack Run | Utility | Group run speed boost | Trainer |
-| 26 | Briar Wall | Crowd control | Roots every enemy in an area | Rare drop |
-| 30 | Heart of the Grove | Heal | Huge single heal, 10-minute cooldown | Quest |
+| 1 | Tanglefoot | Snare | Slows target movement by 50% | Trainer |
+| 3 | Mending Touch | Heal | Single-target heal | Starting |
+| 5 | Creeping Rot | DoT | Nature damage over 18 seconds | Trainer |
+| 7 | Rootgrip | Crowd control | Roots target in place; can break when it takes damage | Trainer |
+| 8 | Starfire | Nuke | 2.5s cast, hard single hit: root the mob, then land it (B2, Dec 6) | Trainer |
+| 9 | Barkskin | Buff | Raises armor on self or an ally | Trainer |
+| 11 | Thornskin | Buff | Damage shield on yourself or the player you picked: attackers take damage (B2, Dec 6; was "Thorn Aura" at 10) | Trainer |
 
 **Cooldowns:** stronger spells have their own cooldown that shrinks as you level past the spell, down to a floor: Mending Touch 8s→4s, Creeping Rot 12s→6s, Tanglefoot 18s→10s, Rootgrip 24s→12s, Barkskin 30s→15s. Thornlash only uses the global cooldown.
 

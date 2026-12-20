@@ -21,13 +21,14 @@ Things all classes share (from the game rules today):
 ---
 
 ## Druid: the kiter
+**Skills by level (SKILLFLOW1, Dec 20):** 1 Thornlash, Tanglefoot · 3 Mending Touch · 5 Creeping Rot · 7 Rootgrip · 8 Starfire · 9 Barkskin · 11 Thornskin.
 **Idea:** never let the mob touch you. Slow it, rot it, and nuke it while backing away.
 
-**Before the pull:** Thornskin up (level 5, B2: mobs that hit you take thorn damage back, 2 minutes; in a group, pick the tank first and it goes on them instead). Level 8+: Barkskin up too (25% less damage for 2 minutes); put it back up if it wears off mid-fight.
+**Before the pull:** Thornskin up (level 11, B2: mobs that hit you take thorn damage back, 2 minutes; in a group, pick the tank first and it goes on them instead). Level 8+: Barkskin up too (25% less damage for 2 minutes); put it back up if it wears off mid-fight.
 
 **Pull:** Creeping Rot from max range, then Tanglefoot (snare) as it comes in.
 
-**Levels 1–2** (only Thornlash and Mend): stand and fight. Thornlash until it dies; Mend if health gets low.
+**Levels 1–2** (Thornlash and Tanglefoot; Mend at 3): Tanglefoot it as it comes in, then Thornlash while backing off (BAL2, Dec 20: the bot used to just stand and Thornlash).
 
 **Fight, level 3 and up, in order:**
 1. Health low → back off (keep kiting until the nearest free mob is well clear, not just out of reach) and cast Mending Touch once you have room (it takes 1.2s standing still).
@@ -47,18 +48,19 @@ Things all classes share (from the game rules today):
 ---
 
 ## Warrior: the anvil
+**Skills by level (SKILLFLOW1, Dec 20):** 1 Strike, Shield Bash · 3 Cleave · 5 Bandage · 7 Hamstring · 8 Defensive Stance · 9 Throw Stone · 11 Taunt.
 **Idea:** stand in it, use cooldowns well, and pull one mob at a time. **Owner's direction (Nov 17): the Warrior is the ultimate tank,** the hardest class in the game to kill. Owner picked **Hold the Line** (less damage for each mob on you) and **Last Stand** (once a fight, a killing blow leaves you at 1 HP and you can't die for 5s). Both are passives, so no new buttons (built v0.18.2).
 
-**Pull:** Throw Stone (level 8), then wait for the mob to come to you. Before level 8 (B2 moved Throw Stone there): walk up and open with Shield Bash, else Strike.
+**Pull:** Throw Stone (level 9), then wait for the mob to come to you. Before level 9 (SKILLFLOW1, Dec 20): walk up and open with Shield Bash, else Strike.
 
 **Fight, in order:**
 0. Last Stand just went off and Bandage is ready → Bandage (nothing can kill you for 5s, so this is the safest heal of the fight).
-1. Health low and Defensive Stance ready (level 7) → Defensive Stance.
+1. Health low and Defensive Stance ready (level 8) → Defensive Stance.
 2. Health low and nothing hitting you → Bandage (2s cast; a hit interrupts it).
 2b. A mob in the fight is going for someone else (a groupmate or their pet) and Taunt is ready (level 11, B2) → Taunt it back onto you. (Solo this never comes up.)
 3. The mob is trying to run (low health) → Hamstring.
 4. Shield Bash ready → Shield Bash.
-5. Two or more mobs next to you and Cleave ready (level 9) → Cleave.
+5. Two or more mobs next to you and Cleave ready (level 3) → Cleave.
 6. Otherwise → Strike.
 
 **Losing the fight:** keep fighting. In the sim a Warrior never runs; if it dies, that counts as a death in the results.
@@ -68,11 +70,12 @@ Things all classes share (from the game rules today):
 ---
 
 ## Necromancer: the juggler
+**Skills by level (SKILLFLOW1, Dec 20):** 1 Lifetap, Siphon Plague · 3 Raise Bones · 5 Clinging Darkness · 7 Mend Bones · 8 Dread · 9 Grave Shroud · 11 Bone Shield.
 **Idea:** the pet tanks, the plague does the damage, and you control who's hitting what. Sits a lot.
 
-**Levels 1–3 (no pet yet, early-levels pass Nov 18):** Siphon Plague on the target, Dread it when it gets close (level 3), back off and Lifetap. Raise Bones comes at level 4.
+**Levels 1–3 (no pet yet, early-levels pass Nov 18):** Siphon Plague on the target, Clinging Darkness it when it gets close (level 5; Dread is level 8), back off and Lifetap. Raise Bones comes at level 4.
 
-**Before pulling (level 4+):** no pet → Raise Bones (3s cast). Pet hurt → Mend Bones (level 8) or sit.
+**Before pulling (level 4+):** no pet → Raise Bones (3s cast). Pet hurt → Mend Bones (level 7) or sit.
 
 **Pull:** Siphon Plague on the target, so the pet picks it up.
 
@@ -82,7 +85,7 @@ Things all classes share (from the game rules today):
 2. Two or more mobs → Dread the one with the **most health** and fight the weaker one. When the Dread wears off and that mob starts walking back toward you, Dread it again.
 3. Plague not on a mob you're fighting → Siphon Plague (spread it to every mob in the fight).
 3b. A mob is coming at you and isn't snared (level 5, B2) → Clinging Darkness on it (snare + DoT, keeps it off you while the pet works). Otherwise, with mana above half, keep Clinging Darkness on the target as a second DoT.
-4. Pet below half health (level 8) → Mend Bones.
+4. Pet below half health (level 7) → Mend Bones.
 5. Health below about 70% → Lifetap (heals you).
 6. Nothing is attacking you and the pet is tanking → **sit** for mana right away, while the plague and pet work. Stand when something turns on you.
 7. Otherwise → Lifetap (range 60 since v0.654, was 80).
@@ -94,6 +97,7 @@ Things all classes share (from the game rules today):
 ---
 
 ## Rogue: the ambusher
+**Skills by level (SKILLFLOW1, Dec 20: Hide first, owner: "backstab is useless" without it):** 1 Stab, Hide · 2 Backstab · 5 Throwing Knife · 7 Evade · 8 Gouge · 9 Rend · 11 Sprint.
 **Idea:** open from Hide for a big Backstab, then keep the mob stunned or confused so you can Backstab again.
 
 **Pull:** Hide, sneak up, and open with Backstab (triple damage, can't miss). Throwing Knife only to split one mob off a group. **Before Hide (level 1; Hide is level 2 since Dec 17):** walk in and Stab. Backstab never works from the front (owner, Dec 17).
@@ -142,12 +146,12 @@ New rules this batch needs (everything else reuses what the game already has):
 | --- | --- | --- | --- |
 | 1 | Smite | melee | Hammer swing (main attack) |
 | 1 | Minor Heal | heal | Medium heal, 1.5s cast |
-| 2 | Renew | heal over time | Heals a bit every second for 12s |
 | 3 | Holy Light | nuke | Small ranged nuke, double vs undead (pull) |
-| 4 | Daze | stun | Short stun with the hammer |
-| 5 | Turn Undead | fear | Any mob flees (v0.239; was undead only) |
-| 6 | Greater Heal | heal | Big heal, 2.5s cast, costs a lot of mana |
-| 8 | Divine Aura | buff | Can't be hurt for 4s (can't attack either), long cooldown |
+| 5 | Renew | heal over time | Heals a bit every second for 12s |
+| 7 | Daze | stun | Short stun with the hammer |
+| 8 | Greater Heal | heal | Big heal, 2.5s cast, costs a lot of mana |
+| 9 | Turn Undead | fear | Any mob flees (v0.239; was undead only) |
+| 11 | Divine Aura | buff | Can't be hurt for 4s (can't attack either), long cooldown |
 
 **Pull:** Holy Light, then wait for the mob to come.
 **Fight, in order:**
@@ -200,12 +204,12 @@ New rules this batch needs (everything else reuses what the game already has):
 | --- | --- | --- | --- |
 | 1 | Strike | melee | Sword swing (main attack) |
 | 1 | Mend | heal | Small heal, 2s cast (was level 3) |
-| 2 | Holy Bash | stun | Shield stun |
+| 3 | Holy Bash | stun | Shield stun |
 | 5 | Lay on Hands | heal | Full heal, very long cooldown (once a fight at most; was level 1) |
-| 4 | Smite Undead | nuke | Nuke on any mob, double on undead (v0.239) |
-| 5 | Taunt | taunt | Pull a mob off your pet or a friend (matters in groups) |
-| 6 | Consecrate | holy ground | A circle under you for 15s: you heal slowly in it, undead in it take damage |
-| 8 | Divine Strike | cleave | Hits all mobs in front of you, extra vs undead |
+| 7 | Consecrate | holy ground | A circle under you for 15s: you heal slowly in it, undead in it take damage |
+| 8 | Smite Undead | nuke | Nuke on any mob, double on undead (v0.239) |
+| 9 | Divine Strike | cleave | Hits all mobs in front of you, extra vs undead |
+| 11 | Taunt | taunt | Pull a mob off your pet or a friend (matters in groups) |
 
 **Pull:** Smite Undead (level 4, any mob), otherwise Taunt or walk in. Level 6+: let the mob come to you, then Consecrate.
 **Fight, in order:**
@@ -227,12 +231,12 @@ New rules this batch needs (everything else reuses what the game already has):
 | --- | --- | --- | --- |
 | 1 | Strike | melee | Two-handed swing (main attack) |
 | 1 | Siphon | lifetap | Small lifetap, heals you |
-| 2 | Disease Cloud | dot | Weak DoT, also the pull |
-| 3 | Terror | fear | Mob runs away (shorter than the Necro's Dread) |
-| 4 | Raise Minion | pet | Small skeleton: low HP, doesn't tank long |
-| 5 | Dark Cleave | cleave | Hits all mobs in front of you and heals a bit per mob (level 5 since v0.18.4, was 8) |
+| 3 | Disease Cloud | dot | Weak DoT, also the pull |
+| 5 | Raise Minion | pet | Small skeleton: low HP, doesn't tank long |
+| 7 | Terror | fear | Mob runs away (shorter than the Necro's Dread) |
+| 8 | Dark Cleave | cleave | Hits all mobs in front of you and heals a bit per mob (level 5 since v0.18.4, was 8) |
 | 9 | Blood Draw | cleave (drain) | Replaced Feign Death (owner, Dec 11). Hurts every mob around you and heals 30% of max health with one mob, +15% per extra, up to 60% at 3+. Costs about half your mana, 90s cooldown |
-| 8 | Harm Touch | nuke | Huge hit, costs 20% of your own health, long cooldown (level 8 since v0.18.4, was 5) |
+| 11 | Harm Touch | nuke | Huge hit, costs 20% of your own health, long cooldown (level 8 since v0.18.4, was 5) |
 
 **Before pulling:** minion up (level 4).
 **Pull:** Disease Cloud, then wait.
@@ -253,12 +257,12 @@ New rules this batch needs (everything else reuses what the game already has):
 | Lvl | Ability | Kind | What it does |
 | --- | --- | --- | --- |
 | 1 | Frost Bolt | nuke | Medium nuke; each hit chills (stacks a slow) (main attack) |
-| 1 | Blink | move | Short teleport forward: escape, or just get around faster |
-| 2 | Freeze | root | Freezes the mob in place; interrupts a cast (Nov 29) |
+| 1 | Freeze | root | Freezes the mob in place; interrupts a cast (Nov 29) |
 | 3 | Shatter | nuke | Huge hit on a frozen mob, breaks the freeze; weak on anything else |
-| 4 | Fireball | nuke | Big nuke, 2s cast (FB1, Dec 10) |
-| 5 | Frost Nova | area nuke | Hits and freezes every mob around you briefly |
-| 6 | Mana Shield | buff | Damage hits your mana first for 10s (1 mana per 2 damage) |
+| 5 | Blink | move | Short teleport forward: escape, or just get around faster |
+| 7 | Frost Nova | area nuke | Hits and freezes every mob around you briefly |
+| 8 | Fireball | nuke | Big nuke, 2s cast (FB1, Dec 10) |
+| 9 | Mana Shield | buff | Damage hits your mana first for 10s (1 mana per 2 damage) |
 | 11 | Flame Wall | ground | Fire on the ground for 8 s that burns every mob in it (Dec 7, replaces Gate) |
 
 **Pull:** Fireball from max range (level 4), else Frost Bolt.
@@ -306,20 +310,20 @@ New rules this batch needs:
 | --- | --- | --- | --- |
 | 1 | Elemental Lash | melee-range hit | Short-range lash (main attack); also heals your pet a little |
 | 1 | Summon Earth | pet | Slow, tough, holds the mob. The safe pick. **Stone Fist** (v0.18.4): when the mob it's fighting starts a spell, it slams it and breaks the cast (once every 10s, on its own) |
-| 2 | Summon Fire | pet | Fragile, hits hard, burns (DoT) what it hits |
-| 3 | Mend Elemental | pet heal | Heals your pet |
-| 4 | Burnout | pet buff | Your pet attacks 30% faster for 20s |
-| 5 | Detonate | area nuke | Your pet explodes: Fire hits hardest, Earth hits less but stuns. Pet is gone |
-| 6 | Flame Shield | buff | Mobs that hit you take fire damage back, until you die (buff bar) |
-| 8 | Elemental Link | buff | For 10s, your pet takes half the damage meant for you |
+| 3 | Summon Fire | pet | Fragile, hits hard, burns (DoT) what it hits |
+| 5 | Mend Elemental | pet heal | Heals your pet |
+| 7 | Burnout | pet buff | Your pet attacks 30% faster for 20s |
+| 8 | Flame Shield | buff | Mobs that hit you take fire damage back, until you die (buff bar) |
+| 9 | Detonate | area nuke | Your pet explodes: Fire hits hardest, Earth hits less but stuns. Pet is gone |
+| 11 | Elemental Link | buff | For 10s, your pet takes half the damage meant for you |
 
-**Before pulling:** Flame Shield up (level 6). Pick the pet for the job: Earth for a safe fight, two mobs or Boss 1; Fire for a fast kill on a single.
+**Before pulling:** Flame Shield up (level 8). Pick the pet for the job: Earth for a safe fight, two mobs or Boss 1; Fire for a fast kill on a single.
 **Pull:** send the pet; Elemental Lash only if the mob comes to you.
 **Fight, in order:**
 1. Health low and Elemental Link ready (level 8) → Elemental Link.
 2. Health low and the pet is Fire → back off; if Fire is about to die anyway, Detonate it, then Summon Earth.
 3. Pet below half health → Mend Elemental.
-4. Burnout ready (level 4) and the mob above half health → Burnout.
+4. Burnout ready (level 7) and the mob above half health → Burnout.
 5. Mob below a quarter health, pet is Fire and Detonate ready → Detonate to finish it (then resummon after the fight).
 6. Two or more mobs next to the pet and Detonate ready → Detonate, then resummon.
 7. Nothing is attacking you → sit for mana (like the Necro).
@@ -333,13 +337,13 @@ New rules this batch needs:
 | Lvl | Ability | Kind | What it does |
 | --- | --- | --- | --- |
 | 1 | Shoot | ranged | Bow shot (main attack); fires while you move |
-| 1 | Hunter's Mark | debuff | Your hits on the marked mob do 20% more; lasts until it dies (the pull) |
-| 2 | Ensnaring Shot | snare | Shot that slows the mob |
-| 3 | Spike Trap | trap | Ground trap: big hit plus a bleed on the first mob to step in |
-| 4 | Disengage | move | Hop backward out of melee |
+| 1 | Ensnaring Shot | snare | Shot that slows the mob |
+| 3 | Hunter's Mark | debuff | Your hits on the marked mob do 20% more; lasts until it dies (the pull) |
 | 5 | Salve | heal | Small heal, 1.5s cast (the one thing that makes you stop) |
-| 6 | Volley | area | Rain of arrows on the target's area for 4s |
-| 8 | Rapid Fire | buff | Shots fire twice as fast for 6s |
+| 7 | Disengage | move | Hop backward out of melee |
+| 8 | Spike Trap | trap | Ground trap: big hit plus a bleed on the first mob to step in |
+| 9 | Volley | area | Rain of arrows on the target's area for 4s |
+| 11 | Rapid Fire | buff | Shots fire twice as fast for 6s |
 
 **Before pulling:** Spike Trap between you and the mob (level 3).
 **Pull:** Hunter's Mark, then walk backward so the mob runs through the trap.
@@ -361,13 +365,13 @@ New rules this batch needs:
 | Lvl | Ability | Kind | What it does |
 | --- | --- | --- | --- |
 | 1 | Palm Strike | melee | Fast punch (main attack) |
-| 1 | Mend | heal | Instant self-heal, long cooldown |
-| 2 | Flying Kick | dash | Leap to the target and kick it (also a pull) |
-| 3 | Feign Death | feign | Mobs forget you and walk home, except your target. Short cooldown. Level 3 so new players learn to fight first (owner, Nov 17) |
-| 4 | Leg Sweep | stun | Short stun |
-| 5 | Flurry | melee | Five quick punches |
-| 6 | Deflect | buff | Dodge every melee hit for 3s |
-| 8 | Dragon Strike | melee | Big hit that knocks the mob back |
+| 1 | Flying Kick | dash | Leap to the target and kick it (also a pull) |
+| 3 | Flurry | melee | Five quick punches |
+| 5 | Mend | heal | Instant self-heal, long cooldown |
+| 7 | Dragon Strike | melee | Big hit that knocks the mob back |
+| 8 | Feign Death | feign | Mobs forget you and walk home, except your target. Short cooldown. Level 3 so new players learn to fight first (owner, Nov 17) |
+| 9 | Leg Sweep | stun | Short stun |
+| 11 | Deflect | buff | Dodge every melee hit for 3s |
 
 **Levels 1–2:** pull singles only and fight them out.
 **Pull:** Flying Kick the target (level 2). Level 3+: if more than one comes, Feign Death right away, stand when the others have walked off, and fight the one that stayed.
@@ -392,12 +396,12 @@ New rules this batch needs:
 | --- | --- | --- | --- |
 | 1 | Spear Jab | melee | Spear poke, spammable (main attack, added Nov 18; still never a bolt) |
 | 1 | Sicken | dot | Poison over time |
-| 1 | Minor Healing | heal | Medium heal, 1.5s cast |
-| 2 | Drowsy | slow | Mob attacks 30% slower (not a snare: it still runs at full speed) |
-| 4 | Swarm | dot | Second DoT (insects); runs alongside Sicken |
-| 5 | Venom Totem | totem | A totem on the ground poisons mobs near it for 20s |
-| 6 | Spirit Ward | buff | More armor and health for you and anyone nearby, until you die (on the bar since B2) |
-| 8 | Spirit Offering | health for mana | Trade 15% of your health for mana, instant |
+| 3 | Swarm | dot | Second DoT (insects); runs alongside Sicken |
+| 5 | Minor Healing | heal | Medium heal, 1.5s cast |
+| 7 | Drowsy | slow | Mob attacks 30% slower (not a snare: it still runs at full speed) |
+| 8 | Venom Totem | totem | A totem on the ground poisons mobs near it for 20s |
+| 9 | Spirit Ward | buff | More armor and health for you and anyone nearby, until you die (on the bar since B2) |
+| 11 | Spirit Offering | health for mana | Trade 15% of your health for mana, instant |
 
 **Before pulling:** Spirit Ward up (buff bar). (Spirit of the Wolf was cut in B2, Dec 6.)
 **Pull:** Sicken from max range, then Drowsy as it arrives.
@@ -406,7 +410,7 @@ New rules this batch needs:
 1. Health low → Minor Healing (back off first if you can).
 2. Drowsy not on the target → Drowsy.
 3. Sicken not on the target → Sicken.
-4. Swarm not on the target (level 4) → Swarm.
+4. Swarm not on the target (level 3) → Swarm.
 5. Totem not down and the mob is close (level 5) → Venom Totem at your feet, then walk away so the mob follows through it.
 6. Mana low, health above 70% (level 8) → Spirit Offering.
 7. Everything is ticking → walk away (kite) and let it rot.
@@ -422,13 +426,13 @@ New rules this batch needs:
 | 1 | Slash | melee | Blade swing (main attack) |
 | 1 | Dirge | song | Hurts every mob near you a little every pulse |
 | 3 | Song of Mending | song | Heals you and anyone nearby a little every pulse |
-| 5 | Song of Travel | song | Much faster run speed while it plays (1.6x; 1.35x while anything fights you, v0.76) |
-| 7 | Lullaby | mez | Puts a mob to sleep (shorter than the Enchanter's) |
-| 8 | Chant of Blades | song | Your swings are 25% faster |
-| 9 | Discord | song | Mobs near you attack 20% slower |
-| 11 | Crescendo | burst | Ends both songs for one big pulse of whatever they were (big heal, big hit, etc.) |
+| 5 | Chant of Blades | song | Your swings are 25% faster |
+| 7 | Song of Travel | song | Much faster run speed while it plays (1.6x; 1.35x while anything fights you, v0.76) |
+| 8 | Crescendo | burst | Ends both songs for one big pulse of whatever they were (big heal, big hit, etc.) |
+| 9 | Lullaby | mez | Puts a mob to sleep (shorter than the Enchanter's) |
+| 11 | Discord | song | Mobs near you attack 20% slower |
 
-**Before pulling:** Song of Mending plus Dirge (Dirge alone at levels 1-2) until you learn Chant of Blades (level 8), then Chant of Blades plus Dirge (BAL2, Dec 20: the fastest pair, and Dirge is the song your Slash note makes stronger; Discord swaps in when you need to take less damage).
+**Before pulling:** Song of Mending plus Dirge (Dirge alone at levels 1-2) until you learn Chant of Blades (level 5), then Chant of Blades plus Dirge (BAL2, Dec 20: the fastest pair, and Dirge is the song your Slash note makes stronger; Discord swaps in when you need to take less damage).
 **Pull:** walk in and Slash; Dirge is already hitting it.
 **Fight, in order:**
 1. Health low → swap a song to Song of Mending; level 8: Crescendo with Mending playing.
@@ -444,7 +448,7 @@ New rules this batch needs:
 How a good Bard actually levels: drag whole packs around in Dirge. In the sim it's `runClimb({bardKite:true})` /
 `python3 tools/climb.py --only bard --bard-kite` (`--kite-cap N`, default 8 mobs a pull). The default bot above stays
 the check baseline.
-- **When:** from level 5 (Song of Travel), in open ground (crossroads, graveyard, Wolfwood, chapel; never the rat tunnel
+- **When:** from level 7 (Song of Travel), in open ground (crossroads, graveyard, Wolfwood, chapel; never the rat tunnel
   or the crypt: corridors), against **kiteable** mobs only: melee, slower than you in a fight (under 39; you run 34 x 1.35
   = 46), no casters, healers, chanters, blinkers or fire rings, no named or bosses, none above your level + 1.
 - **Pull:** play Song of Travel + Dirge before you go; walk through the camps and gather them, up to about 8 mobs.
@@ -456,7 +460,7 @@ the check baseline.
 - **Tag:** Slash whatever is in blade reach while health is above half.
 - **Hurt (below 45%):** stop Dirge, play Song of Mending (keep Travel: a third song would drop the oldest); back to
   Dirge at 85%.
-- **Level 11:** with Travel + Dirge playing and 3+ mobs in the Dirge, Crescendo (big Dirge hit + 6 s sprint from
+- **Level 8 (was 11):** with Travel + Dirge playing and 3+ mobs in the Dirge, Crescendo (big Dirge hit + 6 s sprint from
   Travel's finale), then play both songs again.
 - **Fall back to the normal playbook** for bosses and named, packs with a caster or anything fast, a single mob, and
   before level 5.

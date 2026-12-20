@@ -47,6 +47,7 @@ function spellInfo(a,o){
     if(a.sure)rules.push('Never misses, so it always breaks a cast.');
     if(a.chill)rules.push('Chill: each hit slows the mob '+siPct(MOBX.chill)+' more (up to '+MOBX.chillMax+' stacks, '+siPct(MOBX.chill*MOBX.chillMax)+'), fading '+MOBX.chillT+'s after your last one.');
     if(a.vsRoot)rules.push('Hits '+siPct(a.vsRoot-1)+' harder on an enemy held by roots'+(a.vsSnare?', '+siPct(a.vsSnare-1)+' harder on a snared or slowed one (the bigger one counts).':'.')); // Starfire has the root bonus only (BAL2)
+    if(a.hitSlow)rules.push('Each hit slows the enemy\'s attacks by '+siPct(1-1/a.hitSlow.x)+' for '+a.hitSlow.dur+'s (not on top of a stronger slow).'); // Mind Lash (BAL2, Dec 20)
     if(C.pass&&C.pass.main===a.id)rules.push(C.pass.text); // PASS2
     if(C.combo&&C.combo.cut&&a.id===C.combo.main)rules.push('Each hit that lands takes '+Object.entries(C.combo.cut).map(([k,v])=>v+'s off '+(ABI[k]?ABI[k].name:k)).join(', ')+'\'s cooldown.');if(C.combo&&C.combo.by.includes(a.id))rules.push('Your next skill is quicker: you wait '+C.combo.gcd+'s after it instead of '+GCD+'s. That skill doesn\'t set it up again.');
     if(a.dash)rules.push('You leap next to the target first (stops at walls).');

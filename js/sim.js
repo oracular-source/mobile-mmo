@@ -124,13 +124,12 @@ const BOTS={
     // Thornskin (B2, level 5) goes up the same way, first; it lasts 2 min, so it's often still on from the last pull.
     prep:()=>{if(player.cast)return false;
       if(player.lvl>=ABI.thornskin.lvl&&!(player.buffs.thornskin>0)){if(B.can('thornskin'))B.use('thornskin');return false}
-      if(player.lvl<8||(player.buffs.bark>0&&player.gcd<=0))return true;if(B.can('bark'))B.use('bark');return player.buffs.bark>0&&player.gcd<=0}, // wait out the global cooldown too: in play you buff before walking up
+      if(player.lvl<ABI.bark.lvl||(player.buffs.bark>0&&player.gcd<=0))return true;if(B.can('bark'))B.use('bark');return player.buffs.bark>0&&player.gcd<=0}, // wait out the global cooldown too: in play you buff before walking up
     think(st){
       if(player.cast)return;
       const L=player.lvl,t=B.target();if(!t)return;
-      // Levels 1-2: stand and fight.
-      if(L<3){if(B.hp()<0.35&&B.can('mend')){B.stop();B.use('mend');return}
-        if(B.near(t,75)&&B.can('thorn'))B.use('thorn',t);return}
+      // Levels 1-2 (BAL2, Dec 20): the same play as later, minus what you don't know yet. The old "stand and Thornlash" rule
+      // never cast Tanglefoot, which you have from level 1, so the Druid's snare bonus never showed at 1-2.
       // Pull: Rot from max range.
       if(!B.fighting().length){if(B.near(t,75)){if(B.can('rot'))B.use('rot',t);else if(B.can('thorn'))B.use('thorn',t)}return}
       const on=B.onMe().filter(m=>!(m.root>0)&&!(m.stun>0)).sort((a,b)=>dist(a,player)-dist(b,player));
@@ -144,7 +143,7 @@ const BOTS={
       // 1. Low health: heal once there's room.
       if(low){if((d>45||on.length>=2)&&B.can('mend')){B.stop();B.use('mend')}return}
       // Barkskin wore off mid-fight (long boss fights): put it back up; it's instant.
-      if(L>=8&&!(player.buffs.bark>0)&&B.can('bark')){B.use('bark');return}
+      if(L>=ABI.bark.lvl&&!(player.buffs.bark>0)&&B.can('bark')){B.use('bark');return}
       // Starfire (B2): the target is held by roots and nothing free is close enough to hit you during the 2.5 s cast: land it.
       const safe=!th||d>=45+pad(th);
       if(t.root>0&&t.root>2.6&&safe&&dist(player,t)<=80&&B.can('starfire')){B.stop();B.use('starfire',t);return}
