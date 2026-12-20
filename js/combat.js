@@ -114,6 +114,7 @@ function hitMob(m,dmg,kind,label,src){
   const ally=src==='ally'||src==='allypet'; // another player's hit (multiplayer host): worked out on their phone already
   if(src!=='npc'&&!ally&&m.mark)dmg*=m.mark; // Ranger's Hunter's Mark: your (and your pet's) hits do more
   if(src!=='npc'&&!ally&&m.crack>0)dmg*=1.2; // Sunder (Warrior fork): cracked armor
+  if(src!=='npc'&&!ally&&C.tierX)dmg*=C.tierX; // BAL3 tiers (owner, Dec 20): one damage dial per class (you, your pet, your DoTs); heals and songs' support untouched
   if(LVGAP.x&&src!=='npc'&&!ally&&(src==='pet'?LVGAP.pet:!(gapMelee&&!LVGAP.melee&&(kind==='direct'||kind==='shatter')))){const ld=m.lv-player.lvl;if(ld>0){
     if(LVGAP.miss&&rng()<LVGAP.miss*ld){floatText(m.x,m.y-18,'MISS','#cfd6e0',0,'small');return}dmg*=Math.max(0.2,1-LVGAP.x*ld)}}
   // Crit (stats pass): your own hits, on your own phone. Since v0.209 (tighter balance) DoT ticks and your pet's hits can
