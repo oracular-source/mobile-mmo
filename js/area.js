@@ -2523,11 +2523,11 @@ function drawObj(g,R,o){
     // A campfire: stones round an ash bed and logs (the flame is drawn live in world.js).
     // OLD1 (Dec 20): the campfire is one of four pictures (cf2Take); the flame is drawn live after the light (world.js cf2Flame).
     {const CF=cf2Take(o.look),B=CF.base,P=CAMPFIRE2.pal;shadow(X+1,Y+13,14,3);B.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+B.ox+x,Y+B.oy+y,1,1,P[r[x]])})}
-    if(o.opt==='pot'){ // a stew pot hung over the fire on three sticks (v0.87, Wolfwood hunter's camp); steam drawn live in world.js
-      [[X-1,Y+13],[X+17,Y+13],[X+12,Y+10]].forEach(([fx,fy])=>{treeLine(R,fx,fy,X+8,Y-9,2,AP.out);treeLine(R,fx,fy,X+8,Y-9,1,AP.woodHi)});
-      R(X+7,Y-10,3,2,'#c8b48a');R(X+8,Y-8,1,3,'#8a8a90'); // lashing and the hook chain
-      R(X+3,Y-6,11,9,AP.out);R(X+4,Y-5,9,7,'#2a2a30');R(X+4,Y-5,2,6,'#4a4a54');R(X+3,Y-6,11,2,AP.out);R(X+4,Y-6,9,1,'#5a5a64'); // the black pot, lit on the left, a rim
-      R(X+5,Y-5,7,1,'#8a5a2a');R(X+6,Y-5,2,1,'#b07a3a');R(X+10,Y-5,1,1,'#6a8a3a')} // stew showing at the rim
+    if(o.opt==='pot'){ // a stew pot hung over the fire on three long sticks (v0.87, Wolfwood hunter's camp; Dec 20, owner: the legs stood in the fire: longer, planted outside the stones); steam drawn live in world.js
+      const ax=X+8,ay=Y-13;[[X+9,Y+1],[X-5,Y+15],[X+21,Y+15]].forEach(([fx,fy])=>{treeLine(R,fx,fy,ax,ay,2,AP.out);treeLine(R,fx,fy,ax,ay,1,AP.woodHi)}); // the back leg first, behind the pot
+      R(ax-1,ay-1,3,2,'#c8b48a');R(ax,ay+1,1,4,'#8a8a90'); // lashing and the hook chain
+      const py=Y-8;R(X+3,py,11,9,AP.out);R(X+4,py+1,9,7,'#2a2a30');R(X+4,py+1,2,6,'#4a4a54');R(X+3,py,11,2,AP.out);R(X+4,py,9,1,'#5a5a64'); // the black pot, lit on the left, a rim
+      R(X+5,py+1,7,1,'#8a5a2a');R(X+6,py+1,2,1,'#b07a3a');R(X+10,py+1,1,1,'#6a8a3a')} // stew showing at the rim
     return}
   if(k==='signpost'){
     // Wooden signpost at the crossroads (heart pass, v0.59): an old post with a cap, one arm for each road. The west arm

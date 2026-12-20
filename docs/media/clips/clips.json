@@ -25421,7 +25421,8 @@
   "file": "v0.850-chapel1-live.png",
   "title": "IN GAME: the Ruined Chapel, the new way in",
   "note": "Your round 2, shipped: trees shed, the closed wood thinned west and south with dead oaks, 11 packs on the way climbing green to red, Brother Tallow at the Ring of Ash.",
-  "passed": true
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.850",
@@ -25669,8 +25670,9 @@
   "tag": "draft",
   "file": "v0.864-fire-camp-acde.gif",
   "title": "DRAFT: the same four at the chapel's cult camp (darker)",
-<<<<<<< HEAD
-  "note": "A, C, D, E at the camp below the chapel wall, true light, 3x."
+  "note": "A, C, D, E at the camp below the chapel wall, true light, 3x.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.860",
@@ -25734,10 +25736,6 @@
   "file": "v0.860-boarboss-skidstun.gif",
   "title": "DRAFT: Boar boss skid + open (left) and stun (right), side by side",
   "note": "Left: skid with braced front legs and dust, then panting with his head low (the 2 s you get free hits). Right: stunned, legs splayed, swaying, eye dimmed."
-=======
-  "note": "A, C, D, E at the camp below the chapel wall, true light, 3x.",
-  "answered": true,
-  "passed": true
  },
  {
   "version": "v0.866",
@@ -25747,6 +25745,14 @@
   "file": "v0.866-fires-live.gif",
   "title": "IN GAME: the four fire pits where they live",
   "note": "Your \"keep them all\". Top left the crossroads (A, stone ring), top right the chapel's cult camp (E, old mossy pit), bottom left the Wolfwood hunters' fire with its pot (D, river stones), bottom right Town 1's hearth (C, low pit). True light, 3x."
->>>>>>> 2459cda (Art 1: OLD1 campfires live: four fire pits as pictures, a look per campfire (look=A|C|D|E))
+ },
+ {
+  "version": "v0.866",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "live",
+  "file": "v0.866-pot-tripod.gif",
+  "title": "IN GAME: the Wolfwood hunters' pot on three long sticks",
+  "note": "Your note: a leg stood in the fire. Now three longer sticks planted outside the stones (one behind), the pot hangs higher over the flame, the steam rises from it. True light, 4x."
  }
 ]
