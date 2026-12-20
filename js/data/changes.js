@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 20',items:[
+    'Enchanter: Animate Blade comes at level 2 (was 3), so your sword is out early and steals speed from what Mind Lash slows.',
     'Brother Iris has his own fight music: a creepy monks\' mass over a heartbeat, and when his second arms come out it warps and gets heavier, all the way through the flood.',
     'The way up to the Ruined Chapel opens up: fewer pines along the road, dead oaks among them, a cult camp by the fire below the wall and more packs on the way, easiest first.',
     'At the Ring of Ash by the Ruined Chapel, Brother Tallow and his chanters now hold a rite: they stand round the circle chanting, censers raised and embers rising, and only notice you when you walk right up. Pull them and the chant breaks off.',

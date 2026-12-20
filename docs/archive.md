@@ -2188,3 +2188,4 @@ ORB1. ✅ **The Seeing Stone with the eye, live v0.620** (owner's pick B): the q
 - **v0.769** **The Bellringer's maul back to its earlier size; the smash still lands on you** (Art 1, PB8, his note).
 - **v0.776** **Malrec's circling fires burn on touch and stay clear of his robe; Ash Bolt thrown as a fireball from across the room; faster spin at the arm rip; slower sweeps** (Art 1, MALREC10, his playthrough).
 - **v0.779** **Malrec's fires as a flow, drafted: out across the room and back in together on a steady beat** (Art 1, MALREC11, showcase only).
+- **v0.783** **Malrec's fires breathe out and in as the fight (the flow), reaching casters at range** (Art 1, MALREC11, his OK).

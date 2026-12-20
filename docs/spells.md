@@ -318,7 +318,7 @@ Rules for every ability (from the code, not repeated below):
 | Mind Lash | nuke | 1 | 5→11 | 0 | — | 5 | — | 7–9 | 14–20 | 24–33 | 34–46 |
 | Mind Rot | dot | 7 | 10→14 | 0 | 8→5 | 5 | 12→16 | — | — | 23–28/tick ×4 ≈102 | 32–40/tick ×5 ≈180 |
 | Mesmerize | mez | 1 | 8→19 | 0 | 6→4 | 5 | 18→22.2 | 18s | 19.2s | 20.7s | 22.2s |
-| Animate Blade | pet | 3 | 17→34 | 2 | 20→10 | — | — | — | 46 hp, 8–13/1.5s | 76 hp, 14–22/1.5s | 106 hp, 20–31/1.5s |
+| Animate Blade | pet | 2 | 15→34 | 2 | 20→10 | — | — | — | 46 hp, 8–13/1.5s | 76 hp, 14–22/1.5s | 106 hp, 20–31/1.5s |
 | Slow Mind | snare | 5 | 10→17 | 0 | 14→8 | 5 | 20→30 | — | 20s snare | 25s snare | 30s snare |
 | Charm | charm | 8 | 26→36 | 1 | 40→25 | 3.8 | 24→34.5 | — | — | 27s | 34.5s |
 | Color Flash | cleave | 9 | 22→29 | 0 | 30→20 | — | — | — | — | stun 3.1s | stun 3.6s |

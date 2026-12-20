@@ -172,7 +172,7 @@ New rules this batch needs (everything else reuses what the game already has):
 | --- | --- | --- | --- |
 | 1 | Mind Lash | nuke | Cheap instant hit, spammable (main attack, added Nov 18) |
 | 1 | Mesmerize | mez | Puts a mob to sleep until it's hit, up to ~20s |
-| 3 | Animate Blade | pet | A floating sword fights for you for 2 minutes (weak, doesn't tank long) |
+| 2 | Animate Blade | pet | A floating sword fights for you for 2 minutes (weak, doesn't tank long) |
 | 5 | Slow Mind | snare | Mob moves **and attacks** slower |
 | 7 | Mind Rot | dot | Damage over time |
 | 8 | Charm | charm | A mob fights for you for 20–40s, then breaks free and attacks you |
@@ -181,7 +181,7 @@ New rules this batch needs (everything else reuses what the game already has):
 
 (Unlock levels from B2, Dec 6.)
 
-**Before pulling:** Animate Blade up (level 3). (Clarity was cut in B2, Dec 6.)
+**Before pulling:** Animate Blade up (level 2). (Clarity was cut in B2, Dec 6.)
 **Pull:** Mind Rot on one mob (levels 1–6, before Mind Rot: Mind Lash). If more than one comes, Mesmerize every extra one right away.
 **Fight, in order:**
 1. A mob not currently fought is awake and coming at you → Mesmerize it.

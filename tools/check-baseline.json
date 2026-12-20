@@ -2087,7 +2087,7 @@
 "fight": "Rat",
 "wins": 10,
 "deaths": 0,
-"kill": 11.4,
+"kill": 7.3,
 "dmg": 0
 },
 {
@@ -2095,7 +2095,7 @@
 "fight": "Beetle (armored)",
 "wins": 10,
 "deaths": 0,
-"kill": 22.0,
+"kill": 13.4,
 "dmg": 0
 },
 {
@@ -2103,7 +2103,7 @@
 "fight": "Skeleton",
 "wins": 10,
 "deaths": 0,
-"kill": 17.5,
+"kill": 12.5,
 "dmg": 0
 },
 {
@@ -2111,7 +2111,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-"kill": 51.6,
+"kill": 32.7,
 "dmg": 0
 },
 {
@@ -2247,7 +2247,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-"kill": 32.8,
+"kill": 31.4,
 "dmg": 0
 },
 {
@@ -2343,7 +2343,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-"kill": 25.7,
+"kill": 24.7,
 "dmg": 0
 },
 {
@@ -2391,7 +2391,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-"kill": 24.3,
+"kill": 24.1,
 "dmg": 0
 },
 {
@@ -2439,7 +2439,7 @@
 "fight": "Two skeletons",
 "wins": 10,
 "deaths": 0,
-"kill": 23.3,
+"kill": 23.0,
 "dmg": 0
 },
 {
@@ -2447,7 +2447,7 @@
 "fight": "Skeleton King (lvl 7)",
 "wins": 10,
 "deaths": 0,
-"kill": 18.6,
+"kill": 18.8,
 "dmg": 23
 },
 {
