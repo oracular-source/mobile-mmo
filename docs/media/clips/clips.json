@@ -24111,7 +24111,8 @@
   "note": "By the crypt: the big old dead oak you like is unchanged, with its owl; the trees round it are the new set. Today vs new.",
   "ask": [
    "23. You mentioned new things for \"the crypt\": did you mean the graveyard (done here), or the crypt underground (no trees down there; tell me what you picture)?"
-  ]
+  ],
+  "answered": true
  },
  {
   "file": "v0.801-bell-solid.gif",
@@ -24206,5 +24207,23 @@
   "file": "v0.809-tree1-gb.gif",
   "title": "LIVE: by the crypt, old vs new",
   "note": "The big dead oak by the crypt is unchanged (you like it); the trees round it are the new set."
+ },
+ {
+  "version": "v0.814",
+  "date": "2026-12-19",
+  "lane": "art2",
+  "tag": "Trees: every area",
+  "file": "v0.814-tree1-gb.gif",
+  "title": "LIVE: the big dead oak by the crypt, redrawn",
+  "note": "Your note: the big oak needs changing too. Now a huge gnarled dead oak in the same style as the rest: a stout hollow trunk on root buttresses, heavy crooked limbs spreading wide, an old broken bough, fine twigs. The owl still sits on its low limb. Old vs new, true light."
+ },
+ {
+  "version": "v0.814",
+  "date": "2026-12-19",
+  "lane": "art2",
+  "tag": "Trees: every area",
+  "file": "v0.814-tree1-wg.gif",
+  "title": "LIVE: Wolfwood's dead giant, redrawn",
+  "note": "The pale dead giant in Wolfwood, redrawn the same way, still bleached and the tallest thing in the wood; its owl moved onto one of the new limbs. Old vs new. The chapel and Town 1 also have the new trees now, and the dead trees in the crossroads and Wolfwood's blight match the rest (dead firs in Wolfwood, it's a pine wood)."
  }
 ]

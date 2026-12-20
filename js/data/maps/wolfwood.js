@@ -112,7 +112,7 @@ obj toadstools 10 26
 critter crow 28.9 11.0 1 high
 critter crow 33.9 11.95 1 high
 critter crow 25.7 17.9
-critter owl 33.4 14.06
+critter owl 32.5 13.9   # on a limb of the new dead giant (TREE1)
 critter moth 53.5 29.4 3
 critter moth 58.5 43.6 2
 critter moth 9.5 15.6 2
