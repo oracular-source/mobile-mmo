@@ -24107,14 +24107,13 @@
   "lane": "art2",
   "tag": "Trees: Wolfwood and graveyard",
   "file": "v0.800-tree1-gb.gif",
- "answered": true,
- "reply": "Owner Dec 20 02:25: doesn't remember what he meant; closed (graveyard trees are done, nothing planned for the crypt underground).",
+  "answered": true,
+  "reply": "Owner Dec 20 02:25: doesn't remember what he meant; closed (graveyard trees are done, nothing planned for the crypt underground).",
   "title": "DRAFT: the crypt and the big dead oak",
   "note": "By the crypt: the big old dead oak you like is unchanged, with its owl; the trees round it are the new set. Today vs new.",
   "ask": [
    "23. You mentioned new things for \"the crypt\": did you mean the graveyard (done here), or the crypt underground (no trees down there; tell me what you picture)?"
-  ],
-  "answered": true
+  ]
  },
  {
   "file": "v0.801-bell-solid.gif",
@@ -25116,9 +25115,9 @@
   "tag": "draft",
   "lane": "art2",
   "file": "v0.839-boar1-room2.gif",
- "answered": true,
- "passed": true,
- "reply": "Owner Dec 20 02:24: pillars look solid, boulders a lot better; levels stay boars 12, boss 13.",
+  "answered": true,
+  "passed": true,
+  "reply": "Owner Dec 20 02:24: pillars look solid, boulders a lot better; levels stay boars 12, boss 13.",
   "title": "DRAFT: the boar cave inside, round 2",
   "note": "Your notes: solid dirt-and-rock pillars (no twisting), the two back ones moved in toward the middle; boulders redone as broken rock with flat faces and edges; the back a step darker; 3 boars (a pair and a single); normal red eyes. The boss is still a stand-in; his new look is below.",
   "ask": [
@@ -25133,8 +25132,8 @@
   "tag": "draft",
   "lane": "art2",
   "file": "v0.839-boarboss-lineup.gif",
- "answered": true,
- "reply": "Owner Dec 20 02:23: A, with a few of B's thorns along his mane; his nose drops too far when charging (exaggerated), less. 02:25: size looks good.",
+  "answered": true,
+  "reply": "Owner Dec 20 02:23: A, with a few of B's thorns along his mane; his nose drops too far when charging (exaggerated), less. 02:25: size looks good.",
   "title": "DRAFT: Boar boss, three looks side by side",
   "note": "Left to right: you, a normal boar, then takes A, B and C. He's about 1.75x a normal boar (56x33 px), same species: red eye, snout, tusks.",
   "ask": [
@@ -25246,40 +25245,86 @@
   "title": "DRAFT: Brother Iris fight loop C2",
   "note": "MUS14"
  },
-{
- "version": "v0.843",
- "date": "2026-12-20",
- "tag": "draft",
- "lane": "art2",
- "file": "v0.843-boarboss-a2.gif",
- "title": "DRAFT: Boar boss A, round 2",
- "note": "Your picks: four small bone thorns from B set into his grey mane; the head now tilts down as one piece on the charge (about 3 px, was 6) instead of the snout stretching out.",
- "ask": [
-  "56. Thorns: right amount and size? Recommendation: keep the 4.",
-  "57. Head dip on the charge: right now? Recommendation: yes."
- ]
-},
-{
- "version": "v0.843",
- "date": "2026-12-20",
- "tag": "draft",
- "lane": "art2",
- "file": "v0.843-boarboss-turntable.gif",
- "title": "DRAFT: Boar boss standing, all 8 directions (model sheet)",
- "note": "Built from one measured sheet off the side view: same height, mane, tusk and legs in every view (guide lines across). His big tusk is always his right one and the snapped stub his left, so from the left side you see the stub up close. Standing only: walks and the charge per direction come after your OK.",
- "ask": [
-  "58. Same boar in every view? Recommendation: yes, but one more pass on the front and back (they come out round like barrels; the side's high shoulder and small rump should show more) and the NE/NW head.",
-  "59. Big tusk always his right side, the stub his left? Recommendation: yes, it makes him one specific old boar.",
-  "60. His eyes from the front (two red dots): fine, or smaller so they don't look glowy? Recommendation: 1 px each."
- ]
-},
-{
- "version": "v0.843",
- "date": "2026-12-20",
- "tag": "draft",
- "lane": "art2",
- "file": "v0.843-boarboss-turn.gif",
- "title": "DRAFT: Boar boss turning (one view at a time, big)",
- "note": "The same 8 views cycling, so you can see each one large."
-}
+ {
+  "version": "v0.843",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "art2",
+  "file": "v0.843-boarboss-a2.gif",
+  "title": "DRAFT: Boar boss A, round 2",
+  "note": "Your picks: four small bone thorns from B set into his grey mane; the head now tilts down as one piece on the charge (about 3 px, was 6) instead of the snout stretching out.",
+  "ask": [
+   "56. Thorns: right amount and size? Recommendation: keep the 4.",
+   "57. Head dip on the charge: right now? Recommendation: yes."
+  ]
+ },
+ {
+  "version": "v0.843",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "art2",
+  "file": "v0.843-boarboss-turntable.gif",
+  "title": "DRAFT: Boar boss standing, all 8 directions (model sheet)",
+  "note": "Built from one measured sheet off the side view: same height, mane, tusk and legs in every view (guide lines across). His big tusk is always his right one and the snapped stub his left, so from the left side you see the stub up close. Standing only: walks and the charge per direction come after your OK.",
+  "ask": [
+   "58. Same boar in every view? Recommendation: yes, but one more pass on the front and back (they come out round like barrels; the side's high shoulder and small rump should show more) and the NE/NW head.",
+   "59. Big tusk always his right side, the stub his left? Recommendation: yes, it makes him one specific old boar.",
+   "60. His eyes from the front (two red dots): fine, or smaller so they don't look glowy? Recommendation: 1 px each."
+  ]
+ },
+ {
+  "version": "v0.843",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "art2",
+  "file": "v0.843-boarboss-turn.gif",
+  "title": "DRAFT: Boar boss turning (one view at a time, big)",
+  "note": "The same 8 views cycling, so you can see each one large."
+ },
+ {
+  "version": "v0.848",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "draft",
+  "file": "v0.848-chapel1-before.png",
+  "title": "DRAFT: the Ruined Chapel from above, today",
+  "note": "The whole area at true game pixels and light (no monsters shown). The way in comes up from Wolfwood at the bottom, runs west along the strip under the chapel wall, then north up the west path to the wall gap, where your screenshot was."
+ },
+ {
+  "version": "v0.848",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "draft",
+  "file": "v0.848-chapel1-after.png",
+  "title": "DRAFT: the same, the layout mock-up",
+  "note": "The three solid fir columns down the west path broken into clumps of 2-3, with dead oaks at the gaps' edges. The two firs right in front of the chapel gone, so its lit steeple shows from the way in. The empty strip under the wall is now the cult's woodcutter camp: campfire, cart, log stack, chopping block, saw log, stumps, bedrolls, three cultists at the fire. East of the road in, the pine mass thinned with dead oaks at its edge; a pair of cultists at the wayside shrine and a pair partway up the west path. Before: 3 packs on the way to the gate; after: 5.",
+  "ask": [
+   "40. Is this the right direction (clumps and dead oaks instead of a wall, the camp, more packs on the way)? My pick: yes, then I build it for real."
+  ]
+ },
+ {
+  "version": "v0.848",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "draft",
+  "file": "v0.848-chapel1-west.png",
+  "title": "DRAFT: your screenshot spot, today (top) and the mock-up (bottom)",
+  "note": "The west path by the wall gap, 2x. Dead oaks and gaps now, but most of the dark wall on the left is the closed wood drawn past the map's west edge, not trees on the map, so thinning the map's own trees only helps so much.",
+  "ask": [
+   "41. The wall on the left: (A) widen the chapel area 4-6 tiles west so the path has open woods beside it, with room for a pack; (B) let that one stretch of closed wood thin out into clumps and dead oaks too; (C) leave it. My pick: B. It fixes the look without moving any borders; A is the bigger change."
+  ]
+ },
+ {
+  "version": "v0.848",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "draft",
+  "file": "v0.848-chapel1-camp.png",
+  "title": "DRAFT: the new woodcutter camp, today (top) and the mock-up (bottom)",
+  "note": "The strip under the south wall, 2x: the cult took over a woodcutters' clearing. The fire is the brightest spot on the way up, the stumps say why the clearing is there, and the path runs past it so you choose to go in.",
+  "ask": [
+   "42. The thick pines along the bottom are the rows the chapel shares with Wolfwood (a border, one for one). Thin them into clumps on both sides together, so the way up opens from the start? My pick: yes, matched on both maps.",
+   "43. The chapel grounds (your \"not that fun\"): which to add? (a) a cult rite in progress at the ash circle you can break up, (b) a first-visit moment (the doors bang, smoke rolls out, the eye glimpsed), (c) a hidden chest somewhere new. My pick: (a), it gives the grounds a fight that tells a story."
+  ]
+ }
 ]

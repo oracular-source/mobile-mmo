@@ -3,6 +3,52 @@
  "title": "Art lane",
  "clips": [
   {
+   "version": "v0.848",
+   "date": "2026-12-20",
+   "lane": "animation",
+   "tag": "draft",
+   "file": "v0.848-chapel1-before.png",
+   "title": "DRAFT: the Ruined Chapel from above, today",
+   "note": "The whole area at true game pixels and light (no monsters shown). The way in comes up from Wolfwood at the bottom, runs west along the strip under the chapel wall, then north up the west path to the wall gap, where your screenshot was."
+  },
+  {
+   "version": "v0.848",
+   "date": "2026-12-20",
+   "lane": "animation",
+   "tag": "draft",
+   "file": "v0.848-chapel1-after.png",
+   "title": "DRAFT: the same, the layout mock-up",
+   "note": "The three solid fir columns down the west path broken into clumps of 2-3, with dead oaks at the gaps' edges. The two firs right in front of the chapel gone, so its lit steeple shows from the way in. The empty strip under the wall is now the cult's woodcutter camp: campfire, cart, log stack, chopping block, saw log, stumps, bedrolls, three cultists at the fire. East of the road in, the pine mass thinned with dead oaks at its edge; a pair of cultists at the wayside shrine and a pair partway up the west path. Before: 3 packs on the way to the gate; after: 5.",
+   "ask": [
+    "40. Is this the right direction (clumps and dead oaks instead of a wall, the camp, more packs on the way)? My pick: yes, then I build it for real."
+   ]
+  },
+  {
+   "version": "v0.848",
+   "date": "2026-12-20",
+   "lane": "animation",
+   "tag": "draft",
+   "file": "v0.848-chapel1-west.png",
+   "title": "DRAFT: your screenshot spot, today (top) and the mock-up (bottom)",
+   "note": "The west path by the wall gap, 2x. Dead oaks and gaps now, but most of the dark wall on the left is the closed wood drawn past the map's west edge, not trees on the map, so thinning the map's own trees only helps so much.",
+   "ask": [
+    "41. The wall on the left: (A) widen the chapel area 4-6 tiles west so the path has open woods beside it, with room for a pack; (B) let that one stretch of closed wood thin out into clumps and dead oaks too; (C) leave it. My pick: B. It fixes the look without moving any borders; A is the bigger change."
+   ]
+  },
+  {
+   "version": "v0.848",
+   "date": "2026-12-20",
+   "lane": "animation",
+   "tag": "draft",
+   "file": "v0.848-chapel1-camp.png",
+   "title": "DRAFT: the new woodcutter camp, today (top) and the mock-up (bottom)",
+   "note": "The strip under the south wall, 2x: the cult took over a woodcutters' clearing. The fire is the brightest spot on the way up, the stumps say why the clearing is there, and the path runs past it so you choose to go in.",
+   "ask": [
+    "42. The thick pines along the bottom are the rows the chapel shares with Wolfwood (a border, one for one). Thin them into clumps on both sides together, so the way up opens from the start? My pick: yes, matched on both maps.",
+    "43. The chapel grounds (your \"not that fun\"): which to add? (a) a cult rite in progress at the ash circle you can break up, (b) a first-visit moment (the doors bang, smoke rolls out, the eye glimpsed), (c) a hidden chest somewhere new. My pick: (a), it gives the grounds a fight that tells a story."
+   ]
+  },
+  {
    "version": "v0.838",
    "date": "2026-12-20",
    "lane": "animation",

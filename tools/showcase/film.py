@@ -410,6 +410,16 @@ SETUP['tallow34']=SETUP['tallow'].replace(_chap,"P.tx=null;W.god=1;");AREA['tall
 SETUP['chant34']=_open8+"const m=arenaMob('chanter',14,ax,ay),F=[m];F.forEach(o=>{o.noLoot=1;o.aloof=false});"+_d8true+\
   "W.focus={get x(){return (m.x+P.x)/2},get y(){return (m.y+P.y)/2-8}};W.crop=[120,100];"
 AREA['chant34']='chapel';CLASS['chant34']='warrior'
+# CHAPEL1 (Art 1, Dec 20): the whole Ruined Chapel from above at true game pixels and light, no monsters, for the before/after
+# layout mock-up. One frame. Zoom forced to 2: a 1700x1500 window shows 850x750 game pixels, the whole area; the crop takes it 1 for 1.
+SETUP['chapelall']="G.mobs.forEach(o=>o.dead=true);P.x=24*16;P.y=21*16;P.tx=null;W.god=1;{const c=$('c');S=2;VW=Math.ceil(c.width/2);VH=Math.ceil(c.height/2)}W.focus={x:24*16,y:21*16};W.crop=[800,720];W.pre=20;W.n=1;"
+AREA['chapelall']='chapel';VIEW['chapelall']=(1700,1500,1)
+# chapelwest: the spot of his CHAPEL1 screenshot (Dec 20 02:08): the west path by the wall gap, a PC-wide view at true light.
+SETUP['chapelwest']="G.mobs.forEach(o=>o.dead=true);P.x=6.5*16;P.y=23*16;P.dir=1;P.tx=null;W.god=1;{const c=$('c');S=2;VW=Math.ceil(c.width/2);VH=Math.ceil(c.height/2)}W.focus={x:8*16,y:21*16};W.crop=[480,250];W.pre=20;W.n=1;"
+AREA['chapelwest']='chapel';VIEW['chapelwest']=(1700,1500,1)
+# chapelcamp: the new camp clearing below the wall (CHAPEL1 draft), true light.
+SETUP['chapelcamp']="G.mobs.forEach(o=>o.dead=true);P.x=20*16;P.y=34.5*16;P.dir=-1;P.tx=null;W.god=1;{const c=$('c');S=2;VW=Math.ceil(c.width/2);VH=Math.ceil(c.height/2)}W.focus={x:18*16,y:31*16};W.crop=[480,250];W.pre=20;W.n=1;"
+AREA['chapelcamp']='chapel';VIEW['chapelcamp']=(1700,1500,1)
 # deaconbonk: the deacon's scepter held high, then straight down on your head, from your left and then from your right.
 SETUP['deaconbonk']=("G.mobs.forEach(o=>o.dead=true);P.x=27.5*16;P.y=26*16;P.dir=-1;P.lvl=15;W.weapon=Object.keys(ITEMS).find(k=>ITEMS[k].wt===CLASS_WEAPON[CLS][0]&&ITEMS[k].look===2);"+_chap+
   "const m=arenaMob('deacon',15,P.x-17,P.y,'pk');m.maxhp=m.hp=9999;m.noLoot=1;m.state='chase';m.threat={p:999,pet:0};m.atk=0.9;W.focus={x:P.x,y:P.y-18};W.crop=[110,96];"
