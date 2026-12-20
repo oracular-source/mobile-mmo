@@ -24174,6 +24174,8 @@
   "tag": "fix",
   "lane": "animation",
   "note": "Behind the fallen bell, only an oval round your body (a little below your feet up past your head) goes see-through; the rest of the bell stays solid, so it still feels there. Also: the two tipped-over candlesticks by the altar are gone, and no moths in Brother Iris's room at all.",
+  "answered": true,
+  "reply": "Owner Dec 19 23:33: the see-through window looks great.",
   "ask": [
    "18. Window round you instead of the whole bell: right? yes / no + note"
   ]
