@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/cleave.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"cleave"
+kind = ExtResource("2")
+cast_time = 0.0
+has_cooldown = true
+cooldown = PackedFloat64Array(10.0, 6.0, 0.5)
+color = Color(1.0, 0.7019608, 0.4784314, 1)
+damage = PackedFloat64Array(6.0, 2.5)
+icon = &"arc"
+level = 3
+mana = 0.0
+melee = true
+display_name = "Cleave"
+radius = 24.0
+short_name = "Cleave"
+tag = "Area"
+targeted = false
+params = {
+"vsStun": 1.2
+}

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"gloves"
+display_name = "Rough Gloves"
+rarity = &"common"
+slot = &"hands"
+value = 5
+stackable = false
+armor_class = 1
+usable_by = PackedStringArray("bard", "cleric", "druid", "enchanter", "magician", "monk", "necro", "paladin", "ranger", "rogue", "shadowknight", "shaman", "warrior", "wizard")

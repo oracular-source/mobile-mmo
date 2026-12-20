@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/snare.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"ham"
+kind = ExtResource("2")
+cast_time = 0.0
+has_cooldown = true
+cooldown = PackedFloat64Array(18.0, 10.0, 1.0)
+color = Color(0.6392157, 0.145098, 0.1843137, 1)
+duration = PackedFloat64Array(16.0, 1.0)
+icon = &"boot"
+level = 7
+mana = 0.0
+melee = true
+display_name = "Hamstring"
+cast_range = 18.0
+short_name = "Hamstr"
+tag = "Snare"
+targeted = true
+params = {
+"aslow": 1,
+"defDot": 0.5,
+"defSlowX": 1.4,
+"dot": [0.9, 0.35],
+"slowX": 1.25,
+"swingOnly": 1
+}
+look_id = &"swing"

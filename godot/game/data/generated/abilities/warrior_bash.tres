@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/stun.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"bash"
+kind = ExtResource("2")
+cast_time = 0.0
+has_cooldown = true
+cooldown = PackedFloat64Array(12.0, 8.0, 0.5)
+color = Color(0.4156863, 0.5098039, 0.6901961, 1)
+damage = PackedFloat64Array(4.0, 1.0)
+duration = PackedFloat64Array(2.0, 0.1)
+icon = &"star"
+level = 1
+mana = 0.0
+melee = true
+display_name = "Shield Bash"
+off_gcd = true
+cast_range = 18.0
+short_name = "Bash"
+tag = "Stun"
+targeted = true
+params = {
+"battleX": 1.15,
+"defStun": 1.3
+}
+look_id = &"swing"

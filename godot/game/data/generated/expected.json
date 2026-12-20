@@ -1,0 +1,48 @@
+{
+ "items": 27,
+ "loot_junk_chance": 0.7,
+ "monsters": {
+  "beetle": {
+   "behaviours": [
+    "chase_and_swing"
+   ],
+   "dmg": 3.3,
+   "hp": 41,
+   "hpl": 17
+  },
+  "ironshell": {
+   "behaviours": [
+    "chase_and_swing"
+   ],
+   "dmg": 4.56,
+   "hp": 120,
+   "hpl": 36
+  },
+  "rat": {
+   "behaviours": [
+    "chase_and_swing"
+   ],
+   "dmg": 2.2,
+   "hp": 46,
+   "hpl": 18
+  }
+ },
+ "warrior": {
+  "abilities": 8,
+  "ac": 12,
+  "bash_cd_at_10": 8,
+  "fork10_a_dur": [
+   3.2,
+   0.16
+  ],
+  "forks": 3,
+  "hp": [
+   60,
+   16
+  ],
+  "strike_dmg": [
+   7,
+   3
+  ]
+ }
+}

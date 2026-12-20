@@ -1,0 +1,129 @@
+[gd_resource type="Resource" script_class="ClassDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/class_def.gd" id="1"]
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="2"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/warrior_strike.tres" id="3"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/warrior_bandage.tres" id="4"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/warrior_throw.tres" id="5"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/warrior_bash.tres" id="6"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/warrior_ham.tres" id="7"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/warrior_stance.tres" id="8"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/warrior_cleave.tres" id="9"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/warrior_wtaunt.tres" id="10"]
+[ext_resource type="Script" path="res://game/data/defs/fork_option_def.gd" id="11"]
+[ext_resource type="Script" path="res://game/data/defs/fork_def.gd" id="12"]
+
+[sub_resource type="Resource" id="fork_10_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Shield Slam"
+description = "A longer stun that never misses, so it always breaks a cast."
+overrides = {
+"duration": PackedFloat64Array(3.2, 0.16),
+"sure": 1
+}
+
+[sub_resource type="Resource" id="fork_10_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Shield Sweep"
+description = "Also stuns every mob in front of you, for a shorter time."
+overrides = {
+"sweep": 26,
+"sweepX": 0.6
+}
+
+[sub_resource type="Resource" id="fork_10"]
+script = ExtResource("12")
+level = 10
+ability_id = &"bash"
+options = Array[ExtResource("11")]([SubResource("fork_10_a"), SubResource("fork_10_b")])
+
+[sub_resource type="Resource" id="fork_12_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Whirlwind"
+description = "A wider spin that hits every mob around you, with double threat on each."
+overrides = {
+"damage": PackedFloat64Array(6.6, 2.75),
+"radius": 34.0,
+"threatX": 2
+}
+
+[sub_resource type="Resource" id="fork_12_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Sunder"
+description = "A heavy hit on your target that cracks its armor (+20% damage taken, 10s). Mobs beside it take a light hit."
+overrides = {
+"crack": 10,
+"mainX": 1.8,
+"needT": 1,
+"sideX": 0.4
+}
+
+[sub_resource type="Resource" id="fork_12"]
+script = ExtResource("12")
+level = 12
+ability_id = &"cleave"
+options = Array[ExtResource("11")]([SubResource("fork_12_a"), SubResource("fork_12_b")])
+
+[sub_resource type="Resource" id="fork_14_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Iron Stance"
+description = "Defensive Stance blocks more: 35% less damage instead of 25%."
+overrides = {
+"stanceX": 0.65
+}
+
+[sub_resource type="Resource" id="fork_14_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Retaliation"
+description = "In Defensive Stance, every hit you take strikes back at the attacker."
+overrides = {
+"retal": [4, 1.6]
+}
+
+[sub_resource type="Resource" id="fork_14"]
+script = ExtResource("12")
+level = 14
+ability_id = &"stance"
+options = Array[ExtResource("11")]([SubResource("fork_14_a"), SubResource("fork_14_b")])
+
+[resource]
+script = ExtResource("1")
+id = &"warrior"
+display_name = "Warrior"
+role = "Tank"
+solo = "Hard"
+blurb = "Hardest class to kill. No mana, skills on cooldowns; best with a group."
+description = "Armored tank. No mana; skills on cooldowns. Hold the Line: takes 20% less damage for each mob on you (up to 3). Last Stand: once a fight, a killing blow leaves you at 1 HP and you can't die for 5s (damage cut by 75%). Hardest class to kill."
+sprite = &"warrior"
+hp = PackedFloat64Array(60.0, 16.0)
+has_mana = false
+armor_class = 12.0
+regen = 1.5
+caster = false
+gear_groups = PackedStringArray()
+weapon_type = &"sword"
+crit_chance = 0.04
+passive = {
+"kind": "open",
+"main": "strike",
+"text": "In Battle Stance, Strike hits 15% harder.",
+"x": 1.15
+}
+params = {
+"defThreat": 2,
+"holdLine": 0.2,
+"holdMax": 3,
+"lastStand": {
+"dr": 0.75,
+"dur": 5
+}
+}
+loadout = PackedStringArray("strike", "bandage", "bash", "ham", "wtaunt", "stance", "cleave", "throw")
+abilities = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10")])
+forks = Array[ExtResource("12")]([SubResource("fork_10"), SubResource("fork_12"), SubResource("fork_14")])

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AbilityKindDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_kind_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"cleave"
+card_what = "Hits every mob around you."
+card_rows = PackedStringArray("damage", "radius", "cooldown")
+crit = 2
+needs_target = false
+look_id = &"swing_arc"
+net_messages = PackedStringArray("c", "h")
+js_source = "combat.js (cleave)"

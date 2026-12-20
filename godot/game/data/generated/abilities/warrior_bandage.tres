@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/heal.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"bandage"
+kind = ExtResource("2")
+cast_time = 2.0
+has_cooldown = true
+cooldown = PackedFloat64Array(20.0, 12.0, 1.0)
+color = Color(0.9098039, 0.8862745, 0.8117647, 1)
+heal = PackedFloat64Array(12.0, 5.0)
+icon = &"heal"
+level = 5
+mana = 0.0
+melee = true
+display_name = "Bandage"
+short_name = "Bandage"
+tag = "Heal"
+targeted = false

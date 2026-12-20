@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="MonsterDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/monster_def.gd" id="1"]
+[ext_resource type="Script" path="res://game/data/defs/behaviour_def.gd" id="2"]
+[ext_resource type="Resource" path="res://game/data/generated/loot/ironshell.tres" id="3"]
+
+[sub_resource type="Resource" id="beh_chase_and_swing"]
+script = ExtResource("2")
+kind = &"chase_and_swing"
+can_end_tick = true
+
+[resource]
+script = ExtResource("1")
+id = &"ironshell"
+display_name = "Ironshell"
+look_id = &"ironshell"
+levels = Vector2i(3, 3)
+hp = 120.0
+hp_per_level = 36.0
+damage = 4.56
+damage_per_level = 1.92
+speed = 22.0
+aggro = 34.0
+armor = 0.6
+reach = 25.0
+lunge = 3.0
+attack_time = 2.0
+rank = 1
+undead = false
+gives_xp = true
+death = &"flip"
+zone_name = "Crossroads"
+params = {
+"shell": 1
+}
+behaviours = Array[ExtResource("2")]([SubResource("beh_chase_and_swing")])
+loot = ExtResource("3")

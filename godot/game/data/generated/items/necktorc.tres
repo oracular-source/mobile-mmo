@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"necktorc"
+display_name = "Gravewarden's Torc"
+rarity = &"rare"
+slot = &"neck"
+value = 80
+stackable = false
+armor_class = 2
+stamina = 2
+strength = 3
+lean = &"melee"
+usable_by = PackedStringArray("bard", "cleric", "monk", "paladin", "ranger", "rogue", "shadowknight", "warrior")

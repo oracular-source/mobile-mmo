@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AbilityKindDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_kind_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"snare"
+card_what = "Slows your target's walking."
+card_rows = PackedStringArray("duration", "damage", "cooldown", "cast_range")
+crit = 2
+needs_target = true
+look_id = &"snare"
+net_messages = PackedStringArray("c", "h")
+js_source = "combat.js (snare), spellinfo.js:111"
