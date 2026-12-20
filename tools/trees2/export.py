@@ -10,8 +10,8 @@ import conifer, deadoak
 mods += [conifer, deadoak]
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 pics, pals = {}, {}
-for m in mods:
-    for (kind, size, v), (P, pal) in m.make_all().items():
+for m in mods + ['big']:
+    for (kind, size, v), (P, pal) in (deadoak.make_big() if m == 'big' else m.make_all()).items():
         x0, y0, x1, y1 = P.crop_box()
         g = P.g[y0:y1 + 1, x0:x1 + 1]
         rows = [rle(''.join(SLOTS[i] for i in r)) for r in g]

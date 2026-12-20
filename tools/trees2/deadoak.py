@@ -365,3 +365,57 @@ def sheet(path='/home/claude/work/do_final.png', scale=3):
 if __name__ == '__main__':
     import time; t = time.time(); make_all(); print('make_all %.1fs' % (time.time() - t))
     print(sheet(*(sys.argv[1:2] or [])))
+
+
+# ---- The two big one-off dead trees (owner, Dec 19 23:37: "the big oak definitely needs to be changed ... make sure all the
+# trees get changed"): the graveyard's old dead oak by the crypt (obj dead_oak) and Wolfwood's dead giant (obj giant_tree).
+# Same method as the dead oaks, drawn bigger in their own boxes. Box size and anchor are set while each is drawn.
+BIG = {  # kind: (box w, box h, ox, oy, height, spread, trunk width, seed, owl-friendly low limb)
+    'deadoakbig': (176, 156, 80, 136, 118, 150, 13.0, 9701),
+    'deadgiant':  (224, 200, 80, 184, 170, 190, 22.0, 9711),
+}
+
+def big(kind):
+    global W, H, OX, OY, BASE, CX
+    keep = (W, H, OX, OY, BASE, CX)
+    bw, bh, ox, oy, Ht, spread, tw, seed = BIG[kind]
+    W, H, OX, OY = bw, bh, ox, oy; BASE = oy + 14
+    CX = ox + (32 if kind == 'deadgiant' else 10)   # the prop's own trunk centre, where its shadow is drawn (x+32 / x+18)
+    try:
+        rnd = random.Random(seed)
+        T = Tree(); T.step = 3.4; T.kink = 0.5; T.wmin = 1.25; T.minL = 9; T.outward = 0.2; T.twl = 5.0; T.leafp = 0.01; T.lich = True
+        side = -1; lean = -0.04
+        split = Ht * 0.3
+        x, y = CX, BASE; ang = -math.pi / 2 + lean; n = max(3, int(split / 3))
+        for i in range(n):
+            ang += (rnd.random() - 0.5) * 0.14 + (-math.pi / 2 + lean - ang) * 0.3
+            nx, ny = x + math.cos(ang) * split / n, y + math.sin(ang) * split / n
+            T.wood.append((x, y, nx, ny, tw / 2 * (1 - 0.14 * i / n), tw / 2 * (1 - 0.14 * (i + 1) / n), 0))
+            x, y = nx, ny
+        roots(T, rnd, CX, BASE, tw, 3)
+        T.holes.append((CX - tw * 0.1, BASE - split * 0.45, 1.4, 2.6))      # one big hollow at the foot of the trunk
+        L = Ht * 0.32; w = tw * 0.8
+        heavy = -math.pi / 2 + side * 1.05; other = -math.pi / 2 - side * 0.7; up = -math.pi / 2 + 0.12
+        limb(T, rnd, x, y, heavy, L * 1.05, w * 0.85, 1, heavy + side * 0.1)
+        limb(T, rnd, x, y, other, L * 0.95, w * 0.78, 1, other - side * 0.06)
+        limb(T, rnd, x, y, up, L * 0.85, w * 0.62, 1, up)
+        limb(T, rnd, x - side * 2, y + split * 0.2, other + 0.5, L * 0.5, w * 0.4, 2, other + 0.4, snap=True)  # an old broken bough
+        fit(T, Ht, spread, CX, BASE)
+        P = render(T, tw)
+        grooves(P, T, rnd, BASE - 2, BASE - split, lambda yy: CX + lean * (BASE - yy) * 0.8, lambda yy: tw)
+        finish(P, T, rnd)
+        P.sh = int(spread * 0.22)
+        if kind == 'deadgiant':   # the giant is pale, sun-bleached (as before): lift the bark ramp a step
+            pass
+        return P
+    finally:
+        W, H, OX, OY, BASE, CX = keep
+
+def make_big():
+    out = {}
+    for k in BIG:
+        pal = pal_for('deadoak')
+        if k == 'deadgiant':
+            pal = dict(pal); pal.update({'h': '#2a2724', 'i': '#45403a', 'j': '#625b51', 'k': '#857c6f', 'l': '#a69c8c'})
+        out[(k, 0, 0)] = (big(k), pal)
+    return out

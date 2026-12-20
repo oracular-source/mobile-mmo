@@ -775,9 +775,9 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
     }
     (objsByRow[ty]||[]).forEach(o=>{
       if(o.kind==='dead_oak'){const X=o.x*T,Y=o.y*T,base=Y+o.h*T-1;g.fillStyle='rgba(0,0,0,0.35)';g.beginPath();g.ellipse(X+T+2,base,20,6,0,0,7);g.fill();
-        A.trees.push(Object.assign(treeAt(treeImg('oak',0),X+T/2,Y+(o.h-1)*T,base-2),{obj:o}));return}
+        A.trees.push(Object.assign(treeAt((t2On(A)&&tree2Img('deadoakbig',0,0,0))||treeImg('oak',0),X+T/2,Y+(o.h-1)*T,base-2),{obj:o}));return} // TREE1: the new big dead oak
       if(o.kind==='giant_tree'){const X=o.x*T,Y=o.y*T,base=Y+o.h*T-1;g.fillStyle='rgba(0,0,0,0.4)';g.beginPath();g.ellipse(X+o.w*T/2,base-2,40,9,0,0,7);g.fill();
-        A.trees.push(Object.assign(treeAt(treeImg('giant',0),X,Y+(o.h-1)*T,base-2),{obj:o}));return}
+        A.trees.push(Object.assign(treeAt((t2On(A)&&tree2Img('deadgiant',0,0,0))||treeImg('giant',0),X,Y+(o.h-1)*T,base-2),{obj:o}));return} // TREE1: the new dead giant
       if(o.kind==='town_gate'){const im=gateImg(o),X=o.x*T,Y=o.y*T; // v0.172: sorted with characters, so you walk through the arch (and the gate fades while you're behind it), never over it
         A.trees.push({tree:im,x:X-im.ox,y:Y+o.h*T-1,px:X-im.ox,py:Y-im.oy,b:[X-im.ox,Y-im.oy,X-im.ox+im.c.width-1,Y+o.h*T],a:1});return}
       if(o.kind==='chapel'){const im=chapelImg(o),X=o.x*T,Y=o.y*T;im.box=[0,0,im.c.width-1,im.c.height-1];
@@ -816,10 +816,10 @@ function pickByWeight(list,r){for(const [k,w] of list){if(r<w)return k;r-=w}retu
 // TREE1 (Art 2 DRAFT, Dec 19): the new trees, drawn as pixel pictures in tools/trees2/ (js/data/trees2.js): taller, in a range
 // of sizes, crowns of lit clumps. Live in the crossroads (his OK, Dec 19); other areas join TREES2_AREAS one at a time.
 const TREES2_ON=typeof TREES2!=='undefined'&&!(typeof location!=='undefined'&&/[?&]trees2=0/.test(location.search)); // live (owner, Dec 19 22:26: "these look fantastic"); ?trees2=0 shows the old trees
-const TREES2_AREAS={crossroads:1,wolfwood:1,graveyard:1}; // Wolfwood and the graveyard live (owner, Dec 19 23:12: "ship it")
+const TREES2_AREAS={crossroads:1,wolfwood:1,graveyard:1,chapel:1,town1:1}; // Wolfwood and the graveyard live (owner, Dec 19 23:12: "ship it")
 // Drafts (Dec 19 22:33, owner: Wolfwood next, leaning into pines; the graveyard's old dead oaks): only with ?trees2d.
 const TREES2_DRAFT=typeof location!=='undefined'&&/[?&]trees2d\b(?!=0)/.test(location.search),TREES2_DRAFTS={wolfwood:1,graveyard:1};
-const t2On=A=>TREES2_ON&&(!!TREES2_AREAS[A.id]||TREES2_DRAFT&&!!TREES2_DRAFTS[A.id]);
+const t2On=A=>TREES2_ON; // every area (owner, Dec 19 23:37: "make sure all the trees get changed"); TREES2_AREAS kept as the record
 // Wolfwood with the new trees: a pine wood first (owner: "lean more towards the pine trees ... that woodsy feel"):
 // Scots pines and firs in stands, spruces darker between, more old giants, the leafy trees only at the far south edge.
 const WOOD2_MIX=[['pine',0.42],['fir',0.34],['spruce',0.24]];
@@ -858,7 +858,7 @@ function pickTree(A,n,tx,ty){
     return treeImg('fir',toWood?pickByWeight(CONIFER_MIX,stand):'fir',size,shade,v)}
   // Dead: mostly crooked, some leaning or forked, a few snapped-off snags and stumps.
   const d=ah(tx,ty,34);
-  if(T2_NOW&&A.id==='graveyard'&&typeof TREES2!=='undefined'&&TREES2.pics['deadoak|1|0']){const k=d<0.78?'deadoak':d<0.92?'deadsnag':'deadstump',im=tree2Img(k,size,0,k==='deadoak'?Math.floor(ah(tx,ty,35)*8):v);if(im)return im} // TREE1: the old dead oaks
+  if(T2_NOW&&typeof TREES2!=='undefined'&&TREES2.pics['deadoak|1|0']){const k=d<0.78?(A.tint==='wood'?'deadfir':'deadoak'):d<0.92?'deadsnag':'deadstump',im=tree2Img(k,size,0,k==='deadoak'?Math.floor(ah(tx,ty,35)*8):v);if(im)return im} // TREE1: the old dead oaks
   return treeImg('dead',d<0.38?'crooked':d<0.6?'lean':d<0.78?'forked':d<0.92?'snag':'stump',size,0,v);
 }
 // Grow a picture's drawn box [x0,y0,x1,y1] by a filled rect, clipped to the w x h canvas (whole pixels it touches).

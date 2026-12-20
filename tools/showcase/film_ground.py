@@ -27,6 +27,7 @@ SPOTS={'a':((22.5,31.5),[(30,27.5),(23,24.5)],(26,28.2),(200,150)),
        'we':((30.5,7.5),[(22.5,9.5),(26,7)],(26.5,7.5),(200,150),'wolfwood'),  # TREE1: the open needle floor among the pines, north-west
        'ga':((27.5,19.5),[(36.5,19.5),(33,18.6)],(31.5,16.5),(150,130),'graveyard'),  # TREE1: the dead oaks along the graveyard's east side
        'gb':((11.5,19.6),[(19.5,19.6),(15,18.8)],(16,15.5),(200,150),'graveyard'),  # TREE1: the big dead oak, the crypt and the trees round it
+       'wg':((25.5,19.5),[(33.5,19.5),(30,18.6)],(30.5,14.5),(168,150),'wolfwood'),  # TREE1: Wolfwood's dead giant
        'wc':((15.5,38.4),[(17.5,38.4),(16.5,38.6)],(17.5,38.5),(200,150),'wolfwood')}  # GRD2: firs beside leafy trees, south-west (needles under firs only)
 async def main(spot,flag):
   (sx,sy),legs,(fx,fy),(cw,ch),*ar=SPOTS[spot];area=ar[0] if ar else 'crossroads';out=os.environ.get('FILM_OUT','/tmp/grd');os.makedirs(out,exist_ok=True)  # spot t is in Town 1

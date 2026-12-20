@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 19',items:[
+    'Every tree in Zone 1 is new now: the chapel and Town 1 get the taller trees too, the big old dead oak by the graveyard\'s crypt and Wolfwood\'s pale dead giant are redrawn, and the dead trees in the crossroads and Wolfwood\'s blight match the rest.',
     'Dungeon 1: behind the Bellringer\'s fallen bell only the part round you goes see-through; the knocked-over candlesticks by Brother Iris\'s altar and the moths in his room are gone.',
     'Wolfwood is a pine wood now: tall Scots pines with orange trunks, big drooping firs and dark spruces, rusty fallen needles and pine cones under them.',
     'The Sunken Graveyard\'s bare trees are old gnarled dead oaks, each one different, some hollow, with broken snags and stumps among them; its living trees round the edge are new too.',
