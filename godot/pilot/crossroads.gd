@@ -16,6 +16,10 @@ var flick: Array = []             # [Sprite2D, light] warm flicker stamps
 @onready var cam: Camera2D = $Camera
 @onready var flames_node: Node2D = $Flames
 @onready var fps_label: Label = $HUD/FPS
+const WOLF := preload("res://pilot/wolf.tscn")
+var wolves: Array = []
+var pops: Array = []              # floating numbers: [Label, world pos, age]
+var kills := 0
 
 func _ready() -> void:
 	meta = JSON.parse_string(FileAccess.get_file_as_string(A + "meta.json"))
@@ -30,6 +34,69 @@ func _ready() -> void:
 	flames_node.flames = meta["flames"]
 	player.world = self
 	player.position = Vector2(meta["start"][0], meta["start"][1])
+	# A pack up the north road from the start, so a fight is a short walk away.
+	_spawn_pack(player.position + Vector2(0, -90), 3)
+	$HUD/Bash.pressed.connect(func(): player.bash())
+	$HUD/More.pressed.connect(func(): _spawn_pack(player.position + Vector2(0, -60), 5))
+
+func _spawn_pack(at: Vector2, n: int) -> void:
+	var placed := 0
+	var tries := 0
+	while placed < n and tries < 200:
+		tries += 1
+		var p := at + Vector2(randf_range(-40, 40), randf_range(-30, 30))
+		if not walkable(p): continue
+		var w = WOLF.instantiate()
+		w.world = self; w.position = p; w.home = p
+		sorted.add_child(w); wolves.append(w); placed += 1
+
+func wolf_at(p: Vector2):
+	var best = null; var bd := 14.0
+	for w in wolves:
+		if w.state == "dead": continue
+		var d: float = (w.position + Vector2(0, -6) - p).length()
+		if d < bd: bd = d; best = w
+	return best
+
+func crowd(me) -> Vector2:
+	# Push away from wolves standing on top of this one.
+	var v := Vector2.ZERO
+	for w in wolves:
+		if w == me or w.state == "dead": continue
+		var d: Vector2 = me.position - w.position
+		if d.length() < 12.0: v += (d.normalized() if d.length() > 0.01 else Vector2(randf() - 0.5, randf() - 0.5)) * (12.0 - d.length()) / 12.0
+	return v
+
+func wolf_died(_w) -> void:
+	kills += 1
+
+func player_hurt(n: float) -> void:
+	if not player.alive: return
+	if player.foe == null:   # fight back at whoever bit you, like the web game
+		var near = null; var bd := 40.0
+		for w in wolves:
+			if w.state == "bite" and (w.position - player.position).length() < bd: bd = (w.position - player.position).length(); near = w
+		player.foe = near
+	player.hp -= n
+	pop_number(player.position + Vector2(0, -22), str(int(n)), Color("#ff6b5b"))
+	if player.hp <= 0:
+		# Throwaway pilot: no corpse run, you just stand back up at the start.
+		player.hp = player.HP_MAX; player.foe = null
+		player.position = Vector2(meta["start"][0], meta["start"][1])
+		for w in wolves:
+			if w.state != "dead": w.state = "idle"; w.position = w.home
+
+func pop_number(at: Vector2, text: String, col: Color) -> void:
+	var l := Label.new()
+	l.text = text
+	l.add_theme_font_size_override("font_size", 26)
+	l.add_theme_color_override("font_color", col)
+	l.add_theme_color_override("font_outline_color", Color.BLACK)
+	l.add_theme_constant_override("outline_size", 6)
+	$HUD.add_child(l)
+	var at2 := at + Vector2(randf_range(-4, 4), 0)
+	l.position = get_viewport().get_canvas_transform() * at2
+	pops.append([l, at2, 0.0])
 
 func _add_things() -> void:
 	var tex_cache := {}
@@ -109,7 +176,22 @@ func _process(delta: float) -> void:
 	for s in $Fog.get_children():
 		s.position.x = s.get_meta("x0") + 18.0 * sin(t * 0.15 + s.get_meta("ph"))
 	_fade(delta)
-	fps_label.text = "%d fps" % Engine.get_frames_per_second()
+	_hud(delta)
+
+func _hud(delta: float) -> void:
+	var ct := get_viewport().get_canvas_transform()
+	for p in pops.duplicate():
+		p[2] += delta
+		var l: Label = p[0]
+		l.position = ct * (p[1] + Vector2(0, -12.0 * p[2])) - Vector2(l.size.x / 2, 0)
+		l.modulate.a = clamp(1.6 - p[2] * 1.6, 0.0, 1.0)
+		if p[2] > 1.0: l.queue_free(); pops.erase(p)
+	var alive_n := wolves.filter(func(w): return w.state != "dead").size()
+	fps_label.text = "%d fps   wolves %d   kills %d   HP %d" % [Engine.get_frames_per_second(), alive_n, kills, int(player.hp)]
+	$HUD/Bash.disabled = player.bash_cd > 0.0
+	$HUD/Bash.text = "Bash" if player.bash_cd <= 0.0 else "Bash %d" % ceil(player.bash_cd)
+	$Ring.visible = player.foe != null
+	if player.foe != null: $Ring.position = player.foe.position.round()
 
 func _fade(delta: float) -> void:
 	# Trees and roofs go 40% see-through while you stand behind them (web game fade rule).

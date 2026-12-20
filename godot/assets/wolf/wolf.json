@@ -1,0 +1,299 @@
+{
+ "dirs": {
+  "s": {
+   "stand": [
+    "s_stand_0.png"
+   ],
+   "walk": [
+    "s_walk_0.png",
+    "s_walk_1.png",
+    "s_walk_2.png",
+    "s_walk_3.png"
+   ],
+   "bite": [
+    "bite_s_wind.png",
+    "bite_s_smear.png",
+    "bite_s_hit.png",
+    "bite_s_rec.png"
+   ],
+   "bite_view": "s",
+   "mirrored_from_east": false,
+   "anchor": [
+    17,
+    18
+   ],
+   "shadow": "shadow_r5.png",
+   "shadow_offset": [
+    -5,
+    -1
+   ]
+  },
+  "se": {
+   "stand": [
+    "se_stand_0.png"
+   ],
+   "walk": [
+    "se_walk_0.png",
+    "se_walk_1.png",
+    "se_walk_2.png",
+    "se_walk_3.png"
+   ],
+   "bite": [
+    "bite_e_wind.png",
+    "bite_e_smear.png",
+    "bite_e_hit.png",
+    "bite_e_rec.png"
+   ],
+   "bite_view": "e",
+   "mirrored_from_east": false,
+   "anchor": [
+    17,
+    18
+   ],
+   "shadow": "shadow_r10.png",
+   "shadow_offset": [
+    -10,
+    -1
+   ]
+  },
+  "e": {
+   "stand": [
+    "e_stand_0.png"
+   ],
+   "walk": [
+    "e_walk_0.png",
+    "e_walk_1.png",
+    "e_walk_2.png",
+    "e_walk_3.png"
+   ],
+   "bite": [
+    "bite_e_wind.png",
+    "bite_e_smear.png",
+    "bite_e_hit.png",
+    "bite_e_rec.png"
+   ],
+   "bite_view": "e",
+   "mirrored_from_east": false,
+   "anchor": [
+    17,
+    18
+   ],
+   "shadow": "shadow_r12.png",
+   "shadow_offset": [
+    -12,
+    -1
+   ]
+  },
+  "ne": {
+   "stand": [
+    "ne_stand_0.png"
+   ],
+   "walk": [
+    "ne_walk_0.png",
+    "ne_walk_1.png",
+    "ne_walk_2.png",
+    "ne_walk_3.png"
+   ],
+   "bite": [
+    "bite_e_wind.png",
+    "bite_e_smear.png",
+    "bite_e_hit.png",
+    "bite_e_rec.png"
+   ],
+   "bite_view": "e",
+   "mirrored_from_east": false,
+   "anchor": [
+    17,
+    18
+   ],
+   "shadow": "shadow_r10.png",
+   "shadow_offset": [
+    -10,
+    -1
+   ]
+  },
+  "n": {
+   "stand": [
+    "n_stand_0.png"
+   ],
+   "walk": [
+    "n_walk_0.png",
+    "n_walk_1.png",
+    "n_walk_2.png",
+    "n_walk_3.png"
+   ],
+   "bite": [
+    "bite_n_wind.png",
+    "bite_n_smear.png",
+    "bite_n_hit.png",
+    "bite_n_rec.png"
+   ],
+   "bite_view": "n",
+   "mirrored_from_east": false,
+   "anchor": [
+    17,
+    18
+   ],
+   "shadow": "shadow_r5.png",
+   "shadow_offset": [
+    -5,
+    -1
+   ]
+  },
+  "nw": {
+   "stand": [
+    "nw_stand_0.png"
+   ],
+   "walk": [
+    "nw_walk_0.png",
+    "nw_walk_1.png",
+    "nw_walk_2.png",
+    "nw_walk_3.png"
+   ],
+   "bite": [
+    "bite_w_wind.png",
+    "bite_w_smear.png",
+    "bite_w_hit.png",
+    "bite_w_rec.png"
+   ],
+   "bite_view": "w",
+   "mirrored_from_east": true,
+   "anchor": [
+    17,
+    18
+   ],
+   "shadow": "shadow_r10.png",
+   "shadow_offset": [
+    -10,
+    -1
+   ]
+  },
+  "w": {
+   "stand": [
+    "w_stand_0.png"
+   ],
+   "walk": [
+    "w_walk_0.png",
+    "w_walk_1.png",
+    "w_walk_2.png",
+    "w_walk_3.png"
+   ],
+   "bite": [
+    "bite_w_wind.png",
+    "bite_w_smear.png",
+    "bite_w_hit.png",
+    "bite_w_rec.png"
+   ],
+   "bite_view": "w",
+   "mirrored_from_east": true,
+   "anchor": [
+    17,
+    18
+   ],
+   "shadow": "shadow_r12.png",
+   "shadow_offset": [
+    -12,
+    -1
+   ]
+  },
+  "sw": {
+   "stand": [
+    "sw_stand_0.png"
+   ],
+   "walk": [
+    "sw_walk_0.png",
+    "sw_walk_1.png",
+    "sw_walk_2.png",
+    "sw_walk_3.png"
+   ],
+   "bite": [
+    "bite_w_wind.png",
+    "bite_w_smear.png",
+    "bite_w_hit.png",
+    "bite_w_rec.png"
+   ],
+   "bite_view": "w",
+   "mirrored_from_east": true,
+   "anchor": [
+    17,
+    18
+   ],
+   "shadow": "shadow_r10.png",
+   "shadow_offset": [
+    -10,
+    -1
+   ]
+  }
+ },
+ "frame_size": [
+  35,
+  21
+ ],
+ "anchor_note": "anchor [x,y] = frame pixel on the wolf position (round(x), round(y)), its feet; same for every frame. Godot: Sprite2D centered=false, offset = -anchor.",
+ "dead": {
+  "e": [
+   "dead_e_0.png",
+   "dead_e_1.png",
+   "dead_e_2.png",
+   "dead_e_3.png"
+  ],
+  "w": [
+   "dead_w_0.png",
+   "dead_w_1.png",
+   "dead_w_2.png",
+   "dead_w_3.png"
+  ],
+  "frame_s": [
+   0.09,
+   0.08,
+   0.11,
+   0.22
+  ],
+  "hold_s": 0.8,
+  "fade_s": 0.6,
+  "note": "Death faces only left/right (m.dir), not 8 ways. The body lies on the floor layer, holds, then fades. Variants in game: ['wolf'] (only the first exported)."
+ },
+ "walk_frame_s": 0.16666666666666666,
+ "walk_note": "4 frames of 1/6 s (floor(walk*6)%4), walk clock runs only while moving. Frame 0 = the stand picture.",
+ "idle_loop": false,
+ "bite": {
+  "order": [
+   "wind",
+   "smear",
+   "hit",
+   "rec"
+  ],
+  "wind_s": 0.31,
+  "smear_s": 0.05,
+  "hit_s": 0.07,
+  "rec_s": 0.11,
+  "note": "Wind-up shows for the last wind_s before the bite lands (m.atk < t0); the damage tick starts the swing: smear, hit, rec. Lunge: the bite frames slide toward the target def.lunge px (x0.5 smear, x1 hit, x0.35 rec; y x0.7) - NOT baked into the PNGs.",
+  "lunge_px": 2
+ },
+ "speed_px_per_s": 34,
+ "speed_note": "def.spd (js/data/mobs.js); going home after a leash runs at 1.6x.",
+ "attack": {
+  "range_px": 22,
+  "swing_interval_s": 2,
+  "damage_at_level_10": 18.3,
+  "damage_note": "(dmg + dmgl*lv) x random 0.7..1.25, before armour. Interval MOBX.atk = 2 s (slows stretch it)."
+ },
+ "hp_at_level_10": 237,
+ "level_range": [
+  8,
+  11
+ ],
+ "aggro_radius_px": 52,
+ "aggro_note": "base notice range; x (1 + 0.10 x (mob lv - your lv)) clamped 0.8..1.25. Packs: groupmates within 70 px join. Flees at 0.2 of health.",
+ "dir_rule": {
+  "moving": "mobDir8 on smoothed velocity: angle a = atan2(|vy|,|vx|); <22.5 deg side (e/w), <67.5 diagonal, else n/s; stays in its band until 6 deg past the edge (no flicker).",
+  "standing_in_fight": "faces the target with mobFaceDir: |dy| > 1.2|dx| -> s/n, else e/w.",
+  "bite": "mobFaceDir toward the target (e, w, s or n only).",
+  "chasing_but_stopped": "side-on (e or w by m.dir); otherwise keeps last view."
+ },
+ "shadow_note": "per direction: dirs[d].shadow top-left = wolf position + shadow_offset, under the sprite, black 50%. While biting the game sizes it off the bite view (side r=12, front/back r=5).",
+ "notes": [
+  "Captured from the web game (DIR_IMG.wolf / MOB_DEATH_IMG.wolf), not redrawn. Pilot only, numbers approximate.",
+  "Stuns/sleep use the old side picture (js/data/sprites.js wolf); not exported."
+ ]
+}

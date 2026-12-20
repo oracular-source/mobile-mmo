@@ -12,6 +12,13 @@ const ORDER := ["e", "se", "s", "sw", "w", "nw", "n", "ne"]
 var walk_t := 0.0
 var moving := false
 var target = null         # Vector2 or null: where a tap sent him
+var foe = null            # the wolf he's fighting (tap a wolf to pick it)
+var alive := true
+var hp := 600.0           # pilot only: tougher than a real level 10 Warrior (204) so the FPS test lasts
+const HP_MAX := 600.0
+var gcd := 0.0            # Strike repeats on the 1.5 s swing wait (web game GCD)
+var bash_cd := 0.0
+var swing_flash := 0.0
 var world                 # the crossroads (for walls)
 @onready var spr: Sprite2D = $Sprite
 @onready var shadow: Sprite2D = $Shadow
@@ -43,14 +50,38 @@ func _unhandled_input(e: InputEvent) -> void:
 		elif not e.pressed and e.index == joy_id:
 			# A short press that never dragged is a tap: walk to that spot.
 			if joy_vec == Vector2.ZERO and Time.get_ticks_msec() - joy_t0 < 300:
-				target = get_canvas_transform().affine_inverse() * e.position
+				var wp: Vector2 = get_canvas_transform().affine_inverse() * e.position
+				var w = world.wolf_at(wp)
+				if w != null: foe = w; target = null
+				else: target = wp
 			joy_id = -1; joy_vec = Vector2.ZERO
 	elif e is InputEventScreenDrag and e.index == joy_id:
 		var v: Vector2 = e.position - joy_start
 		if v.length() > 12.0:
 			joy_vec = v.normalized(); target = null
 
+func strike_ready() -> bool:
+	return alive and foe != null and foe.state != "dead" and (foe.position - position).length() <= 18.0
+
+func bash() -> void:
+	if bash_cd <= 0.0 and strike_ready():
+		bash_cd = 8.0; swing_flash = 0.15
+		foe.hurt(randf_range(10, 16)); foe.stun = 2.9
+		world.pop_number(foe.position + Vector2(0, -28), "Stunned", Color("#9fb4ee"))
+
+func _fight(delta: float) -> void:
+	gcd = max(0.0, gcd - delta); bash_cd = max(0.0, bash_cd - delta); swing_flash = max(0.0, swing_flash - delta)
+	if foe != null and foe.state == "dead": foe = null
+	if strike_ready() and gcd <= 0.0:
+		gcd = 1.5; swing_flash = 0.15
+		foe.hurt(randf_range(26, 42))
+		var to: Vector2 = foe.position - position
+		dir = ORDER[posmod(roundi(atan2(to.y, to.x) / (PI / 4)), 8)]
+	if alive: hp = min(HP_MAX, hp + 1.5 * delta)
+
 func _process(delta: float) -> void:
+	if not alive: return
+	_fight(delta)
 	var v := Vector2(Input.get_axis("ui_left", "ui_right"), Input.get_axis("ui_up", "ui_down"))
 	for k in [[KEY_A, Vector2.LEFT], [KEY_D, Vector2.RIGHT], [KEY_W, Vector2.UP], [KEY_S, Vector2.DOWN]]:
 		if Input.is_physical_key_pressed(k[0]): v += k[1]
@@ -60,6 +91,8 @@ func _process(delta: float) -> void:
 		var to: Vector2 = target - position
 		if to.length() < 1.5: target = null
 		else: v = to
+	elif foe != null and foe.state != "dead" and (foe.position - position).length() > 16.0:
+		v = foe.position - position   # walk into reach of the picked wolf
 	moving = v != Vector2.ZERO
 	var before := position
 	if moving:

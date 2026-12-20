@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://pilot/crossroads.gd" id="1"]
 [ext_resource type="Script" path="res://pilot/player.gd" id="2"]
 [ext_resource type="Script" path="res://pilot/flames.gd" id="3"]
+[ext_resource type="Script" path="res://pilot/ring.gd" id="4"]
 
 [sub_resource type="CanvasItemMaterial" id="add"]
 blend_mode = 1
@@ -14,6 +15,10 @@ script = ExtResource("1")
 centered = false
 
 [node name="Fog" type="Node2D" parent="."]
+
+[node name="Ring" type="Node2D" parent="."]
+visible = false
+script = ExtResource("4")
 
 [node name="Sorted" type="Node2D" parent="."]
 y_sort_enabled = true
@@ -51,3 +56,27 @@ theme_override_font_sizes/font_size = 28
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 text = "-- fps"
+
+[node name="Bash" type="Button" parent="HUD"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -220.0
+offset_top = -150.0
+offset_right = -30.0
+offset_bottom = -30.0
+theme_override_font_sizes/font_size = 40
+text = "Bash"
+
+[node name="More" type="Button" parent="HUD"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -260.0
+offset_top = 20.0
+offset_right = -30.0
+offset_bottom = 110.0
+theme_override_font_sizes/font_size = 32
+text = "+5 wolves"
