@@ -16,6 +16,12 @@ var state: GameState
 var me := -1
 var ui := 1.0                     # page px -> screen px
 var _fps: Label
+var _tg_col := Color(0, 0, 0, 0)
+# FPS line, measured over each second: the slowest frame, draw calls and things drawn (for his phone reports).
+var _last_us := 0
+var _worst_ms := 0.0
+var _shown_worst := 0.0
+var _sec_start := 0
 var _me_name: Label
 var _hp: Control
 var _tg_box: Control
@@ -91,7 +97,7 @@ func refresh() -> void:
 	var p := state.player(me)
 	if p == null:
 		return
-	_fps.text = "%d fps   build %s" % [Engine.get_frames_per_second(), BuildStamp.ID]
+	_perf_line()
 	var mx := Rules.max_hp(p.cls, p.lvl)
 	_me_name.text = "%s   Lv %d" % [p.cls.display_name, p.lvl]
 	_hp.set_bar(p.hp / mx, Color("#b83a2e"), "%d / %d" % [ceili(p.hp), int(mx)])
@@ -101,7 +107,10 @@ func refresh() -> void:
 	_tg_box.visible = t != null and not t.dead
 	if _tg_box.visible:
 		_tg_name.text = "%s   Lv %d" % [t.def.display_name.capitalize() if t.def.display_name.begins_with("a ") else t.def.display_name, t.lv]
-		_tg_name.add_theme_color_override("font_color", _con(t.lv - p.lvl))
+		var c := _con(t.lv - p.lvl)
+		if c != _tg_col:                     # only on change: a theme override every frame re-lays out the label
+			_tg_col = c
+			_tg_name.add_theme_color_override("font_color", c)
 		_tg_hp.set_bar(t.hp / t.maxhp, Color("#b83a2e"), "%d%%" % ceili(100.0 * t.hp / t.maxhp))
 	for b in _slots:
 		b.refresh()
@@ -109,6 +118,20 @@ func refresh() -> void:
 	while not _lines.is_empty() and state.time - _lines[0][1] > LOG_LIFE:
 		_lines.pop_front()
 	_log.text = "\n".join(_lines.map(func(l: Array) -> String: return l[0]))
+
+
+func _perf_line() -> void:
+	var now := Time.get_ticks_usec()
+	if _last_us > 0:
+		_worst_ms = maxf(_worst_ms, (now - _last_us) / 1000.0)
+	_last_us = now
+	if now - _sec_start >= 1000000:
+		_sec_start = now
+		_shown_worst = _worst_ms
+		_worst_ms = 0.0
+		_fps.text = "%d fps  slowest %d ms  draws %d  objects %d  build %s" % [Engine.get_frames_per_second(),
+			roundi(_shown_worst), Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
+			Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME), BuildStamp.ID]
 
 
 ## Level-gap colour (EverQuest "con"): grey well below you, then green, blue, white (even), yellow, red.
