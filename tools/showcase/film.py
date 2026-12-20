@@ -329,6 +329,14 @@ SETUP['zealot8']=SETUP['skel8'].replace("'cskel',5","'zealot',10").replace("W.cr
 SETUP['brideatk']=SETUP['bride8']+("const x0=m.x,y0=m.y,Q=[[26,-2],[-26,-2],[0,26],[0,-26]];m.spd=0;W.acts=[];" # BRIDE1: one claw attack to each side, close up
   "Q.forEach((q,i)=>W.acts.push([i*54,()=>{m.x=x0;m.y=y0;P.x=x0+q[0];P.y=y0+q[1];P.tx=null;m.state='chase';m.atk=0.8}]));W.focus={x:x0,y:y0-10};W.crop=[90,84];W.n=216;")
 for _k in ('bridewail','brideatk','zealot8','bride8','dead8','king8','king8h','kingbone','kingstroll'): AREA[_k]='crypt'
+# CULT8 (Art 1, Dec 20): the rest of the chapel cult in 8 directions in the game, two at a time on the chapel's most open spot, at the
+# game's true light (owner, Dec 18: never brightened): you step round them (left, behind, in front) and walk off so they follow every way.
+_d8true=_d8.split("{amb:0.86})}",1)[1]
+_open8=SETUP['skel8'][:SETUP['skel8'].index("const m=arenaMob")]
+for _k,(_a,_b) in {'cult8a':('chanter','mender'),'cult8b':('summoner','deacon'),'cult8c':('acolyte','ashcaller')}.items():
+  SETUP[_k]=_open8+("const m=arenaMob('%s',14,ax,ay),F=[m,arenaMob('%s',14,ax+6,ay+22)];F.forEach(o=>{o.noLoot=1;o.aloof=false});"%(_a,_b))+_d8true+\
+    "W.focus={get x(){return (m.x+P.x)/2},get y(){return (m.y+P.y)/2-8}};W.crop=[160,130];"
+  AREA[_k]='chapel';CLASS[_k]='warrior'
 # CR1 (Art 2, Dec 15): the graveyard tower's bell swings as it tolls; you walk behind the tower as it dies down. The audio
 # clock follows the film's, and the toll's wait is cut short. With its sound: film_sound.py belltoll.
 SETUP['belltoll']=("G.mobs.forEach(o=>o.dead=true);const o=curArea().objs.find(o=>o.kind==='bell_tower');P.x=(o.x+1)*16+2;P.y=(o.y+4)*16+2;P.dir=1;P.tx=null;W.god=1;"

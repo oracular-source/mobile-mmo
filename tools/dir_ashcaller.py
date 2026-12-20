@@ -1,5 +1,7 @@
-"""Card M8 (Art 2, Dec 17): the fen ashcaller in 8 directions: standing, walking, his fistful of embers and his Ash Bolt cast.
-DRAFT, not in the game. Same recipe as the zealot (tools/dir_cult.py); colours, sleeve, ball, sparks and breathing come straight from his
+"""ASH10 (Art 1, Dec 19; owner OK'd Dec 20, live in CULT8): shorter arm + real steps. Copied over from tools/dir_ashcaller_ash10.py (the draft);
+re-export with python3 tools/wolf_export.py.
+Card M8 (Art 2, Dec 17): the fen ashcaller in 8 directions: standing, walking, his fistful of embers and his Ash Bolt cast.
+Live in the game since CULT8 (Dec 20, tools/wolf_export.py). Same recipe as the zealot (tools/dir_cult.py); colours, sleeve, ball, sparks and breathing come straight from his
 approved front pictures (tools/cult_looks.py, tools/cult_export.py), never retyped.
 
 Drawn on points like cult_export.py: x = 0 the middle of his body, y = 0 the row his feet stand on.
@@ -8,7 +10,10 @@ MODEL SHEET, off the approved front (LOOK.ashcaller), used in every view:
   24 rows. Hood tip row 0, hood 9 px wide from row 6, rust trim over the face row 6, eyes row 7, chin row 9, shoulders rows 10-11, rope-thin
   rust belt row 14, ash on the hem row 21, boots row 23. Hem 19 px wide from the front, 18 on the diagonals, 16 from the side.
   The hood's tip bends BACK and a little to his left: one bend in space, so on screen it sits at +1.5 s, -1 se, -3 e, -3 ne, -1.5 n, +1 nw, +3 w, +3 sw.
-  Open palm 11 px out, 10 px up (row 13), the same height in every view.
+  ARM (ASH10, owner Dec 18: "his arm is still too long"; was: palm 11 px out at row 13, 4-6 px past his robe, 11 px ahead going east):
+  shoulder row 13 (row 12 side-on), elbow row 16, open palm row 14, the palm 2 px outside his robe's outline in every view; upper arm <= 3.7 px,
+  forearm <= 3.2 px (ARM_UP, ARM_FORE: the resting arm, every strike and the cast all use them; asserted). Side-on the elbow is tucked at his
+  side and the forearm carries the palm forward, level, like holding a candle.
 HANDS: right-handed. The ember is on the viewer's left from the front (s, se, sw), on the viewer's right from behind (n, ne, nw), and held out
   AHEAD of him going e and w (near arm going east, far arm, behind him, going west).
 LIGHT from the left in every view: the left views share the right ones' outline but are lit again (relit), with their own hood tip and hand.
@@ -16,6 +21,15 @@ TOWARD or AWAY: two eyes = toward you, one at the edge = side, none and a fold d
 
 HIS WAY OF MOVING: he carries a live fire, so he glides. The palm stays dead level while his body dips, the long hem swings like a bell, and
   the whirl of ash and embers keeps turning and streams out behind him.
+  WALK (ASH10, owner Dec 18: "reads as one pixel shuffling back and forth"): 4 beats, contact / pass / contact / pass (STEP, SWAY, body()).
+  Contact: he dips a pixel and a boot steps out under the hem (front/back/diagonals: a 4-wide boot under a dark arch where the knee lifts the
+  hem, the other boot planted under the far side; side-on: front heel out ahead of the hem with the toe up, back boot pushing off behind, the
+  hem spread over the stride). Pass: his whole body rises a pixel, so both boots show together under the lifted hem. The hem's bottom 7 rows
+  swing like a bell (bottom row 2 px, easing to 0 at the knee) and lag the step by a beat (2, 1, -2, -1). Hood travels 2 px a step; palm level.
+  Technique notes (references: SLYNYRD "Pixelblog 50 human walk cycle", itch.io walk-cycle tutorials; technique only): (1) contact is the low
+  frame and passing the high frame, so the bob comes from the legs, not a slide; (2) cloth is secondary motion: it follows a frame late and
+  swings past the body; (3) at small sizes a foot reads by a gap of ground above or around it, so the hem lifts off the boot rather than the
+  boot being drawn on top of the hem.
   python3 tools/dir_ashcaller.py <out folder>   -> turntable.png, walk.png, attack.png, cast.png and the owner's GIFs"""
 import math, os, re, sys
 from PIL import Image, ImageDraw, ImageFont
@@ -66,30 +80,65 @@ for v, r in BODY.items(): assert len(r) == H and all(len(q) == W for q in r), (v
 ORDER = ['s', 'se', 'e', 'ne', 'n', 'nw', 'w', 'sw']
 V = {'s': (0, 1), 'se': (1, 1), 'e': (1, 0), 'ne': (1, -1), 'n': (0, -1), 'nw': (-1, -1), 'w': (-1, 0), 'sw': (-1, 1)}      # the way he faces, on screen
 FAR = {'n', 'nw', 'w'}                                       # his right arm is on the far side: drawn behind him
-REST = {'s': [(-5, 13), (-9, 15), (-11, 13)], 'se': [(-4, 13), (-8, 15), (-10, 13)], 'sw': [(-5, 13), (-9, 15), (-11, 13)],
-        'e': [(0, 13), (5, 16), (11, 13)], 'w': [(-3, 13), (-7, 15), (-11, 13)],
-        'ne': [(6, 13), (9, 15), (11, 13)], 'n': [(5, 13), (9, 15), (11, 13)], 'nw': [(5, 13), (8, 15), (10, 13)]}        # y counted down from his hood's tip
+# ASH10 (owner, Dec 18: "his arm is still too long"): the old palm stuck out 4-6 px past his robe (11 px ahead going east). Re-measured: shoulder row 13,
+# elbow row 16, open palm row 14, two pixels outside his robe's outline in every view; upper arm <= ARM_UP, forearm <= ARM_FORE (checked below).
+ARM_UP, ARM_FORE = 3.7, 3.2
+REST = {'s': [(-5, 13), (-7, 16), (-9, 14)], 'se': [(-5, 13), (-7, 16), (-9, 14)], 'sw': [(-5, 13), (-7, 16), (-9, 14)],
+        'e': [(3, 12), (4, 15), (7, 14)], 'w': [(-3, 12), (-4, 15), (-7, 14)],
+        'ne': [(5, 13), (7, 16), (9, 14)], 'n': [(5, 13), (7, 16), (9, 14)], 'nw': [(5, 13), (7, 16), (9, 14)]}         # y counted down from his hood's tip
+for v, (sh, el, hd) in REST.items(): assert math.dist(sh, el) <= ARM_UP and math.dist(el, hd) <= ARM_FORE, (v, 'resting arm too long')
+
+
+STEP = (1, -1, 1, -1)          # ASH10 walk: dn per beat, +1 = the dip as a foot lands (squash), -1 = the rise as the other passes under him
+SWAY = (2, 1, -2, -1)          # the bell: how far his hem's bottom row swings across (front, back and diagonal views), lagging the step a beat
+BOOT_UP = ["kk.", "kDk"]       # a boot side-on, toe to the right: the toe lifted as it reaches out
+BOOT_FLAT = ["kDDk"]           # flat on the ground, side-on
+BOOT_FRONT = ["kDDk", "kkkk"]   # the stepping boot seen from in front or behind: two rows, the hem lifted over it in an arch
+
+
+def stamp(out, rows, x, y, flip=False):
+    """A boot with its bottom row on y, left edge on x (flip: toe to the left)."""
+    for j, r in enumerate(rows):
+        for i, c in enumerate(r[::-1] if flip else r):
+            if c != '.': out[(x + i, y - len(rows) + 1 + j)] = c
 
 
 def body(v, dn=0, lean=0, beat=None):
-    """His robe, no arm. dn: a pixel down (a breath, or a foot landing). lean: his top half goes this far across. beat 0-3: a step."""
-    r = L.breathe(BODY[v], H - 6) if dn else BODY[v]; px = L.grid(r, W); dx = V[v][0]; out = {}
-    side = v in 'ew'
+    """His robe, no arm. dn: +1 a pixel down (a breath, or a foot landing), -1 risen a pixel (a foot passing under him). lean: his top half goes
+    this far across. beat 0-3: a step (ASH10): contact, pass, other contact, pass."""
+    r = L.breathe(BODY[v], H - 6) if dn > 0 else BODY[v]; px = L.grid(r, W); dx, dy = V[v]; out = {}
+    side = dy == 0
+    up = 1 if (beat is not None and dn < 0) else 0
     for (x, y), c in px.items():
         if beat is not None and y == 0: continue              # the boots are put in below
         s = 0 if y > -H * 0.42 else max(-1, min(1, lean)) if y > X.HOODN['ashcaller'] - H else lean
-        if beat is not None and y >= -5:
-            if not side: s = (1, 0, -1, 0)[beat] if y >= -4 else 0                  # the bell swings to one side and back
-            elif beat % 2 == 0 and y >= -4 and x * dx < -1:                         # side on: the cloak's tail kicks out behind on each step
-                s = -dx
-                if x == -2 * dx: out.setdefault((x, y), c)
-            elif beat % 2 == 0 and y >= -3 and x * dx >= 5: s = dx; out.setdefault((x, y), 'a' if c == 'k' else c)
-        out[(x + s, y)] = c
-    if beat is not None:                                      # boots: one planted, the other lifted out of sight under the hem
-        if side: F = [(-5, 5), (0, 2), (-5, 5), (0, 2)][beat] if dx > 0 else [(-6, 4), (-2, 0), (-6, 4), (-2, 0)][beat]; w = 3 if beat % 2 == 0 else 2
-        else: F = [(-4,), (-4, 3), (3,), (-4, 3)][beat]; w = 2
-        for f in F:
-            for e in range(w): out[(f + e, 0)] = 'k'
+        if beat is not None and y >= -7:
+            f = (y + 8) / 7                                    # 1/7 at the knee, 1 at the hem's edge: it swings like a bell, from the hips
+            if not side: s += round(SWAY[beat] * f * f)
+            elif beat % 2 == 0 and y >= -4:                    # side-on, feet apart: the hem spreads over the stride, front kicked out, back trailing
+                if x * dx >= 3: out.setdefault((x, y - up), c); s += dx
+                elif x * dx <= -3: out.setdefault((x, y - up), c); s -= dx
+        out[(x + s, y - up)] = c
+    if beat is None: return out
+    # boots (ASH10: "one pixel shuffling" -> real steps you can see under the hem)
+    if side:
+        fl = dx < 0; front = 6 if dx > 0 else -8; back = -7 if dx > 0 else 4
+        if beat % 2 == 0:                                      # contact: front heel down ahead of the hem, toe up; back boot pushing off behind
+            stamp(out, BOOT_UP, front, 0, fl); stamp(out, ["kk"], back + (1 if dx > 0 else 0), 0)
+        else:                                                  # passing: the lifted body shows one flat boot under him, the other tucked behind it
+            stamp(out, BOOT_FLAT, -2 if dx > 0 else -1, 0)
+    else:
+        his_r = -1 if dy > 0 else 1                            # his right foot: viewer's left from the front, viewer's right from behind
+        o = dx                                                 # diagonals: the feet sit a pixel toward where he faces
+        if beat % 2 == 0:
+            side_ = his_r if beat == 0 else -his_r; fx = (-5 if side_ < 0 else 2) + o
+            for e in range(4):                                 # the knee lifts the hem's edge over the stepping boot: a dark arch above it
+                out.pop((fx + e, -1), None)
+                if (fx + e, -2) in out: out[(fx + e, -2)] = 'k'
+            stamp(out, BOOT_FRONT, fx, 0)
+            ox = (3 if side_ < 0 else -4) + o; stamp(out, ["kk"], ox, 0)     # the other boot, planted under the far side of the hem
+        else:
+            stamp(out, ["kDk"], -3 + o, 0); stamp(out, ["kDk"], 1 + o, 0)    # passing: both boots together under the lifted hem
     return out
 
 
@@ -121,7 +170,7 @@ def figure(v, i, dn=0, beat=None):
 
 IDLE_MS = [160] * 12
 def idle(v): return [figure(v, i, int(3 <= i <= 8)) for i in range(12)]
-def walk(v): return [figure(v, i, (1, 0, 1, 0)[i % 4], i % 4) for i in range(12)]          # three strides to one turn of the whirl
+def walk(v): return [figure(v, i, STEP[i % 4], i % 4) for i in range(12)]          # three strides to one turn of the whirl
 
 
 # ---- the strike and the cast (round 3, Dec 17: "when he casts, his arm gets way too long and squiggly. Tidy that up.") ----
@@ -130,7 +179,7 @@ def walk(v): return [figure(v, i, (1, 0, 1, 0)[i % 4], i % 4) for i in range(12)
 # line or one bend (shoulder, elbow, hand) on clean slopes (flat, 1:1, 1:2, upright), 2 px thick, outlined. The ember sits IN the hand at the end of
 # it, never beyond; for the cast he lifts it on a bent elbow, and from behind (n, ne, nw) the forearm is short, coming up past the hood's side.
 # Every y is counted down from the hood's tip.
-UPPER, FORE = 4.5, 3.2
+UPPER, FORE = ARM_UP, ARM_FORE                                # ASH10: was 4.5 / 3.2 off the old (too long) front arm
 #        wind: the ember drawn back           hit: arm out where he faces      rec: on its way back down       cast: the ember lifted
 POSE = {'s':  dict(wind=[(-5, 13), (-8, 10), (-8, 7)],  hit=[(-5, 13), (-7, 17), (-5, 19)],   rec=[(-5, 13), (-7, 17), (-7, 19)], lift=[(-5, 13), (-8, 10), (-8, 7)]),
         'se': dict(wind=[(-4, 13), (-7, 10), (-7, 7)],  hit=[(-4, 13), (-2, 17), (0, 19)],    rec=[(-4, 13), (-6, 17), (-6, 19)], lift=[(-4, 13), (-7, 10), (-7, 7)]),
@@ -140,6 +189,22 @@ POSE = {'s':  dict(wind=[(-5, 13), (-8, 10), (-8, 7)],  hit=[(-5, 13), (-7, 17),
         'nw': dict(wind=[(5, 13), (7, 17), (9, 18)],    hit=[(5, 13), (7, 9), (6, 6)],        rec=[(5, 13), (9, 15), (10, 17)],   lift=[(5, 13), (7, 9), (7, 7)]),
         'w':  dict(wind=[(-3, 13), (-6, 10), (-6, 7)],  hit=[(-3, 13), (-7, 13), (-10, 13)],  rec=[(-3, 13), (-7, 15), (-9, 17)], lift=[(-3, 13), (-7, 11), (-9, 9)]),
         'sw': dict(wind=[(-5, 13), (-8, 10), (-8, 7)],  hit=[(-5, 13), (-9, 15), (-11, 17)],  rec=[(-5, 13), (-7, 17), (-7, 19)], lift=[(-5, 13), (-8, 10), (-8, 7)])}
+
+
+def shorter(P, sh):
+    """ASH10: the same pose from his re-measured shoulder, each bone cut to the new arm (rounded down to whole pixels, never longer)."""
+    d = (sh[0] - P[0][0], sh[1] - P[0][1]); out = [sh]
+    for (a, b), L_ in zip(zip(P, P[1:]), (UPPER, FORE)):
+        v = (b[0] - a[0], b[1] - a[1]); l = math.hypot(*v) or 1; f = min(1, L_ / l)
+        while True:
+            q = (out[-1][0] + round(v[0] * f), out[-1][1] + round(v[1] * f))
+            if math.dist(q, out[-1]) <= L_ + 0.01 or f <= 0: break
+            f -= 0.05
+        out.append(q)
+    return out
+
+
+POSE = {v: {k: shorter(P, REST[v][0]) for k, P in q.items()} for v, q in POSE.items()}
 for v, q in POSE.items():
     for k, (sh, el, hd) in q.items():
         assert math.dist(sh, el) <= UPPER + 0.01 and math.dist(el, hd) <= FORE + 0.01, (v, k, 'the arm is longer than his front arm')
@@ -206,8 +271,8 @@ def attack(v):
 
 
 CAST_TO = {}                                          # where the bolt sits as it leaves him, per view: the game's Ash Bolt starts there (ASH9)
-AWAY_HIT = {'ne': [(6, 13), (8, 9), (8, 6)]}          # north-east: the arm goes up like the others from behind, not out sideways
-AWAY_REC = {'n': [(5, 13), (8, 12), (9, 15)], 'nw': [(5, 13), (8, 12), (9, 15)], 'ne': [(6, 13), (9, 12), (10, 15)]}   # from behind: the empty hand comes back down beside him, not out of his hem
+AWAY_HIT = {'ne': [(5, 13), (7, 10), (7, 7)]}          # north-east: the arm goes up like the others from behind, not out sideways
+AWAY_REC = {'n': [(5, 13), (7, 13), (8, 15)], 'nw': [(5, 13), (7, 13), (8, 15)], 'ne': [(5, 13), (7, 13), (8, 15)]}   # from behind: the empty hand comes back down beside him, not out of his hem
 
 
 def cast(v):
@@ -265,14 +330,14 @@ def export():
     for v in ORDER:                                            # the split must give back the reviewed pictures exactly
         for i in range(12):
             assert lay_whirl(v, plain(v, int(3 <= i <= 8)), i, int(3 <= i <= 8)) == VIEWS[v]['idle'][i], (v, i)
-            assert lay_whirl(v, plain(v, (1, 0, 1, 0)[i % 4], i % 4), i, moving=True) == VIEWS[v]['walk'][i], (v, 'walk', i)
-    bodies = [plain(v, dn, b) for v in ORDER for dn in (0, 1) for b in (None, 0, 1, 2, 3)]
+            assert lay_whirl(v, plain(v, STEP[i % 4], i % 4), i, moving=True) == VIEWS[v]['walk'][i], (v, 'walk', i)
+    bodies = [plain(v, dn, b) for v in ORDER for dn in (0, 1, -1) for b in (None, 0, 1, 2, 3)]
     half = max(abs(x) for f in bodies for x, y in f)
     out = {'por': 1, 'pal': PAL, 't': EATK, 'ms': IDLE_MS, 'v': {}, 'b': {}, 'c': {}, 'wh': {}, 'far': sorted(FAR), 'ho': {}}
     grid = lambda f: X.cut([f], half)[0]
     def pose(f): p = X.pose(f); return {'rows': p['rows'], 'ox': half - p['ax'], 'by': p['by']}
     for v in ORDER:
-        st = grid(plain(v)); wk = [grid(plain(v, (1, 0, 1, 0)[b], b)) for b in range(4)]
+        st = grid(plain(v)); wk = [grid(plain(v, STEP[b], b)) for b in range(4)]
         out['v'][v] = {'stand': st, 'walk': wk, 'idle': [patch(st, grid(plain(v, int(3 <= i <= 8)))) for i in range(12)]}
         if v in GAME_VIEWS: out['b'][v] = {k: pose(f) for k, f in BITES[v].items()}
         out['c'][v] = {k: [pose(f) for f in q] for k, q in zip('hr', CASTS[v])}
@@ -322,7 +387,9 @@ def clips(out):
 
 if __name__ == '__main__':
     out = sys.argv[1]; os.makedirs(out, exist_ok=True)
-    un = {(x - L.W // 2 - 4, y - L.GY): c for (x, y), c in L.frame('ashcaller', 5).items()}; assert un == VIEWS['s']['idle'][5], 'the front must stay the approved picture'
+    # ASH10: the front's arm is shorter now (owner, Dec 18), so the approved front is matched robe-only (the arm and whirl are what changed).
+    un = {(x - L.W // 2 - 4, y - L.GY): c for (x, y), c in L.frame('ashcaller', 5).items()}
+    assert all(un.get(p) == c for p, c in body('s', 1).items() if not (p[0] <= -5 and -11 <= p[1] <= -5)), 'the front robe must stay the approved picture'
     board(lambda v: VIEWS[v]['stand'], 8, guide=True).save(out + '/turntable.png')
     strip = lambda name, fs, n, k=5: board(lambda q: fs(q[0])[q[1]], k, [(v, i) for v in ORDER for i in range(n)], cols=n * 2, label=False).save(out + '/' + name)
     strip('walk.png', lambda v: VIEWS[v]['walk'], 4); strip('attack.png', lambda v: list(BITES[v].values()), 4); strip('cast.png', lambda v: [CASTS[v][0][0], CASTS[v][0][3]] + CASTS[v][1], 4)

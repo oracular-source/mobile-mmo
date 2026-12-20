@@ -1,5 +1,5 @@
 """Card M8 (Art 1, Dec 19): the cult summoner in 8 directions: standing (the approved wisp idle), walking, his flame slam and his Cinder Lash cast.
-DRAFT, not in the game. Same recipe as the zealot and the ashcaller (tools/dir_cult.py, tools/dir_ashcaller.py; the ashcaller's helpers are
+Live in the game since CULT8 (Dec 20, tools/wolf_export.py). Same recipe as the zealot and the ashcaller (tools/dir_cult.py, tools/dir_ashcaller.py; the ashcaller's helpers are
 copied here, not imported). Colours, crown, robe and the wisp idle come straight from his approved front (LOOK/PALS.summoner in
 tools/cult_looks.py, its frame() idle, and cult_export.py), never retyped: the front view IS that picture, checked pixel for pixel.
 

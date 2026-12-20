@@ -1,4 +1,4 @@
-"""Card M8 (Art 1, Dec 19): the cult deacon in 8 directions: standing, walking and his bonk. DRAFT, not in the game.
+"""Card M8 (Art 1, Dec 19): the cult deacon in 8 directions: standing, walking and his bonk. Live in the game since CULT8 (Dec 20, tools/wolf_export.py).
 Same recipe as the ashcaller (tools/dir_ashcaller.py) and the zealot (tools/dir_cult.py). Colours, the front picture, the scepter and the
 idle (breath + glint on the scepter's head) come straight from the approved front (tools/cult_looks.py LOOK/PALS.deacon, cult_export.py),
 never retyped. He has no cast (cult_export.casts gives him none), so there is no cast board.

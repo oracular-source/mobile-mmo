@@ -1,5 +1,5 @@
 """Card M8 (Art 1, Dec 19): the fen chanter in 8 directions: standing (with his swinging censer), his slow rolling waddle, the censer strike
-and his Chant. DRAFT, not in the game. Same shape as tools/dir_ashcaller.py; colours, censer, smoke and breathing come straight from his
+and his Chant. Live in the game since CULT8 (Dec 20, tools/wolf_export.py). Same shape as tools/dir_ashcaller.py; colours, censer, smoke and breathing come straight from his
 approved front (LOOK.chanter / PALS.chanter in tools/cult_looks.py, the strike and Chant in tools/cult_export.py), never retyped.
 
 Drawn on points like cult_export.py: x = 0 the middle of his body, y = 0 the row his feet stand on. Rows below are counted from his hood's top.

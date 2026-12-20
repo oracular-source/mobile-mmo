@@ -23,7 +23,10 @@ Output per game image key (the mob's def.img):
   sh: shadow half width; keep: his casts and stuns stay in the 8 directions; skull, at: the headless King's held-up head
        (see dir_king.export)
   wh, far, c, ho: the ashcaller (dir_ashcaller.export): where his whirl rises (drawn in code), the views it's behind him, his cast per view
-       {dir: {h: held frames, r: release frames}} as {rows, ox, by}, where his bolt leaves his hand [x, y from his feet]
+       {dir: {kind: {h: held frames, r: release frames}}} as {rows, ox, by}, where his bolt leaves his hand [x, y from his feet]
+  CULT8 (Dec 20): the chanter, mender, summoner, deacon and Brother Tallow ('acolyte') the same way (cult8()); wp + wms: a 12-frame walk
+       as patches over the stand and its milliseconds; b.<dir>.lift + lt: the chanter's censer rising inside his wind-up; tell: the
+       deacon's wind2 share of the wind-up.
   r, rt: Old Scar's rend {dir: [7 x {rows, ox, by}]} for 'e', 'w' (his own), 's', 'n', and its seconds per frame."""
 import json, os, sys
 
@@ -33,6 +36,7 @@ import ns_wolves as W  # noqa: E402
 import dir_wolf3 as DW  # noqa: E402
 import dir_greyfang3 as DG  # noqa: E402
 import dir_skel as DSk, dir_corpse as DCo, dir_king as DKi, dir_bride as DBd, dir_cult as DCu, dir_ashcaller as DAs  # noqa: E402
+import dir_chanter as DCh, dir_mender as DMe, dir_summoner as DSu, dir_deacon as DDe, dir_tallow as DTa  # noqa: E402
 import dir_boar as DBo, dir_smallrats as DSr, dir_bigrats as DBr, dir_beetles as DBe, dir_rend as DR  # noqa: E402
 
 OUT = os.path.join(HERE, '..', 'js', 'data', 'mob_dirs.js')
@@ -153,10 +157,58 @@ def build():
     # The fen zealot (owner OK'd Dec 16): keep = a stun or sleep leaves him in the view he had; cult.js holds his death and portrait
     D = DCu.export(); D['sh'] = 7; D['keep'] = 1; D['ims'] = D.pop('ms'); two_legged(M, 'zealot', D, 'zealot ')
     # The ashcaller (owner OK'd round 2 Dec 18, ASH9): his whirl is drawn by the game (wh, far), his Ash Bolt cast in 8 views (c), the bolt from his hand (ho)
-    D = DAs.export(); D['sh'] = 8; D['keep'] = 1; D['ims'] = D.pop('ms'); two_legged(M, 'ashcaller', D, 'ashcaller ')
-    for d, q in D['c'].items():
-        for f in q['h'] + q['r']: check(f['rows'], 'ashcaller cast ' + d); check_pal([f['rows']], D['pal'], 'ashcaller cast ' + d)
+    # ASH10 (owner OK'd Dec 20): his shorter arm and real steps, same path as before
+    cult8(M, 'ashcaller', DAs.export(), 8, cast='bolt')
+    # CULT8 (owner passed every look Dec 20): the rest of the chapel cult, all in together so a camp never mixes old and new.
+    # The chanter's censer lift (b.<dir>.lift, lt) plays inside his wind-up; his Chant has no cast bar (c.<dir>.chant: r only).
+    cult8(M, 'chanter', DCh.export(), 7, cast='chant')
+    # the mender's bubbles and the summoner's wisp are drawn into every picture: no live whirl (wh dropped)
+    cult8(M, 'mender', DMe.export(), 7, cast='heal', whirl=False)
+    cult8(M, 'summoner', DSu.export(), 8, cast='bolt', whirl=False)
+    cult8(M, 'deacon', DDe.export(), 8)                    # no cast; wind2 = his held tell (tell)
+    cult8(M, 'acolyte', DTa.export(), 10)                  # Brother Tallow: c.<dir> = {bolt, birth} already
     return M
+
+
+def unpatch(base, P):
+    """js/render.js dirPatch in Python: base with patch P laid on it."""
+    h = max([len(base)] + [q[0] + 1 for q in P]); w = len(base[0])
+    o = ['.' * w] * (h - len(base)) + list(base)
+    for up, x, t in P:
+        y = h - 1 - up; o[y] = o[y][:x] + t + o[y][x + len(t):]
+    return o
+
+
+def cult8(M, key, D, sh, cast=None, whirl=True):
+    """A chapel cultist from his dir_<name>.export(): keep = casts and stuns stay in the 8 views (he never flips to a mirrored side
+    picture); c always {dir: {kind: {h, r}}} (kind = the game's castKind / castPlay name); 12-frame walks (wms their milliseconds) are
+    stored as patches over the stand (wp), which the game lays back on (js/render.js)."""
+    D['sh'] = sh; D['keep'] = 1; D['ims'] = D.pop('ms')
+    if not whirl:
+        D.pop('wh', None); D.pop('far', None)
+    for d, v in D['v'].items():
+        if 'wi' in v:                                        # the summoner: his wisp keeps playing as he walks: 12 walking pictures
+            v['walk'] = [unpatch(v['walk'][i % 4], P) for i, P in enumerate(v.pop('wi'))]
+            D['wms'] = [170] * len(v['walk'])               # the timing his walk was reviewed at (dir_summoner.clips)
+    if cast and 'c' in D:
+        D['c'] = {d: {cast: q} for d, q in D['c'].items()}
+    for d, v in D['v'].items():
+        assert len(v['walk']) == (len(D['wms']) if 'wms' in D else 4), key + ' walk frames ' + d
+        for f in v['walk']: assert len(f[0]) == len(v['stand'][0]), key + ' walk must be as wide as the stand ' + d
+    two_legged(M, key, D, key + ' ')
+    for d, fr in D['b'].items():
+        for k in [k for k in fr if k not in KEYS]:
+            for f in fr[k] if isinstance(fr[k], list) else [fr[k]]: check(f['rows'], '%s %s %s' % (key, k, d)); check_pal([f['rows']], D['pal'], '%s %s %s' % (key, k, d))
+    for d, q in D.get('c', {}).items():
+        for n, hr in q.items():
+            for f in hr['h'] + hr['r']: check(f['rows'], '%s cast %s %s' % (key, n, d)); check_pal([f['rows']], D['pal'], '%s cast %s %s' % (key, n, d))
+    import re
+    src = open(os.path.join(HERE, '..', 'js', 'anim.js')).read()
+    eat = json.loads(re.search(r'\b%s:(\[[0-9.,]+\])' % key, src[src.index('const EATK_T'):]).group(1))
+    t0 = D['t'][0] + sum(D.get('lt', []))                    # the chanter's lift plays inside the wind-up
+    assert abs(t0 - eat[0]) < 1e-6 and D['t'][1:] == eat[1:], '%s: EATK_T in js/anim.js is %s, the draft %s' % (key, eat, [t0] + D['t'][1:])
+    if 'wms' in D:                                          # 12 walking pictures: only what differs from the stand is stored
+        for v in D['v'].values(): v['wp'] = [patch(v['stand'], f) for f in v.pop('walk')]
 
 
 def main():
@@ -169,7 +221,7 @@ def main():
     with open(OUT, 'w') as fh:
         fh.write('\n'.join(out) + '\n')
     for k, d in M.items():
-        print(k, 'views', sorted(d['v']), 'bites', {v: {s: (len(f['rows'][0]), len(f['rows']), f['ox']) for s, f in b.items()}
+        print(k, 'views', sorted(d['v']), 'bites', {v: {s: (len(f['rows'][0]), len(f['rows']), f['ox']) for s, f in b.items() if isinstance(f, dict)}
                                                      for v, b in d['b'].items()})
     print('wrote', os.path.relpath(OUT))
 

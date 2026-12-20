@@ -1,5 +1,5 @@
 """Card M8 (Art 1, Dec 19): the fen mender in 8 directions: standing, his bent-over shuffle, the flask jab and his Mend cast.
-DRAFT, not in the game. Same recipe as the ashcaller (tools/dir_ashcaller.py, copied here, not imported); colours, flask, bubbles and breathing
+Live in the game since CULT8 (Dec 20, tools/wolf_export.py). Same recipe as the ashcaller (tools/dir_ashcaller.py, copied here, not imported); colours, flask, bubbles and breathing
 come straight from his approved front (LOOK.mender in tools/cult_looks.py, frame('mender', i)), never retyped.
 
 Drawn on points like cult_export.py: x = 0 the middle of his body, y = 0 the row his feet stand on. 21 px canvas (the approved 19 + a column

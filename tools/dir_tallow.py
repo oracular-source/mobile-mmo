@@ -1,6 +1,6 @@
 """Card M8 (Art 1, Dec 19): Brother Tallow, the named summoner (game id 'acolyte'), in 8 directions: standing (his 12-frame idle, the wisp
 growing between his raised hands), walking, his slam of fire and his two casts (Ember Bolt with the cast bar, and the birth of a wisp).
-DRAFT, not in the game. Same shape as tools/dir_ashcaller.py; his colours, crown, wisp, ball, sparks and breathing come straight from his
+Live in the game since CULT8 (Dec 20, tools/wolf_export.py). Same shape as tools/dir_ashcaller.py; his colours, crown, wisp, ball, sparks and breathing come straight from his
 approved front (tools/cult_export.py: crown(), LOOK/PALS 'acolyte', tallow_idle, casts()), never retyped.
 
 Drawn on points like cult_export.py: x = 0 the middle of his body, y = 0 the row his feet stand on. Every y below is counted down from his

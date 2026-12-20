@@ -5,6 +5,7 @@
 const CHANGES=[
   {date:'Dec 20',items:[
     'The Ruined Chapel has a new song, Ash hymn: a slow, uneasy procession with its own new instruments (a breathy reed, a singing bowl, a soft harp and a wordless voice), nearly five minutes.',
+    'The Ruined Chapel\'s cultists now turn and walk every way: the chanter, mender, summoner, deacon and Brother Tallow; the ashcaller walks with real steps.',
   ]},
   {date:'Dec 19',items:[
     'Monk: you learn your skills in a new order, hitting and defending in turn: Dragon Strike at level 7 (was 11), Feign Death 8, Leg Sweep 9, Deflect 11.',

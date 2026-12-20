@@ -142,17 +142,22 @@ function mobNsView(m,side){const V=m._nsv,mv=m._mv;
 // own left views (his blind eye is always his right eye). ?mobns=0 turns it off with the front/back views (today's look).
 const DIR_IMG={};
 if(MOB_NS_ON&&typeof MOB_DIRS!=='undefined')Object.keys(MOB_DIRS).forEach(k=>{const D=MOB_DIRS[k],pal=Object.assign({},PAL,D.pal),v={},b={};
-  Object.keys(D.v).forEach(d=>{const q=D.v[d];v[d]={stand:mk(q.stand,pal),walk:q.walk.map(r=>mk(r,pal))};if(q.stand2)v[d].stand2=mk(q.stand2,pal);
+  Object.keys(D.v).forEach(d=>{const q=D.v[d];if(!q.walk&&q.wp){q.walk=q.wp.map(P=>dirPatch(q.stand,P));delete q.wp} // CULT8: a 12-frame walk stored as patches over the stand
+    v[d]={stand:mk(q.stand,pal),walk:q.walk.map(r=>mk(r,pal))};if(q.stand2)v[d].stand2=mk(q.stand2,pal);
     if(q.idle)v[d].idle=q.idle.map(P=>mk(dirPatch(q.stand,P),pal));if(q.pop)v[d].pop=(l,j)=>{const c=v[d]._pop||(v[d]._pop={}),n=l*4+j;return c[n]||(c[n]=mk(dirPatch(q.walk[j],q.pop[l][j]),pal))}});
-  Object.keys(D.b).forEach(d=>{b[d]={};Object.keys(D.b[d]).forEach(s=>{const F=D.b[d][s];b[d][s]={im:mk(F.rows,pal),rows:F.rows,ox:F.ox,by:F.by}})});
+  const one=F=>({im:mk(F.rows,pal),rows:F.rows,ox:F.ox,by:F.by}); // the chanter's 'lift' is a list (his censer rising, CULT8)
+  Object.keys(D.b).forEach(d=>{b[d]={};Object.keys(D.b[d]).forEach(s=>{const F=D.b[d][s];b[d][s]=Array.isArray(F)?F.map(one):one(F)})});
   const r={};if(D.r)Object.keys(D.r).forEach(d=>{r[d]=D.r[d].map(F=>({im:mk(F.rows,pal),ox:F.ox,by:F.by}))}); // Old Scar's rend per direction (W5)
-  DIR_IMG[k]={v:v,b:b,pal:pal,r:D.r?r:null,rt:D.rt,por:D.por,sh:D.sh,keep:D.keep,lifts:D.lifts,at:D.at};
+  DIR_IMG[k]={v:v,b:b,pal:pal,r:D.r?r:null,rt:D.rt,por:D.por,sh:D.sh,keep:D.keep,lifts:D.lifts,at:D.at,lt:D.lt};
+  if(D.wms){let t=0;DIR_IMG[k].wk={end:D.wms.map(ms=>(t+=ms/1000)),len:D.wms.reduce((a,b)=>a+b,0)/1000}} // 12-frame walks (the chanter, the summoner, Tallow) at their own timings
   if(D.ims){let t=0;DIR_IMG[k].idl={end:D.ims.map(ms=>(t+=ms/1000)),len:D.ims.reduce((a,b)=>a+b,0)/1000}}
   if(D.skull){const s=DIR_IMG[k].skull={};Object.keys(D.skull).forEach(f=>{s[f]=mk(D.skull[f],pal)})}});
 // The ashcaller (ASH9, owner OK'd Dec 18): his whirl of ash and embers is drawn here, not stored (it was most of his pictures), on its own
 // clock standing or walking; his Ash Bolt cast in all 8 views (c); rows kept to see where his robe is (ash goes only where nothing is drawn).
-Object.keys(DIR_IMG).forEach(k=>{const D=MOB_DIRS[k],I=DIR_IMG[k];if(!D.wh)return;I.wh=D.wh;I.far=D.far;I.ho=D.ho;I.c={};
-  Object.keys(D.c).forEach(d=>{const f=F=>({im:mk(F.rows,I.pal),ox:F.ox,by:F.by});I.c[d]={h:D.c[d].h.map(f),r:D.c[d].r.map(f)}});
+// CULT8: every chapel caster's casts per view too, c[dir][kind] (kind: castKind / castPlay's name), and where his spell leaves him (ho).
+Object.keys(DIR_IMG).forEach(k=>{const D=MOB_DIRS[k],I=DIR_IMG[k];if(D.ho)I.ho=D.ho;
+  if(D.c){I.c={};const f=F=>({im:mk(F.rows,I.pal),ox:F.ox,by:F.by});Object.keys(D.c).forEach(d=>{I.c[d]={};Object.keys(D.c[d]).forEach(n=>{I.c[d][n]={h:D.c[d][n].h.map(f),r:D.c[d][n].r.map(f)}})})}
+  if(!D.wh||!Object.keys(D.wh).length)return;I.wh=D.wh;I.far=D.far;
   Object.keys(D.v).forEach(d=>{const q=D.v[d],v=I.v[d],R=v.rows=new Map([[v.stand,q.stand]]);q.walk.forEach((r,j)=>R.set(v.walk[j],r));q.idle.forEach((P,j)=>R.set(v.idle[j],dirPatch(q.stand,P)))})});
 // A picture with a patch laid on it (tools/wolf_export.py): [rows up from the ground, left column, letters], '.' wipes.
 function dirPatch(rows,P){const h=P.reduce((a,q)=>Math.max(a,q[0]+1),rows.length),w=rows[0].length,o=[];for(let i=rows.length;i<h;i++)o.push('.'.repeat(w));
@@ -188,10 +193,13 @@ function ashWhirlAt(m,D,dwf,mmv){const v=dwf.flip?dwf.d.replace('w','e'):dwf.d,V
   return[[...W[1]].map(P),[...W[0]].filter(([k,c])=>{if(c==='g'||c==='G')return true;const [x,y]=k.split(',').map(Number);return !W[1].has(k)&&!body(x,y)}).map(P)]}
 function ashPaint(L,m,pal){const X=Math.round(m.x),Y=Math.round(m.y+1)-1;L.forEach(([x,y,c])=>{lx.fillStyle=pal[c];lx.fillRect(X+x,Y+y,1,1)})}
 // His cast toward whoever it's for, in the view he's turned (castFrame's clock, js/anim.js), or null.
-function dirCast(m,D,pf){if(!D.c||!pf)return null;const C=MOB_CAST_IMG[m.def.img],A=C&&C.bolt;if(!A)return null;let f=null;
-  if(m.casting){if(castKind(m.casting)!=='bolt')return null;f=Math.min(3,Math.floor(m.casting.t/m.casting.dur*4));f=pf===A.h[f]?['h',f]:null}
-  else if(m.cpK==='bolt'){const j=A.r.indexOf(pf);if(j>=0)f=['r',j]}
-  if(!f)return null;const d=mobDirView(m),q=D.c[d];if(!q)return null;return{f:q[f[0]][f[1]],sw:D.v[d].stand.w,flip:false,view:d}}
+function dirCast(m,D,pf){if(!D.c||!pf)return null;const C=MOB_CAST_IMG[m.def.img];if(!C)return null;let f=null,k=null;
+  if(m.casting){k=castKind(m.casting);const A=k&&C[k];if(!A)return null;const j=A.h.indexOf(pf);if(j>=0)f=['h',j,A.h.length]}
+  else if(m.cpK&&C[m.cpK]){k=m.cpK;const j=C[k].r.indexOf(pf);if(j>=0)f=['r',j,C[k].r.length]}
+  if(!f)return null;const d=mobDirView(m),q=D.c[d]&&D.c[d][k],L=q&&q[f[0]];if(!L||!L.length)return null; // a cast with no view of its own (Tallow's Ember Brand) keeps its side picture
+  return{f:L[Math.min(L.length-1,Math.floor(f[1]*L.length/f[2]))],sw:D.v[d].stand.w,flip:false,view:d}}
+// The walking picture: four steps on the walk clock (6 a second), or a 12-frame walk at its own timings (wk, CULT8).
+function dirWalk(D,V,m){const W=D.wk;if(!W)return V.walk[Math.floor(m.walk*6)%4];const t=m.walk%W.len;let i=0;while(i<W.end.length-1&&t>=W.end[i])i++;return V.walk[i]}
 const DIR8_EDGE=[22.5,67.5],DIR8_HYS=6;
 function mobDir8(cur,vx,vy){const a=Math.atan2(Math.abs(vy),Math.abs(vx))*180/Math.PI;let band=a<DIR8_EDGE[0]?0:a<DIR8_EDGE[1]?1:2;
   const cb=!cur?-1:cur==='e'||cur==='w'?0:cur.length===2?1:2;
@@ -221,16 +229,20 @@ function drawDirFrame(im,sw,ox,by,x,y,flip){const L=Math.round(x)-(sw>>1),dx=fli
 // The bite frame for this moment (the same clock as poseFrame: pf is what poseFrame picked), or null for anything else
 // (Old Scar's rend, casts and howls keep their side pictures).
 function dirBite(m,D,pf){const P=MOB_POSE_IMG[m.def.img];if(!pf||!P)return null;
-  let s=pf===P.wind||pf===P.wind2?'wind':pf===P.smear||pf===P.smear0?'smear':pf===P.hit?'hit':pf===P.rec?'rec':null;if(!s)return null;
+  let s=pf===P.wind2&&D.b.e.wind2?'wind2':pf===P.wind||pf===P.wind2?'wind':pf===P.smear||pf===P.smear0?'smear':pf===P.hit?'hit':pf===P.rec?'rec':null;if(!s)return null;
   if(s==='wind'&&D.b.e.rise&&m.atk>mobT(m.def.img)[0]/2)s='rise'; // the Bride: her claws on the way up for the first half, so nothing is held still
   const sw=m.swT>0&&m.swx!==undefined,dx=sw?m.swx:(m.aimX!==undefined?m.aimX-m.x:m.dir),dy=sw?m.swy:(m.aimY!==undefined?m.aimY-m.y:0);
   let f=mobFaceDir(dx,dy,m.dir);const pv=m._bf; // W5b (owner Dec 14: Gnawbone "had no eye" for a moment mid-bite): near the ~50 degree line
   // the bite flipped between side and back (no eye) as you moved; now it only crosses side <-> front/back when clearly past it
   if(pv&&pv!==f){const vt=f==='s'||f==='n',wv=pv==='s'||pv==='n',ax=Math.abs(dx),ay=Math.abs(dy);if(vt!==wv&&(vt?ay<ax*1.5:ay>ax*0.95))f=pv}
   m._bf=f;
-  if(f==='w'&&D.b.w)return{f:D.b.w[s],sw:D.v.w.stand.w,flip:false,view:f,beat:s}; // Gnawbone's own left bites (his marks stay on his side)
+  if(f==='w'&&D.b.w)return{f:dirLift(m,D.b.w,s),sw:D.v.w.stand.w,flip:false,view:f,beat:s}; // Gnawbone's own left bites (his marks stay on his side); every cultist's own left swings
   const d=f==='w'?'e':f,flip=f==='w';
-  return{f:D.b[d][s],sw:D.v[d].stand.w,flip:flip,view:f,beat:s}}
+  return{f:dirLift(m,D.b[d],s),sw:D.v[d].stand.w,flip:flip,view:f,beat:s}}
+// The chanter (CULT8): his censer rises on its chain over the first part of the wind-up (lift, lt seconds each), then the held wind
+// picture for the last EATK_T beat; the whole attack takes as long as before.
+function dirLift(m,B,s){if(s!=='wind'||!B.lift)return B[s];const D=DIR_IMG[m.def.img];let e=mobT(m.def.img)[0]-m.atk;
+  for(let i=0;i<B.lift.length;i++){if(e<D.lt[i])return B.lift[i];e-=D.lt[i]}return B.wind}
 // Old Scar's rend toward his target (W5): the same clock as the side rend in js/anim.js, his own left drawings facing left.
 function dirRend(m,D){if(!D.r||m.rendAt==null||!(m.swT>0))return null;let e=time-m.rendAt,i=0;for(;i<D.rt.length-1;i++){if(e<D.rt[i])break;e-=D.rt[i]}
   const sw=m.swx!==undefined,f=mobFaceDir(sw?m.swx:m.dir,sw?m.swy:0,m.dir);
@@ -1676,7 +1688,7 @@ function renderFrame(){
     // and howls keep the side pictures below.
     const DV=B8?null:khd?DIR_IMG.boss1h:DIR_IMG[m.def.img],dsd=DV&&(hp||!DV.keep&&(m.casting||m.stun>0||m.mez>0)),db=DV&&!dsd?dirRend(m,DV)||dirBite(m,DV,pf)||dirCast(m,DV,pf):null; // dirBite: null for a cast or rend frame
     let dwf=null;if(DV&&!dsd&&!db&&!pf){const d=mobDirView(m),p=dirPick(DV,d),di=khd?(!mmv&&!(m.stun>0)&&Math.floor(time*6)%3===0?p.v.stand2:null):!an.dx&&!an.dy&&!(m.stun>0)&&!(DV.keep&&(m.casting||m.mez>0))?dirIdle(m,d,p,mmv):null; // di: its idle loop side-on (ID1)
-      dwf={im:di||(mmv?p.v.walk[Math.floor(m.walk*6)%4]:p.v.stand),sw:p.v.stand.w,flip:p.flip,d:d}}
+      dwf={im:di||(mmv?dirWalk(DV,p.v,m):p.v.stand),sw:p.v.stand.w,flip:p.flip,d:d}}
     if(m.kh&&!khd&&DV)m._nsv.d8='s'; // he tears his head off facing you (M8)
     const NV=DV||B8?null:NS_IMG[m.def.img],nv=NV?mobNsView(m,!!(hp||pf||m.casting||m.stun>0||m.mez>0||an.dx||an.dy||(m.wuEnd&&m.wuEnd>time))):'';
     const nim=nv?(mmv?NV[nv].walk[Math.floor(m.walk*6)%4]:NV[nv].stand):null;m._nsh=nim?nim.h:dwf?dwf.im.h+(khd?3:0):db?db.f.im.h:0; // _nsh: the name over its head sits on the taller front/back picture
