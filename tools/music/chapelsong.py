@@ -6,7 +6,9 @@ Same build as the other areas (tools/music/full.make), with its own notes, beat 
   candle bowl on the high running notes and the bell, the hollow voice answering and singing the middle tune low;
 - the middle tune goes to E minor, low on the hollow voice; the new-key stretch goes up a fourth to E minor and turns home through
   G and F-sharp; breakdown 1 leans on F-sharp, the fifth (`BK` -3);
-- the dark C chord from the sample stays as the one unexpected chord; Wolfwood's shorter 4-beat shape (`SKIP`).
+- a little more ominous, not sad (owner, Dec 20 00:08: "it kinda sounds sad" ... "don't do a 100% flip", keep the eerie, mysterious parts):
+  the bright lifts (A major in tune A, D major in the second tune) are gone; tune A leans on C, the chord a half step above home,
+  three times instead of on G and A; two tune notes and two solo bars follow the new chords; the rest is unchanged; Wolfwood's shorter 4-beat shape (`SKIP`).
   python3 tools/music/chapelsong.py        -> out/music/bank/chapel-full.mp3 (draft, -29 LUFS)
   python3 tools/music/chapelsong.py game   -> audio/chapel.mp3 (the game's level)
 """
@@ -18,17 +20,17 @@ from bank import bars, save, OUT
 
 S = dict( # Ash hymn (chapel3.py take cb), full length, at 88
     BEATS=4, GROOVE='drive', spb=60 / 88,
-    I=bars('B2 F#3 B3 D4 | G2 D3 G3 B3 | E3 B3 E4 G4 | F#2 C#3 F#3 A#3'),
-    GT='B4:1 C#5:1 D5:2 | B4:1 A4:1 G4:2 | G4:1 A4:1 B4:2 | A#4:2 C#5:2 | D5:1 E5:1 F#5:2 | E5:1 C#5:1 A4:2 | B4:1 D5:1 G5:1 E5:1 | F#5:3 r:1',
-    A=bars('B2 F#3 B3 D4 | G2 D3 G3 B3 | E3 B3 E4 G4 | F#2 C#3 F#3 A#3 | B2 F#3 B3 D4 | A2 E3 A3 C#4 | G2 D3 G3 B3 | F#2 C#3 F#3 A#3'),
+    I=bars('B2 F#3 B3 D4 | C3 G3 C4 E4 | E3 B3 E4 G4 | F#2 C#3 F#3 A#3'),
+    GT='B4:1 C#5:1 D5:2 | B4:1 A4:1 G4:2 | G4:1 A4:1 B4:2 | A#4:2 C#5:2 | D5:1 E5:1 F#5:2 | E5:1 C5:1 G4:2 | B4:1 D5:1 G5:1 E5:1 | F#5:3 r:1',
+    A=bars('B2 F#3 B3 D4 | C3 G3 C4 E4 | E3 B3 E4 G4 | F#2 C#3 F#3 A#3 | B2 F#3 B3 D4 | C3 G3 C4 E4 | G2 D3 G3 B3 | F#2 C#3 F#3 A#3'),
     GT2='G5:1 F#5:1 E5:2 | F#5:1 D5:1 B4:2 | D5:1 B4:1 G4:2 | A4:1 D5:1 F#5:2 | G5:1 E5:1 B4:2 | C5:1 E5:1 G5:2 | F#5:1 C#5:1 A#4:2 | B4:3 r:1',
-    A2=bars('E3 B3 E4 G4 | B2 F#3 B3 D4 | G2 D3 G3 B3 | D3 A3 D4 F#4 | E3 B3 E4 G4 | C3 G3 C4 E4 | F#2 C#3 F#3 A#3 | B2 F#3 B3 D4'),
+    A2=bars('E3 B3 E4 G4 | B2 F#3 B3 D4 | G2 D3 G3 B3 | B2 F#3 B3 D4 | E3 B3 E4 G4 | C3 G3 C4 E4 | F#2 C#3 F#3 A#3 | B2 F#3 B3 D4'),
     # the middle tune: E minor, low on the hollow voice, its own notes; every long note held by its chord
     GC='B4:1 E5:1 G5:2 | F#5:1 E5:1 C5:2 | D5:1 F#5:1 A5:1.5 G5:.5 | F#5:2 B4:2 | C5:1 E5:1 G5:2 | A5:1 G5:.5 F#5:.5 E5:2 | D#5:1 F#5:1 B4:1 D#5:1 | E5:3 r:1',
     C=bars('E3 B3 E4 G4 | A2 E3 A3 C4 | D3 A3 D4 F#4 | B2 F#3 B3 D4 | C3 G3 C4 E4 | A2 E3 A3 C4 | B2 F#3 B3 D#4 | E3 B3 E4 G4'),
-    SOLO='B4:1 D5:1 F#5:1 D5:1 | G4:1 B4:1 D5:1 B4:1 | E5:1 G5:1 B5:1 G5:1 | F#5:1 C#5:1 A#4:1 C#5:1 | D5:1 F#5:1 B5:1 F#5:1 | C#5:1 E5:1 A5:1 E5:1 | B4:1 D5:1 G5:1 D5:1 | F#5:2 C#5:2',
+    SOLO='B4:1 D5:1 F#5:1 D5:1 | G4:1 C5:1 E5:1 C5:1 | E5:1 G5:1 B5:1 G5:1 | F#5:1 C#5:1 A#4:1 C#5:1 | D5:1 F#5:1 B5:1 F#5:1 | C5:1 E5:1 G5:1 E5:1 | B4:1 D5:1 G5:1 D5:1 | F#5:2 C#5:2',
     END='B4:1 C#5:1 D5:2 | B4:1 A4:1 G4:2 | A#4:2 C#5:2 | B4:4',
-    ENDC=bars('B2 F#3 B3 D4 | G2 D3 G3 B3 | F#2 C#3 F#3 A#3 | B2 F#3 B3 D4'),
+    ENDC=bars('B2 F#3 B3 D4 | C3 G3 C4 E4 | F#2 C#3 F#3 A#3 | B2 F#3 B3 D4'),
     BD2='B4:1 D5:1 F#5:2 | E5:4 | D5:1 B4:1 G4:2 | r:4',
     KEY=5, TURN=bars('G2 D3 G3 B3 | F#2 C#3 F#3 A#3'), CHIME=71, LEADTONE=70, BK=-3, PULSE=(61.7, 92.5),
     ORN=False, ARPUP=12, HIGH=-12, # plain and low, like the other areas
