@@ -1,6 +1,6 @@
 ---
 name: retro
-description: Look back on a chat's work and suggest changes to our setup (CLAUDE.md, the board, push.sh, check.py, the sim, the tools) so future chats go smoother. Use when the owner asks for a retro, a look back, or "what slowed us down".
+description: "Look back on a chat's work and suggest changes to our setup (CLAUDE.md, the board, push.sh, check.py, the sim, the tools) so future chats go smoother. Use when the owner asks for a retro, a look back, or \"what slowed us down\"."
 ---
 
 <!-- Adapted from mattpocock/skills (retro), MIT. See .claude/skills/README.md. Our CLAUDE.md wins where they differ. -->

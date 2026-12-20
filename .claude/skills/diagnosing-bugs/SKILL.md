@@ -1,6 +1,6 @@
 ---
 name: diagnosing-bugs
-description: Step-by-step hunt for hard bugs and slowdowns (FPS drops, stutters, crashes, things that only happen sometimes). Use when the owner reports something broken, throwing, failing or slow, or says "debug this", and the cause isn't obvious at a glance.
+description: "Step-by-step hunt for hard bugs and slowdowns (FPS drops, stutters, crashes, things that only happen sometimes). Use when the owner reports something broken, throwing, failing or slow, or says \"debug this\", and the cause isn't obvious at a glance."
 ---
 
 <!-- Adapted from mattpocock/skills (diagnosing-bugs), MIT. See .claude/skills/README.md. Our CLAUDE.md wins where they differ. -->

@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Write a clean pickup note so a fresh chat can carry on this chat's work. Use when the chat light goes 🟡 or 🔴, when the owner says "hand off" or "new chat", or when work moves to another lane.
+description: "Write a clean pickup note so a fresh chat can carry on this chat's work. Use when the chat light goes 🟡 or 🔴, when the owner says \"hand off\" or \"new chat\", or when work moves to another lane."
 ---
 
 <!-- Adapted from mattpocock/skills (handoff), MIT. See .claude/skills/README.md. Our CLAUDE.md wins where they differ. -->

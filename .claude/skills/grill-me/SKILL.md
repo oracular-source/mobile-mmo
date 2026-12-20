@@ -1,6 +1,6 @@
 ---
 name: grill-me
-description: Question session that stress-tests a plan or design with the owner, one round of numbered questions at a time, until every branch is decided. Use when the owner says "grill me", asks for a question session (20/30/50 questions), or a design talk (mounts, bags, Zone 2) needs settling before it becomes a card.
+description: "Question session that stress-tests a plan or design with the owner, one round of numbered questions at a time, until every branch is decided. Use when the owner says \"grill me\", asks for a question session (20/30/50 questions), or a design talk (mounts, bags, Zone 2) needs settling before it becomes a card."
 ---
 
 <!-- Adapted from mattpocock/skills (grilling + grill-me), MIT. See .claude/skills/README.md. Our CLAUDE.md wins where they differ. -->

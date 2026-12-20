@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Second look at a code change before it's pushed, on two counts kept apart: does it follow our rules (CLAUDE.md tech stack, split rules, game rules), and does it do what its card asked. Use in the Code chat (and any chat changing js/ or index.html) before running push.sh on a feature or fix, or when the owner asks for a review.
+description: "Second look at a code change before it's pushed, on two counts kept apart: does it follow our rules (CLAUDE.md tech stack, split rules, game rules), and does it do what its card asked. Use in the Code chat (and any chat changing js/ or index.html) before running push.sh on a feature or fix, or when the owner asks for a review."
 ---
 
 <!-- Adapted from mattpocock/skills (code-review), MIT. See .claude/skills/README.md. Our CLAUDE.md wins where they differ. -->

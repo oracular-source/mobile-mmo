@@ -1,6 +1,6 @@
 ---
 name: to-questionnaire
-description: Turn a question the owner can't answer alone into a short questionnaire for someone else (his brother, a playtester like Elijah, his sister, a coworker) to fill in. Use when he says "ask my brother", "make questions for the testers", or a decision needs someone else's know-how.
+description: "Turn a question the owner can't answer alone into a short questionnaire for someone else (his brother, a playtester like Elijah, his sister, a coworker) to fill in. Use when he says \"ask my brother\", \"make questions for the testers\", or a decision needs someone else's know-how."
 ---
 
 <!-- Adapted from mattpocock/skills (to-questionnaire), MIT. See .claude/skills/README.md. Our CLAUDE.md wins where they differ. -->

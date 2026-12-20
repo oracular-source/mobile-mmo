@@ -1,6 +1,6 @@
 ---
 name: wait-what
-description: Re-explain the last message in plain words because it didn't land. Use when the owner says "wait what", "I don't get it", "explain that again", or seems lost.
+description: "Re-explain the last message in plain words because it didn't land. Use when the owner says \"wait what\", \"I don't get it\", \"explain that again\", or seems lost."
 ---
 
 <!-- Adapted from mattpocock/skills (wait-what), MIT. See .claude/skills/README.md. -->

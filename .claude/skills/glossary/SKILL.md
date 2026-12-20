@@ -1,6 +1,6 @@
 ---
 name: glossary
-description: Keep docs/glossary.md, the one list of the game's names and words (bosses, areas, classes, lanes, card codes, mechanics). Use when something gets a new name or is renamed, when the owner and the docs use different words for one thing, or when a term is fuzzy. Read the glossary before naming anything.
+description: "Keep docs/glossary.md, the one list of the game's names and words (bosses, areas, classes, lanes, card codes, mechanics). Use when something gets a new name or is renamed, when the owner and the docs use different words for one thing, or when a term is fuzzy. Read the glossary before naming anything."
 ---
 
 <!-- Adapted from mattpocock/skills (domain-modeling), MIT. See .claude/skills/README.md. Our CLAUDE.md wins where they differ. -->

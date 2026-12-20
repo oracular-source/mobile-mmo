@@ -1,6 +1,6 @@
 ---
 name: to-spec
-description: Turn what's already been talked through into a short written spec for a big card, saved in docs/specs/ and linked from its card on the board. No new interview. Use when the owner says "spec it" or "write it up", or before a big or wide card (a new system, a whole-zone pass, the Godot move) goes to a building chat.
+description: "Turn what's already been talked through into a short written spec for a big card, saved in docs/specs/ and linked from its card on the board. No new interview. Use when the owner says \"spec it\" or \"write it up\", or before a big or wide card (a new system, a whole-zone pass, the Godot move) goes to a building chat."
 ---
 
 <!-- Adapted from mattpocock/skills (to-spec), MIT. See .claude/skills/README.md. Our CLAUDE.md wins where they differ. -->
