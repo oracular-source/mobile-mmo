@@ -28,7 +28,7 @@ Owner, Dec 13 (Desk): **everything moves into Zone 1, the love pass included.** 
 - **Sound:** a cue for every monster and boss move; separate sliders (your sounds, monsters, ambience, music); music (OSRS meets Diablo 2, one quiet long loop per place); footsteps (judge on the phone); the Bard's Lullaby melody.
 - **Home-screen icon + the Oren's Heart name.**
 
-- **Boar cave in Wolfwood (owner, Dec 14):** a cave with a pack or two of boars and a boar boss; designed in Desk once Phase A's balance and bug passes are done (backlog card).
+- **Boar cave in Wolfwood (owner, Dec 14; decided in the Dec 20 grill):** in Zone 1, before Godot. Packs at 12, the Boar boss at 13, straight-line charge; card BOAR1 on Art 2's list.
 
 - **The world adds up geographically (owner, Dec 14 16:21: "a problem we need to take care of early in Zone 1").** Seen stitched together, the areas don't connect: rivers, roads and ground should carry across borders and make sense (e.g. where does the graveyard's water come from?). One Zone 1 pass when it makes sense, with Art 2's edges card (ED1); the rules it finds go into `docs/area-rules.md` so Zone 2 is laid out right from the start.
 

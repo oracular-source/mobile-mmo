@@ -20,6 +20,12 @@
 - **One weapon type and one off-hand type per class**, never shared. Monks fight bare-handed. A **scythe** is saved for a special drop later.
 - Gloves, boots, rings and necklaces never show on the character.
 
+## Boar boss's drop (Desk draft, Dec 20; owner picks one, BOAR1)
+Wolfwood's boar cave, level 13. His fight teaches **sidestep the charge, or put cover between you and him**. Colours: **mud brown and tusk ivory** (proposed). One of these becomes his pink; the others stay here as ideas for later.
+- **A. Wallowed Boots (feet, any class): after a monster's wind-up attack misses you, you run a little faster for 2 seconds.** Rewards the fight's own lesson, and later zones with more telegraphed attacks make it a real pick. Feet don't show on the character, so no art. Code needs a "wind-up missed you" signal (the boar's skid, the Bellringer's toll). **Desk's pick.**
+- **B. Tusk Ring (ring, any class): stunned monsters take a little more damage from you.** Ties to the stun he takes off a tree, and to any class with a stun. Rings are where tricks live on. Watch: it stacks with the Druid's Starfire-on-rooted idea, so keep it small.
+- **C. Bristleback Vest (chest, any class): monsters that hit you up close get a tiny prick back.** Thorns, which no other named item has. Simple and easy to read, but it's a stat-like trick more than a lesson from the fight, and a chest piece needs a look per gear group.
+
 ## Ideas parked for later
 - Recolouring gear and hard-to-get colour palettes. **Open:** does this override "pinks wear their boss's colours"?
 - Tap a player to see their gear.
