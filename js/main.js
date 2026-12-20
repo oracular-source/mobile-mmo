@@ -46,7 +46,20 @@ function renderPick(){
   $('clsname').textContent=c.name+(pg?' · Lv '+pg.lvl:'');$('clstag').textContent=c.role+' · Solo: '+c.solo;$('clsdesc').textContent=c.blurb||c.desc;
   const cv=$('clscv'),im=mkRags(pickCls)||IMG.druid,x=cv.getContext('2d');cv.width=im.w;cv.height=im.h;x.imageSmoothingEnabled=false;x.drawImage(im.c,0,0);
   $('start').textContent=started&&pickCls===CLS?'Back to game':'Play '+c.name;
+  const dl=$('delchar');delArmed=false;dl.classList.remove('armed');dl.style.display=pg?'':'none';dl.textContent='Delete this '+c.name;
 }
+/* ---------- Delete a character (DEL1, owner Dec 20: "I want to restart on some characters") ----------
+   Each class has one character; deleting it wipes only that class's own saves (its level, bags, gear, loadout, quests, soul,
+   spot, map, horse, tutorial), so its next Play starts fresh at level 1. The shared bank and settings stay. Two taps, since it
+   can't be undone. Deleting the character you're playing reloads with saving held off, so nothing writes it back. */
+let delArmed=false;
+const CHAR_KEYS=['explored','forks','horse','inv','loadout','loot','quest','soul','spot','tut','wiz']; // every KEY('...') in js/
+function charKeys(k){const own=n=>k==='druid'?'ashfen-'+n:'ashfen-'+n+'-'+k,L=CHAR_KEYS.map(own);L.push(k==='druid'?'ashfen-druid':'ashfen-prog-'+k);
+  if(k!=='druid')store.keys().forEach(x=>{if(x.indexOf('ashfen-')===0&&x.slice(-k.length-1)==='-'+k&&L.indexOf(x)<0)L.push(x)}); // anything else saved per class
+  return L}
+function deleteChar(k){charKeys(k).forEach(x=>store.del(x));
+  if(k===CLS){spotHold=true;if(typeof MM!=='undefined')MM.dirty=false;location.reload();return}
+  renderPick()}
 function openIntro(){pickCls=CLS;$('introx').style.display=started?'':'none';renderPick();$('intro').classList.add('show');running=false}
 /* ---------- Resume where you left off (owner, Nov 29) ----------
    Each character remembers the area and spot it was in (its own key, 'ashfen-spot[-class]'), and the next session starts
@@ -103,6 +116,9 @@ function startGame(){$('intro').classList.remove('show');running=true;if(started
       "The game may run slowly: this browser isn't using your graphics card. Turn on hardware acceleration in its settings and restart it, or try another browser.";
     $('gpunote').style.display='';$('gpux').addEventListener('click',()=>{store.set('ashfen-gpunote','1');$('gpunote').style.display='none'})}
   $('clspick').addEventListener('click',e=>{const b=e.target.closest('button[data-cls]');if(!b)return;pickCls=b.dataset.cls;renderPick()});
+  $('delchar').addEventListener('click',()=>{const c=CLASSES[pickCls],pg=progOf(pickCls);if(!pg)return;
+    if(!delArmed){delArmed=true;$('delchar').classList.add('armed');$('delchar').textContent='Tap again to delete your level '+pg.lvl+' '+c.name+' for good';return}
+    deleteChar(pickCls)});
   $('introx').addEventListener('click',()=>{$('intro').classList.remove('show');running=true});
   if(!C.mana)document.querySelector('.bar.mp').style.display='none';
 })();
