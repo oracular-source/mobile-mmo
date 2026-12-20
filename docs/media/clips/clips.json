@@ -24226,564 +24226,652 @@
   "title": "LIVE: Wolfwood's dead giant, redrawn",
   "note": "The pale dead giant in Wolfwood, redrawn the same way, still bleached and the tallest thing in the wood; its owl moved onto one of the new limbs. Old vs new. The chapel and Town 1 also have the new trees now, and the dead trees in the crossroads and Wolfwood's blight match the rest (dead firs in Wolfwood, it's a pine wood)."
  },
-{
- "title": "DRAFT: the rest of the chapel cult in 8 directions (taken over from Art 2)",
- "version": "v0.816",
- "date": "2026-12-19",
- "tag": "draft",
- "lane": "animation",
- "note": "The chanter, mender, summoner, deacon and Brother Tallow, each built from the front you approved Dec 16 on one measured model sheet, all right-handed, each moving their own way. Plus the ashcaller fixes you parked. Not in the game yet: on your OK they all go in together, so no camp mixes old and new. 6 helpers.",
- "answered": true,
+ {
+  "title": "DRAFT: the rest of the chapel cult in 8 directions (taken over from Art 2)",
+  "version": "v0.816",
+  "date": "2026-12-19",
+  "tag": "draft",
+  "lane": "animation",
+  "note": "The chanter, mender, summoner, deacon and Brother Tallow, each built from the front you approved Dec 16 on one measured model sheet, all right-handed, each moving their own way. Plus the ashcaller fixes you parked. Not in the game yet: on your OK they all go in together, so no camp mixes old and new. 6 helpers.",
+  "answered": true,
   "passed": true,
   "reply": "Owner Dec 20 00:03: passed except the deacon and mender attacks from behind and the chanter wind-up (round 2); unanswered ones took my recommendation.",
   "ask": [
-  "19. Pass the whole batch as it reads, and put them in the game together (anything you call out below gets fixed first)? I'd say yes."
- ],
- "for": [
-  "v0.816-cult8-chanter-walk.gif",
-  "v0.816-cult8-mender-walk.gif",
-  "v0.816-cult8-summoner-walk.gif",
-  "v0.816-cult8-deacon-walk.gif",
-  "v0.816-cult8-tallow-walk.gif",
-  "v0.816-cult8-ash10-walk.gif"
- ]
-},
-{
- "file": "v0.816-cult8-chanter-walk.gif",
- "title": "DRAFT: the chanter walking, 8 directions",
- "version": "v0.816",
- "date": "2026-12-19",
- "tag": "draft",
- "lane": "animation",
- "note": "A slow rolling waddle; the censer keeps swinging like a weight on its chain and the smoke trails behind.",
- "answered": true,
+   "19. Pass the whole batch as it reads, and put them in the game together (anything you call out below gets fixed first)? I'd say yes."
+  ],
+  "for": [
+   "v0.816-cult8-chanter-walk.gif",
+   "v0.816-cult8-mender-walk.gif",
+   "v0.816-cult8-summoner-walk.gif",
+   "v0.816-cult8-deacon-walk.gif",
+   "v0.816-cult8-tallow-walk.gif",
+   "v0.816-cult8-ash10-walk.gif"
+  ]
+ },
+ {
+  "file": "v0.816-cult8-chanter-walk.gif",
+  "title": "DRAFT: the chanter walking, 8 directions",
+  "version": "v0.816",
+  "date": "2026-12-19",
+  "tag": "draft",
+  "lane": "animation",
+  "note": "A slow rolling waddle; the censer keeps swinging like a weight on its chain and the smoke trails behind.",
+  "answered": true,
   "passed": true,
   "reply": "Owner Dec 20 00:03: passed except the deacon and mender attacks from behind and the chanter wind-up (round 2); unanswered ones took my recommendation.",
   "ask": [
-  "20. The censer swings side to side on screen in every view, east and west too (there it reads as forward and back). Keep? I'd say yes: a swing toward the camera looks frozen."
- ]
-},
-{
- "file": "v0.816-cult8-chanter-stand.gif",
- "title": "DRAFT: the chanter standing, his idle in 8 directions",
- "version": "v0.816",
+   "20. The censer swings side to side on screen in every view, east and west too (there it reads as forward and back). Keep? I'd say yes: a swing toward the camera looks frozen."
+  ]
+ },
+ {
+  "file": "v0.816-cult8-chanter-stand.gif",
+  "title": "DRAFT: the chanter standing, his idle in 8 directions",
+  "version": "v0.816",
   "passed": true,
- "date": "2026-12-19",
- "tag": "draft",
- "lane": "animation",
- "note": "The censer never stops swinging."
-},
-{
- "file": "v0.816-cult8-chanter-attack.gif",
- "title": "DRAFT: the chanter's censer swing, 8 directions",
- "version": "v0.816",
+  "date": "2026-12-19",
+  "tag": "draft",
+  "lane": "animation",
+  "note": "The censer never stops swinging."
+ },
+ {
+  "file": "v0.816-cult8-chanter-attack.gif",
+  "title": "DRAFT: the chanter's censer swing, 8 directions",
+  "version": "v0.816",
   "passed": true,
- "date": "2026-12-19",
- "tag": "draft",
- "lane": "animation",
- "note": "Draws it back over his shoulder, swings it round into you, sparks on the hit."
-},
-{
- "file": "v0.816-cult8-chanter-chant.gif",
- "title": "DRAFT: the chanter's chant, 8 directions",
- "version": "v0.816",
- "date": "2026-12-19",
- "tag": "draft",
- "lane": "animation",
- "note": "Censer up and round his head, violet smoke and eyes, like his live front.",
- "answered": true,
-  "passed": true,
-  "reply": "Owner Dec 20 00:03: passed except the deacon and mender attacks from behind and the chanter wind-up (round 2); unanswered ones took my recommendation.",
-  "ask": [
-  "21. From behind, his raised arm shows above the cape while he chants. OK? I'd say yes."
- ]
-},
-{
- "file": "v0.816-cult8-mender-walk.gif",
- "title": "DRAFT: the mender walking, 8 directions",
- "version": "v0.816",
- "date": "2026-12-19",
- "tag": "draft",
- "lane": "animation",
- "note": "A bent-over shuffle: the hump rocks, the flask sways, its bubbles rise and trail behind.",
- "answered": true,
+  "date": "2026-12-19",
+  "tag": "draft",
+  "lane": "animation",
+  "note": "Draws it back over his shoulder, swings it round into you, sparks on the hit."
+ },
+ {
+  "file": "v0.816-cult8-chanter-chant.gif",
+  "title": "DRAFT: the chanter's chant, 8 directions",
+  "version": "v0.816",
+  "date": "2026-12-19",
+  "tag": "draft",
+  "lane": "animation",
+  "note": "Censer up and round his head, violet smoke and eyes, like his live front.",
+  "answered": true,
   "passed": true,
   "reply": "Owner Dec 20 00:03: passed except the deacon and mender attacks from behind and the chanter wind-up (round 2); unanswered ones took my recommendation.",
   "ask": [
-  "22. From behind, two light pixels are the bandage tied at the back of his hood. Keep, or do they read as a stray speck? I'd keep them."
- ]
-},
-{
- "file": "v0.816-cult8-mender-stand.gif",
- "title": "DRAFT: the mender standing, his idle in 8 directions",
- "version": "v0.816",
-  "passed": true,
- "date": "2026-12-19",
- "tag": "draft",
- "lane": "animation",
- "note": "Flask in his right hand in every view."
-},
-{
- "file": "v0.816-cult8-mender-attack.gif",
- "title": "DRAFT: the mender's flask jab, 8 directions",
- "version": "v0.816",
-  "passed": true,
- "date": "2026-12-19",
- "tag": "draft",
- "lane": "animation",
- "note": "Draws the flask up and jabs it at you with a green slop."
-},
-{
- "file": "v0.816-cult8-mender-cast.gif",
- "title": "DRAFT: the mender's mend, 8 directions",
- "version": "v0.816",
-  "passed": true,
- "date": "2026-12-19",
- "tag": "draft",
- "lane": "animation",
- "note": "Flask held up on a bent elbow while green motes gather, then his green ring goes out twice. No long arm any more."
-},
-{
- "file": "v0.816-cult8-summoner-walk.gif",
- "title": "DRAFT: the summoner walking, 8 directions",
- "version": "v0.816",
- "date": "2026-12-19",
- "tag": "draft",
- "lane": "animation",
- "note": "Upright so the candles don't spill: small steps, no bob, the flames lean back, the wisp drifts off behind him.",
- "answered": true,
+   "21. From behind, his raised arm shows above the cape while he chants. OK? I'd say yes."
+  ]
+ },
+ {
+  "file": "v0.816-cult8-mender-walk.gif",
+  "title": "DRAFT: the mender walking, 8 directions",
+  "version": "v0.816",
+  "date": "2026-12-19",
+  "tag": "draft",
+  "lane": "animation",
+  "note": "A bent-over shuffle: the hump rocks, the flask sways, its bubbles rise and trail behind.",
+  "answered": true,
   "passed": true,
   "reply": "Owner Dec 20 00:03: passed except the deacon and mender attacks from behind and the chanter wind-up (round 2); unanswered ones took my recommendation.",
   "ask": [
-  "23. From the side his near arm comes up just in front of his face (the only way both hands read as up). OK? I'd say yes."
- ]
-},
-{
- "file": "v0.816-cult8-summoner-stand.gif",
- "title": "DRAFT: the summoner standing, his idle in 8 directions",
- "version": "v0.816",
+   "22. From behind, two light pixels are the bandage tied at the back of his hood. Keep, or do they read as a stray speck? I'd keep them."
+  ]
+ },
+ {
+  "file": "v0.816-cult8-mender-stand.gif",
+  "title": "DRAFT: the mender standing, his idle in 8 directions",
+  "version": "v0.816",
   "passed": true,
- "date": "2026-12-19",
- "tag": "draft",
- "lane": "animation",
- "note": "The wisp keeps growing over his hands."
-},
-{
- "file": "v0.816-cult8-summoner-attack.gif",
- "title": "DRAFT: the summoner's attack, 8 directions",
- "version": "v0.816",
+  "date": "2026-12-19",
+  "tag": "draft",
+  "lane": "animation",
+  "note": "Flask in his right hand in every view."
+ },
+ {
+  "file": "v0.816-cult8-mender-attack.gif",
+  "title": "DRAFT: the mender's flask jab, 8 directions",
+  "version": "v0.816",
   "passed": true,
- "date": "2026-12-19",
- "tag": "draft",
- "lane": "animation",
- "note": "His approved attack, in every view."
-},
-{
- "file": "v0.816-cult8-summoner-cast.gif",
- "title": "DRAFT: the summoner's Cinder Lash, 8 directions",
- "version": "v0.816",
+  "date": "2026-12-19",
+  "tag": "draft",
+  "lane": "animation",
+  "note": "Draws the flask up and jabs it at you with a green slop."
+ },
+ {
+  "file": "v0.816-cult8-mender-cast.gif",
+  "title": "DRAFT: the mender's mend, 8 directions",
+  "version": "v0.816",
   "passed": true,
- "date": "2026-12-19",
- "tag": "draft",
- "lane": "animation",
- "note": "Cast with the shared hands-up pose."
-},
-{
- "file": "v0.816-cult8-deacon-walk.gif",
- "title": "DRAFT: the deacon walking, 8 directions",
- "version": "v0.816",
- "date": "2026-12-19",
- "tag": "draft",
- "lane": "animation",
- "note": "Slow and heavy: his whole top half rolls onto each planted foot, the stole swings a beat behind, the scepter stays upright.",
- "answered": true,
-  "passed": true,
-  "reply": "Owner Dec 20 00:03: passed except the deacon and mender attacks from behind and the chanter wind-up (round 2); unanswered ones took my recommendation.",
-  "ask": [
-  "24. From behind, two dark-gold ribbons hang down the back of his mitre to show he's facing away. Read right, or like a helmet visor? I'd say they read."
- ]
-},
-{
- "file": "v0.816-cult8-deacon-stand.gif",
- "title": "DRAFT: the deacon standing, his idle in 8 directions",
- "version": "v0.816",
-  "passed": true,
- "date": "2026-12-19",
- "tag": "draft",
- "lane": "animation",
- "note": "The glint on his scepter keeps playing."
-},
-{
- "file": "v0.816-cult8-deacon-attack.gif",
- "title": "DRAFT: the deacon's scepter bonk, 8 directions",
- "version": "v0.816",
- "date": "2026-12-19",
- "tag": "draft",
- "lane": "animation",
- "note": "Redrawn with short arms in every view (the live front one loops a long arm).",
- "answered": true,
+  "date": "2026-12-19",
+  "tag": "draft",
+  "lane": "animation",
+  "note": "Flask held up on a bent elbow while green motes gather, then his green ring goes out twice. No long arm any more."
+ },
+ {
+  "file": "v0.816-cult8-summoner-walk.gif",
+  "title": "DRAFT: the summoner walking, 8 directions",
+  "version": "v0.816",
+  "date": "2026-12-19",
+  "tag": "draft",
+  "lane": "animation",
+  "note": "Upright so the candles don't spill: small steps, no bob, the flames lean back, the wisp drifts off behind him.",
+  "answered": true,
   "passed": true,
   "reply": "Owner Dec 20 00:03: passed except the deacon and mender attacks from behind and the chanter wind-up (round 2); unanswered ones took my recommendation.",
   "ask": [
-  "25. Use this short-arm bonk for the front view too, replacing today's long-arm one? I'd say yes."
- ]
-},
-{
- "file": "v0.816-cult8-tallow-walk.gif",
- "title": "DRAFT: Brother Tallow walking, 8 directions",
- "version": "v0.816",
- "date": "2026-12-19",
- "tag": "draft",
- "lane": "animation",
- "note": "A slow processional glide: only the hem sways, one boot peeks out at a time, the wisp carried overhead like a lantern.",
- "answered": true,
+   "23. From the side his near arm comes up just in front of his face (the only way both hands read as up). OK? I'd say yes."
+  ]
+ },
+ {
+  "file": "v0.816-cult8-summoner-stand.gif",
+  "title": "DRAFT: the summoner standing, his idle in 8 directions",
+  "version": "v0.816",
+  "passed": true,
+  "date": "2026-12-19",
+  "tag": "draft",
+  "lane": "animation",
+  "note": "The wisp keeps growing over his hands."
+ },
+ {
+  "file": "v0.816-cult8-summoner-attack.gif",
+  "title": "DRAFT: the summoner's attack, 8 directions",
+  "version": "v0.816",
+  "passed": true,
+  "date": "2026-12-19",
+  "tag": "draft",
+  "lane": "animation",
+  "note": "His approved attack, in every view."
+ },
+ {
+  "file": "v0.816-cult8-summoner-cast.gif",
+  "title": "DRAFT: the summoner's Cinder Lash, 8 directions",
+  "version": "v0.816",
+  "passed": true,
+  "date": "2026-12-19",
+  "tag": "draft",
+  "lane": "animation",
+  "note": "Cast with the shared hands-up pose."
+ },
+ {
+  "file": "v0.816-cult8-deacon-walk.gif",
+  "title": "DRAFT: the deacon walking, 8 directions",
+  "version": "v0.816",
+  "date": "2026-12-19",
+  "tag": "draft",
+  "lane": "animation",
+  "note": "Slow and heavy: his whole top half rolls onto each planted foot, the stole swings a beat behind, the scepter stays upright.",
+  "answered": true,
   "passed": true,
   "reply": "Owner Dec 20 00:03: passed except the deacon and mender attacks from behind and the chanter wind-up (round 2); unanswered ones took my recommendation.",
   "ask": [
-  "26. Hands stay raised with the wisp lit while he walks, like a procession lantern. Keep? I'd say yes. (His side views read a little thin; I'll firm them up before he goes in.)"
- ]
-},
-{
- "file": "v0.816-cult8-tallow-stand.gif",
- "title": "DRAFT: Brother Tallow standing, his idle in 8 directions",
- "version": "v0.816",
+   "24. From behind, two dark-gold ribbons hang down the back of his mitre to show he's facing away. Read right, or like a helmet visor? I'd say they read."
+  ]
+ },
+ {
+  "file": "v0.816-cult8-deacon-stand.gif",
+  "title": "DRAFT: the deacon standing, his idle in 8 directions",
+  "version": "v0.816",
   "passed": true,
- "date": "2026-12-19",
- "tag": "draft",
- "lane": "animation",
- "note": "Five candles flicker on his crown."
-},
-{
- "file": "v0.816-cult8-tallow-attack.gif",
- "title": "DRAFT: Brother Tallow's attack, 8 directions",
- "version": "v0.816",
-  "passed": true,
- "date": "2026-12-19",
- "tag": "draft",
- "lane": "animation",
- "note": "His approved attack, in every view."
-},
-{
- "file": "v0.816-cult8-tallow-cast-bolt.gif",
- "title": "DRAFT: Brother Tallow's ember bolt, 8 directions",
- "version": "v0.816",
-  "passed": true,
- "date": "2026-12-19",
- "tag": "draft",
- "lane": "animation",
- "note": "The ember-orange bolt from his hands."
-},
-{
- "file": "v0.816-cult8-tallow-cast-birth.gif",
- "title": "DRAFT: Brother Tallow birthing a wisp, 8 directions",
- "version": "v0.816",
-  "passed": true,
- "date": "2026-12-19",
- "tag": "draft",
- "lane": "animation",
- "note": "How he makes his wisps."
-},
-{
- "file": "v0.816-cult8-ash10-walk.gif",
- "title": "DRAFT: the ashcaller's fixes: walking (today on top, fixed below)",
- "version": "v0.816",
- "date": "2026-12-19",
- "tag": "draft",
- "lane": "animation",
- "note": "Shorter arm in every view (palm 2 px past his robe, was 4-6, 11 facing east), and real steps: a boot steps out under the hem each beat, he dips 1 px, the hem swings like a bell.",
- "answered": true,
+  "date": "2026-12-19",
+  "tag": "draft",
+  "lane": "animation",
+  "note": "The glint on his scepter keeps playing."
+ },
+ {
+  "file": "v0.816-cult8-deacon-attack.gif",
+  "title": "DRAFT: the deacon's scepter bonk, 8 directions",
+  "version": "v0.816",
+  "date": "2026-12-19",
+  "tag": "draft",
+  "lane": "animation",
+  "note": "Redrawn with short arms in every view (the live front one loops a long arm).",
+  "answered": true,
   "passed": true,
   "reply": "Owner Dec 20 00:03: passed except the deacon and mender attacks from behind and the chanter wind-up (round 2); unanswered ones took my recommendation.",
   "ask": [
-  "27. Facing east or west, the shorter arm brings his whirl up right in front of his face. Keep? I'd say yes: he's holding the flame up near his face.",
-  "28. His hood bobs 2 px each step. Too bouncy for a gliding caster? I'd keep it, it's what makes the steps read at game zoom."
- ]
-},
-{
- "file": "v0.816-cult8-ash10-cast.gif",
- "title": "DRAFT: the ashcaller's fixes: casting (today on top, fixed below)",
- "version": "v0.816",
+   "25. Use this short-arm bonk for the front view too, replacing today's long-arm one? I'd say yes."
+  ]
+ },
+ {
+  "file": "v0.816-cult8-tallow-walk.gif",
+  "title": "DRAFT: Brother Tallow walking, 8 directions",
+  "version": "v0.816",
+  "date": "2026-12-19",
+  "tag": "draft",
+  "lane": "animation",
+  "note": "A slow processional glide: only the hem sways, one boot peeks out at a time, the wisp carried overhead like a lantern.",
+  "answered": true,
   "passed": true,
- "date": "2026-12-19",
- "tag": "draft",
- "lane": "animation",
- "note": "Same cast with the shorter arm."
-},
-{
- "file": "v0.819-cult8r2-deacon-attack.gif",
- "title": "DRAFT round 2: the deacon's bonk, bigger",
- "version": "v0.819",
+  "reply": "Owner Dec 20 00:03: passed except the deacon and mender attacks from behind and the chanter wind-up (round 2); unanswered ones took my recommendation.",
+  "ask": [
+   "26. Hands stay raised with the wisp lit while he walks, like a procession lantern. Keep? I'd say yes. (His side views read a little thin; I'll firm them up before he goes in.)"
+  ]
+ },
+ {
+  "file": "v0.816-cult8-tallow-stand.gif",
+  "title": "DRAFT: Brother Tallow standing, his idle in 8 directions",
+  "version": "v0.816",
+  "passed": true,
+  "date": "2026-12-19",
+  "tag": "draft",
+  "lane": "animation",
+  "note": "Five candles flicker on his crown."
+ },
+ {
+  "file": "v0.816-cult8-tallow-attack.gif",
+  "title": "DRAFT: Brother Tallow's attack, 8 directions",
+  "version": "v0.816",
+  "passed": true,
+  "date": "2026-12-19",
+  "tag": "draft",
+  "lane": "animation",
+  "note": "His approved attack, in every view."
+ },
+ {
+  "file": "v0.816-cult8-tallow-cast-bolt.gif",
+  "title": "DRAFT: Brother Tallow's ember bolt, 8 directions",
+  "version": "v0.816",
+  "passed": true,
+  "date": "2026-12-19",
+  "tag": "draft",
+  "lane": "animation",
+  "note": "The ember-orange bolt from his hands."
+ },
+ {
+  "file": "v0.816-cult8-tallow-cast-birth.gif",
+  "title": "DRAFT: Brother Tallow birthing a wisp, 8 directions",
+  "version": "v0.816",
+  "passed": true,
+  "date": "2026-12-19",
+  "tag": "draft",
+  "lane": "animation",
+  "note": "How he makes his wisps."
+ },
+ {
+  "file": "v0.816-cult8-ash10-walk.gif",
+  "title": "DRAFT: the ashcaller's fixes: walking (today on top, fixed below)",
+  "version": "v0.816",
+  "date": "2026-12-19",
+  "tag": "draft",
+  "lane": "animation",
+  "note": "Shorter arm in every view (palm 2 px past his robe, was 4-6, 11 facing east), and real steps: a boot steps out under the hem each beat, he dips 1 px, the hem swings like a bell.",
+  "answered": true,
+  "passed": true,
+  "reply": "Owner Dec 20 00:03: passed except the deacon and mender attacks from behind and the chanter wind-up (round 2); unanswered ones took my recommendation.",
+  "ask": [
+   "27. Facing east or west, the shorter arm brings his whirl up right in front of his face. Keep? I'd say yes: he's holding the flame up near his face.",
+   "28. His hood bobs 2 px each step. Too bouncy for a gliding caster? I'd keep it, it's what makes the steps read at game zoom."
+  ]
+ },
+ {
+  "file": "v0.816-cult8-ash10-cast.gif",
+  "title": "DRAFT: the ashcaller's fixes: casting (today on top, fixed below)",
+  "version": "v0.816",
+  "passed": true,
+  "date": "2026-12-19",
+  "tag": "draft",
+  "lane": "animation",
+  "note": "Same cast with the shorter arm."
+ },
+ {
+  "file": "v0.819-cult8r2-deacon-attack.gif",
+  "title": "DRAFT round 2: the deacon's bonk, bigger",
+  "version": "v0.819",
   "answered": true,
   "passed": true,
   "reply": "Owner Dec 20 00:14: looks good.",
- "date": "2026-12-20",
- "tag": "draft",
- "lane": "animation",
- "note": "Facing away (north, north-east, north-west) he no longer hits his own hat: the scepter goes up over his mitre and comes down in front of him, out of sight, sparks beside his shoulders.",
- "ask": [
-  "29. Deacon from behind: reads as swinging down in front of him now? yes / no"
- ]
-},
-{
- "file": "v0.819-cult8r2-mender-attack.gif",
- "title": "DRAFT round 2: the mender's flask, bigger",
- "version": "v0.819",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "animation",
+  "note": "Facing away (north, north-east, north-west) he no longer hits his own hat: the scepter goes up over his mitre and comes down in front of him, out of sight, sparks beside his shoulders.",
+  "ask": [
+   "29. Deacon from behind: reads as swinging down in front of him now? yes / no"
+  ]
+ },
+ {
+  "file": "v0.819-cult8r2-mender-attack.gif",
+  "title": "DRAFT round 2: the mender's flask, bigger",
+  "version": "v0.819",
   "answered": true,
   "reply": "Owner Dec 20 00:14: arm clips through his body facing north-west and through the hood facing north (round 3).",
   "passed": true,
- "date": "2026-12-20",
- "tag": "draft",
- "lane": "animation",
- "note": "Facing away he lifts the flask over his hump and swings it down ahead of him; the green splash lands on the ground in front, not jabbing up.",
- "ask": [
-  "30. Mender from behind: reads as a swing down now? yes / no"
- ]
-},
-{
- "file": "v0.819-cult8r2-chanter-attack.gif",
- "title": "DRAFT round 2: the chanter's censer, raised first, bigger",
- "version": "v0.819",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "animation",
+  "note": "Facing away he lifts the flask over his hump and swings it down ahead of him; the green splash lands on the ground in front, not jabbing up.",
+  "ask": [
+   "30. Mender from behind: reads as a swing down now? yes / no"
+  ]
+ },
+ {
+  "file": "v0.819-cult8r2-chanter-attack.gif",
+  "title": "DRAFT round 2: the chanter's censer, raised first, bigger",
+  "version": "v0.819",
   "answered": true,
   "passed": true,
   "reply": "Owner Dec 20 00:14: looks good.",
- "date": "2026-12-20",
- "tag": "draft",
- "lane": "animation",
- "note": "He lifts the censer up on its chain (11 new in-between pictures, no jump), then swings it down. Same total time. From behind it comes down in front of him.",
- "ask": [
-  "31. Does the raise read now, or still too quick (it is 0.27 s)? I can slow the wind-up if so."
- ]
-},
-{
- "file": "v0.819-cult8r2-ash-walk-1.gif",
- "title": "DRAFT: the ashcaller's fixes, bigger: walking (south to north-east, today | fixed)",
- "version": "v0.819",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "animation",
+  "note": "He lifts the censer up on its chain (11 new in-between pictures, no jump), then swings it down. Same total time. From behind it comes down in front of him.",
+  "ask": [
+   "31. Does the raise read now, or still too quick (it is 0.27 s)? I can slow the wind-up if so."
+  ]
+ },
+ {
+  "file": "v0.819-cult8r2-ash-walk-1.gif",
+  "title": "DRAFT: the ashcaller's fixes, bigger: walking (south to north-east, today | fixed)",
+  "version": "v0.819",
   "answered": true,
   "passed": true,
   "reply": "Owner Dec 20 00:14: looks good.",
- "date": "2026-12-20",
- "tag": "draft",
- "lane": "animation",
- "note": "Each row: today on the left, fixed on the right. Shorter arm, real steps under the hem."
-},
-{
- "file": "v0.819-cult8r2-ash-walk-2.gif",
- "title": "DRAFT: the ashcaller's fixes, bigger: walking (north to south-west, today | fixed)",
- "version": "v0.819",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "animation",
+  "note": "Each row: today on the left, fixed on the right. Shorter arm, real steps under the hem."
+ },
+ {
+  "file": "v0.819-cult8r2-ash-walk-2.gif",
+  "title": "DRAFT: the ashcaller's fixes, bigger: walking (north to south-west, today | fixed)",
+  "version": "v0.819",
   "answered": true,
   "passed": true,
   "reply": "Owner Dec 20 00:14: looks good.",
- "date": "2026-12-20",
- "tag": "draft",
- "lane": "animation",
- "note": "Same, the other four views.",
- "ask": [
-  "32. Ashcaller fixes (shorter arm, real steps): pass? yes / no"
- ]
-},
-{
- "file": "v0.819-cult8r2-ash-cast-1.gif",
- "title": "DRAFT: the ashcaller's fixes, bigger: casting (south to north-east, today | fixed)",
- "version": "v0.819",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "animation",
+  "note": "Same, the other four views.",
+  "ask": [
+   "32. Ashcaller fixes (shorter arm, real steps): pass? yes / no"
+  ]
+ },
+ {
+  "file": "v0.819-cult8r2-ash-cast-1.gif",
+  "title": "DRAFT: the ashcaller's fixes, bigger: casting (south to north-east, today | fixed)",
+  "version": "v0.819",
   "answered": true,
   "passed": true,
   "reply": "Owner Dec 20 00:14: looks good.",
- "date": "2026-12-20",
- "tag": "draft",
- "lane": "animation",
- "note": "Same cast, shorter arm."
-},
-{
- "file": "v0.819-cult8r2-ash-cast-2.gif",
- "title": "DRAFT: the ashcaller's fixes, bigger: casting (north to south-west, today | fixed)",
- "version": "v0.819",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "animation",
+  "note": "Same cast, shorter arm."
+ },
+ {
+  "file": "v0.819-cult8r2-ash-cast-2.gif",
+  "title": "DRAFT: the ashcaller's fixes, bigger: casting (north to south-west, today | fixed)",
+  "version": "v0.819",
   "answered": true,
   "passed": true,
   "reply": "Owner Dec 20 00:14: looks good.",
- "date": "2026-12-20",
- "tag": "draft",
- "lane": "animation",
- "note": "Same, the other four views."
-},
-{
- "file": "v0.819-cult8r2-ash-stand-1.gif",
- "title": "DRAFT: the ashcaller's fixes, bigger: standing (south to north-east, today | fixed)",
- "version": "v0.819",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "animation",
+  "note": "Same, the other four views."
+ },
+ {
+  "file": "v0.819-cult8r2-ash-stand-1.gif",
+  "title": "DRAFT: the ashcaller's fixes, bigger: standing (south to north-east, today | fixed)",
+  "version": "v0.819",
   "answered": true,
   "passed": true,
   "reply": "Owner Dec 20 00:14: looks good.",
- "date": "2026-12-20",
- "tag": "draft",
- "lane": "animation",
- "note": "His idle with the shorter arm."
-},
-{
- "file": "v0.819-cult8r2-ash-stand-2.gif",
- "title": "DRAFT: the ashcaller's fixes, bigger: standing (north to south-west, today | fixed)",
- "version": "v0.819",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "animation",
+  "note": "His idle with the shorter arm."
+ },
+ {
+  "file": "v0.819-cult8r2-ash-stand-2.gif",
+  "title": "DRAFT: the ashcaller's fixes, bigger: standing (north to south-west, today | fixed)",
+  "version": "v0.819",
   "answered": true,
   "passed": true,
   "reply": "Owner Dec 20 00:14: looks good.",
- "date": "2026-12-20",
- "tag": "draft",
- "lane": "animation",
- "note": "Same, the other four views."
-},
-{
- "file": "v0.822-cult8r3-mender-attack.gif",
- "title": "DRAFT round 3: the mender's flask from behind, no clipping",
- "version": "v0.822",
- "date": "2026-12-20",
- "tag": "draft",
- "lane": "animation",
- "note": "Facing north and north-west his arm now stays behind his body: it rises at the shoulder beside the hood (never over it), the flask tips forward and sinks out of sight, only the splash shows ahead of him. Every other view unchanged.",
- "answered": true,
- "passed": true,
- "reply": "Owner Dec 20 00:17: this looks a lot better.",
- "ask": [
-  "33. Mender from behind, no clipping now? yes / no"
- ]
-},
-{
- "file": "v0.824-cult8-chanter-mender.gif",
- "title": "IN GAME: the chanter and the mender in 8 directions",
- "version": "v0.824",
- "date": "2026-12-20",
- "tag": "live",
- "lane": "animation",
- "answered": true,
- "passed": true,
- "reply": "Owner Dec 20 01:14: all good (two cultists per clip was a bit messy to watch).",
- "note": "The real chapel at true light: the chanter rolls along with his censer swinging and lifts it before the swing; the mender shuffles with his flask."
-},
-{
- "file": "v0.824-cult8-summoner-deacon.gif",
- "title": "IN GAME: the summoner and the deacon in 8 directions",
- "version": "v0.824",
- "date": "2026-12-20",
- "tag": "live",
- "lane": "animation",
- "answered": true,
- "passed": true,
- "reply": "Owner Dec 20 01:14: all good (two cultists per clip was a bit messy to watch).",
- "note": "The summoner walks upright with his wisp; the deacon's heavy stride and short bonk."
-},
-{
- "file": "v0.824-cult8-tallow-ashcaller.gif",
- "title": "IN GAME: Brother Tallow and the ashcaller's real steps",
- "version": "v0.824",
- "date": "2026-12-20",
- "tag": "live",
- "lane": "animation",
- "answered": true,
- "passed": true,
- "reply": "Owner Dec 20 01:14: all good (two cultists per clip was a bit messy to watch).",
- "note": "Tallow glides with his wisp overhead and casts his Ember Bolt and wisp birth in every direction; the ashcaller with the shorter arm and real steps.",
- "ask": [
-  "34. The whole cult in the game: anything off when you see them in the chapel? (His Ember Brand still uses the old side picture; the chanter's censer can hang about 4 px into you at rest.)"
- ]
-},
-{
- "file": "v0.827-loot2a-board.gif",
- "title": "DRAFT: loot sacks, 3 shapes x 4 looks, big",
- "version": "v0.827",
- "date": "2026-12-20",
- "tag": "draft",
- "lane": "animation",
- "answered": true,
- "passed": true,
- "reply": "Owner Dec 20 01:14: sack A, a little smaller; glow as is; the light column goes.",
- "note": "Top row A sack, middle B pouch, bottom C bundle. Left to right: plain loot, a blue inside, a pink inside, an orb inside. The glow is a faint slow pulse, drawn as pictures. Not in the game.",
- "ask": [
-  "35. Which sack: A sack, B pouch or C bundle? I'd pick A (C reads weakest).",
-  "36. The glow: fainter, as is, or stronger? I'd keep it as is."
- ]
-},
-{
- "file": "v0.827-loot2a-sackxA.gif",
- "title": "DRAFT: sack A in the crossroads",
- "version": "v0.827",
- "date": "2026-12-20",
- "tag": "draft",
- "lane": "animation",
- "answered": true,
- "passed": true,
- "reply": "Owner Dec 20 01:14: sack A, a little smaller; glow as is; the light column goes.",
- "note": "Real game light (the crossroads is always dusk), next to a corpse and you for scale."
-},
-{
- "file": "v0.827-loot2a-sackxB.gif",
- "title": "DRAFT: pouch B in the crossroads",
- "version": "v0.827",
- "date": "2026-12-20",
- "tag": "draft",
- "lane": "animation",
- "answered": true,
- "passed": true,
- "reply": "Owner Dec 20 01:14: sack A, a little smaller; glow as is; the light column goes.",
- "note": "Same spot."
-},
-{
- "file": "v0.827-loot2a-sackxC.gif",
- "title": "DRAFT: bundle C in the crossroads",
- "version": "v0.827",
- "date": "2026-12-20",
- "tag": "draft",
- "lane": "animation",
- "answered": true,
- "passed": true,
- "reply": "Owner Dec 20 01:14: sack A, a little smaller; glow as is; the light column goes.",
- "note": "Same spot."
-},
-{
- "file": "v0.827-loot2a-sackgA.gif",
- "title": "DRAFT: sack A in the graveyard at night",
- "version": "v0.827",
- "date": "2026-12-20",
- "tag": "draft",
- "lane": "animation",
- "answered": true,
- "passed": true,
- "reply": "Owner Dec 20 01:14: sack A, a little smaller; glow as is; the light column goes.",
- "note": "The darkest place: can you still tell the colours apart?"
-},
-{
- "file": "v0.827-loot2a-sackgB.gif",
- "title": "DRAFT: pouch B in the graveyard at night",
- "version": "v0.827",
- "date": "2026-12-20",
- "tag": "draft",
- "lane": "animation",
- "answered": true,
- "passed": true,
- "reply": "Owner Dec 20 01:14: sack A, a little smaller; glow as is; the light column goes.",
- "note": "Same spot."
-},
-{
- "file": "v0.827-loot2a-sackgC.gif",
- "title": "DRAFT: bundle C in the graveyard at night",
- "version": "v0.827",
- "date": "2026-12-20",
- "tag": "draft",
- "lane": "animation",
- "answered": true,
- "passed": true,
- "reply": "Owner Dec 20 01:14: sack A, a little smaller; glow as is; the light column goes.",
- "note": "Same spot."
-},
-{
- "file": "v0.827-loot2a-sackwA.gif",
- "title": "DRAFT: sack A in Wolfwood",
- "version": "v0.827",
- "date": "2026-12-20",
- "tag": "draft",
- "lane": "animation",
- "answered": true,
- "passed": true,
- "reply": "Owner Dec 20 01:14: sack A, a little smaller; glow as is; the light column goes.",
- "note": "Among the pine needles.",
- "ask": [
-  "37. Once the sack glows, should the short column of light on a kill go? I'd say yes, the sack says it all."
- ]
-}
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "animation",
+  "note": "Same, the other four views."
+ },
+ {
+  "file": "v0.822-cult8r3-mender-attack.gif",
+  "title": "DRAFT round 3: the mender's flask from behind, no clipping",
+  "version": "v0.822",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "animation",
+  "note": "Facing north and north-west his arm now stays behind his body: it rises at the shoulder beside the hood (never over it), the flask tips forward and sinks out of sight, only the splash shows ahead of him. Every other view unchanged.",
+  "answered": true,
+  "passed": true,
+  "reply": "Owner Dec 20 00:17: this looks a lot better.",
+  "ask": [
+   "33. Mender from behind, no clipping now? yes / no"
+  ]
+ },
+ {
+  "file": "v0.824-cult8-chanter-mender.gif",
+  "title": "IN GAME: the chanter and the mender in 8 directions",
+  "version": "v0.824",
+  "date": "2026-12-20",
+  "tag": "live",
+  "lane": "animation",
+  "answered": true,
+  "passed": true,
+  "reply": "Owner Dec 20 01:14: all good (two cultists per clip was a bit messy to watch).",
+  "note": "The real chapel at true light: the chanter rolls along with his censer swinging and lifts it before the swing; the mender shuffles with his flask."
+ },
+ {
+  "file": "v0.824-cult8-summoner-deacon.gif",
+  "title": "IN GAME: the summoner and the deacon in 8 directions",
+  "version": "v0.824",
+  "date": "2026-12-20",
+  "tag": "live",
+  "lane": "animation",
+  "answered": true,
+  "passed": true,
+  "reply": "Owner Dec 20 01:14: all good (two cultists per clip was a bit messy to watch).",
+  "note": "The summoner walks upright with his wisp; the deacon's heavy stride and short bonk."
+ },
+ {
+  "file": "v0.824-cult8-tallow-ashcaller.gif",
+  "title": "IN GAME: Brother Tallow and the ashcaller's real steps",
+  "version": "v0.824",
+  "date": "2026-12-20",
+  "tag": "live",
+  "lane": "animation",
+  "answered": true,
+  "passed": true,
+  "reply": "Owner Dec 20 01:14: all good (two cultists per clip was a bit messy to watch).",
+  "note": "Tallow glides with his wisp overhead and casts his Ember Bolt and wisp birth in every direction; the ashcaller with the shorter arm and real steps.",
+  "ask": [
+   "34. The whole cult in the game: anything off when you see them in the chapel? (His Ember Brand still uses the old side picture; the chanter's censer can hang about 4 px into you at rest.)"
+  ]
+ },
+ {
+  "file": "v0.827-loot2a-board.gif",
+  "title": "DRAFT: loot sacks, 3 shapes x 4 looks, big",
+  "version": "v0.827",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "animation",
+  "answered": true,
+  "passed": true,
+  "reply": "Owner Dec 20 01:14: sack A, a little smaller; glow as is; the light column goes.",
+  "note": "Top row A sack, middle B pouch, bottom C bundle. Left to right: plain loot, a blue inside, a pink inside, an orb inside. The glow is a faint slow pulse, drawn as pictures. Not in the game.",
+  "ask": [
+   "35. Which sack: A sack, B pouch or C bundle? I'd pick A (C reads weakest).",
+   "36. The glow: fainter, as is, or stronger? I'd keep it as is."
+  ]
+ },
+ {
+  "file": "v0.827-loot2a-sackxA.gif",
+  "title": "DRAFT: sack A in the crossroads",
+  "version": "v0.827",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "animation",
+  "answered": true,
+  "passed": true,
+  "reply": "Owner Dec 20 01:14: sack A, a little smaller; glow as is; the light column goes.",
+  "note": "Real game light (the crossroads is always dusk), next to a corpse and you for scale."
+ },
+ {
+  "file": "v0.827-loot2a-sackxB.gif",
+  "title": "DRAFT: pouch B in the crossroads",
+  "version": "v0.827",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "animation",
+  "answered": true,
+  "passed": true,
+  "reply": "Owner Dec 20 01:14: sack A, a little smaller; glow as is; the light column goes.",
+  "note": "Same spot."
+ },
+ {
+  "file": "v0.827-loot2a-sackxC.gif",
+  "title": "DRAFT: bundle C in the crossroads",
+  "version": "v0.827",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "animation",
+  "answered": true,
+  "passed": true,
+  "reply": "Owner Dec 20 01:14: sack A, a little smaller; glow as is; the light column goes.",
+  "note": "Same spot."
+ },
+ {
+  "file": "v0.827-loot2a-sackgA.gif",
+  "title": "DRAFT: sack A in the graveyard at night",
+  "version": "v0.827",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "animation",
+  "answered": true,
+  "passed": true,
+  "reply": "Owner Dec 20 01:14: sack A, a little smaller; glow as is; the light column goes.",
+  "note": "The darkest place: can you still tell the colours apart?"
+ },
+ {
+  "file": "v0.827-loot2a-sackgB.gif",
+  "title": "DRAFT: pouch B in the graveyard at night",
+  "version": "v0.827",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "animation",
+  "answered": true,
+  "passed": true,
+  "reply": "Owner Dec 20 01:14: sack A, a little smaller; glow as is; the light column goes.",
+  "note": "Same spot."
+ },
+ {
+  "file": "v0.827-loot2a-sackgC.gif",
+  "title": "DRAFT: bundle C in the graveyard at night",
+  "version": "v0.827",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "animation",
+  "answered": true,
+  "passed": true,
+  "reply": "Owner Dec 20 01:14: sack A, a little smaller; glow as is; the light column goes.",
+  "note": "Same spot."
+ },
+ {
+  "file": "v0.827-loot2a-sackwA.gif",
+  "title": "DRAFT: sack A in Wolfwood",
+  "version": "v0.827",
+  "date": "2026-12-20",
+  "tag": "draft",
+  "lane": "animation",
+  "answered": true,
+  "passed": true,
+  "reply": "Owner Dec 20 01:14: sack A, a little smaller; glow as is; the light column goes.",
+  "note": "Among the pine needles.",
+  "ask": [
+   "37. Once the sack glows, should the short column of light on a kill go? I'd say yes, the sack says it all."
+  ]
+ },
+ {
+  "version": "v0.831",
+  "date": "2026-12-20",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "v0.831-stroll-crypt.mp4",
+  "title": "A stroll: the crypt",
+  "note": "A silent minute in the crypt, played behind its songs on the Sound showcase."
+ },
+ {
+  "version": "v0.831",
+  "date": "2026-12-20",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "mus12-inst-crypt-bonemar.mp3",
+  "title": "DRAFT: crypt instrument, bone marimba",
+  "note": "MUS12, the crypt band alone"
+ },
+ {
+  "version": "v0.831",
+  "date": "2026-12-20",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "mus12-inst-crypt-tombdrum.mp3",
+  "title": "DRAFT: crypt instrument, tomb drum",
+  "note": "MUS12, the crypt band alone"
+ },
+ {
+  "version": "v0.831",
+  "date": "2026-12-20",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "mus12-inst-crypt-gutbass.mp3",
+  "title": "DRAFT: crypt instrument, gut bass",
+  "note": "MUS12, the crypt band alone"
+ },
+ {
+  "version": "v0.831",
+  "date": "2026-12-20",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "mus12-inst-crypt-hollowpipe.mp3",
+  "title": "DRAFT: crypt instrument, hollow pipes",
+  "note": "MUS12, the crypt band alone"
+ },
+ {
+  "version": "v0.831",
+  "date": "2026-12-20",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "mus12-crypt-ca.mp3",
+  "title": "DRAFT: crypt sample A Bone hall",
+  "note": "MUS12, 1-minute sample"
+ },
+ {
+  "version": "v0.831",
+  "date": "2026-12-20",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "mus12-crypt-cb.mp3",
+  "title": "DRAFT: crypt sample B Ossuary march",
+  "note": "MUS12, 1-minute sample"
+ },
+ {
+  "version": "v0.831",
+  "date": "2026-12-20",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "mus12-crypt-cc.mp3",
+  "title": "DRAFT: crypt sample C Wingbeat",
+  "note": "MUS12, 1-minute sample"
+ }
 ]

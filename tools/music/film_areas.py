@@ -4,7 +4,7 @@ The player wanders on the game's own tap-to-walk between spots the tool picks; m
 import base64, os, shutil, subprocess, sys
 from playwright.sync_api import sync_playwright
 from film_town import ROOT, BW, BH
-AREAS = {'town': 'town', 'crossroads': 'cross', 'tunnel': 'tunnel', 'graveyard': 'gy', 'wolfwood': 'wolf', 'chapel': 'chapel', 'dungeon': 'd1'}; SECS = 60
+AREAS = {'town': 'town', 'crossroads': 'cross', 'tunnel': 'tunnel', 'graveyard': 'gy', 'wolfwood': 'wolf', 'chapel': 'chapel', 'dungeon': 'd1', 'crypt': 'crypt'}; SECS = 60
 SETUP = '''z=>{AGGRO.zone[z]=0;simState.busy=true;const A=curArea(),P=__game.player;areaCritters(A);P.x=P.x;const R=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(77);
  window.__W={x:P.x,y:P.y-8,P,t:0,wait:.8,seen:[[P.x,P.y]],R,n:0,miss:0};return [z,A.w,A.h,Math.round(P.x),Math.round(P.y)]}'''
 JS = '''async n=>{const W=window.__W,P=W.P,A=curArea(),out=[],cv=document.querySelector('canvas'),c=document.createElement('canvas'),bw=%d,bh=%d;
