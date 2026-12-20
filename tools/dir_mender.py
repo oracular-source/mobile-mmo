@@ -212,9 +212,12 @@ def attack(v):
 # over his hump on a bent elbow (arm in front, beside the hump), then swings over and DOWN in front of him, away from the camera: the arm
 # foreshortens forward, hand and flask drop out of sight behind the hump, and the green slop lands on the ground ahead of him (above his
 # head on screen), splashing there. The empty hand then comes back down beside him. Shoulder per view = REST[v][0].
-AWAY = {'n':  dict(wind=[(5, 11), (7, 8), (7, 5)],  smear=[(5, 11), (5, 9), (4, 8)], hit=[(5, 11), (5, 9), (4, 10)], rec=[(5, 11), (8, 13), (9, 15)]),
+# Round 3 (owner, Dec 20 00:03: "the arm ... is clipping through on northwest. And north it's clipping through the hood"): on n and nw his
+# right arm is on the far side, so it is drawn BEHIND his body and rises at the shoulder BESIDE the hood, outside its outline (wind), then
+# tips forward so the flask sinks behind the hood's shoulder (smear) and is gone (hit). ne keeps the round-2 arm (in front, not reported).
+AWAY = {'n':  dict(wind=[(6, 11), (8, 8), (9, 5)],  smear=[(6, 11), (7, 8), (6, 6)], hit=[(5, 11), (5, 9), (4, 10)], rec=[(5, 11), (8, 13), (9, 15)]),
         'ne': dict(wind=[(5, 11), (7, 8), (8, 5)],  smear=[(5, 11), (6, 9), (5, 8)], hit=[(5, 11), (6, 9), (5, 10)], rec=[(5, 11), (8, 13), (10, 15)]),
-        'nw': dict(wind=[(4, 11), (6, 8), (6, 5)],  smear=[(4, 11), (4, 9), (3, 8)], hit=[(4, 11), (4, 9), (3, 10)], rec=[(4, 11), (7, 13), (8, 15)])}
+        'nw': dict(wind=[(6, 11), (8, 8), (9, 5)],  smear=[(6, 11), (8, 8), (7, 6)], hit=[(4, 11), (4, 9), (3, 10)], rec=[(4, 11), (7, 13), (8, 15)])}
 for v, q in AWAY.items():
     for k, (sh, el, hd) in q.items(): assert math.dist(sh, el) <= UPPER and math.dist(el, hd) <= FORE, (v, k, 'the arm is longer than his front arm')
 
@@ -222,11 +225,13 @@ for v, q in AWAY.items():
 def away(v):
     """[wind, smear, hit, rec] facing away: up over the hump, over and down out of sight ahead of him, the slop splashing on the ground ahead."""
     q = AWAY[v]; dx = V[v][0]
-    wa, wp = limb(q['wind'], -1); sa, sp = limb(q['smear']); ha, hp = limb(q['hit']); ra, rp = limb(q['rec'])
+    wa, wp = limb(q['wind'], 0 if v in FAR else -1); sa, sp = limb(q['smear']); ha, hp = limb(q['hit']); ra, rp = limb(q['rec'])
     w = mid(wp); to = (dx * 3 - 1, T - 3); top = ((w[0] + to[0]) / 2 + 1, T - 9)          # the slop's path bows up over the hump
     drops = {(to[0] + (x if dx >= 0 else -x), to[1] + y // 2): 'jJj'[j % 3] for j, (x, y) in enumerate(BURST) if to[1] + y // 2 <= T + 1}
     drops.update({(to[0] + x, to[1] + 1): 'j' if abs(x) > 1 else 'J' for x in range(-2, 4)})                              # the slop puddle it lands as
-    return {'wind': over(body(v, lean=1), wa, held(wp, 2), sparks(*w, [(0, -5), (-2, -4), (2, -6)], 'jJj')),          # up over the hump, leaning onto it
+    up = sparks(*w, [(0, -5), (-2, -4), (2, -6)], 'jJj')
+    wind = over(held(wp, 2), wa, body(v, lean=int(v != 'nw')), up) if v in FAR else over(body(v, lean=1), wa, held(wp, 2), up)   # far arm: behind him, beside the hood
+    return {'wind': wind,
             'smear': over(streak(w, top, to, 3, 'J', 'j'), held(sp, 4), sa, body(v, 1, -1)),                           # over and down behind the hump
             'hit': over(drops, held(hp, 4), ha, body(v, 1)),                                                            # gone ahead of him, the splash
             'rec': lay(v, body(v), ra, held(rp, 6), sparks(to[0], to[1] + 1, [(-2, 0), (2, 0), (0, 1)], 'jJj'))}
