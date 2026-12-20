@@ -72,8 +72,11 @@ PY
 # main's, take main's + 0.001 for every ?v= tag and the start-screen text in index.html.
 # Docs (incl. status.md) are left alone: only index.html holds the real version.
 game_version() { git show "$1:index.html" 2>/dev/null | grep -o 'css/game\.css?v=[0-9.]*' | head -1 | sed 's/.*?v=//'; }
+# Godot project (GODOT1, Dec 20): godot/ isn't the web game, so like docs it needs no web
+# version bump and no browser checks.
+game_changed() { git diff --name-only "$1" "$2" | grep -v '\.md$' | grep -qv '^godot/'; }
 fix_version() {
-  git diff --name-only origin/main HEAD | grep -qv '\.md$' || return 0   # docs-only: no version
+  game_changed origin/main HEAD || return 0   # docs or Godot only: no version
   local mine live new
   mine=$(game_version HEAD); live=$(game_version origin/main)
   if [ -z "$mine" ] || [ -z "$live" ]; then
@@ -99,12 +102,12 @@ fix_version
 # Docs-only fast path (owner, Nov 29): notes can't break the game, so a push that only
 # changes .md files skips the browser checks (the merge-line check above still runs) and
 # retries straight away if another chat lands first, instead of losing the race for minutes.
-if ! git diff --name-only origin/main HEAD | grep -qv '\.md$'; then
+if ! game_changed origin/main HEAD; then
   for try in 1 2 3 4 5 6; do
     git -c push.negotiate=true push -q origin HEAD:main 2>&1 | grep -v negotiat
     git fetch -q --depth=50 origin main
     if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
-      echo "PUSHED (docs only, no game checks needed): $(git log --oneline -1)"; exit 0
+      echo "PUSHED (docs or Godot only, no web game checks needed): $(git log --oneline -1)"; exit 0
     fi
     rebase_on_main || { echo "$CLASH"; exit 1; }
     check_markers
@@ -133,7 +136,7 @@ for try in 1 2 3 4 5 6; do
   check_markers
   check_readded
   fix_version   # the commits that just landed may have taken our number too
-  if git diff --name-only "$checked" origin/main | grep -qv '\.md$'; then
+  if game_changed "$checked" origin/main; then
     if ! python3 tools/check.py --quick $CHROME >/tmp/check.txt 2>&1; then
       echo "STOP: quick checks failed after the rebase:"; tail -15 /tmp/check.txt; exit 1
     fi

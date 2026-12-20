@@ -1,0 +1,3 @@
+# Godot's own cache: rebuilt on every PC, never shared.
+.godot/
+/export/

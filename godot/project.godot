@@ -1,0 +1,28 @@
+; Godot project for Oren's Eye (GODOT1 pilot). Open this file from Godot's Project Manager.
+
+config_version=5
+
+[application]
+
+config/name="Oren's Eye (Godot pilot)"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.8")
+boot_splash/bg_color=Color(0.0196, 0.0196, 0.0275, 1)
+
+[display]
+
+; Landscape phone screen; stretch keeps the pixel art crisp at any size.
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+
+[rendering]
+
+; Compatibility renderer: the one that runs in phone browsers and on older phones too.
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+; Pixel art: nearest-pixel, never blurred.
+textures/canvas_textures/default_texture_filter=0
+environment/defaults/default_clear_color=Color(0.0196, 0.0196, 0.0275, 1)
