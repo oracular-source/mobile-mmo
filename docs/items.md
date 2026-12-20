@@ -25,6 +25,15 @@
 - **Boar boss (13): Wallowed Boots** (feet, any class): **when a monster's wind-up attack misses you, your next hit lands a little harder** (owner's pick; the first idea, a short run-speed burst, was too strong: it's a kiting and escape tool). Colours mud brown and tusk ivory. Boots never show on the character, so no art (owner).
 - **Weeping Bride (8): a legs pink** (by gear group, like the chest pieces). Legs colour the trousers and boots, so it needs a colour look per group. Trick and name: Desk drafts 3 for his pick.
 - **Brother Tallow (14): an off-hand pink** (one per class, like the weapons; off-hands show in the hand). The most art of the three. Trick, name and colours: Desk drafts 3 for his pick.
+- **Weeping Bride's legs, 3 drafts (Desk, Dec 20; his pick):** colours **mourning black and dusty rose** (proposed). By gear group, one trick for all.
+  - **A. Mourning Leggings: monsters that join a fight already under way (called friends, risen corpses, a pack running in) hit you a little softer.** Fits her own move (two corpses rise at half health) and Gnawbone's rats, the Pale Rat's friends, Greyfang's pack; later zones full of adds make it a real pick. **Desk's pick.**
+  - **B. Widow's Legwraps: below half health you take a little less damage.** Simple, every class feels it, leans on her "at half health" moment.
+  - **C. Gravecloth Leggings: undead hit you a little softer.** Situational like the Cowl's water; strong in the graveyard, crypt and Dungeon 1.
+  - (Not drafted: "monsters give up the chase sooner": the design has no leashing on purpose.)
+- **Brother Tallow's off-hand, 3 drafts (Desk, Dec 20; his pick):** colours **candle-wax yellow and wick black** (proposed). Zone 1 looks are colour and trim only, so it's each class's existing off-hand look recoloured, not 14 new drawings. One trick for all.
+  - **A. Tallow's Vigil: monsters notice you from a little closer.** Easier, cleaner pulls at any camp, the EverQuest heart of the game; every class uses it. **Desk's pick.**
+  - **B. Wick and Ash: you take a little less damage from fire and burning.** The cult and Brother Iris burn; later fire zones make it a pick.
+  - **C. Candle of Rest: you get health and mana back a little faster out of a fight.** Shorter waits between pulls; watch it against the mana pass (the Wizard and Druid run dry), keep it tiny.
 - Dropped ideas for the boar: Tusk Ring (stunned monsters take more damage) and Bristleback Vest (prick back when hit up close); kept as ideas for later.
 
 ## Ideas parked for later
