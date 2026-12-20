@@ -42,6 +42,7 @@ HIGH = 12 # the glass doubling the tune: 12 an octave up, -12 an octave down
 BD2 = 'A4:1 D5:1 F5:1 | E5:3 | C#5:1 E5:1 F5:1 | r:3' # breakdown 2: the music box whispers the opening
 BEATS = 3 # beats in a bar: 3 = the waltz (graveyard, crossroads, town, tunnel); 4 from Wolfwood on (owner, Dec 19 22:28: "getting sick of the waltz")
 GROOVE = 'waltz' # with BEATS 4: 'walk' (low note on 1 and 3, chords on 2 and 4), 'drive' (steady eighth-note bass), 'half' (half-time: low on 1, chord and knock on 3)
+GTCH = None # chords under tune A in the full-band parts (9, 14); None = A2 as before. Wolfwood: A (owner, Dec 19 22:55: the chords from 2:33 "sound off": its A2 is a different walk)
 SKIP = set() # sections left out: '9b', 'solo2', '14a' (shorter songs, a different shape per area) # the low pulse: home note, and the note under the quiet parts (Hz) # who sings the middle tune, and how far down
 # the solo: running eighths over the A chords, each bar outlining its chord
 # owner, Dec 19 00:37: the running-eighths solo was "too much too quickly"; now mostly one note a beat, a few pairs
@@ -164,7 +165,8 @@ def make(name, game=False):
     lead(t + 4 * bar, BD2, P['lead'], .38, .2, orn=False); fill(t + 7 * bar); t += 8 * bar
     SEC.append(('9', t, 'Full band'))
     # 9. Full band, tune A: music box with the glass an octave up softly, running notes, the knock on 1 and 3
-    lead(t, GT, P['lead'], .6, -.1); lead(t, GT, P['home'], .22, .2, HIGH, orn=False); oompah(t, A2, .4, .15, .26); arp(t, A2, P['arp'], .2, .45); pad(t, A2, .035)
+    GA = GTCH if GTCH is not None else A2
+    lead(t, GT, P['lead'], .6, -.1); lead(t, GT, P['home'], .22, .2, HIGH, orn=False); oompah(t, GA, .4, .15, .26); arp(t, GA, P['arp'], .2, .45); pad(t, GA, .035)
     t += 8 * bar
     if '9b' not in SKIP: SEC.append(('9b', t, 'Second tune, full band'))
     if '9b' not in SKIP: lead(t, GT2, P['lead'], .58, .1); third(t, GT2, P['third'], .22, -.25, A2); oompah(t, A2, .4, .15, .26); arp(t, A2, P['arp2'], .16, -.45); fill(t + 7 * bar); t += 8 * bar
@@ -202,8 +204,8 @@ def make(name, game=False):
     if '13b' not in SKIP: lead(t, GC, MID, .62, .1, MIDS, orn=False); third(t, GC, P['lead'], .2, -.2, C); oompah(t, C, .4, .15, .26); arp(t, C, P['arp2'], .14, -.45, 24); pad(t, C, .035); fill(t + 7 * bar); t += 8 * bar
     SEC.append(('14', t, 'Home'))
     # 14. Home, the fullest part: tune A on the music box, glass an octave up, everything in, then the second tune once more
-    lead(t, GT, P['lead'], .62, -.1); lead(t, GT, P['home'], .3, .2, HIGH, orn=False); third(t, GT, P['third'], .18, -.25, A2)
-    oompah(t, A2, .4, .15, .26); arp(t, A2, P['arp'], .2, .45); pad(t, A2, .035); t += 8 * bar
+    lead(t, GT, P['lead'], .62, -.1); lead(t, GT, P['home'], .3, .2, HIGH, orn=False); third(t, GT, P['third'], .18, -.25, GA)
+    oompah(t, GA, .4, .15, .26); arp(t, GA, P['arp'], .2, .45); pad(t, GA, .035); t += 8 * bar
     if '14c' not in SKIP: lead(t, GT2, P['lead'], .6, .1); oompah(t, A2, .38, .14, .24); arp(t, A2, P['arp2'], .17, -.45); fill(t + 7 * bar); t += 8 * bar
     if '14a' not in SKIP:
         SEC.append(('14a', t, 'Livelier: a knock on every beat'))

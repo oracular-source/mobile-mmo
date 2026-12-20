@@ -32,6 +32,7 @@ S = dict( # The hollow (cross3.py take wc), full length
     ORN=False, ARPUP=12, HIGH=-12, # plain and low, like the other areas
     SKIP={'9b', 'solo2', '14a', '12b', '13b', '3', '6b', '7b', '11b', '13', '14c', '14b'},
 )
+S['GTCH'] = S['A'] # tune A over its own chords in the full-band parts (owner, Dec 19 22:55: 2:33 "sounds off")
 for k, v in S.items(): setattr(full, k, v)
 full.bar = full.BEATS * full.spb
 
