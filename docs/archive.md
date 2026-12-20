@@ -619,6 +619,7 @@ Done in v0.21 (Paladin starter, Enchanter/Shaman early kills), the class picker 
 
 
 ## Changelog moved from the board (Nov 30, Code chat)
+- **v0.745** **The Prior's stray water box gone** (Art 1, PB8, his note).
 - **v0.285** **Skeleton King touch-ups** (Art 1 chat, owner Nov 30): K2 the held-up head 3 px lower with a shorter arm; K3 at his death the living bats still fly back into him, then he falls headless and his head drops beside the bones (no head back on). Looks only, sim unchanged.
 - **v0.286** **Loot sounds** (Sound chat, 1 helper agent): soft coins on every kill, a coin pile for chests and selling, the best drop's own ping by type (weapon, armour, off hand, jewellery, key, orb, dust), a rising chime for blue and a grander one for pink; sim unchanged.
 - **v0.284** **Horse front/back touch-ups** (Art 2 chat, owner's bedtime notes): riders' legs short and connected in both views (`rideLegs`, by your own leg length), horse's back legs facing you no longer look clipped, Monk and Shaman backs cleaned up. Sim unchanged.

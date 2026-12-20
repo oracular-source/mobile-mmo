@@ -233,6 +233,7 @@ Older entries are in `docs/archive.md` (Desk trim, Dec 14).
 
 ## Changelog
 Last 15 entries, newest first; older ones are in `docs/archive.md`.
+- **v0.832** **Monsters above your level: spells, DoTs and pets 10% less per level, melee whole (his pick D); training dummy in the sim (DUMMY1, sits when dry); passives checked: 0-10% faster kills** (Code, BAL2 step 7).
 - **v0.824** **The chapel cult in 8 directions in the game: chanter, mender, summoner, deacon, Brother Tallow; the ashcaller's real steps** (Art 1, CULT8, 11 helpers over 4 rounds).
 - **v0.808** **The bell see-through only round you; candlesticks by the altar and the sanctum's moths gone** (Art 1, his notes).
 - **v0.805** **Brother Iris centred on his altar; the fallen bell fades when you're behind it** (Art 1, his notes).
@@ -248,4 +249,3 @@ Last 15 entries, newest first; older ones are in `docs/archive.md`.
 - **v0.768** **Malrec keeps two orbs; faster sweeps from half health** (Art 1, MALREC7, his note).
 - **v0.766** **The Bellringer's maul scepter-length; his smash lands on you** (Art 1, PB8, his notes).
 - **v0.764** **Brother Malrec the puppet in the game; the Bellringer in 8 directions (v0.759)** (Art 1, MALREC7, PB8, 1 helper).
-- **v0.745** **The Prior's stray water box gone** (Art 1, PB8, his note).
