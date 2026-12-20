@@ -817,6 +817,12 @@ function pickByWeight(list,r){for(const [k,w] of list){if(r<w)return k;r-=w}retu
 // of sizes, crowns of lit clumps. Live in the crossroads (his OK, Dec 19); other areas join TREES2_AREAS one at a time.
 const TREES2_ON=typeof TREES2!=='undefined'&&!(typeof location!=='undefined'&&/[?&]trees2=0/.test(location.search)); // live (owner, Dec 19 22:26: "these look fantastic"); ?trees2=0 shows the old trees
 const TREES2_AREAS={crossroads:1};
+// Drafts (Dec 19 22:33, owner: Wolfwood next, leaning into pines; the graveyard's old dead oaks): only with ?trees2d.
+const TREES2_DRAFT=typeof location!=='undefined'&&/[?&]trees2d\b(?!=0)/.test(location.search),TREES2_DRAFTS={wolfwood:1,graveyard:1};
+const t2On=A=>TREES2_ON&&(!!TREES2_AREAS[A.id]||TREES2_DRAFT&&!!TREES2_DRAFTS[A.id]);
+// Wolfwood with the new trees: a pine wood first (owner: "lean more towards the pine trees ... that woodsy feel"):
+// Scots pines and firs in stands, spruces darker between, more old giants, the leafy trees only at the far south edge.
+const WOOD2_MIX=[['pine',0.42],['fir',0.34],['spruce',0.24]];
 let T2_NOW=false; // set by pickTree for the area being built, read by treeImg
 function tree2Img(kind,size,shade,v){
   const key=kind+'|'+size+'|'+v,D=TREES2.pics[key];if(!D)return null;
@@ -826,16 +832,24 @@ function tree2Img(kind,size,shade,v){
   D.rows.forEach((r,y)=>{let x=0;r.replace(/(\d*)(.)/g,(m,n,ch)=>{const k=n?+n:1;if(ch!=='.'){g.fillStyle=pal[ch];g.fillRect(x,y,k,1)}x+=k;return ''})});
   return TREE_IMGS[ck]={c:c,ox:D.ox,oy:D.oy,box:[0,0,D.w-1,D.h-1],sh:D.sh,shx:0}}
 function pickTree(A,n,tx,ty){
-  T2_NOW=TREES2_ON&&!!TREES2_AREAS[A.id];
+  T2_NOW=t2On(A);
   // Stands: neighbouring trees mostly share a kind (cells about 5 tiles across, edges wobbled), with one tree in four mixed in.
   const cx=Math.floor((tx+ah(ty,0,71)*3)/5),cy=Math.floor((ty+ah(tx,0,72)*3)/5),stand=ah(tx,ty,73)<0.75?ah(cx,cy,70):ah(tx,ty,74);
   const sz=ah(tx,ty,31),size=sz<0.14?0:sz>0.88?2:1,hr=ah(tx,ty,32),shade=hr<0.58?0:hr<0.77?1:hr<0.9?2:3,v=Math.floor(ah(tx,ty,33)*4);
   const toWood=A.id==='crossroads'&&ty<10; // ED1: the crossroads' north edge grows Wolfwood's own trees, so the wood is the same on both sides
+  const t2cap=sz=>{if(!T2_NOW||A.tint!=='wood')return sz;for(let k=1;k<=2;k++){const r=A.rows[ty-k];if(r&&AREA_TILES[r[tx]]&&AREA_TILES[r[tx]].walk&&/path|road|bridge/.test(AREA_TILES[r[tx]].name))return Math.min(sz,k===1?0:1)}return sz};
+  if(n==='tree'&&A.tint==='wood'&&T2_NOW){ // TREE1 Wolfwood: most leafy spots grow pines and firs too, thinning to leafy only at the far south edge
+    const south=Math.max(0,(ty-34)/12);if(ah(tx,ty,78)>0.3+Math.min(1,south)*0.55){const ws=ah(tx,ty,77);return treeImg('fir',pickByWeight(WOOD2_MIX,stand),t2cap(ws<0.15?0:ws>0.68?2:1),shade,v)}}
   if(n==='tree')return treeImg('live',pickByWeight(TREE_MIX[toWood&&ty<4?'wood':A.tint]||TREE_MIX_DEF,stand),size,shade,v);
   if(n==='fir'){
     // Wolfwood forest pass (v0.90, owner: "the trees are all the same"; the Sunken Graveyard's mix is the model):
     // firs, narrow spruces and tall pines grow in stands, now and then a dead fir, and toward the lighter south end
     // more and more leafy oaks and birches mix in. Other areas keep the plain fir until the owner says otherwise.
+    if(A.tint==='wood'&&T2_NOW){
+      const south=(ty-34)/12;if(south>0&&ah(tx,ty,75)<Math.min(1,south)*0.3)return treeImg('live',pickByWeight(TREE_MIX.wood,stand),size,shade,v);
+      if(ah(tx,ty,76)<0.05)return treeImg('fir','deadfir',size,0,v);
+      const ws=ah(tx,ty,77),wsize=ws<0.15?0:ws>0.68?2:1; // more old giants: a tall wood
+      return treeImg('fir',pickByWeight(WOOD2_MIX,stand),t2cap(wsize),shade,v)}
     if(A.tint==='wood'){
       const south=(ty-28)/18;if(south>0&&ah(tx,ty,75)<Math.min(1,south)*0.45)return treeImg('live',pickByWeight(TREE_MIX.wood,stand),size,shade,v);
       if(ah(tx,ty,76)<0.04)return treeImg('fir','deadfir',size,0,v);
@@ -843,7 +857,9 @@ function pickTree(A,n,tx,ty){
       return treeImg('fir',pickByWeight(CONIFER_MIX,stand),wsize,shade,v)}
     return treeImg('fir',toWood?pickByWeight(CONIFER_MIX,stand):'fir',size,shade,v)}
   // Dead: mostly crooked, some leaning or forked, a few snapped-off snags and stumps.
-  const d=ah(tx,ty,34);return treeImg('dead',d<0.38?'crooked':d<0.6?'lean':d<0.78?'forked':d<0.92?'snag':'stump',size,0,v);
+  const d=ah(tx,ty,34);
+  if(T2_NOW&&A.id==='graveyard'&&typeof TREES2!=='undefined'&&TREES2.pics['deadoak|1|0']){const k=d<0.78?'deadoak':d<0.92?'deadsnag':'deadstump',im=tree2Img(k,size,0,v);if(im)return im} // TREE1: the old dead oaks
+  return treeImg('dead',d<0.38?'crooked':d<0.6?'lean':d<0.78?'forked':d<0.92?'snag':'stump',size,0,v);
 }
 // Grow a picture's drawn box [x0,y0,x1,y1] by a filled rect, clipped to the w x h canvas (whole pixels it touches).
 function boxGrow(b,x,y,w,h,W,H){if(w<=0||h<=0)return;const a=Math.max(0,Math.floor(x)),c=Math.min(W-1,Math.ceil(x+w)-1),d=Math.max(0,Math.floor(y)),e=Math.min(H-1,Math.ceil(y+h)-1);
@@ -3224,13 +3240,15 @@ function ground2Skip(A,x,y){const g=A.g2reg;if(!g)return false;const r=g[y*A.g2W
    Stable: the painter's own hash and noise only (ah/noiseGrid), never rng() or rnd(). Baked once into the ground picture. */
 const NEEDLES2=GROUND2&&!(typeof location!=='undefined'&&/[?&]needles2=0\b/.test(location.search)); // live in Wolfwood since GRD2 (owner, Dec 19 16:28: "go live now"); ?needles2=0 = the old floor
 const n2On=A=>NEEDLES2&&A.id==='wolfwood';
+// TREE1 (owner, Dec 19 16:27): with the new trees the dark carpet under the pines (it read as shadow) becomes rusty needle clumps you can see.
+const n2Rust=A=>typeof t2On==='function'&&A.id==='wolfwood'&&t2On(A);
 // Four tones per look, standing in for the four needle (AP.needles) or moss (AP.mossG) tones, so the soft 8 x 8 patches show through.
 const N2P={litter:['#211e17','#231f17','#252118','#201d16'],rust:['#3a3020','#3d3221','#403422','#382f1f'],damp:['#262a1e','#282c1f','#2a2e20','#26291d'],
-  cush:['#2a3b21','#2c3e22','#2f4024','#29391f'],worn:['#342f24','#363025','#383226','#342e23'],bare:['#3e3529','#40362a','#42382b','#3e3428'],
+  cush:['#2a3b21','#2c3e22','#2f4024','#29391f'],rustbed:['#33291c','#362b1d','#392e1f','#30271b'],worn:['#342f24','#363025','#383226','#342e23'],bare:['#3e3529','#40362a','#42382b','#3e3428'],
   bleed:['#32302a','#34322b','#36342c','#31302a'],
   mossUp:['#2f4025','#314326','#344628','#2e3e24'],mossHol:['#202b1b','#212c1c','#232e1d','#1f2a1a'],mossLit:['#262a1d','#28291c','#2a2b1d','#25281b']};
 function needles2Px(A,types,at,d32,W,H){
-  if(!n2On(A))return;const ni=types.indexOf('needles'),fi=types.indexOf('fern'),mi=types.indexOf('moss'),bi=types.indexOf('blight');if(ni<0&&mi<0)return;
+  if(!n2On(A))return;A.n2rustPre=n2Rust(A);const ni=types.indexOf('needles'),fi=types.indexOf('fern'),mi=types.indexOf('moss'),bi=types.indexOf('blight');if(ni<0&&mi<0)return;
   const pack=h=>(255<<24)|(parseInt(h.slice(5,7),16)<<16)|(parseInt(h.slice(3,5),16)<<8)|parseInt(h.slice(1,3),16);
   const tone=new Map();AP.needles.forEach((c,k)=>tone.set(pack(c),k));AP.mossG.forEach((c,k)=>tone.set(pack(c),k));
   const PK={};for(const k in N2P)PK[k]=N2P[k].map(pack);
@@ -3239,10 +3257,10 @@ function needles2Px(A,types,at,d32,W,H){
   for(let i=0;i<N;i++){const t=at[i];if(pathT.has(t))isP[i]=1;if(wetT.has(t))isW[i]=1;if(t===mi)isM[i]=1;if(t===bi)isB[i]=1}
   // where the fir trunks stand: the litter is thickest right round them (the canopy drips its needles there). Firs only
   // (owner, Dec 19 16:11): leafy trees, bushes and dead trees drop no needles.
-  for(let ty=0;ty<A.h;ty++)for(let tx=0;tx<A.w;tx++){const n=AREA_TILES[A.rows[ty][tx]].name;if(n==='fir')for(let oy=6;oy<14;oy++)for(let ox=5;ox<11;ox++)isT[(ty*T+oy)*W+tx*T+ox]=1}
+  for(let ty=0;ty<A.h;ty++)for(let tx=0;tx<A.w;tx++){const n=AREA_TILES[A.rows[ty][tx]].name;if(n==='fir'||A.n2rustPre&&n==='tree')for(let oy=6;oy<14;oy++)for(let ox=5;ox<11;ox++)isT[(ty*T+oy)*W+tx*T+ox]=1}
   const dP=g2Dist(isP,W,H,20),dW=g2Dist(isW,W,H,40),dT=g2Dist(isT,W,H,24),dM=g2Dist(isM,W,H,16),dB=g2Dist(isB,W,H,10);
   const GH=Math.ceil(H*1.6)+64,big=noiseGrid(W+64,GH,70,901),big2=noiseGrid(W+64,GH,38,902),mid=noiseGrid(W+64,GH,22,903),sml=noiseGrid(W+64,GH,11,904),jit=noiseGrid(W+64,GH,3,905),drift=noiseGrid(W+64,GH,30,906);
-  const reg=new Uint8Array(N);A.n2reg=reg;A.n2W=W; // 1 litter, 2 rust drift, 3 moss cushion, 4 plain, 5 worn, 6 bare, 7 blight bleed, 8 damp; 9-11 moss tiles (cushion, hollow, plain); 12 needles over moss
+  const reg=new Uint8Array(N);A.n2reg=reg;A.n2W=W;A.n2rust=n2Rust(A); // 1 litter, 2 rust drift, 3 moss cushion, 4 plain, 5 worn, 6 bare, 7 blight bleed, 8 damp; 9-11 moss tiles (cushion, hollow, plain); 12 needles over moss
   for(let y=0;y<H;y++){const yy=y*1.6;for(let x=0;x<W;x++){const i=y*W+x,t=at[i];const nd=t===ni||t===fi,ms=t===mi;if(!nd&&!ms)continue;
     const j=(jit(x,y)-0.5)*0.16,k=tone.has(d32[i])?tone.get(d32[i]):(x>>3^y>>3)&3;
     const m=big(x,yy)*0.6+big2(x,yy)*0.4-0.5+Math.max(0,1-dW[i]/40)*0.45+(nd?Math.max(0,1-dM[i]/16)*0.22:0);
@@ -3263,7 +3281,7 @@ function needles2Px(A,types,at,d32,W,H){
       else if(mid(x+5,yy)+j>0.8&&m<0.05&&dP[i]<14)r=6;           // the odd trodden scuff near a way
       else r=4}
     reg[i]=r;if(r===4||r===11)continue;
-    d32[i]=PK[['','litter','rust','cush','','worn','bare','bleed','damp','mossUp','mossHol','','litter'][r]][k]}}}
+    d32[i]=PK[[ '',A.n2rust?'rustbed':'litter','rust','cush','','worn','bare','bleed','damp','mossUp','mossHol','',A.n2rust?'rustbed':'litter'][r]][k]}}}
 // The small things, in clusters with plain floor between: short needle strokes (lit above, dark below), pine-cone groups
 // under the firs, a few twigs, moss stars on the cushions, pebbles on the packed earth, ash flecks where the blight bleeds.
 function needles2Detail(A,R){
@@ -3273,10 +3291,10 @@ function needles2Detail(A,R){
     const r0=ah(cx,cy,920+s),ox=cx*CS+Math.floor(ah(cx,cy,930+s)*CS),oy=cy*CS+Math.floor(ah(cx,cy,940+s)*CS),here=rg(ox,oy);if(!here)continue;
     const put=(n,rad,f)=>{for(let k=0;k<n;k++){const a=ah(cx*7+k,cy*5+s,950)*6.283,d=Math.sqrt(ah(cx+k,cy*3+s,951))*rad,x=Math.round(ox+Math.cos(a)*d*1.6),y=Math.round(oy+Math.sin(a)*d*0.75);f(x,y,k)}};
     const ndl=g=>g===1||g===2||g===4||g===8||g===12;
-    if(here===1&&r0<0.22&&s===0){ // pine cones, two to four lying together under a fir
+    if(here===1&&r0<(A.n2rust?0.3:0.22)&&s===0){ // pine cones, two to four lying together under a fir
       put(2+Math.floor(ah(cx,cy,960)*3),5,(x,y,k)=>{if(rg(x,y)!==1&&rg(x,y)!==4)return;R(x-1,y+2,4,1,'#1a1712');R(x,y,2,2,AP.cone);R(x,y+1,1,1,'#45351f');R(x+1,y-1,1,1,'#6c5538');if(k===0)R(x+2,y+1,1,1,'#45351f')})}
-    else if(ndl(here)&&r0<0.55){ // a clump of fallen needles: short strokes, lit on top and a dark pixel under, lying every which way
-      const lit=here===1?'#3a3022':'#463a28';
+    else if(ndl(here)&&r0<(A.n2rust&&here===1?0.95:0.55)){ // a clump of fallen needles: short strokes, lit on top and a dark pixel under, lying every which way
+      const lit=here===1?(A.n2rust?'#5e4529':'#3a3022'):'#463a28';
       put(5+Math.floor(ah(cx,cy,962)*7),8,(x,y,k)=>{if(!ndl(rg(x,y)))return;const d=ah(x,y,963);
         if(d<0.4){R(x,y,2,1,lit);R(x,y+1,2,1,'#1d1a14')}else if(d<0.7){R(x,y,1,1,lit);R(x+1,y+1,1,1,lit);R(x+1,y+2,1,1,'#1d1a14')}else{R(x+1,y,1,1,lit);R(x,y+1,1,1,lit);R(x,y+2,1,1,'#1d1a14')}})}
     else if((here===3||here===9||here===8||here===11)&&r0<0.85){ // moss cushions: soft lit tops on a shadow line

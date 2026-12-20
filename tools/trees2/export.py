@@ -6,10 +6,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 from common import SLOTS, rle, to_png
 import leafy
 mods = [leafy]
-try:
-    import conifer; mods.append(conifer)
-except ImportError:
-    pass
+import conifer, deadoak
+mods += [conifer, deadoak]
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 pics, pals = {}, {}
 for m in mods:

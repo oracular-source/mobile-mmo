@@ -23,6 +23,10 @@ SPOTS={'a':((22.5,31.5),[(30,27.5),(23,24.5)],(26,28.2),(200,150)),
        'tc':((17.2,31.4),[(11.5,31.2),(14.5,33.6)],(14.2,31.6),(168,150)),     # TREE1: the west road under the trees
        'wa':((56.5,46.5),[(53.8,36.5),(55.5,41)],(55,40.5),(200,150),'wolfwood'),  # GRD2 needles: the south road just north of the crossroads
        'wb':((27.3,37.4),[(30.4,35.7),(28.4,36.6)],(28.8,36.4),(200,150),'wolfwood'),  # GRD2 needles: under the firs by the moss
+       'wd':((40.5,17.5),[(40.5,9.5),(41,13)],(39.5,11.5),(200,150),'wolfwood'),  # TREE1: the road through the north of the wood
+       'we':((30.5,7.5),[(22.5,9.5),(26,7)],(26.5,7.5),(200,150),'wolfwood'),  # TREE1: the open needle floor among the pines, north-west
+       'ga':((27.5,19.5),[(36.5,19.5),(33,18.6)],(31.5,16.5),(150,130),'graveyard'),  # TREE1: the dead oaks along the graveyard's east side
+       'gb':((11.5,19.6),[(19.5,19.6),(15,18.8)],(16,15.5),(200,150),'graveyard'),  # TREE1: the big dead oak, the crypt and the trees round it
        'wc':((15.5,38.4),[(17.5,38.4),(16.5,38.6)],(17.5,38.5),(200,150),'wolfwood')}  # GRD2: firs beside leafy trees, south-west (needles under firs only)
 async def main(spot,flag):
   (sx,sy),legs,(fx,fy),(cw,ch),*ar=SPOTS[spot];area=ar[0] if ar else 'crossroads';out=os.environ.get('FILM_OUT','/tmp/grd');os.makedirs(out,exist_ok=True)  # spot t is in Town 1
@@ -30,7 +34,7 @@ async def main(spot,flag):
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome')
     pg=await b.new_page(viewport={'width':390,'height':844},device_scale_factor=2);errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     await pg.goto('file://'+ROOT+'/index.html?debug&film');await pg.evaluate("()=>{localStorage['ashfen-class']=JSON.stringify('warrior')}")
-    await pg.goto('file://'+ROOT+'/index.html?debug&film&dev&level=9&area='+area+('' if flag else '&ground2=0&cob2=0')+('&road2=0' if flag==1 else '')+('&cob2' if flag==3 else '')+('&gymood' if flag==4 else '')+('&needles2' if flag==5 else '')+('&trees2' if flag==6 else ''))  # 6 = live + TREE1 trees draft  # 0 old, 1 new ground + old road, 2 both new (live), 3 + COB1 cobbles, 4 live + GRD3 graveyard mood, 5 live + GRD2 Wolfwood needles
+    await pg.goto('file://'+ROOT+'/index.html?debug&film&dev&level=9&area='+area+('' if flag else '&ground2=0&cob2=0')+('&road2=0' if flag==1 else '')+('&cob2' if flag==3 else '')+('&gymood' if flag==4 else '')+('&needles2' if flag==5 else '')+('&trees2' if flag==6 else '')+('&trees2d' if flag==7 else ''))  # 6 = live + TREE1 trees draft  # 0 old, 1 new ground + old road, 2 both new (live), 3 + COB1 cobbles, 4 live + GRD3 graveyard mood, 5 live + GRD2 Wolfwood needles
     await pg.wait_for_timeout(1500)
     try: await pg.click('text=Play',timeout=1500)
     except Exception: pass
