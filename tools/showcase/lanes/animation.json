@@ -3,6 +3,28 @@
  "title": "Art lane",
  "clips": [
   {
+   "version": "v0.785",
+   "date": "2026-12-19",
+   "lane": "animation",
+   "tag": "Boss: Malrec fight",
+   "file": "v0.785-malrec11-close-middle-far.mp4",
+   "title": "IN GAME: the breaths go close, middle, far in turn",
+   "note": "Your note: with one distance you could sit in the middle and get away with it. Now each breath stops at a different distance in turn (44, 64, then 84 pixels out), holding about 2 s at each while the fires go all the way round, so no spot stays safe. Measured standing still for 30 s: every distance from hugging him to max spell range gets hit, at range every 4-6 s, the far edge every 8-15 s. About 6 s a breath (4.5 s after half health). Here you stand still at spell range to his side. 20 s, true light, 3x. Sim: the 6 classes checked all win; the Wizard died once before winning (casters feel it now).",
+   "ask": [
+    "8. Close, middle, far: enough that you have to move, without being a mess? Recommendation: yes, then tune by feel when you play."
+   ],
+   "answered": true
+  },
+  {
+   "version": "v0.785",
+   "date": "2026-12-19",
+   "lane": "animation",
+   "tag": "Boss: Malrec fight",
+   "file": "v0.785-malrec10-ash-bolt-left.gif",
+   "title": "IN GAME: the Ash Bolt from his left sleeve",
+   "note": "Your note: throw from either hand, by the side you're on. It already works that way: stand on his left and the left cuff tips, fills and throws. Same fight as the right-hand clip. True light, 4x."
+  },
+  {
    "version": "v0.782",
    "date": "2026-12-19",
    "lane": "animation",
@@ -12,7 +34,8 @@
    "note": "Your note: the fires should go out far enough to hit a caster, but not so far they stop being a threat. Casters cast from up to 80 pixels away. The breath now goes 84 to his sides, and the front half of the ring rounds out (71 in front), so a fire reaches a caster standing at range to his side or in front of him; the half behind him stays tight (his altar wall is right there). Here you stand in front of him at range, then off to his side: the fires catch you in both spots as they come round, and you have gaps to step out. The flow is now the real fight (?malflow=0 shows the old circling). All 14 classes still beat him in the sim. Video, 17 s, true light, 3x.",
    "ask": [
     "7. Reach right: a threat to a caster at range, with room to step out of the way? Recommendation: yes, then tune by feel when you play."
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.779",
@@ -64,7 +87,8 @@
    "note": "Your note: make the sleeve fireball a spell so he can hurt you from far away. His Ash Bolt was a thin line that hit instantly. Now: a cast bar (you can still interrupt it), the cuff tips at you and fills with fire, then the fireball flies from his sleeve, follows you and hits when it arrives. He casts it only when you're out of his reach, every ~6 s (was 9), from further away (140, was 110). Up close he still swings.",
    "ask": [
     "2. The thrown Ash Bolt: right? Recommendation: yes."
-   ]
+   ],
+   "answered": true
   },
   {
    "version": "v0.776",

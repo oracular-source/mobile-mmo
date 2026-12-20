@@ -12,7 +12,7 @@ const CHANGES=[
     'The Seeing Stone by your quest line sits a little lower, clear of your effect icons, and flashes when the wizard has news.',
     'The eye over your head stays longer when the wizard has news, glancing up at the Seeing Stone and back at you before it goes.',
     'Wolfwood has a new forest floor: drifts of fallen needles, soft moss cushions, scuffed earth along the paths and the odd pine cone, and its road is the same worn dirt as the crossroads with a few dark damp patches.',
-    'Brother Malrec: his two fires now breathe out across the room and back in, stopping close, then in the middle, then far in turn, quicker after half health: no spot stays safe, so keep moving.',
+    'Brother Malrec: his two fires now breathe out across the room and back in, stopping close, then in the middle, then far in turn, quicker after half health: no spot stays safe, so keep moving (they move a little slower now, so you can dodge them).',
     'Walking into a headstone, post or other small thing no longer glues you to it: push along it and you slide round it.',
     'Town 1 has a new song: a homey tune at lamp-lighting time on music box and glass harmonica, nearly five minutes, with a little shadow in the middle.',
     'The crossroads has songbirds now instead of crows: little robins, finches and blue-grey birds that hop about, fly off when you come near and land back on their spot. The crows stay in the graveyard.',

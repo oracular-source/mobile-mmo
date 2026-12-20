@@ -9,7 +9,8 @@
   "note": "Your note: with one distance you could sit in the middle and get away with it. Now each breath stops at a different distance in turn (44, 64, then 84 pixels out), holding about 2 s at each while the fires go all the way round, so no spot stays safe. Measured standing still for 30 s: every distance from hugging him to max spell range gets hit, at range every 4-6 s, the far edge every 8-15 s. About 6 s a breath (4.5 s after half health). Here you stand still at spell range to his side. 20 s, true light, 3x. Sim: the 6 classes checked all win; the Wizard died once before winning (casters feel it now).",
   "ask": [
    "8. Close, middle, far: enough that you have to move, without being a mess? Recommendation: yes, then tune by feel when you play."
-  ]
+  ],
+  "answered": true
  },
  {
   "version": "v0.785",

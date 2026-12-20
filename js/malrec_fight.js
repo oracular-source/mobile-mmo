@@ -28,8 +28,8 @@ const MFT={ // light balance by feel (owner: "you do a light balance"); his dama
   // Draft: only with ?malflow (or MFT.flow.on=1) until he OKs it.
   flow:{on:/[?&]malflow=0\b/.test(location.search)?0:1, // live (owner, Dec 19 16:18: "this looks good"); ?malflow=0 = the old circling
     sqF:0.85, // out on a breath the near half of the ring rounds out (0.85 of its width, was ~0.62) so it reaches a caster standing at spell range (80) in front of him as well as to the sides; the far half stays flat (the altar wall is right behind him)
-    p1:{home:1.0,out:1.6,hold:2.0,back:1.6,far:84,seq:[44,64,84],lap:2.8,x:0.35,r:10,cd:1.0}, // seconds; about 6 s a breath, ~18 s for close, middle and far. far 84 (+10 hit) catches a caster at spell range (80) to his sides; 84 x 0.85 = 71 (+10) in front (owner Dec 19 16:18: far enough to threaten a caster, not so far it's harmless)
-    p2:{home:0.6,out:1.2,hold:1.5,back:1.2,far:84,seq:[44,64,84],lap:2.2,x:0.35,r:10,cd:1.0}, // about 4.5 s a breath
+    p1:{home:1.0,out:1.9,hold:2.0,back:1.9,far:84,seq:[44,64,84],lap:3.4,x:0.35,r:10,cd:1.0}, // seconds; about 7 s a breath, ~20 s for close, middle and far. Dec 19 17:38 (owner: "a teeny bit slower ... we move pretty slow"): ~20% slower round (lap 2.8 -> 3.4) and out/back (1.6 -> 1.9); the stops keep their length far 84 (+10 hit) catches a caster at spell range (80) to his sides; 84 x 0.85 = 71 (+10) in front (owner Dec 19 16:18: far enough to threaten a caster, not so far it's harmless)
+    p2:{home:0.6,out:1.4,hold:1.5,back:1.4,far:84,seq:[44,64,84],lap:2.7,x:0.35,r:10,cd:1.0}, // about 4.9 s a breath (lap 2.2 -> 2.7, out/back 1.2 -> 1.4)
     every:[22,16]}, // the big Ring of Fire breath: first half / second half
   steer:0, // MALREC10: his swing no longer steers a circling fire onto you (the shot from his cuff is the attack now, and circling fires burn on their own)
   wind:{w:0.75}, // the throw: how wide (radians round his circle) the bulge out to you is
