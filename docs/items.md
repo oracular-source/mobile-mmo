@@ -5,7 +5,7 @@
 ## How gear should feel
 - **Sparse.** Good drops are moments. You shouldn't be in full pink after one run.
 - **Kill a boss once and move on.** Nobody should feel made to farm Zone 1.
-- **Farming comes later, by choice:** harder dungeon tiers drop **stronger versions of the same pinks**, so a player chasing a build goes back for the exact piece (the treadmill).
+- **Farming comes later, by choice:** harder dungeon tiers drop **stronger versions of the same pinks and purples**, so a player chasing a build goes back for the exact piece (the treadmill; purples are the real reason, see below).
 
 ## Pinks and purples (owner, Dec 20, Desk: replaces "every pink has a trick")
 - **Pinks = stats and boss colours only, no trick.** Open-world nameds drop pinks (Gnawbone, Greyfang, Old Scar, the Skeleton King, the Boar boss, the named rares). Owner: "this is only Zone 1 and we're already giving a lot out"; a trick per pink, never repeated, would pile up every zone.

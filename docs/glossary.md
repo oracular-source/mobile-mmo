@@ -74,7 +74,7 @@ The giant rat named at the bottom of the **Rat tunnel**, summoned with a severed
 **Wolfwood**'s named wolf, who wanders with his pack; a walk-in den is planned (OLD1).
 
 **Named rare**:
-A rare, tougher version of an area's mob with its own name and look, about 1 spawn in 100: Ironshell (Crossroads), the Pale Rat (Rat tunnel), the Weeping Bride (Sunken Graveyard), Old Scar (Wolfwood), Brother Tallow (Ruined Chapel).
+A rare, tougher version of an area's mob with its own name and look, back on a window after it dies (RARE2; was about 1 spawn in 100): Ironshell (Crossroads), the Pale Rat (Rat tunnel), the Weeping Bride (Sunken Graveyard), Old Scar (Wolfwood), Brother Tallow (Ruined Chapel).
 _Avoid_: Ashen Acolyte (now Brother Tallow)
 
 **Boss 1**:
