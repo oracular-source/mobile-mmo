@@ -55,8 +55,14 @@ func smooth_pos() -> Vector2:
 	return _prev.lerp(now, alpha) + origin
 
 
+## Game px per screen px (1 / zoom), set by the slice. Bodies and the camera snap to whole SCREEN pixels, not whole
+## game pixels: at zoom 4 the world then scrolls in quarter-pixel steps, so walking (diagonals most of all) glides
+## instead of hopping a whole game pixel at a time. Every picture is still drawn crisp, pixel for pixel.
+static var step := 1.0
+
+
 func feet() -> Vector2:
-	return smooth_pos().round()
+	return (smooth_pos() / step).round() * step
 
 
 func update_view(delta: float) -> void:

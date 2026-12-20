@@ -59,6 +59,7 @@ func _layout() -> void:
 	# Whole-step zoom, the web game's: screen px per game px = max(2, ceil(min(w, h) / 210) - 1).
 	var z: int = maxi(2, ceili(minf(vs.x, vs.y) / 210.0) - 1)
 	cam.zoom = Vector2(z, z)
+	ActorView.step = 1.0 / z
 
 
 func _process(delta: float) -> void:
@@ -70,7 +71,7 @@ func _process(delta: float) -> void:
 		_acc -= GameState.TICK
 	actors.sync(delta, _acc / GameState.TICK)
 	var v: ActorView = actors.view(me)
-	# The camera sits on his drawn (whole-pixel) feet, so he never shakes against the world around him.
+	# The camera sits on his drawn feet (whole screen pixels), so he never shakes against the world around him.
 	cam.position = v.feet() if v else cam.position
 	world.animate(delta, cam.position)
 	ring.follow()
