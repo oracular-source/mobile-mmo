@@ -33,6 +33,12 @@ REFERENCES (Dec 20; technique only, nothing copied)
   long wedge head, flat forehead, flat snout disc, lower tusks curving UP and back beside the snout, small high
   ears, eye halfway from ear to snout, short thin legs under a deep chest, small hindquarters.
 
+ROUNDS 2-3 (take A family, picked Dec 20 02:23): 'a2' = A + four of B's briar-wrapped bone thorns in the grey mane,
+the charge tilting the whole head ~3 px; 'a3' / 'a3b' = spikes only (the mane replaced by a dark hide crest and 5
+bone spikes, see spike_ridge); pose 'flank': 'L' draws his left side (stub near, big tusk far, the long gash).
+'a2' here was rebuilt Dec 20 12:30 after its code was lost (the repo kept only round 1): its standing pose and both
+flanks match the passed round-2 pictures pixel for pixel; the charge tilt is a close fit (TILT), not exact.
+Run:  python3 tools/boar_boss_looks.py a3 a3b  ->  /tmp/boarboss3/a3_x4.gif, a3b_x4.gif (+ _1x.png stills)
 Run:  python3 tools/boar_boss_looks.py   ->  /tmp/boarboss/take_a_x4.gif, take_b_x4.gif, take_c_x4.gif,
       /tmp/boarboss/lineup_x4.png (needs /tmp/film/cavegnaw001.png for the player; film.py cavegnaw).
 """
@@ -57,6 +63,17 @@ TAKES = {
     # C: mud-caked brute. Dried mud plates on shoulders, neck and brow, cracked; thick short tusks.
     'c': dict(BASE, m='#7a6a54', M='#9b8a6c', c='#3a3026', n='#5c4f3e'),
 }
+# A round 2 (picked, Dec 20 02:23): A + four of B's bone thorns set into the grey mane, each with a dark-red briar
+# twist; the charge tilts the whole head down ~3 px (was 6: "a bit long ... exaggerated").
+TAKES['a2'] = dict(TAKES['a'], v='#5a2a3a', V='#7d3c4e')
+# A round 3 (owner Dec 20 12:24: "too much spikes and hair mixed ... I'm leaning spikes ... maybe not blood"):
+# the grey hair mane is gone; a ridge of bone spikes raked back along the withers and spine, dark hide under it.
+# a3: plain bone spikes; a3b: the same with the tips a shade darker (old, stained bone, no blood).
+TAKES['a3'] = dict(TAKES['a'], g='#d2c6a6', G='#93866a')
+TAKES['a3b'] = dict(TAKES['a3'], z='#a3916f', Z='#7a6a50')
+AFAM = ('a', 'a2', 'a3', 'a3b')   # the take-A family: same body, head, tusks, scars
+TILT = (2, 35, 20, 0.6)   # head tilt on the charge (fit to the passed round-2 clip)
+PAD = 5                            # rows above row 0 for thorn/spike tips (a2/a3 images are 64 x 41)
 
 
 # ---- tiny raster helpers (everything in game pixels) ---------------------------------------------------------
@@ -83,7 +100,7 @@ class Spr:
         s.px = {}       # (x,y) -> letter
         s.reg = {}      # (x,y) -> region name
     def put(s, x, y, c, r=None):
-        if 0 <= x < W and 0 <= y < H:
+        if 0 <= x < W and -PAD <= y < H:
             s.px[(x, y)] = c
             if r: s.reg[(x, y)] = r
     def fill(s, pts, c, r):
@@ -139,6 +156,9 @@ def boar(take, pose):
     s = Spr()
     drop = pose.get('drop', 0); bob = pose.get('bob', 0); rump = pose.get('rump', 0)
     lg = pose.get('legs', {})
+    flank = pose.get('flank', 'R')    # 'L' = drawn showing his LEFT flank (for the left-facing views, mirrored)
+    sub = take
+    if take in AFAM: take = 'a'
     C = take == 'c'
     by = bob
     # body polygon: withers hump high at the front, back falling to a small rump (rump can rise in the wind-up)
@@ -165,6 +185,9 @@ def boar(take, pose):
 
     # head: a long wedge from the neck down to the snout disc. drop shears the far end down (pivot at x=38).
     def hd(x, y):
+        if sub != 'a':   # round 2 on: the head tilts as one piece, the snout end ~3 px at most
+            t = drop / 5 * max(0, x - TILT[1])
+            return (x - round(TILT[3] * t * t / 100), y + by + round(TILT[0] * t / TILT[2]))
         return (x, y + by + round(drop * max(0, x - 38) / 14))
     # the head hangs LOW: flat forehead sloping down to a snout disc near knee height
     if C:
@@ -251,36 +274,63 @@ def boar(take, pose):
     # ---- per-take hero details --------------------------------------------------------------------------------
     if take == 'a':
         # mane: long shaggy grizzled mane from crown to mid-back, longest over the withers, tips sweeping back
-        for x in range(20, 41):
+        for x in (range(20, 41) if sub in ('a', 'a2') else ()):
             top = min(y for (xx, y) in s.px if xx == x and s.reg.get((xx, y)) in ('body', 'head', 'ear'))
             L_ = max(0, 5 - abs(x - 32) // 3) if x < 38 else 2
             if x % 2 == 0: L_ += 1
             for k in range(L_):
+                if sub != 'a' and top - 1 - k < 0: break     # the hair stops at the mane-top row
                 s.put(x - k // 2, top - 1 - k, 'T' if k >= L_ - 2 else 't', 'mane')
         # grey muzzle: snout end of the head greys out
         for (x, y), r in list(s.reg.items()):
             if r == 'head' and x >= 48:
                 s.put(x, y, {'A': 'u', 'a': 'U', 'd': 'h', 'D': 'D'}.get(s.px[(x, y)], s.px[(x, y)]), 'head')
+        if flank == 'L':
+            # his LEFT flank: one long old gash over the shoulder, the ear whole, the snapped stub near and the big
+            # right tusk on the far side of the snout (darker, it is in the snout's shadow)
+            for k in range(9):
+                q = (27 + k // 2, 9 + k + by)
+                if s.reg.get(q) == 'body': s.put(q[0], q[1], 'S', 'body')
+            base = hd(51, 26)
+            for dx, dy in ((5, -11), (5, -10), (6, -9), (6, -8), (7, -7), (7, -6), (7, -5), (6, -4), (6, -3)):
+                if (base[0] + dx, base[1] + dy) not in s.px: s.put(base[0] + dx, base[1] + dy, 'W', 'tusk')
+            for dx, dy in ((2, -2), (1, -1), (2, -1), (0, 0), (1, 0)): s.put(base[0] + dx, base[1] + dy, 'w', 'tusk')
+            for dx, dy in ((3, -2), (0, 1), (1, 1)): s.put(base[0] + dx, base[1] + dy, 'W', 'tusk')
         # scars: three pale claw lines across the shoulder, one across the brow
-        for (x0, y0) in ((28, 11), (31, 12), (34, 13)):
+        for (x0, y0) in (((28, 11), (31, 12), (34, 13)) if flank == 'R' else ()):
             for k in range(5):
                 q = (x0 + k // 2, y0 + k + by)
                 if s.reg.get(q) == 'body': s.put(q[0], q[1], 'S', 'body')
         b = hd(45, 13)
-        s.put(b[0], b[1], 'S', 'head'); s.put(b[0] + 1, b[1] + 1, 'S', 'head')
+        if flank == 'R': s.put(b[0], b[1], 'S', 'head'); s.put(b[0] + 1, b[1] + 1, 'S', 'head')
         # nicked ear tip
-        s.px.pop((39, 4 + by + (drop > 2)), None) if ear == 0 else None
+        s.px.pop((39, 4 + by + (drop > 2)), None) if ear == 0 and flank == 'R' else None
         # HUGE near tusk: 2 px at the root, curling up in front of the cheek, past the snout top, tip hooking back
         base = hd(51, 26)
         curl = [(0, 0), (1, 0), (2, 0), (1, 1), (2, 1), (3, 0), (3, -1), (4, -1), (4, -2), (5, -2), (5, -3),
                 (5, -4), (6, -4), (5, -5), (6, -5), (5, -6), (5, -7), (4, -8), (4, -9), (3, -9), (3, -10)]
+        if flank == 'L': curl = []
         for dx, dy in curl:
             s.put(base[0] + dx, base[1] + dy, 'w', 'tusk')
-        for dx, dy in ((0, 1), (3, 1), (4, 0), (6, -3), (6, -6), (5, -8)):
+        for dx, dy in (((0, 1), (3, 1), (4, 0), (6, -3), (6, -6), (5, -8)) if flank == 'R' else ()):
             s.put(base[0] + dx, base[1] + dy, 'W', 'tusk')
         # far tusk snapped: a short ragged stub
         fb = hd(48, 25)
-        s.put(fb[0], fb[1], 'W', 'tusk'); s.put(fb[0] + 1, fb[1] - 1, 'W', 'tusk'); s.put(fb[0] + 1, fb[1], 't', 'tusk')
+        if flank == 'R':
+            s.put(fb[0], fb[1], 'W', 'tusk'); s.put(fb[0] + 1, fb[1] - 1, 'W', 'tusk'); s.put(fb[0] + 1, fb[1], 't', 'tusk')
+        if sub == 'a2':
+            # four of B's bone thorns set into the mane over the withers, raked back, a briar twist on each
+            for x0, y0, L_ in ((25, 6, 6), (29, 4, 8), (33, 3, 8), (37, 5, 6)):
+                pts = []
+                for k in range(L_):
+                    q = (x0 - (k * 2) // 3, y0 - k + by)
+                    pts.append(q)
+                    s.put(q[0], q[1], 'w' if k >= L_ - 3 else 'W', 'thorn')
+                    if k < L_ - 2: s.put(q[0] + 1, q[1], 'h', 'thorn')
+                wx, wy = pts[L_ - 4]
+                s.put(wx - 1, wy, 'v', 'thorn'); s.put(wx, wy, 'V', 'thorn'); s.put(wx + 1, wy - 1, 'v', 'thorn')
+        if sub in ('a3', 'a3b'):
+            spike_ridge(s, sub, by)
     elif take == 'b':
         # thorns: a row of tall bone-pale spines down the back, longest over the withers, raked back
         tops = {}
@@ -397,6 +447,42 @@ def boar(take, pose):
     return s
 
 
+SPIKES = ((21, 2), (25, -1), (29, -3), (33, -4), (37, -1))   # (x where it leaves the ridge, tip row)
+
+
+def spike_ridge(s, sub, by):
+    """Round 3 (a3 / a3b): no hair. Where the grey mane sat, a crest of dark bare hide (same outline height, half
+    as tall: it keeps his high shoulder hump), and out of it five bone spikes raked back along the spine, longest
+    over the withers (tip on the thorn-tip row -4, as in round 2), short at the crown and mid-back. Each spike is a
+    raked cone: 3 px at the root, 2 px for its lower two-thirds (lit left 'g', shade right 'G'), 1 px tip. a3b: the top
+    2 px stained a shade darker ('z', the tip 'Z'), no blood."""
+    tops = {}
+    for (xx, y), r in s.reg.items():
+        if r in ('body', 'head', 'ear'): tops[xx] = min(tops.get(xx, 99), y)
+    # dark hide crest: half the old mane's height, lit top edge 'a', the rest 'd', a 'D' seam at its foot
+    crest = {}
+    for x in range(20, 41):
+        L_ = (max(0, 5 - abs(x - 32) // 3) if x < 38 else 2) // 2 + 1
+        t = tops[x]
+        for k in range(L_):
+            y = t - 1 - k
+            if y < 0: break
+            s.put(x, y, 'a' if k == L_ - 1 else 'd', 'crest')
+            crest[x] = y
+        if s.reg.get((x, t)) == 'body' and x < 38: s.put(x, t, 'd', 'body')
+    for x0, tip in SPIKES:
+        root = crest.get(x0, tops[x0]) + by * 0
+        L_ = root - (tip + by)
+        for k in range(L_):
+            q = (x0 - (k + 1) // 2, root - 1 - k)
+            c = 'g'
+            if sub == 'a3b' and k >= L_ - 2: c = 'Z' if k == L_ - 1 else 'z'
+            s.put(q[0], q[1], c, 'thorn')
+            if k < (2 * L_) // 3: s.put(q[0] + 1, q[1], 'G', 'thorn')
+        s.put(x0 - 1, root, 'G', 'thorn'); s.put(x0, root, 'g', 'thorn'); s.put(x0 + 1, root, 'G', 'thorn')
+        s.put(x0 + 2, root, 'h', 'thorn')
+
+
 # ---- animations (true game timings, ms) ------------------------------------------------------------------------
 DUSTC = 'Y'
 def anims():
@@ -433,11 +519,13 @@ def anims():
 FX = {'Q': '#5a4c3c', 'q': '#463b2f', 'Y': '#5a4c3c'}   # dust / snort breath, dim (cave light)
 
 
-def to_img(s, pal):
-    im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+def to_img(s, pal, pad=0):
+    """pad: extra rows on top (round 2 on: the thorn / spike tips go up to row -4), image 64 x (36 + pad)."""
+    im = Image.new('RGBA', (W, H + pad), (0, 0, 0, 0))
     for (x, y), c in s.px.items():
+        if y + pad < 0: continue
         col = pal.get(c) or FX.get(c)
-        im.putpixel((x, y), tuple(int(col[i:i + 2], 16) for i in (1, 3, 5)) + (255,))
+        im.putpixel((x, y + pad), tuple(int(col[i:i + 2], 16) for i in (1, 3, 5)) + (255,))
     return im
 
 
@@ -503,7 +591,7 @@ def shadow(im, x, y, w):
                 im.putpixel((xx, y + dy), (int(r * 0.6), int(g * 0.6), int(b * 0.6)))
 
 
-def scene(boss_img, nb, pl, w=150, h=46, dx_boss=0):
+def scene(boss_img, nb, pl, w=150, h=46, dx_boss=0, pad=0):
     """Player, then the normal boar, then the boss, all on one ground line."""
     bg = floor(w, h)
     gy = h - 6                    # ground row (feet bottom)
@@ -515,7 +603,7 @@ def scene(boss_img, nb, pl, w=150, h=46, dx_boss=0):
     bg = bg.convert('RGBA')
     bg.alpha_composite(pl, (px_, gy - pl.height))
     bg.alpha_composite(nb, (bx_, gy - nb.height))
-    bg.alpha_composite(boss_img, (sx_, gy - (GROUND + 2)))
+    bg.alpha_composite(boss_img, (sx_, gy - (GROUND + 2) - pad))
     return bg
 
 
@@ -566,5 +654,24 @@ def main():
     bg.convert('RGB').resize((bg.width * 4, bg.height * 4), Image.NEAREST).save(f'{OUT}/lineup_x4.png')
 
 
+def main_round(takes, out):
+    """The take-A family from round 2 on (a2, a3, a3b): the same clip as round 2 (idle x2, wind-up, aim, gallop),
+    beside the player and the normal boar, plus a 1x still."""
+    os.makedirs(out, exist_ok=True)
+    nb, pl = normal_boar(), player()
+    idle, wind, run = anims()
+    for take in takes:
+        pal = TAKES[take]
+        frames, durs = [], []
+        for pose, ms in idle * 2 + wind + [(dict(drop=5, rump=2, bob=2), 120)] + run * 4:
+            frames.append(scene(to_img(boar(take, pose), pal, PAD), nb, pl, pad=PAD)); durs.append(ms)
+        save_gif(frames, durs, f'{out}/{take}_x4.gif')
+        to_img(boar(take, {}), pal, PAD).save(f'{out}/{take}_1x.png')
+
+
 if __name__ == '__main__':
-    main()
+    import sys
+    if len(sys.argv) > 1:     # e.g. python3 tools/boar_boss_looks.py a3 a3b  ->  /tmp/boarboss3/a3_x4.gif ...
+        main_round(sys.argv[1:], '/tmp/boarboss3')
+    else:
+        main()

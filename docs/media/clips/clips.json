@@ -25251,6 +25251,8 @@
   "tag": "draft",
   "lane": "art2",
   "file": "v0.843-boarboss-a2.gif",
+ "answered": true,
+ "reply": "Owner Dec 20 12:23-12:24: fine, but too much spikes and hair mixed: spikes only (no blood).",
   "title": "DRAFT: Boar boss A, round 2",
   "note": "Your picks: four small bone thorns from B set into his grey mane; the head now tilts down as one piece on the charge (about 3 px, was 6) instead of the snout stretching out.",
   "ask": [
@@ -25264,6 +25266,8 @@
   "tag": "draft",
   "lane": "art2",
   "file": "v0.843-boarboss-turntable.gif",
+ "answered": true,
+ "reply": "Owner Dec 20 12:23: looks really good except NE and NW: haunches don't read (looks like 3 legs, a tripod), no tail. Stub on his left: yes. Eyes fine, not too glowy.",
   "title": "DRAFT: Boar boss standing, all 8 directions (model sheet)",
   "note": "Built from one measured sheet off the side view: same height, mane, tusk and legs in every view (guide lines across). His big tusk is always his right one and the snapped stub his left, so from the left side you see the stub up close. Standing only: walks and the charge per direction come after your OK.",
   "ask": [
@@ -25414,5 +25418,57 @@
   "ask": [
    "46. (still open) The rite: Tallow and the two chanters chant round the ash circle until you pull them, then fight. Build it? My pick: yes. Today they just stand there."
   ]
- }
+ },
+{
+ "version": "v0.849",
+ "date": "2026-12-20",
+ "tag": "draft",
+ "lane": "art2",
+ "file": "v0.849-boarboss-a3.gif",
+ "title": "DRAFT: Boar boss, spikes only (side)",
+ "note": "The grey hair is gone: a ridge of dark bare hide with 5 bone spikes raked back along his spine. The spikes are a little dimmer than the tusk, so the tusk stays the brightest thing on him.",
+ "ask": [
+  "61. Spikes only like this? And plain bone (this clip) or with darker stained tips (the next clip)? Recommendation: plain bone; the stained tips barely show at game size."
+ ]
+},
+{
+ "version": "v0.849",
+ "date": "2026-12-20",
+ "tag": "draft",
+ "lane": "art2",
+ "file": "v0.849-boarboss-a3b.gif",
+ "title": "DRAFT: Boar boss, spikes with stained tips (side)",
+ "note": "Same, with the top of each spike a shade darker (old bone, no blood)."
+},
+{
+ "version": "v0.849",
+ "date": "2026-12-20",
+ "tag": "draft",
+ "lane": "art2",
+ "file": "v0.849-boarboss-back34.gif",
+ "title": "DRAFT: Boar boss from behind at an angle, before and after",
+ "note": "Left two: before (the tripod). Right two: now. Two rounded haunches with a crease between them, both back legs apart with ground between, the front legs further off, so you count four, and the tail hanging off the rump (outlined so it doesn't vanish on his dark hide).",
+ "ask": [
+  "62. Do the haunches and the tail read now? Recommendation: yes.",
+  "63. The straight-from-behind view's tail is still the old thin dark line: give it the same outline so it matches? Recommendation: yes."
+ ]
+},
+{
+ "version": "v0.849",
+ "date": "2026-12-20",
+ "tag": "draft",
+ "lane": "art2",
+ "file": "v0.849-boarboss-turntable3.gif",
+ "title": "DRAFT: Boar boss, all 8 directions with spikes",
+ "note": "Every view with the spike ridge and the fixed back corners. Stub on his left and the eyes unchanged, as you said."
+},
+{
+ "version": "v0.849",
+ "date": "2026-12-20",
+ "tag": "draft",
+ "lane": "art2",
+ "file": "v0.849-boarboss-turn3.gif",
+ "title": "DRAFT: Boar boss turning (one view at a time, big)",
+ "note": "The same 8 views cycling."
+}
 ]

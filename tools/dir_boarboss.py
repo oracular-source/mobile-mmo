@@ -35,17 +35,31 @@ MODEL SHEET (fill pixels before the outline; measured off the approved side view
 - Thorns: 4, set into the mane over the withers (side x 25, 29, 33, 37; lengths 6, 8, 8, 6 from the hide), bone
   'w' / 'W' with a dark back edge 'h', each with one dark-red briar twist ('v' / 'V') where it leaves the hair.
 - Scars: right shoulder 3 claw lines + 1 across the right brow; left shoulder 1 long gash.
-- Tail: thin, dark, a tuft, from the top of the small rump.
+- Tail: thin, dark, a tuft, from the top of the small rump. In NE / NW (and only there) it hangs over the rump's
+  back face, so it gets its own black outline to read on the hide (round 3 fix).
+- Round 3 (owner Dec 20 12:23-12:24): SPIKES ONLY, no hair ("too much spikes and hair mixed ... I'm leaning spikes").
+  Where the mane sat: a crest of dark bare hide, half the mane's height (lit top 'a', the rest 'd', the hide-top row
+  under it 'd'), so the shoulder hump keeps its height. Out of it 5 bone spikes raked back along the spine, rump end
+  to crown: tip rows 2, -1, -3, -4, -1 (side view: 7, 8, 7, 7, 6 px tall counting the 3 px root row; the withers one on the
+  thorn-tip row -4 as before). Each a raked cone: 3 px root ('G g G' + dark 'h'), 2 px wide ('g' lit / 'G' shade)
+  for its lower two-thirds, 1 px above, drifting 1 px back per 2 rows. Front / back: the same 5 as an end-on fan.
+  a3b: the top 2 px stained a shade darker ('z', tip 'Z'), no blood.
+- NE / NW (round 3 fix, "the haunches ... aren't reading ... like he has 3 legs ... no tail"): the rump's back
+  face is two round haunches (far x 5-14, near x 14-27) split by a dark crease under the tail; far hind leg under
+  the far haunch (x 8-10, a row higher), near hind under the near one (x 17-20), ground between them; near fore
+  x 30-33, far fore x 36-38 peeking past it: 4 legs in every back 3/4 view.
 
-python3 tools/dir_boarboss.py  ->  /tmp/boarboss2/turntable_x4.png, turntable_x4.gif
+python3 tools/dir_boarboss.py  ->  /tmp/boarboss3/turntable_x4.png, turntable_x4.gif (LOOK picks the round)
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import boar_boss_looks as B
 from PIL import Image, ImageDraw
 
-OUT = '/tmp/boarboss2'
-PAL = B.TAKES['a2']
+OUT = '/tmp/boarboss3'
+LOOK = 'a3'                   # 'a2' = round 2's grey mane + 4 briar thorns; 'a3' / 'a3b' = round 3, spikes only
+PAL = B.TAKES[LOOK]
+SPIKY = LOOK != 'a2'
 TOP, GROUND = -4, 31          # thorn-tip row and hoof-bottom row, every view
 poly = B.poly_fill
 
@@ -125,6 +139,44 @@ def thorn(s, x, base, L, lean=0, wrap=True):
         s.put(wx - 1, wy, 'v', 'thorn'); s.put(wx, wy, 'V', 'thorn'); s.put(wx + 1, wy - 1, 'v', 'thorn')
 
 
+def crest(s, xs, height, regions=('body',), spine=True):
+    """Round 3: where the mane sat, a crest of dark bare hide (lit top 'a', the rest 'd'), `height(x)` rows over
+    the hide top, kept at or under row 0; spine=True darkens the hide-top row under it too."""
+    for x in xs:
+        tops = [y for (xx, y), r in s.reg.items() if xx == x and r in regions]
+        if not tops: continue
+        t0 = min(tops); L = height(x)
+        if spine: s.put(x, t0, 'd', s.reg[(x, t0)])
+        for k in range(L):
+            y = t0 - 1 - k
+            if y < 0: break
+            s.put(x, y, 'a' if k == L - 1 or y == 0 else 'd', 'crest')
+
+
+def top_at(s, x):
+    return min(y for (xx, y) in s.px if xx == x)
+
+
+def spike_row(s, specs, lean):
+    """specs: (x, tip row) from the rump end to the crown; each spike's root is the top of whatever is under it."""
+    for x0, tip in specs: spike(s, x0, top_at(s, x0), tip, lean)
+
+
+def spike(s, x0, root, tip, lean=-1):
+    """Round 3: one bone spike from row `root` up to row `tip`, a raked cone: 3 px at the root, 2 px for its lower
+    two-thirds (lit left 'g', shade right 'G'), 1 px above; drifts `lean` px per 2 rows (raked back). a3b: the top
+    2 px stained ('z', the tip 'Z')."""
+    L = root - tip
+    for k in range(L):
+        xx = x0 + lean * ((k + 1) // 2); y = root - 1 - k
+        c = 'g'
+        if LOOK == 'a3b' and k >= L - 2: c = 'Z' if k == L - 1 else 'z'
+        s.put(xx, y, c, 'thorn')
+        if k < (2 * L) // 3: s.put(xx + 1, y, 'G', 'thorn')
+    s.put(x0 - 1, root, 'G', 'thorn'); s.put(x0, root, 'g', 'thorn'); s.put(x0 + 1, root, 'G', 'thorn')
+    s.put(x0 + 2, root, 'h', 'thorn')
+
+
 def tusk(s, base, path, shade_pts=(), col='w', shcol='W'):
     for dx, dy in path: s.put(base[0] + dx, base[1] + dy, col, 'tusk')
     for dx, dy in shade_pts: s.put(base[0] + dx, base[1] + dy, shcol, 'tusk')
@@ -134,7 +186,7 @@ def tusk(s, base, path, shade_pts=(), col='w', shcol='W'):
 # SIDE: the approved side view itself (boar_boss_looks.boar('a2')). flank='L' = his left flank (for 'w').
 # =====================================================================================================================
 def side(flank='R'):
-    b = B.boar('a2', {'flank': flank})
+    b = B.boar(LOOK, {'flank': flank})
     s = Spr()
     for p, c in b.px.items(): s.put(p[0], p[1], c, b.reg.get(p))
     return s
@@ -178,7 +230,7 @@ def front():
     for (x, y) in ((31, 11), (32, 11), (32, 10), (33, 10), (33, 9), (33, 8)): s.put(x, y, 'a', 'ear')
     s.put(16, 11, 'P', 'ear'); s.put(32, 10, 'P', 'ear')
     # the mane over the hump: grizzled hair from the crown up to row 0, swept up and back
-    for x in range(14, 35):
+    for x in (range(14, 35) if not SPIKY else ()):
         t0 = min([y for (xx, y), r in s.reg.items() if xx == x and r == 'body'] or [99])
         if t0 == 99: continue
         L = max(1, 5 - abs(x - 24) // 3) + (x % 2)
@@ -192,7 +244,11 @@ def front():
         for k in range(4): s.put(x0 + k // 2, 15 + k + (x0 - 11) // 2, 'S', 'body')
     for k in range(7): s.put(37 - k // 3, 13 + k, 'S', 'body')
     # thorns: 4 standing up out of the mane, the withers ones tallest (seen end-on they barely lean)
-    thorn(s, 20, 5, 6, 0); thorn(s, 27, 5, 9, 0); thorn(s, 23, 4, 9, 0); thorn(s, 30, 7, 6, 0)
+    if not SPIKY:
+        thorn(s, 20, 5, 6, 0); thorn(s, 27, 5, 9, 0); thorn(s, 23, 4, 9, 0); thorn(s, 30, 7, 6, 0)
+    else:   # the ridge seen end-on: a fan, the withers spike tallest in the middle
+        crest(s, range(15, 34), lambda x: max(1, 5 - abs(x - 24) // 3) // 2 + 1)
+        spike_row(s, ((18, 2), (21, -1), (27, -3), (30, 1)), 0); spike(s, 24, top_at(s, 24), -4, 0)
     # tusks: big right one (screen-left) out of the jaw beside the disc, curling up and out past the cheek
     tusk(s, (19, 28), [(0, 0), (-1, 0), (-1, -1), (-2, -1), (-2, -2), (-3, -2), (-3, -3), (-4, -3), (-4, -4),
                         (-4, -5), (-5, -5), (-5, -6), (-5, -7), (-5, -8), (-4, -9), (-4, -10), (-3, -10)],
@@ -225,13 +281,13 @@ def back():
         if s.reg.get(q) == 'body': s.put(q[0], q[1], 'd', 'body')
     for y in range(21, 28): s.put(24, y, 'd', 'rump')
     # mane: hair on the hump up to row 0, and a strip of it running down the spine onto the rump
-    for x in range(13, 36):
+    for x in (range(13, 36) if not SPIKY else ()):
         t0 = min([y for (xx, y), r in s.reg.items() if xx == x and r == 'body'] or [99])
         if t0 == 99: continue
         L = max(1, 5 - abs(x - 24) // 3) + (x % 2)
         for k in range(L):
             if t0 - 1 - k >= 0: s.put(x, t0 - 1 - k, 'T' if k >= L - 2 else 't', 'mane')
-    for x in range(18, 31):     # the mane lying back over the hump, ending in ragged strands at the rump
+    for x in (range(18, 31) if not SPIKY else ()):   # the mane lying back over the hump, ragged strands at the rump
         end = 11 - abs(x - 24) // 2 + (x % 2)
         for y in range(4, end):
             if s.reg.get((x, y)) == 'body': s.put(x, y, 'h' if x % 3 == 0 and y > 6 else 't', 'mane')
@@ -240,7 +296,11 @@ def back():
         for k in range(4): s.put(x0 + k // 2, 9 + k, 'S', 'body')
     for k in range(6): s.put(11 + k // 3, 9 + k, 'S', 'body')
     # thorns, seen from behind (raked back toward us: they lean a touch down-out)
-    thorn(s, 21, 5, 6, 0); thorn(s, 25, 4, 9, 0); thorn(s, 28, 5, 9, 0); thorn(s, 31, 7, 5, 0)
+    if not SPIKY:
+        thorn(s, 21, 5, 6, 0); thorn(s, 25, 4, 9, 0); thorn(s, 28, 5, 9, 0); thorn(s, 31, 7, 5, 0)
+    else:
+        crest(s, range(14, 35), lambda x: max(1, 5 - abs(x - 24) // 3) // 2 + 1)
+        spike_row(s, ((18, 2), (21, -1), (27, -3), (30, 1)), 0); spike(s, 24, top_at(s, 24), -4, 0)
     # tail: from the top of the rump, hanging down the middle, a tuft
     for y in range(14, 21): s.put(24, y, 'h', 'tail')
     s.put(23, 21, 'D', 'tail'); s.put(24, 21, 'D', 'tail'); s.put(25, 21, 'D', 'tail'); s.put(24, 22, 'D', 'tail')
@@ -287,14 +347,14 @@ def se(big_near=True):
     for (x, y) in ((37, 9), (38, 9), (38, 8), (39, 7)): s.put(x, y, 'a', 'ear')
     s.put(28, 9, 'P', 'ear'); s.put(38, 8, 'P', 'ear')
     # mane over the hump, swept back up-left; hair lying on the crown
-    for x in range(14, 38):
+    for x in (range(14, 38) if not SPIKY else ()):
         t0 = min([y for (xx, y), r in s.reg.items() if xx == x and r == 'body'] or [99])
         if t0 == 99: continue
         L = max(1, 5 - abs(x - 28) // 3) + (x % 2)
         for k in range(L):
             if t0 - 1 - k >= 0: s.put(x - k // 2, t0 - 1 - k, 'T' if k >= L - 2 else 't', 'mane')
     for (x, y), r in list(s.reg.items()):   # hair lying back on the crown and withers: strands sloping back
-        if r == 'body' and 22 <= x <= 37 and y <= 8 + (x % 2) and s.px[(x, y)] in 'Aa':
+        if not SPIKY and r == 'body' and 22 <= x <= 37 and y <= 8 + (x % 2) and s.px[(x, y)] in 'Aa':
             s.put(x, y, 'h' if (x + y // 2) % 3 == 0 and y > 5 else 't', 'mane')
     # scars on the near shoulder: claw lines (right flank) or the long gash (left flank)
     if big_near:
@@ -304,7 +364,11 @@ def se(big_near=True):
     else:
         for k in range(8): s.put(18 + k // 2, 10 + k, 'S', 'body')
     # thorns over the withers, raked back (up-left)
-    thorn(s, 22, 6, 6, -1); thorn(s, 26, 5, 8, -1); thorn(s, 30, 4, 9, -1); thorn(s, 34, 5, 6, -1)
+    if not SPIKY:
+        thorn(s, 22, 6, 6, -1); thorn(s, 26, 5, 8, -1); thorn(s, 30, 4, 9, -1); thorn(s, 34, 5, 6, -1)
+    else:
+        crest(s, range(16, 38), lambda x: (max(1, 5 - abs(x - 28) // 3) // 2 + 1) if x < 36 else 1)
+        spike_row(s, ((20, 2), (24, -1), (28, -3), (32, -4), (36, -1)), -1)
     # tusks
     near = [(0, 0), (1, 0), (1, -1), (2, -1), (2, -2), (2, -3), (3, -3), (3, -4), (3, -5), (3, -6), (2, -7),
             (2, -8), (1, -8)]
@@ -323,53 +387,72 @@ def se(big_near=True):
 
 
 # =====================================================================================================================
-# UP-RIGHT ('ne'): the back view turned. The rump nearest (down-left, round, lit on top), the back rising up-right to
-# the mane hump and its thorns; the head mostly behind the hump: only the near (right, big) tusk's curl past the
-# near cheek and the ear tips. big_near=False ('nw' source): no tusk on the near side, just the cheek.
+# UP-RIGHT ('ne'): the back view turned (round 3 fix, owner Dec 20 12:23: "the haunches ... aren't reading ... like
+# he has 3 legs ... there's no tail"). Seen from behind-right, so the rump is nearest (down-left) and the clearest
+# part: its back face as TWO round haunches split by a dark crease, the thin dark tail hanging from the top of the
+# crease with its tuft, and under each haunch its own hind leg with ground showing between them (far hind a row
+# higher). The near flank runs up-right from the near haunch (a thigh line where it turns) to the high shoulder
+# hump with the spikes; the two fore legs beyond, the near one clear, the far one peeking past it. The head is
+# mostly hidden behind the hump: ear tips, the near cheek and (big_near) the big tusk's curl past it.
+# big_near=False ('nw' source): no tusk on the near side, just the cheek; the left shoulder's long gash.
 # =====================================================================================================================
 def ne(big_near=True):
     s = Spr()
-    sh = [(14, 10), (19, 6), (26, 4), (33, 5), (38, 9), (41, 15), (40, 22), (34, 26), (20, 24), (14, 18)]
+    sh = [(14, 10), (19, 6), (26, 4), (33, 5), (38, 9), (41, 15), (40, 22), (34, 26), (22, 25), (14, 18)]
     s.fill(poly(sh), 'a', 'body')
-    leg(s, 35, 23, 29, 3, False)      # far fore, highest
-    leg(s, 29, 24, 30, 4, True)       # near fore (beyond the rump, still on our side)
+    leg(s, 36, 23, 29, 3, False)      # far fore, highest, peeking past the near one
+    leg(s, 30, 24, 30, 4, True)       # near fore
     # the head's back and near cheek showing right of the hump, low
     cheek = [(37, 13), (41, 11), (44, 14), (45, 20), (42, 24), (38, 23)]
     s.fill(poly(cheek), 'a', 'head')
     shade(s, ('body',)); shade(s, ('head',), dark=1)
-    leg(s, 9, 24, 30, 3, False)       # far hind
-    rump = [(6, 17), (9, 13), (15, 11), (22, 12), (26, 16), (27, 22), (24, 27), (10, 27), (6, 23)]
-    s.fill(poly(rump), 'a', 'rump')
-    leg(s, 12, 26, GROUND, 4, True)   # near hind, lowest
-    shade(s, ('rump',))
+    # the rump's back face: two haunches split at x 14, the near (his right, screen-right) one bigger and nearer
+    far_h = [(5, 17), (7, 13), (10, 11), (14, 11), (14, 26), (7, 26), (5, 22)]
+    near_h = [(14, 11), (19, 10), (23, 12), (26, 15), (27, 21), (25, 27), (14, 27)]
+    s.fill(poly(far_h), 'a', 'hl'); s.fill(poly(near_h), 'a', 'hr')
+    leg(s, 8, 25, 30, 3, False)       # far hind under the far haunch, a row higher
+    leg(s, 17, 26, GROUND, 4, True)   # near hind under the near haunch, lowest; ground shows between the two
+    shade(s, ('hl',)); shade(s, ('hr',))
     for (x, y), r in list(s.reg.items()):
-        if r == 'rump' and x >= 22 and s.px[(x, y)] == 'a': s.put(x, y, 'd', 'rump')   # the haunch turning away
-    for (x, y) in ((22, 13), (23, 14), (24, 15), (25, 16)):
-        if s.reg.get((x, y)) == 'rump': s.put(x, y, 'd', 'rump')
+        if r == 'hr' and s.px[(x, y)] == 'a' and x >= 25: s.put(x, y, 'd', r)                 # near haunch turning
+    for y in range(22, 27): s.put(14, y, 'D', 'hl')                                            # the crease
+    for y in range(21, 27):                                                                     # its soft sides
+        if s.px.get((13, y)) in ('a', 'A'): s.put(13, y, 'd', 'hl')
+        if s.px.get((15, y)) in ('a', 'A'): s.put(15, y, 'd', 'hr')
+    for (x, y) in ((23, 12), (24, 13), (25, 14), (26, 16), (26, 17)):                         # thigh line
+        if s.reg.get((x, y)) == 'hr': s.put(x, y, 'd', 'hr')
+    for (x, y) in ((27, 12), (28, 13), (28, 14)):                                              # back dipping to the rump
+        if s.reg.get((x, y)) == 'body': s.put(x, y, 'd', 'body')
     # ear tips over the cheek
     for (x, y) in ((41, 11), (42, 10), (42, 9), (44, 12), (45, 11)): s.put(x, y, 'a', 'ear')
-    # mane on the hump up to row 0, strip down the spine toward the rump
-    for x in range(15, 41):
-        t0 = min([y for (xx, y), r in s.reg.items() if xx == x and r in ('body', 'rump')] or [99])
-        if t0 == 99: continue
-        L = max(1, 5 - abs(x - 28) // 3) + (x % 2)
-        for k in range(L):
-            if t0 - 1 - k >= 0: s.put(x - k // 2, t0 - 1 - k, 'T' if k >= L - 2 else 't', 'mane')
-    for (x, y) in ((16, 11), (17, 10), (18, 10), (18, 9), (19, 9), (20, 8), (21, 8), (21, 7), (22, 7)):
-        if s.reg.get((x, y)) in ('body', 'rump'): s.put(x, y, 't', 'mane')
+    if not SPIKY:   # round 2: mane on the hump up to row 0
+        for x in range(15, 41):
+            t0 = min([y for (xx, y), r in s.reg.items() if xx == x and r in ('body', 'hl', 'hr')] or [99])
+            if t0 == 99: continue
+            L = max(1, 5 - abs(x - 28) // 3) + (x % 2)
+            for k in range(L):
+                if t0 - 1 - k >= 0: s.put(x - k // 2, t0 - 1 - k, 'T' if k >= L - 2 else 't', 'mane')
+    else:
+        crest(s, range(17, 40), lambda x: max(1, 5 - abs(x - 29) // 3) // 2 + 1, ('body',))
     # scars on the near shoulder
     if big_near:
         for x0 in (31, 34, 37):
             for k in range(4): s.put(x0 + k // 2, 10 + k, 'S', 'body')
     else:
         for k in range(8): s.put(31 + k // 2, 9 + k, 'S', 'body')
-    thorn(s, 23, 7, 6, 1); thorn(s, 27, 5, 9, 1); thorn(s, 31, 4, 9, 1); thorn(s, 35, 7, 6, 1)
+    if not SPIKY:
+        thorn(s, 23, 7, 6, 1); thorn(s, 27, 5, 9, 1); thorn(s, 31, 4, 9, 1); thorn(s, 35, 7, 6, 1)
+    else:
+        spike_row(s, ((21, 2), (25, -1), (29, -3), (33, -4), (37, -1)), -1)
     if big_near:   # the big tusk curling up past the near cheek
         tusk(s, (42, 24), [(0, 0), (1, 0), (2, -1), (3, -2), (3, -3), (4, -4), (4, -5), (4, -6), (3, -7), (3, -8)],
              [(0, 1), (1, 1), (4, -3)])
-    # tail from the rump's back end, hanging
-    for (x, y) in ((6, 16), (5, 17), (5, 18), (5, 19)): s.put(x, y, 'h', 'tail')
-    s.put(4, 20, 'D', 'tail'); s.put(5, 20, 'D', 'tail')
+    # tail: from the top of the crease, hanging down over it, a lit edge on its left so it reads on the hide, a tuft
+    # (outlined in black on the hide, like every loose part, so it reads as its own thing over the haunches)
+    for y in range(10, 18):
+        s.put(14, y, 'd', 'tail'); s.put(13, y, 'k', 'tail'); s.put(15, y, 'k', 'tail')
+    for (x, y) in ((13, 18), (14, 18), (15, 18), (13, 19), (14, 19), (15, 19)): s.put(x, y, 'D', 'tail')
+    for (x, y) in ((12, 18), (12, 19), (16, 18), (16, 19), (13, 20), (14, 20), (15, 20)): s.put(x, y, 'k', 'tail')
     s.outline()
     return s
 
@@ -424,7 +507,7 @@ def main():
     out = Image.new('RGB', (big.width, big.height + 44), (20, 17, 14))
     out.paste(big, (0, 18))
     d = ImageDraw.Draw(out)
-    for m, name, col in ((TOP, 'thorn tips', (120, 60, 70)), (0, 'mane top', (150, 140, 110)),
+    for m, name, col in ((TOP, 'thorn tips', (120, 60, 70)), (0, 'crest top', (150, 140, 110)),
                          (4, 'back (withers)', (110, 150, 110)), (26, 'belly', (110, 130, 170)),
                          (GROUND + 1, 'hooves', (170, 110, 90))):
         y = row(m) + 18
