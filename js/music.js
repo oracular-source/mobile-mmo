@@ -15,12 +15,16 @@ function musOut(P){if(!P||!P.on)return;P.on=false;P.left=performance.now()/1000;
 function musTick(){
   const on=sfxOn()&&musVolume()>0&&actx&&actx.state==='running',a=on?AREA_OF[zoneId]:null,now=performance.now()/1000;
   const boss=on&&typeof mobs!=='undefined'&&mobs.find(m=>!m.dead&&m.state==='chase'&&BOSS_MUSIC[m.type]); // a boss with its own loop is fighting (MUS13)
-  const key=boss?BOSS_MUSIC[boss.type]:a&&MUSIC[a]||null;
-  if(key!==musKey){musOut(musP[musKey]);musKey=key;if(key){const P=musGet(key);P.next=P.M.loop?0:Math.max(P.next,now+2)}} // a breath after you arrive; a boss loop starts at once
+  let key=boss?BOSS_MUSIC[boss.type]:a&&MUSIC[a]||null;
+  if(boss&&boss.type==='malrec'&&boss.mf&&boss.mf.p2>=0)key='iris2'; // his second arms: part 2 (MUS14)
+  if(on&&!boss&&typeof finale!=='undefined'&&finale.on)key='iris2'; // the flood finale keeps part 2 going
+  if(key!==musKey){const O=musP[musKey];musOut(O);musKey=key;if(key){const P=musGet(key);P.next=P.M.loop?0:Math.max(P.next,now+2);
+    if(O&&P.M.from&&O.M===MUSIC_PIECES[P.M.from])P.sync=O.el.currentTime}} // a breath after you arrive; a boss loop starts at once; part 2 picks up on the same beat as part 1
+
   if(!key)return;const P=musP[key];
   if(P.on){const v=musVolume()*(P.M.vol||1);if(v!==P.v){P.v=v;musLevel(P,v,0.2)}return}
   if(now<P.next)return;
-  clearTimeout(P.off);const mid=P.left&&now-P.left<MUSIC_BACK&&!P.el.ended&&P.el.currentTime>1;if(!mid)P.el.currentTime=0;
+  clearTimeout(P.off);const mid=P.sync!=null||P.left&&now-P.left<MUSIC_BACK&&!P.el.ended&&P.el.currentTime>1;if(P.sync!=null){P.el.currentTime=P.sync;P.sync=null}else if(!mid)P.el.currentTime=0;
   P.on=true;P.v=musVolume()*(P.M.vol||1);musLevel(P,P.v,mid?3:0.3);
   const r=P.el.play();if(r&&r.catch)r.catch(()=>{P.on=false;P.next=performance.now()/1000+4}); // not allowed yet, or no connection: try again shortly
 }
