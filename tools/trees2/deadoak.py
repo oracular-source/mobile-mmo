@@ -202,11 +202,16 @@ def deadoak(size, v):
     T = Tree(); T.step = 3.0; T.kink = 0.55; T.wmin = 1.25; T.minL = [5, 6, 7][size]; T.outward = 0.22; T.twl = [3.0, 3.6, 4.2][size]; T.leafp = [0.008, 0.012, 0.015][size]; T.lich = size > 0
     Ht = [50, 72, 95][size] + rnd.randint(-2, 2)
     spread = [Ht * 1.0, Ht * (1.0 + 0.25 * rnd.random()), Ht * (1.05 + 0.25 * rnd.random())][size]
+    if v >= 4:   # owner (Dec 19 23:13): the extra ones branch their own way, not the same trees: twistier, reaching wider and lower
+        T.kink = 0.8; T.outward = 0.34; T.step = 2.6; spread *= 1.12; Ht -= 4 * (v % 2)
     tw = [5.0, 7.0, 9.0][size]
-    side = -1 if v in (0, 2) else 1
-    lean = [-0.18, 0.1, 0.05, -0.06][v]
+    # Dec 19 (owner: "a couple more trees for the graveyard", not all with holes): 8 variants; 4-7 reuse 0-3's build mirrored
+    # (heavy limb and lean to the other side) on their own seed, and only 3 of 8 have a hollow.
+    b = v % 4; mir = -1 if v >= 4 else 1
+    side = (-1 if b in (0, 2) else 1) * mir
+    lean = [-0.18, 0.1, 0.05, -0.06][b] * mir
     # the trunk: short and stout, slightly crooked; it splits at about a third of the height
-    split = Ht * (0.3 + rnd.random() * 0.06) * (0.75 if v == 3 else 1)
+    split = Ht * (0.3 + rnd.random() * 0.06) * (0.75 if b == 3 else 1)
     x, y = CX, BASE; ang = -math.pi / 2 + lean; n = max(2, int(split / 3))
     for i in range(n):
         ang += (rnd.random() - 0.5) * 0.18 + (-math.pi / 2 + lean - ang) * 0.3
@@ -216,10 +221,10 @@ def deadoak(size, v):
     roots(T, rnd, CX, BASE, tw, 2 if size else 1)
     # a hollow low on the trunk, or a knot hole a little higher
     hy = BASE - split * (0.35 + rnd.random() * 0.25)
-    T.holes.append((CX + lean * (BASE - hy) * 1.0 + (rnd.random() - 0.3) * tw * 0.25, hy, [0.6, 1, 1][size], [1, 1.5, 2][size]))
+    if v in (0, 3, 6): T.holes.append((CX + lean * (BASE - hy) * 1.0 + (rnd.random() - 0.3) * tw * 0.25, hy, [0.6, 1, 1][size], [1, 1.5, 2][size]))
     L = Ht * 0.3
     w = tw * 0.82
-    if v == 3:   # split trunk: two leaders rise from low down, each forking into its own crown
+    if b == 3:   # split trunk: two leaders rise from low down, each forking into its own crown
         for sd, wf in ((-1, 0.72), (1, 0.66)):
             a = -math.pi / 2 + sd * (0.32 + rnd.random() * 0.12)
             limb(T, rnd, x, y, a, L * 1.05, w * wf * 1.15, 1, a + sd * 0.28)
@@ -229,8 +234,8 @@ def deadoak(size, v):
         other = -math.pi / 2 - side * (0.55 + rnd.random() * 0.25)
         up = -math.pi / 2 + (rnd.random() - 0.5) * 0.4
         limb(T, rnd, x, y, heavy, L * 1.0, w * 0.9, 1, heavy + side * 0.12)
-        limb(T, rnd, x, y, other, L * (0.55 if v == 2 else 0.85), w * 0.75, 1, other - side * 0.05, snap=(v == 2))
-        if v == 2:   # the snapped limb's partner still grows, and a short stub sticks out low on the trunk
+        limb(T, rnd, x, y, other, L * (0.55 if b == 2 else 0.85), w * 0.75, 1, other - side * 0.05, snap=(b == 2))
+        if b == 2:   # the snapped limb's partner still grows, and a short stub sticks out low on the trunk
             limb(T, rnd, x, y, other + side * 0.35, L * 0.7, w * 0.45, 2, other + side * 0.25)
         limb(T, rnd, x, y, up, L * 0.75, w * 0.6, 1, up)
     # a broken-off stub of an old limb low on the trunk (bigger trees)
@@ -334,7 +339,7 @@ def make_all():
     for k, f in KINDS.items():
         pal = pal_for(k)
         for size in range(3):
-            for v in range(4):
+            for v in range(8 if k == 'deadoak' else 4):
                 out[(k, size, v)] = (f(size, v), pal)
     return out
 

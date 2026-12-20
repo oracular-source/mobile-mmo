@@ -4,6 +4,8 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 19',items:[
+    'Wolfwood is a pine wood now: tall Scots pines with orange trunks, big drooping firs and dark spruces, rusty fallen needles and pine cones under them.',
+    'The Sunken Graveyard\'s bare trees are old gnarled dead oaks, each one different, some hollow, with broken snags and stumps among them; its living trees round the edge are new too.',
     'Dungeon 1: Brother Iris now sits right in the middle of his altar, and the Bellringer\'s fallen bell fades see-through when you step behind it.',
     'Wolfwood has a new song: slow and watchful, with a steady half-time beat instead of the waltz the other areas use, nearly five minutes.',
     'Dungeon 1: Brother Iris has a new entrance: his empty robe lies slumped at the altar until you come near, then his threads haul him up; only his fires and the candles light him now.',

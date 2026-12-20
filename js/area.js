@@ -816,7 +816,7 @@ function pickByWeight(list,r){for(const [k,w] of list){if(r<w)return k;r-=w}retu
 // TREE1 (Art 2 DRAFT, Dec 19): the new trees, drawn as pixel pictures in tools/trees2/ (js/data/trees2.js): taller, in a range
 // of sizes, crowns of lit clumps. Live in the crossroads (his OK, Dec 19); other areas join TREES2_AREAS one at a time.
 const TREES2_ON=typeof TREES2!=='undefined'&&!(typeof location!=='undefined'&&/[?&]trees2=0/.test(location.search)); // live (owner, Dec 19 22:26: "these look fantastic"); ?trees2=0 shows the old trees
-const TREES2_AREAS={crossroads:1};
+const TREES2_AREAS={crossroads:1,wolfwood:1,graveyard:1}; // Wolfwood and the graveyard live (owner, Dec 19 23:12: "ship it")
 // Drafts (Dec 19 22:33, owner: Wolfwood next, leaning into pines; the graveyard's old dead oaks): only with ?trees2d.
 const TREES2_DRAFT=typeof location!=='undefined'&&/[?&]trees2d\b(?!=0)/.test(location.search),TREES2_DRAFTS={wolfwood:1,graveyard:1};
 const t2On=A=>TREES2_ON&&(!!TREES2_AREAS[A.id]||TREES2_DRAFT&&!!TREES2_DRAFTS[A.id]);
@@ -858,7 +858,7 @@ function pickTree(A,n,tx,ty){
     return treeImg('fir',toWood?pickByWeight(CONIFER_MIX,stand):'fir',size,shade,v)}
   // Dead: mostly crooked, some leaning or forked, a few snapped-off snags and stumps.
   const d=ah(tx,ty,34);
-  if(T2_NOW&&A.id==='graveyard'&&typeof TREES2!=='undefined'&&TREES2.pics['deadoak|1|0']){const k=d<0.78?'deadoak':d<0.92?'deadsnag':'deadstump',im=tree2Img(k,size,0,v);if(im)return im} // TREE1: the old dead oaks
+  if(T2_NOW&&A.id==='graveyard'&&typeof TREES2!=='undefined'&&TREES2.pics['deadoak|1|0']){const k=d<0.78?'deadoak':d<0.92?'deadsnag':'deadstump',im=tree2Img(k,size,0,k==='deadoak'?Math.floor(ah(tx,ty,35)*8):v);if(im)return im} // TREE1: the old dead oaks
   return treeImg('dead',d<0.38?'crooked':d<0.6?'lean':d<0.78?'forked':d<0.92?'snag':'stump',size,0,v);
 }
 // Grow a picture's drawn box [x0,y0,x1,y1] by a filled rect, clipped to the w x h canvas (whole pixels it touches).
