@@ -135,12 +135,43 @@ TAKES = {
               A2='C3 G3 C4 Eb4 | F2 C3 F3 Ab3 | Bb2 F3 Bb3 D4 | Eb3 Bb3 Eb4 G4 | Ab2 Eb3 Ab3 C4 | Bb2 F3 Bb3 D4 | G2 D3 G3 B3 | C3 G3 C4 Eb4',
               B='C3 G3 C4 Eb4 | F2 C3 F3 Ab3 | G2 D3 G3 B3 | G2 D3 G3 B3',
               ENDC='C3 G3 C4 Eb4 | G2 D3 G3 B3 | C3 G3 C4 Eb4 | C3 G3 C4 Eb4'),
+    # ---- Wolfwood, three 1-minute samples, the first with no waltz (owner, Dec 19 22:28: "getting sick of the waltz", "starting to feel
+    # a little bit samey": keep the vibe, change the chords and the beat). Four beats a bar, each its own groove and its own chord moves.
+    'wa': dict(name='wolfwood', beats=4, groove='walk', bpm=100, chime=62, sharp=False, land='D5:4', pulse=(73.4, 98.0), birds=0, orn=False, low=True, # Pine walk: D with the raised sixth (B natural over G)
+              T='D5:1 F5:1 A5:1.5 G5:.5 | B4:1 D5:1 G5:2 | F5:1 E5:.5 D5:.5 A4:2 | G4:1 C5:1 E5:2 | F5:1 D5:1 Bb4:1.5 C5:.5 | E5:1 G5:1 C5:2 | D5:1 B4:1 G4:1 A4:1 | D5:3 r:1',
+              T2='D5:1 F5:1 Bb5:2 | A5:.5 G5:.5 E5:1 C5:2 | D5:1 F5:1 A5:2 | G5:.5 E5:.5 C5:1 A4:2 | B4:1 D5:1 G5:1.5 F5:.5 | F5:2 D5:2 | E5:1 C5:1 G4:1 E5:1 | D5:3 r:1',
+              BR='A5:1 r:3 | B5:1 r:1 G5:1 r:1 | F5:1 r:3 | E5:2 G5:2', END='D5:1 F5:1 A5:1.5 G5:.5 | B4:1 D5:1 G5:2 | C5:1 E5:1 G4:2 | D5:4',
+              I='D3 A3 D4 F4 | G2 D3 B3 D4 | D3 A3 D4 F4 | C3 G3 C4 E4',
+              A='D3 A3 D4 F4 | G2 D3 B3 D4 | D3 A3 D4 F4 | C3 G3 C4 E4 | Bb2 F3 Bb3 D4 | C3 G3 C4 E4 | G2 D3 B3 D4 | D3 A3 D4 F4',
+              A2='Bb2 F3 Bb3 D4 | C3 G3 C4 E4 | D3 A3 D4 F4 | A2 E3 A3 C4 | G2 D3 B3 D4 | Bb2 F3 Bb3 D4 | C3 G3 C4 E4 | D3 A3 D4 F4',
+              B='D3 A3 D4 F4 | G2 D3 B3 D4 | Bb2 F3 Bb3 D4 | C3 G3 C4 E4',
+              ENDC='D3 A3 D4 F4 | G2 D3 B3 D4 | C3 G3 C4 E4 | D3 A3 D4 F4'),
+    'wb': dict(name='wolfwood', beats=4, groove='drive', bpm=112, chime=64, sharp=False, land='E5:4', pulse=(82.4, 65.4), birds=0, orn=False, low=True, # On the trail: E minor, the four-chord loop with no pull home
+              T='B4:.5 E5:.5 G5:1 F#5:.5 E5:.5 B4:1 | C5:.5 E5:.5 G5:1 E5:2 | D5:.5 G5:.5 B5:1 A5:.5 G5:.5 D5:1 | F#5:2 A5:1 F#5:1 | G5:1 F#5:.5 E5:.5 B4:2 | E5:1 G5:1 C5:2 | A4:.5 C5:.5 E5:1 D5:1 C5:1 | B4:3 r:1',
+              T2='E5:1 G5:1 C6:2 | B5:1 A5:.5 G5:.5 D5:2 | F#5:1 A5:1 D5:2 | E5:1 G5:.5 F#5:.5 E5:2 | G5:1 E5:1 C5:2 | D5:1 F#5:1 A5:2 | F#5:1 D5:1 B4:2 | E5:3 r:1',
+              BR='E5:.5 G5:.5 B5:1 r:2 | E5:.5 G5:.5 C6:1 r:2 | D5:.5 G5:.5 B5:1 r:2 | D5:.5 F#5:.5 A5:2 r:1',
+              END='B4:.5 E5:.5 G5:1 F#5:.5 E5:.5 B4:1 | C5:.5 E5:.5 G5:1 E5:2 | D5:1 F#5:1 A5:2 | E5:4',
+              I='E2 B2 E3 G3 | C3 G3 C4 E4 | G2 D3 B3 D4 | D3 A3 D4 F#4',
+              A='E2 B2 E3 G3 | C3 G3 C4 E4 | G2 D3 B3 D4 | D3 A3 D4 F#4 | E2 B2 E3 G3 | C3 G3 C4 E4 | A2 E3 A3 C4 | B2 F#3 B3 D4',
+              A2='C3 G3 C4 E4 | G2 D3 B3 D4 | D3 A3 D4 F#4 | E2 B2 E3 G3 | C3 G3 C4 E4 | D3 A3 D4 F#4 | B2 F#3 B3 D4 | E2 B2 E3 G3',
+              B='E2 B2 E3 G3 | C3 G3 C4 E4 | G2 D3 B3 D4 | D3 A3 D4 F#4',
+              ENDC='E2 B2 E3 G3 | C3 G3 C4 E4 | D3 A3 D4 F#4 | E2 B2 E3 G3'),
+    'wc': dict(name='wolfwood', beats=4, groove='half', bpm=88, chime=69, sharp=False, land='A4:4', pulse=(55.0, 58.3), birds=0, orn=False, low=True, # The hollow: A minor leaning on the B-flat just above it, half-time
+              T='A4:1 C5:1 E5:2 | F5:1 D5:1 Bb4:2 | C5:1 E5:1 A5:1.5 G5:.5 | B4:2 D5:2 | C5:1 F5:1 A5:2 | Bb5:1 A5:.5 F5:.5 D5:2 | D5:1 B4:1 G4:1 A4:1 | A4:3 r:1',
+              T2='A5:1 G5:.5 F5:.5 C5:2 | D5:1 G5:1 B5:2 | A5:1 E5:1 C5:2 | D5:1 F5:1 Bb5:2 | A5:1 F5:1 D5:2 | F5:1 D5:1 Bb4:2 | B4:1 D5:1 G5:1 F5:1 | E5:3 r:1',
+              BR='E5:2 r:2 | F5:2 r:2 | E5:1 C5:1 A4:2 | Bb4:2 D5:2', END='A4:1 C5:1 E5:2 | F5:1 D5:1 Bb4:2 | B4:2 D5:2 | A4:4',
+              I='A2 E3 A3 C4 | Bb2 F3 Bb3 D4 | A2 E3 A3 C4 | G2 D3 G3 B3',
+              A='A2 E3 A3 C4 | Bb2 F3 Bb3 D4 | A2 E3 A3 C4 | G2 D3 G3 B3 | F2 C3 F3 A3 | Bb2 F3 Bb3 D4 | G2 D3 G3 B3 | A2 E3 A3 C4',
+              A2='F2 C3 F3 A3 | G2 D3 G3 B3 | A2 E3 A3 C4 | Bb2 F3 Bb3 D4 | D3 A3 D4 F4 | Bb2 F3 Bb3 D4 | G2 D3 G3 B3 | A2 E3 A3 C4',
+              B='A2 E3 A3 C4 | Bb2 F3 Bb3 D4 | A2 E3 A3 C4 | Bb2 F3 Bb3 D4',
+              ENDC='A2 E3 A3 C4 | Bb2 F3 Bb3 D4 | G2 D3 G3 B3 | A2 E3 A3 C4'),
 }
 
 def take(k):
     o = TAKES[k]; sh = (lambda s: s.replace('F5', 'F#5').replace('F4', 'F#4')) if o['sharp'] else (lambda s: s)
-    full.spb = 60 / o['bpm']; full.bar = bar = 3 * full.spb; spb = full.spb
-    full.M = M = Mix(75); marks = {'breaks': [], 'pulse': o['pulse']}; P = full.P
+    full.BEATS = o.get('beats', 3); full.GROOVE = o.get('groove', 'waltz') # 4 beats from Wolfwood on
+    full.spb = 60 / o['bpm']; full.bar = bar = full.BEATS * full.spb; spb = full.spb
+    full.M = M = Mix(120); marks = {'breaks': [], 'pulse': o['pulse']}; P = full.P
     I, A, A2, B = (bars(o[x]) for x in ('I', 'A', 'A2', 'B'))
     TT, TT2, BRK = o.get('T', T), o.get('T2', T2), o.get('BR', THREAD)
     OR = o.get('orn', True); UP = 24 if o.get('low') else 12; HG = -12 if o.get('low') else 12

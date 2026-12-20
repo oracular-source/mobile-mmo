@@ -40,6 +40,8 @@ ORN = True # turns on long notes (graveyard yes; the crossroads plays plain: "to
 ARPUP = 0 # running notes this many more half steps down (crossroads 12: an octave lower)
 HIGH = 12 # the glass doubling the tune: 12 an octave up, -12 an octave down
 BD2 = 'A4:1 D5:1 F5:1 | E5:3 | C#5:1 E5:1 F5:1 | r:3' # breakdown 2: the music box whispers the opening
+BEATS = 3 # beats in a bar: 3 = the waltz (graveyard, crossroads, town, tunnel); 4 from Wolfwood on (owner, Dec 19 22:28: "getting sick of the waltz")
+GROOVE = 'waltz' # with BEATS 4: 'walk' (low note on 1 and 3, chords on 2 and 4), 'drive' (steady eighth-note bass), 'half' (half-time: low on 1, chord and knock on 3)
 SKIP = set() # sections left out: '9b', 'solo2', '14a' (shorter songs, a different shape per area) # the low pulse: home note, and the note under the quiet parts (Hz) # who sings the middle tune, and how far down
 # the solo: running eighths over the A chords, each bar outlining its chord
 # owner, Dec 19 00:37: the running-eighths solo was "too much too quickly"; now mostly one note a beat, a few pairs
@@ -61,16 +63,32 @@ def lead(t0, notes, inst, vel, pan=0., shift=0, rev=.35, orn=True):
     vel *= bank.LEADV; b = 0; orn = orn and ORN
     seq = ornament(notes) if (orn and isinstance(notes, str)) else (notes if not isinstance(notes, str) else [(num(n_) if n_ else None, l) for n_, l in tune(notes)])
     for m, l in seq:
-        if m is not None: M.play(t0 + b * spb, inst, (num(m) if isinstance(m, str) else m) + shift, l * spb * .92, vel * (1.12 if b % 3 == 0 else 1), pan, rev)
+        if m is not None: M.play(t0 + b * spb, inst, (num(m) if isinstance(m, str) else m) + shift, l * spb * .92, vel * (1.12 if b % BEATS == 0 else 1), pan, rev)
         b += l
 def third(t0, notes, inst, vel, pan, ch): # a second voice under the tune, only on notes of the chord below
     b = 0; ch = nums(ch); seq = notes if not isinstance(notes, str) else [(num(n_) if n_ else None, l) for n_, l in tune(notes)]
     for m, l in seq:
         if m is not None:
-            pcs = {x % 12 for x in ch[min(int(b // 3), len(ch) - 1)]}; c = [k for k in range(m - 9, m - 2) if k % 12 in pcs]
+            pcs = {x % 12 for x in ch[min(int(b // BEATS), len(ch) - 1)]}; c = [k for k in range(m - 9, m - 2) if k % 12 in pcs]
             if c: M.play(t0 + b * spb, inst, max(c), l * spb * .9, vel, pan, .4)
         b += l
+def groove4(t0, ch, bass=.42, chord=.2, drum=0., back=1.): # the 4-beat grooves (Wolfwood on): no oom-pah-pah
+    for i, c in enumerate(nums(ch)):
+        tt = t0 + i * bar; r = c[0] - (12 if c[0] >= 45 else 0); f = c[1] - (12 if c[1] >= 52 else 0)
+        if GROOVE == 'drive': # a steady low pulse in eighths, the chord held soft on 1 and 3: something you can nod to
+            if bass: [M.play(tt + k * spb / 2, P['bass'], r if k < 6 else f, spb * .42, bass * bank.BASSV * (.95 if k % 2 == 0 else .6), -.15, .25) for k in range(8)]
+            if chord: [M.play(tt + b * spb, P['chord'], x, spb * 1.8, chord * .6 * bank.CHORDV, .35, .35) for b in (0, 2) for x in c[2:4]]
+            if drum: [M.play(tt + b * spb, P['drum'], 0, .2, drum * (.8 if b in (0, 2) else .45), 0, .2) for b in (0, 1, 2, 3)]
+        elif GROOVE == 'half': # half-time: a low note on 1, the chord on 3 with the knock, lots of air
+            if bass: M.play(tt, P['bass'], r, spb * 1.6, bass * bank.BASSV, -.15, .25); M.play(tt + 2.5 * spb, P['bass'], f, spb * .8, bass * .55 * bank.BASSV, -.15, .25)
+            if chord: [M.play(tt + 2 * spb, P['chord'], x, spb * 1.5, chord * .8 * bank.CHORDV, .35, .35) for x in c[2:4]]
+            if drum: M.play(tt, P['drum'], 0, .3, drum * .7, 0, .2); M.play(tt + 2 * spb, P['drum'], 0, .25, drum * .8 * back, 0, .2)
+        else: # 'walk': low note on 1, its fifth on 3, light chords on 2 and 4, the knock on 1 and 3
+            if bass: M.play(tt, P['bass'], r, spb * .9, bass * bank.BASSV, -.15, .25); M.play(tt + 2 * spb, P['bass'], f, spb * .9, bass * .8 * bank.BASSV, -.15, .25)
+            if chord: [M.play(tt + b * spb, P['chord'], x, spb * .7, chord * .75 * bank.CHORDV, .35, .35) for b in (1, 3) for x in c[2:4]]
+            if drum: M.play(tt, P['drum'], 0, .3, drum * .8, 0, .2); M.play(tt + 2 * spb, P['drum'], 0, .2, drum * .5 * back, 0, .2)
 def oompah(t0, ch, bass=.42, chord=.2, drum=0., back=1.):
+    if BEATS == 4: return groove4(t0, ch, bass, chord, drum, back)
     for i, c in enumerate(nums(ch)):
         tt = t0 + i * bar; r = c[0] - (12 if c[0] >= 45 else 0)
         if bass: M.play(tt, P['bass'], r, spb * .9, bass * bank.BASSV, -.15, .25)
@@ -83,13 +101,15 @@ def arp(t0, ch, inst, vel, pan=-.4, up_=12):
     up_ += ARPUP
     for i, c in enumerate(nums(ch)):
         tt = t0 + i * bar; lo = c[1] if c[1] < 60 else c[1] - 12
-        for k, m in enumerate((c[0] + 12, lo + 12, c[2] + 12 - up_, c[3] + 12 - up_, c[2] + 12 - up_, lo + 12)):
+        pat = (c[0] + 12, lo + 12, c[2] + 12 - up_, c[3] + 12 - up_, c[2] + 12 - up_, lo + 12)
+        if BEATS == 4: pat = (c[0] + 12, c[2] + 12 - up_, lo + 12, c[3] + 12 - up_, c[0] + 12, c[2] + 12 - up_, c[3] + 12 - up_, lo + 12)
+        for k, m in enumerate(pat):
             M.play(tt + k * spb / 2, inst, m, spb * .45, vel * .7 * bank.CHORDV * (1.15 if k == 0 else 1), pan, .4)
 def pad(t0, ch, v=.045): # follows the chords bar by bar, never one long note
     for i, c in enumerate(nums(ch)):
         M.play(t0 + i * bar, 'choir', c[2], bar * .96, v, .3, .7); M.play(t0 + i * bar, 'choir', c[3], bar * .96, v * .78, -.3, .7)
 def fill(t0): # end of a section: a little run on the knock across the last bar's beats 2 and 3
-    for k, (b, v) in enumerate(((1, .25), (1.5, .3), (2, .35), (2.5, .42))): M.play(t0 + b * spb, P['drum'], 0, .15, v * .8, -.2 + k * .13, .2)
+    for k, (b, v) in enumerate(((BEATS - 2, .25), (BEATS - 1.5, .3), (BEATS - 1, .35), (BEATS - .5, .42))): M.play(t0 + b * spb, P['drum'], 0, .15, v * .8, -.2 + k * .13, .2)
 
 def make(name, game=False):
     """Writes out/music/bank/<name>.mp3 (a draft at -29 LUFS); game=True writes audio/<name>.mp3 at the game's level instead

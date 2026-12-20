@@ -31,6 +31,20 @@ button.on{border-color:var(--amb);background:#2c2418;transform:translateY(2px);b
 @media(max-width:600px){.pair{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){button.on{transform:none}}
 </style></head><body>
+<div class="band" id="mus9a">
+<p class="tag">Sound chat · Wolfwood, three samples, no waltz · Dec 19 · <b>waiting on you</b></p>
+<h2>Wolfwood: three samples, four beats a bar</h2>
+<p class="note">Your note: same vibe, but stop the waltz and change the chords. All three keep the Toy Box sound (music box, glass harmonica, celesta, played plain and low). But the waltz is gone: each has four beats a bar, with its own groove and its own chord moves, none of the old "minor, then the chord that pulls home" pattern. They run a bit past a minute because a 4-beat bar is longer.</p>
+<div class="clips" style="grid-template-columns:minmax(0,1fr)">
+<figure class="clip song"><video src="docs/media/clips/v0.627-stroll-wolfwood.mp4#t=0.1" muted loop playsinline preload="metadata"></video><audio src="docs/media/clips/mus9-wolfwood-1min-wa.mp3" controls preload="none" style="width:100%;margin-top:6px"></audio><figcaption><b>A · Pine walk</b> (1:30) A steady walking beat: a low note on 1 and 3, light chords on 2 and 4. D minor with a brighter note in it (a B natural over the G chord), which gives an old, folky colour. 100 beats a minute.</figcaption></figure><figure class="clip song"><video src="docs/media/clips/v0.627-stroll-wolfwood.mp4#t=0.1" muted loop playsinline preload="metadata"></video><audio src="docs/media/clips/mus9-wolfwood-1min-wb.mp3" controls preload="none" style="width:100%;margin-top:6px"></audio><figcaption><b>B · On the trail</b> (1:20) A steady low pulse under everything, something to nod your head to. The chords go round in a four-chord loop that never pulls home, like a path that keeps going. E minor, 112 beats a minute.</figcaption></figure><figure class="clip song"><video src="docs/media/clips/v0.627-stroll-wolfwood.mp4#t=0.1" muted loop playsinline preload="metadata"></video><audio src="docs/media/clips/mus9-wolfwood-1min-wc.mp3" controls preload="none" style="width:100%;margin-top:6px"></audio><figcaption><b>C · The hollow</b> (1:41) Half-time and roomy: a low note on 1, the chord and the knock on 3. A minor leaning on the B-flat chord just above it, which sounds watchful, like something in the trees. 88 beats a minute.</figcaption></figure>
+</div>
+<div class="ask"><b>Questions</b><ol>
+<li>A, B or C for Wolfwood (or a mix, like one's groove with another's chords)? <i>My pick: B, On the trail. It has the beat you can nod to and the most forward motion, and it feels the least like the songs before it.</i></li>
+<li>From here on (crypt, chapel, Dungeon 1), should each area get its own groove like these? <i>My pick: yes, a different groove per area, never the waltz again in new areas.</i></li>
+<li>The rat tunnel's Deep lantern is still a waltz and is waiting on you (questions under it). Put it in as it is, or redo it with four beats? <i>My pick: put it in as it is. It sits between the crossroads and the graveyard, which are waltzes too, and the change starts at Wolfwood.</i></li>
+</ol></div>
+<script>document.querySelectorAll('#mus9a .song').forEach(function(x){var a=x.querySelector('audio'),v=x.querySelector('video');a.addEventListener('play',function(){document.querySelectorAll('audio').forEach(function(b){if(b!==a)b.pause()});v.play().catch(function(){})});a.addEventListener('pause',function(){v.pause()})})</script>
+</div>
 <div class="band" id="mus8b">
 <p class="tag">Sound chat · the rat tunnel, Deep lantern full song · Dec 19 · <b>waiting on you</b></p>
 <h2>The rat tunnel: Deep lantern, full length (4:37)</h2>
