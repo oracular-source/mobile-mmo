@@ -55,6 +55,10 @@ func _ready() -> void:
 	hud.perf = perf
 	_layout()
 	get_viewport().size_changed.connect(_layout)
+	# Shows every fight picture and number size once, nearly invisible, so the first swing doesn't freeze (warmup.gd).
+	var w := preload("res://screen/warmup.gd").new()
+	pops.add_child(w)
+	w.setup(hud.ui)
 
 
 func _layout() -> void:
