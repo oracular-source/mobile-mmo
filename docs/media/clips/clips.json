@@ -26429,5 +26429,100 @@
    "4. Town 1: put the thinner woods in, with a wooden fence as the clear wall instead of an invisible one? My pick: yes, the fence.",
    "5. Crossroads sign: put the new one in? My pick: yes; the short dark board pointing north is its weakest part."
   ]
+ },
+ {
+  "version": "v0.895",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "draft",
+  "title": "DRAFT: Fallen logs and candles: questions",
+  "note": "Your ask (Dec 20): the logs and candles feel old. Three takes of each as pictures, true game light. Logs 6x at the crossroads, candles 8x by the chapel door. Nothing in the game has changed yet.",
+  "ask": [
+   "1. Which logs: A mossy, B split and hollow, C blown over with its roots, or keep all three as a set? My pick: all three, like the campfires, so no two spots look the same.",
+   "2. Which candles: A melted cluster, B iron holder, C on a skull, or keep all three? My pick: all three, each where it belongs: A at the chapel and graveyard, B in the monastery, C in the darkest corners.",
+   "3. Both Wolfwood logs are almost completely hidden behind trees: move them out into the open? My pick: yes, a step or two into a clearing."
+  ],
+  "for": [
+   "v0.895-old1-log-a.gif",
+   "v0.895-old1-log-b.gif",
+   "v0.895-old1-log-c.gif",
+   "v0.895-old1-log-today.gif",
+   "v0.895-old1-candle-a.gif",
+   "v0.895-old1-candle-b.gif",
+   "v0.895-old1-candle-c.gif",
+   "v0.895-old1-candle-today.gif"
+  ]
+ },
+ {
+  "version": "v0.895",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "draft",
+  "file": "v0.895-old1-log-a.gif",
+  "title": "DRAFT: LOG A: mossy, sinking into the ground",
+  "note": "Moss draped over the top, orange shelf fungus on the side, earth and grass creeping up its foot, rings on the cut end."
+ },
+ {
+  "version": "v0.895",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "draft",
+  "file": "v0.895-old1-log-b.gif",
+  "title": "DRAFT: LOG B: split and hollow",
+  "note": "A rotted hole you can look into, the top cracked open to pale wood, the far end snapped into splinters."
+ },
+ {
+  "version": "v0.895",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "draft",
+  "file": "v0.895-old1-log-c.gif",
+  "title": "DRAFT: LOG C: blown over",
+  "note": "An old grey tree torn up by its roots: the root plate standing on edge with earth in it, two broken branch stubs."
+ },
+ {
+  "version": "v0.895",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "draft",
+  "file": "v0.895-old1-log-today.gif",
+  "title": "DRAFT: LOG TODAY (for comparison)",
+  "note": "The log as it is in the game now."
+ },
+ {
+  "version": "v0.895",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "draft",
+  "file": "v0.895-old1-candle-a.gif",
+  "title": "DRAFT: CANDLES A: melted cluster",
+  "note": "Stubs of different heights grown together in one pool of wax, each flame on its own beat."
+ },
+ {
+  "version": "v0.895",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "draft",
+  "file": "v0.895-old1-candle-b.gif",
+  "title": "DRAFT: CANDLES B: iron holder",
+  "note": "One candle in a black iron dish with a finger ring, wax running down one side."
+ },
+ {
+  "version": "v0.895",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "draft",
+  "file": "v0.895-old1-candle-c.gif",
+  "title": "DRAFT: CANDLES C: on a skull",
+  "note": "A stub melted onto an old skull, wax over the brow."
+ },
+ {
+  "version": "v0.895",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "draft",
+  "file": "v0.895-old1-candle-today.gif",
+  "title": "DRAFT: CANDLES TODAY (for comparison)",
+  "note": "The candles as they are in the game now."
  }
 ]
