@@ -761,7 +761,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
         A.trees.push(treeAt(im,bx,by,by+13));HB_CUR=null;yield} // a pause per tree: the first of each kind and size draws its picture (pickTree)
       else{const own=hbOn&&sorter.tile(n,tx,ty);
       if(n==='boulder')drawBoulder(R,bx,by,name(tx,ty-1)!=='boulder',ah(tx,ty,16));
-      else if(n==='bush'||n==='dead_bush')drawBush(R,bx,by,n==='dead_bush',ah(tx,ty,5));
+      else if(n==='bush'||n==='dead_bush')drawBush(R,bx,by,n==='dead_bush',ah(tx,ty,5),A.id);
       else if(n==='grave')drawGrave(R,bx,by,ah(tx,ty,6),tx,ty);
       else if(n==='dug_grave')drawDug(R,bx,by,ah(tx,ty,7));
       else if(n==='rubble')drawRubble(R,bx,by,ah(tx,ty,8));
@@ -854,6 +854,13 @@ function cf2Take(look){const T2=CAMPFIRE2.takes;return T2[CF2_TAKE||look]||T2.A}
 // tools/logcandle2/draw.py); each picks look=A|B|C on its map line (A if none); ?log=X or ?candle=X shows one everywhere.
 const lcTake=k=>typeof location!=='undefined'&&(location.search.match(new RegExp('[?&]'+k+'=([ABC])'))||[])[1];
 const LOG2_TAKE=lcTake('log'),CANDLE2_TAKE=lcTake('candle');
+// OLD1, the last old props (Art 1 DRAFT, Dec 20): boulders, round bushes, little stones, hand carts as pictures (js/data/oldprops.js,
+// tools/oldprops/draw.py). Only with ?boulder= ?bush= ?stones= ?cart= (A|B|C) until he picks.
+const OP_TAKE={};['boulder','bush','stones','cart'].forEach(k=>{OP_TAKE[k]=typeof location!=='undefined'&&(location.search.match(new RegExp('[?&]'+k+'=([ABCMW])'))||[])[1]}); // M = a mix of the three, W = Wolfwood's bushes only
+// Which bush where: W = one of Wolfwood's, the base; the rest fit the place (A leafy, B berries, C scrub, D blossom, E gorse, F dead bramble, G dying).
+const BUSH_MIX={crossroads:[['W',0.4],['E',0.18],['D',0.16],['C',0.14],['A',0.12]],town1:[['W',0.45],['D',0.25],['B',0.18],['A',0.12]],
+  chapel:[['W',0.45],['G',0.35],['C',0.2]],wolfwood:[['W',0.7],['C',0.3]]};
+function opPic(R,k,X,Y,look){const r=ah(X/T,Y/T,151),t=look||(OP_TAKE[k]==='M'?(r<0.4?'A':r<0.75?'B':'C'):OP_TAKE[k]);if(!t||typeof OLDPROPS==='undefined')return false;const P=OLDPROPS.pal,O=OLDPROPS[k][t];O.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+O.ox+x,Y+O.oy+y,1,1,P[r[x]])});return true}
 function log2Take(look){const L=LOGCANDLE2.logs;return L[LOG2_TAKE||look]||L.A}
 function candle2Take(look){const L=LOGCANDLE2.candles;return L[CANDLE2_TAKE||look]||L.A}
 function lcPic(R,X,Y,t){const P=LOGCANDLE2.pal;t.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+t.ox+x,Y+t.oy+y,1,1,P[r[x]])})}
@@ -1097,7 +1104,7 @@ const SHRUB_MIX=[['leafy',0.36],['berry',0.16],['bilberry',0.18],['juniper',0.3]
 function shrubImg(kind,size,v,shade){
   const key=[kind,size,v,shade].join('|');if(SHRUB_IMGS[key])return SHRUB_IMGS[key];
   const W=40,Hh=28,ox=12,oy=10,c=document.createElement('canvas');c.width=W;c.height=Hh;const g=c.getContext('2d');
-  const bb=[W,Hh,-1,-1],R=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h);boxGrow(bb,x,y,w,h,W,Hh)},cells=new Map(),j=i=>ah(v,i,130+size*7);
+  const bb=[W,Hh,-1,-1],rec=[],R=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h);rec.push([x,y,w,h,col]);boxGrow(bb,x,y,w,h,W,Hh)},cells=new Map(),j=i=>ah(v,i,130+size*7); // rec: the same pixels, for bush tiles (drawBush)
   const cx=ox+8+Math.round((j(0)-0.5)*4),base=oy+15;
   if(kind==='juniper'){
     // Juniper: a low dark spiky mound of needles, a few pale blue berries on the big ones.
@@ -1120,7 +1127,7 @@ function shrubImg(kind,size,v,shade){
   let [x0,y0,x1,y1]=bb; // the box of what was drawn, kept while drawing (Firefox can block reading it back)
   if(readsPixels()){const d=g.getImageData(0,0,W,Hh).data;x0=W;x1=0;y0=Hh;y1=0;
     for(let y=0;y<Hh;y++)for(let x=0;x<W;x++)if(d[(y*W+x)*4+3]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
-  return SHRUB_IMGS[key]={c:c,ox:ox,oy:oy,box:[x0,y0,x1,y1],sh:0,shx:0,shrub:1}}
+  return SHRUB_IMGS[key]={c:c,ox:ox,oy:oy,box:[x0,y0,x1,y1],sh:0,shx:0,shrub:1,rec:rec}}
 function drawGiant(R,bx,by){
   // The dead giant tree: a huge pale bare trunk on a 4x4 footprint, branches spread far above the firs, a dark hollow at its foot.
   // (bx,by) = the footprint's bottom-left tile; base = the ground line.
@@ -1139,6 +1146,7 @@ function drawGiant(R,bx,by){
   [[-8,30,6],[12,46,9],[-2,70,7]].forEach(([x,y,l])=>{for(let k=0;k<l;k++)R(cx+x+(k%3===2?1:0),base-y-k,1,1,AP.barkDk)});
 }
 function drawBoulder(R,bx,by,top,r){
+  if(opPic(R,'boulder',bx,by))return;
   // Mossy grey boulders: the hillside the crypt tunnel comes up through. Each tile a rounded rock rising a little above it.
   const cx=bx+8,cy=by+8,rw=8+Math.floor(r*2),rh=9;
   for(let y=-rh-1;y<=rh+1;y++)for(let x=-rw-1;x<=rw+1;x++){const d=x*x/(rw*rw)+y*y/(rh*rh);if(d>1.18)continue;
@@ -1176,7 +1184,13 @@ function drawFrogRock(R,X,Y){
   FROG_ROCK.forEach((row,j)=>{for(let i=0;i<row.length;i++){const c=row[i];if(c==='.')continue;let b=FROG_ROCK.length-1;while(!at(i,b))b--;
     const soak=wet(x0+i,y0+b+1)&&j>b-5-(ah(X+(i>>1),Y,24)<0.4?1:0);R(x0+i,y0+j,1,1,(soak?W:C)[c])}});
 }
-function drawBush(R,bx,by,dead,r){
+function drawBush(R,bx,by,dead,r,area){
+  if(dead&&OP_TAKE.bush==='M'){opPic(R,'bush',bx,by,r<0.6?'F':'G');return}
+  if(!dead&&(OP_TAKE.bush==='W'||OP_TAKE.bush==='M')){ // owner, Dec 20 18:35: Wolfwood's bushes are the base everywhere, the new ones add flavour (about one in three)
+const tx=bx/T,ty=by/T,mix=OP_TAKE.bush==='M'&&BUSH_MIX[area],nb=mix&&pickByWeight(mix,ah(tx,ty,150));if(nb&&nb!=='W'){opPic(R,'bush',bx,by,nb);return}
+    const si=shrubImg(pickByWeight(SHRUB_MIX,ah(tx,ty,141)),ah(tx,ty,142)<0.45?1:ah(tx,ty,142)<0.75?0:2,Math.floor(ah(tx,ty,143)*4),Math.floor(ah(tx,ty,144)*3));
+    si.rec.forEach(([x,y,w,h,c])=>R(bx-si.ox+x,by-si.oy+y,w,h,c));return}
+  if(!dead&&opPic(R,'bush',bx,by))return;
   if(dead){const c=AP.twig;[[3,12,7,6],[8,12,6,5],[12,12,14,7],[8,12,9,4]].forEach(([x0,y0,x1,y1])=>{const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0));for(let i=0;i<=n;i++)R(bx+Math.round(x0+(x1-x0)*i/n),by+Math.round(y0+(y1-y0)*i/n),1,1,i<2?AP.trunk:c)});return}
   for(let y=-5;y<=4;y++)for(let x=-7;x<=7;x++){const d=x*x/49+y*y/25;if(d>1)continue;R(bx+8+x,by+10+y,1,1,d>0.75?AP.out:(x+y<-3?AP.leafHi:AP.leaf))}
 }
@@ -1480,6 +1494,7 @@ function drawBridge(R,bx,by,topEnd,botEnd,lEdge=true,rEdge=true){
   if(lEdge)rail(bx,1);if(rEdge)rail(bx+15,-1);
 }
 function drawRubble(R,bx,by,r){
+  if(opPic(R,'stones',bx,by))return;
   [[3,9,4,3],[8,11,5,3],[6,6,3,2],[11,7,3,3],[2,13,3,2]].forEach(([x,y,w,h],i)=>{if(i===4&&r<0.5)return;R(bx+x-1,by+y-1,w+2,h+2,AP.out);R(bx+x,by+y,w,h,i%2?AP.stoneDk:AP.stone);R(bx+x,by+y,w,1,AP.stoneHi)});
 }
 function drawFence(R,bx,by,l,rt,up,dn,grate,tx,ty){
@@ -2897,6 +2912,7 @@ function drawObj(g,R,o){
     [mid-24,mid+21].forEach(lx=>{R(lx,B-30,4,1,AP.out);R(lx+(lx<mid?0:3),B-30,1,3,AP.out);R(lx-1,B-28,5,7,AP.out);R(lx,B-27,3,5,'#ffb860');R(lx,B-27,3,1,'#ffe0a0')});
     return}
   if(k==='cart'){
+    if(OP_TAKE.cart){shadow(X+1,Y+13,W-2,3);opPic(R,'cart',X,Y);return}
     // The gravedigger's handcart with a shovel in it.
     shadow(X+2,Y+13,W-2,3);R(X+1,Y+3,W-6,9,AP.out);R(X+2,Y+4,W-8,7,AP.wood);R(X+2,Y+4,W-8,1,AP.woodHi);[8,16].forEach(x=>R(X+x,Y+4,1,7,AP.woodDk));
     R(X+W-6,Y+6,6,1,AP.out);R(X+W-4,Y+5,4,1,AP.woodHi);R(X+5,Y+9,6,6,AP.out);R(X+6,Y+10,4,4,AP.woodDk);R(X+7,Y+11,2,2,AP.ironHi);
