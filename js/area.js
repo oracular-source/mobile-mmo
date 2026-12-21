@@ -391,6 +391,10 @@ function* edgeWoodsGen(A){ // pauses after each row of edge trees
     {n:H,lo:-EDGE_DEPTH,hi:H+EDGE_DEPTH,src:(i,k)=>nm(k-1,i),at:(i,k)=>[-k,i],cv:wd.edgeLeft,shp:(x,y)=>[-x,y]},
     {n:H,lo:-EDGE_DEPTH,hi:H+EDGE_DEPTH,src:(i,k)=>nm(W-k,i),at:(i,k)=>[W-1+k,i],cv:wd.edgeRight,shp:(x,y)=>[wd.edgeRight.width-(x-W*T),y]}];
   const THIN=(MAPS[A.id]&&MAPS[A.id].edgeThin)||[],thinOf=(si,i)=>THIN.find(t=>['north','south','west','east'].indexOf(t[0])===si&&i>=t[1]&&i<=t[2]);
+  // THIN1 (owner, Dec 20: "they're so crammed"): an edgeThin stretch with a 6th number spreads its trees at least that many tiles
+  // apart, counting the map's own trees too, so the woods past the edge read as single trees like the woods inside.
+  const stood=[];if(THIN.some(t=>t[5]))for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(treeN[nm(x,y)])stood.push([x,y,0]);
+  const roomFor=(x,y,r)=>{if(stood.some(p=>Math.hypot(p[0]-x,(p[1]-y)*0.7)<Math.max(r,p[2])))return false;stood.push([x,y,r]);return true};
   for(let si=0;si<SIDES.length;si++){const S=SIDES[si];
     // The kind of wood an edge has: whatever tree is most common in its first few rows.
     const kindNear=i=>{const c={};for(let j=1;j<=4;j++)for(let d=-4;d<=4;d++){const n=S.src(i+d,j);if(treeN[n])c[n]=(c[n]||0)+1}
@@ -403,9 +407,10 @@ function* edgeWoodsGen(A){ // pauses after each row of edge trees
         if(roads.some(r=>Math.abs((i+0.5)*T-(r.a+r.b)/2-roadBend(r,(k-0.5)*T))<(r.b-r.a)/2+r.pad))continue;
         if(k>1&&ah(i,k,160+si*7)>(k===2?0.95:0.82))continue; // the first row has no gaps
         const th=thinOf(si,i);if(th&&ah(i,k,171+si*7)>th[3])continue; // CHAPEL1: edgeThin opens this stretch (first row too)
+        const thDead=!!th&&ah(i,k,169+si*7)<th[4];if(th&&th[5]&&!roomFor(...S.at(i,k),th[5]*(thDead?1.6:1)*(0.85+0.35*ah(i,k,177+si*7))))continue; // THIN1: each tree on its own
         const [tx,ty]=S.at(i,k),out=k===1?Math.floor(ah(i>>2,k,165+si*7)*8+ah(i,k,166+si*7)*4):0,al=Math.floor(ah(i,k,168+si*7)*7)-3, // uneven, so the tree line isn't ruled
           dx=k===1?0:Math.floor(ah(i,k,174+si*7)*11)-5,
-          bx=tx*T+(si===2?-out+dx:si===3?out+dx:al+(k>1?al:0)),by=ty*T+(si===0?-out+dx:si===1?out+dx:al+(k>1?al:0)),im=pickTree(A,th&&ah(i,k,169+si*7)<th[4]?'dead_tree':kindMix(i,k),tx,ty);
+          bx=tx*T+(si===2?-out+dx:si===3?out+dx:al+(k>1?al:0)),by=ty*T+(si===0?-out+dx:si===1?out+dx:al+(k>1?al:0)),im=pickTree(A,thDead?'dead_tree':kindMix(i,k),tx,ty);
         if(ty>=0&&ty<H||si<2){const [sx,sy]=S.shp(bx+8+im.shx,by+14);sh(S.cv,sx,sy,im.sh)}
         A.trees.push(treeAt(im,bx,by,by+13));yield;continue}
       const src=S.src(i,k);let n=null;
@@ -838,6 +843,7 @@ function shiftCol(hex,d){const n=parseInt(hex.slice(1),16),c=[n>>16,(n>>8)&255,n
 function pickByWeight(list,r){for(const [k,w] of list){if(r<w)return k;r-=w}return list[list.length-1][0]}
 // OLD1 lanterns (Art 1, Dec 20, owner: "too cute and basic", then his set): three lantern posts as pictures (js/data/lantern2.js,
 // tools/lantern2/draw.py); each lantern picks one with look=A|B|C on its map line (A if none); ?lamp=X shows that one everywhere.
+const SINK2_ON=typeof location!=='undefined'&&/[?&]sink2=A/.test(location.search); // SINK2 draft: ?sink2=A shows the new sinkhole and signpost pictures
 const STABLE2_TAKE=(typeof location!=='undefined'&&(location.search.match(/[?&]stable=([ABC])/)||[])[1])||'B'; // BLD1: take B (owner, Dec 20 17:18); ?stable=A|C still previews the others
 const LAMP2_TAKE=typeof location!=='undefined'&&(location.search.match(/[?&]lamp=([ABC])/)||[])[1];
 function lamp2Take(look){const T2=LANTERN2.takes;return T2[LAMP2_TAKE||look]||T2.A}
@@ -2199,7 +2205,10 @@ function gateImg(o){
   const PAD=4,UP=16,W=o.w*T,H=o.h*T,c=document.createElement('canvas');c.width=W+PAD*2;c.height=H+UP;const g=c.getContext('2d');
   g.translate(PAD-o.x*T,UP-o.y*T);drawObj(g,(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)},o);
   return{c:c,ox:PAD,oy:UP,box:[0,0,c.width-1,c.height-1]}}
+const CHAPEL2_ON=typeof location!=='undefined'&&/[?&]chapel2=A/.test(location.search); // CHDOOR1 draft: ?chapel2=A shows the redrawn chapel
 function chapelImg(o){
+  if(CHAPEL2_ON){const p=CHAPEL2.chapel,PAD=8,UP=72,c=document.createElement('canvas');c.width=o.w*T+PAD*2;c.height=o.h*T+UP+6;const g=c.getContext('2d'); // tools/chapel2/draw.py
+    g.fillStyle='rgba(0,0,0,0.35)';g.fillRect(PAD+6,UP+o.h*T-2,o.w*T-6,5);drawPic((x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)},p,PAD,UP);return {c:c,ox:PAD,oy:UP,box:null}}
   const W=o.w*T,H=o.h*T,PAD=8,UP=72,c=document.createElement('canvas');c.width=W+PAD*2;c.height=H+UP+4;const g=c.getContext('2d');
   const R=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x+PAD,y+UP,w,h)};
   const brick=(x0,y0,w,h,lit)=>{R(x0,y0,w,h,AP.cst);for(let yy=0;yy<h;yy+=4){R(x0,y0+yy+3,w,1,AP.cstMor);const off=((yy/4)%2)?4:0;for(let xx=off;xx<w;xx+=8)R(x0+xx,y0+yy,1,3,AP.cstMor)}if(lit)R(x0,y0,3,h,AP.cstHi)};
@@ -2547,6 +2556,8 @@ function drawObj(g,R,o){
       const py=Y-8;R(X+3,py,11,9,AP.out);R(X+4,py+1,9,7,'#2a2a30');R(X+4,py+1,2,6,'#4a4a54');R(X+3,py,11,2,AP.out);R(X+4,py,9,1,'#5a5a64'); // the black pot, lit on the left, a rim
       R(X+5,py+1,7,1,'#8a5a2a');R(X+6,py+1,2,1,'#b07a3a');R(X+10,py+1,1,1,'#6a8a3a')} // stew showing at the rim
     return}
+  if(k==='signpost'&&SINK2_ON){shadow(X+4,Y+14,11,2);drawPic(R,SINK2.signpost,X,Y);return} // SINK2 draft (tools/sink2/draw.py)
+  if(k==='sinkhole'&&SINK2_ON){drawPic(R,SINK2.sinkhole,X,Y);return}
   if(k==='signpost'){
     // Wooden signpost at the crossroads (heart pass, v0.59): an old post with a cap, one arm for each road. The west arm
     // points to the graveyard, the east one to the sinkhole, the north one up toward Wolfwood; the lower arm has lost a
@@ -3076,7 +3087,7 @@ function propSorter(A,g0,use){
       const th=TILE_HIT[A.rows[ty][tx]];if(AREA_TILES[A.rows[ty][tx]].walk||th==='none')return false;
       const wall=HB_WALLS.has(n)||th==='rail';if(wall&&!openAt(tx,ty-1))return false; // only a wall's north side can be walked behind
       return begin(tx*T,ty*T,T,T,{wall:wall?ty*T+(th==='rail'?4:0):null,flat:HB_FLAT.has(n),half:n==='bush',edge:wall})},
-    obj(o){if(!HB3_AREAS.has(A.id))return false;const st=HB_STAND.has(o.kind)?1:HB_OVER.has(o.kind)?2:0;if(!o.blocks&&!st)return false;
+    obj(o){if(!HB3_AREAS.has(A.id))return false;if(SINK2_ON&&o.kind==='sinkhole')return false; /* SINK2: a hole is flat, it stays in the ground under your feet */const st=HB_STAND.has(o.kind)?1:HB_OVER.has(o.kind)?2:0;if(!o.blocks&&!st)return false;
       if(st===1){const r=A.rows[o.y+o.h],t=r&&AREA_TILES[r[o.x]];if(t&&HB_WALLS.has(t.name))return false} // right behind a wall: the wall's top covers its foot, so it stays in the groundif(o.kind==='sconce'||o.kind==='banner'||o.kind==='bone_wall'||o.kind==='sinkhole')return false;
       return begin(o.x*T+(o.ox||0),o.y*T,o.w*T,o.h*T,{big:1,still:o.kind==='open_coffin'||HB_POST.has(o.kind),stand:st,flat:HB_FLAT.has(o.kind)&&!(o.kind==='open_coffin'&&(o.x*7+o.y*3)%4===3),half:HB_HALF.has(o.kind),wall:HB_KEEP.has(o.kind)?o.y*T:null,eye:o.kind==='orb_stand'})},
     done(){const k=cur,w=cv.width,h=cv.height;cur=null;use(g0);let y0=1e9,y1=-1,x0=1e9,x1=-1;

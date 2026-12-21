@@ -26282,5 +26282,152 @@
   "file": "v0.890-stable-heads.gif",
   "title": "IN GAME: the stable horses, heads over the doors (from your photo, at the mount's head size)",
   "note": "Your photo's pose at the mount head's size, then slimmer and a touch longer (your 17:46 note): ears up, a white star, a long thin nose that comes out over the door's top board; the neck slopes back into the stall's shade to one side (mirrored on the middle horse). True light, 4x."
+ },
+ {
+  "version": "v0.888",
+  "date": "2026-12-20",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.888-chapeldoor-today.png",
+  "title": "DRAFT: Chapel door today",
+  "note": "Today, for comparison."
+ },
+ {
+  "version": "v0.888",
+  "date": "2026-12-20",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.888-chapeldoor-new.png",
+  "title": "DRAFT: Chapel door, new",
+  "note": "The whole chapel front redrawn at the same size: a deep stone archway, the watching eye painted over the door, one door hanging open on stairs going down with ember light coming up."
+ },
+ {
+  "version": "v0.888",
+  "date": "2026-12-20",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.888-sinkhole-today.png",
+  "title": "DRAFT: Gnawbone's entrance today",
+  "note": "Today, for comparison."
+ },
+ {
+  "version": "v0.888",
+  "date": "2026-12-20",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.888-sinkhole-new.png",
+  "title": "DRAFT: Gnawbone's entrance, new",
+  "note": "Round 2, your note: the black in the south-west is filled in. It's one big mudslide from the lip all the way down into the dark. Torn grass and roots on the far side, a rat burrow, gnawed bones. Same size and same way in; the tree that covered half of it is gone."
+ },
+ {
+  "version": "v0.888",
+  "date": "2026-12-20",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.888-chapel-today.png",
+  "title": "DRAFT: Chapel today",
+  "note": "Today, for comparison."
+ },
+ {
+  "version": "v0.888",
+  "date": "2026-12-20",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.888-chapel-new.png",
+  "title": "DRAFT: Chapel, new trees",
+  "note": "Every tree stands on its own: 30 inside (was 210), a third of them dead oaks. The solid woods past the walls are spread out too, and so is the stretch of Wolfwood you walk in through. A short broken wall in the north keeps you out of the empty strip behind the chapel."
+ },
+ {
+  "version": "v0.888",
+  "date": "2026-12-20",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.888-chapel-camp.png",
+  "title": "DRAFT: Chapel, new camp in the west wood",
+  "note": "Three cultists round a fire (levels 11-12), a step up from the pair below them on the path. One lone wisp added lower down too. Phone view."
+ },
+ {
+  "version": "v0.888",
+  "date": "2026-12-20",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.888-town-today.png",
+  "title": "DRAFT: Town 1 woods today",
+  "note": "Today, for comparison."
+ },
+ {
+  "version": "v0.888",
+  "date": "2026-12-20",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.888-town-new.png",
+  "title": "DRAFT: Town 1 woods, new trees",
+  "note": "67 trees on the map (was 605), and you can see the whole town wall now. The woods past the edges are spread out the same way."
+ },
+ {
+  "version": "v0.888",
+  "date": "2026-12-20",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.888-fence-today.png",
+  "title": "DRAFT: Beside the castle today",
+  "note": "Today, for comparison: the trees are the wall."
+ },
+ {
+  "version": "v0.888",
+  "date": "2026-12-20",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.888-fence-new.png",
+  "title": "DRAFT: Beside the castle, new fence",
+  "note": "The same wooden fence as the horse paddock, from the town wall out to both sides. You can see through to the woods but not walk in."
+ },
+ {
+  "version": "v0.888",
+  "date": "2026-12-20",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.888-sign-today.png",
+  "title": "DRAFT: Crossroads sign today",
+  "note": "Today, for comparison."
+ },
+ {
+  "version": "v0.888",
+  "date": "2026-12-20",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.888-sign-new.png",
+  "title": "DRAFT: Crossroads sign, new",
+  "note": "A thicker post and one board per road: the grey one with the cross points to the graveyard, the rat-chewed one to Gnawbone. The bird keeps its spot."
+ },
+ {
+  "version": "v0.888",
+  "date": "2026-12-20",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "",
+  "title": "DRAFT: Chapel, town, Gnawbone and sign, questions",
+  "for": [
+   "v0.888-chapeldoor-today.png",
+   "v0.888-chapeldoor-new.png",
+   "v0.888-chapel-today.png",
+   "v0.888-chapel-new.png",
+   "v0.888-chapel-camp.png",
+   "v0.888-town-today.png",
+   "v0.888-town-new.png",
+   "v0.888-fence-today.png",
+   "v0.888-fence-new.png",
+   "v0.888-sinkhole-today.png",
+   "v0.888-sinkhole-new.png",
+   "v0.888-sign-today.png",
+   "v0.888-sign-new.png"
+  ],
+  "ask": [
+   "1. Chapel dungeon entrance: is this the look? My pick: yes.",
+   "2. Gnawbone's hole: does the mudslide read now? My pick: yes.",
+   "3. Chapel trees: put the spread-out trees and the new west camp in the game? My pick: yes.",
+   "4. Town 1: put the thinner woods in, with a wooden fence as the clear wall instead of an invisible one? My pick: yes, the fence.",
+   "5. Crossroads sign: put the new one in? My pick: yes; the short dark board pointing north is its weakest part."
+  ]
  }
 ]
