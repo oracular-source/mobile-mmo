@@ -604,6 +604,7 @@ function areaGroundOf(A){
     if(n==='iron_fence'||n==='gate'||n==='broken_fence'){return name(x,y)==='gate'?'dirt_path':'dead_grass'}
     if(A.tint==='earth')return 'cave_dirt'; // anything solid in the tunnel sits on damp earth
     if(A.instance){const nb=[[0,1],[0,-1],[1,0],[-1,0]].map(([dx,dy])=>AREA_TILES[tile(x+dx,y+dy)||'X']).find(t=>t.walk&&t.name!=='steps');return nb?nb.name:'floor'} // Dungeon 1: whatever floor is next to it
+    if(n==='pillar'&&A.tint==='crypt')return 'flagstone'; // the King's pillars stand on his stone, not on dead grass (it read as dirt)
     if(n==='rock'||n==='bones'||n==='coffin')return 'floor';
     if(A.tint==='dusk')return n==='fir'?'needles':'grass'; // ED1: firs drop needles here too (the crossroads' Wolfwood edge)
     if(A.tint==='wood')return n==='dead_tree'?'blight':'needles'; // firs and boulders on needles, dead trees in the blight
@@ -3316,8 +3317,8 @@ function g2Cob(A,types,at,d32,W,H){
    broken. I think broken looks the best" (grave slabs in the floor didn't read). Same calm recipe as the town's stone (g2Cob)
    in the crypt's blue-grey: big worn slabs in rows of uneven height, no grid; a lit top edge, a dark joint; tones close
    together; about one slab in six cracked or chipped, one in ten sunk a little; paler where the dead (and robbers) walk, door
-   to door; dust drifted against the walls, a shadow under the north wall, soft damp patches; and in places the floor has given
-   way to bare earth, never on the walked line. The King's rooms (flagstone) in a finer, better kept cut (owner: "use those floors in the Skeleton King's room"). */
+   to door; dust drifted against the walls, a shadow under the north wall, soft damp patches; and in a few small
+   spots, spread out, the floor has given way to bare earth. The King's rooms (flagstone) in a finer, better kept cut (owner: "use those floors in the Skeleton King's room"). */
 const CRYPT3=!(typeof location!=='undefined'&&/[?&]crypt3=0\b/.test(location.search));
 const crypt3On=A=>CRYPT3&&A.id==='crypt';
 const CRYPT3_WALK=[[22,20,22,31],[10,27,33,27],[22,31,22,43],[6,38,37,38]].map(l=>l.map(v=>v*T)); // the aisles, tiles
@@ -3333,7 +3334,10 @@ function crypt3Px(A,types,at,d32,W,H){
   const walk=(x,y)=>{let b=99;for(const [x0,y0,x1,y1] of CRYPT3_WALK){const u=Math.max(0,Math.min(1,((x-x0)*(x1-x0)+(y-y0)*(y1-y0))/((x1-x0)**2+(y1-y0)**2)));b=Math.min(b,Math.hypot(x-x0-u*(x1-x0),y-y0-u*(y1-y0)))}return b};
   const shade=(c,k)=>{const f=v=>Math.max(0,Math.min(255,Math.round(v*k)));return (c&0xff000000)|(f((c>>16)&255)<<16)|(f((c>>8)&255)<<8)|f(c&255)};
   const rowsY=[];for(let y=0,r=0;y<H;r++){const h=10+Math.floor(ah(r,3,904)*5);const cuts=[];let x=-Math.floor(ah(r,7,905)*20);while(x<W+40){cuts.push(x);x+=15+Math.floor(ah(r,x,906)*15)}rowsY.push([y,h,cuts]);y+=h}
-  const tx3=x=>x>=11*T&&x<33*T; // the coffin hall is the most broken room; the others a little less
+  // Where the floor has given way: small spots, spread out, one or two a room (owner, Dec 20 20:08: "less for sure. Like a third
+  // of what we have now ... spread it out. You can make it at the entrance too"): tile x, tile y, size.
+  const PITS=[[26.2,37.6,13],[17.6,40.4,11],[12.6,38.6,8],[34.4,38.9,9],[13.6,28.8,15],[24.6,29.4,12],[31.2,24.9,13],[28.6,31.0,9],[20.0,23.0,8],
+    [4.0,26.2,11],[8.2,30.2,12],[5.2,34.0,8],[36.9,30.0,13],[40.4,25.6,10],[38.4,34.0,8],[35.2,3.6,9]].map(([a,b,r])=>[a*T,b*T,r*1.45]);
   let ri=0;
   for(let y=0;y<H;y++){while(rowsY[ri+1]&&rowsY[ri+1][0]<=y)ri++;const [y0,RH,cuts]=rowsY[ri],ry=y-y0;let ci=0;
     for(let x=0;x<W;x++){const i=y*W+x;while(cuts[ci+1]<=x)ci++;if(at[i]===ki){d32[i]=crypt3King(x,y,dE[i],mid,big,sml,pack,shade,wall,W);continue}if(at[i]!==fi)continue;
@@ -3352,12 +3356,13 @@ function crypt3Px(A,types,at,d32,W,H){
         else if(h3<0.17&&w-sx+RH-ry<6+ah(id,x,913)*2)c=w-sx+RH-ry>5?CRK:DUST[2];
         if(drop){c=shade(c,0.72);if(ry<2)c=CRK;else if(ry===2)c=shade(c,0.85)}}
       // Hollows where the floor has given way: ragged pits of bare earth, a few slab pieces left lying in them
-      {const th=tx3(x)&&y>20*T&&y<32*T?0.66:0.715,v=big(x*1.15+9,y*1.4+5)+(mid(x+50,y)-0.5)*0.3+(sml(x,y)-0.5)*0.12-(e<8?0.12:0)-(wd<9?0.1:0);
-        const up3=big(x*1.15+9,(y-2)*1.4+5)+(mid(x+50,y-2)-0.5)*0.3+(sml(x,y-2)-0.5)*0.12-(e<8?0.12:0)-(wd<9?0.1:0);
+      {const th=0.5,pit=(x,y)=>{let v=0;for(const [px,py,pr] of PITS){const dx=x-px,dy=(y-py)*1.45;if(dx>pr*2||dx<-pr*2||dy>pr*2||dy<-pr*2)continue;v=Math.max(v,1.25-0.75*Math.hypot(dx,dy)/pr)}
+          return v<=0?0:v+(mid(x+50,y)-0.5)*0.7+(sml(x,y)-0.5)*0.35-(e<4?0.25:0)};
+        const v=pit(x,y),up3=v>th?pit(x,y-2):0;
         const left=ah(id,21,920)<0.3&&ry>1&&ry<RH-2&&sx>1&&sx<w*0.62;
         if(v>th){if(left)c=ry===2?shade(t[0],0.98):shade(t[1],0.86);
           else{c=EARTH[Math.floor(ah(x>>1,y>>1,914)*4)];if(up3<=th)c=CRK;else if(ah(x,y,921)<0.035)c=pack('#423a38')}} // the pit's north rim is in shadow
-        else if(v>th-0.025)c=shade(c,1.1)}
+        else if(v>th-0.05)c=shade(c,1.1)}
       // Dust and grit drifted along the walls, thicker in the corners; damp patches; the wall's own shadow on the north side.
       const dr=7*mid(x+7,y+3)+4*sml(x,y)-1.5;
       if(e<dr){c=DUST[e<dr-3?0:e<dr-1.5?1:2];if(ah(x,y,918)<0.02)c=GRIT}
@@ -3373,10 +3378,8 @@ function crypt3King(x,y,e,mid,big,sml,pack,shade,wall,W){
     if(ry===RH-1||sx===cw-1)c=pack('#25242e');
     else{c=ry===0?t[0]:sx===0?shade(t[1],1.06):ry===RH-2||sx===cw-2?shade(t[1],0.9):t[1];
       if(sml(x,y*1.5)>0.75)c=shade(c,0.95);
-      if(k<0.1){const z=Math.round(9+(ry-8)*0.8+(ah(id,ry>>1,932)-0.5)*3);if(sx===z)c=pack('#211f2a');else if(sx===z+1)c=shade(t[0],1.05)}
-      else if(k<0.17&&cw-sx+RH-ry<8)c=cw-sx+RH-ry>6?pack('#211f2a'):pack('#3f3a42')}}
-  if(e<9*mid(x+7,y+3)-3)c=pack(e<2?'#4a444b':'#3f3a42');
-  if(big(x+20,y+9)>0.7)c=shade(c,0.92);
+      if(k<0.035){const z=Math.round(9+(ry-8)*0.8+(ah(id,ry>>1,932)-0.5)*3);if(sx===z)c=pack('#211f2a');else if(sx===z+1)c=shade(t[0],1.05)}
+      else if(k<0.06&&cw-sx+RH-ry<7)c=cw-sx+RH-ry>6?pack('#211f2a'):pack('#3f3a42')}}
   let up=0;while(up<7&&y-up-1>=0&&!wall[(y-up-1)*W+x])up++;return up<7?shade(c,up<3?0.62:up<5?0.78:0.9):c}
 // The wall over that floor: the same ten rows, but dressed blocks of uneven length instead of ruled bricks, each its own tone,
 // a worn lip with nicks, damp at the foot.

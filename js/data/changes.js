@@ -7,7 +7,7 @@ const CHANGES=[
     'Wolfwood: the way out of the crypt is now a worn stone doorway in a torn-open bank, with an iron gate hanging open and stairs going down.',
     'Crypt: new fire bowls, wall torches and coffins, and a finer stone floor in the Skeleton King\'s rooms.',
     'Town 1: the gem cutter has a proper stall, with a striped awning, big crystals, cut stones that sparkle now and then, and a flickering lamp.',
-    'Crypt: a new floor and walls. Big worn stones, cracked and uneven, giving way to bare earth in places, with real stone blocks in the walls.',
+    'Crypt: a new floor and walls. Big worn stones, cracked and uneven, with a few spots of bare earth, with real stone blocks in the walls.',
     'The town has a real garden: a fenced plot by the well with beans, lavender, cabbages, carrots and a scarecrow, and a worn path leading to its gate.',
     'New bushes, boulders, stones and hand carts: yellow gorse and blossom at the crossroads, dead and dying bushes in the graveyard, craggy and mossy boulders, and carts loaded with sacks, earth or firewood.',
     'Wolfwood and the woods round the graveyard: far fewer trees, spread out so each one stands on its own, and you can cross between the crossroads, the graveyard and Wolfwood almost anywhere, not just on the road. Ironshell\'s pond keeps a ring of trees round it.',
