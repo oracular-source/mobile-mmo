@@ -3,28 +3,78 @@
  "title": "Art 2 lane",
  "clips": [
   {
-   "version": "v0.872",
+   "version": "v0.878",
    "date": "2026-12-20",
-   "tag": "build",
    "lane": "art2",
-   "file": "v0.872-boarcave-walkin.gif",
-   "title": "IN THE GAME: the boar cave, walking in from Wolfwood",
-   "note": "The new cave mouth (take C) where Greyfang's den was, both pines moved, the worn path in; inside, dark with daylight only from the way in, the 3 boars (level 12), the pillars, boulders and his straw bed at the back.",
-   "ask": [
-    "1. Does the cave read right in the game, mouth and room, at its true darkness (check it on your phone too)? My pick: yes."
-   ]
+   "tag": "draft",
+   "file": "v0.878-thin1-today-north.png",
+   "title": "DRAFT: THIN1 crossroads trees, today, north-west half",
+   "note": "Today: the trees as they stand (498 tree tiles inside the edges). True light, whole-area camera (zoomed out), 1 screen pixel per game pixel."
   },
   {
-   "version": "v0.872",
+   "version": "v0.878",
    "date": "2026-12-20",
-   "tag": "game",
    "lane": "art2",
-   "file": "v0.872-boarboss-cavefight.gif",
-   "title": "IN THE GAME: the Boar Boss fight in his cave",
-   "note": "He trots back, paws the ground (his aim follows you, then a dust puff and a faint streak on the floor mean it's locked) and charges straight down that line. Here you step aside: he runs past, skids and stands winded for 2 s. Run him into a pillar or boulder instead and he's stunned 3 s. 950 health, level 13 (option B).",
+   "tag": "draft",
+   "file": "v0.878-thin1-today-south.png",
+   "title": "DRAFT: THIN1 crossroads trees, today, south-east half",
+   "note": "Today: the trees as they stand (498 tree tiles inside the edges). True light, whole-area camera (zoomed out), 1 screen pixel per game pixel."
+  },
+  {
+   "version": "v0.878",
+   "date": "2026-12-20",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.878-thin1-a-north.png",
+   "title": "DRAFT: THIN1 crossroads trees, take A, north-west half",
+   "note": "Take A: about 4 in 10 trees kept (209), grouped into clumps with open clearings between; the east edge and the town wall keep a tree line; the borders with Wolfwood, the graveyard and Town 1 untouched (1 for 1). Cut tiles became grass, ferns, moss and a few bushes. True light, whole-area camera (zoomed out), 1 screen pixel per game pixel."
+  },
+  {
+   "version": "v0.878",
+   "date": "2026-12-20",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.878-thin1-a-south.png",
+   "title": "DRAFT: THIN1 crossroads trees, take A, south-east half",
+   "note": "Take A: about 4 in 10 trees kept (209), grouped into clumps with open clearings between; the east edge and the town wall keep a tree line; the borders with Wolfwood, the graveyard and Town 1 untouched (1 for 1). Cut tiles became grass, ferns, moss and a few bushes. True light, whole-area camera (zoomed out), 1 screen pixel per game pixel."
+  },
+  {
+   "version": "v0.878",
+   "date": "2026-12-20",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.878-thin1-b-north.png",
+   "title": "DRAFT: THIN1 crossroads trees, take B, north-west half",
+   "note": "Take B: about 3 in 10 kept (139), same clumps, more open ground. True light, whole-area camera (zoomed out), 1 screen pixel per game pixel."
+  },
+  {
+   "version": "v0.878",
+   "date": "2026-12-20",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.878-thin1-b-south.png",
+   "title": "DRAFT: THIN1 crossroads trees, take B, south-east half",
+   "note": "Take B: about 3 in 10 kept (139), same clumps, more open ground. True light, whole-area camera (zoomed out), 1 screen pixel per game pixel."
+  },
+  {
+   "version": "v0.878",
+   "date": "2026-12-20",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "",
+   "title": "DRAFT: THIN1 questions",
+   "for": [
+    "v0.878-thin1-today-north.png",
+    "v0.878-thin1-today-south.png",
+    "v0.878-thin1-a-north.png",
+    "v0.878-thin1-a-south.png",
+    "v0.878-thin1-b-north.png",
+    "v0.878-thin1-b-south.png"
+   ],
    "ask": [
-    "2. His normal swing uses his head-down wind-up picture plus a little lunge, and his death is his stun pictures then a fade (neither was drawn for him): draw him a real swing and death next? My pick: yes, one small round.",
-    "3. Play him yourself and tell me how the dodge feels on your phone (too easy, fair, too hard)? My pick: start with option B as built; I tune after your notes."
+    "1. Which crossroads: take A (4 in 10 trees kept) or take B (3 in 10)? My pick: A, still woodsy and the trees frame the roads, but you can see each tree now.",
+    "2. Once you pick, roll the same thinning out to the chapel, then Wolfwood, the graveyard and Town 1, one area at a time with before/after stills? My pick: yes.",
+    "3. When you said \"chapel trees\", did you mean the chapel is next, or that the crossroads should also mix in the chapel's dead oaks? My pick: chapel next; the crossroads stays green and leafy."
    ]
   },
   {
