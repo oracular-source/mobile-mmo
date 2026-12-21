@@ -20,6 +20,7 @@ var _open := PackedByteArray()       # w*h, 1 = a body fits somewhere in the til
 var _spot := PackedByteArray()       # w*h*2, where in the tile it stands
 var _no := PackedInt32Array()        # w*h, step bits a body doesn't fit through
 var _fields: Dictionary = {}         # goal tile index -> PackedInt32Array distances (least recently used first)
+var _nbr := PackedInt32Array()       # w*h*8, the tile index each of the 8 steps leads to, -1 = can't step (built once)
 
 
 func _init(m: GameMap, wade: float) -> void:
@@ -237,6 +238,18 @@ func _sync() -> void:
 				if _ok(x + dd.x, y + dd.y) and not body_line(_sx(x, y), _sy(x, y), _sx(x + dd.x, y + dd.y), _sy(x + dd.x, y + dd.y)):
 					_no[y * map.w + x] |= _bit(dd.x, dd.y)
 					_no[(y + dd.y) * map.w + x + dd.x] |= _bit(-dd.x, -dd.y)
+	# Every step out of every tile, worked out once: a distance map is then plain array reads (was ~11 ms each on a PC,
+	# ~40-50 ms on his phone, every time a chased player crossed into a new tile: his Dec 20 18:02 report).
+	_nbr.resize(n * 8)
+	_nbr.fill(-1)
+	for y in map.h:
+		for x in map.w:
+			if _open[y * map.w + x] == 0:
+				continue
+			for k in DIRS.size():
+				var dd: Vector2i = DIRS[k]
+				if _step(x, y, dd.x, dd.y):
+					_nbr[(y * map.w + x) * 8 + k] = (y + dd.y) * map.w + x + dd.x
 
 
 func _ok(x: int, y: int) -> bool:
@@ -288,15 +301,11 @@ func _field(gx: int, gy: int) -> PackedInt32Array:
 		while head < tail:
 			var i := q[head]
 			head += 1
-			var x := i % map.w
-			@warning_ignore("integer_division")
-			var y := i / map.w
 			var nd := f[i] + 1
-			for dd in DIRS:
-				if not _step(x, y, dd.x, dd.y):
-					continue
-				var j := (y + dd.y) * map.w + x + dd.x
-				if f[j] == FAR:
+			var b := i * 8
+			for s in 8:
+				var j := _nbr[b + s]
+				if j >= 0 and f[j] == FAR:
 					f[j] = nd
 					q[tail] = j
 					tail += 1
