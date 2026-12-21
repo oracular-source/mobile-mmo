@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 20',items:[
+    'The town has a real garden: a fenced plot by the well with beans, lavender, cabbages, carrots and a scarecrow, and a worn path leading to its gate.',
     'New bushes, boulders, stones and hand carts: yellow gorse and blossom at the crossroads, dead and dying bushes in the graveyard, craggy and mossy boulders, and carts loaded with sacks, earth or firewood.',
     'Wolfwood and the woods round the graveyard: far fewer trees, spread out so each one stands on its own, and you can cross between the crossroads, the graveyard and Wolfwood almost anywhere, not just on the road. Ironshell\'s pond keeps a ring of trees round it.',
     'New sound mix: the game now starts on a hand-tuned balance (your own hits and spells much softer, monsters a bit softer, music and ambience fuller), and every volume slider has room to go up or down. Your volume sliders were reset once to the new starting points.',

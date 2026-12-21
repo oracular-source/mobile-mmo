@@ -673,7 +673,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
       else if(gname==='flagstone'&&i===0&&!cobOn(A)){const sx=(ty%2)?8:0;R(bx,by,16,1,AP.flagLine);R(bx+sx,by,1,16,AP.flagLine);R(bx+1,by+1,6,1,AP.flagHi);
         if(r1<0.35){R(bx+4,by+5,1,1,AP.flagLine);R(bx+5,by+6,2,1,AP.flagLine);R(bx+7,by+7,1,2,AP.flagLine)} // a crack
         if(r2<0.18){R(bx+11,by+10,5,6,AP.ashG[1]);R(bx+11,by+10,5,1,AP.flagLine);R(bx+11,by+10,1,6,AP.flagLine);R(bx+13,by+13,1,1,AP.ashHi)}} // a corner gone, ash showing
-      else if(gname==='herbs'&&i===0&&!GARDEN_TAKE){for(let k=0;k<3;k++){const hx=bx+2+k*5,hy=by+7+((k+tx)%2);R(hx-1,hy+2,5,2,AP.out);R(hx,hy,3,3,AP.herb);R(hx-1,hy+1,1,2,AP.herb);R(hx+3,hy+1,1,2,AP.herb);R(hx,hy,1,1,AP.herbHi);R(hx+1,hy-1,1,1,AP.herbHi);
+      else if(gname==='herbs'&&i===0){for(let k=0;k<3;k++){const hx=bx+2+k*5,hy=by+7+((k+tx)%2);R(hx-1,hy+2,5,2,AP.out);R(hx,hy,3,3,AP.herb);R(hx-1,hy+1,1,2,AP.herb);R(hx+3,hy+1,1,2,AP.herb);R(hx,hy,1,1,AP.herbHi);R(hx+1,hy-1,1,1,AP.herbHi);
         if(ah(tx+k,ty,140)<0.4)R(hx+1+(k%2),hy,1,1,AP.herbFl)}R(bx,by+13,16,1,AP.dirt)}
       // Dungeon 1 (v0.63): flood water (ripples, a floating leaf of rot, the odd bone just under the surface) and stone steps.
       else if(gname==='flood'){if(i<2)R(x,y,4,1,AP.floodHi);else if(i===2)R(x+1,y+1,3,1,AP.floodDk);else if(i===3&&r1<0.12){R(x,y,3,1,AP.boneDk);R(x,y-1,1,1,AP.boneDk);R(x+2,y+1,1,1,AP.boneDk)}else if(i===4&&r1<0.25)R(x,y,1,1,AP.glint)}
@@ -863,7 +863,6 @@ const stoneLook=(area,r)=>RUINS.has(area)?(r<0.6?'B':'A'):(r<0.6?'A':'C');
 const inTown=(area,tx,ty)=>area==='town1'&&tx>9&&tx<32&&ty>2&&ty<22; // inside the town wall: only small bushes, tucked against it (owner, Dec 20)
 const BUSH_MIX={crossroads:[['W',0.4],['E',0.18],['D',0.16],['C',0.14],['A',0.12]],town1:[['W',0.45],['D',0.25],['B',0.18],['A',0.12]],
   chapel:[['W',0.45],['G',0.35],['C',0.2]],wolfwood:[['W',0.7],['C',0.3]]};
-const GARDEN_TAKE=typeof location!=='undefined'&&(location.search.match(/[?&]garden=([ABC])/)||[])[1];
 function opPic(R,k,X,Y,look){const r=ah(X/T,Y/T,151),t=look||(OP_TAKE[k]==='M'?(r<0.4?'A':r<0.75?'B':'C'):OP_TAKE[k]);if(!t||typeof OLDPROPS==='undefined')return false;const P=OLDPROPS.pal,O=OLDPROPS[k][t];O.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+O.ox+x,Y+O.oy+y,1,1,P[r[x]])});return true}
 function log2Take(look){const L=LOGCANDLE2.logs;return L[LOG2_TAKE||look]||L.A}
 function candle2Take(look){const L=LOGCANDLE2.candles;return L[CANDLE2_TAKE||look]||L.A}
@@ -2906,7 +2905,7 @@ function drawObj(g,R,o){
     [mid-24,mid+21].forEach(lx=>{R(lx,B-30,4,1,AP.out);R(lx+(lx<mid?0:3),B-30,1,3,AP.out);R(lx-1,B-28,5,7,AP.out);R(lx,B-27,3,5,'#ffb860');R(lx,B-27,3,1,'#ffe0a0')});
     return}
   if(k==='cart'){shadow(X+1,Y+13,W-2,3);opPic(R,'cart',X,Y,OP_TAKE.cart||o.look||'A');return}
-  if(k==='herb_garden'){if(GARDEN_TAKE)opPic(R,'garden',X,Y,GARDEN_TAKE);return} // GARDEN1 draft
+  if(k==='herb_garden'){opPic(R,'garden',X,Y,o.look||'B');return} // B the fenced plot (town); A raised beds, kept for another area (owner, Dec 20)
 }
 
 /* ---------- Ground fog: soft patches drifting over the fog zones (drawn under mobs so it never hides them) ---------- */
@@ -3019,7 +3018,7 @@ const hbTop=(y0,y1,flat,half)=>flat?y0:y1-hbBand(y1-y0+1,half)+1;
 // Things that lie flat on the ground are drawn taller than 16 px in this view but have no "up" to walk behind: they block
 // their whole shape (helpers' review: coffins, open graves, fallen bells). Tables, benches and counters block their whole
 // footprint, legs and the space between them, so you can't stand under one.
-const HB_FLAT=new Set(['coffin','open_coffin','smashed_coffin','sarcophagus','pine_box','dug_grave','fresh_dig','barrow','fallen_bell','bell_mold','slab','bedroll','cot','carpet','throne','fallen_log','saw_log','log_stack','firewood','robber_remains','hunter_remains','deer_bones','skull_pile','gnaw_pile']),
+const HB_FLAT=new Set(['coffin','open_coffin','smashed_coffin','sarcophagus','pine_box','dug_grave','fresh_dig','barrow','fallen_bell','bell_mold','slab','bedroll','cot','carpet','throne','fallen_log','herb_garden','saw_log','log_stack','firewood','robber_remains','hunter_remains','deer_bones','skull_pile','gnaw_pile']),
   HB_TABLE=new Set(['table','feast_table','gem_table','bench','pew','chop_block','orb_stand','altar','stall','market_stall']);
 // HB3 (owner, Dec 14): "anywhere you can walk behind something, it draws in front of you, and you never look like you're
 // standing on top of something". Anything whose picture rises above the ground it blocks (hbTop, the same line the hitbox

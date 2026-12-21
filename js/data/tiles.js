@@ -95,7 +95,7 @@ straw_bed    3 1 0      floor  0     -    0
 straw_nest   2 1 0      floor  0     -    0
 cave_daylight 1 1 0     floor  0     -    3
 fallen_log   3 1 1      ground 0     -    0
-herb_garden  4 4 0      ground 0     -    0
+herb_garden  4 4 1      ground 0     -    0
 stump        1 1 1      ground 0     -    0
 sunbeam      1 1 0      ground 0     -    3
 foxfire      1 1 0      ground 0     -    1

@@ -27032,7 +27032,9 @@
    "v0.903-old1-garden-b.gif",
    "v0.903-old1-garden-today.gif",
    "v0.903-old1-town-bushes.gif"
-  ]
+  ],
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.903",
@@ -27041,7 +27043,9 @@
   "tag": "draft",
   "file": "v0.903-old1-garden-a.gif",
   "title": "DRAFT: GARDEN A: raised beds",
-  "note": "Three plank beds with paths between: beans on poles, lavender, then cabbages and carrots. True light, 7x."
+  "note": "Three plank beds with paths between: beans on poles, lavender, then cabbages and carrots. True light, 7x.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.903",
@@ -27050,7 +27054,9 @@
   "tag": "draft",
   "file": "v0.903-old1-garden-b.gif",
   "title": "DRAFT: GARDEN B: fenced plot with a scarecrow",
-  "note": "One dug plot in a low woven fence, open at the front: beans, lavender, cabbages, carrots, and a scarecrow over them. True light, 7x."
+  "note": "One dug plot in a low woven fence, open at the front: beans, lavender, cabbages, carrots, and a scarecrow over them. True light, 7x.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.903",
@@ -27059,7 +27065,9 @@
   "tag": "draft",
   "file": "v0.903-old1-garden-today.gif",
   "title": "DRAFT: GARDEN TODAY (for comparison)",
-  "note": "The odd bushes beside it are already gone. True light, 7x."
+  "note": "The odd bushes beside it are already gone. True light, 7x.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.903",
@@ -27068,7 +27076,9 @@
   "tag": "live",
   "file": "v0.903-old1-town-bushes.gif",
   "title": "IN GAME: town bushes, small and beside the wall",
-  "note": "Only a few small ones inside the wall now, in the corners grass would grow over. The bigger new ones stay outside. True light, 5x."
+  "note": "Only a few small ones inside the wall now, in the corners grass would grow over. The bigger new ones stay outside. True light, 5x.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.903",
@@ -27077,7 +27087,9 @@
   "tag": "live",
   "file": "v0.903-old1-bushes-live.gif",
   "title": "IN GAME: the crossroads bushes",
-  "note": "Wolfwood's bushes with gorse, blossom, scrub and leafy ones mixed in. True light, 5x."
+  "note": "Wolfwood's bushes with gorse, blossom, scrub and leafy ones mixed in. True light, 5x.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.903",
@@ -27086,7 +27098,9 @@
   "tag": "live",
   "file": "v0.903-old1-gravebush-live.gif",
   "title": "IN GAME: a dying bush in the graveyard",
-  "note": "Five more dying or dead bushes across the graveyard, and a few dying ones round the chapel. True light, 6x."
+  "note": "Five more dying or dead bushes across the graveyard, and a few dying ones round the chapel. True light, 6x.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.903",
@@ -27095,6 +27109,17 @@
   "tag": "live",
   "file": "v0.903-old1-cart-live.gif",
   "title": "IN GAME: the woodcutters' cart",
-  "note": "Out in the open now, above the half-sawn trunk. True light, 6x."
+  "note": "Out in the open now, above the half-sawn trunk. True light, 6x.",
+  "answered": true,
+  "passed": true
+ },
+ {
+  "version": "v0.905",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "live",
+  "file": "v0.905-old1-garden-live.gif",
+  "title": "IN GAME: the town garden, with a path from the well",
+  "note": "Your pick B: the fenced plot with the scarecrow. A worn path runs from the well to a small wicket gate at its front. You walk round it now. True light, 7x."
  }
 ]

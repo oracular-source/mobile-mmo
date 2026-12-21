@@ -28,11 +28,11 @@ MAPS.town1 = {
     ',,,,,,,,TW,,,,,,,ssssssss,,,,,,bW,f,,bT,,,',
     ',,f,ff,,,W,,,,,,,:ssssss,,,,,,,,W,,,vb,,,T',
     'Tfb,T,,,,WW,::::::,:ss:,,,,,,,,WW,Tb,,v,,f',
-    ',,,,,,b,,,W,::,eee:::,:,,,,,,,,W,,,fbb,,,,',
-    ',bT,,,T,,,WW,,,eee,,,,:,,,,,,,WW,,,,fT,f,,',
-    ',,,,,,,b,,,WW,,eee:,,,::::,,,WW,vv,f,b,T,,',
-    'Tfb,,,,,,T,,WW,eee:,,,,,,,,,WW,,,vTvb,,b,,',
-    ',,bT,,,,,,,,,WW,,,,,,,,,,,,WW,,,,,,f,,,,,,',
+    ',,,,,,b,,,W,::,,,,:::,:,,,,,,,,W,,,fbb,,,,',
+    ',bT,,,T,,,WW,,,,,,,,,,:,,,,,,,WW,,,,fT,f,,',
+    ',,,,,,,b,,,WW,,,,,:,,,::::,,,WW,vv,f,b,T,,',
+    'Tfb,,,,,,T,,WW,,,,::,,,,,,,,WW,,,vTvb,,b,,',
+    ',,bT,,,,,,,,,WW,:::,,,,,,,,WW,,,,,,f,,,,,,',
     'bv,,v,,,,,,,,,WWW,,,,,,,,WWW,,,T,,,,,,f,,,',
     'fv,,,ff,v,,T,,,,WWWWWWWWWW,,vbf,,,,v,v,,,T',
     'vT,,,b,T,,,,v,Tf,,,,,,,T,,,,Tb,,v,,,,,,,,,',
@@ -74,8 +74,8 @@ obj wagon 11 6
 obj lantern 13 9 look=A
 # south: the well (paths from the square and on to the herb garden, a nook to meet at); townhouse cut (owner)
 obj well 19 17
-# the herb garden (GARDEN1, Art 1 DRAFT Dec 20): drawn only with ?garden=A|B until he picks; today the herb tiles (e) draw instead
-obj herb_garden 14 16
+# the garden (GARDEN1, owner, Dec 20: the fenced plot with the scarecrow), a worn path from the well to its gate
+obj herb_garden 14 16 look=B
 # north-west, beside the gate: the wizard's tower, taller, its door facing the square; he stands on the worn dirt
 # below his door with his scrying orb beside him (main quest)
 obj wizard_tower 15 3

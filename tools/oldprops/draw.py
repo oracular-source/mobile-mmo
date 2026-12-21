@@ -319,6 +319,11 @@ def garden_B(): # one dug plot inside a low woven fence, open at the front, furr
     for j,r in enumerate((' 998 ','99887','9N8N7','98887',' 876 ')): s.row(30,29+j,r)
     s.row(28,28,'sttttttss');s.row(30,25,'ttts');s.row(30,26,'tttss');s.row(30,27,'rrrrr')
     s.edge('M');paste(g,s,0,0)
+    for x in range(23,43): # the wicket gate, shut: thin upright slats on two rails
+        for y in(63,68): g.px(x,y,'t');g.px(x,y+1,'s')
+        if x%3==0:
+            for y in range(61,72): g.px(x,y,'u' if y<64 else 't')
+            g.px(x+1,71,'q')
     fence(3,21,65);fence(43,61,65)
     return g.out(-1,-8)
 P={'boulder':dict(A=boulder_A(),B=boulder_B(),C=boulder_C()),'bush':dict(A=bush_A(),B=bush_B(),C=bush_C(),D=bush_D(),E=bush_E(),F=bush_F(),G=bush_G()),
@@ -327,7 +332,7 @@ P={'boulder':dict(A=boulder_A(),B=boulder_B(),C=boulder_C()),'bush':dict(A=bush_
 if __name__=='__main__':
     root=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     with open(os.path.join(root,'js/data/oldprops.js'),'w') as f:
-        f.write("// OLD1 (Art 1, Dec 20): boulders, bushes, little stones and hand carts as pixel pictures (written by tools/oldprops/draw.py).\n// Which one where: js/area.js (BUSH_MIX, stoneLook), look= on a cart's map line. garden = draft, ?garden=A|B.\n'use strict';\nconst OLDPROPS="+json.dumps(dict(pal=PAL,**P),separators=(',',':'))+';\n')
+        f.write("// OLD1 (Art 1, Dec 20): boulders, bushes, little stones and hand carts as pixel pictures (written by tools/oldprops/draw.py).\n// Which one where: js/area.js (BUSH_MIX, stoneLook), look= on a cart's map line. garden: A raised beds (kept for another area), B the town's (obj herb_garden x y look=B).\n'use strict';\nconst OLDPROPS="+json.dumps(dict(pal=PAL,**P),separators=(',',':'))+';\n')
     im=Image.new('RGB',(340,104),(40,46,32))
     for r,(k,y) in enumerate((('boulder',2),('bush',25),('stones',50),('cart',70))):
         for i,t in enumerate(P[k]):

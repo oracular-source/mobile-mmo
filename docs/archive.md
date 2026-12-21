@@ -2080,6 +2080,7 @@ ORB1. ✅ **The Seeing Stone with the eye, live v0.620** (owner's pick B): the q
 
 
 ## Status trim, Dec 20 (Desk retro): older Last shipped lines
+- Art 1 Dec 20: lanterns got a love pass: wooden posts, stone lanterns and crooked rope-lashed posts, each place its own; two new stone lanterns in the graveyard (OLD1)
 - Code Dec 20: mana comes back slower in fights, so casters run dry after about a minute of nonstop casting and sitting matters; Druid and Wizard spells 12% stronger (BAL2 step 3, mana pass)
 - Art 1 Dec 20: campfires got a love pass: four different fire pits as pictures (stone ring, low pit, river stones, old mossy pit), each campfire its own look (OLD1)
 - Code Dec 20: Warrior's Defensive Stance is a switch: Battle (hit harder) or Defensive (25% less damage, double threat); Shield Bash and the stance fire mid-swing; Hamstring slows swings and bleeds; Bash into Cleave hits stunned mobs 20% harder (WAR2)
