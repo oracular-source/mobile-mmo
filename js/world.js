@@ -132,7 +132,7 @@ const GEM_GLINT={every:3,chance:0.6,step:0.1,seq:[0,1,2,1,0]};
 function gemLamp(f){const F=GEMSTALL2.lamp.f,n=Math.floor(time*6);gemPic(F[Math.floor(ah(n,f.x,171)*F.length)],f.x-1,f.y-4)}
 function gemGlint(f){const G=GEM_GLINT,n=Math.floor(time/G.every);if(ah(n,1,172)>G.chance||Math.floor(ah(n,2,173)*f.gn)!==f.gs-1)return;
   const k=Math.floor((time-n*G.every-ah(n,3,174)*(G.every-0.6))/G.step);if(k>=0&&k<G.seq.length)gemPic(GEMSTALL2.star[G.seq[k]],f.x-2,f.y-2)}
-// Crypt props pilot (?cryptprops=1): the brazier's and wall torch's flame pictures, 8 a second, each on its own beat.
+// Crypt props: the brazier's and wall torch's flame pictures, 8 a second, each on its own beat.
 function cpFlame(f){const p=CRYPTPROPS.props[f.cp],P=CRYPTPROPS.pal,F=p.flame,n=F.length,im=F[((Math.floor(time*8+f.x*0.37)%n)+n)%n];
   im.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.'){lx.fillStyle=P[r[x]];lx.fillRect(f.x-8+p.fox+x,f.y-3+p.foy+y,1,1)}})}
 function glowFlame(f){if(f.cp&&!f.hid){cpFlame(f);return}if(f.hid||(f.ent&&!malEntLit(f)))return;if(f.gl){gemLamp(f);return}if(f.gs){gemGlint(f);return}if(f.camp&&cf2Flame(f))return;if(f.l2&&lamp2Flame(f))return;if(f.out&&!f.out.dead){if(Math.floor(time*3+f.x)%2){lx.fillStyle='#8a8690';lx.fillRect(f.x,f.y-3,1,1);lx.fillRect(f.x+(Math.floor(time*1.5)%2),f.y-5,1,1)}return}if(f.c2){candle2Flame(f);return}if(f.tiny){const k=Math.floor(time*6+f.x)%3;lx.fillStyle='#ffb347';lx.fillRect(f.x,f.y-2-(k===1?1:0),1,2);lx.fillStyle='#ffe9a8';lx.fillRect(f.x,f.y-1,1,1)}else if(f.lamp){lx.fillStyle=Math.floor(time*5)%4?'#ffd27a':'#ffb347';lx.fillRect(f.x+4,f.y-4,2,3)}else flame(f.x,f.y,f.big)}

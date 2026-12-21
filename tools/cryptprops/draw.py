@@ -1,6 +1,6 @@
 """Crypt props love pass PILOT (Art 2 DRAFT, Dec 20): wooden coffin, stone coffin, brazier and wall torch as pixel pictures at true size.
 Run from the repo root: python3 tools/cryptprops/draw.py -> writes js/data/cryptprops.js and out/cryptprops-sheet.png (10x).
-Shown only with ?cryptprops=1, in the crypt. (ox, oy) = a picture's top-left from the object's tile top-left (tile = 16 px).
+In the crypt (live Dec 20). (ox, oy) = a picture's top-left from the object's tile top-left (tile = 16 px).
 
 RECIPE. Light from the top left; three shades + a highlight per material, shadows lean purple; the edge is a dark shade of the
 thing's own colour, never black. Duller than the characters. '~' and '-' are see-through shadow (they stay in the ground).
@@ -247,7 +247,7 @@ if __name__=='__main__':
     for p in PROPS.values():
         for f in p.get('flame',[]): assert len({len(r) for r in f})==1,f
     with open(os.path.join(root,'js/data/cryptprops.js'),'w') as f:
-        f.write("// Crypt props love pass pilot (Art 2 DRAFT, Dec 20): coffins, brazier, wall torch as pixel pictures (written by tools/cryptprops/draw.py).\n// Shown only with ?cryptprops=1 (js/area.js cpPic, js/world.js cpFlame); flame = pictures drawn after the light.\n'use strict';\nconst CRYPTPROPS="+json.dumps(dict(pal=PAL,props=PROPS),separators=(',',':'))+';\n')
+        f.write("// Crypt props love pass (Art 2, Dec 20): coffins, brazier, wall torch as pixel pictures (written by tools/cryptprops/draw.py).\n// Drawn in the crypt (js/area.js cpPic, js/world.js cpFlame); flame = pictures drawn after the light.\n'use strict';\nconst CRYPTPROPS="+json.dumps(dict(pal=PAL,props=PROPS),separators=(',',':'))+';\n')
     from PIL import Image
     im=Image.new('RGB',(150,46),(44,40,52))
     def put(rows,X,Y):

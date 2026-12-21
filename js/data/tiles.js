@@ -182,7 +182,7 @@ const OBJECT_SOLID = {
   town_gate: ['##..##', '##..##', '##..##', '##..##'],
   giant_tree: ['....', '....', '.##.', '####'],
   // the crypt tunnel's hillside in Wolfwood (v0.118, owner's pick D): a rounded rock face, the mouth in its south face
-  hill_face: ['..#####..', '.#######.', '#########', '#########', '#########', '.#######.'],
+  hill_face: ['.........', '.........', '...###...', '.#######.', '.########', '.#######.'],
 };
 
 

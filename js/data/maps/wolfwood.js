@@ -40,10 +40,10 @@ MAPS.wolfwood = {
     'nfnnnnnnnvvnn:vnnnFnkkktkkkkkkkkkkkkkktkk:::nnfnvnvvvnvnnnFnFnfn',
     'nnnnnnnnnnnnnn:nnnnnknkkkkkkkkkkkkkkkkkknt::fnffnffnnnnnnnnnnnnn',
     'FvnnFnFvnnnnnnn:nnnknnnkktkkkkkkkkkkkkktkk::nnnnnvvnnFnFnnnnnnFn',
-    'nvFvnnnnFnnFvnnn::nnkkknkkktkkkkkkkktkkkkk:::nnFnnnnfnnnvvvvvvnf',
+    'nvFvnnnnFnnnvnnn::nnkkknkkktkkkkkkkktkkkkk:::nnFnnnnfnnnvvvvvvnf',
     'vnnvnnnnnfvnnnnnn::nknnkkkkkkkkkkkkkkknkknn::nnnnnnnnnfnvvvvvvnn',
     'Ffnnfnnnnnnnnnnnnnn:nnknnkkkkkkkkkktkkkkknn:::nnvnnnnnnFnvvvvvnn',
-    'ffnFnnnnnnnnnnnnnnnn:::kktkkkkktkknnktnnnfnn:::nnnnnnnnnnvvvvvnn',
+    'ffnFnnnnnFnnnnnnnnnn:::kktkkkkktkknnktnnnfnn:::nnnnnnnnnnvvvvvnn',
     'nnffnFnnnnnnnnvnnnnnnn:::kvkkvnknnkfnvknnnnn:::nnnnnnnnnnvvvvvnF',
     'FvnnnnnFnnfvnnnnnnnnnnvvv:vffkknkFkvnnnnvnnnn:::nnnnnnnnnnnnnnnv',
     'nnnnvvnfnnnnnnnnnnnnnnnvvv::kFvFvnvnnnnvFnnnn:::nnnnnnnnnnnnvvnv',
@@ -121,7 +121,6 @@ critter crow 25.7 17.9
 critter owl 32.5 13.9   # on a limb of the new dead giant (TREE1)
 critter moth 53.5 29.4 3
 critter moth 58.5 43.6 2
-critter moth 9.5 15.6 2
 critter rabbit 49.1 39.1
 critter rabbit 32.9 37.6
 critter rabbit 37.4 37.2

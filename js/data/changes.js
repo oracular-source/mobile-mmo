@@ -4,6 +4,8 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 20',items:[
+    'Wolfwood: the way out of the crypt is now a worn stone doorway in a torn-open bank, with an iron gate hanging open and stairs going down.',
+    'Crypt: new fire bowls, wall torches and coffins, and a finer stone floor in the Skeleton King\'s rooms.',
     'Town 1: the gem cutter has a proper stall, with a striped awning, big crystals, cut stones that sparkle now and then, and a flickering lamp.',
     'Crypt: a new floor and walls. Big worn stones, cracked and uneven, giving way to bare earth in places, with real stone blocks in the walls.',
     'The town has a real garden: a fenced plot by the well with beans, lavender, cabbages, carrots and a scarecrow, and a worn path leading to its gate.',

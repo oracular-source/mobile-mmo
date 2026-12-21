@@ -3,81 +3,13 @@
  "title": "Art 2 lane",
  "clips": [
   {
-   "version": "v0.908",
+   "version": "v0.911",
    "date": "2026-12-20",
    "lane": "art2",
-   "tag": "draft",
-   "file": "v0.908-cryptexit-d.png",
-   "title": "DRAFT: Crypt exit, A with torn earth",
-   "note": "The doorway, gate and small mound you liked. The top is torn open: bare soil, more roots, a few loose stones, edges that fade into the needles. The wooden grid in front is worn dirt now."
-  },
-  {
-   "version": "v0.908",
-   "date": "2026-12-20",
-   "lane": "art2",
-   "tag": "draft",
-   "file": "v0.908-kings-today.png",
-   "title": "DRAFT: Skeleton King's rooms, today",
-   "note": "For comparison."
-  },
-  {
-   "version": "v0.908",
-   "date": "2026-12-20",
-   "lane": "art2",
-   "tag": "draft",
-   "file": "v0.908-kings-new.png",
-   "title": "DRAFT: Skeleton King's rooms, new",
-   "note": "Long squared stones, evenly laid, with a dark border along the walls and round the pillars. Better kept than the rest, because he still holds court here."
-  },
-  {
-   "version": "v0.908",
-   "date": "2026-12-20",
-   "lane": "art2",
-   "tag": "draft",
-   "file": "v0.908-cryptlights-today.gif",
-   "title": "DRAFT: Crypt lights and coffins, today",
-   "note": "For comparison, on the new floor.",
-   "wide": true
-  },
-  {
-   "version": "v0.908",
-   "date": "2026-12-20",
-   "lane": "art2",
-   "tag": "draft",
-   "file": "v0.908-cryptlights-new.gif",
-   "title": "DRAFT: Crypt lights and coffins, new",
-   "note": "The two fire bowls, the wall torches, the plain wooden coffin and the plain stone one are redrawn. The other coffins are still the old ones.",
-   "wide": true
-  },
-  {
-   "version": "v0.908",
-   "date": "2026-12-20",
-   "lane": "art2",
-   "tag": "draft",
-   "file": "v0.908-coffins-close.png",
-   "title": "DRAFT: Coffins close up, today left, new right",
-   "note": "Wooden coffin and stone coffin, four times bigger than the clip above."
-  },
-  {
-   "version": "v0.908",
-   "date": "2026-12-20",
-   "lane": "art2",
-   "tag": "draft",
-   "file": "",
-   "title": "DRAFT: Crypt round 2, questions",
-   "for": [
-    "v0.908-cryptexit-d.png",
-    "v0.908-kings-today.png",
-    "v0.908-kings-new.png",
-    "v0.908-cryptlights-today.gif",
-    "v0.908-cryptlights-new.gif",
-    "v0.908-coffins-close.png"
-   ],
-   "ask": [
-    "1. Crypt exit: is this the mix you meant, and can it go in? My pick: yes.",
-    "2. Skeleton King's rooms: use this finer floor there? My pick: yes.",
-    "3. Lights and coffins: put these in, then redraw the other coffins and tombs the same way? My pick: yes, the lights are the biggest gain; the coffins could take one more pass if they don't read to you."
-   ]
+   "tag": "live",
+   "file": "v0.911-cryptexit-iron.png",
+   "title": "IN GAME: Crypt exit with the iron gate",
+   "note": "Cold grey iron now, to match the stone. The pine that hid the path has moved."
   }
  ],
  "sub": "Only new work you haven't passed yet. Each question sits right under its clip. Once you pass something, it leaves this page."

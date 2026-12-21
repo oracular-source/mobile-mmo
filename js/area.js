@@ -119,7 +119,6 @@ function* buildAreaGen(id){
           sp.group=mate?(mate.group=mate.group||'cp'+A.spawns.indexOf(mate)):null}}
     else if(k==='exit')A.exits.push({name:p[1],tx:+p[2],ty:+p[3],to:(p.find(s=>s.indexOf('to=')===0)||'to=?').slice(3),at:(p.find(s=>s.indexOf('at=')===0)||'at=').slice(3),land:(p.find(s=>s.indexOf('land=')===0)||'').slice(5).split(',').filter(Boolean).map(Number),rim:p.indexOf('rim')>3}); // land=x,y (tiles, v0.172): exactly where you step out on the other side when you leave by this exit (a gate's far side) // at = the exit you arrive by on the other side
     else if(k==='npc'&&TOWNSFOLK[p[1]])(A.folk=A.folk||[]).push({folk:p[1],name:TOWNSFOLK[p[1]].name,x:+p[2]*T,y:+p[3]*T,ph:(A.folk||[]).length*0.37}); // townsfolk (v0.158, Town 1): stand at their station, tap for their service
-    else if(k==='critter'&&CRYPTDOOR_ON&&id==='wolfwood'&&p[1]==='moth'&&p[2]==='9.5'&&p[3]==='15.6'){}
     else if(k==='critter')(A.critDefs=A.critDefs||[]).push({kind:p[1],x:+p[2]*T,y:+p[3]*T,n:+p[4]||1,high:p.indexOf('high')>0,tied:p.indexOf('tied')>0,rock:p.indexOf('rock')>0}); // small living things (v0.49, world.js)
     // A barred gate (v0.62, the chapel's east gate): closed until you lift the bar from the inside (the side named, W = west).
     // Once opened it stays open for every character (saved under ashfen-gates).
@@ -169,7 +168,7 @@ function* buildAreaGen(id){
   // Holes in the tunnel walls: where Old Gnawbone's rats burrow out (the open floor just below each hole).
   for(let y=0;y<h-1;y++)for(let x=0;x<w;x++)if(rows[y][x]==='h'&&A.map[y+1][x]===0)A.holes.push({x:x*T+8,y:(y+1)*T+10,tx:x,ty:y});
   // Lights: torches and lanterns are warm, the crypt mouth is cold.
-  A.objs.forEach(o=>{const cx=o.x*T+(o.ox||0)+o.w*T/2,nf=A.flames.length;if(CRYPTPROPS_ON)o.cp=cpKind(A,o);
+  A.objs.forEach(o=>{const cx=o.x*T+(o.ox||0)+o.w*T/2,nf=A.flames.length;o.cp=cpKind(A,o);
     // Wall torch (v0.96): hangs on the face of a north wall; its light starts on the floor just in front (never inside the wall).
     if(o.kind==='sconce'){A.lights.push({x:cx,y:(o.y+1)*T+3,r:50,w:32});A.flames.push({x:cx,y:o.y*T+3,big:0,cp:o.cp})}
     if(o.kind==='torch'){A.lights.push({x:cx,y:o.y*T-6,r:58,w:34});A.flames.push({x:cx,y:o.y*T-4,big:0})}
@@ -180,7 +179,6 @@ function* buildAreaGen(id){
     // and foxfire's cold glow round the blight. Both drawn live too (world.js drawGlows).
     if(o.kind==='sunbeam'){A.lights.push({x:cx,y:o.y*T+8,r:46,w:20});(A.beams=A.beams||[]).push({x:cx,y:o.y*T+12,ph:ah(o.x,o.y,63)*6.3})}
     // v0.118: a faint cold breath of crypt air out of the tunnel mouth in the hillside, so the way down shows in the dark.
-    if(o.kind==='hill_face'&&!CRYPTDOOR_ON){A.lights.push({x:o.x*T+72,y:o.y*T+o.h*T-10,r:30,w:0,c:26})}
     if(o.kind==='foxfire'){A.lights.push({x:cx,y:o.y*T+10,r:22,w:0,c:26});(A.fox=A.fox||[]).push({x:o.x*T,y:o.y*T,ph:ah(o.x,o.y,64)*6.3,by:o.y*T+14})}
     // Town 1 (v0.143, owner Nov 27: a small hub round one square): the forge's open hearth, lit windows, the gem cutter's lamp, the wizard's orb.
     if(o.kind==='forge'){A.lights.push({x:o.x*T+14,y:o.y*T+24,r:48,w:40});A.flames.push({x:o.x*T+14,y:o.y*T+26,big:0})} // SM1: flame down on the coals inside the firebox
@@ -611,7 +609,7 @@ function areaGroundOf(A){
     if(A.tint==='wood')return n==='dead_tree'?'blight':'needles'; // firs and boulders on needles, dead trees in the blight
     if(A.tint==='chapel')return n==='fir'||n==='boulder'||n==='tree'?'needles':n==='stone_wall'||n==='pillar'?'gravel':'ash'; // inside the wall it's trampled ash
     return 'dead_grass'};
-  const groundOf=(x,y)=>{x=Math.max(0,Math.min(A.w-1,x));y=Math.max(0,Math.min(A.h-1,y));const t=AREA_TILES[tile(x,y)];return t.name==='bridge'?'water':t.name==='dirt_slope'&&CRYPTDOOR_ON&&A.id==='wolfwood'?'road':t.walk||t.name==='water'?t.name:under(x,y)};
+  const groundOf=(x,y)=>{x=Math.max(0,Math.min(A.w-1,x));y=Math.max(0,Math.min(A.h-1,y));const t=AREA_TILES[tile(x,y)];return t.name==='bridge'?'water':t.name==='dirt_slope'&&A.id==='wolfwood'?'road':t.walk||t.name==='water'?t.name:under(x,y)};
   return groundOf}
 // HB2 (owner, Dec 14): while an HB2 area paints, every solid rect a scenery tile or prop draws is noted against it (HB_CUR),
 // so its hitbox can be read off its own drawing afterwards (hb2Refine). See-through colours (shadows) are skipped.
@@ -675,7 +673,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
       // gravel paths with pebbles, broken flagstone slabs before the door (seams, cracks, the odd missing corner), herb rows.
       else if(gname==='ash'){if(i<2)R(x,y,1,1,AP.ashHi);else if(i===2)R(x,y,2,1,AP.ashDk);else if(i===3&&r1<0.25){R(x,y,3,1,'#1a1a1b');R(x+1,y-1,1,1,'#1a1a1b')}else if(i===4&&r1<0.07)R(x,y,1,1,'#a8502a')}
       else if(gname==='gravel'){if(i<3){R(x,y,2,1,AP.gravHi);R(x,y+1,2,1,AP.gravDk)}else if(i===3)R(x,y,1,1,AP.gravDk)}
-      else if(gname==='flagstone'&&CRYPT3K&&crypt3On(A)){}
+      else if(gname==='flagstone'&&crypt3On(A)){}
       else if(gname==='flagstone'&&i===0&&!cobOn(A)){const sx=(ty%2)?8:0;R(bx,by,16,1,AP.flagLine);R(bx+sx,by,1,16,AP.flagLine);R(bx+1,by+1,6,1,AP.flagHi);
         if(r1<0.35){R(bx+4,by+5,1,1,AP.flagLine);R(bx+5,by+6,2,1,AP.flagLine);R(bx+7,by+7,1,2,AP.flagLine)} // a crack
         if(r2<0.18){R(bx+11,by+10,5,6,AP.ashG[1]);R(bx+11,by+10,5,1,AP.flagLine);R(bx+11,by+10,1,6,AP.flagLine);R(bx+13,by+13,1,1,AP.ashHi)}} // a corner gone, ash showing
@@ -858,9 +856,6 @@ const CF2_TAKE=typeof location!=='undefined'&&(location.search.match(/[?&]fire=(
 function cf2Take(look){const T2=CAMPFIRE2.takes;return T2[CF2_TAKE||look]||T2.A}
 // OLD1 add-on (Art 1, Dec 20, owner: "use where applicable"): fallen logs and floor candles as pictures (js/data/logcandle2.js,
 // tools/logcandle2/draw.py); each picks look=A|B|C on its map line (A if none); ?log=X or ?candle=X shows one everywhere.
-// CRYPTDOOR1 draft (Art 2, Dec 20): ?cryptdoor=D shows the crypt's new way out in Wolfwood: the picture, no light or moths in
-// the mouth (the owner read the moths as eyes), and worn path under it instead of the root ladder. Off without the switch.
-const CRYPTDOOR_ON=typeof location!=='undefined'&&/[?&]cryptdoor=D\b/.test(location.search)&&typeof CRYPTDOOR!=='undefined';
 const lcTake=k=>typeof location!=='undefined'&&(location.search.match(new RegExp('[?&]'+k+'=([ABC])'))||[])[1];
 const LOG2_TAKE=lcTake('log'),CANDLE2_TAKE=lcTake('candle');
 // OLD1, the last old props (Art 1, Dec 20, owner: "everything else looks really good, we can ship"): boulders, round bushes, little stones, hand carts as pictures (js/data/oldprops.js,
@@ -873,10 +868,9 @@ const inTown=(area,tx,ty)=>area==='town1'&&tx>9&&tx<32&&ty>2&&ty<22; // inside t
 const BUSH_MIX={crossroads:[['W',0.4],['E',0.18],['D',0.16],['C',0.14],['A',0.12]],town1:[['W',0.45],['D',0.25],['B',0.18],['A',0.12]],
   chapel:[['W',0.45],['G',0.35],['C',0.2]],wolfwood:[['W',0.7],['C',0.3]]};
 function opPic(R,k,X,Y,look){const r=ah(X/T,Y/T,151),t=look||(OP_TAKE[k]==='M'?(r<0.4?'A':r<0.75?'B':'C'):OP_TAKE[k]);if(!t||typeof OLDPROPS==='undefined')return false;const P=OLDPROPS.pal,O=OLDPROPS[k][t];O.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+O.ox+x,Y+O.oy+y,1,1,P[r[x]])});return true}
-// Crypt props love pass (Art 2 DRAFT, Dec 20): new wood and stone coffins, braziers and wall torches as pictures (js/data/cryptprops.js,
-// tools/cryptprops/draw.py). Only in the crypt and only with ?cryptprops=1; the other coffin versions stay as they were.
-const CRYPTPROPS_ON=typeof CRYPTPROPS!=='undefined'&&typeof location!=='undefined'&&/[?&]cryptprops=1\b/.test(location.search);
-const cpKind=(A,o)=>!CRYPTPROPS_ON||!A||A.id!=='crypt'?'':o.kind==='brazier'||o.kind==='sconce'?o.kind:o.kind==='coffin'&&(o.opt==='wood'||!o.opt||o.opt==='stone')?'coffin_'+(o.opt||'stone'):'';
+// Crypt props love pass (Art 2, live Dec 20): new wood and stone coffins, braziers and wall torches as pictures (js/data/cryptprops.js,
+// tools/cryptprops/draw.py). Only in the crypt so far; the other coffin versions stay as they were for now.
+const cpKind=(A,o)=>!A||A.id!=='crypt'?'':o.kind==='brazier'||o.kind==='sconce'?o.kind:o.kind==='coffin'&&(o.opt==='wood'||!o.opt||o.opt==='stone')?'coffin_'+(o.opt||'stone'):'';
 function cpPic(R,X,Y,k){const P=CRYPTPROPS.pal,t=CRYPTPROPS.props[k];t.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+t.ox+x,Y+t.oy+y,1,1,P[r[x]])})}
 function log2Take(look){const L=LOGCANDLE2.logs;return L[LOG2_TAKE||look]||L.A}
 function candle2Take(look){const L=LOGCANDLE2.candles;return L[CANDLE2_TAKE||look]||L.A}
@@ -2332,7 +2326,7 @@ function drawObj(g,R,o){
   const shadow=(x,y,w,h)=>{g.fillStyle='rgba(0,0,0,0.35)';g.fillRect(x,y,w,h)};
   const bricks=(x,y,w,h,base,hi)=>{R(x,y,w,h,base);for(let yy=0;yy<h;yy+=4){R(x,y+yy,w,1,AP.mortar);const off=(yy/4)%2?4:0;for(let xx=off;xx<w;xx+=8)R(x+xx,y+yy,1,4,AP.mortar);if(hi)for(let xx=off+1;xx<w;xx+=8)R(x+xx,y+yy+1,3,1,hi)}};
   if(k==='frog_rock'){drawFrogRock(R,X,Y);return}
-  if(o.cp){cpPic(R,X,Y,o.cp);return} // ?cryptprops=1 draft
+  if(o.cp){cpPic(R,X,Y,o.cp);return}
   if(drawTownProp(g,R,o,X,Y,W,H,shadow))return;
   if(drawChapelProp(g,R,o,X,Y,W,H,shadow))return;
   if(drawDungeonProp(g,R,o,X,Y,W,H,shadow))return;
@@ -2614,54 +2608,8 @@ function drawObj(g,R,o){
     R(X+8,Y,4,H,AP.out);R(X+9,Y+1,2,H-1,AP.woodDk);R(X+W-12,Y,4,H,AP.out);R(X+W-11,Y+1,2,H-1,AP.woodDk);R(X+7,Y-2,W-14,4,AP.out);R(X+8,Y-1,W-16,2,AP.wood);R(X+8,Y-1,W-16,1,AP.woodHi);
     [[14,6],[22,9],[31,5]].forEach(([x,l])=>{for(let k=0;k<l;k++)R(X+x+(k>3?1:0),Y+2+k,1,1,k<l-1?AP.root:AP.rootHi)});
     R(X+4,top+6,4,2,AP.mossHi);R(X+W-10,top+4,5,2,AP.mossHi);return}
-  if(k==='hill_face'&&CRYPTDOOR_ON){drawPic(R,CRYPTDOOR.D,X,Y);return} // CRYPTDOOR1 draft: a picture (tools/cryptdoor/draw.py --export)
-  if(k==='hill_face'){
-    // v0.118 (love pass W1, owner picked D): the hillside the crypt tunnel comes up through, drawn as ONE shape, not a row of
-    // round boulders. 3/4 view: you see the hill's turf from above, sloping down to the ground at its sides, and in the
-    // middle of its south side an outcrop of bare rock seen side-on (a half-oval, tallest over the mouth): uneven slabs,
-    // a lit lip along the top, cracks, moss in the joints. The turf overhangs the rock as a dark earth lip with roots
-    // hanging over the face and into the tunnel's black mouth. Pieces broken off the face lie at its foot.
-    const cx=X+72,hw=70,fw=48;
-    const base=x=>{const d=Math.abs(x-cx);return Y+H-2-(d>46?Math.round((1-Math.sqrt(Math.max(0,1-Math.pow(Math.min(1,(d-46)/25),2))))*46):0)+Math.round((ah(Math.floor(x/5),8,104)-0.5)*2)};
-    const top=x=>Y-6+Math.round(30*Math.pow((x-cx)/hw,2))+Math.round((ah(Math.floor(x/6),2,91)-0.5)*5);
-    const rockH=x=>{const d=Math.abs(x-cx)+(ah(Math.floor(x/4),4,92)-0.5)*6;return d>=fw?0:Math.round(50*Math.sqrt(1-Math.pow(d/fw,2)))};
-    const mh=28,mw=15,mb=Y+H-2; // the mouth: 28 tall, 30 wide at its foot
-    const inMouth=(x,y)=>{const t=(mb-y)/mh;if(t<0||t>1)return false;return Math.abs(x-cx)<Math.round(mw*Math.sqrt(1-t*t))+(ah(y,7,93)<0.3?1:0)};
-    const slab=(x,y)=>{ // which slab a rock pixel is in: rows of uneven height, joints offset per row
-      let yy=0,row=0;while(true){const h=4+Math.floor(ah(row,x>>6,105)*5);if(y-yy<h)break;yy+=h;row++;if(row>20)break}
-      const off=Math.floor(ah(row,1,106)*12),col=Math.floor((x+off)/(10+Math.floor(ah(row,2,107)*9)));return [row,col,y-yy]};
-    shadow(X+14,Y+H-3,W-28,4);
-    for(let x=X-2;x<X+W+2;x++){const t=top(x),b=base(x);if(b<=t+2)continue;const rh=rockH(x),f=b-rh;
-      for(let y=t;y<b;y++){
-        if(y===t||y===b-1){R(x,y,1,1,AP.out);continue}
-        const edge=top(x-1)>=base(x-1)-2||top(x+1)>=base(x+1)-2||y<top(x-1)||y<top(x+1)||y>=base(x-1)||y>=base(x+1);if(edge){R(x,y,1,1,AP.out);continue}
-        if(rh<2||y<f-2){ // turf, seen from above; the south slope darkens toward its foot
-          const r=ah(x,y,94),sl=(y-t)/(b-t);if(y-t<3&&x<cx+20&&r<0.7){R(x,y,1,1,AP.mossHi);continue} // the lit brow of the hill, top left
-          R(x,y,1,1,r<0.06&&sl<0.6?AP.mossHi:sl>0.75&&rh<2?(r<0.5?AP.mossDk:AP.needleDk):r<0.55?AP.mossG[Math.floor(ah(x>>2,y>>2,95)*4)]:AP.needles[Math.floor(r*4)]);continue}
-        if(y<f){R(x,y,1,1,y===f-2?'#2a2016':AP.out);continue} // the earth lip where the turf overhangs the rock
-        if(inMouth(x,y)){const dy=y-(mb-mh);R(x,y,1,1,dy<4?'#120e0c':dy<8?'#0a0807':'#030202');continue}
-        const [row,col,iy]=slab(x,y-f),lit=x<cx-20;
-        const joint=iy===0||(ah(row,col,108)<0.5&&Math.floor((x+Math.floor(ah(row,1,106)*12))%(10+Math.floor(ah(row,2,107)*9)))===0);
-        R(x,y,1,1,y===f?AP.bouldHi:joint?AP.bouldDk:iy===1&&lit?AP.bouldHi:ah(row,col,109)<0.35?AP.bouldDk:ah(row,col,110)<0.5?AP.bould:'#4c4c47')}}
-    // the mouth's rim: a dark outline, a lit edge on its left, the earth lip dipping over it
-    for(let y=mb-mh;y<mb;y++){const t=(mb-y)/mh,w=Math.round(mw*Math.sqrt(Math.max(0,1-t*t)));R(cx-w-2,y,2,1,AP.out);R(cx+w,y,2,1,AP.out);R(cx-w-3,y,1,1,AP.bouldHi)}
-    // cracks down the face (never through the mouth), moss in the joints
-    for(let i=0;i<6;i++){const x=cx-fw+8+Math.floor(ah(i,11,97)*(2*fw-16));if(Math.abs(x-cx)<mw+5)continue;const f=base(x)-rockH(x),y=f+3+Math.floor(ah(i,12,98)*6);
-      treeLine(R,x,y,x+(i%2?2:-1),Math.min(base(x)-3,y+8+(i%3)*3),1,AP.out)}
-    for(let i=0;i<10;i++){const x=cx-fw+6+Math.floor(ah(i,13,99)*(2*fw-12)),f=base(x)-rockH(x),y=f+1+Math.floor(ah(i,14,100)*Math.max(1,rockH(x)-6));if(rockH(x)<6||inMouth(x,y)||inMouth(x+3,y))continue;
-      R(x,y,3+(i%3),1,'#3e5232');R(x+1,y+1,2,1,AP.mossDk)}
-    // roots hanging off the turf over the face, longest over the mouth
-    for(let x=cx-fw+6;x<cx+fw-6;x+=4+Math.floor(ah(x,15,101)*5)){if(rockH(x)<8)continue;const over=Math.abs(x-cx)<mw+2,l=over?8+Math.floor(ah(x,16,102)*8):2+Math.floor(ah(x,16,102)*5),f=base(x)-rockH(x);
-      for(let j=0;j<l;j++)R(x+(j>4&&ah(x,j,103)<0.5?1:0),f+j,1,1,j<l-1?AP.root:AP.rootHi)}
-    // ferns and tufts on the turf so it reads as a grassy hilltop
-    [[cx-46,10],[cx+40,12],[cx-14,4],[cx+16,8],[cx-58,22]].forEach(([x,yo])=>{const y=top(x)+yo+6;for(let j=0;j<4;j++){R(x-j,y-j,1,1,'#3e5a32');R(x+j,y-j,1,1,'#3e5a32')}R(x,y-4,1,4,'#4e6a3a');R(x-1,y,3,1,AP.out)});
-    // pieces broken off the face, lying at its foot: angular, lit top-left facets, dark undersides, chips round them
-    const rock=(x,y,pts)=>{const P=pts.map(([a,b])=>[x+a,y+b]);g.fillStyle=AP.out;g.beginPath();P.forEach(([a,b],n)=>n?g.lineTo(a,b):g.moveTo(a,b));g.closePath();g.fill();
-      g.fillStyle=AP.bould;g.beginPath();P.forEach(([a,b],n)=>{const qx=a+(a<x+6?1:-1),qy=b+(b<y+4?1:-1);n?g.lineTo(qx,qy):g.moveTo(qx,qy)});g.closePath();g.fill()};
-    const ry=Y+H-2;
-    rock(cx-38,ry-9,[[0,6],[3,1],[9,0],[13,4],[12,9],[2,10]]);R(cx-34,ry-7,5,1,AP.bouldHi);R(cx-35,ry-6,1,3,AP.bouldHi);R(cx-35,ry,9,1,AP.bouldDk);
-    rock(cx+26,ry-7,[[0,5],[2,1],[8,0],[10,5],[7,8],[1,8]]);R(cx+29,ry-5,4,1,AP.bouldHi);R(cx+28,ry-4,1,2,AP.bouldHi);R(cx+27,ry,7,1,AP.bouldDk);
-    [[cx-24,ry-2],[cx-44,ry-1],[cx+38,ry-1],[cx+20,ry-3]].forEach(([x,y])=>{R(x,y,3,2,AP.out);R(x,y,2,1,AP.bould)});return}
+  // CRYPTDOOR1 (owner, Dec 20: the old hill read as cobblestone): the crypt's way out, a picture (tools/cryptdoor/draw.py --export).
+  if(k==='hill_face'){drawPic(R,CRYPTDOOR.D,X,Y);return}
   // BOAR1 (Dec 20): pictures, not drawing code (owner, Dec 19: pictures carry to Godot). The boar cave mouth (take C,
   // tools/boar_cave_mouth.py --export) in two layers: the rock (sorted like a building) and its worn path (flat, walked
   // over). The cave room's pillars, boulders and straw from tools/boar_cave_mock.py --export (opt = which picture).
@@ -3369,12 +3317,12 @@ function g2Cob(A,types,at,d32,W,H){
    in the crypt's blue-grey: big worn slabs in rows of uneven height, no grid; a lit top edge, a dark joint; tones close
    together; about one slab in six cracked or chipped, one in ten sunk a little; paler where the dead (and robbers) walk, door
    to door; dust drifted against the walls, a shadow under the north wall, soft damp patches; and in places the floor has given
-   way to bare earth, never on the walked line. The King's rooms (flagstone) in a finer, better kept cut: DRAFT, ?crypt3k only. */
-const CRYPT3=!(typeof location!=='undefined'&&/[?&]crypt3=0\b/.test(location.search)),CRYPT3K=CRYPT3&&typeof location!=='undefined'&&/[?&]crypt3k\b/.test(location.search);
+   way to bare earth, never on the walked line. The King's rooms (flagstone) in a finer, better kept cut (owner: "use those floors in the Skeleton King's room"). */
+const CRYPT3=!(typeof location!=='undefined'&&/[?&]crypt3=0\b/.test(location.search));
 const crypt3On=A=>CRYPT3&&A.id==='crypt';
 const CRYPT3_WALK=[[22,20,22,31],[10,27,33,27],[22,31,22,43],[6,38,37,38]].map(l=>l.map(v=>v*T)); // the aisles, tiles
 function crypt3Px(A,types,at,d32,W,H){
-  if(!crypt3On(A))return;const fi=types.indexOf('floor');if(fi<0)return;const ki=CRYPT3K?types.indexOf('flagstone'):-1;
+  if(!crypt3On(A))return;const fi=types.indexOf('floor');if(fi<0)return;const ki=types.indexOf('flagstone');
   const pack=h=>(255<<24)|(parseInt(h.slice(5,7),16)<<16)|(parseInt(h.slice(3,5),16)<<8)|parseInt(h.slice(1,3),16);
   const TONE=[['#3e3a48','#34313d'],['#3b3846','#322f3b'],['#413c49','#36323e'],['#3d3b4a','#33323f'],['#403a43','#353038']].map(t=>t.map(pack));
   const WORN=['#4b4753','#403c48'].map(pack),DARKT=['#33303c','#2a2832'].map(pack),JOINT=pack('#1f1d27'),JOINT2=pack('#25232d'),CRK=pack('#1d1b24');

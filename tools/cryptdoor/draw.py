@@ -1,4 +1,4 @@
-"""CRYPTDOOR1 (Art 2, Dec 20): the crypt's back way out in Wolfwood, 3 takes. DRAFT: js/ and the maps are not changed.
+"""CRYPTDOOR1 (Art 2, Dec 20): the crypt's back way out in Wolfwood, 3 takes. DRAFT: take D is live since Dec 20 (iron gate).
 Owner: "change what the crypt exit looks like ... like a hole in the ground, or some stone ... a stone entrance that's worn down".
 
   python3 tools/cryptdoor/draw.py          -> /tmp/cryptdoor/{a,b,c}.png (1 px = 1 game px, see-through) + *_x5.png on flat needles
@@ -18,7 +18,7 @@ y 96, so every opening is centred on x 80 (today's mouth sits 8 px left of its o
   D  (round 2, owner: "a mixture of A and C ... the gate ... the mound of dirt ... a little bit more unearthed at the top"): take A
      with the top of its bank torn open: a ragged sod lip, bare soil over and beside the lintel, roots hanging out of it, a few
      stones working loose; the bank's edge crumbles into the needles. The gate's bars are 2 px (lit left, dark right).
-  python3 tools/cryptdoor/draw.py --export -> js/data/cryptdoor.js (take D). The game draws it with ?cryptdoor=D.
+  python3 tools/cryptdoor/draw.py --export -> js/data/cryptdoor.js (take D). The game draws it as `hill_face`.
   python3 tools/cryptdoor/draw.py --film d -> film_d.png through that switch, nothing swapped in the page.
 
 How it's drawn (recipe): crypt stone is a few BIG dressed blocks placed by hand (8-20 px, no two alike, never a grid): lit
@@ -40,7 +40,7 @@ C = {k: hx(v) for k, v in dict(
     e0='#120f14', e1='#1d181b', e2='#2b2322', e3='#3d3028', e4='#514031', e5='#66523c',                 # soil
     n0='#1c1b16', n1='#28261c', n2='#37362a', n3='#454030', n4='#5a4c33',                               # needles
     m0='#1b2619', m1='#28371f', m2='#374c2b', m3='#4b643a', m4='#627c49',                               # moss
-    r1='#33271f', r2='#53402f', r3='#735c43', i0='#131217', i1='#25232b', i2='#3f3b42', i3='#6b5348', i4='#8a6a52', i5='#a58262',
+    r1='#33271f', r2='#53402f', r3='#735c43', i0='#131217', i1='#25232b', i2='#2d2d37', i3='#50525f', i4='#70748a', i5='#969bae',
     bk='#040306', b1='#0a090e', b2='#111018').items()}
 S = ['s0', 's1', 's2', 's3', 's4', 's5', 's6']; E = ['e0', 'e1', 'e2', 'e3', 'e4', 'e5']
 
@@ -401,7 +401,7 @@ async def film(names):
                 async def r1(r, *_, body=js): await r.fulfill(status=200, content_type='application/javascript', body=body)
                 async def r2(r, *_, body=mp): await r.fulfill(status=200, content_type='application/javascript', body=body)
                 await pg.route('**/js/area.js*', r1); await pg.route('**/js/data/maps/wolfwood.js*', r2)
-            await pg.goto('file://' + ROOT + '/index.html?debug&film&area=wolfwood' + ('&cryptdoor=D' if name == 'd' else '')); await pg.wait_for_timeout(1500)
+            await pg.goto('file://' + ROOT + '/index.html?debug&film&area=wolfwood' + ''); await pg.wait_for_timeout(1500)
             try: await pg.click('text=Play', timeout=1500)
             except Exception: pass
             await pg.wait_for_timeout(1200)
