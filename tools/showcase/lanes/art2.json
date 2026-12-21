@@ -3,59 +3,6 @@
  "title": "Art 2 lane",
  "clips": [
   {
-   "version": "v0.886",
-   "date": "2026-12-20",
-   "lane": "art2",
-   "tag": "draft",
-   "file": "v0.886-thin1-c-nw.png",
-   "title": "DRAFT: Crossroads trees C, north-west",
-   "note": "Round 2 after your notes: every tree inside the map lifted, then planted back one at a time with its own room around it (no clumps, no grid), mostly where trees stood, some out on open grass, right up to the edges. 81 trees inside (was 498), plus the shared border rows with Wolfwood, the graveyard and Town 1 untouched. True light, zoomed-out camera."
-  },
-  {
-   "version": "v0.886",
-   "date": "2026-12-20",
-   "lane": "art2",
-   "tag": "draft",
-   "file": "v0.886-thin1-c-se.png",
-   "title": "DRAFT: Crossroads trees C, south-east",
-   "note": "Round 2 after your notes: every tree inside the map lifted, then planted back one at a time with its own room around it (no clumps, no grid), mostly where trees stood, some out on open grass, right up to the edges. 81 trees inside (was 498), plus the shared border rows with Wolfwood, the graveyard and Town 1 untouched. True light, zoomed-out camera."
-  },
-  {
-   "version": "v0.886",
-   "date": "2026-12-20",
-   "lane": "art2",
-   "tag": "draft",
-   "file": "",
-   "title": "DRAFT: Crossroads trees, questions",
-   "for": [
-    "v0.886-thin1-c-nw.png",
-    "v0.886-thin1-c-se.png"
-   ],
-   "ask": [
-    "1. Take C: trees spread out, each one on its own. Put it in the crossroads? My pick: yes.",
-    "2. The woods past the edges (behind Town 1's wall, the east side, the shared rows) still read as a wall: spread those out too as each neighbouring area gets its pass? My pick: yes.",
-    "3. Same treatment next for the chapel, then Wolfwood, the graveyard and Town 1, one area at a time? My pick: yes, chapel next."
-   ]
-  },
-  {
-   "version": "v0.878",
-   "date": "2026-12-20",
-   "lane": "art2",
-   "tag": "draft",
-   "file": "v0.878-thin1-today-north.png",
-   "title": "DRAFT: Crossroads trees today, north-west",
-   "note": "Today, for comparison."
-  },
-  {
-   "version": "v0.878",
-   "date": "2026-12-20",
-   "lane": "art2",
-   "tag": "draft",
-   "file": "v0.878-thin1-today-south.png",
-   "title": "DRAFT: Crossroads trees today, south-east",
-   "note": "Today, for comparison."
-  },
-  {
    "file": "v0.838-boar1-room.gif",
    "answered": true,
    "reply": "Owner Dec 20 02:11: good feeling; pillars solid dirt/rock, not twisted roots; 3 tougher (higher level) boars, not 5; boulders another pass; a bit darker at the back; normal red eyes; middle pillar good, the other two toward the middle; a new Boar boss look.",

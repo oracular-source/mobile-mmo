@@ -9,6 +9,7 @@ MAPS.crossroads = {
   enter: 'You stand at the crossroads outside Town 1. Roads run off in every direction.',
   // ED1: Wolfwood one for one past the north edge (my tile x,y = their x+31,y+45) and the graveyard past the west edge (their
   // x+45,y+5; my first 3 columns are its last 3). The north one starts at 0: the corner is graveyard (docs/map-format.md, js/join.js)
+  edgeThin: [['east', 3, 41, 0.4, 0]],   // THIN1: the closed wood past the east edge spread out too
   join: [['west','graveyard',45,5],['north','wolfwood',31,45,0],['south','town1',-5,-42,0]],
   // ED1: what crosses each border; everything else past the edge is closed wood (docs/map-format.md)
   edge: [['north',24,26,'road',[[0,0],[4,0],[14,-9]]],['south',25,26,'road'],['west',30,31,'road'],['west',16,18,'water',[[0,0],[5,0],[14,-5]]],['east',5,6,'water',[[0,0],[4,0],[14,3]]]],
@@ -16,45 +17,45 @@ MAPS.crossroads = {
     'TT,TTTTTTTTTFFFTbvFFFFFn:==nvFFFFFTFFnTTFFTFTFFF',
     'TTTTTf,,,,vTTFTvFFTFFFFv:==n,,FTvFFFFFTTFvFFTTFT',
     'TTTv,,,,,,,,fFFTFnF,FTT,:==,n,TTFTTTFTTF,TFTTTTF',
-    'TTf,,,~~~~,,,vFTFFF,FFTF:==,n,nFFTFFTTTTFF,FT,,,',
-    'TT,,~~~~~~~,,,TFFF,FTTFvb==,n,bFFFTTT,TTTn,F,T,,',
-    'Tv,,~~~~~~~~,vfTTTTTFTF,,==,,,,FF,vFvF,nn,,,,,~~',
-    'TT,,,~~~~~~,,,FFFFT,FTT,,==,,,,nv,Fn,,F,,,~~~~~~',
-    'TTf,,,,,v,,,,,TTFTnTTTF,,==,,,,,,,,,,,,~~~~~~~,,',
-    'TTTT,,,TTTT,,,FTTTTFTT,,,==,,,b,,,,~~~~~~~,,,,,,',
-    'TT,,,,,,b,,,,,T,,TF,,,,,,==,,,~~~~~~~~~,,,,,,,,,',
-    'T,,,,,,,,,,,,,,,,,ww,,,,,HH~~~~~~~~,,,,,b,T,,,TT',
-    ',T,,,,,,,,,,,,w,,,,w,~~~~HH~~~,,,,,,,TT,fTT,fTTT',
-    'TT,,,,,,,,w,w,wwww~~~~~~~==,,,,,,b,,ff,,,,,,ffTT',
-    'TT,,w,w,w,,www~~~~~~~,T,,==,,T,T,TTT,,~~~~w,,OTT',
-    'wwww,,www~~~~~~~~~,,,,,,,==,,,,TTTTTw~~~~~~vv,TT',
-    ',,,w~~~~~~~~~~wwww,,,,,,,==,,,TTT,TT,~~~~~wv,vTT',
-    '~~~~~~~~~w,,ww,,,,,,Tb,T,==,,,TTTTTT,w~~~w,vv,TT',
-    '~~~~wwwww,,,,,,,,TTTTT,T,==,,,TTTTTTf,,f,,:,,OTT',
-    'wwwb,,,,,TT,,TTTTTTTTT,,,==,,,TT,TTTb,,,,,:,bbTT',
-    ',,,,,TTTTTTT,TTTTT,TTT,,,==,,,T,TTT,T,,,,:,,TTTT',
-    'TTTTTTTTT,,,TTTTTTTTTT,,,==,,,TTTT,T,,,,:,,,bTTT',
-    'T,TTT,T,,,,,TTTTTTTTTT,,,==,,,TT,,,bT,,:,,,,,,TT',
-    'TTTTTT,,,,,,,TT,TTTTT,,,,==,,,,,,,,,,,,:,,,,r,TT',
-    'TTTTT,,,,,,,,,TTTT,,,,,,,==,T,,,,,,,:,:,,,,,,,,T',
-    'TTTTTT,,,,,,,TTTTT,,,,,,,==,,,,,,::::,,,,,,,r,TT',
-    'TTTT,TT,,,,TTTTTTT,,,,,,,==,,,:::::::,,,,,,,,,TT',
-    'TTTTTTTTt,,TT,,,,,,,,,,,,===::::::,,,,r,,,,,,TTT',
-    ',,,,,T,,,,,,,,,,,,,,,,,,,===:::,,,,,,,,,T,,,TTTT',
-    ',,,,,,,,,T,,,,,,,,,,========,,,,b,,,,T,TTT,TTTTT',
-    ',,,,,,,,,,,,,,=============,,,,,,,,TTTTTTTTTTTTT',
-    '=====================,,,,==,,,,T,TTT,,TTTTTT,TTT',
-    '===============,,,,,,,,,,==,,TTTTTTTTTT,TTTTTTTT',
-    ',,,,,,,,,:,,,,,,,,,,T,,,,==,,T,T,TTT,TTTTTTTTTTT',
-    ',,,,,,,,:,,,,,,,,,TTT,,,,==,,TTTT,,TTT,TTTTTTTTT',
-    ',,T,T,,,:,,,,,,,,,TT,,,,,==,,,T,,,,,TT,TTTTTTTTT',
-    'TTTTTt,:,,,,,,,,,b,T,,,,,==,,T,,,,,,,TTTTTTTTTTT',
-    ',TTT,,:,,,T,,,,,,,b,,,,,,==,,,,,,,,,,TTTTTTTTTTT',
-    'TTTT,,:,,,TT,,,,,,,TT,,,,==,,,,,,,,,,TTTTTTTTTTT',
-    'TTTT,:,,,TTTT,,,,,TT,,,,,==,,TT,,,,,TTT,TTTTTTTT',
-    'TTT,,,,,,TT,TTT,,TT,T,,,,==,,,TTT,TTTTTTTTTTTT,T',
-    'T,TTT,,TTTTTTTTTTTTT,,,,,==,,,,,TTT,TT,TTTTTTT,T',
-    'TTTTTTTTTTTTTTTTTTT,,WW,,==,,WW,,TTTTTTTTTTTTTTT',
+    'TTf,,,~~~~,,,vF,FFF,FF,F:==,n,nFF,FF,,fbFF,F,,,,',
+    'TT,,~~~~~~~,,,,FFF,F,,Fvb==,T,bFFF,,b,,v,n,F,,,,',
+    'Tv,,~~~~~~~~,vf,bTf,FTF,,==,,,,FF,vFvF,nT,,,,,~~',
+    'TT,,,~~~~~~,,,FFFF,,Ff,,,==,,,,nv,Fn,,F,,,~~~~~~',
+    'TTf,,,,,v,,,,,T,F,nT,bF,,==,,,T,,,,,,,,~~~~~~~,,',
+    'TTT,,,,,,Tf,,,Fvv,,F,,,,,==,,,b,,,,~~~~~~~,,,,,,',
+    'TT,,,,,,b,,,,,,,,TF,,,,,,==,,,~~~~~~~~~,,,,,T,,,',
+    'T,,,,,,,,,,,,,,,,,ww,,,,,HH~~~~~~~~,,,,,b,,,,,T,',
+    ',T,,,,,,,,,,,,w,,,,w,~~~~HH~~~,,,,,,T,,,fT,,f,,v',
+    'TT,,,,,,,,w,w,wwww~~~~~~~==,,,,,,b,,ff,,,,,,ffb,',
+    'TT,,w,w,w,,www~~~~~~~,T,,==,,T,,,v,,,,~~~~w,,O,f',
+    'wwww,,www~~~~~~~~~,,,,,,,==,,,,,,f,Tw~~~~~~vv,T,',
+    ',,,w~~~~~~~~~~wwww,,,,,,,==,,,,,T,,f,~~~~~wv,v,,',
+    '~~~~~~~~~w,,ww,,,,,,bb,,,==,,,,,,f,f,w~~~w,vv,v,',
+    '~~~~wwwww,,,,,,,T,vT,,,T,==,,,T,,,T,f,,f,,:,,O,T',
+    'wwwb,,,,,,,,,,,,bb,,f,,,,==,,,,f,,,fb,,,,,:,bb,,',
+    ',,,,,,,T,ffT,,T,,,,,,,,,,==,,,,,,,,,T,,,,:,,T,,,',
+    'TTT,,v,,f,,,,,,,,b,,,,,,,==,,,,v,T,,,,,,:,,,b,vb',
+    'T,Tb,,,,,,,,Tv,,Tb,,T,,T,==,,,Tf,,,b,,,:,,,,,,,T',
+    'TTT,,T,,,,,,,,,,,,,,,,,,,==,,,,,,,,,,,,:,,,,r,,f',
+    'TTT,,,,,,,,,,,,f,,,,,,,,,==,T,,,,,,,:,:,,,,,,,,,',
+    'TTT,,f,,,,,,,TvT,T,,,,,,,==,,,,,,::::,,,,,,,r,,T',
+    'TTT,,,,,,,,,,,,b,,,,,,,,,==,,,:::::::,,,,,,,,,v,',
+    'TTT,b,fTt,,,T,,,T,,,,,,T,===::::::,,,,r,,,,,,T,,',
+    ',,,,,,,,,,,,,,,,,,,,,,,,,===:::,,,,,,,,,,,,,,ffv',
+    ',,,,,,,,,v,T,,,,,,,,========,,,,b,,,,f,,,T,,T,,,',
+    ',,,,,,,,,,,,,,=============,,,,,,,,T,v,v,,,fv,,T',
+    '=====================,,,,==,,,,,,,,,,,T,,,,,,T,,',
+    '===============,,,,,,,,,,==,,f,T,,,,,,,,v,,,,b,,',
+    ',,,,,,,,,:,,,,,,,,,,f,T,,==,,,,f,vTf,ff,vf,v,,,,',
+    ',,,,,,T,:,,,,,,,,,,,f,,,,==,,,,,f,,,,f,,T,,T,,,T',
+    ',,T,,,,,:,,,,,,,,,T,,,,T,==,,,,,,,,,T,,,,bv,,,,,',
+    'TTT,,t,:,,,T,,,,,b,v,,,,,==,,T,,,,,,,,,,,,v,v,T,',
+    ',TT,,,:,,,,,,,,,,,b,,,,,,==,,,,,,,,,,b,T,,,Tf,,v',
+    'TTT,,,:,,,T,,,,,,,,vT,,,,==,,,,,,,,,,,b,,,,,,,,,',
+    'TTTb,:,,,,,,,,,,,,,b,,,,,==,,T,,,,,,vTv,,,,,,,T,',
+    'TTT,,,,,TffT,,T,,Tb,f,,,,==,,,,,T,v,b,,fT,fT,f,,',
+    'T,T,,,,,,,,,,,,,,b,,,,,,,==,,,,,,,,,v,,,v,,v,v,,',
+    'TTT,b,,,,bf,,,,,,,,,,WW,,==,,WW,,f,,,,,,,,,,f,ff',
     'TT,TTTTTTT,,TT,TTTTWWW,,,ss,,,WWWTTTTTTTTTTTTTTT',
     'TTTTTTTT,TT,TTTTTTWW,,,,,ss,,,,,WWTTTTTT,,,T,TTT',
     'T,TTTTTTTT,TTTTTTTW,,,,,,ss,,,,,,WWTTTTTTTTTTTT,',
@@ -82,11 +83,11 @@ exit north 26 0 to=wolfwood land=57,45.5
 exit sinkhole 38 23 to=rat_tunnel at=mouth rim   # PIT1 (owner, Dec 18): walk into the hole from any side, or tap it; this tile is where you climb back out
 # by the town road: the easiest rats
 spawn rat 1 21 37
-spawn rat 1 28 33
-spawn rat 1 19 31
+spawn rat 1 29 33
+spawn rat 1 20 33
 # west road toward the graveyard
-spawn rat 1-2 13 31
-spawn rat 3-4 6 29   # XP1 (owner, Dec 14): a level check by the graveyard road, it gets more dangerous that way
+spawn rat 1-2 13 37
+spawn rat 3-4 6 24   # XP1 (owner, Dec 14): a level check by the graveyard road, it gets more dangerous that way
 # The Marsh is beetle country (PN1, owner Dec 14): small beetles (2-4) on its road side, the 5-6 beetles deeper in at the
 # far north-west (moved from the north-east creek), and Ironshell's glade behind the trees past them.
 # Owner (Dec 14 16:48): too many beetles, a third cut (11 -> 7): 3 small by the road, the 4 big ones deeper in.
@@ -97,20 +98,23 @@ spawn beetle 5-6 8 10
 spawn beetle 5-6 4 13
 spawn beetle 5-6 8 13
 # east of the crossing, toward the sinkhole
-spawn rat 2 31 27
-spawn rat 2-3 34 24
+spawn rat 2 33 30
+spawn rat 2-3 37 28
 # along the creek and the north road
 spawn beetle 2-3 22 8
 # round the sinkhole
 spawn rat 2-3 41 26
-spawn rat 2-3 43 19
+spawn rat 2-3 43 11
 # Owner (Nov 20): more mobs in the little pockets in the trees, a bit of danger for new players without overrunning them.
 spawn rat 3 9 22   # XP1 level check
 spawn rat 1-2 11 24
 spawn rat 1-2 15 34
-spawn rat 3-4 3 33   # XP1 level check
+spawn rat 3-4 5 20   # XP1 level check
 spawn rat 1-2 33 35
 spawn rat 1-2 31 37
+spawn rat 2-3 42 31   # THIN1 (owner, Dec 20 17:20): rats out in the opened woods
+spawn rat 1-2 36 31   # THIN1 (owner, Dec 20 17:20): rats out in the opened woods
+spawn rat 2-3 14 21   # THIN1 (owner, Dec 20 17:20): rats out in the opened woods
 spawn rat 2-3 44 21   # v0.212: moved out of Ironshell's glade
 # XP1 (owner, Dec 14): more spots to train (the 5-6 beetles moved to the Marsh with Ironshell, PN1)
 # small stories and wear (heart pass, v0.59)

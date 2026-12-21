@@ -5,6 +5,7 @@
 const CHANGES=[
   {date:'Dec 20',items:[
     'The stable in town got a love pass: a wood shingle roof with a hay loft over a stone ground floor, and the horses now face you, two of them poking their heads out over their stall doors, nodding now and then.',
+    'Crossroads: far fewer trees, spread out so each one stands on its own; rats now roam the woods off the roads.',
     'The first horse is a little slower (1.4 times walking speed, was 1.6), so later mounts have room to feel faster.',
     'Ironshell\'s Bracers are now a pink, like the other named monsters\' drops.',
     'The Boar Boss lives at the back of the new boar cave in Wolfwood. When he paws the ground and lowers his tusks, step out of his path: if he misses he skids and stands winded for a moment, and if he runs into rock he is stunned. Any thornback boar can drop a Curled Tusk to call him back early. He can drop the Wallowed Boots.',
