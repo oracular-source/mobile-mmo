@@ -94,6 +94,9 @@ func _dev(p: PlayerModel, what: String) -> void:
 		p.xp = s.tuning.need(p.lvl)
 		Progress.level_ups(s, p)
 		p.xp = s.tuning.need(p.lvl) >> 1             # some XP in hand, so a death has something to put in a soul
+	elif what == "gear":
+		for id: StringName in [&"rsword", &"ishield", &"gwblade", &"kite", &"gravemail", &"gwhelm", &"barrowgreaves"]:
+			Bags.give(s, p, id, 1, 5)
 	elif what == "die":
 		Combat.player_die(s, p, null)
 	elif what.begins_with("goto:"):

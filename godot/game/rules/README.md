@@ -39,6 +39,7 @@ godot --headless --path godot -s res://game/tests/sim_warrior.gd        # ~75 s;
 | `behaviours.gd` | Monster ticks: idle (stroll, notice), the fight steps from `MonsterDef.behaviours` in order, walking home, DoT ticks. |
 | `kill_payout.gd` | A kill in named steps: fall, payout, notice, world reactions. |
 | `loot.gd` | lootIds with the same dice in the same order. |
+| `gear.gd` | What you wear: the only file that changes `PlayerModel.worn`; stats added up when gear changes. |
 | `travel.gd` | Ways out: stepping onto one, pushing into a hole, arriving, the 1 s guard. The area swaps between ticks (`Travel.apply`), then `area_changed`. |
 | `bags.gd` | 16 squares, stacks, what waits when they're full. The only file that changes `PlayerModel.bags`. |
 | `../world/area_store.gd` | The one door to an area's map and its walk grid (worked out beforehand: `tools/godot_bake_areas.sh`). |
@@ -71,4 +72,4 @@ grid (the web tap grid also keeps you off exit tiles); joined borders, NPCs, gua
 aren't in; the corpse's Grave Rag and summon keys are rolled but untested; tuning is JSON, not a Resource.
 **Step 2 (Dec 20):** area travel, Gnawbone's calls (`summon_adds`), the Pale Rat (`call_for_help`), the rare's own loot, bags, souls per area, saving, the class damage dial (`tierX`).
 **One GameState = one area's live world.** Solo it swaps area with you; with friends in different areas the host keeps one per area and `Travel` hands the player over.
-**To do:** wearing gear, summoning Gnawbone with a paw, hidden chests, the Gnawed Ring's heal; tap walks still may cross an exit tile; the other 13 classes' kinds and passives, pets, bosses' behaviours, joined borders, net as a listener, GUT/gdUnit4 tests for loot odds and souls.
+**To do:** enchants, summoning Gnawbone with a paw, hidden chests; tap walks still may cross an exit tile; the other 13 classes' kinds and passives, pets, bosses' behaviours, joined borders, net as a listener, GUT/gdUnit4 tests for loot odds and souls.

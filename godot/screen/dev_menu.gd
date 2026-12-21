@@ -3,7 +3,7 @@ extends Control
 ## The test buttons, folded behind one small "Dev" button under your health bar: the FPS report, a level up, a trip, a
 ## death, a fresh start. They ask the rules through the same door as every tap (Intent.dev), so nothing is faked here.
 
-const ITEMS := [["report", "Copy FPS report"], ["level", "+1 level"], ["trip", "Tunnel / crossroads"], ["die", "Die here"], ["mute", "Sound on / off"],
+const ITEMS := [["report", "Copy FPS report"], ["level", "+1 level"], ["gear", "Give me gear"], ["trip", "Tunnel / crossroads"], ["die", "Die here"], ["mute", "Sound on / off"],
 	["over", "Start over"]]
 const SIZE := Vector2(250, 54)
 const TOP := Vector2(12, 96)
@@ -58,7 +58,7 @@ func _press(what: String, b: Button) -> void:
 			if hud.perf:
 				DisplayServer.clipboard_set(hud.perf.text())
 				b.text = "Copied! Paste it in chat"
-		"level", "die":
+		"level", "die", "gear":
 			hud.dev_pressed.emit(what)
 			if what == "die":
 				_open(false)

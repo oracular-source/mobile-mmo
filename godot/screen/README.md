@@ -28,6 +28,8 @@ godot --headless --path godot res://screen/tests/input_check.tscn       # real t
 | `view_zoom.gd` | How close the view is: pinch, wheel, glide, whole steps (render.js zoomSteps). |
 | `soul_view.gd` | Your souls on the ground and the soul rushing back into you. |
 | `bag_window.gd`, `loot_card.gd`, `death_panel.gd` | Bags, the card for a good drop, the death panel; the HUD owns them. |
+| `hero_set.gd`, `hero_body.gdshader` | The player's pictures: every move in 8 directions, painted by palette, weapons and shields as their own sheets. |
+| `../sound/` | Sound, a listener (its README has the map): effects, ambience, music. |
 | `ui_theme.gd` | One home for UI colours and sizes (the Grave-iron UI later changes it here). |
 | `dev_menu.gd` | The test buttons (FPS report, +1 level, tunnel/crossroads, die, start over); they send `Intent.dev`. |
 | `input_router.gd` | All input -> Intents: drag = joystick, quick tap = walk there, tap a monster = target + auto-attack, bar buttons and keys 1-8 = cast_slot, WASD / arrows, respawn. |
@@ -50,6 +52,6 @@ godot --headless --path godot res://screen/tests/input_check.tscn       # real t
 The rules move the player and say `area_changed`; `slice.gd` goes black for a frame, builds that area's `WorldView` (or takes back a kept one), moves ring, souls and bars into it, warms up its pictures behind the veil, then fades in. The rules stand still meanwhile (solo).
 
 ## Not in yet
-Warrior attack, sit and death pictures (he stands to swing, lies down rotated when dead); his gear as layers; sounds; the Grave-iron UI look (MENU1); NPCs and critters; areas past the crossroads and the rat tunnel.
+The Grave-iron UI look (MENU1); separate effects (the blade over a monster in front of him, the thrown stone, hit marks, dust, buff looks); NPCs, critters, tunnel drips; areas past the crossroads and the rat tunnel.
 
 `perf_report.gd`: the copyable FPS report. Each frame is filed as fight / walking / calm / dead; each second becomes a sample (fps, slowest frame, draw calls, objects, our own work, monsters near, spot). The HUD's "Copy FPS report" button puts the last 2 minutes on the clipboard as text.

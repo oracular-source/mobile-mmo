@@ -2245,3 +2245,4 @@ ORB1. ✅ **The Seeing Stone with the eye, live v0.620** (owner's pick B): the q
 - **v0.803** **Brother Iris's entrance A in the game, no light on his body; the Bellringer's fallen bell is solid; no moths at unlit candles** (Art 1, his notes).
 - Code Dec 20: Warrior's Defensive Stance is a switch: Battle (hit harder) or Defensive (25% less damage, double threat); Shield Bash and the stance fire mid-swing; Hamstring slows swings and bleeds; Bash into Cleave hits stunned mobs 20% harder (WAR2)
 - Code Dec 20: Enchanter gets Animate Blade at level 2 (was 3), so the sword is out early to steal speed from Mind Lash's slow
+- Art 1 Dec 20: lanterns got a love pass: wooden posts, stone lanterns and crooked rope-lashed posts, each place its own; two new stone lanterns in the graveyard (OLD1)
