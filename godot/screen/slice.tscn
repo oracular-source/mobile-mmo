@@ -29,6 +29,7 @@ script = ExtResource("5")
 script = ExtResource("6")
 
 [node name="Camera" type="Camera2D" parent="."]
+enabled = false
 
 [node name="Pops" type="CanvasLayer" parent="."]
 layer = 5

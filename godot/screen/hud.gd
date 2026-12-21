@@ -33,6 +33,7 @@ var _log: Label
 var _lines: Array = []            # [text, game time]
 var _respawn: Button
 var _copy: Button
+var _cap: Button
 var perf: PerfReport
 var _item_names := {}
 
@@ -77,7 +78,26 @@ func setup(s: GameState, player_id: int) -> void:
 	_copy.modulate.a = 0.75
 	_copy.pressed.connect(_copy_report)
 	add_child(_copy)
+	# Frame cap test (his jitter, Dec 20 17:00): ~100 fps on a 120 Hz screen means some frames stay up twice as long
+	# as others, which reads as jitter; a steady 60 can look smoother than an uneven 100. He picks by eye.
+	_cap = Button.new()
+	_cap.add_theme_font_size_override("font_size", 18)
+	_cap.position = Vector2(210, 96)
+	_cap.size = Vector2(150, 40)
+	_cap.modulate.a = 0.75
+	_cap.pressed.connect(_toggle_cap)
+	add_child(_cap)
+	_show_cap()
 	s.events.listen(_on_event)
+
+
+func _toggle_cap() -> void:
+	Engine.max_fps = 0 if Engine.max_fps == 60 else 60
+	_show_cap()
+
+
+func _show_cap() -> void:
+	_cap.text = "Cap: 60 fps" if Engine.max_fps == 60 else "Cap: none"
 
 
 func _copy_report() -> void:
@@ -94,7 +114,7 @@ func covers(screen_pos: Vector2) -> bool:
 	for b in _slots:
 		if Rect2(b.position, b.size).has_point(p):
 			return true
-	if Rect2(_copy.position, _copy.size).has_point(p):
+	if Rect2(_copy.position, _copy.size).has_point(p) or Rect2(_cap.position, _cap.size).has_point(p):
 		return true
 	return _respawn.visible and Rect2(_respawn.position, _respawn.size).has_point(p)
 

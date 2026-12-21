@@ -12,6 +12,7 @@ var auth: HostAuthority
 var me := -1
 var _acc := 0.0
 var perf := PerfReport.new()
+var _z := 2
 @onready var world: Node2D = $World
 @onready var ring: Node2D = $World/Ring
 @onready var bars: Node2D = $World/Bars
@@ -63,6 +64,7 @@ func _layout() -> void:
 	# Whole-step zoom, the web game's: screen px per game px = max(2, ceil(min(w, h) / 210) - 1).
 	var z: int = maxi(2, ceili(minf(vs.x, vs.y) / 210.0) - 1)
 	cam.zoom = Vector2(z, z)
+	_z = z
 	ActorView.step = 1.0 / z
 	perf.zoom = z
 
@@ -80,9 +82,11 @@ func _process(delta: float) -> void:
 	var v: ActorView = actors.view(me)
 	# The camera sits on his drawn feet (whole screen pixels), so he never shakes against the world around him.
 	cam.position = v.feet() if v else cam.position
-	# Apply it now: Camera2D otherwise applies its move in its own update, which can run before this one, so the
-	# view trails him by a frame and he jitters against the screen while walking (his report, Dec 20 16:38).
-	cam.force_update_scroll()
+	# We place the view ourselves instead of letting Camera2D do it: the camera applied its move on its own clock,
+	# so on some frames he sat a screen pixel or two off where the world was drawn, and he jittered while walking
+	# (his reports Dec 20 16:38 and 17:00: diagonals worst). One whole-screen-pixel offset for everything, every frame.
+	var vs := get_viewport().get_visible_rect().size
+	get_viewport().canvas_transform = Transform2D(Vector2(_z, 0), Vector2(0, _z), (vs / 2.0 - cam.position * _z).round())
 	world.animate(delta, cam.position)
 	ring.follow()
 	hud.refresh()

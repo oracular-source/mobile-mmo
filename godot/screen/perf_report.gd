@@ -59,8 +59,9 @@ func text() -> String:
 	var L: PackedStringArray = []
 	var vs := DisplayServer.window_get_size()
 	L.append("Godot FPS report, build %s, %d s recorded" % [BuildStamp.ID, _samples.size()])
-	L.append("Device: %s %s | %s %s | screen %dx%d | zoom %d" % [OS.get_name(), OS.get_model_name(),
-		RenderingServer.get_video_adapter_vendor(), RenderingServer.get_video_adapter_name(), vs.x, vs.y, zoom])
+	L.append("Device: %s %s | %s %s | screen %dx%d | zoom %d | cap %s" % [OS.get_name(), OS.get_model_name(),
+		RenderingServer.get_video_adapter_vendor(), RenderingServer.get_video_adapter_name(), vs.x, vs.y, zoom,
+		"60" if Engine.max_fps == 60 else "none"])
 	L.append("")
 	L.append("By situation: fps avg / low 5% | slowest frame | draws | objects | our work (rules + screen ms a frame)")
 	for what in ["fight", "walking", "calm", "dead"]:
