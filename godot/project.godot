@@ -26,7 +26,10 @@ renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 ; Pixel art: nearest-pixel, never blurred.
 textures/canvas_textures/default_texture_filter=0
-2d/snap/snap_2d_transforms_to_pixel=true
+; Off (Dec 20, his jitter report): this snapped each sprite to a whole GAME pixel (5 screen px at zoom 5) while the
+; camera and bars move in screen pixels, so his body wiggled up to 4 px against his own health bar, diagonals worst.
+; We snap ourselves instead: actor_view.feet() and the slice's camera both land on whole screen pixels.
+2d/snap/snap_2d_transforms_to_pixel=false
 environment/defaults/default_clear_color=Color(0.0196, 0.0196, 0.0275, 1)
 
 [input_devices]

@@ -2221,3 +2221,6 @@ ORB1. ✅ **The Seeing Stone with the eye, live v0.620** (owner's pick B): the q
 
 ## Status: Last shipped lines moved Dec 20 (Code, MOUNT3)
 - Sound Dec 20: the Skeleton King has his own fight music (a fast, tense loop with bat flutters); Brother Iris's fight music drafted, three scary ideas in two parts (MUS13, MUS14)
+- Art 1 Dec 20: the way up to the Ruined Chapel opened: fewer pines, dead oaks, a cult camp below the wall, 11 packs on the way from easy to hard, Brother Tallow at the Ring of Ash (CHAPEL1)
+- Art 1 Dec 20: delete a character from the start screen to start that class over (two taps; bank and settings stay) (DEL1)
+- Code Dec 20: passive pass: Druid's Thornlash +20% on a snared mob, Enchanter's summon steals up to 70% speed, the Bard's sim bot plays the songs he knows; each passive now adds ~10% (BAL2 step 1)
