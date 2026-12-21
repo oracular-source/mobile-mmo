@@ -838,7 +838,7 @@ function shiftCol(hex,d){const n=parseInt(hex.slice(1),16),c=[n>>16,(n>>8)&255,n
 function pickByWeight(list,r){for(const [k,w] of list){if(r<w)return k;r-=w}return list[list.length-1][0]}
 // OLD1 lanterns (Art 1, Dec 20, owner: "too cute and basic", then his set): three lantern posts as pictures (js/data/lantern2.js,
 // tools/lantern2/draw.py); each lantern picks one with look=A|B|C on its map line (A if none); ?lamp=X shows that one everywhere.
-const STABLE2_TAKE=typeof location!=='undefined'&&typeof STABLE2!=='undefined'&&(location.search.match(/[?&]stable=([ABC])/)||[])[1]; // BLD1 pilot
+const STABLE2_TAKE=(typeof location!=='undefined'&&(location.search.match(/[?&]stable=([ABC])/)||[])[1])||'B'; // BLD1: take B (owner, Dec 20 17:18); ?stable=A|C still previews the others
 const LAMP2_TAKE=typeof location!=='undefined'&&(location.search.match(/[?&]lamp=([ABC])/)||[])[1];
 function lamp2Take(look){const T2=LANTERN2.takes;return T2[LAMP2_TAKE||look]||T2.A}
 // OLD1 campfires (Art 1, Dec 20, owner: "keep them all"): four fire pits as pictures (js/data/campfire2.js, tools/campfire2/draw.py);
@@ -2021,44 +2021,12 @@ function drawTownProp(g,R,o,X,Y,W,H,shadow){const k=o.kind,B=Y+H;
     [[6,'#e04060'],[11,'#40c060'],[16,'#4080e0'],[21,'#e0c040']].forEach(([x,c])=>{R(X+x,B-12,3,3,AP.out);R(X+x,B-12,2,2,c);R(X+x,B-12,1,1,'#ffffff')}); // gems
     R(X-1,B-30,W+2,4,AP.out);for(let x=0;x<W;x+=4)R(X+x,B-29,4,3,(x/4)%2?'#2a7a7a':'#d8d0b8');[X,X+W-2].forEach(px=>R(px,B-26,2,18,'#3e2c1e')); // striped awning on poles
     R(X+25,B-18,5,6,AP.out);R(X+26,B-17,3,4,'#ffb860');return true} // the lamp
-  if(k==='stable'&&STABLE2_TAKE){
-    // BLD1 stable pilot (Art 1, Dec 20; owner: "let's just do our own pass"): a take as a pixel picture (tools/stable2/draw.py),
-    // only with ?stable=A|B|C until he picks. Same layout as today's, so the stall heads, their tosses and the door lantern still fit.
+  if(k==='stable'){
+    // BLD1 stable love pass (Art 1, Dec 20; owner 17:18: "I like B. Let's do B"): take B as a pixel picture (tools/stable2/draw.py),
+    // wood shingles over a stone ground floor. Same layout as today's, so the stall heads, their tosses and the door lantern still fit.
     const S2=STABLE2.takes[STABLE2_TAKE],P2=STABLE2.pal;shadow(X-1,B-2,W+4,4);
     S2.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+S2.ox+x,Y+S2.oy+y,1,1,P2[r[x]])});
-    const wt=B-30;STABLE_STALLS.forEach(s=>{if(s.coat)stallHead(R,s.o<0?X+W+s.o:X+s.o,wt,s.coat,s.dir,HORSES[s.coat].alert[0])});return true}
-  if(k==='stable'){
-    // The wizard's stable (draft 2, owner Nov 27: "why does a wizard have horses? who cares"). References first (pixel
-    // stable, pixel barn, timber stables): what makes it read at game zoom is a long low plank barn under a straw thatch,
-    // a big X-braced double door in the middle, a stall either side with a half door and a horse looking out over it,
-    // a hay loft hatch in the gable stuffed with hay, and a hanging sign: a gold horseshoe under a purple star (the wizard's).
-    shadow(X-1,B-2,W+4,4);const wt=B-30;
-    R(X,wt,W,30,AP.out);for(let x=X+1;x<X+W-1;x+=4){R(x,wt+1,4,28,ah(x,1,96)<0.5?'#6a4a30':'#5e422a');R(x,wt+1,1,28,'#4a3220')} // vertical planks
-    R(X+1,B-5,W-2,4,AP.stoneDk);R(X+1,B-5,W-2,1,AP.stone); // stone footing
-    [1,25,53,W-26,W-4].forEach(x=>{R(X+x,wt+1,3,25,'#3a2a1c')});R(X+1,wt+1,W-2,2,'#3a2a1c'); // frame posts and the wall plate
-    R(X+23,wt+4,5,8,AP.out);R(X+24,wt+5,3,6,'#ffb860');R(X+24,wt+5,3,1,'#ffe0a0'); // lantern on the post by the door
-    const stall=(sx,horse)=>{R(sx-1,wt+5,20,22,AP.out);R(sx,wt+6,18,10,'#160f0a');R(sx,wt+16,18,10,AP.plank);R(sx,wt+16,18,1,AP.plankHi);
-      for(let i=0;i<18;i++){R(sx+i,wt+17+Math.round(i*8/17),1,1,AP.plankDk);R(sx+i,wt+25-Math.round(i*8/17),1,1,AP.plankDk)} // half door with its brace
-      // a horse looking out over the half door (mounts build, v0.223): the same head and neck as the paddock horses (the
-      // approved 35 x 26 frames, looking up), cut off by the door; facing in toward the big door
-      if(horse)stallHead(R,sx,wt,horse.coat,horse.dir,HORSES[horse.coat].alert[0])};
-    STABLE_STALLS.forEach(s=>stall(s.o<0?X+W+s.o:X+s.o,s));
-    const dx=X+29;R(dx-1,wt+3,24,25,AP.out);[0,11].forEach(o2=>{R(dx+o2,wt+4,10,23,AP.plank);R(dx+o2,wt+4,10,1,AP.plankHi);
-      for(let i=0;i<10;i++){R(dx+o2+i,wt+5+Math.round(i*21/9),1,1,AP.plankDk);R(dx+o2+i,wt+26-Math.round(i*21/9),1,1,AP.plankDk)}; // X brace
-      R(dx+o2,wt+4,1,23,AP.plankDk);R(dx+o2+9,wt+4,1,23,AP.plankDk)});R(dx+9,wt+13,1,3,AP.ironHi);R(dx+12,wt+13,1,3,AP.ironHi); // handles
-    // straw thatch: rows of golden straw, ragged at the eave, a ridge on top
-    R(X-4,Y-14,W+8,wt-Y+16,AP.out);for(let y=Y-13;y<wt+1;y+=3)for(let x=X-3+(((y-Y)/3)%2?2:0);x<X+W+3;x+=3){const r2=ah(x,y,97);R(x,y,3,3,r2<0.4?'#8a7440':r2<0.8?'#a08848':'#6a5830');R(x,y,1,2,'#c0a860')}
-    for(let x=X-3;x<X+W+3;x+=2)R(x,wt+1+(ah(x,0,98)<0.5?1:0),1,2,'#6a5830'); // ragged straw at the eave
-    R(X-4,Y-16,W+8,3,AP.out);R(X-3,Y-15,W+6,1,'#c0a860');R(X,wt+2,W,1,'rgba(0,0,0,0.45)');
-    const lx=X+W/2-6;R(lx-1,Y-12,14,11,AP.out);R(lx,Y-11,12,9,'#1a120c');R(lx,Y-11,12,1,AP.plankDk); // hay loft hatch in the thatch
-    for(let i=0;i<12;i++){const t=Math.floor(ah(i,3,99)*3);R(lx+i,Y-6-t,1,6+t,i%2?'#c8a850':'#e0c870');if(ah(i,5,99)<0.45)R(lx+i,Y-2,1,2+Math.floor(ah(i,6,99)*3),'#c8a850')} // the loft's hay piled in the hatch, stalks hanging over the sill
-    // the sign on an iron bracket by the big door: a gold horseshoe under a little purple star
-    const sx2=X+79,sy=wt+5;R(sx2-2,sy-2,10,2,AP.out);R(sx2-1,sy-2,8,1,AP.ironHi);R(sx2,sy,1,3,AP.out);R(sx2+6,sy,1,3,AP.out);
-    R(sx2-2,sy+3,11,10,AP.out);R(sx2-1,sy+4,9,8,'#6a4c36');R(sx2-1,sy+4,9,1,'#8a6a4e');
-    R(sx2+1,sy+6,1,5,'#e8c850');R(sx2+5,sy+6,1,5,'#e8c850');R(sx2+2,sy+10,3,1,'#e8c850'); // horseshoe
-    R(sx2+3,sy+5,1,1,'#b070ff');R(sx2+2,sy+6,3,1,'#9050e0');R(sx2+3,sy+7,1,1,'#b070ff'); // star
-    for(let i=0;i<9;i++)R(X+30+Math.floor(ah(i,9,99)*22),B-2-Math.floor(ah(i,8,99)*2),2,1,'#c8a850'); // straw trodden out of the door
-    return true}
+    const wt=B-30;STABLE_STALLS.forEach(s=>{if(s.coat&&!s.out)stallHeadS(R,s.o<0?X+W+s.o:X+s.o,wt,s.coat,0)})/* a horse leaning out is drawn live over the picture (drawStallHeads), so its nod leaves no ghost */;return true}
   if(k==='hay_bale'){
     // A square bale: golden straw, lighter top, two twine bands, stray stalks.
     shadow(X+1,B-3,15,3);R(X+1,B-13,14,11,AP.out);R(X+2,B-12,12,9,'#b0943c');R(X+2,B-12,12,3,'#d8bc60');R(X+2,B-9,12,1,'#8a7030');
@@ -2271,19 +2239,30 @@ function chapelImg(o){
   return {c:c,ox:PAD,oy:UP,box:null}}
 // The stable's three stalls (left edge from the stable's left, or from its right when negative), with the horse that
 // looks out over each half door, facing in toward the big door.
-const STABLE_STALLS=[{o:5,coat:'chestnut',dir:1},{o:56,coat:'chestnut',dir:-1},{o:-23,coat:'grey',dir:-1}];
+const STABLE_STALLS=[{o:5,coat:'chestnut',dir:1,out:1},{o:56,coat:'chestnut',dir:-1},{o:-23,coat:'grey',dir:-1,out:1}]; // out: leans over its door (owner, Dec 20)
 // A stall horse's head and neck over its half door (mounts build, v0.223): the top ten rows of the right-hand 15 columns
 // of a paddock frame (the same approved head), cut off by the door. G is any frame, read from its bottom row up, so the
 // taller toss frames line up; what rises above the opening is hidden behind the wall.
 function stallHead(R,sx,wt,coat,dir,G){const r0=G.length-26;
   for(let j=0;j<10;j++)for(let i=0;i<15;i++){const ch=G[j+r0][20+i];if(ch==='.')continue;R(dir<0?sx+17-i:sx+1+i,wt+6+j,1,1,HORSE_PAL[ch])}}
+// BLD1 (owner, Dec 20 17:18: "the horses facing our direction, facing south, and their heads coming out the stable"): each stall
+// horse looks straight out at you: the ears-to-muzzle rows (1-10, cols 4-16) of its approved front-facing stand frame, centred
+// in the 18 x 10 opening, muzzle resting on the door's top rail. Its snort (HS1) is a nod: the head dips dy px and comes back,
+// what sinks below the opening hidden behind the door.
+const STALL_NOD=[1,2,2,1];
+function stallHeadS(R,sx,wt,coat,dy,out){const G=HORSES[coat].s_stand[0],C=HORSE_PAL;
+  // out (owner, Dec 20 17:21: "their head is poking out"): the horse leans over its door, so the head hangs 6 px lower, in
+  // front of the door's top half, and the neck shows above it coming forward out of the dark (coat colour, outlined, mane on top)
+  const o=out?6:0,cx=sx+8;
+  if(out){const top=wt+6,bot=wt+11+dy;for(let y=top;y<=bot;y++){R(cx-3,y,6,1,C.k);R(cx-2,y,4,1,C[G[13][5]]);R(cx-1,y,2,1,C[G[14][7]])}}
+  for(let j=1;j<=10;j++){const y=wt+5+j+dy+o;if(!out&&y>wt+15)break;for(let i=4;i<=16;i++){const ch=G[j][i];if(ch==='.')continue;R(sx+i-2,y,1,1,C[ch])}}}
 // HS1 (owner, Dec 14): the stall horses snort and toss their heads too. The stable is one cached picture, so a horse
 // that is mid-toss is drawn live over it: the dark of its opening is painted back, then the toss frame on top.
 // Called from the depth sort in render.js right after the stable picture, at the picture's fade.
 function stableStallsInit(A,o){const X=o.x*T+(o.ox||0),W=o.w*T,wt=(o.y+o.h)*T-30;
-  STABLE_STALLS.forEach(s=>{const sx=s.o<0?X+W+s.o:X+s.o;(A.stalls=A.stalls||[]).push({obj:o,sx:sx,wt:wt,coat:s.coat,dir:s.dir,x:sx+9,y:wt+12})})}
+  STABLE_STALLS.forEach(s=>{const sx=s.o<0?X+W+s.o:X+s.o;(A.stalls=A.stalls||[]).push({obj:o,sx:sx,wt:wt,coat:s.coat,dir:s.dir,out:s.out,x:sx+9,y:wt+12})})}
 function drawStallHeads(A,e){if(!A.stalls)return;const R=(x,y,w,h,c)=>{lx.fillStyle=c;lx.fillRect(x,y,w,h)};lx.globalAlpha=e.a;
-  A.stalls.forEach(s=>{if(s.obj!==e.obj||s.toss==null)return;R(s.sx,s.wt+6,18,10,'#160f0a');stallHead(R,s.sx,s.wt,s.coat,s.dir,HORSES[s.coat].toss[tossFrame(s)])});
+  A.stalls.forEach(s=>{if(s.obj!==e.obj)return;if(s.out){stallHeadS(R,s.sx,s.wt,s.coat,s.toss==null?0:STALL_NOD[tossFrame(s)]||0,1);return}if(s.toss==null)return;R(s.sx,s.wt+6,18,10,'#160f0a');stallHeadS(R,s.sx,s.wt,s.coat,STALL_NOD[tossFrame(s)]||0)});
   lx.globalAlpha=1}
 // The bell tower's bell swings when it tolls (CR1, Dec 15). The tower is one picture (objImg); while the bell moves, the same
 // picture with the bell redrawn tilted takes its place (bellPic, from the depth sort in render.js), so the order, the fade when

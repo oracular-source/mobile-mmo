@@ -31,6 +31,9 @@ Moved out of `docs/board.md` on Nov 24 to keep the board short (every chat reads
 | ~~**Settings cleanup**~~ (built v0.35, owner picked A: one Menu window with Spells and Settings tabs; Settings in four groups: Controls, Combat, Display, Game) | H | S | done |
 
 ## Older changelog
+- Art 1 Dec 20: the way up to the Ruined Chapel opened: fewer pines, dead oaks, a cult camp below the wall, 11 packs on the way from easy to hard, Brother Tallow at the Ring of Ash (CHAPEL1)
+- Art 1 Dec 20: delete a character from the start screen to start that class over (two taps; bank and settings stay) (DEL1)
+- Code Dec 20: passive pass: Druid's Thornlash +20% on a snared mob, Enchanter's summon steals up to 70% speed, the Bard's sim bot plays the songs he knows; each passive now adds ~10% (BAL2 step 1)
 - Art 1 Dec 20: Brother Tallow's Ember Brand from every side; the chanter stops a step further off so his censer doesn't hang into you (CULT8, question 34); the loot sack's size picked, 8x9 (LOOT2a)
 - Code Dec 20: the Shaman's sim bot jabs like a person (it never used its main attack from level 7), so he clears at a normal pace; passives checked against before (0-10% faster)
 - v0.609 Code: teammates see stealth, shields, poisons, arrows, song notes and heal numbers; Bard songs and Consecrate help the group at half strength (MP1, owner)
