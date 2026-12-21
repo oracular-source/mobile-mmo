@@ -1,0 +1,7 @@
+# GitHub Pages (Jekyll) settings. Added Dec 20 (Godot chat, his ask: builds took 3-5 min to go live).
+# Pages copied the whole repo (1.6 GB, 1.4 GB of it docs/media clips) on every deploy; the live game and the Godot
+# build don't use these folders (showcases are uploaded as artifacts), so they stay off the site.
+exclude:
+  - docs
+  - tools
+  - godot
