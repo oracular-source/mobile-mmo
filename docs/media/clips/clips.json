@@ -26035,5 +26035,59 @@
   "file": "v0.877-lampc-sinkhole.gif",
   "title": "IN GAME: By Gnawbone's sinkhole, crossroads (37,24), lit",
   "note": "The flame is back (a tree only hides a flame where its leaves really cover it) and the glow is a full warm flame with one soot streak. True light, 4x."
+ },
+ {
+  "version": "v0.885",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "draft",
+  "title": "DRAFT: Stable love pass: questions",
+  "note": "Our own pass (your call). Three takes of Town 1's stable as pictures, same size and layout as today so the horses over the doors, their head tosses and the door lantern stay as they are. True game light, 4x.",
+  "ask": [
+   "1. Which stable: A straw thatch, B wood shingles over a stone ground floor, or C an old grey board roof with moss? My pick: A, it keeps the cozy golden thatch you've had, now with a real roof shape, a thick eave and the hay loft.",
+   "2. Keep the small details as drawn, all yes? (a) the hay loft with a hoist beam and rope over it; (b) the wizard's purple star on the horseshoe sign; (c) straw trodden out of the big door. My pick: yes to all three."
+  ],
+  "for": [
+   "v0.885-stable-a.gif",
+   "v0.885-stable-b.gif",
+   "v0.885-stable-c.gif",
+   "v0.885-stable-today.gif"
+  ]
+ },
+ {
+  "version": "v0.885",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "draft",
+  "file": "v0.885-stable-a.gif",
+  "title": "DRAFT: A: straw thatch",
+  "note": "Soft straw courses, the right side falling into shade, a thick rolled eave with straw tips, a bound ridge, a hipped shape; plank walls on a stone footing."
+ },
+ {
+  "version": "v0.885",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "draft",
+  "file": "v0.885-stable-b.gif",
+  "title": "DRAFT: B: shingles over stone",
+  "note": "Wood shingles of uneven widths, moss on the shady lower right; a stone ground floor under a timber beam, stone corners."
+ },
+ {
+  "version": "v0.885",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "draft",
+  "file": "v0.885-stable-c.gif",
+  "title": "DRAFT: C: old board roof",
+  "note": "Grey weathered boards with dark seams, two patched boards, one missing, moss creeping up from the eave; a horseshoe nailed over the door for luck."
+ },
+ {
+  "version": "v0.885",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "draft",
+  "file": "v0.885-stable-today.gif",
+  "title": "DRAFT: TODAY (for comparison)",
+  "note": "The stable as it is in the game now."
  }
 ]

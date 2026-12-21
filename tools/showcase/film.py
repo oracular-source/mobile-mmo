@@ -481,6 +481,10 @@ for _k,(_a,_x,_y) in {'firecross':('crossroads',20,25),'firechap':('chapel',16,3
 for _k,(_a,_x,_y) in {'lampcross':('crossroads',4,28),'lampgrave':('graveyard',7,28),'lamptown':('town',25,7),'lampsink':('crossroads',37,24),'lampgy2':('graveyard',37,30),'lampgy3':('graveyard',21,24),'lampbank':('town',28,6),'lampgem':('town',13,9),'lampwolf':('wolfwood',38,7)}.items():
   SETUP[_k]="G.mobs.forEach(o=>o.dead=true);P.x=%s*16+30;P.y=%s*16+14;P.dir=-1;P.tx=null;W.god=1;W.focus={x:%s*16+8,y:%s*16};W.crop=[96,72];W.n=60;"%(_x,_y,_x,_y);AREA[_k]=_a
 
+# BLD1 stable pilot (Art 1, Dec 20): Town 1's stable up close at true light, you standing by the hitching rail.
+# FILM_QS='&stable=A' (B, C) films a take.
+SETUP['stable']="G.mobs.forEach(o=>o.dead=true);P.x=21*16+4;P.y=17*16+10;P.dir=1;P.tx=null;W.god=1;W.focus={x:22*16+58,y:14*16+18};W.crop=[176,120];W.n=90;";AREA['stable']='town'
+
 # BOAR1 (Code helper for Art 2, Dec 20): the Boar boss's charge in the testing grounds (the cave map comes from its own helper).
 # Charge 1: you sidestep, he runs out, skids and stands open. Then you walk under the north brazier; charge 2: you sidestep
 # again and he runs headlong into it: stunned. Your character steps out of his lane the way the sim's player does (bcDodge).

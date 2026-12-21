@@ -838,6 +838,7 @@ function shiftCol(hex,d){const n=parseInt(hex.slice(1),16),c=[n>>16,(n>>8)&255,n
 function pickByWeight(list,r){for(const [k,w] of list){if(r<w)return k;r-=w}return list[list.length-1][0]}
 // OLD1 lanterns (Art 1, Dec 20, owner: "too cute and basic", then his set): three lantern posts as pictures (js/data/lantern2.js,
 // tools/lantern2/draw.py); each lantern picks one with look=A|B|C on its map line (A if none); ?lamp=X shows that one everywhere.
+const STABLE2_TAKE=typeof location!=='undefined'&&typeof STABLE2!=='undefined'&&(location.search.match(/[?&]stable=([ABC])/)||[])[1]; // BLD1 pilot
 const LAMP2_TAKE=typeof location!=='undefined'&&(location.search.match(/[?&]lamp=([ABC])/)||[])[1];
 function lamp2Take(look){const T2=LANTERN2.takes;return T2[LAMP2_TAKE||look]||T2.A}
 // OLD1 campfires (Art 1, Dec 20, owner: "keep them all"): four fire pits as pictures (js/data/campfire2.js, tools/campfire2/draw.py);
@@ -2020,6 +2021,12 @@ function drawTownProp(g,R,o,X,Y,W,H,shadow){const k=o.kind,B=Y+H;
     [[6,'#e04060'],[11,'#40c060'],[16,'#4080e0'],[21,'#e0c040']].forEach(([x,c])=>{R(X+x,B-12,3,3,AP.out);R(X+x,B-12,2,2,c);R(X+x,B-12,1,1,'#ffffff')}); // gems
     R(X-1,B-30,W+2,4,AP.out);for(let x=0;x<W;x+=4)R(X+x,B-29,4,3,(x/4)%2?'#2a7a7a':'#d8d0b8');[X,X+W-2].forEach(px=>R(px,B-26,2,18,'#3e2c1e')); // striped awning on poles
     R(X+25,B-18,5,6,AP.out);R(X+26,B-17,3,4,'#ffb860');return true} // the lamp
+  if(k==='stable'&&STABLE2_TAKE){
+    // BLD1 stable pilot (Art 1, Dec 20; owner: "let's just do our own pass"): a take as a pixel picture (tools/stable2/draw.py),
+    // only with ?stable=A|B|C until he picks. Same layout as today's, so the stall heads, their tosses and the door lantern still fit.
+    const S2=STABLE2.takes[STABLE2_TAKE],P2=STABLE2.pal;shadow(X-1,B-2,W+4,4);
+    S2.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+S2.ox+x,Y+S2.oy+y,1,1,P2[r[x]])});
+    const wt=B-30;STABLE_STALLS.forEach(s=>{if(s.coat)stallHead(R,s.o<0?X+W+s.o:X+s.o,wt,s.coat,s.dir,HORSES[s.coat].alert[0])});return true}
   if(k==='stable'){
     // The wizard's stable (draft 2, owner Nov 27: "why does a wizard have horses? who cares"). References first (pixel
     // stable, pixel barn, timber stables): what makes it read at game zoom is a long low plank barn under a straw thatch,
