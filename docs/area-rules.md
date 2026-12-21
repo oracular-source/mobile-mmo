@@ -5,7 +5,7 @@ Every art chat reads this before drawing. The long history below is the archive.
 1. **Ground rules:** readable at arm's length; dark world, warm light; chunky, honest pixels; every class known by its shape; **danger always reads**: every big hit has a warning you can see or hear (wind-up, glow, ground mark, sound).
 2. **Red:** red in the interface means bad news (hostile names, low health, worse stats, broken gear). Red in the world is free (cults, fire, demons).
 3. **Outlines:** black outline only on things that move or can be picked up (players, monsters, critters, loot); scenery gets a dark edge in its own colour.
-4. **One light direction:** top left.
+4. **One light direction:** outdoors, top left. **Indoors (caves, crypt, Dungeon 1, rat tunnel, boar cave), light and light shafts come from the real openings and sources** (the entrance, holes in the roof, torches, braziers) and shadows fall away from them (LIGHT2, owner, Dec 20 19:43: "lights coming down from areas should make sense. Gnawbone cave, light coming from direction of entrance. Same in crypt, etc.").
 5. **Characters above background:** ground and walls always duller and lower-contrast than characters and monsters; a black-and-white check on every new area.
 6. **Detail bar:** the crossroads and Town 1 are the bar for every area; Zone 1 finished becomes the template for every zone after it.
 7. **Boss size:** named and area bosses 1.5-2x a player's height; dungeon bosses at least that and later ones much bigger (the demon "pretty big"; he gives the context when a boss should be huge); always drawn at size, never blown up. (Brother Iris today: ~1.7x.)
