@@ -29,6 +29,7 @@ func _init(t: RulesTuning) -> void:
 func set_map(m: GameMap) -> void:
 	map = m
 	paths = Pathing.new(m, tuning.wade)
+	paths.warm()
 	mobs.clear()
 	spawns.clear()
 	timers.clear()

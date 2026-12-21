@@ -198,6 +198,12 @@ func steps_between(a: Vector2, b: Vector2) -> int:
 	return f[ay * map.w + ax]
 
 
+## Build the walk grid now (at load) instead of on the first walk or chase: on his phone that first build was a
+## ~0.6 s freeze the moment a fight started (his Dec 20 17:56 report; ~0.2 s on a PC).
+func warm() -> void:
+	_sync()
+
+
 # --- the walk grid (path.js mobWalkRows) -----------------------------------------------------------------------------
 
 func _sync() -> void:

@@ -17,7 +17,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	t += delta
-	if t > 0.5 and delta > 0.08:
+	if t > 0.5 and delta > 0.04:
 		print("HITCH %.0f ms at %.2f s after: %s" % [delta * 1000.0, t, last])
 	var s: GameState = slice.state
 	var p := s.player(slice.me)
@@ -27,6 +27,7 @@ func _process(delta: float) -> void:
 			if not m.dead and (best == null or m.pos().distance_to(p.pos()) < best.pos().distance_to(p.pos())):
 				best = m
 		slice.router.pick(best)
+		slice.router.walk_to(best.pos())
 		picked = true
 		print("picked at %.2f" % t)
 	if t > 12.0:
