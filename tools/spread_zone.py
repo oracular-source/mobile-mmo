@@ -65,6 +65,11 @@ for _, (x, y), wood in sorted(cand, reverse=True):                          # th
     lo, hi = ROOM[region(x, y)]; r = rnd.uniform(lo, hi) if wood else rnd.uniform(3.6, 5)
     if any((x-a)**2 + ((y-b)*0.7)**2 < max(r, q)**2 for a, b, q in stood): continue
     k = near(x, y, 3) or near(x, y, 8) or ['F']; G[x, y] = rnd.choice(k); stood.append((x, y, r)); n[region(x, y)] += 1
+# Ironshell's glade (owner, Dec 20 18:50: "bring a couple more trees back around [Ironshell] ... next to that pond, a little sanctuary for
+# him"): a loose ring round his pond, open to the south-east where you walk in. Planted last, so nothing else moves. Crossroads tiles.
+GLADE = {(4, 1): 'T', (1, 5): 'T', (3, 8): 'T', (6, 9): 'T', (14, 3): 'F', (14, 7): 'T', (17, 3): 'F'}
+for (x, y), c in GLADE.items():
+    assert G[x+31, y+45] in ',nvfb', (x, y); G[x+31, y+45] = c
 print('were', collections.Counter(region(*p) for p in old), 'now', n)
 EDGE = {'wolfwood': "  edgeThin: [['west', -22, 70, 0.6, 0, 2], ['east', -22, 70, 0.6, 0, 2]],   // THIN1: the closed wood past the edges spread out too\n",
         'graveyard': "  edgeThin: [['west', -22, 66, 0.6, 0, 2.2], ['south', -22, 70, 0.6, 0, 2.2]],   // THIN1: the closed wood past the edges spread out too\n"}

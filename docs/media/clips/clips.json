@@ -26653,7 +26653,9 @@
   "tag": "draft",
   "file": "v0.898-wolfwest-today.png",
   "title": "DRAFT: Wolfwood, west side, today",
-  "note": "Today, for comparison."
+  "note": "Today, for comparison.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.898",
@@ -26661,8 +26663,10 @@
   "lane": "art2",
   "tag": "draft",
   "file": "v0.898-wolfwest-new.png",
-  "title": "DRAFT: Wolfwood, west side, new",
-  "note": "Every tree on its own, still a forest. The crypt cave shows now, and the woods run open down to the graveyard."
+  "title": "LIVE: Wolfwood, west side, new",
+  "note": "Every tree on its own, still a forest. The crypt cave shows now, and the woods run open down to the graveyard. Owner, Dec 20 18:50: \"everything looks really good.\"",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.898",
@@ -26671,7 +26675,9 @@
   "tag": "draft",
   "file": "v0.898-wolfeast-today.png",
   "title": "DRAFT: Wolfwood, the road and the hunter's camp, today",
-  "note": "Today, for comparison."
+  "note": "Today, for comparison.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.898",
@@ -26679,8 +26685,10 @@
   "lane": "art2",
   "tag": "draft",
   "file": "v0.898-wolfeast-new.png",
-  "title": "DRAFT: Wolfwood, the road and the hunter's camp, new",
-  "note": "The dead giant's grey patch and its dead trees are untouched. Nothing stands in front of the camp, the cart or the new logs."
+  "title": "LIVE: Wolfwood, the road and the hunter's camp, new",
+  "note": "The dead giant's grey patch and its dead trees are untouched. Nothing stands in front of the camp, the cart or the new logs. Owner, Dec 20 18:50: \"everything looks really good.\"",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.898",
@@ -26689,7 +26697,9 @@
   "tag": "draft",
   "file": "v0.898-gravewest-today.png",
   "title": "DRAFT: Graveyard, outside the fence, today",
-  "note": "Today, for comparison."
+  "note": "Today, for comparison.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.898",
@@ -26697,8 +26707,10 @@
   "lane": "art2",
   "tag": "draft",
   "file": "v0.898-gravewest-new.png",
-  "title": "DRAFT: Graveyard, outside the fence, new",
-  "note": "Only the woods outside the fence changed. Inside, every dead tree and grave stays put."
+  "title": "LIVE: Graveyard, outside the fence, new",
+  "note": "Only the woods outside the fence changed. Inside, every dead tree and grave stays put. Owner, Dec 20 18:50: \"everything looks really good.\"",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.898",
@@ -26707,7 +26719,9 @@
   "tag": "draft",
   "file": "v0.898-crossnorth-today.png",
   "title": "DRAFT: Crossroads, the way north, today",
-  "note": "Today, for comparison."
+  "note": "Today, for comparison.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.898",
@@ -26715,8 +26729,10 @@
   "lane": "art2",
   "tag": "draft",
   "file": "v0.898-crossnorth-new.png",
-  "title": "DRAFT: Crossroads, the way north, new",
-  "note": "The last clumped firs by the north road are spread out. Below the creek nothing changed."
+  "title": "LIVE: Crossroads, the way north, new",
+  "note": "The last clumped firs by the north road are spread out. Below the creek nothing changed. Owner, Dec 20 18:50: \"everything looks really good.\"",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.898",
@@ -26724,8 +26740,10 @@
   "lane": "art2",
   "tag": "draft",
   "file": "v0.898-cornerfence-new.png",
-  "title": "DRAFT: The old fence where three areas meet",
-  "note": "The short upright run of iron fence on the left of the birches. The graveyard, the crossroads and Wolfwood all touch here, and it is the one spot the game can't carry you across."
+  "title": "LIVE: The old fence where three areas meet",
+  "note": "The short upright run of iron fence on the left of the birches. The graveyard, the crossroads and Wolfwood all touch here, and it is the one spot the game can't carry you across. Owner, Dec 20 18:50: \"everything looks really good.\"",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.898",
@@ -26749,6 +26767,7 @@
    "1. Put the spread-out trees in the game for Wolfwood, the graveyard's outside and the crossroads' north side? My pick: yes.",
    "2. Is Wolfwood dense enough to still feel like a forest? My pick: yes; if it feels thin, I'd add about 30 more trees on the west side only.",
    "3. Close the corner where three areas meet with a short run of old graveyard fence? My pick: yes, it belongs there and it's plain you can't walk through."
+<<<<<<< HEAD
   ]
  },
  {
@@ -26945,5 +26964,19 @@
   "file": "v0.901-old1-cart-today.gif",
   "title": "DRAFT: CART TODAY (for comparison)",
   "note": "True light, 6x."
+=======
+  ],
+  "passed": true,
+  "answered": true
+ },
+ {
+  "version": "v0.900",
+  "date": "2026-12-20",
+  "lane": "art2",
+  "tag": "live",
+  "file": "v0.900-ironshell-glade.png",
+  "title": "IN GAME: Ironshell's pond",
+  "note": "A loose ring of trees round his pond, open where you walk in from the south-east. True light, twice the size."
+>>>>>>> 896949b (Live: trees spread out in Wolfwood, round the graveyard and on the crossroads' north side; Ironshell's pond keeps a ring of trees (THIN1 done))
  }
 ]

@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 20',items:[
+    'Wolfwood and the woods round the graveyard: far fewer trees, spread out so each one stands on its own, and you can cross between the crossroads, the graveyard and Wolfwood almost anywhere, not just on the road. Ironshell\'s pond keeps a ring of trees round it.',
     'New sound mix: the game now starts on a hand-tuned balance (your own hits and spells much softer, monsters a bit softer, music and ambience fuller), and every volume slider has room to go up or down. Your volume sliders were reset once to the new starting points.',
     'Fallen logs and candles got a love pass: a mossy log by the crossroads campfire, split hollow logs in Wolfwood, a tree blown over in the graveyard, and melted candles, iron holders and candles on skulls round the chapel, the crypt steps and the monastery.',
     'Ruined Chapel: the chapel itself is redrawn. A stone archway with a watching eye painted over the door, one door hanging open on stairs going down.',
