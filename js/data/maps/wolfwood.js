@@ -106,7 +106,7 @@ obj saw_log 45 13
 obj log_stack 47 15
 obj stump 49 14
 obj stump 45 17
-obj cart 48 17
+obj cart 45 11 look=C   # OLD1 (owner, Dec 20): the woodcutters' cart of firewood, out from under the trees (was 48,17)
 obj deer_bones 24 17
 obj toadstools 25 23
 obj toadstools 36 14

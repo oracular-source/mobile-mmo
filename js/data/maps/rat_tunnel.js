@@ -48,7 +48,7 @@ MAPS.rat_tunnel = {
 # daylight only under the sinkhole (owner, Nov 27: no light shafts deeper in); the cart fell in from the road above
 obj light_shaft 8 4
 obj light_shaft 6 5
-obj cart 10 6
+obj cart 10 6 look=A
 obj gnaw_pile 34 29   # PT2 (Dec 13): out in the middle of the den so you can walk up to it from every side (it hugged the north wall)
 # one way in and out: the sinkhole (owner, Nov 20: it's a rat tunnel; the old back hole is gone)
 exit mouth 7 2 to=crossroads at=sinkhole lit

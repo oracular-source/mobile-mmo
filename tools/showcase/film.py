@@ -487,7 +487,7 @@ for _k,(_a,_x,_y,_w) in {'logwolf':('wolfwood',47,26,24),'logwolf2':('wolfwood',
 
 # OLD1 last props (Art 1, Dec 20): FILM_QS='&boulder=A' '&bush=W' '&stones=A' '&cart=A' (A|B|C, M a mix, W Wolfwood's bushes).
 for _k,(_a,_x,_y,_px,_py,_w,_h) in {'opboulder':('crossroads',45.5,17.2,46.6,18.6,112,80),'ophill':('chapel',46,24.5,44,25.5,144,112),'opbush':('crossroads',17.5,37.5,16.4,37.8,160,112),'oplineup':('crossroads',14,36.6,16.6,36.6,192,96),'opgravebush':('graveyard',31.5,28.3,33.4,29.8,144,96),'opdead':('graveyard',33,6.5,34.4,7.6,96,72),'opdead2':('graveyard',36.5,26.8,38,28,96,72),'opbushtown':('town',14.5,17,16,18.2,160,112),'opstones':('crossroads',44.5,23.3,43,24,96,80),
-    'opcartgrave':('graveyard',7,24.3,9,25.4,96,72),'opcartchap':('chapel',20,29.3,22,30.4,96,72),'opcartwolf':('wolfwood',49,17.3,51,18.6,112,80),'opcartrat':('rat_tunnel',11,6.3,13,7.4,96,72)}.items():
+    'opcartgrave':('graveyard',7,24.3,9,25.4,96,72),'opcartchap':('chapel',20,29.3,22,30.4,96,72),'opcartwolf':('wolfwood',46.2,11.3,48.4,13,112,80),'opgarden':('town',16,17.6,18.6,18.6,144,112),'optownw':('town',12.5,8,13.2,12.6,160,144),'opcartrat':('rat_tunnel',11,6.3,13,7.4,96,72)}.items():
   SETUP[_k]="G.mobs.forEach(o=>o.dead=true);P.x=%s*16;P.y=%s*16;P.dir=-1;P.tx=null;W.god=1;W.focus={x:%s*16,y:%s*16};W.crop=[%d,%d];W.n=60;"%(_px,_py,_x,_y,_w,_h);AREA[_k]=_a
 
 # BLD1 stable pilot (Art 1, Dec 20): Town 1's stable up close at true light, you standing by the hitching rail.

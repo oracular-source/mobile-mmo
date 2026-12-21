@@ -40,7 +40,7 @@ MAPS.chapel = {
     'nnvnf::nnvWaaqqqaaqqaaaaaaaqaaaaaaaaaqaaaqaqWOOF',
     'nvnFnf:nnvWaqaqqaaaaaaaaaaaqaaqaaaaaqaaaaaaaWOOn',
     'nnnnnn:nntWaaaqqaqaaaaaaqaaaaaqaaqaaqaaaaaaaG::O',
-    'fnvnfa:nrnWaaqqaaaaqqaaaaaaaaqaqaaqaaaaaqaqaW::f',
+    'fnvbfa:nrnWaaqqaaaaqqaaaaaaaaqaqaaqaaaaaqaqaW::f',
     'nnnnn::vvnWqaaqaaaaaaaqqaaaqaaaqaaqaaaaaaaaaW::n',
     'nnnnvnqqqqqaaqqaaaaaaqaaaaaaaaaqaaaaaqaqaaaaW::O',
     'nnnvvnqqqqqaaaaaaqqqaaaaasssssqaaaaaaaaaaqaaW::v',
@@ -51,10 +51,10 @@ MAPS.chapel = {
     'nnnnvn:annWaTaaqaaaqqqaaaaaaaaaaaaqaaaaqaaaaWnnO',
     'nnnnn::vnnWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWbnn',
     'vnnnnn:naaannvvvnnvfvnnfvnnfvnnfFnnnvnnnnnnbbbbn',
-    'nffvvn:anFanvnnnnnnnfvnvftvnfvnnfvnnfnnvnnvnnnnf',
+    'nffvvn:anFanvnnnnnnnfvnvftvbfvnnfvnnfnnvnnvnnnnf',
     'nnnfnv:fnnvannnvvnvnvnnnnnnvvnnnnnfaavvFaannvnvn',
     'nnnnn::ffnvnvnnvffvnnvnvnnnnnnvnnvnnnfnnnnnnnnnn',
-    'nnnnnn:fnn:fnnn:nvnn:vnfn:nnnnnnnnn::vnnnnnnnfvn',
+    'nnnnnn:fnn:fnnn:nvnn:vnfn:nnnnnnnnn::vnnnnbnnfvn',
     'fnnnnn:::::::::::::::::::::::nnnnnnnnnfvnnnnnnnv',
     'nvnnvnnfffnnnnnnnnvffnnnfnn::nnnnnnnnnffnnnnnnnt',
     'vnnvnvnnnnvnnvfnnvfnnfnfnnn::nnnnnnnnfnvnnvnnvvn',
@@ -100,7 +100,7 @@ obj bedroll 29 9
 obj fallen_log 22 31 look=A
 # CHAPEL1 (owner Dec 20): the cult's camp below the wall: just the fire, their hand cart and a couple of bedrolls ("they're not loggers")
 obj campfire 16 31 look=E
-obj cart 19 29
+obj cart 19 29 look=A
 obj bedroll 17 33
 obj bedroll 14 30
 obj stump 12 36

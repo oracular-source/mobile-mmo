@@ -2080,6 +2080,10 @@ ORB1. ✅ **The Seeing Stone with the eye, live v0.620** (owner's pick B): the q
 
 
 ## Status trim, Dec 20 (Desk retro): older Last shipped lines
+- Code Dec 20: mana comes back slower in fights, so casters run dry after about a minute of nonstop casting and sitting matters; Druid and Wizard spells 12% stronger (BAL2 step 3, mana pass)
+- Art 1 Dec 20: campfires got a love pass: four different fire pits as pictures (stone ring, low pit, river stones, old mossy pit), each campfire its own look (OLD1)
+- Code Dec 20: Warrior's Defensive Stance is a switch: Battle (hit harder) or Defensive (25% less damage, double threat); Shield Bash and the stance fire mid-swing; Hamstring slows swings and bleeds; Bash into Cleave hits stunned mobs 20% harder (WAR2)
+- Code Dec 20: Enchanter gets Animate Blade at level 2 (was 3), so the sword is out early to steal speed from Mind Lash's slow
 - Code Dec 20: every class gets a hitting skill first, then hitting and defending alternate (9 classes moved, his picks); Monk's weave worth ~8% (was 30%); Dirge 10% softer; Mind Lash slows attacks a little (SKILLFLOW1)
 - Sound Dec 20: Dungeon 1's new song (Drowned nave, 4:55, ominous, its own instruments) in the game on both floors (MUS11, his OK)
 - Desk Dec 20: a full kit of Zone 1 pinks planned: the Boar boss drops boots, the Weeping Bride legs, Brother Tallow an off-hand (KIT1); named rares come back on a 20-30 minute window instead of pure luck (RARE2); a new purple tier: only dungeon bosses' purples carry a trick, pinks are stats only (PURP1)

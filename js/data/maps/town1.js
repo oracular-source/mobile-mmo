@@ -15,22 +15,22 @@ MAPS.town1 = {
     'jjjjjjjjjjjjjjWWW,,,ss,,,WWWjjjjjjjjjjjjjj',
     'v,,,bf,,,,b,,WW,,,,,ss,,,,,WW,,,,Tf,,T,,v,',
     ',,T,,,T,,,vT,W,,,,,,ss,,,,,,WWT,,,,,,,,,,f',
-    'b,b,,,,,T,,WW,,,,,,,ss,,,,,,,WW,,,,T,,,vT,',
-    'vb,,,,,,,,WW,,,,,,,,ss,,,,,,,,WW,,,,,,,,,,',
+    'b,b,,,,,T,,WW,,,,,,,ss,,,,,,bWW,,,,T,,,vT,',
+    'vb,,,,,,,,WWb,,,,,,,ss,,,,,,,,WW,,,,,,,,,,',
     'T,,T,,,,,,W,,,,,,,,,ss,,,,,,,,,W,,f,,Tv,,,',
     ',,,,,vT,,WW,,,,:::,,sssssss,,,,WW,,,,f,,f,',
     ',,,v,,,,,W,,,,,,::sssssssssjjjjjWT,,,,,,,f',
     'v,,,,,f,,W,,,,,,,ssssssss,,j,,,,W,,b,,T,b,',
     ',,,,,,,,,W,,,,,,,ssssssss,,j,,,,W,,,v,f,,T',
     'T,,T,bT,,W,,,,,,ssssssssss,j,,,,W,,,Tb,,,,',
-    ',,,,,v,,,W,,,:::ssssssssss,j,,,,WT,b,,,,,,',
-    ',,,,,,,,,W,,,::::ssssssss,,jQQjjW,,v,f,,,,',
-    ',,,,,,,,TW,,,,,,,ssssssss,,,,,,,W,f,,bT,,,',
+    ',,,,,v,,,Wb,,:::ssssssssss,j,,,,WT,b,,,,,,',
+    ',,,,,,,,,Wb,,::::ssssssss,,jQQjjW,,v,f,,,,',
+    ',,,,,,,,TW,,,,,,,ssssssss,,,,,,bW,f,,bT,,,',
     ',,f,ff,,,W,,,,,,,:ssssss,,,,,,,,W,,,vb,,,T',
     'Tfb,T,,,,WW,::::::,:ss:,,,,,,,,WW,Tb,,v,,f',
-    ',,,,,,b,,,W,::beee:::,:,,,,,,,,W,,,fbb,,,,',
-    ',bT,,,T,,,WW,,beee,,,,:,,,,,,,WW,,,,fT,f,,',
-    ',,,,,,,b,,,WW,beee:,,,::::,,,WW,vv,f,b,T,,',
+    ',,,,,,b,,,W,::,eee:::,:,,,,,,,,W,,,fbb,,,,',
+    ',bT,,,T,,,WW,,,eee,,,,:,,,,,,,WW,,,,fT,f,,',
+    ',,,,,,,b,,,WW,,eee:,,,::::,,,WW,vv,f,b,T,,',
     'Tfb,,,,,,T,,WW,eee:,,,,,,,,,WW,,,vTvb,,b,,',
     ',,bT,,,,,,,,,WW,,,,,,,,,,,,WW,,,,,,f,,,,,,',
     'bv,,v,,,,,,,,,WWW,,,,,,,,WWW,,,T,,,,,,f,,,',
@@ -74,6 +74,8 @@ obj wagon 11 6
 obj lantern 13 9 look=A
 # south: the well (paths from the square and on to the herb garden, a nook to meet at); townhouse cut (owner)
 obj well 19 17
+# the herb garden (GARDEN1, Art 1 DRAFT Dec 20): drawn only with ?garden=A|B until he picks; today the herb tiles (e) draw instead
+obj herb_garden 14 16
 # north-west, beside the gate: the wizard's tower, taller, its door facing the square; he stands on the worn dirt
 # below his door with his scrying orb beside him (main quest)
 obj wizard_tower 15 3

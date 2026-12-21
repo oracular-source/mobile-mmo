@@ -208,6 +208,14 @@ Each `obj lantern` picks a look with `look=A|B|C` (A if none). **A wooden gallow
 **Placement:** a log lies where you can see all of it, clear of tree crowns to its south (both old Wolfwood logs were buried under the new trees).
 **No mushrooms on the mossy log** (owner, Dec 20): three light brown shelf mushrooms under the right moss patch didn't read, so the bark there stays plain.
 
+## Boulders, bushes, little stones, hand carts (OLD1, Art 1, Dec 20; owner: "Everything else looks really good. We can ship everything else")
+All pictures in `tools/oldprops/draw.py` -> `js/data/oldprops.js`, light from the top left, edges a dark shade of their own colour.
+**Boulders** (tile `O`, three mixed): field (flat pale top, dark right face, a crack), mossy (low, a thick cap), split in two with grass in the gap. Cut from flat faces with polygons, never a shaded ball. **Little stones** (tile `r`): field stones and sunk slabs in the wild, a bit of old wall only where there's a ruin (`stoneLook`: graveyard, chapel).
+**Bushes** (tile `b`): **Wolfwood's bushes (`shrubImg`) are the base everywhere** (owner), the new ones add flavour by place (`BUSH_MIX`): crossroads lighter (yellow gorse, blossom, bare-stemmed scrub, leafy); outside town blossom, berries, leafy; chapel dying and scrub; Wolfwood a little scrub. Graveyard bushes (tile `x`) are only dead or dying. Leaves are two-pixel dabs over clumps, lit up and left; blossoms are five pixels, never single dots; the dead one is placed by hand with a shadow only to its lower right (a full edge turned it into a net).
+**Bushes inside the town wall (owner, Dec 20: "not in the right places in the town ... not natural looking"):** only a few small ones, **beside** a wall in a grassy corner. Never next to the garden, never in open yard, never directly behind a wall's top (it looks balanced on it).
+**Hand cart** (`obj cart x y look=A|B|C`): one two-wheeled cart, planked box, spoked wheel, a shaft resting on the ground, a load that says whose it is: A sacks (rat tunnel, the cult's camp), B earth and spade (the gravedigger), C split firewood (Wolfwood's woodcutters, 45,11 in the open).
+Previews: `?bush= ?boulder= ?stones= ?cart=` (A|B|C, M the live mix, W Wolfwood's bushes only).
+
 ## Characters and monsters: size (owner, Nov 21)
 - **Player characters are 15 × 18 on screen (final).** How it's drawn: each class is authored at 20 × 24 in `RAGS` (`js/data/sprites.js`) and the renderer drops every 4th row and column (`js/render.js`) to show it at 15 × 18. New class looks are drawn the same way.
 - Humanoid monsters and NPCs are sized against that 15 × 18; undead (skeletons, the Skeleton King, zombies) get redrawn bigger than today in the character design pass. The rats, Old Gnawbone and the chapel placeholders are the bar to match.

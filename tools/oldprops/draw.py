@@ -1,6 +1,6 @@
 """OLD1, the last old props (Art 1, Dec 20): three takes each of the boulder, the round bush, the little brick stones and the
 hand cart, as pixel pictures at true size. Run from the repo root: python3 tools/oldprops/draw.py -> writes js/data/oldprops.js
-and out/oldprops-sheet.png (8x). Draft: in the game only with ?boulder= ?bush= ?stones= ?cart= (A|B|C).
+and out/oldprops-sheet.png (8x). Which one where is decided in js/area.js (BUSH_MIX, stoneLook) and by look= on a cart's map line.
 (ox, oy) = the picture's top-left from the tile's top-left. Edges are a dark shade of the thing's own colour; light from the top left."""
 import json, math, random, os
 from PIL import Image, ImageDraw
@@ -16,6 +16,7 @@ PAL={'a':'#1b1b1f','b':'#34343a','c':'#4c4c50','d':'#66665f','e':'#85847a','f':'
  'J':'#7d6a78','K':'#b9a2b0','L':'#e2d2d8',                                                  # pale blossom
  'M':'#1e1a18','N':'#3a322c','O':'#5c5046','P':'#83766a','Q':'#a89b8c',                      # dead grey twigs
  'R':'#3e2a18','S':'#6a4522','T':'#946532','U':'#b98a4a',                                    # dying leaves
+ 'V':'#4e3d68','W':'#7f66a0','X':'#ab93c4','Y':'#a8562a','Z':'#d08040',                      # lavender, carrots
  '6':'#5e5138','7':'#8a7850','8':'#b09c6c','9':'#cdbd8c'}                                    # sackcloth
 class G:
     def __init__(s,w,h): s.w,s.h=w,h; s.g=[['.']*w for _ in range(h)]
@@ -254,16 +255,89 @@ def load_wood(g): # split logs, pale ringed cut ends facing you inside dark bark
     for y,xs in((8,(7,12,17,22)),(4,(10,15,20)),(0,(12,17))):
         for x in xs:
             for j,t in enumerate((' sss ','s99vr','s9uvr','svvur',' rrr ')): g.row(x,y+j,t)
+# ---------- the town's herb garden: 4x5 tiles ----------
+def paste(g,o,X,Y):
+    for y in range(o.h):
+        for x in range(o.w):
+            if o.g[y][x]!='.': g.px(X+x,Y+y,o.g[y][x])
+def cabbage(g,x,y):
+    for j,r in enumerate(('  BCB  ',' BCDCB ','BCDEDCB','BCEDECB','ABCDCBA',' AABAA ')): g.row(x,y+j,r)
+def lavender(g,x,y):
+    for dx,dh in((0,0),(2,-2),(4,-1),(6,0)):
+        g.line(x+3+(dx-3)*0.4,y+8,x+dx,y+3+dh,'B')
+        g.px(x+dx,y+dh,'X');g.px(x+dx,y+1+dh,'W');g.px(x+dx,y+2+dh,'W');g.px(x+dx+1,y+1+dh,'V')
+    g.row(x+1,y+8,'ABBA')
+def carrot(g,x,y):
+    for j,r in enumerate(('D   D',' CDC ','D C D',' CBC ','  B  ',' ZZY ')): g.row(x,y+j,r)
+def beans(g,x,y):
+    g.line(x,y+15,x+4,y,'t');g.line(x+8,y+15,x+4,y,'s')
+    for dx,dy in((3,2),(5,4),(2,6),(6,7),(3,9),(1,11),(7,11),(5,12),(4,6)): g.px(x+dx,y+dy,'C');g.px(x+dx+1,y+dy,'B');g.px(x+dx,y+dy-1,'D')
+def soilrow(g,x0,x1,y0,y1,seed):
+    rnd=random.Random(seed)
+    for y in range(y0,y1+1):
+        for x in range(x0,x1+1): g.px(x,y,'1' if (y-y0)%5==1 and rnd.random()<0.75 else 'z' if (y-y0)%5==4 else '0')
+def garden_A(): # three raised plank beds with trodden paths between: beans on poles, lavender, cabbages and carrots
+    g=G(64,74)
+    def bed(y,fill):
+        b=G(64,30);soilrow(b,7,56,12,22,y)
+        for x in range(5,59): b.px(x,11,'t');b.px(x,23,'u');b.px(x,24,'t');b.px(x,25,'s' if x%13 else 'r')
+        for yy in range(11,25): b.px(5,yy,'u');b.px(6,yy,'s');b.px(57,yy,'t');b.px(58,yy,'s')
+        for x in(5,31,57):
+            for yy in range(21,27): b.px(x,yy,'v' if yy==21 else 'u');b.px(x+1,yy,'s')
+        fill(b);b.edge('q');paste(g,b,0,y)
+    bed(0,lambda b:[beans(b,8+i*12,4) for i in range(4)])
+    bed(22,lambda b:[lavender(b,8+i*8,12+(i%2)) for i in range(6)])
+    bed(44,lambda b:[cabbage(b,8+i*10,14) for i in range(3)]+[carrot(b,39+i*6,15) for i in range(3)])
+    for x,y in((3,27),(60,49),(2,72),(34,72)): tuft(g,x,y)
+    return g.out(0,-7)
+def garden_B(): # one dug plot inside a low woven fence, open at the front, furrows of different crops, a scarecrow over it
+    g=G(66,74);soilrow(g,6,59,14,66,3)
+    def fence(x0,x1,y):
+        f=G(66,74)
+        for x in range(x0,x1+1):
+            for k in range(6): f.px(x,y+k,'t' if (x//3+k//2)%2 else 's')
+            f.px(x,y,'u')
+        for x in range(x0,x1+1,9):
+            for k in range(-3,7): f.px(x,y+k,'u');f.px(x+1,y+k,'s')
+            f.px(x,y-3,'v')
+        f.edge('q');paste(g,f,0,0)
+    for y in range(10,66): # side fences seen from above
+        for X in(3,60): g.row(X,y,'ut' if y%4<2 else 'ts');g.px(X-1,y,'q');g.px(X+2,y,'q')
+    fence(3,61,9)
+    for i in range(5): beans(g,9+i*10,16)
+    for i in range(6): lavender(g,8+i*8+(1 if i>2 else 0),31)
+    for i in range(5): cabbage(g,8+i*10,43)
+    for i in range(8): carrot(g,8+i*6,53)
+    s=G(66,74) # the scarecrow: a crossed pole, a sack head under a slouched hat, a ragged coat
+    for y in range(28,54): s.px(32,y,'t');s.px(33,y,'s')
+    s.row(22,36,'u'*22)
+    for y in range(35,48):
+        w=5 if y<44 else 4+(y%2)
+        for x in range(-w,w+1): s.px(32+x,y,'P' if x<-2 else 'O' if x<3 else 'N')
+    for X in(23,38):
+        for y in range(35,40): s.row(X,y,'POON' if y<39 else 'P N')
+    for j,r in enumerate((' 998 ','99887','9N8N7','98887',' 876 ')): s.row(30,29+j,r)
+    s.row(28,28,'sttttttss');s.row(30,25,'ttts');s.row(30,26,'tttss');s.row(30,27,'rrrrr')
+    s.edge('M');paste(g,s,0,0)
+    fence(3,21,65);fence(43,61,65)
+    return g.out(-1,-8)
 P={'boulder':dict(A=boulder_A(),B=boulder_B(),C=boulder_C()),'bush':dict(A=bush_A(),B=bush_B(),C=bush_C(),D=bush_D(),E=bush_E(),F=bush_F(),G=bush_G()),
-   'stones':dict(A=stones_A(),B=stones_B(),C=stones_C()),'cart':dict(A=cart(load_sacks),B=cart(load_grave),C=cart(load_wood))}
+   'stones':dict(A=stones_A(),B=stones_B(),C=stones_C()),'cart':dict(A=cart(load_sacks),B=cart(load_grave),C=cart(load_wood)),
+   'garden':dict(A=garden_A(),B=garden_B())}
 if __name__=='__main__':
     root=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     with open(os.path.join(root,'js/data/oldprops.js'),'w') as f:
-        f.write("// OLD1 (Art 1 DRAFT, Dec 20): boulders, bushes, little stones and hand carts as pixel pictures (written by tools/oldprops/draw.py).\n// Shown only with ?boulder= ?bush= ?stones= ?cart= (A|B|C).\n'use strict';\nconst OLDPROPS="+json.dumps(dict(pal=PAL,**P),separators=(',',':'))+';\n')
+        f.write("// OLD1 (Art 1, Dec 20): boulders, bushes, little stones and hand carts as pixel pictures (written by tools/oldprops/draw.py).\n// Which one where: js/area.js (BUSH_MIX, stoneLook), look= on a cart's map line. garden = draft, ?garden=A|B.\n'use strict';\nconst OLDPROPS="+json.dumps(dict(pal=PAL,**P),separators=(',',':'))+';\n')
     im=Image.new('RGB',(340,104),(40,46,32))
     for r,(k,y) in enumerate((('boulder',2),('bush',25),('stones',50),('cart',70))):
         for i,t in enumerate(P[k]):
             for j,row in enumerate(P[k][t]['rows']):
                 for x,c in enumerate(row):
                     if c!='.': im.putpixel((3+i*48+(10 if k!='cart' else 0)+x,y+j),tuple(int(PAL[c][q:q+2],16) for q in(1,3,5)))
+    ga=Image.new('RGB',(150,100),(40,46,32))
+    for i,t in enumerate('AB'):
+        for j,row in enumerate(P['garden'][t]['rows']):
+            for x,c in enumerate(row):
+                if c!='.': ga.putpixel((4+i*72+x,5+j),tuple(int(PAL[c][q:q+2],16) for q in(1,3,5)))
     os.makedirs(os.path.join(root,'out'),exist_ok=True);im.resize((2040,624),0).save(os.path.join(root,'out/oldprops-sheet.png'))
+    ga.resize((1200,800),0).save(os.path.join(root,'out/garden-sheet.png'))

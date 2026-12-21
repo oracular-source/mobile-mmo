@@ -673,7 +673,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
       else if(gname==='flagstone'&&i===0&&!cobOn(A)){const sx=(ty%2)?8:0;R(bx,by,16,1,AP.flagLine);R(bx+sx,by,1,16,AP.flagLine);R(bx+1,by+1,6,1,AP.flagHi);
         if(r1<0.35){R(bx+4,by+5,1,1,AP.flagLine);R(bx+5,by+6,2,1,AP.flagLine);R(bx+7,by+7,1,2,AP.flagLine)} // a crack
         if(r2<0.18){R(bx+11,by+10,5,6,AP.ashG[1]);R(bx+11,by+10,5,1,AP.flagLine);R(bx+11,by+10,1,6,AP.flagLine);R(bx+13,by+13,1,1,AP.ashHi)}} // a corner gone, ash showing
-      else if(gname==='herbs'&&i===0){for(let k=0;k<3;k++){const hx=bx+2+k*5,hy=by+7+((k+tx)%2);R(hx-1,hy+2,5,2,AP.out);R(hx,hy,3,3,AP.herb);R(hx-1,hy+1,1,2,AP.herb);R(hx+3,hy+1,1,2,AP.herb);R(hx,hy,1,1,AP.herbHi);R(hx+1,hy-1,1,1,AP.herbHi);
+      else if(gname==='herbs'&&i===0&&!GARDEN_TAKE){for(let k=0;k<3;k++){const hx=bx+2+k*5,hy=by+7+((k+tx)%2);R(hx-1,hy+2,5,2,AP.out);R(hx,hy,3,3,AP.herb);R(hx-1,hy+1,1,2,AP.herb);R(hx+3,hy+1,1,2,AP.herb);R(hx,hy,1,1,AP.herbHi);R(hx+1,hy-1,1,1,AP.herbHi);
         if(ah(tx+k,ty,140)<0.4)R(hx+1+(k%2),hy,1,1,AP.herbFl)}R(bx,by+13,16,1,AP.dirt)}
       // Dungeon 1 (v0.63): flood water (ripples, a floating leaf of rot, the odd bone just under the surface) and stone steps.
       else if(gname==='flood'){if(i<2)R(x,y,4,1,AP.floodHi);else if(i===2)R(x+1,y+1,3,1,AP.floodDk);else if(i===3&&r1<0.12){R(x,y,3,1,AP.boneDk);R(x,y-1,1,1,AP.boneDk);R(x+2,y+1,1,1,AP.boneDk)}else if(i===4&&r1<0.25)R(x,y,1,1,AP.glint)}
@@ -764,7 +764,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
       else if(n==='bush'||n==='dead_bush')drawBush(R,bx,by,n==='dead_bush',ah(tx,ty,5),A.id);
       else if(n==='grave')drawGrave(R,bx,by,ah(tx,ty,6),tx,ty);
       else if(n==='dug_grave')drawDug(R,bx,by,ah(tx,ty,7));
-      else if(n==='rubble')drawRubble(R,bx,by,ah(tx,ty,8));
+      else if(n==='rubble')drawRubble(R,bx,by,ah(tx,ty,8),A.id);
       // ED1b: a bone niche in a side wall draws as plain rock (drawNiche), so the rock above it counts it as rock too; else it
       // grew a brick face every other tile down the ossuary's walls, reading as stubs sticking out (audit, Dec 14)
       // ED1c: stairs cut into a wall count as that wall for the rock below them, so no lip strip shows under the last step
@@ -854,12 +854,16 @@ function cf2Take(look){const T2=CAMPFIRE2.takes;return T2[CF2_TAKE||look]||T2.A}
 // tools/logcandle2/draw.py); each picks look=A|B|C on its map line (A if none); ?log=X or ?candle=X shows one everywhere.
 const lcTake=k=>typeof location!=='undefined'&&(location.search.match(new RegExp('[?&]'+k+'=([ABC])'))||[])[1];
 const LOG2_TAKE=lcTake('log'),CANDLE2_TAKE=lcTake('candle');
-// OLD1, the last old props (Art 1 DRAFT, Dec 20): boulders, round bushes, little stones, hand carts as pictures (js/data/oldprops.js,
-// tools/oldprops/draw.py). Only with ?boulder= ?bush= ?stones= ?cart= (A|B|C) until he picks.
-const OP_TAKE={};['boulder','bush','stones','cart'].forEach(k=>{OP_TAKE[k]=typeof location!=='undefined'&&(location.search.match(new RegExp('[?&]'+k+'=([ABCMW])'))||[])[1]}); // M = a mix of the three, W = Wolfwood's bushes only
+// OLD1, the last old props (Art 1, Dec 20, owner: "everything else looks really good, we can ship"): boulders, round bushes, little stones, hand carts as pictures (js/data/oldprops.js,
+// tools/oldprops/draw.py). Which one where: stoneLook, BUSH_MIX, look= on a cart's map line; ?boulder= ?bush= ?stones= ?cart= preview one everywhere.
+const OP_TAKE={};['boulder','bush','stones','cart'].forEach(k=>{OP_TAKE[k]=typeof location!=='undefined'&&(location.search.match(new RegExp('[?&]'+k+'=([ABCMW])'))||[])[1]||(k==='cart'?'':'M')}); // M = the mix that's live, W = Wolfwood's bushes only
 // Which bush where: W = one of Wolfwood's, the base; the rest fit the place (A leafy, B berries, C scrub, D blossom, E gorse, F dead bramble, G dying).
+const RUINS=new Set(['graveyard','chapel']); // the bit of old wall only lies where there's a ruin; elsewhere field stones and slabs
+const stoneLook=(area,r)=>RUINS.has(area)?(r<0.6?'B':'A'):(r<0.6?'A':'C');
+const inTown=(area,tx,ty)=>area==='town1'&&tx>9&&tx<32&&ty>2&&ty<22; // inside the town wall: only small bushes, tucked against it (owner, Dec 20)
 const BUSH_MIX={crossroads:[['W',0.4],['E',0.18],['D',0.16],['C',0.14],['A',0.12]],town1:[['W',0.45],['D',0.25],['B',0.18],['A',0.12]],
   chapel:[['W',0.45],['G',0.35],['C',0.2]],wolfwood:[['W',0.7],['C',0.3]]};
+const GARDEN_TAKE=typeof location!=='undefined'&&(location.search.match(/[?&]garden=([ABC])/)||[])[1];
 function opPic(R,k,X,Y,look){const r=ah(X/T,Y/T,151),t=look||(OP_TAKE[k]==='M'?(r<0.4?'A':r<0.75?'B':'C'):OP_TAKE[k]);if(!t||typeof OLDPROPS==='undefined')return false;const P=OLDPROPS.pal,O=OLDPROPS[k][t];O.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+O.ox+x,Y+O.oy+y,1,1,P[r[x]])});return true}
 function log2Take(look){const L=LOGCANDLE2.logs;return L[LOG2_TAKE||look]||L.A}
 function candle2Take(look){const L=LOGCANDLE2.candles;return L[CANDLE2_TAKE||look]||L.A}
@@ -1146,14 +1150,7 @@ function drawGiant(R,bx,by){
   [[-8,30,6],[12,46,9],[-2,70,7]].forEach(([x,y,l])=>{for(let k=0;k<l;k++)R(cx+x+(k%3===2?1:0),base-y-k,1,1,AP.barkDk)});
 }
 function drawBoulder(R,bx,by,top,r){
-  if(opPic(R,'boulder',bx,by))return;
-  // Mossy grey boulders: the hillside the crypt tunnel comes up through. Each tile a rounded rock rising a little above it.
-  const cx=bx+8,cy=by+8,rw=8+Math.floor(r*2),rh=9;
-  for(let y=-rh-1;y<=rh+1;y++)for(let x=-rw-1;x<=rw+1;x++){const d=x*x/(rw*rw)+y*y/(rh*rh);if(d>1.18)continue;
-    let c;if(d>1)c=AP.out;else{const lit=(-x-y*1.2)/rw+(ah(bx+x,by+y,23)-0.5)*0.5;c=lit>0.7?AP.bouldHi:lit<-0.5?AP.bouldDk:AP.bould}
-    R(cx+x,cy+y-3,1,1,c)}
-  if(top){R(cx-4,cy-11,5,2,AP.mossHi);R(cx-2,cy-12,3,1,AP.moss)}
-  if(r<0.4)R(cx+2,cy-1,2,1,AP.bouldDk);
+  opPic(R,'boulder',bx,by); // the hillsides and the odd one in a field
 }
 // The frog's rock (FROG1, owner Dec 14): half in a pond, between a mossy stone and a boulder in size. Three things make it
 // read: a pale dry flat top (the frog's seat), dark wet stone along the waterline, and a broken ring where it meets the water.
@@ -1185,14 +1182,12 @@ function drawFrogRock(R,X,Y){
     const soak=wet(x0+i,y0+b+1)&&j>b-5-(ah(X+(i>>1),Y,24)<0.4?1:0);R(x0+i,y0+j,1,1,(soak?W:C)[c])}});
 }
 function drawBush(R,bx,by,dead,r,area){
-  if(dead&&OP_TAKE.bush==='M'){opPic(R,'bush',bx,by,r<0.6?'F':'G');return}
+  if(dead){opPic(R,'bush',bx,by,(bx/T+by/T)%2?'G':'F');return} // dead and dying: the graveyard
   if(!dead&&(OP_TAKE.bush==='W'||OP_TAKE.bush==='M')){ // owner, Dec 20 18:35: Wolfwood's bushes are the base everywhere, the new ones add flavour (about one in three)
-const tx=bx/T,ty=by/T,mix=OP_TAKE.bush==='M'&&BUSH_MIX[area],nb=mix&&pickByWeight(mix,ah(tx,ty,150));if(nb&&nb!=='W'){opPic(R,'bush',bx,by,nb);return}
-    const si=shrubImg(pickByWeight(SHRUB_MIX,ah(tx,ty,141)),ah(tx,ty,142)<0.45?1:ah(tx,ty,142)<0.75?0:2,Math.floor(ah(tx,ty,143)*4),Math.floor(ah(tx,ty,144)*3));
+    const tx=bx/T,ty=by/T,mix=OP_TAKE.bush==='M'&&!inTown(area,tx,ty)&&BUSH_MIX[area],nb=mix&&pickByWeight(mix,ah(tx,ty,150));if(nb&&nb!=='W'){opPic(R,'bush',bx,by,nb);return}
+    const small=inTown(area,tx,ty),si=shrubImg(small?(r<0.5?'leafy':'juniper'):pickByWeight(SHRUB_MIX,ah(tx,ty,141)),small?0:ah(tx,ty,142)<0.45?1:ah(tx,ty,142)<0.75?0:2,Math.floor(ah(tx,ty,143)*4),Math.floor(ah(tx,ty,144)*3));
     si.rec.forEach(([x,y,w,h,c])=>R(bx-si.ox+x,by-si.oy+y,w,h,c));return}
-  if(!dead&&opPic(R,'bush',bx,by))return;
-  if(dead){const c=AP.twig;[[3,12,7,6],[8,12,6,5],[12,12,14,7],[8,12,9,4]].forEach(([x0,y0,x1,y1])=>{const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0));for(let i=0;i<=n;i++)R(bx+Math.round(x0+(x1-x0)*i/n),by+Math.round(y0+(y1-y0)*i/n),1,1,i<2?AP.trunk:c)});return}
-  for(let y=-5;y<=4;y++)for(let x=-7;x<=7;x++){const d=x*x/49+y*y/25;if(d>1)continue;R(bx+8+x,by+10+y,1,1,d>0.75?AP.out:(x+y<-3?AP.leafHi:AP.leaf))}
+  opPic(R,'bush',bx,by); // a ?bush=A.. preview
 }
 // HS2 (owner, Dec 18 21:26: "headstones look fantastic"): the ED1c headstone set, four kinds drawn from grids (round slab on
 // a plinth, stone cross, tall leaning slab, low marker); recipe in docs/area-rules.md "Headstone pilot". Was tools/drafts/ed1c_headstones.js.
@@ -1493,9 +1488,8 @@ function drawBridge(R,bx,by,topEnd,botEnd,lEdge=true,rEdge=true){
       if(o<0)R(cx+1,by+14,2,1,AP.moss)}}; // the south posts' front faces, feet on the deck's last row
   if(lEdge)rail(bx,1);if(rEdge)rail(bx+15,-1);
 }
-function drawRubble(R,bx,by,r){
-  if(opPic(R,'stones',bx,by))return;
-  [[3,9,4,3],[8,11,5,3],[6,6,3,2],[11,7,3,3],[2,13,3,2]].forEach(([x,y,w,h],i)=>{if(i===4&&r<0.5)return;R(bx+x-1,by+y-1,w+2,h+2,AP.out);R(bx+x,by+y,w,h,i%2?AP.stoneDk:AP.stone);R(bx+x,by+y,w,1,AP.stoneHi)});
+function drawRubble(R,bx,by,r,area){
+  opPic(R,'stones',bx,by,OP_TAKE.stones==='M'?stoneLook(area,r):'');
 }
 function drawFence(R,bx,by,l,rt,up,dn,grate,tx,ty){
   // Iron fence: spear-topped bars joined by two rails; runs up and down the screen show as a post column.
@@ -2911,12 +2905,8 @@ function drawObj(g,R,o){
     // lanterns on iron brackets either side of the arch (their light is in buildArea)
     [mid-24,mid+21].forEach(lx=>{R(lx,B-30,4,1,AP.out);R(lx+(lx<mid?0:3),B-30,1,3,AP.out);R(lx-1,B-28,5,7,AP.out);R(lx,B-27,3,5,'#ffb860');R(lx,B-27,3,1,'#ffe0a0')});
     return}
-  if(k==='cart'){
-    if(OP_TAKE.cart){shadow(X+1,Y+13,W-2,3);opPic(R,'cart',X,Y);return}
-    // The gravedigger's handcart with a shovel in it.
-    shadow(X+2,Y+13,W-2,3);R(X+1,Y+3,W-6,9,AP.out);R(X+2,Y+4,W-8,7,AP.wood);R(X+2,Y+4,W-8,1,AP.woodHi);[8,16].forEach(x=>R(X+x,Y+4,1,7,AP.woodDk));
-    R(X+W-6,Y+6,6,1,AP.out);R(X+W-4,Y+5,4,1,AP.woodHi);R(X+5,Y+9,6,6,AP.out);R(X+6,Y+10,4,4,AP.woodDk);R(X+7,Y+11,2,2,AP.ironHi);
-    R(X+12,Y-4,1,10,AP.woodHi);R(X+11,Y-6,3,3,AP.stone);return}
+  if(k==='cart'){shadow(X+1,Y+13,W-2,3);opPic(R,'cart',X,Y,OP_TAKE.cart||o.look||'A');return}
+  if(k==='herb_garden'){if(GARDEN_TAKE)opPic(R,'garden',X,Y,GARDEN_TAKE);return} // GARDEN1 draft
 }
 
 /* ---------- Ground fog: soft patches drifting over the fog zones (drawn under mobs so it never hides them) ---------- */

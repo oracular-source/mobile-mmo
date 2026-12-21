@@ -26805,7 +26805,9 @@
    "v0.901-old1-cart-earth.gif",
    "v0.901-old1-cart-firewood.gif",
    "v0.901-old1-cart-today.gif"
-  ]
+  ],
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.901",
@@ -26814,7 +26816,9 @@
   "tag": "draft",
   "file": "v0.901-old1-bush-lineup.gif",
   "title": "DRAFT: BUSHES: the seven new ones",
-  "note": "Top row: leafy, berries, scrub, blossom. Bottom row: yellow gorse, dead, dying. Lined up on crossroads grass just to show them. True light, 6x."
+  "note": "Top row: leafy, berries, scrub, blossom. Bottom row: yellow gorse, dead, dying. Lined up on crossroads grass just to show them. True light, 6x.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.901",
@@ -26823,7 +26827,9 @@
   "tag": "draft",
   "file": "v0.901-old1-bush-crossroads.gif",
   "title": "DRAFT: BUSHES at the crossroads, new mix",
-  "note": "Wolfwood's bushes are the base; gorse, blossom, scrub and leafy ones are mixed in. True light, 5x."
+  "note": "Wolfwood's bushes are the base; gorse, blossom, scrub and leafy ones are mixed in. True light, 5x.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.901",
@@ -26832,7 +26838,9 @@
   "tag": "draft",
   "file": "v0.901-old1-bush-crossroads-today.gif",
   "title": "DRAFT: BUSHES at the crossroads, today (for comparison)",
-  "note": "The plain round circles. True light, 5x."
+  "note": "The plain round circles. True light, 5x.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.901",
@@ -26841,7 +26849,9 @@
   "tag": "draft",
   "file": "v0.901-old1-bush-town.gif",
   "title": "DRAFT: BUSHES in town, new mix",
-  "note": "By the herb garden: Wolfwood's bushes with berries, blossom and leafy ones. True light, 5x."
+  "note": "By the herb garden: Wolfwood's bushes with berries, blossom and leafy ones. True light, 5x.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.901",
@@ -26850,7 +26860,9 @@
   "tag": "draft",
   "file": "v0.901-old1-bush-graveyard.gif",
   "title": "DRAFT: BUSHES in the graveyard: dying and dead",
-  "note": "A brown, half-bare one by the blown-over tree and a dead one by the path. These would be added here and there. True light, 6x."
+  "note": "A brown, half-bare one by the blown-over tree and a dead one by the path. These would be added here and there. True light, 6x.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.901",
@@ -26859,7 +26871,9 @@
   "tag": "draft",
   "file": "v0.901-old1-boulder-a.gif",
   "title": "DRAFT: BOULDER A: field boulder",
-  "note": "Cut from flat faces: a pale top, a dark side, a crack. True light, 6x."
+  "note": "Cut from flat faces: a pale top, a dark side, a crack. True light, 6x.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.901",
@@ -26868,7 +26882,9 @@
   "tag": "draft",
   "file": "v0.901-old1-boulder-b.gif",
   "title": "DRAFT: BOULDER B: mossy",
-  "note": "Low and broad with a thick moss cap. True light, 6x."
+  "note": "Low and broad with a thick moss cap. True light, 6x.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.901",
@@ -26877,7 +26893,9 @@
   "tag": "draft",
   "file": "v0.901-old1-boulder-c.gif",
   "title": "DRAFT: BOULDER C: split",
-  "note": "Frost broke it in two, with grass growing in the gap. True light, 6x."
+  "note": "Frost broke it in two, with grass growing in the gap. True light, 6x.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.901",
@@ -26886,7 +26904,9 @@
   "tag": "draft",
   "file": "v0.901-old1-boulder-today.gif",
   "title": "DRAFT: BOULDER TODAY (for comparison)",
-  "note": "The round ball. True light, 6x."
+  "note": "The round ball. True light, 6x.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.901",
@@ -26895,7 +26915,9 @@
   "tag": "draft",
   "file": "v0.901-old1-boulder-mix.gif",
   "title": "DRAFT: BOULDERS mixed, by the chapel's east gate",
-  "note": "All three used together where boulders sit in a row. True light, 5x."
+  "note": "All three used together where boulders sit in a row. True light, 5x.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.901",
@@ -26904,7 +26926,9 @@
   "tag": "draft",
   "file": "v0.901-old1-stones-a.gif",
   "title": "DRAFT: STONES A: field stones",
-  "note": "Three natural stones grown into the grass, moss on the big one. True light, 6x."
+  "note": "Three natural stones grown into the grass, moss on the big one. True light, 6x.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.901",
@@ -26913,7 +26937,9 @@
   "tag": "draft",
   "file": "v0.901-old1-stones-b.gif",
   "title": "DRAFT: STONES B: a bit of old wall",
-  "note": "Two courses still standing, one block fallen off. True light, 6x."
+  "note": "Two courses still standing, one block fallen off. True light, 6x.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.901",
@@ -26922,7 +26948,9 @@
   "tag": "draft",
   "file": "v0.901-old1-stones-c.gif",
   "title": "DRAFT: STONES C: broken slabs",
-  "note": "Paving slabs sunk in the grass, one tipped up. True light, 6x."
+  "note": "Paving slabs sunk in the grass, one tipped up. True light, 6x.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.901",
@@ -26931,7 +26959,9 @@
   "tag": "draft",
   "file": "v0.901-old1-stones-today.gif",
   "title": "DRAFT: STONES TODAY (for comparison)",
-  "note": "The little bricks. True light, 6x."
+  "note": "The little bricks. True light, 6x.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.901",
@@ -26940,7 +26970,9 @@
   "tag": "draft",
   "file": "v0.901-old1-cart-sacks.gif",
   "title": "DRAFT: CART with sacks",
-  "note": "Shown in the rat tunnel. True light, 6x."
+  "note": "Shown in the rat tunnel. True light, 6x.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.901",
@@ -26949,7 +26981,9 @@
   "tag": "draft",
   "file": "v0.901-old1-cart-earth.gif",
   "title": "DRAFT: CART with earth and a spade",
-  "note": "The gravedigger's, by his shed. True light, 6x."
+  "note": "The gravedigger's, by his shed. True light, 6x.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.901",
@@ -26958,7 +26992,9 @@
   "tag": "draft",
   "file": "v0.901-old1-cart-firewood.gif",
   "title": "DRAFT: CART with firewood",
-  "note": "For the woodcutters in Wolfwood; shown by the chapel wall because the Wolfwood cart is hidden under trees today. True light, 6x."
+  "note": "For the woodcutters in Wolfwood; shown by the chapel wall because the Wolfwood cart is hidden under trees today. True light, 6x.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.901",
@@ -26967,7 +27003,9 @@
   "tag": "draft",
   "file": "v0.901-old1-cart-today.gif",
   "title": "DRAFT: CART TODAY (for comparison)",
-  "note": "True light, 6x."
+  "note": "True light, 6x.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.900",
@@ -26977,5 +27015,86 @@
   "file": "v0.900-ironshell-glade.png",
   "title": "IN GAME: Ironshell's pond",
   "note": "A loose ring of trees round his pond, open where you walk in from the south-east. True light, twice the size."
+ },
+ {
+  "version": "v0.903",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "draft",
+  "title": "The town garden: questions",
+  "note": "The garden is a draft; the bushes and carts below it are live. True game light.",
+  "ask": [
+   "1. Which garden: A raised plank beds, or B a fenced plot with a scarecrow? My pick: B, the scarecrow makes it a spot you remember.",
+   "2. Do the few small bushes beside the town wall look natural now? My pick: yes."
+  ],
+  "for": [
+   "v0.903-old1-garden-a.gif",
+   "v0.903-old1-garden-b.gif",
+   "v0.903-old1-garden-today.gif",
+   "v0.903-old1-town-bushes.gif"
+  ]
+ },
+ {
+  "version": "v0.903",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "draft",
+  "file": "v0.903-old1-garden-a.gif",
+  "title": "DRAFT: GARDEN A: raised beds",
+  "note": "Three plank beds with paths between: beans on poles, lavender, then cabbages and carrots. True light, 7x."
+ },
+ {
+  "version": "v0.903",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "draft",
+  "file": "v0.903-old1-garden-b.gif",
+  "title": "DRAFT: GARDEN B: fenced plot with a scarecrow",
+  "note": "One dug plot in a low woven fence, open at the front: beans, lavender, cabbages, carrots, and a scarecrow over them. True light, 7x."
+ },
+ {
+  "version": "v0.903",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "draft",
+  "file": "v0.903-old1-garden-today.gif",
+  "title": "DRAFT: GARDEN TODAY (for comparison)",
+  "note": "The odd bushes beside it are already gone. True light, 7x."
+ },
+ {
+  "version": "v0.903",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "live",
+  "file": "v0.903-old1-town-bushes.gif",
+  "title": "IN GAME: town bushes, small and beside the wall",
+  "note": "Only a few small ones inside the wall now, in the corners grass would grow over. The bigger new ones stay outside. True light, 5x."
+ },
+ {
+  "version": "v0.903",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "live",
+  "file": "v0.903-old1-bushes-live.gif",
+  "title": "IN GAME: the crossroads bushes",
+  "note": "Wolfwood's bushes with gorse, blossom, scrub and leafy ones mixed in. True light, 5x."
+ },
+ {
+  "version": "v0.903",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "live",
+  "file": "v0.903-old1-gravebush-live.gif",
+  "title": "IN GAME: a dying bush in the graveyard",
+  "note": "Five more dying or dead bushes across the graveyard, and a few dying ones round the chapel. True light, 6x."
+ },
+ {
+  "version": "v0.903",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "live",
+  "file": "v0.903-old1-cart-live.gif",
+  "title": "IN GAME: the woodcutters' cart",
+  "note": "Out in the open now, above the half-sawn trunk. True light, 6x."
  }
 ]
