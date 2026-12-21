@@ -7,6 +7,7 @@ extends RefCounted
 ##   3. notice: one "mob_killed" event with everything above; screen, sound, net and save listen to it.
 ##   4. world reactions: whatever the world hangs on a kill (journal, quest credit, later seals and finales).
 
+const RATS := ["rat", "crat", "trat", "brat", "palerat", "gnaw"]   # combat.js RAT_TYPES
 const BODY_STAYS := 0.8              # combat.js:230: removed 800 ms after it falls
 
 
@@ -63,6 +64,11 @@ static func _notice(s: GameState, m: MobModel, p: PlayerModel, pay: Dictionary) 
 
 
 static func _world_reactions(s: GameState, m: MobModel, p: PlayerModel) -> void:
+	for t: Dictionary in p.tricks:                   # the Gnawed Ring (combat.js:203): a rat killed heals a little
+		if t.has("rats") and String(m.type) in RATS and not p.dead:
+			var h := maxi(1, Rules.js_round(p.max_hp() * float(t.rats)))
+			p.hp = minf(p.max_hp(), p.hp + h)
+			s.events.emit(&"healed", {"player": p.id, "amount": h})
 	p.kills[m.type] = int(p.kills.get(m.type, 0)) + 1
 	for f in s.world_reactions:
 		f.call(s, m, p)

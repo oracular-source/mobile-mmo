@@ -75,6 +75,10 @@ func _apply(p: PlayerModel, it: Intent) -> void:
 			p.sit = it.on
 			if p.sit:
 				p.goal = Vector2.INF
+		Intent.Kind.WEAR:
+			Gear.wear(s, p, it.slot)
+		Intent.Kind.UNWEAR:
+			Gear.unwear(s, p, it.ability_id)
 		Intent.Kind.RESPAWN:
 			if p.dead:
 				Combat.respawn(s, p)

@@ -36,11 +36,21 @@ func _process(_d: float) -> void:
 
 func _draw() -> void:
 	var x := 0.0
+	for t: Texture2D in _hero():
+		draw_texture(t, Vector2(x, 260))
+		x = fmod(x + 4.0, 200.0)
 	for d in SpriteSet._cache.values():
+		if d == null:                            # looks with no picture set of their own
+			continue
 		var s: SpriteSet = d
 		for t in _textures(s):
 			draw_texture(t, Vector2(x, 200))
 			x = fmod(x + 4.0, 200.0)
+
+
+## The Warrior's own sheets (body, weapons, shields) count as fight pictures too.
+func _hero() -> Array:
+	return HeroSet.warm()
 
 
 func _textures(s: SpriteSet) -> Array:

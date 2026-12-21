@@ -1,7 +1,7 @@
 class_name SpriteSet
 extends RefCounted
-## One character's or monster's exported pictures (a <name>.json manifest next to its PNGs: tools/godot_export_warrior.py,
-## godot_export_mob.py), loaded once and shared. Only pictures and their timing table: which one shows is ActorView's job.
+## One character's or monster's exported pictures (a <name>.json manifest next to its PNGs, tools/
+## godot_export_mob.py; players: hero_set.gd), loaded once and shared. Only pictures and their timing table: which one shows is ActorView's job.
 
 const ORDER := ["e", "se", "s", "sw", "w", "nw", "n", "ne"]   # 45-degree sectors from east, clockwise (y down)
 
@@ -25,6 +25,7 @@ var bite_t := {"wind": 0.25, "smear": 0.05, "hit": 0.06, "rec": 0.1}
 var bite_shadow := {}           # bite view -> Texture2D
 var lunge_px := 0.0
 var height := 16                # rows above the feet (tap room, where bars and numbers sit)
+var width := 16.0               # its side picture (the web game's im.w): the target ring is sized by it
 
 
 ## null when the manifest isn't there (the screen then draws a placeholder).
@@ -79,6 +80,8 @@ func _read(path: String) -> void:
 		climb_frame_s = float(d.climb.frame_s)
 	if d.get("stun") is Dictionary:
 		stun = {"e": tex.call(d.stun.get("e")), "w": tex.call(d.stun.get("w"))}
+		if d.stun.has("size_px"):
+			width = float(d.stun.size_px[0])
 
 
 func dir(d: String) -> Dictionary:

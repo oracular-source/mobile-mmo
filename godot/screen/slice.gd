@@ -24,6 +24,7 @@ var _swap := false                # the rules changed area: build its pictures n
 var _black := 0                   # frames left fully black
 var _veil := ColorRect.new()
 var _souls := SoulView.new()
+var sound := SoundBoard.new()
 @onready var holder: Node2D = $World
 @onready var ring: Node2D = $World/Ring
 @onready var bars: Node2D = $World/Bars
@@ -65,6 +66,10 @@ func _ready() -> void:
 	hud.start_over.connect(_start_over)
 	pops.setup(state, actors, me)
 	router.setup(state, auth, me, actors, hud, zoom)
+	add_child(sound)
+	sound.setup(state, me, actors.view)
+	_mute(bool(keeper.data.settings.get("mute", false)))
+	hud.mute_pressed.connect(func() -> void: _mute(not bool(keeper.data.settings.get("mute", false))))
 	perf.state = state
 	perf.me = me
 	hud.perf = perf
@@ -76,6 +81,7 @@ func _ready() -> void:
 		if kind == &"area_changed" and d.player == me:
 			_swap = true)
 	_show_area()
+	hud.warm()
 
 
 func _add_veil() -> void:
@@ -172,9 +178,17 @@ func _process(delta: float) -> void:
 	var vs := get_viewport().get_visible_rect().size
 	get_viewport().canvas_transform = Transform2D(Vector2(z, 0), Vector2(0, z), (vs / 2.0 - cam.position * z).round())
 	world.animate(delta, cam.position)
+	sound.listener_at(state.player(me).pos())
 	ring.follow()
 	hud.refresh()
 	perf.frame((t1 - t0) / 1000.0, (Time.get_ticks_usec() - t1) / 1000.0)
+
+
+## Everything quiet, or the usual mix (SNDMIX1: Master 70 on the web's slider). Kept with the save.
+func _mute(on: bool) -> void:
+	keeper.set_setting("mute", on)
+	sound.set_level("Master", 0.0 if on else 0.7)
+	hud.muted = on
 
 
 func _start_over() -> void:

@@ -8,7 +8,7 @@ extends RefCounted
 ##
 ##   { version, build, last: "warrior", settings: {zoom}, characters: { warrior: {level, xp, ...} } }
 
-const VERSION := 1
+const VERSION := 2
 
 
 static func fresh() -> Dictionary:
@@ -17,7 +17,15 @@ static func fresh() -> Dictionary:
 
 ## version -> the step that makes the next version out of it. Runs oldest first.
 static func _steps() -> Dictionary:
-	return {}
+	return {1: _v1_to_v2}
+
+
+## 2 (Dec 20, step 3): gear can be worn. Nobody was wearing anything before.
+static func _v1_to_v2(d: Dictionary) -> Dictionary:
+	for c: Variant in d.characters.values():
+		if c is Dictionary:
+			c["worn"] = {}
+	return d
 
 
 ## Any readable save, brought up to today's shape. Empty = not a save we can use (damaged, or from a newer game).
@@ -46,7 +54,7 @@ static func pack(s: GameState, p: PlayerModel) -> Dictionary:
 		"clock": snappedf(s.time, 0.1),          # game time played: loot's bad-luck timers count in it
 		"loadout": p.loadout.map(func(a: StringName) -> String: return String(a)),
 		"forks": _text_keys(p.fork_pick),
-		"copper": p.copper, "bags": p.bags.map(_pack_item), "over": p.over.map(_pack_item),
+		"copper": p.copper, "bags": p.bags.map(_pack_item), "over": p.over.map(_pack_item), "worn": _pack_worn(p),
 		"souls": p.souls.map(func(q: Dictionary) -> Dictionary: return {"area": q.area, "x": q.x, "y": q.y, "xp": q.xp}),
 		"soul_told": p.soul_told,
 		"kills": _text_keys(p.kills),
@@ -77,6 +85,12 @@ static func unpack(s: GameState, cls: ClassDef, d: Dictionary) -> PlayerModel:
 		var e := _item(b)
 		if not e.is_empty():
 			p.over.append(e)
+	var worn := _dict(d, "worn")
+	for slot: String in worn:
+		var w := _item(worn[slot])
+		if not w.is_empty() and Bags.item(w.id).slot == StringName(slot) and Gear.can_wear(p, w.id):
+			p.worn[StringName(slot)] = w
+	Gear.refresh(p)
 	for q: Variant in _list(d, "souls"):
 		if q is Dictionary and AreaStore.has(str(q.get("area", ""))) and int(q.get("xp", 0)) > 0:
 			p.souls.append({"area": str(q.area), "x": float(q.x), "y": float(q.y), "xp": int(q.xp), "born": -INF})
@@ -101,12 +115,19 @@ static func _stand(s: GameState, p: PlayerModel, d: Dictionary) -> void:
 	if bool(d.get("dead", false)):               # closing the game while dead is the same as pressing Respawn
 		Combat.respawn(s, p)
 	else:
-		p.hp = clampf(float(d.get("hp", p.hp)), 1.0, Rules.max_hp(p.cls, p.lvl))
-		p.mp = clampf(float(d.get("mp", p.mp)), 0.0, Rules.max_mp(p.cls, p.lvl))
+		p.hp = clampf(float(d.get("hp", p.hp)), 1.0, p.max_hp())
+		p.mp = clampf(float(d.get("mp", p.mp)), 0.0, p.max_mp())
 		Combat.arrive_safe(s, p)
 
 
 const START_AREA := "crossroads"
+
+
+static func _pack_worn(p: PlayerModel) -> Dictionary:
+	var out := {}
+	for slot: StringName in p.worn:
+		out[String(slot)] = _pack_item(p.worn[slot])
+	return out
 
 
 static func _pack_item(b: Dictionary) -> Dictionary:

@@ -6,7 +6,7 @@ extends RefCounted
 
 const SOON := 1.0
 const EVERY := 10.0
-const KEEP := [&"mob_killed", &"loot", &"bags_changed", &"level_up", &"died", &"respawned", &"soul_back", &"area_changed"]
+const KEEP := [&"mob_killed", &"loot", &"bags_changed", &"worn_changed", &"level_up", &"died", &"respawned", &"soul_back", &"area_changed"]
 
 var file: SaveFile
 var data: Dictionary

@@ -23,6 +23,7 @@ var cds: Dictionary = {}             # ability id -> seconds left
 var gcd: float = 0.0                 # the skills' shared wait (skills only; the main attack has its own clock)
 var swing_t: float = 0.0             # seconds to the next main-attack swing
 var auto_attack: bool = false
+var pose_ability: StringName          # which ability the swing or cast pose belongs to (the screen picks its pictures)
 var cast: Dictionary = {}            # a cast bar: {a, target, time}; empty = not casting
 var queued: Dictionary = {}          # a tapped skill waiting for the wait to end: {a, until}
 var target_id: int = -1
@@ -43,8 +44,23 @@ var death: Dictionary = {}           # the last "died" event while you lie there
 var kills: Dictionary = {}           # journal: monster type -> kills
 var copper: int = 0
 var bags: Array[Dictionary] = Bags.empty()   # 16 squares: {} or {id, n, lv}; only bags.gd changes them
+var worn: Dictionary = {}            # slot -> {id, n, lv}; only gear.gd changes it
+var stats: Dictionary = {}           # stat -> the sum of what is worn (gear.gd refresh)
+var tricks: Array = []               # the tricks of worn pinks that work for this class
 var over: Array[Dictionary] = []     # items waiting for a free square
 var loot_mem: Dictionary = {"first": {}, "dry": {}, "blue_at": {}}
+
+
+func stat(k: StringName) -> float:
+	return stats.get(k, 0.0)
+
+
+func max_hp() -> float:
+	return Rules.max_hp(cls, lvl, stat(&"stamina"))
+
+
+func max_mp() -> float:
+	return Rules.max_mp(cls, lvl, stat(&"wisdom"))
 
 
 func has_goal() -> bool:

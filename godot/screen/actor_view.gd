@@ -4,6 +4,7 @@ extends Node2D
 ## the picture; never changes the model. The rules decide facing and the pose beat; this only maps them to a frame.
 ## No name over the head (owner rule). With no exported pictures it draws a coloured placeholder.
 
+const LOOK_SLOTS: Array[StringName] = [&"weapon", &"offhand", &"chest", &"head", &"legs"]   # the slots that show on a player
 const PLACEHOLDER := {&"rat": Color("#7a5a44"), &"beetle": Color("#3f5a3a"), &"ironshell": Color("#6d7076")}
 
 var model: Actor
@@ -17,6 +18,19 @@ var _dead_t := -1.0               # real seconds since it fell (bodies outlive t
 var _phase := 0.0                 # idle loop phase (from the spawn spot, so a camp doesn't breathe in step)
 var _shadow := Sprite2D.new()
 var _body := Sprite2D.new()
+# A player: his body (painted by his palette) and the gear over it (hero_set.gd).
+var _hero: HeroSet
+var _gear: Node2D                 # draws what his hands hold, over _body
+var _worn: Array = [null]         # the item ids his look was last built from
+var _hands := {}                  # "w" / "o" -> that item's sheet
+var _mode := ""                   # what his hands hold: "", "w", "o", "wo"
+var _act := ""                    # the move he's playing (a hero.json clip)
+var _act_at := 0.0
+var _act_end := false             # the last beats of a cast bar's move
+var _punch := 0
+var _frame := -1
+var _shift := Vector2.ZERO
+var _shade := Vector2(0, 5)    # his shadow: x off the feet, half width
 
 
 func setup(m: Actor, s: GameState, o: Vector2, sprites: SpriteSet) -> void:
@@ -29,6 +43,19 @@ func setup(m: Actor, s: GameState, o: Vector2, sprites: SpriteSet) -> void:
 		sp.centered = false
 		add_child(sp)
 	_shadow.modulate = Color(1, 1, 1, 1)
+	if m is PlayerModel:
+		_hero = HeroSet.of((m as PlayerModel).cls.id)
+	if _hero:
+		_body.texture = _hero.body
+		_body.region_enabled = true
+		var paint := ShaderMaterial.new()
+		paint.shader = HeroSet.SHADER
+		_body.material = paint
+		_shadow.visible = false
+		_gear = Node2D.new()
+		_gear.draw.connect(func() -> void: _hero.draw_gear(_gear, _frame, _hands))
+		add_child(_gear)
+		s.events.listen(_heard)
 	if m is MobModel:
 		_phase = fmod(absf((m as MobModel).hx * 0.37 + (m as MobModel).hy * 0.61), 3.0)
 	update_view(0.0)
@@ -36,7 +63,12 @@ func setup(m: Actor, s: GameState, o: Vector2, sprites: SpriteSet) -> void:
 
 ## Picture height in game pixels: where bars and numbers sit, and the tap room.
 func height() -> float:
-	return float(pics.height) if pics else 12.0
+	return float(_hero.height) if _hero else float(pics.height) if pics else 12.0
+
+
+## The side picture's width in game pixels (the web game's im.w), for the target ring.
+func width() -> float:
+	return pics.width if pics else 16.0
 
 
 ## Where the model stood before the last rules tick; the screen draws between that and now (rules tick 30 times a
@@ -73,6 +105,9 @@ func update_view(delta: float) -> void:
 	else:
 		_dead_t = -1.0
 		modulate.a = 1.0
+	if _hero:
+		_show_hero(model as PlayerModel)
+		return
 	if pics == null:
 		queue_redraw()
 		if _dead_t >= 0.0:
@@ -111,11 +146,143 @@ func _show_player(p: PlayerModel) -> void:
 	var list: Array = e.walk if p.pose == &"walk" and not e.walk.is_empty() else e.stand
 	var i := int(p.walk / pics.walk_frame_s) % list.size() if p.pose == &"walk" else 0
 	_show(list[i], e.anchor, e.shadow, e.shadow_off)
-	# No sit / swing / death pictures exported for him yet: lie him down when dead, sink a pixel when sitting.
-	_body.rotation = PI / 2.0 if p.dead else 0.0
-	_body.modulate = Color(0.6, 0.6, 0.6) if p.dead else Color.WHITE
-	if p.pose == &"sit":
-		_body.position.y += 2
+
+
+# ---------- A player, from hero.json (render.js drawEnt, p8Img, p8Pose, p8Cast; anim.js animPlayer, deathDraw) ----------
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE and _hero and state:
+		state.events.listeners.erase(_heard)
+
+
+## A move starts: the rules landed one of his abilities. It plays to its end whatever his pose does meanwhile (a hit on
+## him doesn't cut it short, as in the web game).
+func _heard(kind: StringName, d: Dictionary) -> void:
+	if kind != &"cast" or d.player != model.id:
+		return
+	var p := model as PlayerModel
+	var a := p.ability(d.ability)
+	var clip := _clip_of(p, a)
+	if clip == "":
+		return
+	_act = clip
+	_act_at = state.time
+	_act_end = _hero.clips[clip].has("end")
+	if not _act_end and not _hero.clips[clip].has("free"):
+		_turn_to(state.mob(p.target_id))
+
+
+## anim.js animPlayer, skillMove, punchPose: the main attack swings the weapon or throws the next punch; a skill plays its own.
+func _clip_of(p: PlayerModel, a: AbilityDef) -> String:
+	if a == null:
+		return ""
+	if a == p.main_attack():
+		if _mode.contains("w"):
+			return "main"
+		_punch = _punch % (2 if _mode == "o" else 3) + 1     # the third is a cross with his off hand: not with a shield on it
+		return "p%d" % _punch
+	var id := String(a.id)
+	if id == "cleave" and a.params.has("threatX"):
+		id = "whirl"
+	elif id == "cleave" and a.params.has("crack"):
+		id = "sunder"
+	elif id == "bash" and a.params.has("sweep"):
+		id = "sweep"
+	return id if _hero.clips.has(id) else ""
+
+
+func _turn_to(t: MobModel) -> void:
+	if t and not t.dead and t.pos() != model.pos():
+		_d = SpriteSet.ORDER[posmod(roundi((t.pos() - model.pos()).angle() / (PI / 4.0)), 8)]
+
+
+func _show_hero(p: PlayerModel) -> void:
+	_dress(p)
+	var side := 0 if p.dir >= 0 else 1
+	if p.dead:
+		_act = ""
+		var k := _beat(_hero.clips.dead.t, state.time - p.dead_at)
+		var x := -2.0 * p.dir if k == 2 else 0.0
+		var slide := Vector2.ZERO
+		if k > 2:                         # lying: a longer weapon slides him a little (deathImgs centres the turned picture)
+			var q: Array = _hero.clips.dead.lie.get("%s|%s" % [_hands.get("w", ""), _hands.get("o", "")], [0, 0])
+			slide = Vector2(q[0] * (1 if p.dir >= 0 else -1), q[1])
+		_pose(_hero.clips.dead.f[_mode][side][k], Vector2(x, [5, 5, 6, 8, 8][k]), slide)
+		return
+	if p.sit:
+		_act = ""
+		_pose(_hero.clips.sit.f[_mode][side], Vector2(0, 5))
+		return
+	var step := int(p.walk * 6.0) % 4
+	step = 1 if step == 1 else 2 if step == 3 else 0
+	var leg := step + 1 if p.moved else 0
+	var vi := SpriteSet.ORDER.find(_d)
+	if p.casting():
+		var a: AbilityDef = p.cast.a
+		var c: Dictionary = _hero.clips.get(String(a.id), {})
+		if c.has("at"):
+			_act = ""
+			var k := 0
+			while k < c.at.size() - 1 and p.cast.time / a.cast_time >= float(c.at[k + 1]):
+				k += 1
+			_pose(c.f[_mode][vi][k][leg], Vector2(0, 5))
+			return
+	if _act != "":
+		var c: Dictionary = _hero.clips[_act]
+		var times: Array = c.end.t if _act_end else c.t
+		var k := _beat(times, state.time - _act_at)
+		if k < times.size():
+			if c.has("turn"):
+				vi = (vi + int(c.turn[k])) & 7
+			_pose(c.f[_mode][vi][int(c.end.beats[k]) if _act_end else k][leg], Vector2(0, 5))
+			return
+		_act = ""
+	_pick_dir()
+	vi = SpriteSet.ORDER.find(_d)
+	_pose(_hero.clips.stand.f[_mode][vi][step if p.moved else 0], Vector2(_hero.clips.stand.fo["w" if _mode.contains("w") else ""][vi], 5))
+
+
+## Which beat of a list of beat lengths is on after t seconds; one past the last when it's over.
+static func _beat(times: Array, t: float) -> int:
+	var i := 0
+	while i < times.size() and t >= float(times[i]):
+		t -= float(times[i])
+		i += 1
+	return i
+
+
+## His look follows what he wears, the moment it changes.
+func _dress(p: PlayerModel) -> void:
+	var same := _worn.size() == 5
+	for i in 5:
+		same = same and _worn[i] == p.worn.get(LOOK_SLOTS[i], {}).get("id", &"")
+	if same:
+		return
+	_worn = LOOK_SLOTS.map(func(s: StringName) -> StringName: return p.worn.get(s, {}).get("id", &""))
+	var look: Array = _worn.map(func(id: StringName) -> Dictionary: return _hero.items.get(String(id), {}))
+	_hands = {}
+	for i in 2:
+		if look[i].has("sheet"):
+			_hands["wo"[i]] = look[i].sheet
+	_mode = "".join(_hands.keys())
+	(_body.material as ShaderMaterial).set_shader_parameter("palette",
+		_hero.palette(look[2].get("part", ""), look[3].get("part", ""), look[4].get("part", "")))
+	_frame = -1
+
+
+## shade: his shadow (x off the feet, half width).
+func _pose(f: float, shade: Vector2, shift := Vector2.ZERO) -> void:
+	var frame := int(f)
+	if frame == _frame and shift == _shift and shade == _shade:
+		return
+	_frame = frame
+	_shift = shift
+	_shade = shade
+	_body.region_rect = _hero.body_rect(frame)
+	_body.position = _hero.body_at(frame) + shift
+	_gear.position = shift
+	_gear.queue_redraw()
+	queue_redraw()
 
 
 ## js/anim.js emergeDraw. Head-on down through the hole's dark mouth, out onto the floor, then it turns side-on and slides
@@ -205,6 +372,10 @@ func _show_mob(m: MobModel) -> void:
 
 
 func _draw() -> void:
+	if _hero:                         # render.js shadow(x, y, r)
+		draw_rect(Rect2(_shade.x - _shade.y, -1, _shade.y * 2 + 1, 2), Color(0, 0, 0, 0.5))
+		draw_rect(Rect2(_shade.x - _shade.y + 1, 1, _shade.y * 2 - 1, 1), Color(0, 0, 0, 0.5))
+		return
 	if pics != null:
 		if not hole.is_empty() and model is MobModel:
 			_draw_climb(model as MobModel)

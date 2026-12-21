@@ -40,9 +40,9 @@ static func tick(s: GameState, p: PlayerModel, dt: float) -> void:
 	var fight := Combat.in_combat(s, p)
 	if not fight:
 		p.ls_used = false                            # Last Stand comes back once the fight is over
-		var mx := Rules.max_hp(p.cls, p.lvl)
+		var mx := p.max_hp()
 		p.hp = minf(mx, p.hp + mx * (0.12 if p.sit else 0.05) * dt)   # out of a fight: ~5% a second, 12% sitting
-		var mm := Rules.max_mp(p.cls, p.lvl)
+		var mm := p.max_mp()
 		p.mp = minf(mm, p.mp + mm * (0.12 if p.sit else 0.05) * dt)
 	for k: StringName in p.buffs:
 		p.buffs[k] = maxf(0.0, p.buffs[k] - dt)

@@ -7,6 +7,7 @@ signal slot_pressed(slot: int)
 signal respawn_pressed
 signal dev_pressed(what: String)     # the developer menu asks the rules for something
 signal start_over
+signal mute_pressed
 
 const W := 720.0
 const SlotScript := preload("res://screen/action_slot.gd")
@@ -39,6 +40,7 @@ var death := DeathPanel.new()
 var _dev: DevMenu
 var _place: Label                 # the area's name, shown for a moment as you arrive
 var perf: PerfReport
+var muted := false
 var _item_names := {}
 
 
@@ -113,7 +115,7 @@ func refresh() -> void:
 	if p == null:
 		return
 	_perf_line()
-	var mx := Rules.max_hp(p.cls, p.lvl)
+	var mx := p.max_hp()
 	_me_name.text = "%s   Lv %d" % [p.cls.display_name, p.lvl]
 	_hp.set_bar(p.hp / mx, Color("#b83a2e"), "%d / %d" % [ceili(p.hp), int(mx)])
 	var need := state.tuning.need(p.lvl)
@@ -134,6 +136,13 @@ func refresh() -> void:
 	var text := "\n".join(_lines.map(func(l: Array) -> String: return l[0]))
 	if text != _log.text:
 		_log.text = text
+
+
+## Draws the bag, the loot card and the death panel once, nearly invisible, so their first real showing costs nothing
+## (his report, Dec 20 18:48: one 65 ms frame as he died). Called behind the black veil, after the first layout.
+func warm() -> void:
+	for c: Control in [bag, loot_card, death]:
+		c.call(&"warm")
 
 
 ## The area's name, big, fading after a moment.
@@ -206,7 +215,7 @@ func _on_event(kind: StringName, d: Dictionary) -> void:
 			_say("That way isn't in the Godot build yet.")
 		&"cast_failed":
 			var why := {&"out_of_range": "Too far away", &"no_target": "No target", &"no_sight": "Can't see it",
-				&"cooldown": "Not ready yet", &"not_learned": "Not learned yet", &"stunned": "You're stunned"}
+				&"cooldown": "Not ready yet", &"not_learned": "Not learned yet", &"stunned": "You're stunned", &"bags_full": "Your bags are full"}
 			if why.has(d.why):
 				_say(why[d.why])
 

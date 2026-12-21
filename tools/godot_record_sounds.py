@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Records the web game's code-made sounds into fixed files for Godot (GODOT2 Q8: "sounds recorded", 3-5 versions each).
 
-  python3 tools/godot_record_sounds.py            record the pilot set (see PILOT below)
+  python3 tools/godot_record_sounds.py            record the set (see PILOT below); also writes board.json
   python3 tools/godot_record_sounds.py --check    also play 3 sounds live (real-time AudioContext) and compare levels
+  python3 tools/godot_record_sounds.py --board    only rewrite board.json (a map or a number changed, no sound did)
   python3 tools/godot_record_sounds.py --list FILE   also write a listening list (absolute path + one line per file)
 
 Why recorded and not rebuilt: every sound effect and scenery sound is built live by js/audio.js from the recipes in
@@ -11,19 +12,23 @@ recording each recipe a few times (each take with its own dice for pitch wobble 
 
 How: loads the REAL js/data/sounds.js, js/audio.js, js/data/ambience.js and js/ambience.js in headless Chrome and renders
 each sound with an OfflineAudioContext (faster than real time, sample-exact, no audio device). Loudness is the game's at
-default settings, nothing normalised: the per-kind slider (70), the Master slider (70 -> SFX_MASTER boost), the
-compressor and the limiter are all in the chain, built by the game's own sfxBuild (it only adds the boost and limiter
+default settings, nothing normalised: the per-kind level (SOUND_MIX in js/data/music.js, sliders at their defaults), the
+Master slider (its default -> SFX_MASTER boost), the compressor and the limiter are all in the chain, built by the game's own sfxBuild (it only adds the boost and limiter
 for a "live" context, so the render tells it the offline context is live).
 
 What a file holds (so Godot adds only what changes play to play):
   * baked: the recipe, its call-site level (MOB_CRY for monster cries, the ambience slider for scenery), the pitch wobble
     (`jit`) or the scenery pitch roll (spread evenly over its range across the takes), the random noise, the room echo.
   * NOT baked (sounds.json says what to do in Godot): the +-10% level wobble every play gets, scenery level rolls,
-    distance (volume, treble cut, extra echo far off), left/right, walls, per-monster pitch and level (MOB_SFX).
+    distance (volume, treble cut, extra echo far off), left/right, walls, per-monster pitch and level (MOB_SFX) for the
+    types close to their family's voice. Types far from it (gnaw 0.6, ironshell 0.75, brat 0.8) get their own files with
+    pitch and level baked in, because speeding a file up or down would change its length too.
+board.json: only what godot/sound/sound_board.gd reads while playing: per sound its files, limits, reach and how much
+quieter the web's treble cut makes it with distance; per area its music and its scenery spots with their places on the map.
 Files: 16-bit mono WAV, 44.1 kHz, the left channel of the game's stereo output (exactly what one speaker plays with the
 sound in front of you). Godot imports WAV as QOA-compressed by default: tiny CPU cost to play, about 1/5 the size.
 """
-import json, math, os, sys, wave
+import json, math, os, re, sys, wave
 import numpy as np
 from playwright.sync_api import sync_playwright
 
@@ -54,6 +59,14 @@ PILOT = [
     dict(name='notice_beetle', kind='mob', vol='MOB_CRY', what='a beetle spots you'),
     dict(name='attack_beetle', kind='mob', what='a beetle bites you'),
     dict(name='die_beetle', kind='mob', vol='MOB_CRY', what='a beetle dies'),
+    # the rat tunnel (step 2). trat 0.95 and palerat 1.12 play the rat's files at that speed.
+    *[dict(name='%s_%s' % (w, t), of='%s_%s' % (w, f), type=t, kind='mob', vol=None if w == 'attack' else 'MOB_CRY', what='%s: %s' % (n, d))
+      for t, f, n in (('brat', 'rat', 'big tunnel rat'), ('gnaw', 'rat', 'Old Gnawbone'), ('ironshell', 'beetle', 'Ironshell'))
+      for w, d in (('notice', 'spots you'), ('attack', 'hits you'), ('die', 'dies'))],
+    dict(name='gnaw_squeal', kind='mob', what='Old Gnawbone shrieks for his rats'),
+    dict(name='amb_rt_scurry', kind='amb', area='rat_tunnel', what='claws skittering, from the rat nearest you (spot)'),
+    dict(name='amb_rt_squeak', kind='amb', area='rat_tunnel', far=True, what='a tiny squeak somewhere far off (not placed; its "far" sound is baked)'),
+    dict(name='splash_in', kind='crit', what='anyone stepping into the creek'),
     # loot (only drops that matter make a sound) and the "UI" sounds (buttons are silent by the owner's rule)
     dict(name='chime_blue', kind='sfx', what='blue (rare) drop: a small silver bell struck twice'),
     dict(name='chime_pink', kind='sfx', what='pink (named) drop: a church bell'),
@@ -78,8 +91,10 @@ PILOT = [
     dict(name='spark_pop', kind='crit', what='the campfire throws up sparks'),
 ]
 
+AREAS = ['crossroads', 'rat_tunnel']   # the areas whose spots and music go into board.json
+
 PAGE = """<!DOCTYPE html><html><body><script>var settings={sound:true},player={x:0,y:0};</script>
-<script src="js/data/sounds.js"></script><script src="js/audio.js"></script>
+<script src="js/data/sounds.js"></script><script src="js/data/music.js"></script><script src="js/audio.js"></script>
 <script src="js/data/ambience.js"></script><script src="js/ambience.js"></script>
 <script>
 // Real-time tap (the --check): every node the game connects to the speakers is also fed to a recorder.
@@ -88,15 +103,25 @@ AudioNode.prototype.connect=function(d,...a){if(d instanceof AudioDestinationNod
 // Does this recipe roll dice (pitch wobble, or noise read from a random spot)? The room echo's random tail doesn't count.
 function dice(R){return !!(R.jit>0||(R.layers||[]).some(L=>(L.wave==='noise'||L.wave==='impulse')&&L.fix==null))}
 function recipe(name,kind){return kind==='amb'||kind==='crit'?AMB_SOUNDS[name]:SOUNDS[name]}
-// Render one take. pitch/vol as the game's call would pass them. Returns the left channel.
-async function take(name,kind,pitch,vol,secs){const R=recipe(name,kind);
+// Render one take. pitch/vol as the game's call would pass them. far: 0..1 = how far across its reach (treble cut, echo),
+// true = an unplaced far-off sound, 'wall' = behind a wall. Returns the left channel.
+async function take(name,kind,pitch,vol,secs,far){const R=recipe(name,kind),wall=far==='wall';far=far||0;
   const ctx=new OfflineAudioContext(2,Math.ceil(44100*secs),44100);
   const AC=window.AudioContext;window.AudioContext=OfflineAudioContext; // sfxBuild adds the live boost + limiter only for a live context
   let b;try{b=sfxBuild(ctx)}finally{window.AudioContext=AC}
   if(kind==='amb'||kind==='crit'){const g=ctx.createGain();g.gain.value=ambVolume();g.connect(b.m); // the Ambience slider's bus (ambBus)
-    ambPlay(ctx,b.nb,b.rv,g,name,%(lead)s,vol,0,0,pitch)}   // near you, straight ahead: no treble cut, no extra echo
-  else sfxBuildSound(ctx,b.nb,b.rv,b.m,R,%(lead)s,pitch,vol,0,0);
+    ambPlay(ctx,b.nb,b.rv,g,name,%(lead)s,vol,0,wall?0.85:far,pitch)}
+  else{const lp=wall?AMB_DIST.wallLp:far>0.1?Math.round(AMB_DIST.lpNear*Math.pow(AMB_DIST.lpFar/AMB_DIST.lpNear,far)):0; // sndSpace
+    sfxBuildSound(ctx,b.nb,b.rv,b.m,R,%(lead)s,pitch,vol,lp,0)}
   const buf=await ctx.startRendering();return Array.from(buf.getChannelData(0))}
+// Music joins after the compressor (js/music.js musGet): file -> its level -> Master boost -> limiter. Returns the level that
+// chain gives the file, so Godot can play the mp3 straight at it.
+async function musicGain(file){const mp3=await (await fetch(file)).arrayBuffer(),probe=new OfflineAudioContext(2,44100,44100),A=await probe.decodeAudioData(mp3);
+  const ctx=new OfflineAudioContext(2,44100*40,44100),s=ctx.createBufferSource();s.buffer=A;const AC=window.AudioContext;window.AudioContext=OfflineAudioContext;
+  aboost=null;try{sfxBuild(ctx)}finally{window.AudioContext=AC}
+  const g=ctx.createGain();g.gain.value=MUSIC_LEVEL*mixVol('musVol');s.connect(g);g.connect(aboost);s.start(0,20);const out=await ctx.startRendering();
+  const e=(b,o,n)=>{let q=0;for(let c=0;c<2;c++){const d=b.getChannelData(Math.min(c,b.numberOfChannels-1));for(let i=o;i<o+n;i++)q+=d[i]*d[i]}return q};
+  return Math.sqrt(e(out,44100,44100*38)/e(A,44100*21,44100*38))}
 // The same sound through the game's real sfx() on a live AudioContext, captured for `secs` seconds.
 async function live(name,o,secs){audioWake();await actx.resume();
   const rec=actx.createScriptProcessor(4096,2,2),got=[];rec.onaudioprocess=e=>{got.push(Array.from(e.inputBuffer.getChannelData(0)))};
@@ -139,27 +164,28 @@ def open_page(p, live=False):
                            args=['--autoplay-policy=no-user-gesture-required'])
     pg = br.new_page()
     pg.route('http://local/', lambda r: r.fulfill(body=PAGE, content_type='text/html'))
-    pg.route('http://local/js/**', lambda r: r.fulfill(path=os.path.join(ROOT, r.request.url.split('http://local/')[1].split('?')[0])))
+    pg.route(re.compile(r'http://local/(js|audio)/'), lambda r: r.fulfill(path=os.path.join(ROOT, r.request.url.split('http://local/')[1].split('?')[0])))
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto('http://local/')
     return br, pg, errs
 
 
-INFO_JS = """(P)=>{const A=AMBIENCE.crossroads,out={};
+INFO_JS = """([P,AR])=>{const out={};
  const KEEP=['vol','jit','max','gap','cd','rev'];
- P.forEach(s=>{const R=recipe(s.name,s.kind);if(!R){out[s.name]=null;return}
+ P.forEach(s=>{const R=recipe(s.of||s.name,s.kind),A=AMBIENCE[s.area||'crossroads'];if(!R){out[s.name]=null;return}
   const o={recipe_vol:R.vol||1,len:sfxLen(R),dice:dice(R),limits:{}};KEEP.forEach(k=>{if(R[k]!=null)o.limits[k]=R[k]});
   if(s.kind==='amb'){const S=A.spots.find(S=>S.s===s.name);o.spot={every:S.every,pitch:S.pitch||null,vol:S.vol||null,burst:S.burst||null,burstGap:S.burstGap||null,at:S.at};
    o.callVol=SFX_BASE*AMB_LEVEL*(A.spotVol||1);o.pitchRoll=S.pitch||null;o.volRoll=S.vol||null;o.reach=ambReach(s.name,S);o.tier=AMB_TIER[s.name]||null}
   else if(s.kind==='crit'){const ks=Object.keys(AMB_CRITTER).filter(k=>AMB_CRITTER[k].s.indexOf(s.name)>=0),C=AMB_CRITTER[ks[0]];
    o.critters=ks;o.callVol=SFX_BASE*AMB_LEVEL;o.pitchRoll=C.pitch||null;o.volRoll=C.vol||null;o.reach=ambReach(C.s[0],C);o.tier=AMB_TIER[s.name]||null;
    o.critter={max:C.max||2,win:C.win||1,delay:C.delay||null,with:C.s,at:C.at||null,chance:C.p||null}}
-  else{o.callMult=s.vol==='MOB_CRY'?MOB_CRY:1;o.slider=s.kind==='mob'?'mobVol':'sfxVol'; // sfx(): SFX_BASE x slider x recipe vol x the call's vol
+  else{const V=s.type?MOB_SFX[s.type]:{};o.typePitch=V.p||1;o.callMult=(s.vol==='MOB_CRY'?MOB_CRY:1)*(V.v||1);o.slider=s.kind==='mob'?'mobVol':'sfxVol'; // sfx(): SFX_BASE x slider x recipe vol x the call's vol
    o.callVol=SFX_BASE*sfxVol(s.kind==='mob'?'mob':undefined)*(R.vol||1)*o.callMult;
    if(s.kind==='mob'&&s.name!=='hurt')o.reach={range:MOB_SFX_FAR*2/16,ref:3,roll:0.4}}
   o.bakedLevel=s.kind==='amb'||s.kind==='crit'?o.callVol*(R.vol||1)*ambVolume():o.callVol; // everything multiplied into the layers' level
   out[s.name]=o});
  return {sounds:out,mob_sfx:MOB_SFX,amb_reach:AMB_REACH,amb_dist:AMB_DIST,amb_far:AMB_FAR,hurt_under:HURT_UNDER,mob_cry:MOB_CRY,
+  areas:Object.fromEntries(AR.map(a=>[a,{spots:AMBIENCE[a].spots,spotVol:AMBIENCE[a].spotVol||1,music:MUSIC[a]}])),pieces:MUSIC_PIECES,music_back:MUSIC_BACK,mix:SOUND_MIX,
   others:OTHERS,limit:SFX_LIMIT,sfx_master:SFX_MASTER,loot:{wait:LOOT_WAIT,beat:LOOT_BEAT,cd:LOOT_CD}}}"""
 
 
@@ -167,7 +193,7 @@ def record(listfile=None):
     os.makedirs(OUT, exist_ok=True)
     with sync_playwright() as p:
         br, pg, errs = open_page(p)
-        info = pg.evaluate(INFO_JS, PILOT)
+        info = pg.evaluate(INFO_JS, [PILOT, AREAS])
         missing = [s['name'] for s in PILOT if info['sounds'][s['name']] is None]
         if missing: sys.exit('STOP: these recipes are not in the game: %s' % missing)
         sounds, lines = [], []
@@ -177,16 +203,18 @@ def record(listfile=None):
             n = TAKES if (I['dice'] or I.get('pitchRoll')) else 1
             if I.get('pitchRoll'): lo, hi = I['pitchRoll']
             else: j = I['limits'].get('jit', 0); lo, hi = 1 - j, 1 + j
-            pitches = [1.0] if n == 1 else [round(lo + (hi - lo) * (i + 0.5) / n, 4) for i in range(n)]  # spread evenly
+            tp = I.get('typePitch', 1)
+            pitches = [1.0 * tp] if n == 1 else [round((lo + (hi - lo) * (i + 0.5) / n) * tp, 4) for i in range(n)]  # spread evenly
             secs = LEAD + I['len'] / min(pitches) + 1.5
+            rname, far = s.get('of', s['name']), bool(s.get('far'))
             files, st = [], []
             for i, pt in enumerate(pitches):
-                y = trim(pg.evaluate('([n,k,p,v,s])=>take(n,k,p,v,s)', [s['name'], s['kind'], pt, I['callVol'], secs]))
+                y = trim(pg.evaluate('([n,k,p,v,s,f])=>take(n,k,p,v,s,f)', [rname, s['kind'], pt, I['callVol'], secs, far]))
                 fn = '%s_%d.wav' % (s['name'], i + 1)
                 write_wav(os.path.join(OUT, fn), y)
                 files.append(fn); st.append(dict(stats(y), pitch=pt, len_s=round(len(y) / SR, 3)))
                 lines.append('%s\t%s%s' % (os.path.join(OUT, fn), s['what'], '' if n == 1 else ' (take %d of %d, pitch x%.3f)' % (i + 1, n, pt)))
-            e = dict(name=s['name'], what=s['what'], kind=s['kind'], recipe=('AMB_SOUNDS.' if s['kind'] in ('amb', 'crit') else 'SOUNDS.') + s['name'],
+            e = dict(name=s['name'], what=s['what'], kind=s['kind'], recipe=('AMB_SOUNDS.' if s['kind'] in ('amb', 'crit') else 'SOUNDS.') + rname,
                      variants=len(files), files=files, takes=st, one_shot=True, loop=False,
                      random=('dice in the recipe' if I['dice'] else 'pitch roll at the call') if n > 1 else 'none: one fixed take',
                      base_volume=I['recipe_vol'], baked_level=round(I['bakedLevel'], 4),
@@ -194,19 +222,85 @@ def record(listfile=None):
             if s['kind'] in ('sfx', 'mob'): e['play']['slider'] = I['slider']
             for k in ('reach', 'tier', 'volRoll', 'spot', 'critters', 'critter'):
                 if I.get(k) is not None: e['play'][{'volRoll': 'vol_roll'}.get(k, k)] = I[k]
+            if I.get('reach') and not far:  # what the treble cut costs in level at 0, 1/4, 1/2, 3/4 and all of its reach, and behind a wall
+                pw = [max(1e-20, sum(float(np.sum(np.square(pg.evaluate('([n,k,p,v,s,f])=>take(n,k,p,v,s,f)', [rname, s['kind'], tp, I['callVol'], secs, f])))) for _ in range(3)))
+                      for f in (0, 0.25, 0.5, 0.75, 1, 'wall')]
+                L = [round(10 * math.log10(x / pw[0]), 1) for x in pw]
+                e['play']['dull_db'], e['play']['wall_db'] = L[:5], L[5]
+            if s.get('type'): e['type'], e['family_sound'] = s['type'], rname
+            e['ring'] = round(I['len'] / tp, 3)   # the recipe's length (sfxLen), for "loot waits for the death cry"
             sounds.append(e)
             print('  %-15s %d take%s  peak %6.1f dB  len %.2f s' % (s['name'], n, ' ' if n == 1 else 's', max(t['peak_db'] for t in st), max(t['len_s'] for t in st)), flush=True)
+        gains = {}
+        for a in AREAS:
+            M = info['areas'][a]['music']
+            if M: gains[M] = round(pg.evaluate('f=>musicGain(f)', info['pieces'][M]['file']), 5)
+        print('  music gain:', gains)
         if errs: print('  page errors:', errs)
         br.close()
     meta = dict(made_by='tools/godot_record_sounds.py', sample_rate=SR, format='wav 16-bit mono (left channel of the game mix)',
-                settings='game defaults: sliders 70, Master 70 (boost %s), compressor + limiter baked' % info['sfx_master'],
+                settings='game defaults: every slider at its default (mix below), Master boost %s, compressor + limiter baked' % info['sfx_master'], mix=info['mix'], music_gain=gains,
                 game=dict((k, info[k]) for k in ('mob_sfx', 'amb_reach', 'amb_dist', 'amb_far', 'hurt_under', 'mob_cry', 'others', 'limit', 'loot')),
                 sounds=sounds)
     with open(os.path.join(OUT, 'sounds.json'), 'w') as f: json.dump(meta, f, indent=1)
+    write_board(info, sounds, gains)
     if listfile:
         with open(listfile, 'w') as f: f.write('\n'.join(lines) + '\n')
     print('%d sounds, %d files -> %s' % (len(sounds), sum(e['variants'] for e in sounds), OUT))
     return meta
+
+
+def sources(area, at, skip):
+    """js/ambience.js ambSources: the middles (px) of every tile or object a spot can come from."""
+    A = json.load(open(os.path.join(ROOT, 'godot', 'game', 'areas', 'generated', area, 'area.json')))
+    T, out = A['tile_px'], []
+    for part in at.split(' '):
+        kind, ks = part.split(':'); ks = ks.split(',')
+        if kind == 'obj': out += [((o['tile'][0] + o['size'][0] / 2) * T, (o['tile'][1] + o['size'][1] / 2) * T) for o in A['objects'] if o['kind'] in ks]
+        if kind == 'tile': out += [(x * T + T / 2, y * T + T / 2) for y, r in enumerate(A['tiles']) for x, c in enumerate(r) if c in ks]
+    return [int(v) for x, y in out if not any(b[0] <= x / T <= b[2] + 1 and b[1] <= y / T <= b[3] + 1 for b in skip or []) for v in (x, y)]
+
+
+def write_board(info, sounds, gains):
+    """The small file the game reads (godot/sound/sound_board.gd). Built from the same run, so no number is copied by hand."""
+    S = {}
+    for e in sounds:
+        P, L = e['play'], e['play']['limits']
+        o = dict(files=e['files'], kind=e['kind'], max=L.get('max', 3), gap=L.get('gap', 0), cd=L.get('cd', 0), wobble=P['vol_wobble'], ring=e['ring'])
+        if e['kind'] in ('amb', 'crit'): o['centre'] = 0.7071       # the web's panner is already in these files at its centre level
+        if e.get('type'): o['shares'] = e['family_sound']           # counts against the family's limits, as in the web game
+        if P.get('reach'): o['reach'] = {k: v for k, v in P['reach'].items() if v is not None}
+        if 'dull_db' in P: o['dull_db'], o['wall_db'] = P['dull_db'], P['wall_db']
+        if P.get('critter') and e['name'] == 'splash_in': o['per_window'], o['window'], o['roll'] = P['critter']['max'], P['critter']['win'], P['vol_roll']
+        S[e['name']] = o
+    own = {(e['type'], e['family_sound']): e['name'] for e in sounds if e.get('type')}
+    voices = {}
+    for t, v in info['mob_sfx'].items():
+        if 'notice_' + v['fam'] not in S: continue
+        voices[t] = {}
+        for w in ('notice', 'attack', 'die'):
+            f = '%s_%s' % (w, v['fam'])
+            voices[t][w] = dict(s=own[(t, f)]) if (t, f) in own else dict(s=f, p=v.get('p', 1), v=v.get('v', 1))
+    areas = {}
+    for a in AREAS:
+        A, spots = info['areas'][a], []
+        for sp in A['spots']:
+            if sp['s'] not in S or sp['at'].startswith('crit:'): continue    # critters (moths) aren't drawn in Godot yet
+            o = dict(s=sp['s'], every=sp['every'], burst=sp.get('burst') or [1, 1], burst_gap=sp.get('burstGap') or [0.3, 0.3], roll=sp.get('vol') or [1, 1], first=sp.get('first', 0))
+            if sp['at'] == 'far': o['far'] = True
+            elif sp['at'].startswith('mob:'): o['mobs'], o['nearest'] = sp['at'][4:].split(','), bool(sp.get('nearest'))
+            else: o['src'] = sources(a, sp['at'], sp.get('skip'))
+            spots.append(o)
+        M = A['music']; P = info['pieces'][M]
+        mobs = list(json.load(open(os.path.join(ROOT, 'godot', 'game', 'areas', 'generated', a, 'area.json')))['mob_types'])
+        areas[a] = dict(mobs=mobs, spots=spots, music=dict(piece=M, file=P['file'].split('?')[0], url=P['file'], gap=P['gap'], gain=round(gains[M] * P.get('vol', 1), 5)))
+    D = info['amb_dist']
+    X = info['mix']   # each bus = one web slider; its level at the slider's default is what's in the files
+    levels = {bus: X[k]['def'] / 100 for bus, k in (('Master', 'allVol'), ('Music', 'musVol'), ('You', 'sfxVol'), ('Monsters', 'mobVol'), ('Ambience', 'ambVol'))}
+    board = dict(made_by='tools/godot_record_sounds.py', tile=16, sounds=S, voices=voices, areas=areas, music_back=info['music_back'],
+                 dist=dict(ref=D['ref'], roll=D['roll'], pan=D['pan'], edge=D['edge'], voices=D['voices'], wall=D['wallVol']),
+                 levels=levels, hurt_under=info['hurt_under'], limit=info['limit'], loot=info['loot'])
+    with open(os.path.join(OUT, 'board.json'), 'w') as f: json.dump(board, f, separators=(',', ':'))
 
 
 def check(meta):
@@ -230,7 +324,16 @@ def check(meta):
         br.close()
 
 
+def board_only():
+    """--board: numbers only (limits, spots, distances) from today's web game; the recorded files and their measurements stay."""
+    m = json.load(open(os.path.join(OUT, 'sounds.json')))
+    with sync_playwright() as p:
+        br, pg, _ = open_page(p); info = pg.evaluate(INFO_JS, [PILOT, AREAS]); br.close()
+    write_board(info, m['sounds'], m['music_gain'])
+
+
 if __name__ == '__main__':
+    if '--board' in sys.argv: sys.exit(board_only())
     lf = sys.argv[sys.argv.index('--list') + 1] if '--list' in sys.argv else None
     m = record(lf)
     if '--check' in sys.argv: check(m)

@@ -44,14 +44,16 @@ damage_per_level = 1.8
 speed = 31.0
 aggro = 56.0
 armor = 0.1
-reach = 26.0
-lunge = 2.0
+reach = 32.0
+lunge = 8.0
 attack_time = 2.0
 rank = 1
 undead = false
 gives_xp = true
 death = &"flip"
 zone_name = "Rat tunnel"
-params = {}
+params = {
+"ring": 26
+}
 behaviours = Array[ExtResource("2")]([SubResource("beh_summon_adds"), SubResource("beh_chase_and_swing")])
 loot = ExtResource("3")

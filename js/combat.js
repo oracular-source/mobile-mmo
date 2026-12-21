@@ -1047,16 +1047,17 @@ function holyPulse(amount,name,all){
 // The burst still rolls its dice (rr uses the seeded rng), so the sim doesn't move; its particles are just dropped.
 function bareHanded(){return CLS!=='monk'&&!weaponShown()}
 function hitBurst(x,y,col,n,bare){const k=parts.length;burst(x,y,col,n);if(bare)parts.length=k}
+// A song reaches at least 6 px past where a big monster stops (RING1, Dec 20: Gnawbone stops at 32, Dirge reached 32 and missed him).
 function songPulse(a,power,finale){
-  const L=player.lvl,mult=spellMult(),r=a.radius||32;
+  const L=player.lvl,mult=spellMult(),r0=a.radius||32,r=m=>Math.max(r0,reachOf(m)+6);
   if(a.song==='heal'){const h=Math.round(abVal(a,'heal')*mult*power);player.hp=Math.min(maxHP(L),player.hp+h);floatText(player.x,player.y-22,'+'+h,'#7dffa6');
     if(pet&&!pet.charm)pet.hp=Math.min(pet.maxhp,pet.hp+h);if(a.team)netTeamHeal(a.name,h*a.team,p=>dist(player,p)<=SHARE.healRange);}
-  else if(a.song==='dmg'){const near=mobs.filter(m=>!m.dead&&m.state==='chase'&&!(m.mez>0)&&dist(m,player)<=r);
+  else if(a.song==='dmg'){const near=mobs.filter(m=>!m.dead&&m.state==='chase'&&!(m.mez>0)&&dist(m,player)<=r(m));
     // Dirge of Ruin (Bard fork): +15% for each pulse in a row a mob stays near you (up to +75%). Requiem: kills heal you.
     if(a.ruin)mobs.forEach(m=>{if(near.indexOf(m)<0)m.ruin=0});
     near.forEach(m=>{hitBonus=power>1&&!finale?time:-1;if(a.ruin)m.ruin=Math.min(6,(m.ruin||0)+(finale?0:1));hitMob(m,abVal(a,'dmg')*mult*power*(a.ruin?1+0.15*Math.max(0,(m.ruin||1)-1):1)*rr(ROLL.soft[0],ROLL.soft[1])*(1-m.def.armor),'song',a.name);
       if(m.dead&&a.requiem){const h=Math.round(maxHP(L)*a.requiem);player.hp=Math.min(maxHP(L),player.hp+h);floatText(player.x,player.y-22,'+'+h,'#7dffa6');log('Requiem: '+m.def.name+"'s end heals you.",'#7dffa6','fight')}})}
-  else if(a.song==='discord'){mobs.filter(m=>!m.dead&&dist(m,player)<=r).forEach(m=>{m.discord=3.5;if(finale&&!m.def.boss){m.stun=2*durMult(m);m.mez=0}})}
+  else if(a.song==='discord'){mobs.filter(m=>!m.dead&&dist(m,player)<=r(m)).forEach(m=>{m.discord=3.5;if(finale&&!m.def.boss){m.stun=2*durMult(m);m.mez=0}})}
   else if(a.song==='speed'&&finale){player.buffs.sprint=6}
   else if(a.song==='haste'&&finale){const t=player.target;if(t&&!t.dead&&dist(t,player)<=20+pad(t))hitMob(t,at(ABI[loadout[0]].dmg||[6,2.4])*meleeMult()*3*(1-t.def.armor),'direct',a.name)}
   if(power>1||a.song==='dmg'||a.song==='heal')burst(player.x,player.y-6,a.col,power>1?14:5,true);

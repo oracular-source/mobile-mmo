@@ -17,6 +17,7 @@ var _soul: Label
 var _tip: Label
 var _button: UiTheme.TouchButton
 var _title: Label
+var _warming := false
 
 
 func setup(s: GameState, player_id: int) -> void:
@@ -54,11 +55,37 @@ func layout(page_size: Vector2) -> void:
 
 
 func covers(page_pos: Vector2) -> bool:
-	return _panel != null and _panel.visible and Rect2(_panel.position, _panel.size).has_point(page_pos)
+	return _panel != null and _panel.visible and not _warming and Rect2(_panel.position, _panel.size).has_point(page_pos)
+
+
+## Draws the whole panel once, nearly invisible, so the first death doesn't stop the game while the phone gets its
+## letters ready. Call after layout(), behind the loading veil.
+func warm() -> void:
+	if _panel.visible:
+		return
+	_warming = true
+	UiTheme.ghost(self, true)
+	_killer.text = UiTheme.LETTERS
+	_soul.text = soul_line({"soul_xp": 1234567890, "souls": 2}, 5)
+	_tip.text = TIP
+	_fit()
+	_panel.visible = true
+	for i in UiTheme.WARM_FRAMES:
+		await get_tree().process_frame
+	if _warming:                             # a real death in the meantime has already taken over
+		_end_warm()
+
+
+func _end_warm() -> void:
+	_warming = false
+	_panel.visible = false
+	UiTheme.ghost(self, false)
 
 
 ## Fills the panel from a died event's data (or PlayerModel.death, the same thing).
 func show_death(d: Dictionary) -> void:
+	if _warming:
+		_end_warm()
 	var by: String = d.get("by_name", "")
 	_killer.text = "Slain by " + by if by != "" else ""
 	_soul.text = soul_line(d, state.tuning.soul_free_lv + 1)
@@ -84,7 +111,7 @@ func _on_event(kind: StringName, d: Dictionary) -> void:
 		return
 	if kind == &"died":
 		show_death(d)
-	elif kind == &"respawned":
+	elif kind == &"respawned" and not _warming:
 		_panel.visible = false
 
 
@@ -97,17 +124,7 @@ func _line(font_size: int, color: Color) -> Label:
 
 ## Stacks the lines that have something to say; the panel is as tall as they need. Runs once per death.
 func _fit() -> void:
-	var y := 20.0
-	for l: Label in [_title, _killer, _soul, _tip]:
-		l.visible = l.text != ""
-		if not l.visible:
-			continue
-		var f := l.get_theme_font(&"font")
-		var fs := l.get_theme_font_size(&"font_size")
-		var h := f.get_multiline_string_size(l.text, HORIZONTAL_ALIGNMENT_CENTER, PANEL_W - SIDE * 2, fs).y
-		l.position = Vector2(SIDE, y)
-		l.size = Vector2(PANEL_W - SIDE * 2, h)
-		y += h + 12.0
+	var y := UiTheme.stack([_title, _killer, _soul, _tip], Vector2(SIDE, 20), PANEL_W - SIDE * 2, 12)
 	_button.position = Vector2(SIDE, y + 10)
 	_panel.size = Vector2(PANEL_W, y + 10 + _button.size.y + SIDE)
 	_panel.queue_redraw()

@@ -97,6 +97,7 @@ static func try_cast(s: GameState, p: PlayerModel, a: AbilityDef, source: Source
 	else:
 		p.goal = Vector2.INF                         # a cast bar stops a walk
 		p.cast = {"a": a, "target": t.id if t else -1, "time": 0.0}
+		p.pose_ability = a.id
 		p.set_pose(&"cast", s.time)
 		s.events.emit(&"cast_start", {"player": p.id, "ability": a.id, "secs": a.cast_time})
 	return &""
@@ -104,9 +105,11 @@ static func try_cast(s: GameState, p: PlayerModel, a: AbilityDef, source: Source
 
 ## combat.js:770 applyAbilityCore's shared part: the pose, the miss roll for a targeted single hit, then the kind.
 static func land(s: GameState, p: PlayerModel, a: AbilityDef, t: MobModel) -> void:
+	p.pose_ability = a.id
 	p.set_pose(&"swing" if a.melee else &"cast", s.time)
 	s.events.emit(&"cast", {"player": p.id, "ability": a.id, "target": t.id if t else -1})
-	var mult := 1.0                                  # STR / INT from gear: none yet (state.js meleeMult, spellMult)
+	# state.js meleeMult, spellMult: strength for weapon skills, intelligence for spells, both from gear.
+	var mult := 1.0 + (p.stat(&"strength") * Rules.MELEE_PER_STR if a.melee else p.stat(&"intelligence") * Rules.SPELL_PER_INT)
 	if a.melee and p.buff(&"stance") > 0.0 and p.stance_hit > 0.0:
 		mult *= p.stance_hit
 	if a.targeted and t and a.kind.id != &"taunt" and not a.params.has("sure") and s.rng.next() < Rules.resist_at(t.lv - p.lvl):
@@ -152,6 +155,12 @@ static func tick(s: GameState, p: PlayerModel, dt: float, moving: bool) -> void:
 	_auto_swing(s, p)
 
 
+## Close enough to hit it with the main attack right now? (The target ring brightens on this.)
+static func in_reach(p: PlayerModel, t: MobModel) -> bool:
+	var a := p.main_attack()
+	return a != null and p.dist_to(t) <= a.cast_range + (t.pad() if a.melee else 0.0)
+
+
 ## Auto-attack: the main attack swings whenever its clock comes round and the target is in reach (update.js:58 auto-cast).
 static func _auto_swing(s: GameState, p: PlayerModel) -> void:
 	if not p.auto_attack or p.casting() or p.sit or p.swing_t > 0.0:
@@ -160,7 +169,7 @@ static func _auto_swing(s: GameState, p: PlayerModel) -> void:
 	if t == null or t.dead or t.mez > 0.0:
 		return
 	var a := p.main_attack()
-	if a and p.dist_to(t) <= a.cast_range + (t.pad() if a.melee else 0.0):
+	if in_reach(p, t):
 		try_cast(s, p, a, Source.AUTO)
 
 

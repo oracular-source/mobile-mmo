@@ -49,6 +49,25 @@ func covers(_page_pos: Vector2) -> bool:
 	return false
 
 
+## Draws one card nearly invisible, so the first good drop doesn't stop the game (see DeathPanel.warm). Drops that come
+## in meanwhile wait their turn as usual.
+func warm() -> void:
+	if not _now.is_empty():
+		return
+	UiTheme.warm_items()
+	UiTheme.ghost(self, true)
+	_now = {"id": &"gravemail"}
+	_head.text = UiTheme.LETTERS
+	_name.text = UiTheme.LETTERS
+	_place()
+	_card.visible = true
+	_card.queue_redraw()
+	for i in UiTheme.WARM_FRAMES:
+		await get_tree().process_frame
+	UiTheme.ghost(self, false)
+	_next()
+
+
 func _on_event(kind: StringName, d: Dictionary) -> void:
 	if kind != &"loot" or d.get("player", -1) != me:
 		return

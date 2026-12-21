@@ -35,7 +35,7 @@ func _on_event(kind: StringName, d: Dictionary) -> void:
 	match kind:
 		&"hit":
 			if d.player == me:
-				_add(0.0, d.mob, str(int(round(d.dmg))) + ("!" if d.crit else ""), Color("#ffe066") if d.crit else Color.WHITE, 30 if d.crit else 24)
+				_add(_lands(d.kind), d.mob, str(int(round(d.dmg))) + ("!" if d.crit else ""), Color("#ffe066") if d.crit else Color.WHITE, 30 if d.crit else 24)
 		&"hurt":
 			if d.player == me:
 				var v: ActorView = actors.view(d.mob)
@@ -56,6 +56,14 @@ func _on_event(kind: StringName, d: Dictionary) -> void:
 		&"level_up":
 			if d.player == me:
 				_add(0.0, me, "Level %d!" % d.lv, Color("#ffd35a"), 34)
+
+
+## Your own number shows when the blow lands in the picture, not on the tap (the web's 0.2 s swing, 0.28 s skill).
+func _lands(kind: StringName) -> float:
+	var p := state.player(me)
+	if kind != &"direct" or p == null:
+		return 0.0
+	return 0.2 if not p.loadout.is_empty() and p.pose_ability == p.loadout[0] else 0.28
 
 
 func _add(delay: float, id: int, text: String, col: Color, size: int) -> void:

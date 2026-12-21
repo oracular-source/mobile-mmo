@@ -41,6 +41,7 @@ func _initialize() -> void:
 	travel()
 	bosses()
 	bags()
+	gear()
 	souls()
 	saving()
 	print("step 2 checks: %d failed" % fails)
@@ -161,6 +162,48 @@ func bags() -> void:
 	ok(p.over.size() == 1 and not p.bags[5].is_empty(), "a free square takes the first one waiting")
 
 
+func gear() -> void:
+	var w := world("rat_tunnel", 6)
+	var s: GameState = w[0]
+	var a: HostAuthority = w[1]
+	var p: PlayerModel = w[2]
+	s.mobs.clear()
+	var bare := p.max_hp()
+	Bags.give(s, p, &"gravemail", 1, 14)
+	Bags.give(s, p, &"tunic", 1, 1)
+	a.submit(p.id, Intent.wear(0))
+	run(a, 0.1)
+	ok(p.worn[&"chest"].id == &"gravemail" and p.bags[0].is_empty() and p.max_hp() == bare + 9.0, "wearing the mail: +3 stamina is +9 health")
+	ok(Gear.compare(p, p.bags[1]) == "down", "a level 1 tunic is marked worse")
+	ok(is_equal_approx(Gear.item_stats(p.bags[1])[&"armor_class"], 1.2), "a level 1 drop has 40% of its stats")
+	a.submit(p.id, Intent.wear(1))
+	run(a, 0.1)
+	ok(p.worn[&"chest"].id == &"tunic" and p.bags[1].id == &"gravemail", "swapping puts the old one in the same square")
+	Bags.give(s, p, &"gravemail", 1, 3)
+	a.submit(p.id, Intent.unwear(&"chest"))
+	run(a, 0.1)
+	ok(p.worn.is_empty() and p.stats.is_empty() and p.max_hp() == bare, "taking it off takes the stats off")
+	for i in 20:
+		Bags.give(s, p, &"cap", 1, 1)
+	var waiting := p.over.size()
+	a.submit(p.id, Intent.wear(3))
+	run(a, 0.1)
+	ok(p.worn.has(&"head") and waiting > 0 and p.over.size() == waiting - 1, "wearing from full bags lets a waiting item in")
+	a.submit(p.id, Intent.unwear(&"head"))
+	run(a, 0.1)
+	ok(p.worn.has(&"head"), "full bags: it stays on")
+	p.bags[3] = {"id": &"gnawring", "n": 1, "lv": 0}
+	a.submit(p.id, Intent.wear(3))
+	run(a, 0.1)
+	p.hp = 50.0
+	var rat := s.spawn(s.spawns[0])
+	Combat.hit_mob(s, rat, 9999.0, &"direct", "test", p)
+	ok(p.hp > 50.0, "the Gnawed Ring heals on a rat kill")
+	var q := SaveSchema.unpack(GameState.new(t), warrior, SaveSchema.upgrade(JSON.parse_string(JSON.stringify({"version": 2, "characters": {"warrior": SaveSchema.pack(s, p)}}))).characters.warrior)
+	ok(q.worn == p.worn and q.stats == p.stats and q.tricks.size() == 1, "worn gear is saved")
+	ok(SaveSchema.upgrade({"version": 1, "characters": {"warrior": {"level": 3}}}).characters.warrior.worn == {}, "a save from step 2 still loads")
+
+
 func souls() -> void:
 	var w := world("rat_tunnel", 3)
 	var s: GameState = w[0]
@@ -253,5 +296,5 @@ func saving() -> void:
 		d.settings["zoom"] = 9
 		return d}
 	ok(SaveSchema.upgrade({"version": 1, "settings": {}, "characters": {}}, steps, 2).settings.zoom == 9, "an old save is upgraded step by step")
-	ok(SaveSchema.upgrade({"version": 5, "characters": {}}).is_empty(), "a save from a newer game is left alone")
+	ok(SaveSchema.upgrade({"version": 99, "characters": {}}).is_empty(), "a save from a newer game is left alone")
 	f.erase()

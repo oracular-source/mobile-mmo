@@ -20,7 +20,7 @@ func _draw() -> void:
 			_bar(m.id, m.hp / m.maxhp, Color("#c0392b"))
 	for pid: int in state.players:
 		var p: PlayerModel = state.players[pid]
-		var mx := Rules.max_hp(p.cls, p.lvl)
+		var mx := p.max_hp()
 		if not p.dead and p.hp < mx - 0.5:
 			_bar(pid, p.hp / mx, Color("#3fae4f"))
 

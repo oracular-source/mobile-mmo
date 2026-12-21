@@ -10,8 +10,8 @@ static func level_ups(s: GameState, p: PlayerModel, quiet := false) -> Array[int
 	while p.lvl < t.level_cap and p.xp >= t.need(p.lvl):
 		p.xp -= t.need(p.lvl)
 		p.lvl += 1
-		p.hp = Rules.max_hp(p.cls, p.lvl)
-		p.mp = Rules.max_mp(p.cls, p.lvl)
+		p.hp = p.max_hp()
+		p.mp = p.max_mp()
 		p.rebuild_abilities()
 		p.sync_bar()
 		gained.append(p.lvl)

@@ -59,7 +59,7 @@ func on_me() -> Array[MobModel]:
 
 
 func hp() -> float:
-	return p.hp / Rules.max_hp(p.cls, p.lvl)
+	return p.hp / p.max_hp()
 
 
 ## B.target: the current target if alive, else the first monster chasing, else the nearest.

@@ -3,7 +3,6 @@ extends Node
 ## when they fall, lets a removed body finish its death and fade. Answers "which monster is under this spot?" for the
 ## input router. Reads the state only.
 
-const WARRIOR_PICS := "res://assets/warrior/armed/warrior.json"
 const MOB_PICS := "res://assets/%s/%s.json"
 
 var state: GameState
@@ -42,7 +41,7 @@ func sync(delta: float, alpha := 1.0) -> void:
 	var seen := {}
 	for pid: int in state.players:
 		seen[pid] = true
-		_ensure(state.players[pid], WARRIOR_PICS).update_view(delta)
+		_ensure(state.players[pid], "").update_view(delta)
 	for m in state.mobs:
 		seen[m.id] = true
 		var look := String(m.def.look_id if m.def.look_id != &"" else m.type)

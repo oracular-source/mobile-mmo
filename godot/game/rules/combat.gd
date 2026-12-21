@@ -113,7 +113,7 @@ static func hurt_player(s: GameState, m: MobModel, p: PlayerModel) -> void:
 	if p.buff(&"stance") > 0.0:
 		dmg *= p.stance_x if p.stance_x > 0.0 else t.stance_take
 	dmg = tank_mods(s, p, dmg)
-	dmg *= 100.0 / (100.0 + p.cls.armor_class * 4.0)
+	dmg *= 100.0 / (100.0 + (p.cls.armor_class + p.stat(&"armor_class")) * 4.0)
 	if p.sit:
 		dmg *= 1.25
 		p.sit = false
@@ -203,8 +203,8 @@ static func _leave_soul(s: GameState, p: PlayerModel, xp: int) -> void:
 ## combat.js:418 respawnPlayer: back at the area's start with half health, safe for a moment.
 static func respawn(s: GameState, p: PlayerModel) -> void:
 	Travel.place(s, p, s.map.start)
-	p.hp = Rules.js_round(Rules.max_hp(p.cls, p.lvl) * 0.5)
-	p.mp = Rules.js_round(Rules.max_mp(p.cls, p.lvl) * 0.5)
+	p.hp = Rules.js_round(p.max_hp() * 0.5)
+	p.mp = Rules.js_round(p.max_mp() * 0.5)
 	p.dead = false
 	p.death = {}
 	p.at_exit = -1

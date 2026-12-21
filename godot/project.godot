@@ -19,6 +19,11 @@ window/stretch/mode="disabled"
 window/dpi/allow_hidpi=true
 window/handheld/orientation=1
 
+[audio]
+
+; A longer sound buffer in the browser, or the music drops out whenever a frame runs long. Hits and bites skip it.
+driver/output_latency.web=200
+
 [rendering]
 
 ; Compatibility renderer: the one that runs in phone browsers and on older phones too.

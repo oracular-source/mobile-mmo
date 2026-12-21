@@ -17,7 +17,7 @@ const TYPES={
   dead:{name:'a shambling corpse',img:'dead',reach:16,lunge:6,lv:[3,5],hp:51,hpl:21,dmg:4.4,dmgl:1.75,spd:25,aggro:48,undead:1,armor:0},
   // Old Gnawbone (rat tunnel, Nov 18): level 6 (the tunnel comes before the crypt), above every rat around him. adds: at each share of health he squeals and
   // that many rats burrow out of the nearest holes in the walls (beside him if there are none, e.g. the testing grounds).
-  gnaw:{name:'Old Gnawbone',img:'gnaw',reach:26,lunge:2,death:'flip',lv:[6,6],hp:125,hpl:31,dmg:4.6,dmgl:1.8,spd:31,aggro:56,armor:0.1,named:1,zone:'Rat tunnel',
+  gnaw:{name:'Old Gnawbone',img:'gnaw',reach:32,lunge:8,ring:26,death:'flip',lv:[6,6],hp:125,hpl:31,dmg:4.6,dmgl:1.8,spd:31,aggro:56,armor:0.1,named:1,zone:'Rat tunnel',
     // spd (owner, Nov 29): his rats run at 42, faster than you (34) and him (31), so you can't just kite him: kill them
     // (or snare, root or chill them). Song of Travel in a fight (34x1.35=46) still outruns them. Plain tunnel rats stay at 31.
     // hpX (B1, Nov 30): they come out frail, 0.4x health (48 at level 4 instead of 120): two or three spells each, so level 5-6

@@ -101,4 +101,4 @@ static func _rarity(id: StringName) -> StringName:
 
 
 static func _owned(p: PlayerModel, id: StringName) -> bool:
-	return Bags.count(p, id) > 0
+	return Bags.count(p, id) > 0 or p.worn.values().any(func(b: Dictionary) -> bool: return b.id == id)

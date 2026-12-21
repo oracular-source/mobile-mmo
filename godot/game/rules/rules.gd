@@ -35,20 +35,27 @@ static func at(a: AbilityDef, arr: PackedFloat64Array, lv: int) -> float:
 	return lv_at(arr, a.level, lv)
 
 
-## state.js maxHP (no gear yet: STA adds 3 a point once gear is in).
-static func max_hp(c: ClassDef, lv: int) -> float:
-	return js_round(c.hp[0] + c.hp[1] * lv)
+const HP_PER_STA := 3.0              # items.js STATS
+const MP_PER_WIS := 5.0
+const MELEE_PER_STR := 0.02
+const SPELL_PER_INT := 0.03
+const CRIT_PER_DEX := 0.005
 
 
-static func max_mp(c: ClassDef, lv: int) -> float:
+## state.js maxHP: the class's own plus stamina from gear.
+static func max_hp(c: ClassDef, lv: int, sta := 0.0) -> float:
+	return js_round(c.hp[0] + c.hp[1] * lv + sta * HP_PER_STA)
+
+
+static func max_mp(c: ClassDef, lv: int, wis := 0.0) -> float:
 	if not c.has_mana:
 		return 0.0
-	return js_round(c.mana[0] + c.mana[1] * lv)
+	return js_round(c.mana[0] + c.mana[1] * lv + wis * MP_PER_WIS)
 
 
-## state.js critChance: the class's own base (DEX from gear adds later).
+## state.js critChance: the class's own base plus dexterity from gear.
 static func crit_chance(p: PlayerModel) -> float:
-	return p.cls.crit_chance
+	return p.cls.crit_chance + p.stat(&"dexterity") * CRIT_PER_DEX
 
 
 ## combat.js:720 resistAt: d = monster level minus yours.

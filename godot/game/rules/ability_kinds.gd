@@ -86,7 +86,7 @@ class HealKind:
 		var crit := s.rng.next() < Rules.crit_chance(p)
 		var roll := s.rng.rr(s.tuning.roll_soft.x, s.tuning.roll_soft.y)
 		var h := Rules.js_round(Rules.ab_val(a, &"heal", p.lvl) * roll * mult * (s.tuning.crit_x if crit else 1.0))
-		p.hp = minf(Rules.max_hp(p.cls, p.lvl), p.hp + h)
+		p.hp = minf(p.max_hp(), p.hp + h)
 		s.events.emit(&"healed", {"player": p.id, "amount": h, "crit": crit, "label": a.display_name})
 
 

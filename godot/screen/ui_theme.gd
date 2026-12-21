@@ -22,6 +22,7 @@ const PICKED := Color("#d8d2c4")
 const COPPER := Color("#d9b64a")
 const WARN := Color("#f0766a")
 const FRESH := Color("#ffd27a")          # something new is waiting
+const BETTER := Color("#5fdf6f")
 const DEATH := Color("#ff6b6b")
 const SOUL := Color("#b0d8ff")
 
@@ -35,6 +36,10 @@ const HEAD := 26
 const BODY := 22
 const SMALL := 20                        # nothing smaller than this: phone text
 const PAD := 14.0
+
+## Every letter the windows write, for warm(): a phone makes each letter at each size the first time it is shown.
+const LETTERS := "ABCDEFGHIJKLM NOPQRSTUVWXYZ abcdefghijklm nopqrstuvwxyz 0123456789 +-.,:/%'()×·"
+const WARM_FRAMES := 4
 
 const SHEET := "res://assets/icons/items"
 
@@ -105,6 +110,33 @@ static func draw_panel(on: Control) -> void:
 	var r := Rect2(Vector2.ZERO, on.size)
 	on.draw_style_box(box(PANEL, IRON, EDGE), r)
 	on.draw_rect(r.grow(-EDGE - 1), IRON_INNER, false, 2.0)
+
+
+## Puts the labels that have something to say under each other and hides the rest. Returns where the next thing goes.
+static func stack(labels: Array[Label], at: Vector2, width: float, gap: float) -> float:
+	var y := at.y
+	for l in labels:
+		l.visible = l.text != ""
+		if not l.visible:
+			continue
+		var h := l.get_theme_font(&"font").get_multiline_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, width, l.get_theme_font_size(&"font_size")).y
+		l.position = Vector2(at.x, y)
+		l.size = Vector2(width, h)
+		y += h + gap
+	return y
+
+
+## Loads every exported item's record and the picture sheet, so no drop has to read a file mid-fight.
+static func warm_items() -> void:
+	_load_sheet()
+	for id: StringName in _boxes:
+		item(id)
+
+
+## A window that is only being warmed up: nearly invisible, and no touch lands on it.
+static func ghost(c: Control, on: bool) -> void:
+	c.modulate.a = 0.02 if on else 1.0
+	c.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED if on else Control.MOUSE_BEHAVIOR_INHERITED
 
 
 static func label(parent: Node, font_size: int, color: Color, wrap: bool = false) -> Label:

@@ -925,7 +925,8 @@ function lightStamp(r,amb,kind){
 // opacity with no dark under-line. Dark rooms dim it only half as much as the floor (ringCut, the lighting step), so it
 // stays faint but findable; the back arc behind the body is never cut (it would light a stripe on the legs).
 const TARGET_FOE='#ffcc33',TARGET_ALLY='#6fd3ff',RING_A=0.6,ringCut=[],ringBox=[]; // ringBox: each ring's box in world pixels, so whoever stands in front of it is left out of the cut (RING1)
-function targetRing(o,w,col){const x=Math.round(o.x),y=Math.round(o.y)+1,rx=Math.max(7,Math.min(Math.round(w*0.3)+3,14)),ry=Math.max(2,Math.round(rx*0.34)),pts=[];
+// def.ring (RING1, owner Dec 20: "bring it out further than where their feet are"): a big one's ring at its real body, nose to tail.
+function targetRing(o,w,col){const x=Math.round(o.x),y=Math.round(o.y)+1,rx=(o.def&&o.def.ring)||Math.max(7,Math.min(Math.round(w*0.3)+3,14)),ry=Math.max(2,Math.round(rx*0.34)),pts=[];
   for(let dx=-rx;dx<=rx;dx++){const dy=Math.round(ry*Math.sqrt(Math.max(0,1-(dx/rx)**2)));pts.push(dx,dy,dx,-dy)}
   for(let dy=-ry;dy<=ry;dy++){const dx=Math.round(rx*Math.sqrt(Math.max(0,1-(dy/ry)**2)));pts.push(dx,dy,-dx,dy)}
   const seen=new Set(),hw=Math.round(w/2)-1;lx.globalAlpha=RING_A;lx.fillStyle=col;
