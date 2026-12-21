@@ -3356,10 +3356,14 @@ function crypt3Px(A,types,at,d32,W,H){
   // Where the floor has given way: small spots, spread out, one or two a room (owner, Dec 20 20:08: "less for sure. Like a third
   // of what we have now ... spread it out. You can make it at the entrance too"): tile x, tile y, size.
   const PITS=[[26.2,37.6,13],[17.6,40.4,11],[12.6,38.6,8],[34.4,38.9,9],[13.6,28.8,15],[24.6,29.4,12],[31.2,24.9,13],[28.6,31.0,9],[20.0,23.0,8],
-    [4.0,26.2,11],[8.2,30.2,12],[5.2,34.0,8],[36.9,30.0,13],[40.4,25.6,10],[38.4,34.0,8],[35.2,3.6,9]].map(([a,b,r])=>[a*T,b*T,r*1.45]);
+    [4.0,26.2,11],[8.2,30.2,12],[5.2,34.0,8],[36.9,30.0,13],[40.4,25.6,10],[38.4,34.0,8],[35.2,3.6,9],
+    [29.4,10.9,11],[14.2,6.6,7],[24.9,18.9,8]].map(([a,b,r])=>[a*T,b*T,r*1.45]); // the last three are the King's rooms
+  const pit=(x,y,e)=>{let v=0;for(const [px,py,pr] of PITS){const dx=x-px,dy=(y-py)*1.45;if(dx>pr*2||dx<-pr*2||dy>pr*2||dy<-pr*2)continue;v=Math.max(v,1.25-0.75*Math.hypot(dx,dy)/pr)}
+    return v<=0?0:v+(mid(x+50,y)-0.5)*0.7+(sml(x,y)-0.5)*0.35-(e<4?0.25:0)};
   let ri=0;
   for(let y=0;y<H;y++){while(rowsY[ri+1]&&rowsY[ri+1][0]<=y)ri++;const [y0,RH,cuts]=rowsY[ri],ry=y-y0;let ci=0;
-    for(let x=0;x<W;x++){const i=y*W+x;while(cuts[ci+1]<=x)ci++;if(at[i]===ki){d32[i]=crypt3King(x,y,dE[i],mid,big,sml,pack,shade,wall,W);continue}if(at[i]!==fi)continue;
+    for(let x=0;x<W;x++){const i=y*W+x;while(cuts[ci+1]<=x)ci++;if(at[i]===ki){let c=crypt3King(x,y,dE[i],mid,big,sml,pack,shade,wall,W);const v=pit(x,y,dE[i]); // a dirt spot or two here too (owner 20:10: "a dirt patch in there somewhere ... don't make it perfect")
+        if(v>0.5)c=pit(x,y-2,dE[i])<=0.5?CRK:EARTH[Math.floor(ah(x>>1,y>>1,914)*4)];else if(v>0.45)c=shade(c,1.08);d32[i]=c;continue}if(at[i]!==fi)continue;
       const x0=cuts[ci],w=cuts[ci+1]-x0-1,sx=x-x0,id=ri*1000+ci,e=dE[i],h1=ah(id,3,907),h2=ah(id,5,908),h3=ah(id,9,909);let c;
       const wd=walk(x0+w/2,y0+RH/2),worn=wd<20+h2*12,drop=h1>0.9; // drop = a slab sunk a little
       const corner=(sx===0||sx===w-1)&&(ry===0||ry===RH-2),t=h3>0.9?DARKT:TONE[Math.floor(h2*5)],body=worn&&mid(x,y)>0.3?WORN:t;
@@ -3375,9 +3379,7 @@ function crypt3Px(A,types,at,d32,W,H){
         else if(h3<0.17&&w-sx+RH-ry<6+ah(id,x,913)*2)c=w-sx+RH-ry>5?CRK:DUST[2];
         if(drop){c=shade(c,0.72);if(ry<2)c=CRK;else if(ry===2)c=shade(c,0.85)}}
       // Hollows where the floor has given way: ragged pits of bare earth, a few slab pieces left lying in them
-      {const th=0.5,pit=(x,y)=>{let v=0;for(const [px,py,pr] of PITS){const dx=x-px,dy=(y-py)*1.45;if(dx>pr*2||dx<-pr*2||dy>pr*2||dy<-pr*2)continue;v=Math.max(v,1.25-0.75*Math.hypot(dx,dy)/pr)}
-          return v<=0?0:v+(mid(x+50,y)-0.5)*0.7+(sml(x,y)-0.5)*0.35-(e<4?0.25:0)};
-        const v=pit(x,y),up3=v>th?pit(x,y-2):0;
+      {const th=0.5,v=pit(x,y,e),up3=v>th?pit(x,y-2,e):0;
         const left=ah(id,21,920)<0.3&&ry>1&&ry<RH-2&&sx>1&&sx<w*0.62;
         if(v>th){if(left)c=ry===2?shade(t[0],0.98):shade(t[1],0.86);
           else{c=EARTH[Math.floor(ah(x>>1,y>>1,914)*4)];if(up3<=th)c=CRK;else if(ah(x,y,921)<0.035)c=pack('#423a38')}} // the pit's north rim is in shadow
@@ -3396,9 +3398,10 @@ function crypt3King(x,y,e,mid,big,sml,pack,shade,wall,W){
     const t=[['#4a4855','#403e4b'],['#474552','#3d3b48'],['#4c4a58','#42404e'],['#464553','#3c3b49']][Math.floor(h*4)].map(pack);
     if(ry===RH-1||sx===cw-1)c=pack('#25242e');
     else{c=ry===0?t[0]:sx===0?shade(t[1],1.06):ry===RH-2||sx===cw-2?shade(t[1],0.9):t[1];
-      if(sml(x,y*1.5)>0.75)c=shade(c,0.95);
-      if(k<0.035){const z=Math.round(9+(ry-8)*0.8+(ah(id,ry>>1,932)-0.5)*3);if(sx===z)c=pack('#211f2a');else if(sx===z+1)c=shade(t[0],1.05)}
-      else if(k<0.06&&cw-sx+RH-ry<7)c=cw-sx+RH-ry>6?pack('#211f2a'):pack('#3f3a42')}}
+      if(sml(x,y*1.5)>0.75)c=shade(c,0.95);if(k>0.93)c=shade(c,ry<2?0.7:0.86); // worn hollows; one slab in fourteen sunk a little
+      if(k<0.11){const z=Math.round(9+(ry-8)*0.8+(ah(id,ry>>1,932)-0.5)*3);if(sx===z)c=pack('#211f2a');else if(sx===z+1)c=shade(t[0],1.05)}
+      else if(k<0.19&&cw-sx+RH-ry<7+ah(id,x>>1,933)*3)c=cw-sx+RH-ry>6?pack('#211f2a'):pack('#3f3a42')}}
+  if(e<8*mid(x+7,y+3)-3.4)c=pack('#3f3a42');
   let up=0;while(up<7&&y-up-1>=0&&!wall[(y-up-1)*W+x])up++;return up<7?shade(c,up<3?0.62:up<5?0.78:0.9):c}
 // The wall over that floor: the same ten rows, but dressed blocks of uneven length instead of ruled bricks, each its own tone,
 // a worn lip with nicks, damp at the foot.

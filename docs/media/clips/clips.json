@@ -27544,5 +27544,14 @@
   "file": "v0.911-cryptexit-iron.png",
   "title": "IN GAME: Crypt exit with the iron gate",
   "note": "Cold grey iron now, to match the stone. The pine that hid the path has moved."
+ },
+ {
+  "version": "v0.913",
+  "date": "2026-12-20",
+  "lane": "art2",
+  "tag": "live",
+  "file": "v0.913-kings-floor.png",
+  "title": "IN GAME: Skeleton King's floor, a little beat up",
+  "note": "Some cracks and chips, the odd sunk stone, two small dirt spots in the throne room and one before it. The rest of the crypt has about a third of the bare earth it had, spread out."
  }
 ]
