@@ -4,7 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 20',items:[
-    'The stable in town got a love pass: a wood shingle roof with a hay loft over a stone ground floor, and the horses now face you, two of them poking their heads out over their stall doors, nodding now and then.',
+    'The stable in town got a love pass: a wood shingle roof with a hay loft over a stone ground floor, and the horses now look straight at you with their heads out over their stall doors, nodding now and then.',
     'Crossroads: far fewer trees, spread out so each one stands on its own; rats now roam the woods off the roads.',
     'The first horse is a little slower (1.4 times walking speed, was 1.6), so later mounts have room to feel faster.',
     'Ironshell\'s Bracers are now a pink, like the other named monsters\' drops.',
