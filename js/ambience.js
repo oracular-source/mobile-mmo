@@ -17,7 +17,7 @@
 // slider (Settings → Sound → Ambience).
 let ambNow=null,ambBusN=null,ambClock=0,ambVoices=[];
 function ambT(){return typeof T!=='undefined'?T:16} // tile size (the soundboard page has no game loaded)
-function ambVolume(){const s=typeof settings!=='undefined'?settings:null;return (s&&typeof s.ambVol==='number'?s.ambVol:70)/100}
+function ambVolume(){return mixVol('ambVol')} // the mix table (SNDMIX1)
 function ambBus(){if(!actx)return null;if(!ambBusN){ambBusN=actx.createGain();ambBusN.connect(amaster)}return ambBusN}
 // Drift a parameter to random values between lo and hi, one step every `step` s (±40%), from t0 to t1, smoothly.
 function ambDrift(p,lo,hi,step,t0,t1,from){let t=t0,v=from!=null?from:lo+(hi-lo)*Math.random();p.setValueAtTime(v,t0);

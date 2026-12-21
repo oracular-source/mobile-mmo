@@ -131,7 +131,9 @@ const pSpeed=()=>PSPEED*(riding()?MOUNT_X:1)*(player.mireT>0?MIRE_SLOW:1)*(playe
 
 /* ---------- Saved progress, settings and loadout ---------- */
 // Storage itself (store.get / store.set, save version, upgrades) lives in js/save.js.
-const settings=Object.assign({scheme:'grid',left:false,gridSize:'S',padSize:'M',flick:'normal',nextTgt:'pick',autoCast:true,autoRoot:true,mezPick:'target',move:'joy',showJoy:false,zoom:999,minimap:true,pins:'S',mobNames:true,fps:true,fxRows:1,pickUp:'all',autoMount:true,sound:true,allVol:70,sfxVol:70,mobVol:70,othVol:70,ambVol:70,talkVol:70,musVol:70,teamJump:true},store.get('ashfen-settings',{}));
+const settings=Object.assign({scheme:'grid',left:false,gridSize:'S',padSize:'M',flick:'normal',nextTgt:'pick',autoCast:true,autoRoot:true,mezPick:'target',move:'joy',showJoy:false,zoom:999,minimap:true,pins:'S',mobNames:true,fps:true,fxRows:1,pickUp:'all',autoMount:true,sound:true,allVol:70,sfxVol:70,mobVol:70,othVol:70,ambVol:80,talkVol:70,musVol:80,teamJump:true},store.get('ashfen-settings',{}));
+// SNDMIX1 (Dec 20): the sliders now start on the owner's mix; everyone's volume sliders move to the new defaults once.
+if(!settings.mix2){settings.mix2=true;for(const k in SOUND_MIX)settings[k]=SOUND_MIX[k].def;store.set('ashfen-settings',settings)}
 // v0.28: everyone moves to the EverQuest-style grid once (owner pick); Settings can switch back.
 if(!settings.grid28){settings.grid28=true;settings.scheme='grid';store.set('ashfen-settings',settings)}
 // v0.29.1: Classic buttons are gone; anyone still on them moves to the grid.

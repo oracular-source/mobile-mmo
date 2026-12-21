@@ -3,7 +3,7 @@
 // (js/data/music.js), so the phone does no extra work. Never touches game rules or rng().
 let musKey=null; // the piece for where you are
 const musP={};
-function musVolume(){const s=typeof settings!=='undefined'?settings:null;if(s&&s.music===false)return 0;return MUSIC_LEVEL*(s&&typeof s.musVol==='number'?s.musVol:70)/100}
+function musVolume(){const s=typeof settings!=='undefined'?settings:null;if(s&&s.music===false)return 0;return MUSIC_LEVEL*mixVol('musVol')} // his mix at the default slider (SNDMIX1)
 // One player per piece, made the first time it's needed. It joins after the sound effects' compressor, so hits don't squash the
 // music, and before the Master volume. (Opened straight from disk, browsers mute that route, so there it plays on its own.)
 function musGet(key){if(musP[key])return musP[key];const M=MUSIC_PIECES[key],el=new Audio(M.file);el.preload='auto';if(M.loop)el.loop=true; // boss loops go round with no gap

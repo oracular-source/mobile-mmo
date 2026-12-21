@@ -21,5 +21,11 @@ const MUSIC={town1:'town',crossroads:'crossroads',rat_tunnel:'tunnel',graveyard:
 // the area song comes back. Brother Iris (malrec) has two parts: part 1, then part 2 once his second arms come out at half health,
 // kept through the flood finale until it's won or lost (MUS14).
 const BOSS_MUSIC={boss1:'king',malrec:'iris'};
+// The sound mix (SNDMIX1, owner Dec 20 14:51-14:52): he set his sliders to how the game should sound (master 70, music 100, your
+// sounds 15, monsters 45, ambience 100, town voices 70) and wants new players to start on exactly that, with room both ways:
+// "maybe it starts at 80 instead of 70". So each slider's default (def) now gives his level (mix): loudness = mix * slider / def.
+// Other players start level with monsters until he tries it with friends.
+const SOUND_MIX={allVol:{def:70,mix:1},musVol:{def:80,mix:1},sfxVol:{def:70,mix:0.15},mobVol:{def:70,mix:0.45},othVol:{def:70,mix:0.45},ambVol:{def:80,mix:1},talkVol:{def:70,mix:0.7}};
+function mixVol(k){const M=SOUND_MIX[k],s=typeof settings!=='undefined'?settings:null;return M.mix*(s&&typeof s[k]==='number'?s[k]:M.def)/M.def}
 const MUSIC_LEVEL=0.075; // owner, Dec 18 22:17-22:20: "too loud overall", "bring it down quite a bit", hard to hear spells; 6 dB down from 0.15 (about 13 dB under a sword hit at the slider's 70)
 const MUSIC_BACK=120;     // come back within this many seconds and the piece picks up where it left off
