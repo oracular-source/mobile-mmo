@@ -21,6 +21,11 @@ var wet_w: int = 0
 var water_tile := PackedByteArray()  # w * h, 1 = a water tile (walk code 2): never on a monster's path grid
 var wall_tile := PackedByteArray()   # w * h, 1 = blocks sight (tile tag "wall", path.js sightClear)
 var slow_tile := PackedByteArray()   # w * h, 1 = wading ground (fx.js moveToward)
+var display_name: String = ""
+var enter_text: String = ""          # what the log says when you walk in
+var holes: Array[Vector2] = []       # rat holes in the walls: the open floor just below each
+var exits: Array = []                # the ways out (area.json exits: to, at, trigger_tiles or pit_px, arrive_px)
+var exit_tiles: Dictionary = {}      # Vector2i tile -> index in exits
 var spawns: Array = []               # the area's spawn lines (area.json), read by GameState.load_spawns
 var version: int = 0                 # bumps when collision changes, so path grids rebuild
 
@@ -58,6 +63,15 @@ static func from_area(area: RefCounted, zone_id: String) -> GameMap:
 			var tags: Array = lg.get("tags", [])
 			m.wall_tile[ty * m.w + tx] = 1 if tags.has("wall") else 0
 	m.spawns = area.spawns
+	m.display_name = area.name
+	var enter: Variant = area.info.get("enter")
+	m.enter_text = enter if enter is String else ""
+	for h: Dictionary in area.rat_holes:
+		m.holes.append(Vector2(h.x, h.y))
+	m.exits = area.exits
+	for i in m.exits.size():
+		for t: Array in m.exits[i].get("trigger_tiles", []):
+			m.exit_tiles[Vector2i(int(t[0]), int(t[1]))] = i
 	return m
 
 

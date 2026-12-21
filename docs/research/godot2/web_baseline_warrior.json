@@ -1,8 +1,8 @@
 {
  "header": {
   "what": "Web game reference numbers for the Godot port check (GODOT2: per-class sim numbers within ~5%). Warrior, solo.",
-  "game_version": "v0.874",
-  "commit": "832f48a",
+  "game_version": "v0.895",
+  "commit": "67e60c9",
   "tool": "python3 tools/godot_web_baseline.py --seeds 20 --pace-seeds 5 --pace-secs 300",
   "bot": "js/sim.js BOTS.warrior via simFight, decision order in docs/research/godot2/web_baseline_warrior.md. B.counter() (boss telegraphs) runs first each tick, then BOTS.warrior.think. No separate auto-attack: settings.autoCast is off during sims and the bot taps Strike itself whenever the global cooldown is free (\"swings\" = Strike casts).",
   "kit": "simBegin: inv.equip = STARTER.warrior (the starter kit) only; no other gear, no forks, no gap (simGap 0), dev.god off.",
@@ -37,6 +37,7 @@
    ],
    "starter": {},
    "warrior": {
+    "tierX": 0.88,
     "pass": {
      "main": "strike",
      "kind": "open",
@@ -300,7 +301,7 @@
      1,
      1
     ],
-    456,
+    472,
     538,
     0
    ],
@@ -310,8 +311,8 @@
      1,
      1
     ],
-    312,
-    506,
+    328,
+    538,
     0
    ],
    [
@@ -321,7 +322,7 @@
      2
     ],
     216,
-    506,
+    602,
     0
    ],
    [
@@ -367,11 +368,21 @@
    [
     "rat",
     [
+     1,
+     2
+    ],
+    584,
+    506,
+    0
+   ],
+   [
+    "rat",
+    [
      2,
      2
     ],
-    504,
-    442,
+    536,
+    490,
     0
    ],
    [
@@ -380,8 +391,8 @@
      2,
      3
     ],
-    552,
-    394,
+    600,
+    458,
     0
    ],
    [
@@ -411,7 +422,27 @@
      3
     ],
     696,
-    314,
+    186,
+    0
+   ],
+   [
+    "rat",
+    [
+     2,
+     3
+    ],
+    680,
+    506,
+    0
+   ],
+   [
+    "rat",
+    [
+     2,
+     3
+    ],
+    232,
+    346,
     0
    ],
    [
@@ -441,7 +472,7 @@
      4
     ],
     104,
-    474,
+    394,
     0
    ],
    [
@@ -470,8 +501,8 @@
      3,
      4
     ],
-    56,
-    538,
+    88,
+    330,
     0
    ],
    [
@@ -541,16 +572,16 @@
    "deaths": 0,
    "timeouts": 0,
    "ttk_s_wins": {
-    "mean": 8.73,
-    "sd": 1.29,
-    "min": 6.33,
-    "max": 10.83
+    "mean": 10.01,
+    "sd": 1.3,
+    "min": 7.83,
+    "max": 12.33
    },
    "dmg_taken": {
-    "mean": 4.45,
-    "sd": 1.24,
-    "min": 2,
-    "max": 6
+    "mean": 5.6,
+    "sd": 0.92,
+    "min": 4,
+    "max": 7
    },
    "xp": {
     "mean": 8,
@@ -559,16 +590,16 @@
     "max": 8
    },
    "swings": {
-    "mean": 5.6,
+    "mean": 6.45,
     "sd": 0.86,
-    "min": 4,
-    "max": 7
+    "min": 5,
+    "max": 8
    },
    "mob_hits_landed": {
-    "mean": 2.45,
-    "sd": 0.67,
-    "min": 1,
-    "max": 4
+    "mean": 3.1,
+    "sd": 0.62,
+    "min": 2,
+    "max": 5
    },
    "dealt": {
     "mean": 64,
@@ -584,7 +615,7 @@
    },
    "abilities_mean_per_fight": {
     "bash": 1.0,
-    "strike": 5.6
+    "strike": 6.45
    }
   },
   {
@@ -600,15 +631,15 @@
    "deaths": 0,
    "timeouts": 0,
    "ttk_s_wins": {
-    "mean": 13.55,
-    "sd": 2.11,
-    "min": 10.83,
-    "max": 18.37
+    "mean": 15.13,
+    "sd": 2.4,
+    "min": 12.33,
+    "max": 19.87
    },
    "dmg_taken": {
-    "mean": 13.9,
-    "sd": 3.0,
-    "min": 10,
+    "mean": 15.35,
+    "sd": 2.97,
+    "min": 11,
     "max": 23
    },
    "xp": {
@@ -618,16 +649,16 @@
     "max": 11
    },
    "swings": {
-    "mean": 8.7,
-    "sd": 1.42,
-    "min": 7,
-    "max": 12
+    "mean": 9.7,
+    "sd": 1.71,
+    "min": 8,
+    "max": 13
    },
    "mob_hits_landed": {
-    "mean": 4.85,
-    "sd": 0.91,
+    "mean": 5.4,
+    "sd": 1.02,
     "min": 4,
-    "max": 7
+    "max": 8
    },
    "dealt": {
     "mean": 82,
@@ -636,14 +667,14 @@
     "max": 82
    },
    "rest_s_wins": {
-    "mean": 0.07,
-    "sd": 0.19,
+    "mean": 0.14,
+    "sd": 0.23,
     "min": 0,
     "max": 0.87
    },
    "abilities_mean_per_fight": {
-    "bash": 1.55,
-    "strike": 8.7
+    "bash": 1.8,
+    "strike": 9.7
    }
   },
   {
@@ -659,16 +690,16 @@
    "deaths": 0,
    "timeouts": 0,
    "ttk_s_wins": {
-    "mean": 22.58,
-    "sd": 3.17,
-    "min": 16.8,
-    "max": 28.83
+    "mean": 25.44,
+    "sd": 2.77,
+    "min": 21.3,
+    "max": 31.83
    },
    "dmg_taken": {
-    "mean": 32.8,
-    "sd": 4.88,
-    "min": 22,
-    "max": 41
+    "mean": 37.85,
+    "sd": 4.19,
+    "min": 28,
+    "max": 47
    },
    "xp": {
     "mean": 17,
@@ -677,16 +708,16 @@
     "max": 17
    },
    "swings": {
-    "mean": 14.8,
-    "sd": 2.06,
-    "min": 11,
-    "max": 19
+    "mean": 16.65,
+    "sd": 1.85,
+    "min": 14,
+    "max": 21
    },
    "mob_hits_landed": {
-    "mean": 8.8,
-    "sd": 1.33,
-    "min": 6,
-    "max": 11
+    "mean": 10.1,
+    "sd": 1.09,
+    "min": 8,
+    "max": 12
    },
    "dealt": {
     "mean": 75,
@@ -695,14 +726,14 @@
     "max": 75
    },
    "rest_s_wins": {
-    "mean": 1.93,
-    "sd": 0.54,
-    "min": 0.73,
-    "max": 2.83
+    "mean": 2.49,
+    "sd": 0.46,
+    "min": 1.4,
+    "max": 3.5
    },
    "abilities_mean_per_fight": {
-    "bash": 2.25,
-    "strike": 14.8
+    "bash": 2.55,
+    "strike": 16.65
    }
   },
   {
@@ -714,54 +745,54 @@
     1019
    ],
    "runs": 20,
-   "wins": 20,
-   "deaths": 0,
+   "wins": 18,
+   "deaths": 2,
    "timeouts": 0,
    "ttk_s_wins": {
-    "mean": 31.34,
-    "sd": 3.23,
-    "min": 27.37,
-    "max": 37.9
+    "mean": 34.96,
+    "sd": 2.86,
+    "min": 30.37,
+    "max": 39.4
    },
    "dmg_taken": {
-    "mean": 66.5,
-    "sd": 6.13,
-    "min": 57,
-    "max": 75
+    "mean": 72.4,
+    "sd": 3.77,
+    "min": 64,
+    "max": 76
    },
    "xp": {
-    "mean": 22,
-    "sd": 0.0,
-    "min": 22,
+    "mean": 19.8,
+    "sd": 6.6,
+    "min": 0,
     "max": 22
    },
    "swings": {
-    "mean": 20.6,
-    "sd": 2.06,
-    "min": 18,
-    "max": 25
+    "mean": 23.15,
+    "sd": 1.82,
+    "min": 20,
+    "max": 26
    },
    "mob_hits_landed": {
-    "mean": 13.15,
-    "sd": 1.49,
-    "min": 11,
+    "mean": 15,
+    "sd": 1.41,
+    "min": 12,
     "max": 17
    },
    "dealt": {
-    "mean": 92,
-    "sd": 0.0,
-    "min": 92,
+    "mean": 91.35,
+    "sd": 1.96,
+    "min": 85,
     "max": 92
    },
    "rest_s_wins": {
-    "mean": 5.63,
-    "sd": 0.67,
-    "min": 4.6,
+    "mean": 6.24,
+    "sd": 0.41,
+    "min": 5.37,
     "max": 6.57
    },
    "abilities_mean_per_fight": {
-    "bash": 3.1,
-    "strike": 20.6
+    "bash": 3.3,
+    "strike": 23.15
    }
   },
   {
@@ -777,15 +808,15 @@
    "deaths": 0,
    "timeouts": 0,
    "ttk_s_wins": {
-    "mean": 6.75,
-    "sd": 0.96,
-    "min": 4.8,
+    "mean": 7.87,
+    "sd": 1.11,
+    "min": 6.3,
     "max": 9.3
    },
    "dmg_taken": {
-    "mean": 2.35,
-    "sd": 1.01,
-    "min": 0,
+    "mean": 3.2,
+    "sd": 0.81,
+    "min": 2,
     "max": 4
    },
    "xp": {
@@ -795,15 +826,15 @@
     "max": 7
    },
    "swings": {
-    "mean": 4.3,
-    "sd": 0.64,
-    "min": 3,
+    "mean": 5.05,
+    "sd": 0.74,
+    "min": 4,
     "max": 6
    },
    "mob_hits_landed": {
-    "mean": 1.25,
-    "sd": 0.54,
-    "min": 0,
+    "mean": 1.75,
+    "sd": 0.43,
+    "min": 1,
     "max": 2
    },
    "dealt": {
@@ -820,7 +851,7 @@
    },
    "abilities_mean_per_fight": {
     "bash": 1.0,
-    "strike": 4.3
+    "strike": 5.05
    }
   },
   {
@@ -836,16 +867,16 @@
    "deaths": 0,
    "timeouts": 0,
    "ttk_s_wins": {
-    "mean": 8.73,
-    "sd": 1.29,
-    "min": 6.33,
-    "max": 10.83
+    "mean": 10.01,
+    "sd": 1.3,
+    "min": 7.83,
+    "max": 12.33
    },
    "dmg_taken": {
-    "mean": 6,
-    "sd": 2.0,
-    "min": 2,
-    "max": 9
+    "mean": 7.6,
+    "sd": 1.62,
+    "min": 5,
+    "max": 11
    },
    "xp": {
     "mean": 9,
@@ -854,16 +885,16 @@
     "max": 9
    },
    "swings": {
-    "mean": 5.6,
+    "mean": 6.45,
     "sd": 0.86,
-    "min": 4,
-    "max": 7
+    "min": 5,
+    "max": 8
    },
    "mob_hits_landed": {
-    "mean": 2.45,
-    "sd": 0.67,
-    "min": 1,
-    "max": 4
+    "mean": 3.1,
+    "sd": 0.62,
+    "min": 2,
+    "max": 5
    },
    "dealt": {
     "mean": 82,
@@ -879,7 +910,7 @@
    },
    "abilities_mean_per_fight": {
     "bash": 1.0,
-    "strike": 5.6
+    "strike": 6.45
    }
   },
   {
@@ -895,16 +926,16 @@
    "deaths": 0,
    "timeouts": 0,
    "ttk_s_wins": {
-    "mean": 15.0,
-    "sd": 1.31,
-    "min": 13.2,
-    "max": 16.7
+    "mean": 17.3,
+    "sd": 1.37,
+    "min": 15.2,
+    "max": 19.7
    },
    "dmg_taken": {
-    "mean": 16.2,
-    "sd": 1.08,
+    "mean": 18.05,
+    "sd": 2.78,
     "min": 15,
-    "max": 19
+    "max": 24
    },
    "xp": {
     "mean": 14,
@@ -913,16 +944,16 @@
     "max": 14
    },
    "swings": {
-    "mean": 9.8,
-    "sd": 0.98,
-    "min": 8,
-    "max": 11
+    "mean": 11.4,
+    "sd": 0.92,
+    "min": 10,
+    "max": 13
    },
    "mob_hits_landed": {
-    "mean": 5.1,
-    "sd": 0.3,
+    "mean": 5.65,
+    "sd": 0.91,
     "min": 5,
-    "max": 6
+    "max": 8
    },
    "dealt": {
     "mean": 75,
@@ -931,14 +962,14 @@
     "max": 75
    },
    "rest_s_wins": {
-    "mean": 0.0,
-    "sd": 0.01,
+    "mean": 0.09,
+    "sd": 0.16,
     "min": 0,
-    "max": 0.07
+    "max": 0.5
    },
    "abilities_mean_per_fight": {
     "bash": 2.0,
-    "strike": 9.8
+    "strike": 11.4
    }
   },
   {
@@ -954,16 +985,16 @@
    "deaths": 0,
    "timeouts": 0,
    "ttk_s_wins": {
-    "mean": 21.72,
-    "sd": 3.19,
-    "min": 16.77,
-    "max": 27.27
+    "mean": 24.57,
+    "sd": 3.2,
+    "min": 18.27,
+    "max": 30.27
    },
    "dmg_taken": {
-    "mean": 37.95,
-    "sd": 7.57,
-    "min": 24,
-    "max": 52
+    "mean": 43.8,
+    "sd": 7.27,
+    "min": 26,
+    "max": 58
    },
    "xp": {
     "mean": 19,
@@ -972,16 +1003,16 @@
     "max": 19
    },
    "swings": {
-    "mean": 14.3,
-    "sd": 2.12,
-    "min": 11,
-    "max": 18
+    "mean": 16.2,
+    "sd": 2.14,
+    "min": 12,
+    "max": 20
    },
    "mob_hits_landed": {
-    "mean": 8.25,
-    "sd": 1.58,
+    "mean": 9.5,
+    "sd": 1.47,
     "min": 6,
-    "max": 11
+    "max": 12
    },
    "dealt": {
     "mean": 92,
@@ -990,14 +1021,14 @@
     "max": 92
    },
    "rest_s_wins": {
-    "mean": 1.77,
-    "sd": 0.69,
-    "min": 0.5,
-    "max": 3.03
+    "mean": 2.3,
+    "sd": 0.66,
+    "min": 0.7,
+    "max": 3.6
    },
    "abilities_mean_per_fight": {
-    "bash": 2.2,
-    "strike": 14.3
+    "bash": 2.35,
+    "strike": 16.2
    }
   },
   {
@@ -1013,14 +1044,14 @@
    "deaths": 0,
    "timeouts": 0,
    "ttk_s_wins": {
-    "mean": 6.0,
-    "sd": 0.9,
+    "mean": 6.45,
+    "sd": 0.65,
     "min": 4.8,
     "max": 7.8
    },
    "dmg_taken": {
-    "mean": 1.45,
-    "sd": 1.12,
+    "mean": 1.85,
+    "sd": 0.85,
     "min": 0,
     "max": 4
    },
@@ -1031,14 +1062,14 @@
     "max": 5
    },
    "swings": {
-    "mean": 2.8,
-    "sd": 0.6,
+    "mean": 3.1,
+    "sd": 0.44,
     "min": 2,
     "max": 4
    },
    "mob_hits_landed": {
-    "mean": 0.8,
-    "sd": 0.6,
+    "mean": 1.1,
+    "sd": 0.44,
     "min": 0,
     "max": 2
    },
@@ -1057,7 +1088,7 @@
    "abilities_mean_per_fight": {
     "bash": 1.0,
     "cleave": 1.0,
-    "strike": 2.8
+    "strike": 3.1
    }
   },
   {
@@ -1073,15 +1104,15 @@
    "deaths": 0,
    "timeouts": 0,
    "ttk_s_wins": {
-    "mean": 7.57,
-    "sd": 1.19,
-    "min": 6.3,
+    "mean": 8.25,
+    "sd": 0.84,
+    "min": 7.8,
     "max": 10.8
    },
    "dmg_taken": {
-    "mean": 4.25,
-    "sd": 1.73,
-    "min": 2,
+    "mean": 5.15,
+    "sd": 1.15,
+    "min": 4,
     "max": 9
    },
    "xp": {
@@ -1091,15 +1122,15 @@
     "max": 7
    },
    "swings": {
-    "mean": 3.85,
-    "sd": 0.79,
-    "min": 3,
+    "mean": 4.3,
+    "sd": 0.56,
+    "min": 4,
     "max": 6
    },
    "mob_hits_landed": {
-    "mean": 1.7,
-    "sd": 0.56,
-    "min": 1,
+    "mean": 2.05,
+    "sd": 0.22,
+    "min": 2,
     "max": 3
    },
    "dealt": {
@@ -1117,7 +1148,7 @@
    "abilities_mean_per_fight": {
     "bash": 1.0,
     "cleave": 1.0,
-    "strike": 3.85
+    "strike": 4.3
    }
   },
   {
@@ -1133,16 +1164,16 @@
    "deaths": 0,
    "timeouts": 0,
    "ttk_s_wins": {
-    "mean": 12.57,
-    "sd": 1.04,
-    "min": 10.67,
-    "max": 15.17
+    "mean": 14.17,
+    "sd": 1.09,
+    "min": 12.17,
+    "max": 16.67
    },
    "dmg_taken": {
-    "mean": 12,
-    "sd": 1.58,
+    "mean": 12.5,
+    "sd": 1.96,
     "min": 10,
-    "max": 16
+    "max": 18
    },
    "xp": {
     "mean": 11,
@@ -1151,15 +1182,15 @@
     "max": 11
    },
    "swings": {
-    "mean": 7,
-    "sd": 0.45,
-    "min": 6,
-    "max": 8
+    "mean": 7.5,
+    "sd": 0.67,
+    "min": 7,
+    "max": 9
    },
    "mob_hits_landed": {
-    "mean": 3.95,
-    "sd": 0.38,
-    "min": 3,
+    "mean": 4.1,
+    "sd": 0.3,
+    "min": 4,
     "max": 5
    },
    "dealt": {
@@ -1175,9 +1206,9 @@
     "max": 0
    },
    "abilities_mean_per_fight": {
-    "bash": 1.35,
-    "cleave": 1.25,
-    "strike": 7.0
+    "bash": 1.95,
+    "cleave": 1.8,
+    "strike": 7.5
    }
   },
   {
@@ -1193,16 +1224,16 @@
    "deaths": 0,
    "timeouts": 0,
    "ttk_s_wins": {
-    "mean": 15.45,
-    "sd": 1.22,
-    "min": 12.7,
-    "max": 16.7
+    "mean": 17.75,
+    "sd": 1.26,
+    "min": 15.2,
+    "max": 19.7
    },
    "dmg_taken": {
-    "mean": 19.35,
-    "sd": 2.69,
-    "min": 14,
-    "max": 25
+    "mean": 23.45,
+    "sd": 3.71,
+    "min": 17,
+    "max": 30
    },
    "xp": {
     "mean": 15,
@@ -1211,16 +1242,16 @@
     "max": 15
    },
    "swings": {
-    "mean": 8.3,
-    "sd": 0.84,
-    "min": 7,
-    "max": 10
+    "mean": 9.8,
+    "sd": 0.93,
+    "min": 8,
+    "max": 11
    },
    "mob_hits_landed": {
-    "mean": 4.9,
-    "sd": 0.54,
-    "min": 4,
-    "max": 6
+    "mean": 5.9,
+    "sd": 0.77,
+    "min": 5,
+    "max": 7
    },
    "dealt": {
     "mean": 92,
@@ -1229,19 +1260,259 @@
     "max": 92
    },
    "rest_s_wins": {
-    "mean": 0.02,
-    "sd": 0.06,
+    "mean": 0.21,
+    "sd": 0.22,
     "min": 0,
-    "max": 0.27
+    "max": 0.67
    },
    "abilities_mean_per_fight": {
     "bash": 2.0,
-    "cleave": 1.85,
-    "strike": 8.3
+    "cleave": 1.9,
+    "strike": 9.8
    }
   },
   {
    "warrior": 4,
+   "mob": "rat",
+   "mobLv": 1,
+   "seeds": [
+    1000,
+    1019
+   ],
+   "runs": 20,
+   "wins": 20,
+   "deaths": 0,
+   "timeouts": 0,
+   "ttk_s_wins": {
+    "mean": 5.48,
+    "sd": 0.87,
+    "min": 4.87,
+    "max": 7.87
+   },
+   "dmg_taken": {
+    "mean": 0.7,
+    "sd": 0.95,
+    "min": 0,
+    "max": 2
+   },
+   "xp": {
+    "mean": 3,
+    "sd": 0.0,
+    "min": 3,
+    "max": 3
+   },
+   "swings": {
+    "mean": 2.4,
+    "sd": 0.58,
+    "min": 2,
+    "max": 4
+   },
+   "mob_hits_landed": {
+    "mean": 0.35,
+    "sd": 0.48,
+    "min": 0,
+    "max": 1
+   },
+   "dealt": {
+    "mean": 64,
+    "sd": 0.0,
+    "min": 64,
+    "max": 64
+   },
+   "rest_s_wins": {
+    "mean": 0,
+    "sd": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   "abilities_mean_per_fight": {
+    "bash": 1.0,
+    "cleave": 1.0,
+    "strike": 2.4
+   }
+  },
+  {
+   "warrior": 4,
+   "mob": "rat",
+   "mobLv": 2,
+   "seeds": [
+    1000,
+    1019
+   ],
+   "runs": 20,
+   "wins": 20,
+   "deaths": 0,
+   "timeouts": 0,
+   "ttk_s_wins": {
+    "mean": 6.97,
+    "sd": 0.88,
+    "min": 6.3,
+    "max": 9.3
+   },
+   "dmg_taken": {
+    "mean": 2.35,
+    "sd": 0.57,
+    "min": 2,
+    "max": 4
+   },
+   "xp": {
+    "mean": 6,
+    "sd": 0.0,
+    "min": 6,
+    "max": 6
+   },
+   "swings": {
+    "mean": 3.45,
+    "sd": 0.59,
+    "min": 3,
+    "max": 5
+   },
+   "mob_hits_landed": {
+    "mean": 1.05,
+    "sd": 0.22,
+    "min": 1,
+    "max": 2
+   },
+   "dealt": {
+    "mean": 82,
+    "sd": 0.0,
+    "min": 82,
+    "max": 82
+   },
+   "rest_s_wins": {
+    "mean": 0,
+    "sd": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   "abilities_mean_per_fight": {
+    "bash": 1.0,
+    "cleave": 1.0,
+    "strike": 3.45
+   }
+  },
+  {
+   "warrior": 4,
+   "mob": "beetle",
+   "mobLv": 2,
+   "seeds": [
+    1000,
+    1019
+   ],
+   "runs": 20,
+   "wins": 20,
+   "deaths": 0,
+   "timeouts": 0,
+   "ttk_s_wins": {
+    "mean": 12.03,
+    "sd": 0.72,
+    "min": 10.73,
+    "max": 13.77
+   },
+   "dmg_taken": {
+    "mean": 10.7,
+    "sd": 1.55,
+    "min": 7,
+    "max": 13
+   },
+   "xp": {
+    "mean": 9,
+    "sd": 0.0,
+    "min": 9,
+    "max": 9
+   },
+   "swings": {
+    "mean": 6.1,
+    "sd": 0.3,
+    "min": 6,
+    "max": 7
+   },
+   "mob_hits_landed": {
+    "mean": 3.8,
+    "sd": 0.4,
+    "min": 3,
+    "max": 4
+   },
+   "dealt": {
+    "mean": 75,
+    "sd": 0.0,
+    "min": 75,
+    "max": 75
+   },
+   "rest_s_wins": {
+    "mean": 0,
+    "sd": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   "abilities_mean_per_fight": {
+    "bash": 1.8,
+    "cleave": 1.45,
+    "strike": 6.1
+   }
+  },
+  {
+   "warrior": 4,
+   "mob": "beetle",
+   "mobLv": 3,
+   "seeds": [
+    1000,
+    1019
+   ],
+   "runs": 20,
+   "wins": 20,
+   "deaths": 0,
+   "timeouts": 0,
+   "ttk_s_wins": {
+    "mean": 14.6,
+    "sd": 1.2,
+    "min": 12.2,
+    "max": 16.7
+   },
+   "dmg_taken": {
+    "mean": 15.8,
+    "sd": 2.23,
+    "min": 13,
+    "max": 21
+   },
+   "xp": {
+    "mean": 12,
+    "sd": 0.0,
+    "min": 12,
+    "max": 12
+   },
+   "swings": {
+    "mean": 7.65,
+    "sd": 0.85,
+    "min": 6,
+    "max": 9
+   },
+   "mob_hits_landed": {
+    "mean": 4.15,
+    "sd": 0.36,
+    "min": 4,
+    "max": 5
+   },
+   "dealt": {
+    "mean": 92,
+    "sd": 0.0,
+    "min": 92,
+    "max": 92
+   },
+   "rest_s_wins": {
+    "mean": 0,
+    "sd": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   "abilities_mean_per_fight": {
+    "bash": 2.0,
+    "cleave": 1.95,
+    "strike": 7.65
+   }
+  },
+  {
+   "warrior": 5,
    "mob": "rat",
    "mobLv": 1,
    "seeds": [
@@ -1259,16 +1530,16 @@
     "max": 6.37
    },
    "dmg_taken": {
-    "mean": 0.1,
-    "sd": 0.44,
+    "mean": 0,
+    "sd": 0.0,
     "min": 0,
-    "max": 2
+    "max": 0
    },
    "xp": {
-    "mean": 3,
+    "mean": 2,
     "sd": 0.0,
-    "min": 3,
-    "max": 3
+    "min": 2,
+    "max": 2
    },
    "swings": {
     "mean": 2.05,
@@ -1277,10 +1548,10 @@
     "max": 3
    },
    "mob_hits_landed": {
-    "mean": 0.05,
-    "sd": 0.22,
+    "mean": 0,
+    "sd": 0.0,
     "min": 0,
-    "max": 1
+    "max": 0
    },
    "dealt": {
     "mean": 64,
@@ -1301,7 +1572,7 @@
    }
   },
   {
-   "warrior": 4,
+   "warrior": 5,
    "mob": "rat",
    "mobLv": 2,
    "seeds": [
@@ -1313,32 +1584,32 @@
    "deaths": 0,
    "timeouts": 0,
    "ttk_s_wins": {
-    "mean": 6.37,
-    "sd": 0.75,
-    "min": 4.8,
-    "max": 7.8
+    "mean": 6.23,
+    "sd": 0.65,
+    "min": 4.87,
+    "max": 7.87
    },
    "dmg_taken": {
-    "mean": 2.05,
-    "sd": 0.8,
+    "mean": 0.15,
+    "sd": 0.65,
     "min": 0,
     "max": 3
    },
    "xp": {
-    "mean": 6,
+    "mean": 4,
     "sd": 0.0,
-    "min": 6,
-    "max": 6
+    "min": 4,
+    "max": 4
    },
    "swings": {
-    "mean": 3.05,
-    "sd": 0.5,
+    "mean": 2.9,
+    "sd": 0.44,
     "min": 2,
     "max": 4
    },
    "mob_hits_landed": {
-    "mean": 0.9,
-    "sd": 0.3,
+    "mean": 0.05,
+    "sd": 0.22,
     "min": 0,
     "max": 1
    },
@@ -1357,11 +1628,11 @@
    "abilities_mean_per_fight": {
     "bash": 1.0,
     "cleave": 1.0,
-    "strike": 3.05
+    "strike": 2.9
    }
   },
   {
-   "warrior": 4,
+   "warrior": 5,
    "mob": "beetle",
    "mobLv": 2,
    "seeds": [
@@ -1373,34 +1644,34 @@
    "deaths": 0,
    "timeouts": 0,
    "ttk_s_wins": {
-    "mean": 10.59,
-    "sd": 0.81,
-    "min": 9.23,
-    "max": 12.27
+    "mean": 10.43,
+    "sd": 0.65,
+    "min": 9.3,
+    "max": 10.83
    },
    "dmg_taken": {
-    "mean": 7.95,
-    "sd": 1.88,
+    "mean": 6.85,
+    "sd": 1.31,
     "min": 4,
-    "max": 12
-   },
-   "xp": {
-    "mean": 9,
-    "sd": 0.0,
-    "min": 9,
     "max": 9
    },
+   "xp": {
+    "mean": 6,
+    "sd": 0.0,
+    "min": 6,
+    "max": 6
+   },
    "swings": {
-    "mean": 5.8,
-    "sd": 0.4,
+    "mean": 5.75,
+    "sd": 0.43,
     "min": 5,
     "max": 6
    },
    "mob_hits_landed": {
-    "mean": 2.9,
-    "sd": 0.54,
+    "mean": 2.75,
+    "sd": 0.43,
     "min": 2,
-    "max": 4
+    "max": 3
    },
    "dealt": {
     "mean": 75,
@@ -1415,13 +1686,13 @@
     "max": 0
    },
    "abilities_mean_per_fight": {
-    "bash": 1.1,
-    "cleave": 1.05,
-    "strike": 5.8
+    "bash": 1.0,
+    "cleave": 1.0,
+    "strike": 5.75
    }
   },
   {
-   "warrior": 4,
+   "warrior": 5,
    "mob": "beetle",
    "mobLv": 3,
    "seeds": [
@@ -1433,32 +1704,32 @@
    "deaths": 0,
    "timeouts": 0,
    "ttk_s_wins": {
-    "mean": 12.8,
-    "sd": 1.11,
-    "min": 10.67,
-    "max": 15.2
+    "mean": 12.41,
+    "sd": 1.0,
+    "min": 10.73,
+    "max": 15.23
    },
    "dmg_taken": {
-    "mean": 15,
-    "sd": 1.61,
-    "min": 12,
-    "max": 19
+    "mean": 11,
+    "sd": 1.67,
+    "min": 9,
+    "max": 16
    },
    "xp": {
-    "mean": 12,
+    "mean": 9,
     "sd": 0.0,
-    "min": 12,
-    "max": 12
+    "min": 9,
+    "max": 9
    },
    "swings": {
-    "mean": 6.5,
-    "sd": 0.67,
+    "mean": 6.2,
+    "sd": 0.6,
     "min": 6,
     "max": 8
    },
    "mob_hits_landed": {
-    "mean": 3.95,
-    "sd": 0.22,
+    "mean": 3.1,
+    "sd": 0.3,
     "min": 3,
     "max": 4
    },
@@ -1477,247 +1748,7 @@
    "abilities_mean_per_fight": {
     "bash": 1.95,
     "cleave": 1.85,
-    "strike": 6.5
-   }
-  },
-  {
-   "warrior": 5,
-   "mob": "rat",
-   "mobLv": 1,
-   "seeds": [
-    1000,
-    1019
-   ],
-   "runs": 20,
-   "wins": 20,
-   "deaths": 0,
-   "timeouts": 0,
-   "ttk_s_wins": {
-    "mean": 4.66,
-    "sd": 0.72,
-    "min": 3.37,
-    "max": 6.37
-   },
-   "dmg_taken": {
-    "mean": 0,
-    "sd": 0.0,
-    "min": 0,
-    "max": 0
-   },
-   "xp": {
-    "mean": 2,
-    "sd": 0.0,
-    "min": 2,
-    "max": 2
-   },
-   "swings": {
-    "mean": 1.85,
-    "sd": 0.48,
-    "min": 1,
-    "max": 3
-   },
-   "mob_hits_landed": {
-    "mean": 0,
-    "sd": 0.0,
-    "min": 0,
-    "max": 0
-   },
-   "dealt": {
-    "mean": 64,
-    "sd": 0.0,
-    "min": 64,
-    "max": 64
-   },
-   "rest_s_wins": {
-    "mean": 0,
-    "sd": 0.0,
-    "min": 0,
-    "max": 0
-   },
-   "abilities_mean_per_fight": {
-    "bash": 1.0,
-    "cleave": 1.0,
-    "strike": 1.85
-   }
-  },
-  {
-   "warrior": 5,
-   "mob": "rat",
-   "mobLv": 2,
-   "seeds": [
-    1000,
-    1019
-   ],
-   "runs": 20,
-   "wins": 20,
-   "deaths": 0,
-   "timeouts": 0,
-   "ttk_s_wins": {
-    "mean": 5.26,
-    "sd": 0.64,
-    "min": 4.87,
-    "max": 6.37
-   },
-   "dmg_taken": {
-    "mean": 0,
-    "sd": 0.0,
-    "min": 0,
-    "max": 0
-   },
-   "xp": {
-    "mean": 4,
-    "sd": 0.0,
-    "min": 4,
-    "max": 4
-   },
-   "swings": {
-    "mean": 2.25,
-    "sd": 0.43,
-    "min": 2,
-    "max": 3
-   },
-   "mob_hits_landed": {
-    "mean": 0,
-    "sd": 0.0,
-    "min": 0,
-    "max": 0
-   },
-   "dealt": {
-    "mean": 82,
-    "sd": 0.0,
-    "min": 82,
-    "max": 82
-   },
-   "rest_s_wins": {
-    "mean": 0,
-    "sd": 0.0,
-    "min": 0,
-    "max": 0
-   },
-   "abilities_mean_per_fight": {
-    "bash": 1.0,
-    "cleave": 1.0,
-    "strike": 2.25
-   }
-  },
-  {
-   "warrior": 5,
-   "mob": "beetle",
-   "mobLv": 2,
-   "seeds": [
-    1000,
-    1019
-   ],
-   "runs": 20,
-   "wins": 20,
-   "deaths": 0,
-   "timeouts": 0,
-   "ttk_s_wins": {
-    "mean": 9.3,
-    "sd": 0.47,
-    "min": 7.8,
-    "max": 10.8
-   },
-   "dmg_taken": {
-    "mean": 5,
-    "sd": 1.0,
-    "min": 3,
-    "max": 8
-   },
-   "xp": {
-    "mean": 6,
-    "sd": 0.0,
-    "min": 6,
-    "max": 6
-   },
-   "swings": {
-    "mean": 5,
-    "sd": 0.32,
-    "min": 4,
-    "max": 6
-   },
-   "mob_hits_landed": {
-    "mean": 2,
-    "sd": 0.32,
-    "min": 1,
-    "max": 3
-   },
-   "dealt": {
-    "mean": 75,
-    "sd": 0.0,
-    "min": 75,
-    "max": 75
-   },
-   "rest_s_wins": {
-    "mean": 0,
-    "sd": 0.0,
-    "min": 0,
-    "max": 0
-   },
-   "abilities_mean_per_fight": {
-    "bash": 1.0,
-    "cleave": 1.0,
-    "strike": 5.0
-   }
-  },
-  {
-   "warrior": 5,
-   "mob": "beetle",
-   "mobLv": 3,
-   "seeds": [
-    1000,
-    1019
-   ],
-   "runs": 20,
-   "wins": 20,
-   "deaths": 0,
-   "timeouts": 0,
-   "ttk_s_wins": {
-    "mean": 11.21,
-    "sd": 0.77,
-    "min": 10.73,
-    "max": 13.73
-   },
-   "dmg_taken": {
-    "mean": 10.55,
-    "sd": 0.97,
-    "min": 9,
-    "max": 13
-   },
-   "xp": {
-    "mean": 9,
-    "sd": 0.0,
-    "min": 9,
-    "max": 9
-   },
-   "swings": {
-    "mean": 6.05,
-    "sd": 0.22,
-    "min": 6,
-    "max": 7
-   },
-   "mob_hits_landed": {
-    "mean": 3,
-    "sd": 0.0,
-    "min": 3,
-    "max": 3
-   },
-   "dealt": {
-    "mean": 92,
-    "sd": 0.0,
-    "min": 92,
-    "max": 92
-   },
-   "rest_s_wins": {
-    "mean": 0,
-    "sd": 0.0,
-    "min": 0,
-    "max": 0
-   },
-   "abilities_mean_per_fight": {
-    "bash": 1.35,
-    "cleave": 1.1,
-    "strike": 6.05
+    "strike": 6.2
    }
   },
   {
@@ -1758,10 +1789,10 @@
     "max": 18
    },
    "dealt": {
-    "mean": 211.5,
-    "sd": 23.72,
-    "min": 160,
-    "max": 275
+    "mean": 186.4,
+    "sd": 20.86,
+    "min": 139,
+    "max": 241
    },
    "rest_s_wins": null,
    "abilities_mean_per_fight": {
@@ -1780,56 +1811,46 @@
     1019
    ],
    "runs": 20,
-   "wins": 5,
-   "deaths": 15,
+   "wins": 0,
+   "deaths": 20,
    "timeouts": 0,
-   "ttk_s_wins": {
-    "mean": 53.21,
-    "sd": 4.83,
-    "min": 48.57,
-    "max": 62.57
-   },
+   "ttk_s_wins": null,
    "dmg_taken": {
-    "mean": 198.8,
-    "sd": 7.22,
-    "min": 186,
-    "max": 220
+    "mean": 200.55,
+    "sd": 9.93,
+    "min": 194,
+    "max": 239
    },
    "xp": {
-    "mean": 14.5,
-    "sd": 25.11,
+    "mean": 0,
+    "sd": 0.0,
     "min": 0,
-    "max": 58
+    "max": 0
    },
    "swings": {
-    "mean": 28.8,
-    "sd": 1.66,
+    "mean": 29.2,
+    "sd": 1.94,
     "min": 25,
-    "max": 33
+    "max": 35
    },
    "mob_hits_landed": {
-    "mean": 20.5,
-    "sd": 1.02,
+    "mean": 20.9,
+    "sd": 1.22,
     "min": 19,
-    "max": 23
+    "max": 25
    },
    "dealt": {
-    "mean": 342.05,
-    "sd": 25.86,
-    "min": 269,
-    "max": 372
+    "mean": 305.15,
+    "sd": 29.74,
+    "min": 237,
+    "max": 360
    },
-   "rest_s_wins": {
-    "mean": 6.29,
-    "sd": 0.4,
-    "min": 5.67,
-    "max": 6.6
-   },
+   "rest_s_wins": null,
    "abilities_mean_per_fight": {
     "bandage": 1.2,
-    "bash": 5.85,
-    "cleave": 3.75,
-    "strike": 28.8
+    "bash": 5.9,
+    "cleave": 3.8,
+    "strike": 29.2
    }
   },
   {
@@ -1845,16 +1866,16 @@
    "deaths": 0,
    "timeouts": 0,
    "ttk_s_wins": {
-    "mean": 42.93,
-    "sd": 1.64,
-    "min": 40.5,
-    "max": 46.5
+    "mean": 49.09,
+    "sd": 2.22,
+    "min": 46.5,
+    "max": 53.0
    },
    "dmg_taken": {
-    "mean": 113,
-    "sd": 11.05,
-    "min": 98,
-    "max": 141
+    "mean": 135.5,
+    "sd": 9.74,
+    "min": 117,
+    "max": 158
    },
    "xp": {
     "mean": 48,
@@ -1863,16 +1884,16 @@
     "max": 48
    },
    "swings": {
-    "mean": 21.7,
-    "sd": 1.19,
-    "min": 20,
-    "max": 25
+    "mean": 24.8,
+    "sd": 0.87,
+    "min": 24,
+    "max": 27
    },
    "mob_hits_landed": {
-    "mean": 11.95,
-    "sd": 1.07,
-    "min": 11,
-    "max": 15
+    "mean": 14.4,
+    "sd": 0.86,
+    "min": 13,
+    "max": 17
    },
    "dealt": {
     "mean": 372,
@@ -1881,37 +1902,37 @@
     "max": 372
    },
    "rest_s_wins": {
-    "mean": 3.69,
-    "sd": 0.48,
-    "min": 2.8,
-    "max": 4.77
+    "mean": 3.42,
+    "sd": 1.31,
+    "min": 1.2,
+    "max": 5.13
    },
    "abilities_mean_per_fight": {
-    "bandage": 0.05,
-    "bash": 5.0,
-    "cleave": 4.85,
-    "ham": 2.0,
-    "strike": 21.7
+    "bandage": 0.6,
+    "bash": 5.8,
+    "cleave": 4.9,
+    "ham": 2.2,
+    "strike": 24.8
    }
   }
  ],
  "pace": [
   {
    "seed": 1,
-   "secs": 320.57,
-   "walk": 131.11,
+   "secs": 317.95,
+   "walk": 135.91,
    "level": 2,
-   "xpInLevel": 100,
+   "xpInLevel": 75,
    "deaths": 0,
-   "kills": 17,
-   "fights": 17,
+   "kills": 16,
+   "fights": 16,
    "laps": 1,
-   "dmg_taken": 186,
-   "swings": 121,
-   "xp_total": 180,
+   "dmg_taken": 163,
+   "swings": 115,
+   "xp_total": 155,
    "abilities": {
-    "bash": 20,
-    "strike": 121
+    "bash": 21,
+    "strike": 115
    },
    "fight_log": [
     {
@@ -1935,47 +1956,7 @@
      "dealt": 64
     },
     {
-     "at": 25.1,
-     "L": 1,
-     "mob": "rat",
-     "mobLv": 1,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 7.83,
-     "dmg": 4,
-     "rest": 0,
-     "xp": 8,
-     "swings": 5,
-     "abilities": {
-      "bash": 1,
-      "strike": 5
-     },
-     "mobHits": 2,
-     "dealt": 64
-    },
-    {
-     "at": 42,
-     "L": 1,
-     "mob": "rat",
-     "mobLv": 1,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 10.83,
-     "dmg": 6,
-     "rest": 0,
-     "xp": 8,
-     "swings": 7,
-     "abilities": {
-      "bash": 1,
-      "strike": 7
-     },
-     "mobHits": 3,
-     "dealt": 64
-    },
-    {
-     "at": 55.3,
+     "at": 27.2,
      "L": 1,
      "mob": "rat",
      "mobLv": 1,
@@ -1995,47 +1976,47 @@
      "dealt": 64
     },
     {
-     "at": 70.9,
-     "L": 1,
-     "mob": "rat",
-     "mobLv": 2,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 10.83,
-     "dmg": 12,
-     "rest": 0,
-     "xp": 11,
-     "swings": 7,
-     "abilities": {
-      "bash": 1,
-      "strike": 7
-     },
-     "mobHits": 4,
-     "dealt": 82
-    },
-    {
-     "at": 85.8,
+     "at": 43.9,
      "L": 1,
      "mob": "rat",
      "mobLv": 1,
      "win": true,
      "death": false,
      "timeout": false,
-     "t": 7.83,
-     "dmg": 4,
+     "t": 10.83,
+     "dmg": 6,
      "rest": 0,
      "xp": 8,
-     "swings": 5,
+     "swings": 7,
      "abilities": {
       "bash": 1,
-      "strike": 5
+      "strike": 7
      },
-     "mobHits": 2,
+     "mobHits": 3,
      "dealt": 64
     },
     {
-     "at": 111.5,
+     "at": 60.1,
+     "L": 1,
+     "mob": "rat",
+     "mobLv": 1,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 10.83,
+     "dmg": 6,
+     "rest": 0,
+     "xp": 8,
+     "swings": 7,
+     "abilities": {
+      "bash": 1,
+      "strike": 7
+     },
+     "mobHits": 3,
+     "dealt": 64
+    },
+    {
+     "at": 82.6,
      "L": 1,
      "mob": "rat",
      "mobLv": 2,
@@ -2043,7 +2024,7 @@
      "death": false,
      "timeout": false,
      "t": 13.83,
-     "dmg": 14,
+     "dmg": 15,
      "rest": 0,
      "xp": 11,
      "swings": 8,
@@ -2055,47 +2036,87 @@
      "dealt": 82
     },
     {
-     "at": 124.2,
+     "at": 97.5,
+     "L": 1,
+     "mob": "rat",
+     "mobLv": 1,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 7.83,
+     "dmg": 4,
+     "rest": 0,
+     "xp": 8,
+     "swings": 5,
+     "abilities": {
+      "bash": 1,
+      "strike": 5
+     },
+     "mobHits": 2,
+     "dealt": 64
+    },
+    {
+     "at": 123.2,
      "L": 1,
      "mob": "rat",
      "mobLv": 2,
      "win": true,
      "death": false,
      "timeout": false,
-     "t": 10.83,
-     "dmg": 10,
+     "t": 13.87,
+     "dmg": 14,
      "rest": 0,
      "xp": 11,
-     "swings": 7,
+     "swings": 9,
      "abilities": {
-      "bash": 1,
-      "strike": 7
+      "bash": 2,
+      "strike": 9
      },
-     "mobHits": 4,
+     "mobHits": 5,
      "dealt": 82
     },
     {
-     "at": 141.7,
+     "at": 138.9,
      "L": 1,
      "mob": "rat",
      "mobLv": 2,
      "win": true,
      "death": false,
      "timeout": false,
-     "t": 10.83,
-     "dmg": 12,
+     "t": 13.83,
+     "dmg": 13,
      "rest": 0,
      "xp": 11,
-     "swings": 7,
+     "swings": 8,
      "abilities": {
-      "bash": 1,
-      "strike": 7
+      "bash": 2,
+      "strike": 8
      },
-     "mobHits": 4,
+     "mobHits": 5,
      "dealt": 82
     },
     {
-     "at": 153.8,
+     "at": 153.4,
+     "L": 1,
+     "mob": "rat",
+     "mobLv": 1,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 9.33,
+     "dmg": 6,
+     "rest": 0,
+     "xp": 8,
+     "swings": 6,
+     "abilities": {
+      "bash": 1,
+      "strike": 6
+     },
+     "mobHits": 3,
+     "dealt": 64
+    },
+    {
+     "at": 164.8,
      "L": 2,
      "mob": "rat",
      "mobLv": 2,
@@ -2115,67 +2136,107 @@
      "dealt": 82
     },
     {
-     "at": 182.2,
+     "at": 178.6,
+     "L": 2,
+     "mob": "rat",
+     "mobLv": 2,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 10.83,
+     "dmg": 9,
+     "rest": 0,
+     "xp": 9,
+     "swings": 7,
+     "abilities": {
+      "bash": 1,
+      "strike": 7
+     },
+     "mobHits": 3,
+     "dealt": 82
+    },
+    {
+     "at": 213.6,
      "L": 2,
      "mob": "beetle",
      "mobLv": 2,
      "win": true,
      "death": false,
      "timeout": false,
-     "t": 15.2,
-     "dmg": 18,
-     "rest": 0,
+     "t": 18.2,
+     "dmg": 22,
+     "rest": 0.33,
      "xp": 14,
-     "swings": 10,
+     "swings": 12,
      "abilities": {
       "bash": 2,
-      "strike": 10
+      "strike": 12
      },
-     "mobHits": 5,
+     "mobHits": 7,
      "dealt": 75
     },
     {
-     "at": 208.7,
-     "L": 2,
-     "mob": "rat",
-     "mobLv": 2,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 9.33,
-     "dmg": 8,
-     "rest": 0,
-     "xp": 9,
-     "swings": 6,
-     "abilities": {
-      "bash": 1,
-      "strike": 6
-     },
-     "mobHits": 3,
-     "dealt": 82
-    },
-    {
-     "at": 225.9,
+     "at": 244.2,
      "L": 2,
      "mob": "rat",
      "mobLv": 3,
      "win": true,
      "death": false,
      "timeout": false,
-     "t": 12.33,
-     "dmg": 14,
+     "t": 13.33,
+     "dmg": 17,
      "rest": 0,
      "xp": 12,
      "swings": 8,
      "abilities": {
-      "bash": 1,
+      "bash": 2,
       "strike": 8
+     },
+     "mobHits": 5,
+     "dealt": 100
+    },
+    {
+     "at": 265,
+     "L": 2,
+     "mob": "rat",
+     "mobLv": 2,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 10.83,
+     "dmg": 7,
+     "rest": 0,
+     "xp": 9,
+     "swings": 7,
+     "abilities": {
+      "bash": 1,
+      "strike": 7
+     },
+     "mobHits": 3,
+     "dealt": 82
+    },
+    {
+     "at": 289,
+     "L": 2,
+     "mob": "rat",
+     "mobLv": 3,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 10.83,
+     "dmg": 17,
+     "rest": 0,
+     "xp": 12,
+     "swings": 7,
+     "abilities": {
+      "bash": 1,
+      "strike": 7
      },
      "mobHits": 4,
      "dealt": 100
     },
     {
-     "at": 236.7,
+     "at": 317.9,
      "L": 2,
      "mob": "rat",
      "mobLv": 2,
@@ -2193,84 +2254,24 @@
      },
      "mobHits": 3,
      "dealt": 82
-    },
-    {
-     "at": 269.1,
-     "L": 2,
-     "mob": "rat",
-     "mobLv": 3,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 9.33,
-     "dmg": 14,
-     "rest": 0,
-     "xp": 12,
-     "swings": 6,
-     "abilities": {
-      "bash": 1,
-      "strike": 6
-     },
-     "mobHits": 3,
-     "dealt": 100
-    },
-    {
-     "at": 286.4,
-     "L": 2,
-     "mob": "rat",
-     "mobLv": 3,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 12.33,
-     "dmg": 13,
-     "rest": 0,
-     "xp": 12,
-     "swings": 8,
-     "abilities": {
-      "bash": 1,
-      "strike": 8
-     },
-     "mobHits": 4,
-     "dealt": 100
-    },
-    {
-     "at": 320.6,
-     "L": 2,
-     "mob": "beetle",
-     "mobLv": 3,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 19.73,
-     "dmg": 30,
-     "rest": 1.07,
-     "xp": 19,
-     "swings": 13,
-     "abilities": {
-      "bash": 2,
-      "strike": 13
-     },
-     "mobHits": 7,
-     "dealt": 92
     }
    ]
   },
   {
    "seed": 2,
-   "secs": 329.24,
-   "walk": 131.11,
+   "secs": 314.76,
+   "walk": 116.32,
    "level": 2,
-   "xpInLevel": 107,
+   "xpInLevel": 74,
    "deaths": 0,
-   "kills": 17,
-   "fights": 17,
+   "kills": 15,
+   "fights": 15,
    "laps": 1,
-   "dmg_taken": 214,
+   "dmg_taken": 210,
    "swings": 125,
-   "xp_total": 187,
+   "xp_total": 154,
    "abilities": {
-    "bash": 23,
+    "bash": 22,
     "strike": 125
    },
    "fight_log": [
@@ -2295,347 +2296,7 @@
      "dealt": 64
     },
     {
-     "at": 25.1,
-     "L": 1,
-     "mob": "rat",
-     "mobLv": 1,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 7.83,
-     "dmg": 4,
-     "rest": 0,
-     "xp": 8,
-     "swings": 5,
-     "abilities": {
-      "bash": 1,
-      "strike": 5
-     },
-     "mobHits": 2,
-     "dealt": 64
-    },
-    {
-     "at": 39,
-     "L": 1,
-     "mob": "rat",
-     "mobLv": 1,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 7.83,
-     "dmg": 4,
-     "rest": 0,
-     "xp": 8,
-     "swings": 5,
-     "abilities": {
-      "bash": 1,
-      "strike": 5
-     },
-     "mobHits": 2,
-     "dealt": 64
-    },
-    {
-     "at": 55.3,
-     "L": 1,
-     "mob": "rat",
-     "mobLv": 2,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 12.33,
-     "dmg": 15,
-     "rest": 0,
-     "xp": 11,
-     "swings": 8,
-     "abilities": {
-      "bash": 1,
-      "strike": 8
-     },
-     "mobHits": 5,
-     "dealt": 82
-    },
-    {
-     "at": 73.9,
-     "L": 1,
-     "mob": "rat",
-     "mobLv": 2,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 13.83,
-     "dmg": 14,
-     "rest": 0,
-     "xp": 11,
-     "swings": 8,
-     "abilities": {
-      "bash": 2,
-      "strike": 8
-     },
-     "mobHits": 5,
-     "dealt": 82
-    },
-    {
-     "at": 88.9,
-     "L": 1,
-     "mob": "rat",
-     "mobLv": 1,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 7.83,
-     "dmg": 4,
-     "rest": 0,
-     "xp": 8,
-     "swings": 5,
-     "abilities": {
-      "bash": 1,
-      "strike": 5
-     },
-     "mobHits": 2,
-     "dealt": 64
-    },
-    {
-     "at": 114.6,
-     "L": 1,
-     "mob": "rat",
-     "mobLv": 2,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 13.83,
-     "dmg": 15,
-     "rest": 0,
-     "xp": 11,
-     "swings": 8,
-     "abilities": {
-      "bash": 2,
-      "strike": 8
-     },
-     "mobHits": 5,
-     "dealt": 82
-    },
-    {
-     "at": 125.8,
-     "L": 1,
-     "mob": "rat",
-     "mobLv": 1,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 9.37,
-     "dmg": 7,
-     "rest": 0,
-     "xp": 8,
-     "swings": 6,
-     "abilities": {
-      "bash": 1,
-      "strike": 6
-     },
-     "mobHits": 4,
-     "dealt": 64
-    },
-    {
-     "at": 144.7,
-     "L": 1,
-     "mob": "rat",
-     "mobLv": 2,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 12.33,
-     "dmg": 15,
-     "rest": 0,
-     "xp": 11,
-     "swings": 8,
-     "abilities": {
-      "bash": 1,
-      "strike": 8
-     },
-     "mobHits": 5,
-     "dealt": 82
-    },
-    {
-     "at": 155.4,
-     "L": 2,
-     "mob": "rat",
-     "mobLv": 2,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 7.83,
-     "dmg": 4,
-     "rest": 0,
-     "xp": 9,
-     "swings": 5,
-     "abilities": {
-      "bash": 1,
-      "strike": 5
-     },
-     "mobHits": 2,
-     "dealt": 82
-    },
-    {
-     "at": 182.2,
-     "L": 2,
-     "mob": "beetle",
-     "mobLv": 2,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 13.7,
-     "dmg": 16,
-     "rest": 0,
-     "xp": 14,
-     "swings": 9,
-     "abilities": {
-      "bash": 2,
-      "strike": 9
-     },
-     "mobHits": 5,
-     "dealt": 75
-    },
-    {
-     "at": 213.4,
-     "L": 2,
-     "mob": "rat",
-     "mobLv": 3,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 13.83,
-     "dmg": 19,
-     "rest": 0.07,
-     "xp": 12,
-     "swings": 9,
-     "abilities": {
-      "bash": 2,
-      "strike": 9
-     },
-     "mobHits": 5,
-     "dealt": 100
-    },
-    {
-     "at": 227.5,
-     "L": 2,
-     "mob": "rat",
-     "mobLv": 2,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 9.33,
-     "dmg": 8,
-     "rest": 0,
-     "xp": 9,
-     "swings": 6,
-     "abilities": {
-      "bash": 1,
-      "strike": 6
-     },
-     "mobHits": 3,
-     "dealt": 82
-    },
-    {
-     "at": 239.8,
-     "L": 2,
-     "mob": "rat",
-     "mobLv": 3,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 10.83,
-     "dmg": 14,
-     "rest": 0,
-     "xp": 12,
-     "swings": 7,
-     "abilities": {
-      "bash": 1,
-      "strike": 7
-     },
-     "mobHits": 4,
-     "dealt": 100
-    },
-    {
-     "at": 272.2,
-     "L": 2,
-     "mob": "rat",
-     "mobLv": 3,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 9.33,
-     "dmg": 10,
-     "rest": 0,
-     "xp": 12,
-     "swings": 6,
-     "abilities": {
-      "bash": 1,
-      "strike": 6
-     },
-     "mobHits": 3,
-     "dealt": 100
-    },
-    {
-     "at": 298.4,
-     "L": 2,
-     "mob": "rat",
-     "mobLv": 4,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 19.87,
-     "dmg": 33,
-     "rest": 1.33,
-     "xp": 16,
-     "swings": 13,
-     "abilities": {
-      "bash": 2,
-      "strike": 13
-     },
-     "mobHits": 7,
-     "dealt": 118
-    },
-    {
-     "at": 329.2,
-     "L": 2,
-     "mob": "beetle",
-     "mobLv": 3,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 16.77,
-     "dmg": 26,
-     "rest": 0.7,
-     "xp": 19,
-     "swings": 11,
-     "abilities": {
-      "bash": 2,
-      "strike": 11
-     },
-     "mobHits": 6,
-     "dealt": 92
-    }
-   ]
-  },
-  {
-   "seed": 3,
-   "secs": 309.83,
-   "walk": 117.77,
-   "level": 2,
-   "xpInLevel": 94,
-   "deaths": 0,
-   "kills": 16,
-   "fights": 16,
-   "laps": 1,
-   "dmg_taken": 202,
-   "swings": 123,
-   "xp_total": 174,
-   "abilities": {
-    "bash": 21,
-    "strike": 123
-   },
-   "fight_log": [
-    {
-     "at": 12,
+     "at": 27.2,
      "L": 1,
      "mob": "rat",
      "mobLv": 1,
@@ -2651,11 +2312,11 @@
       "bash": 1,
       "strike": 6
      },
-     "mobHits": 4,
+     "mobHits": 3,
      "dealt": 64
     },
     {
-     "at": 26.6,
+     "at": 42.5,
      "L": 1,
      "mob": "rat",
      "mobLv": 1,
@@ -2663,7 +2324,7 @@
      "death": false,
      "timeout": false,
      "t": 9.33,
-     "dmg": 5,
+     "dmg": 6,
      "rest": 0,
      "xp": 8,
      "swings": 6,
@@ -2675,27 +2336,7 @@
      "dealt": 64
     },
     {
-     "at": 42,
-     "L": 1,
-     "mob": "rat",
-     "mobLv": 1,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 9.33,
-     "dmg": 5,
-     "rest": 0,
-     "xp": 8,
-     "swings": 6,
-     "abilities": {
-      "bash": 1,
-      "strike": 6
-     },
-     "mobHits": 3,
-     "dealt": 64
-    },
-    {
-     "at": 59.8,
+     "at": 61.9,
      "L": 1,
      "mob": "rat",
      "mobLv": 2,
@@ -2703,7 +2344,27 @@
      "death": false,
      "timeout": false,
      "t": 13.87,
-     "dmg": 13,
+     "dmg": 18,
+     "rest": 0.3,
+     "xp": 11,
+     "swings": 9,
+     "abilities": {
+      "bash": 2,
+      "strike": 9
+     },
+     "mobHits": 6,
+     "dealt": 82
+    },
+    {
+     "at": 84.5,
+     "L": 1,
+     "mob": "rat",
+     "mobLv": 2,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 13.87,
+     "dmg": 14,
      "rest": 0,
      "xp": 11,
      "swings": 9,
@@ -2715,267 +2376,7 @@
      "dealt": 82
     },
     {
-     "at": 77,
-     "L": 1,
-     "mob": "rat",
-     "mobLv": 2,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 12.33,
-     "dmg": 13,
-     "rest": 0,
-     "xp": 11,
-     "swings": 8,
-     "abilities": {
-      "bash": 1,
-      "strike": 8
-     },
-     "mobHits": 4,
-     "dealt": 82
-    },
-    {
-     "at": 94.9,
-     "L": 1,
-     "mob": "rat",
-     "mobLv": 2,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 10.83,
-     "dmg": 12,
-     "rest": 0,
-     "xp": 11,
-     "swings": 7,
-     "abilities": {
-      "bash": 1,
-      "strike": 7
-     },
-     "mobHits": 4,
-     "dealt": 82
-    },
-    {
-     "at": 119.1,
-     "L": 1,
-     "mob": "rat",
-     "mobLv": 2,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 12.33,
-     "dmg": 9,
-     "rest": 0,
-     "xp": 11,
-     "swings": 8,
-     "abilities": {
-      "bash": 1,
-      "strike": 8
-     },
-     "mobHits": 4,
-     "dealt": 82
-    },
-    {
-     "at": 131.8,
-     "L": 1,
-     "mob": "rat",
-     "mobLv": 2,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 10.83,
-     "dmg": 12,
-     "rest": 0,
-     "xp": 11,
-     "swings": 7,
-     "abilities": {
-      "bash": 1,
-      "strike": 7
-     },
-     "mobHits": 4,
-     "dealt": 82
-    },
-    {
-     "at": 150.7,
-     "L": 1,
-     "mob": "rat",
-     "mobLv": 2,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 12.33,
-     "dmg": 11,
-     "rest": 0,
-     "xp": 11,
-     "swings": 8,
-     "abilities": {
-      "bash": 1,
-      "strike": 8
-     },
-     "mobHits": 4,
-     "dealt": 82
-    },
-    {
-     "at": 171.1,
-     "L": 2,
-     "mob": "rat",
-     "mobLv": 3,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 16.83,
-     "dmg": 26,
-     "rest": 0.7,
-     "xp": 12,
-     "swings": 11,
-     "abilities": {
-      "bash": 2,
-      "strike": 11
-     },
-     "mobHits": 7,
-     "dealt": 100
-    },
-    {
-     "at": 199.4,
-     "L": 2,
-     "mob": "beetle",
-     "mobLv": 2,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 15.2,
-     "dmg": 16,
-     "rest": 0,
-     "xp": 14,
-     "swings": 10,
-     "abilities": {
-      "bash": 2,
-      "strike": 10
-     },
-     "mobHits": 6,
-     "dealt": 75
-    },
-    {
-     "at": 226,
-     "L": 2,
-     "mob": "rat",
-     "mobLv": 2,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 9.37,
-     "dmg": 8,
-     "rest": 0,
-     "xp": 9,
-     "swings": 6,
-     "abilities": {
-      "bash": 1,
-      "strike": 6
-     },
-     "mobHits": 3,
-     "dealt": 82
-    },
-    {
-     "at": 240.2,
-     "L": 2,
-     "mob": "rat",
-     "mobLv": 2,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 9.33,
-     "dmg": 6,
-     "rest": 0,
-     "xp": 9,
-     "swings": 6,
-     "abilities": {
-      "bash": 1,
-      "strike": 6
-     },
-     "mobHits": 3,
-     "dealt": 82
-    },
-    {
-     "at": 252.5,
-     "L": 2,
-     "mob": "rat",
-     "mobLv": 3,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 10.83,
-     "dmg": 17,
-     "rest": 0,
-     "xp": 12,
-     "swings": 7,
-     "abilities": {
-      "bash": 1,
-      "strike": 7
-     },
-     "mobHits": 4,
-     "dealt": 100
-    },
-    {
-     "at": 290.9,
-     "L": 2,
-     "mob": "rat",
-     "mobLv": 3,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 15.33,
-     "dmg": 19,
-     "rest": 0.07,
-     "xp": 12,
-     "swings": 10,
-     "abilities": {
-      "bash": 2,
-      "strike": 10
-     },
-     "mobHits": 5,
-     "dealt": 100
-    },
-    {
-     "at": 309.8,
-     "L": 2,
-     "mob": "rat",
-     "mobLv": 4,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 13.37,
-     "dmg": 24,
-     "rest": 0.5,
-     "xp": 16,
-     "swings": 8,
-     "abilities": {
-      "bash": 2,
-      "strike": 8
-     },
-     "mobHits": 5,
-     "dealt": 118
-    }
-   ]
-  },
-  {
-   "seed": 4,
-   "secs": 301.75,
-   "walk": 112.75,
-   "level": 2,
-   "xpInLevel": 77,
-   "deaths": 0,
-   "kills": 15,
-   "fights": 15,
-   "laps": 1,
-   "dmg_taken": 210,
-   "swings": 120,
-   "xp_total": 157,
-   "abilities": {
-    "bash": 21,
-    "strike": 120
-   },
-   "fight_log": [
-    {
-     "at": 10.5,
+     "at": 99.4,
      "L": 1,
      "mob": "rat",
      "mobLv": 1,
@@ -2984,126 +2385,6 @@
      "timeout": false,
      "t": 7.83,
      "dmg": 4,
-     "rest": 0,
-     "xp": 8,
-     "swings": 5,
-     "abilities": {
-      "bash": 1,
-      "strike": 5
-     },
-     "mobHits": 2,
-     "dealt": 64
-    },
-    {
-     "at": 26.6,
-     "L": 1,
-     "mob": "rat",
-     "mobLv": 1,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 10.83,
-     "dmg": 8,
-     "rest": 0,
-     "xp": 8,
-     "swings": 7,
-     "abilities": {
-      "bash": 1,
-      "strike": 7
-     },
-     "mobHits": 4,
-     "dealt": 64
-    },
-    {
-     "at": 43.5,
-     "L": 1,
-     "mob": "rat",
-     "mobLv": 1,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 10.83,
-     "dmg": 6,
-     "rest": 0,
-     "xp": 8,
-     "swings": 7,
-     "abilities": {
-      "bash": 1,
-      "strike": 7
-     },
-     "mobHits": 3,
-     "dealt": 64
-    },
-    {
-     "at": 61.3,
-     "L": 1,
-     "mob": "rat",
-     "mobLv": 2,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 13.87,
-     "dmg": 15,
-     "rest": 0,
-     "xp": 11,
-     "swings": 9,
-     "abilities": {
-      "bash": 2,
-      "strike": 9
-     },
-     "mobHits": 5,
-     "dealt": 82
-    },
-    {
-     "at": 77,
-     "L": 1,
-     "mob": "rat",
-     "mobLv": 2,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 10.83,
-     "dmg": 14,
-     "rest": 0,
-     "xp": 11,
-     "swings": 7,
-     "abilities": {
-      "bash": 1,
-      "strike": 7
-     },
-     "mobHits": 4,
-     "dealt": 82
-    },
-    {
-     "at": 93.4,
-     "L": 1,
-     "mob": "rat",
-     "mobLv": 1,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 9.33,
-     "dmg": 5,
-     "rest": 0,
-     "xp": 8,
-     "swings": 6,
-     "abilities": {
-      "bash": 1,
-      "strike": 6
-     },
-     "mobHits": 3,
-     "dealt": 64
-    },
-    {
-     "at": 113.1,
-     "L": 1,
-     "mob": "rat",
-     "mobLv": 1,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 7.83,
-     "dmg": 2,
      "rest": 0,
      "xp": 8,
      "swings": 5,
@@ -3122,40 +2403,60 @@
      "win": true,
      "death": false,
      "timeout": false,
-     "t": 15.37,
-     "dmg": 15,
-     "rest": 0,
+     "t": 18.37,
+     "dmg": 21,
+     "rest": 0.63,
      "xp": 11,
-     "swings": 10,
+     "swings": 12,
      "abilities": {
       "bash": 2,
-      "strike": 10
+      "strike": 12
      },
-     "mobHits": 5,
+     "mobHits": 7,
      "dealt": 82
     },
     {
-     "at": 149.3,
+     "at": 144.5,
+     "L": 1,
+     "mob": "rat",
+     "mobLv": 1,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 12.37,
+     "dmg": 9,
+     "rest": 0,
+     "xp": 8,
+     "swings": 8,
+     "abilities": {
+      "bash": 1,
+      "strike": 8
+     },
+     "mobHits": 5,
+     "dealt": 64
+    },
+    {
+     "at": 163.8,
      "L": 1,
      "mob": "rat",
      "mobLv": 2,
      "win": true,
      "death": false,
      "timeout": false,
-     "t": 12.33,
-     "dmg": 13,
-     "rest": 0,
+     "t": 13.83,
+     "dmg": 18,
+     "rest": 0.3,
      "xp": 11,
      "swings": 8,
      "abilities": {
-      "bash": 1,
+      "bash": 2,
       "strike": 8
      },
-     "mobHits": 4,
+     "mobHits": 6,
      "dealt": 82
     },
     {
-     "at": 161.4,
+     "at": 175.2,
      "L": 2,
      "mob": "rat",
      "mobLv": 2,
@@ -3163,7 +2464,7 @@
      "death": false,
      "timeout": false,
      "t": 9.33,
-     "dmg": 7,
+     "dmg": 6,
      "rest": 0,
      "xp": 9,
      "swings": 6,
@@ -3175,87 +2476,87 @@
      "dealt": 82
     },
     {
-     "at": 203.5,
-     "L": 2,
-     "mob": "beetle",
-     "mobLv": 3,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 25.77,
-     "dmg": 53,
-     "rest": 3.13,
-     "xp": 19,
-     "swings": 17,
-     "abilities": {
-      "bash": 3,
-      "strike": 17
-     },
-     "mobHits": 10,
-     "dealt": 92
-    },
-    {
-     "at": 230,
+     "at": 192,
      "L": 2,
      "mob": "rat",
      "mobLv": 2,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 9.33,
-     "dmg": 9,
-     "rest": 0,
-     "xp": 9,
-     "swings": 6,
-     "abilities": {
-      "bash": 1,
-      "strike": 6
-     },
-     "mobHits": 3,
-     "dealt": 82
-    },
-    {
-     "at": 252.5,
-     "L": 2,
-     "mob": "rat",
-     "mobLv": 3,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 16.83,
-     "dmg": 28,
-     "rest": 0.87,
-     "xp": 12,
-     "swings": 11,
-     "abilities": {
-      "bash": 2,
-      "strike": 11
-     },
-     "mobHits": 7,
-     "dealt": 100
-    },
-    {
-     "at": 267.8,
-     "L": 2,
-     "mob": "rat",
-     "mobLv": 3,
      "win": true,
      "death": false,
      "timeout": false,
      "t": 13.83,
-     "dmg": 16,
+     "dmg": 13,
      "rest": 0,
-     "xp": 12,
+     "xp": 9,
      "swings": 9,
      "abilities": {
       "bash": 2,
       "strike": 9
      },
      "mobHits": 5,
+     "dealt": 82
+    },
+    {
+     "at": 240.4,
+     "L": 2,
+     "mob": "beetle",
+     "mobLv": 3,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 28.77,
+     "dmg": 53,
+     "rest": 3.13,
+     "xp": 19,
+     "swings": 19,
+     "abilities": {
+      "bash": 3,
+      "strike": 19
+     },
+     "mobHits": 11,
+     "dealt": 92
+    },
+    {
+     "at": 268.4,
+     "L": 2,
+     "mob": "rat",
+     "mobLv": 2,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 10.83,
+     "dmg": 8,
+     "rest": 0,
+     "xp": 9,
+     "swings": 7,
+     "abilities": {
+      "bash": 1,
+      "strike": 7
+     },
+     "mobHits": 3,
+     "dealt": 82
+    },
+    {
+     "at": 290.7,
+     "L": 2,
+     "mob": "rat",
+     "mobLv": 3,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 12.33,
+     "dmg": 14,
+     "rest": 0,
+     "xp": 12,
+     "swings": 8,
+     "abilities": {
+      "bash": 1,
+      "strike": 8
+     },
+     "mobHits": 4,
      "dealt": 100
     },
     {
-     "at": 301.7,
+     "at": 314.8,
      "L": 2,
      "mob": "rat",
      "mobLv": 3,
@@ -3263,7 +2564,7 @@
      "death": false,
      "timeout": false,
      "t": 10.83,
-     "dmg": 15,
+     "dmg": 14,
      "rest": 0,
      "xp": 12,
      "swings": 7,
@@ -3277,45 +2578,45 @@
    ]
   },
   {
-   "seed": 5,
-   "secs": 328.57,
-   "walk": 131.11,
+   "seed": 3,
+   "secs": 308.26,
+   "walk": 116.32,
    "level": 2,
-   "xpInLevel": 98,
+   "xpInLevel": 72,
    "deaths": 0,
-   "kills": 17,
-   "fights": 17,
+   "kills": 15,
+   "fights": 15,
    "laps": 1,
-   "dmg_taken": 226,
+   "dmg_taken": 177,
    "swings": 124,
-   "xp_total": 178,
+   "xp_total": 152,
    "abilities": {
-    "bash": 22,
+    "bash": 20,
     "strike": 124
    },
    "fight_log": [
     {
-     "at": 10.5,
+     "at": 15,
      "L": 1,
      "mob": "rat",
      "mobLv": 1,
      "win": true,
      "death": false,
      "timeout": false,
-     "t": 7.83,
-     "dmg": 4,
+     "t": 12.33,
+     "dmg": 8,
      "rest": 0,
      "xp": 8,
-     "swings": 5,
+     "swings": 8,
      "abilities": {
       "bash": 1,
-      "strike": 5
+      "strike": 8
      },
-     "mobHits": 2,
+     "mobHits": 5,
      "dealt": 64
     },
     {
-     "at": 25.1,
+     "at": 30.2,
      "L": 1,
      "mob": "rat",
      "mobLv": 1,
@@ -3323,7 +2624,7 @@
      "death": false,
      "timeout": false,
      "t": 9.33,
-     "dmg": 6,
+     "dmg": 5,
      "rest": 0,
      "xp": 8,
      "swings": 6,
@@ -3335,67 +2636,7 @@
      "dealt": 64
     },
     {
-     "at": 42,
-     "L": 1,
-     "mob": "rat",
-     "mobLv": 1,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 10.83,
-     "dmg": 6,
-     "rest": 0,
-     "xp": 8,
-     "swings": 7,
-     "abilities": {
-      "bash": 1,
-      "strike": 7
-     },
-     "mobHits": 4,
-     "dealt": 64
-    },
-    {
-     "at": 53.8,
-     "L": 1,
-     "mob": "rat",
-     "mobLv": 1,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 7.83,
-     "dmg": 4,
-     "rest": 0,
-     "xp": 8,
-     "swings": 5,
-     "abilities": {
-      "bash": 1,
-      "strike": 5
-     },
-     "mobHits": 2,
-     "dealt": 64
-    },
-    {
-     "at": 69.4,
-     "L": 1,
-     "mob": "rat",
-     "mobLv": 2,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 10.83,
-     "dmg": 13,
-     "rest": 0,
-     "xp": 11,
-     "swings": 7,
-     "abilities": {
-      "bash": 1,
-      "strike": 7
-     },
-     "mobHits": 4,
-     "dealt": 82
-    },
-    {
-     "at": 87.4,
+     "at": 47,
      "L": 1,
      "mob": "rat",
      "mobLv": 1,
@@ -3415,27 +2656,27 @@
      "dealt": 64
     },
     {
-     "at": 108.6,
+     "at": 67.7,
      "L": 1,
      "mob": "rat",
-     "mobLv": 1,
+     "mobLv": 2,
      "win": true,
      "death": false,
      "timeout": false,
-     "t": 9.33,
-     "dmg": 6,
-     "rest": 0,
-     "xp": 8,
-     "swings": 6,
+     "t": 15.37,
+     "dmg": 16,
+     "rest": 0.1,
+     "xp": 11,
+     "swings": 10,
      "abilities": {
-      "bash": 1,
-      "strike": 6
+      "bash": 2,
+      "strike": 10
      },
-     "mobHits": 3,
-     "dealt": 64
+     "mobHits": 6,
+     "dealt": 82
     },
     {
-     "at": 124.4,
+     "at": 90.4,
      "L": 1,
      "mob": "rat",
      "mobLv": 2,
@@ -3455,67 +2696,87 @@
      "dealt": 82
     },
     {
-     "at": 141.8,
+     "at": 109.8,
      "L": 1,
      "mob": "rat",
      "mobLv": 2,
      "win": true,
      "death": false,
      "timeout": false,
-     "t": 10.83,
-     "dmg": 14,
+     "t": 12.33,
+     "dmg": 12,
      "rest": 0,
      "xp": 11,
-     "swings": 7,
+     "swings": 8,
      "abilities": {
       "bash": 1,
-      "strike": 7
+      "strike": 8
      },
      "mobHits": 4,
      "dealt": 82
     },
     {
-     "at": 154,
-     "L": 2,
+     "at": 140.3,
+     "L": 1,
      "mob": "rat",
      "mobLv": 2,
      "win": true,
      "death": false,
      "timeout": false,
-     "t": 9.33,
-     "dmg": 7,
-     "rest": 0,
-     "xp": 9,
-     "swings": 6,
+     "t": 18.37,
+     "dmg": 18,
+     "rest": 0.3,
+     "xp": 11,
+     "swings": 12,
      "abilities": {
-      "bash": 1,
-      "strike": 6
+      "bash": 2,
+      "strike": 12
      },
-     "mobHits": 3,
+     "mobHits": 7,
      "dealt": 82
     },
     {
-     "at": 182.3,
-     "L": 2,
-     "mob": "beetle",
+     "at": 154.5,
+     "L": 1,
+     "mob": "rat",
      "mobLv": 2,
      "win": true,
      "death": false,
      "timeout": false,
-     "t": 15.2,
-     "dmg": 17,
+     "t": 12.33,
+     "dmg": 12,
      "rest": 0,
-     "xp": 14,
-     "swings": 10,
+     "xp": 11,
+     "swings": 8,
      "abilities": {
-      "bash": 2,
-      "strike": 10
+      "bash": 1,
+      "strike": 8
      },
-     "mobHits": 5,
-     "dealt": 75
+     "mobHits": 4,
+     "dealt": 82
     },
     {
-     "at": 208.9,
+     "at": 170.5,
+     "L": 1,
+     "mob": "rat",
+     "mobLv": 1,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 10.83,
+     "dmg": 6,
+     "rest": 0,
+     "xp": 8,
+     "swings": 7,
+     "abilities": {
+      "bash": 1,
+      "strike": 7
+     },
+     "mobHits": 3,
+     "dealt": 64
+    },
+    {
+     "at": 181.9,
      "L": 2,
      "mob": "rat",
      "mobLv": 2,
@@ -3535,7 +2796,707 @@
      "dealt": 82
     },
     {
-     "at": 223,
+     "at": 194.2,
+     "L": 2,
+     "mob": "rat",
+     "mobLv": 2,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 9.33,
+     "dmg": 6,
+     "rest": 0,
+     "xp": 9,
+     "swings": 6,
+     "abilities": {
+      "bash": 1,
+      "strike": 6
+     },
+     "mobHits": 3,
+     "dealt": 82
+    },
+    {
+     "at": 229,
+     "L": 2,
+     "mob": "beetle",
+     "mobLv": 2,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 18.27,
+     "dmg": 19,
+     "rest": 0.07,
+     "xp": 14,
+     "swings": 12,
+     "abilities": {
+      "bash": 2,
+      "strike": 12
+     },
+     "mobHits": 6,
+     "dealt": 75
+    },
+    {
+     "at": 255.6,
+     "L": 2,
+     "mob": "rat",
+     "mobLv": 2,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 9.33,
+     "dmg": 6,
+     "rest": 0,
+     "xp": 9,
+     "swings": 6,
+     "abilities": {
+      "bash": 1,
+      "strike": 6
+     },
+     "mobHits": 3,
+     "dealt": 82
+    },
+    {
+     "at": 277.9,
+     "L": 2,
+     "mob": "rat",
+     "mobLv": 3,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 12.33,
+     "dmg": 17,
+     "rest": 0,
+     "xp": 12,
+     "swings": 8,
+     "abilities": {
+      "bash": 1,
+      "strike": 8
+     },
+     "mobHits": 4,
+     "dealt": 100
+    },
+    {
+     "at": 308.3,
+     "L": 2,
+     "mob": "rat",
+     "mobLv": 3,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 16.83,
+     "dmg": 22,
+     "rest": 0.33,
+     "xp": 12,
+     "swings": 11,
+     "abilities": {
+      "bash": 2,
+      "strike": 11
+     },
+     "mobHits": 6,
+     "dealt": 100
+    }
+   ]
+  },
+  {
+   "seed": 4,
+   "secs": 310.36,
+   "walk": 116.32,
+   "level": 2,
+   "xpInLevel": 69,
+   "deaths": 0,
+   "kills": 15,
+   "fights": 15,
+   "laps": 1,
+   "dmg_taken": 186,
+   "swings": 125,
+   "xp_total": 149,
+   "abilities": {
+    "bash": 21,
+    "strike": 125
+   },
+   "fight_log": [
+    {
+     "at": 12,
+     "L": 1,
+     "mob": "rat",
+     "mobLv": 1,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 9.33,
+     "dmg": 6,
+     "rest": 0,
+     "xp": 8,
+     "swings": 6,
+     "abilities": {
+      "bash": 1,
+      "strike": 6
+     },
+     "mobHits": 3,
+     "dealt": 64
+    },
+    {
+     "at": 30.2,
+     "L": 1,
+     "mob": "rat",
+     "mobLv": 1,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 12.33,
+     "dmg": 10,
+     "rest": 0,
+     "xp": 8,
+     "swings": 8,
+     "abilities": {
+      "bash": 1,
+      "strike": 8
+     },
+     "mobHits": 5,
+     "dealt": 64
+    },
+    {
+     "at": 48.5,
+     "L": 1,
+     "mob": "rat",
+     "mobLv": 1,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 12.33,
+     "dmg": 8,
+     "rest": 0,
+     "xp": 8,
+     "swings": 8,
+     "abilities": {
+      "bash": 1,
+      "strike": 8
+     },
+     "mobHits": 4,
+     "dealt": 64
+    },
+    {
+     "at": 67.6,
+     "L": 1,
+     "mob": "rat",
+     "mobLv": 2,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 13.87,
+     "dmg": 15,
+     "rest": 0,
+     "xp": 11,
+     "swings": 9,
+     "abilities": {
+      "bash": 2,
+      "strike": 9
+     },
+     "mobHits": 5,
+     "dealt": 82
+    },
+    {
+     "at": 88.6,
+     "L": 1,
+     "mob": "rat",
+     "mobLv": 2,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 12.33,
+     "dmg": 14,
+     "rest": 0,
+     "xp": 11,
+     "swings": 8,
+     "abilities": {
+      "bash": 1,
+      "strike": 8
+     },
+     "mobHits": 4,
+     "dealt": 82
+    },
+    {
+     "at": 106.6,
+     "L": 1,
+     "mob": "rat",
+     "mobLv": 1,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 10.83,
+     "dmg": 5,
+     "rest": 0,
+     "xp": 8,
+     "swings": 7,
+     "abilities": {
+      "bash": 1,
+      "strike": 7
+     },
+     "mobHits": 3,
+     "dealt": 64
+    },
+    {
+     "at": 127.8,
+     "L": 1,
+     "mob": "rat",
+     "mobLv": 1,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 9.33,
+     "dmg": 4,
+     "rest": 0,
+     "xp": 8,
+     "swings": 6,
+     "abilities": {
+      "bash": 1,
+      "strike": 6
+     },
+     "mobHits": 3,
+     "dealt": 64
+    },
+    {
+     "at": 146.8,
+     "L": 1,
+     "mob": "rat",
+     "mobLv": 2,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 16.87,
+     "dmg": 18,
+     "rest": 0.3,
+     "xp": 11,
+     "swings": 11,
+     "abilities": {
+      "bash": 2,
+      "strike": 11
+     },
+     "mobHits": 6,
+     "dealt": 82
+    },
+    {
+     "at": 161.3,
+     "L": 1,
+     "mob": "rat",
+     "mobLv": 1,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 9.33,
+     "dmg": 6,
+     "rest": 0,
+     "xp": 8,
+     "swings": 6,
+     "abilities": {
+      "bash": 1,
+      "strike": 6
+     },
+     "mobHits": 3,
+     "dealt": 64
+    },
+    {
+     "at": 174.2,
+     "L": 2,
+     "mob": "rat",
+     "mobLv": 2,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 10.83,
+     "dmg": 7,
+     "rest": 0,
+     "xp": 9,
+     "swings": 7,
+     "abilities": {
+      "bash": 1,
+      "strike": 7
+     },
+     "mobHits": 3,
+     "dealt": 82
+    },
+    {
+     "at": 191.4,
+     "L": 2,
+     "mob": "rat",
+     "mobLv": 3,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 13.83,
+     "dmg": 23,
+     "rest": 0.43,
+     "xp": 12,
+     "swings": 9,
+     "abilities": {
+      "bash": 2,
+      "strike": 9
+     },
+     "mobHits": 5,
+     "dealt": 100
+    },
+    {
+     "at": 224.6,
+     "L": 2,
+     "mob": "beetle",
+     "mobLv": 2,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 16.7,
+     "dmg": 18,
+     "rest": 0,
+     "xp": 14,
+     "swings": 11,
+     "abilities": {
+      "bash": 2,
+      "strike": 11
+     },
+     "mobHits": 5,
+     "dealt": 75
+    },
+    {
+     "at": 261,
+     "L": 2,
+     "mob": "rat",
+     "mobLv": 3,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 18.33,
+     "dmg": 28,
+     "rest": 0.87,
+     "xp": 12,
+     "swings": 12,
+     "abilities": {
+      "bash": 2,
+      "strike": 12
+     },
+     "mobHits": 7,
+     "dealt": 100
+    },
+    {
+     "at": 286.3,
+     "L": 2,
+     "mob": "rat",
+     "mobLv": 3,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 15.33,
+     "dmg": 16,
+     "rest": 0,
+     "xp": 12,
+     "swings": 10,
+     "abilities": {
+      "bash": 2,
+      "strike": 10
+     },
+     "mobHits": 5,
+     "dealt": 100
+    },
+    {
+     "at": 310.4,
+     "L": 2,
+     "mob": "rat",
+     "mobLv": 2,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 10.83,
+     "dmg": 8,
+     "rest": 0,
+     "xp": 9,
+     "swings": 7,
+     "abilities": {
+      "bash": 1,
+      "strike": 7
+     },
+     "mobHits": 3,
+     "dealt": 82
+    }
+   ]
+  },
+  {
+   "seed": 5,
+   "secs": 323.01,
+   "walk": 135.91,
+   "level": 2,
+   "xpInLevel": 68,
+   "deaths": 0,
+   "kills": 16,
+   "fights": 16,
+   "laps": 1,
+   "dmg_taken": 149,
+   "swings": 121,
+   "xp_total": 148,
+   "abilities": {
+    "bash": 19,
+    "strike": 121
+   },
+   "fight_log": [
+    {
+     "at": 12,
+     "L": 1,
+     "mob": "rat",
+     "mobLv": 1,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 9.33,
+     "dmg": 6,
+     "rest": 0,
+     "xp": 8,
+     "swings": 6,
+     "abilities": {
+      "bash": 1,
+      "strike": 6
+     },
+     "mobHits": 3,
+     "dealt": 64
+    },
+    {
+     "at": 28.7,
+     "L": 1,
+     "mob": "rat",
+     "mobLv": 1,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 10.83,
+     "dmg": 6,
+     "rest": 0,
+     "xp": 8,
+     "swings": 7,
+     "abilities": {
+      "bash": 1,
+      "strike": 7
+     },
+     "mobHits": 3,
+     "dealt": 64
+    },
+    {
+     "at": 47,
+     "L": 1,
+     "mob": "rat",
+     "mobLv": 1,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 12.33,
+     "dmg": 8,
+     "rest": 0,
+     "xp": 8,
+     "swings": 8,
+     "abilities": {
+      "bash": 1,
+      "strike": 8
+     },
+     "mobHits": 5,
+     "dealt": 64
+    },
+    {
+     "at": 61.6,
+     "L": 1,
+     "mob": "rat",
+     "mobLv": 1,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 9.33,
+     "dmg": 6,
+     "rest": 0,
+     "xp": 8,
+     "swings": 6,
+     "abilities": {
+      "bash": 1,
+      "strike": 6
+     },
+     "mobHits": 3,
+     "dealt": 64
+    },
+    {
+     "at": 82.6,
+     "L": 1,
+     "mob": "rat",
+     "mobLv": 2,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 12.33,
+     "dmg": 13,
+     "rest": 0,
+     "xp": 11,
+     "swings": 8,
+     "abilities": {
+      "bash": 1,
+      "strike": 8
+     },
+     "mobHits": 4,
+     "dealt": 82
+    },
+    {
+     "at": 102,
+     "L": 1,
+     "mob": "rat",
+     "mobLv": 1,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 12.33,
+     "dmg": 7,
+     "rest": 0,
+     "xp": 8,
+     "swings": 8,
+     "abilities": {
+      "bash": 1,
+      "strike": 8
+     },
+     "mobHits": 4,
+     "dealt": 64
+    },
+    {
+     "at": 123.2,
+     "L": 1,
+     "mob": "rat",
+     "mobLv": 1,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 9.33,
+     "dmg": 6,
+     "rest": 0,
+     "xp": 8,
+     "swings": 6,
+     "abilities": {
+      "bash": 1,
+      "strike": 6
+     },
+     "mobHits": 3,
+     "dealt": 64
+    },
+    {
+     "at": 140.6,
+     "L": 1,
+     "mob": "rat",
+     "mobLv": 2,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 15.37,
+     "dmg": 16,
+     "rest": 0.1,
+     "xp": 11,
+     "swings": 10,
+     "abilities": {
+      "bash": 2,
+      "strike": 10
+     },
+     "mobHits": 5,
+     "dealt": 82
+    },
+    {
+     "at": 153.6,
+     "L": 1,
+     "mob": "rat",
+     "mobLv": 1,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 7.83,
+     "dmg": 4,
+     "rest": 0,
+     "xp": 8,
+     "swings": 5,
+     "abilities": {
+      "bash": 1,
+      "strike": 5
+     },
+     "mobHits": 2,
+     "dealt": 64
+    },
+    {
+     "at": 171,
+     "L": 1,
+     "mob": "rat",
+     "mobLv": 2,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 15.37,
+     "dmg": 14,
+     "rest": 0,
+     "xp": 11,
+     "swings": 10,
+     "abilities": {
+      "bash": 2,
+      "strike": 10
+     },
+     "mobHits": 5,
+     "dealt": 82
+    },
+    {
+     "at": 184.8,
+     "L": 2,
+     "mob": "rat",
+     "mobLv": 2,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 10.83,
+     "dmg": 9,
+     "rest": 0,
+     "xp": 9,
+     "swings": 7,
+     "abilities": {
+      "bash": 1,
+      "strike": 7
+     },
+     "mobHits": 3,
+     "dealt": 82
+    },
+    {
+     "at": 219.7,
+     "L": 2,
+     "mob": "beetle",
+     "mobLv": 2,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 18.2,
+     "dmg": 21,
+     "rest": 0.23,
+     "xp": 14,
+     "swings": 12,
+     "abilities": {
+      "bash": 2,
+      "strike": 12
+     },
+     "mobHits": 6,
+     "dealt": 75
+    },
+    {
+     "at": 247.8,
+     "L": 2,
+     "mob": "rat",
+     "mobLv": 2,
+     "win": true,
+     "death": false,
+     "timeout": false,
+     "t": 10.83,
+     "dmg": 8,
+     "rest": 0,
+     "xp": 9,
+     "swings": 7,
+     "abilities": {
+      "bash": 1,
+      "strike": 7
+     },
+     "mobHits": 3,
+     "dealt": 82
+    },
+    {
+     "at": 267.1,
      "L": 2,
      "mob": "rat",
      "mobLv": 2,
@@ -3555,84 +3516,44 @@
      "dealt": 82
     },
     {
-     "at": 232.3,
+     "at": 291.1,
      "L": 2,
      "mob": "rat",
      "mobLv": 2,
      "win": true,
      "death": false,
      "timeout": false,
-     "t": 7.83,
-     "dmg": 5,
+     "t": 10.83,
+     "dmg": 6,
      "rest": 0,
      "xp": 9,
-     "swings": 5,
-     "abilities": {
-      "bash": 1,
-      "strike": 5
-     },
-     "mobHits": 2,
-     "dealt": 82
-    },
-    {
-     "at": 266.2,
-     "L": 2,
-     "mob": "rat",
-     "mobLv": 3,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 10.83,
-     "dmg": 16,
-     "rest": 0,
-     "xp": 12,
      "swings": 7,
      "abilities": {
       "bash": 1,
       "strike": 7
      },
-     "mobHits": 4,
-     "dealt": 100
+     "mobHits": 3,
+     "dealt": 82
     },
     {
-     "at": 285.2,
+     "at": 323,
      "L": 2,
      "mob": "rat",
-     "mobLv": 3,
+     "mobLv": 2,
      "win": true,
      "death": false,
      "timeout": false,
-     "t": 13.33,
-     "dmg": 25,
-     "rest": 0.6,
-     "xp": 12,
+     "t": 12.33,
+     "dmg": 11,
+     "rest": 0,
+     "xp": 9,
      "swings": 8,
      "abilities": {
-      "bash": 2,
+      "bash": 1,
       "strike": 8
      },
-     "mobHits": 6,
-     "dealt": 100
-    },
-    {
-     "at": 328.6,
-     "L": 2,
-     "mob": "beetle",
-     "mobLv": 4,
-     "win": true,
-     "death": false,
-     "timeout": false,
-     "t": 25.8,
-     "dmg": 65,
-     "rest": 4.23,
-     "xp": 23,
-     "swings": 17,
-     "abilities": {
-      "bash": 3,
-      "strike": 17
-     },
-     "mobHits": 10,
-     "dealt": 109
+     "mobHits": 4,
+     "dealt": 82
     }
    ]
   }

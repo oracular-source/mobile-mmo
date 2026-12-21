@@ -1,19 +1,30 @@
 extends Node2D
-## The first slice's main scene (GODOT2 first slice, step 1): one GameState + HostAuthority on the real crossroads map,
-## one Warrior at the area's start, the area's real spawns. Steps the rules on a fixed 1/30 s clock; everything on screen
-## only reads the state (world, actors, ring, bars, numbers, HUD) and the input router is the only way in.
+## The first slice's main scene (GODOT2): one GameState + HostAuthority, one Warrior, and whichever area he is in.
+## Steps the rules on a fixed 1/30 s clock; everything on screen only reads the state (world, actors, ring, souls, numbers,
+## HUD), the input router is the only way in, and the save keeper listens. When the rules move him to another area, this
+## swaps the area's pictures behind a black veil.
 
-const AreaLoader := preload("res://game/world/area_loader.gd")
-const AREA := "crossroads"
+const NEW_AT := SaveSchema.START_AREA
+const CLASS := "res://game/data/generated/classes/warrior.tres"
 const MAX_STEPS := 8              # a long frame (tab in the background) catches up at most this many ticks
+const KEEP_AREAS := 2             # areas whose pictures stay ready, so walking straight back is instant
+const VEIL_FRAMES := 6            # frames spent black after a swap while the phone readies the new pictures (warmup.gd)
+const VEIL_OUT_S := 0.3
 
 var state: GameState
 var auth: HostAuthority
+var keeper: SaveKeeper
+var zoom := ViewZoom.new()
 var me := -1
+var world: WorldView              # the area on screen
 var _acc := 0.0
 var perf := PerfReport.new()
-var _z := 2
-@onready var world: Node2D = $World
+var _areas: Array[WorldView] = [] # built areas, the one on screen last
+var _swap := false                # the rules changed area: build its pictures next frame
+var _black := 0                   # frames left fully black
+var _veil := ColorRect.new()
+var _souls := SoulView.new()
+@onready var holder: Node2D = $World
 @onready var ring: Node2D = $World/Ring
 @onready var bars: Node2D = $World/Bars
 @onready var actors: Node = $Actors
@@ -24,65 +35,134 @@ var _z := 2
 
 
 func _ready() -> void:
-	var tuning := RulesTuning.load_default()
-	var area = AreaLoader.load_area(AREA)
-	for e in area.errors:
-		push_error(e)
-	state = GameState.new(tuning)
+	state = GameState.new(RulesTuning.load_default())
 	state.rng.seed_to(int(Time.get_unix_time_from_system()) & 0x7fffffff)
-	state.set_map(GameMap.from_area(area, String(tuning.zone_of.get(AREA, "cross"))))
-	state.load_spawns()
-	for sp in state.spawns:
-		state.spawn(sp)
 	auth = HostAuthority.new(state)
-	var p := Progress.new_player(state, load("res://game/data/generated/classes/warrior.tres"), 1, state.map.start)
+	auth.dev = true                            # the Dev button, until friends play
+	if keeper == null:                         # a test may hand in its own save file first
+		keeper = SaveKeeper.new(SaveFile.new())
+	var cls: ClassDef = load(CLASS)
+	var saved := keeper.character(cls.id)
+	var p: PlayerModel
+	if saved.is_empty():
+		state.enter_area(NEW_AT)
+		p = Progress.new_player(state, cls, 1, state.map.start)
+		Combat.arrive_safe(state, p)           # a fresh arrival, as the web game's load does
+	else:
+		p = SaveSchema.unpack(state, cls, saved)
 	me = p.id
-	Combat.arrive_safe(state, p)               # a fresh arrival, as the web game's load does
-	world.build(AREA)
-	ring.reparent(world.floor_layer)
-	bars.reparent(world.overlay)
-	actors.setup(state, world)
+	keeper.follow(state, me)
+	_add_veil()
+	actors.setup(state, null)
 	ring.state = state
 	ring.actors = actors
 	ring.me = me
 	bars.state = state
 	bars.actors = actors
+	_souls.setup(state, actors, me)
+	holder.add_child(_souls)
 	hud.setup(state, me)
+	hud.start_over.connect(_start_over)
 	pops.setup(state, actors, me)
-	router.setup(state, auth, me, actors, hud, world.origin)
+	router.setup(state, auth, me, actors, hud, zoom)
 	perf.state = state
 	perf.me = me
 	hud.perf = perf
+	zoom.setup(get_viewport().get_visible_rect().size, int(keeper.data.settings.get("zoom", 0)))
+	zoom.settled.connect(func(step: int) -> void: keeper.set_setting("zoom", step))
 	_layout()
 	get_viewport().size_changed.connect(_layout)
+	state.events.listen(func(kind: StringName, d: Dictionary) -> void:
+		if kind == &"area_changed" and d.player == me:
+			_swap = true)
+	_show_area()
+
+
+func _add_veil() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 8                            # over the world and its numbers, under the HUD
+	_veil.color = Color(0.0196, 0.0196, 0.0275)
+	_veil.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(_veil)
+	add_child(layer)
+
+
+## Puts the area the state is in on screen: built once, kept while it's one of the last few.
+func _show_area() -> void:
+	_swap = false
+	for n: Node2D in [ring, bars, _souls]:
+		n.reparent(holder, false)              # they live inside an area's layers; take them out before it goes
+	if world:
+		holder.remove_child(world)
+	world = null
+	for v in _areas:
+		if v.area_id == state.map.id:
+			world = v
+	if world:
+		_areas.erase(world)
+	else:
+		world = WorldView.new()
+		holder.add_child(world)
+		world.build(state.map.id)
+	_areas.append(world)
+	while _areas.size() > KEEP_AREAS:
+		(_areas.pop_front() as WorldView).queue_free()
+	if world.get_parent() == null:
+		holder.add_child(world)
+	actors.clear(world)
+	pops.clear()
+	router.let_go()
+	ring.reparent(world.floor_layer, false)
+	bars.reparent(world.overlay, false)
+	_souls.reparent(world.overlay, false)
+	_souls.new_area(world.origin)
+	actors.sync(0.0)
 	# Shows every fight picture and number size once, nearly invisible, so the first swing doesn't freeze (warmup.gd).
 	var w := preload("res://screen/warmup.gd").new()
 	pops.add_child(w)
 	w.setup(hud.ui)
+	_black = VEIL_FRAMES
+	_veil.color.a = 1.0
+	_veil.visible = true
 
 
 func _layout() -> void:
 	var vs := get_viewport().get_visible_rect().size
 	hud.layout(vs)
 	pops.ui = hud.ui
-	# Whole-step zoom, the web game's: screen px per game px = max(2, ceil(min(w, h) / 210) - 1).
-	var z: int = maxi(2, ceili(minf(vs.x, vs.y) / 210.0) - 1)
-	cam.zoom = Vector2(z, z)
-	_z = z
-	ActorView.step = 1.0 / z
-	perf.zoom = z
+	zoom.setup(vs, zoom.chosen())
 
 
 func _process(delta: float) -> void:
+	if _swap:
+		if _veil.color.a < 1.0 or not _veil.visible:   # one black frame first, so the cut shows before the work
+			_veil.color.a = 1.0
+			_veil.visible = true
+			return
+		_show_area()
+		_acc = 0.0
+	if _black > 0:
+		_black -= 1
+	elif _veil.visible:
+		_veil.color.a -= minf(delta, 0.05) / VEIL_OUT_S
+		_veil.visible = _veil.color.a > 0.0
 	var t0 := Time.get_ticks_usec()
-	_acc = minf(_acc + delta, GameState.TICK * MAX_STEPS)
-	while _acc >= GameState.TICK:
+	_acc = minf(_acc + delta, GameState.TICK * MAX_STEPS) if _black == 0 else 0.0
+	while _acc >= GameState.TICK and not _swap:
 		router.before_step()
 		actors.remember()
 		auth.step(GameState.TICK)
 		_acc -= GameState.TICK
+	if _swap:                                  # he left on this tick: the old picture stays until the veil
+		return
+	keeper.tick(delta)
 	var t1 := Time.get_ticks_usec()
 	actors.sync(delta, _acc / GameState.TICK)
+	zoom.tick(delta)
+	var z := zoom.now
+	ActorView.step = 1.0 / z
+	perf.zoom = roundi(z)
 	var v: ActorView = actors.view(me)
 	# The camera sits on his drawn feet (whole screen pixels), so he never shakes against the world around him.
 	cam.position = v.feet() if v else cam.position
@@ -90,8 +170,25 @@ func _process(delta: float) -> void:
 	# so on some frames he sat a screen pixel or two off where the world was drawn, and he jittered while walking
 	# (his reports Dec 20 16:38 and 17:00: diagonals worst). One whole-screen-pixel offset for everything, every frame.
 	var vs := get_viewport().get_visible_rect().size
-	get_viewport().canvas_transform = Transform2D(Vector2(_z, 0), Vector2(0, _z), (vs / 2.0 - cam.position * _z).round())
+	get_viewport().canvas_transform = Transform2D(Vector2(z, 0), Vector2(0, z), (vs / 2.0 - cam.position * z).round())
 	world.animate(delta, cam.position)
 	ring.follow()
 	hud.refresh()
 	perf.frame((t1 - t0) / 1000.0, (Time.get_ticks_usec() - t1) / 1000.0)
+
+
+func _start_over() -> void:
+	keeper.forget(state.player(me).cls.id)
+	get_tree().reload_current_scene()
+
+
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_WM_CLOSE_REQUEST]:
+		if keeper and keeper.state:
+			keeper.save_now()                  # the phone was locked or the tab put away
+
+
+func _exit_tree() -> void:
+	for v in _areas:                           # areas kept ready aren't in the tree, so they're let go by hand
+		if v != world:
+			v.free()

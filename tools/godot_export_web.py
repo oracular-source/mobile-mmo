@@ -21,6 +21,10 @@ def main() -> int:
     text = STAMP.read_text()
     STAMP.write_text(re.sub(r'const ID := "[^"]*"', f'const ID := "{build}"', text))
     OUT.mkdir(exist_ok=True)
+    # Walk grids worked out from today's areas, so a build never ships (or spends a second rebuilding) an old one.
+    if subprocess.run(["bash", str(ROOT / "tools" / "godot_bake_areas.sh")]).returncode != 0:
+        print("walk grids failed", file=sys.stderr)
+        return 1
     name = f"slice-{build}"
     r = subprocess.run(["godot", "--headless", "--path", str(GODOT), "--export-release", "Web", str(OUT / f"{name}.html")])
     if r.returncode != 0 or not (OUT / f"{name}.wasm").exists():

@@ -1,0 +1,142 @@
+class_name SaveSchema
+extends RefCounted
+## What a save holds and how old saves are brought up to date. The only file that knows a save's keys (GODOT2: "one
+## save-schema file owns every key and upgrade step"). Plain data in, plain data out: no files, no screen.
+##
+## To change what is saved: raise VERSION, write the new shape in pack/unpack, and add an upgrade step below that turns
+## the version before it into the new one. Never edit an old step: someone's phone may still hold that version.
+##
+##   { version, build, last: "warrior", settings: {zoom}, characters: { warrior: {level, xp, ...} } }
+
+const VERSION := 1
+
+
+static func fresh() -> Dictionary:
+	return {"version": VERSION, "build": BuildStamp.ID, "last": "", "settings": {}, "characters": {}}
+
+
+## version -> the step that makes the next version out of it. Runs oldest first.
+static func _steps() -> Dictionary:
+	return {}
+
+
+## Any readable save, brought up to today's shape. Empty = not a save we can use (damaged, or from a newer game).
+static func upgrade(d: Variant, steps := _steps(), to := VERSION) -> Dictionary:
+	if typeof(d) != TYPE_DICTIONARY or not (d.get("version") is float or d.get("version") is int) or not d.get("characters") is Dictionary:
+		return {}
+	var v := int(d.version)
+	if v < 1 or v > to:
+		return {}
+	while v < to:
+		if not steps.has(v):
+			return {}
+		d = steps[v].call(d)
+		v += 1
+		d.version = v
+	var out := fresh()
+	out.merge(d, true)
+	return out
+
+
+## One character. Fights aren't saved: you come back standing, out of combat, where you were.
+static func pack(s: GameState, p: PlayerModel) -> Dictionary:
+	return {
+		"level": p.lvl, "xp": p.xp, "hp": p.hp, "mp": p.mp, "dead": p.dead,
+		"area": s.map.id, "x": snappedf(p.x, 0.1), "y": snappedf(p.y, 0.1),
+		"clock": snappedf(s.time, 0.1),          # game time played: loot's bad-luck timers count in it
+		"loadout": p.loadout.map(func(a: StringName) -> String: return String(a)),
+		"forks": _text_keys(p.fork_pick),
+		"copper": p.copper, "bags": p.bags.map(_pack_item), "over": p.over.map(_pack_item),
+		"souls": p.souls.map(func(q: Dictionary) -> Dictionary: return {"area": q.area, "x": q.x, "y": q.y, "xp": q.xp}),
+		"soul_told": p.soul_told,
+		"kills": _text_keys(p.kills),
+		"loot_mem": {"first": _text_keys(p.loot_mem.first), "dry": _text_keys(p.loot_mem.dry), "blue_at": _text_keys(p.loot_mem.blue_at)},
+	}
+
+
+## Puts a saved character into the game, in its area. Anything that no longer exists (an item, a spell, an area) is left
+## out rather than breaking the load.
+static func unpack(s: GameState, cls: ClassDef, d: Dictionary) -> PlayerModel:
+	s.time = maxf(s.time, float(d.get("clock", 0.0)))
+	var p := Progress.new_player(s, cls, clampi(int(d.get("level", 1)), 1, s.tuning.level_cap), Vector2.ZERO)
+	p.xp = maxi(0, int(d.get("xp", 0)))
+	var forks: Dictionary = _dict(d, "forks")
+	for lv: String in forks:
+		p.fork_pick[int(lv)] = String(forks[lv])
+	p.rebuild_abilities()
+	var bar: Array = _list(d, "loadout")
+	if bar.size() == 8:
+		p.loadout.assign(bar.map(func(a: Variant) -> StringName: return StringName(str(a))))
+	p.sync_bar()                                 # drops what isn't known any more, adds what is new
+	p.copper = maxi(0, int(d.get("copper", 0)))
+	var i := 0
+	for b: Variant in _list(d, "bags").slice(0, Bags.SIZE):
+		p.bags[i] = _item(b)
+		i += 1
+	for b: Variant in _list(d, "over"):
+		var e := _item(b)
+		if not e.is_empty():
+			p.over.append(e)
+	for q: Variant in _list(d, "souls"):
+		if q is Dictionary and AreaStore.has(str(q.get("area", ""))) and int(q.get("xp", 0)) > 0:
+			p.souls.append({"area": str(q.area), "x": float(q.x), "y": float(q.y), "xp": int(q.xp), "born": -INF})
+	p.soul_told = bool(d.get("soul_told", false))
+	p.kills = _counts(_dict(d, "kills"))
+	var mem := _dict(d, "loot_mem")
+	p.loot_mem = {"first": _counts(_dict(mem, "first")), "dry": _counts(_dict(mem, "dry")), "blue_at": {}}
+	for k: String in _dict(mem, "blue_at"):
+		p.loot_mem.blue_at[StringName(k)] = float(mem.blue_at[k])
+	_stand(s, p, d)
+	return p
+
+
+static func _stand(s: GameState, p: PlayerModel, d: Dictionary) -> void:
+	var area := str(d.get("area", ""))
+	var at := Vector2(float(d.get("x", 0.0)), float(d.get("y", 0.0)))
+	if not AreaStore.has(area) or not s.enter_area(area):
+		s.enter_area(START_AREA)
+		at = s.map.start
+	# A map can change between builds: if the old spot is inside something now, start at the area's own start.
+	Travel.place(s, p, s.map.start if s.map.blocked(at.x, at.y) or s.map.wet_at(at.x, at.y) else at)
+	if bool(d.get("dead", false)):               # closing the game while dead is the same as pressing Respawn
+		Combat.respawn(s, p)
+	else:
+		p.hp = clampf(float(d.get("hp", p.hp)), 1.0, Rules.max_hp(p.cls, p.lvl))
+		p.mp = clampf(float(d.get("mp", p.mp)), 0.0, Rules.max_mp(p.cls, p.lvl))
+		Combat.arrive_safe(s, p)
+
+
+const START_AREA := "crossroads"
+
+
+static func _pack_item(b: Dictionary) -> Dictionary:
+	return {} if b.is_empty() else {"id": String(b.id), "n": b.n, "lv": b.lv}
+
+
+static func _item(b: Variant) -> Dictionary:
+	if not b is Dictionary or not b.has("id") or Bags.item(StringName(str(b.id))) == null:
+		return {}
+	return {"id": StringName(str(b.id)), "n": maxi(1, int(b.get("n", 1))), "lv": maxi(0, int(b.get("lv", 0)))}
+
+
+static func _dict(d: Dictionary, k: String) -> Dictionary:
+	return d[k] if d.get(k) is Dictionary else {}
+
+
+static func _list(d: Dictionary, k: String) -> Array:
+	return d[k] if d.get(k) is Array else []
+
+
+static func _text_keys(d: Dictionary) -> Dictionary:
+	var out := {}
+	for k: Variant in d:
+		out[str(k)] = d[k]
+	return out
+
+
+## name -> whole number (JSON reads every number back as a decimal).
+static func _counts(d: Dictionary) -> Dictionary:
+	var out := {}
+	for k: String in d:
+		out[StringName(k)] = int(d[k])
+	return out

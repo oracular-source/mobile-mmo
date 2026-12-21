@@ -4,9 +4,9 @@ It does not port any drawing code: it opens the real game in headless Chrome, le
 pictures and saves them. 1 PNG pixel = 1 game pixel.
 
 Run from the repo root:  python3 tools/godot_export_area.py crossroads
-Writes godot/assets/<area>/: ground.png, things/*.png, things.json, light.png, glow.png, hit.png, meta.json,
+Writes godot/assets/<area>/: ground.png, flames.png (picture flames), things/*.png, things.json, light.png, glow.png, hit.png, meta.json,
 preview.png (the browser's own 1x composite) and shot_game.png (a phone screenshot of the real game, for comparison)."""
-import base64, functools, hashlib, io, json, os, shutil, sys, threading, time
+import base64, functools, hashlib, io, json, os, sys, threading, time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from PIL import Image
 from playwright.sync_api import sync_playwright
@@ -66,13 +66,27 @@ try{
   dark.width=dw0;dark.height=dh0;
   // 4) Firelight (added with 'lighter'): the baked glow map and the neighbours'.
   const fc=mk(GW,GH),fg=fc.getContext('2d');fg.globalCompositeOperation='lighter';
-  drawLightMap(fg,A.lmGlow,-M,-M,GW,GH,-M,-M);joinLight(A,'lmGlow',fg,-M,-M,GW,GH,-M,-M);out.glow=url(fc);
+  drawLightMap(fg,A.lmGlow,-M,-M,GW,GH,0,0);joinLight(A,'lmGlow',fg,-M,-M,GW,GH,0,0); // 0,0: this canvas isn't shifted by the camera, as the game's is
+  out.glow=url(fc);
   // 5) Preview: ground, things in sort order, darkness over, firelight added, then the flames (as drawGlows draws them now).
   const pc=mk(GW,GH),pg=pc.getContext('2d');pg.imageSmoothingEnabled=false;pg.drawImage(gc,0,0);
   for(const {e} of L){if(e.prop)pg.drawImage(e.tree.c,e.sx,e.sy,e.w,e.h,e.px+M,e.py+M,e.w,e.h);else pg.drawImage(e.tree.c,e.px+M,e.py+M)}
   pg.drawImage(lc,0,0);pg.globalCompositeOperation='lighter';pg.drawImage(fc,0,0);pg.globalCompositeOperation='source-over';
   lx=pg;pg.setTransform(1,0,0,1,M,M);A.flames.forEach(f=>{try{glowFlame(f)}catch(err){}});pg.setTransform(1,0,0,1,0,0);
   out.preview=url(pc);
+  // 5b) Flames that are pictures now (OLD1 campfires and lanterns): every frame of each look, drawn by the game's own glowFlame at the
+  //     moment that frame shows. FB x FB canvas with the flame's position at (FB/2, FB-12).
+  const FB=48,t0=time;out.strips={};
+  A.flames.forEach(f=>{f._k='';const camp=f.camp&&typeof CAMPFIRE2!=='undefined',l2=f.l2&&typeof LANTERN2!=='undefined';if(!camp&&!l2)return;
+    const n=(camp?cf2Take(f.look):lamp2Take(f.look)).flame.length,fps=camp?9:6,ph=f.x*(camp?0.37:0.29),k=(camp?'campfire_':'lantern_')+(f.look||'A')+(f.lw?'_w':'');
+    f._k=k;f._ph=ph;if(out.strips[k])return;const S0=out.strips[k]={fps,n,pics:[]};
+    for(let i=0;i<n;i++){const c=mk(FB,FB),g=c.getContext('2d');lx=g;g.setTransform(1,0,0,1,FB/2-f.x,FB-12-f.y);
+      time=(((i-ph)%n+n)%n+0.01)/fps+n/fps*100;const h=f.hid;f.hid=false;glowFlame(f);f.hid=h;S0.pics.push(url(c))}});
+  time=t0;lx=pg;
+  // 5c) FL1's rule (js/render.js flmDraw): a flame or cap that something in front of overlaps is drawn in the depth sort, just before it.
+  //     Here the still part, trees and buildings: the sort line of the first one, or null. Characters are checked live.
+  const front=(by,x0,y0,x1,y1)=>{let m=null;A.trees.forEach(e=>{const y=e.prop?e.y-5:e.y;if(y>by&&x1>e.b[0]&&x0<e.b[2]+1&&y1>e.b[1]&&y0<e.b[3]+1&&(m===null||e.y<m))m=e.y});return m===null?null:m+M};
+  A.flames.forEach(f=>{f._fr=front(f.by,f.x-3,f.y-7,f.x+7,f.y+3)});(A.caps||[]).forEach(c=>{c._fr=front(c.by,c.x-2,c.y-10,c.x+18,c.y+16)});
   // 6) Collision: the fine hit grid blocked() reads (1 = solid), as a picture, one pixel per cell.
   const mp=A.map,C=mp.hitCell||HIT_CELL,hw=mp.hitW,hh=mp.hit.length/hw,hc=mk(hw,hh),hg=hc.getContext('2d'),hi=hg.createImageData(hw,hh);
   for(let k=0;k<mp.hit.length;k++){const v=mp.hit[k]===1?0:255;hi.data[k*4]=hi.data[k*4+1]=hi.data[k*4+2]=v;hi.data[k*4+3]=255}
@@ -84,7 +98,10 @@ out.meta={tile:T,margin:M,map_w_px:W,map_h_px:H,w_tiles:A.w,h_tiles:A.h,
   start:[A.start.x+M,A.start.y+M],start_map:[A.start.x,A.start.y],
   tint_name:A.tint,tint:AT,blend:A.blend||[],
   lights:A.lights.map(l=>({x:l.x+M,y:l.y+M,r:l.r,w:l.w||0,c:l.c||0})),
-  flames:A.flames.map(f=>({x:f.x+M,y:f.y+M,sort_y:f.by+M,big:f.big?1:0,tiny:f.tiny?1:0,lamp:f.lamp?1:0,camp:f.camp?1:0,hidden:!!f.hid,kind:f.k||''})),
+  flames:A.flames.map(f=>({x:f.x+M,y:f.y+M,sort_y:f.by+M,big:f.big?1:0,tiny:f.tiny?1:0,lamp:f.lamp?1:0,camp:f.camp?1:0,hidden:!!f.hid,kind:f.k||'',front_y:f._fr,...(f._k?{strip:f._k,phase:f._ph}:{})})),
+  shafts:(A.shafts||[]).map(s=>({x:s.x+M,y:s.y+M,phase:s.ph})),motes:(A.motes||[]).map(m=>({x:m.x+M,y:m.y+M})),
+  glow_caps:(A.caps||[]).map(c=>({x:c.x+M,y:c.y+M,sort_y:c.by+M,front_y:c._fr,phase:c.ph,spots:c.spots.map(q=>[q[0],q[1]-2])})),
+  rat_holes:A.holes.filter(h=>h.mx!==undefined).map(h=>({x:h.x+M,y:h.y+M,mouth:[h.mx+M,h.my+M,h.mw],floor_y:h.f+M})),
   fogs:A.fogs.map(z=>({x:z.x+M,y:z.y+M,w:z.w,h:z.h})),
   critters:(A.critDefs||[]).map(c=>({kind:c.kind,x:c.x+M,y:c.y+M,n:c.n})),
   exits:A.exits.map(e=>({name:e.name,tx:e.tx,ty:e.ty,to:e.to})),
@@ -99,8 +116,6 @@ def b64img(s):
 
 def main(area):
     out = os.path.join(ROOT, 'godot', 'assets', area)
-    if os.path.isdir(os.path.join(out, 'things')):
-        shutil.rmtree(os.path.join(out, 'things'))  # re-runnable: old thing pictures never linger
     os.makedirs(os.path.join(out, 'things'), exist_ok=True)
     srv = serve()
     url = 'http://127.0.0.1:%d/' % PORT
@@ -152,6 +167,27 @@ def main(area):
     b64img(r['preview']).save(os.path.join(out, 'preview.png'))
     b64img(r['hit']).convert('L').save(os.path.join(out, 'hit.png'))
 
+    # Flame strips: one row of equal frames per look, trimmed together, with where the flame's position sits in a frame.
+    # All looks share one sheet (flames.png: a row each, and one white pixel for the flames drawn as rectangles), so every flame is one draw call.
+    strips, rows = {}, []
+    for old in os.listdir(out):
+        if (old.startswith('flame_') or old == 'flames.png') and old.endswith('.png'):
+            os.remove(os.path.join(out, old))
+    sy = 2
+    for k, S in sorted(r['strips'].items()):
+        ims = [b64img(x) for x in S['pics']]
+        bbs = [b for b in (im.getchannel('A').getbbox() for im in ims) if b]
+        x0, y0, x1, y1 = min(b[0] for b in bbs), min(b[1] for b in bbs), max(b[2] for b in bbs), max(b[3] for b in bbs)
+        rows += [(im.crop((x0, y0, x1, y1)), i * (x1 - x0), sy) for i, im in enumerate(ims)]
+        strips[k] = {'y': sy, 'frames': S['n'], 'fps': S['fps'], 'frame_size': [x1 - x0, y1 - y0], 'offset': [x0 - 24, y0 - 36]}
+        sy += y1 - y0 + 1
+    if strips:
+        sheet = Image.new('RGBA', (max(x + im.width for im, x, _ in rows), sy), (0, 0, 0, 0))
+        sheet.putpixel((0, 0), (255, 255, 255, 255))
+        for im, x, y in rows:
+            sheet.paste(im, (x, y))
+        sheet.save(os.path.join(out, 'flames.png'))
+
     # Thing pictures: trimmed to their drawn pixels, named by content so the same picture is one file.
     names, offs, sizes = [], [], []
     for s in r['imgs']:
@@ -177,8 +213,10 @@ def main(area):
         used.add(n)
         things.append({'img': n, 'x': x, 'y': y, 'sort_y': t['sort_y'], 'kind': t['kind'],
                        'fades': t['fades'], 'live': t['live'], 'box': t['box']})
-    for n in set(x for x in names if x) - used:
-        os.remove(os.path.join(out, n))
+    # Re-runnable: old thing pictures never linger; ones still used keep their Godot .import file (and its id).
+    for f in os.listdir(os.path.join(out, 'things')):
+        if 'things/' + f.replace('.png.import', '.png') not in used:
+            os.remove(os.path.join(out, 'things', f))
     with open(os.path.join(out, 'things.json'), 'w') as f:
         f.write('[\n' + ',\n'.join(json.dumps(t, separators=(',', ':')) for t in things) + '\n]\n')
 
@@ -208,10 +246,20 @@ def main(area):
             'colour (255,150,60), alpha a*w/255 * v*v, v = max(0, 1 - hypot(dx, dy*1.15)/rr). The baked light itself does not flicker.'),
         'lights': m['lights'],
         'flames': m['flames'],
+        'flame_strips': strips,
+        'flame_strips_note': ('A flame with `strip` is a row of pictures in flames.png (top `y`, frames side by side; pixel 0,0 is white), not the drawn flame below: frame = floor(t * fps + phase) mod frames, '
+                              'its top-left at (x, y) + offset.'),
+        'rat_holes': m['rat_holes'],
+        'rat_holes_note': ('Where Gnawbone\'s rats climb out (js/anim.js emergeDraw): mouth = [left, top, width] of the dark hole, floor_y = '
+                           'the floor line under it; x, y = where the rat really stands (same order and spots as rat_holes in area.json).'),
+        'shafts': m['shafts'], 'motes': m['motes'], 'glow_caps': m['glow_caps'],
+        'live_glow_note': ('Drawn live after the light, not in any picture here: shafts and motes = daylight beams and their dust '
+                           '(js/world.js drawGlows, A.shafts / A.motes), glow_caps = the breathing cap tops (glowCap; spots are offsets from x, y).'),
         'flames_note': ('Flames are drawn after the light, unlit, animated (world.js glowFlame / flame): tiny = 1x2 px candle '
                         '#ffb347 with a #ffe9a8 top pixel, flickering 6 fps; lamp = a 2x3 px #ffd27a/#ffb347 at (x+4, y-4); otherwise '
                         'the flame() sprite (big for campfires and braziers). hidden = behind a tree crown, never drawn. sort_y: '
-                        'a character whose feet are south of it (y > sort_y) and overlaps it covers the flame.'),
+                        'a character whose feet are south of it (y > sort_y) and overlaps it covers the flame: it is then drawn in the '
+                        'depth sort, before the darkness. front_y: the sort line of the first tree or building that always does so, or null.'),
         'fogs': m['fogs'],
         'fogs_note': ('Live mist (area.js drawAreaFog): per fog rect, round(w*h/2600)+2 blobs 96x48, radial white-green '
                       'rgba(190,210,205,0.55 -> 0) squashed to half height, at alpha 0.22, drifting sideways 18 px on a slow sine. '
@@ -232,7 +280,7 @@ def main(area):
         'notes': [
             'All positions are in ground.png pixel space (top-left = 0,0); add origin to map pixels to get there.',
             'ground.png includes %d px of edge past every map side: the game\'s mirrored edge strips plus the neighbours\' real ground past joined borders.' % M,
-            'things include the edge woods and the neighbours\' trees past joined borders (Wolfwood north, graveyard west). Their crowns can reach past ground.png; positions may be negative.',
+            'things include the edge woods and the neighbours\' trees past joined borders (at the crossroads: Wolfwood north, graveyard west). Their crowns can reach past ground.png; positions may be negative.',
             'live=true things animate in the game (a swinging bell, stable horses, the orb eye); they are exported as their still picture.',
             'Not in these files (drawn live in the game): critters (moths, crows, frogs, owl), fog, flames, mobs, NPCs, the creek wading effect.',
             'The game draws the light maps (2x2 px cells) with smoothing; light.png/glow.png are those maps as Chrome draws them at this alignment, so they can differ from a moving camera by at most a rounding step.',

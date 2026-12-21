@@ -17,48 +17,48 @@
   "001000000000000001000001111110000000010000000000",
   "000001111110000100000001111111001000000001000000",
   "000111111111100001010001111111000000000010000000",
-  "001111111111110000010000111111100000000000100111",
-  "001111111111110000100001011111000000010001101011",
-  "011111111111111000000001111111100110101111111111",
-  "001111111111110000010001111111111101110111111111",
-  "001111111111110000100001111111111111111111111111",
-  "000011100001110000000011111111011111111111111111",
-  "001111110111110110011111111111111111111111111111",
-  "011111111111111111111111111111111111111101011100",
-  "101111111111111111111111111111111111100110011000",
-  "001111111111111111111111111111111011111111111100",
-  "001111111111111111111101111110101000111111111000",
-  "111111111111111111111111111111100000111111111100",
-  "111111111111111111111111111111000100111111111100",
-  "111111111111111111110010111111000000111111111100",
-  "111111111111111110000010111111000000111111111000",
-  "111011111001100000000011111111001000011111110000",
-  "111110000000100000100011111111010001011111110000",
-  "000000000111000000000011111111000010111111110000",
-  "010001011111000000000011111111001110011111111100",
-  "000000111111100100000111111111111111111000010100",
-  "000001111111110000111111111101111111111000011110",
-  "000000111111100000111111111111111111101000010100",
-  "000010011110000000110111111111111111111111111100",
-  "000000000110011111111111111111111111110111111000",
-  "111110111111111111100011111111111111111101110000",
-  "111101111011111111111111111111110111101000100000",
-  "111111111111111111111111111011111110000000000000",
-  "111111111111111111111111111111101000110000001000",
-  "111111111111111111111111111110000000000100000000",
-  "111111111110001111110111111110101000100000000000",
-  "111111111110001111000111111110000110001000000000",
-  "110101111111111111001111111111011111001000000000",
-  "000000111111111110101111111110111111100000000000",
-  "100011111101111111011111111111111111100000000000",
-  "000011111100111111100111111111111111100000000000",
-  "000011111000011111001110011000011111000100000000",
-  "000111111001000110010110011001000100000000000010",
-  "010001100000000000001110011001110001001000000010",
-  "000000000000000000011000011000011000000000000000",
-  "001000000011001000000011111111000000000000000000",
-  "000000001001000000001111111111110000000011101000",
-  "010000000010000000011111111111111000000000000001"
+  "001111111111110100010010111111100100111000101111",
+  "001111111111111000101101011101000011011111101111",
+  "011111111111111100110001111111100110101101111111",
+  "001111111111110000110111111111111101110111111111",
+  "001111111111110101101001111111011111111111111111",
+  "000111111011110111101111111111011111111111111111",
+  "001111110111111110011111111111111111111111110111",
+  "011111111111111111111111111111111111111101111101",
+  "101111111111111111111111111111111111011110111111",
+  "001111111111111111111111111111111011111111111101",
+  "001111111111111111111101111110111111111111111011",
+  "111111111111111111111111111111111110111111111101",
+  "111111111111111111111111111111110111111111111111",
+  "111111111111111111110011111111111111111111111111",
+  "111111111111111101101110111111011101111111111010",
+  "111011111111111100111111111111111111011111110011",
+  "111111101110110111111111111111111111011111110111",
+  "000111111111111110111111111111111011111111110110",
+  "010011111111011100110110111111011110111111111110",
+  "000110111111111111111111111111111111111000010111",
+  "000111111111111111111111111101111111111000011111",
+  "000111111111101010111111111111111111101000010110",
+  "000111111111111011110111111111111111111111111111",
+  "000101100111011101111110111111111111110111111011",
+  "111111111111111111100011111111111111111111111111",
+  "111101111110111111111111111111110111111111110111",
+  "111111111111111111111111111011111110111111111110",
+  "111111111111111111111111111111111111110111111011",
+  "111111111111111111111111111111101111111111111011",
+  "111111111110001111111101111111111101111111111111",
+  "111111011110001111111111111111111111111101101110",
+  "110111111111111111011110111111111111011110111111",
+  "000110111110111110111111111110111111111111111101",
+  "100111111111111111011111111111111111101011101111",
+  "000111111101111111110111111111111111110111111111",
+  "000011111111111111101110011000111111101111111101",
+  "000111110110110110011110011001110111011101101111",
+  "010111111111111110111110011001111111111111111111",
+  "000101111011111111111000011000011111111111111111",
+  "000000000000000000000011111111000000000000000000",
+  "000001111011111011001111111111110011110111011110",
+  "010001101110111101011111111111111000111111111111"
  ],
  "hit": {
   "img": "hit.png",
@@ -104,15 +104,15 @@
    "c": 0
   },
   {
-   "x": 952,
-   "y": 732,
+   "x": 958,
+   "y": 735,
    "r": 44,
    "w": 26,
    "c": 0
   },
   {
-   "x": 424,
-   "y": 796,
+   "x": 430,
+   "y": 798,
    "r": 44,
    "w": 26,
    "c": 0
@@ -136,6 +136,20 @@
    "y": 1018,
    "r": 34,
    "w": 22,
+   "c": 0
+  },
+  {
+   "x": 232,
+   "y": 746,
+   "r": 44,
+   "w": 26,
+   "c": 0
+  },
+  {
+   "x": -24,
+   "y": 650,
+   "r": 44,
+   "w": 26,
    "c": 0
   },
   {
@@ -167,8 +181,8 @@
    "c": 0
   },
   {
-   "x": 792,
-   "y": 332,
+   "x": 798,
+   "y": 335,
    "r": 44,
    "w": 26,
    "c": 0
@@ -195,8 +209,8 @@
    "c": 0
   },
   {
-   "x": 834,
-   "y": 1132,
+   "x": 888,
+   "y": 1114,
    "r": 44,
    "w": 26,
    "c": 0
@@ -209,8 +223,8 @@
    "c": 0
   },
   {
-   "x": 648,
-   "y": 1164,
+   "x": 654,
+   "y": 1166,
    "r": 44,
    "w": 26,
    "c": 0
@@ -247,29 +261,38 @@
    "lamp": 0,
    "camp": 1,
    "hidden": false,
-   "kind": "campfire"
+   "kind": "campfire",
+   "front_y": null,
+   "strip": "campfire_A",
+   "phase": 121.36
   },
   {
-   "x": 952,
-   "y": 735,
-   "sort_y": 747.99,
+   "x": 958,
+   "y": 738,
+   "sort_y": 748.99,
    "big": 0,
    "tiny": 0,
    "lamp": 1,
    "camp": 0,
    "hidden": false,
-   "kind": "lantern"
+   "kind": "lantern",
+   "front_y": null,
+   "strip": "lantern_C",
+   "phase": 175.73999999999998
   },
   {
-   "x": 424,
-   "y": 799,
-   "sort_y": 811.99,
+   "x": 430,
+   "y": 801,
+   "sort_y": 812.99,
    "big": 0,
    "tiny": 0,
    "lamp": 1,
    "camp": 0,
    "hidden": false,
-   "kind": "lantern"
+   "kind": "lantern",
+   "front_y": null,
+   "strip": "lantern_A",
+   "phase": 22.619999999999997
   },
   {
    "x": 740,
@@ -280,7 +303,8 @@
    "lamp": 1,
    "camp": 0,
    "hidden": false,
-   "kind": "town_gate"
+   "kind": "town_gate",
+   "front_y": 1023
   },
   {
    "x": 785,
@@ -291,7 +315,36 @@
    "lamp": 1,
    "camp": 0,
    "hidden": false,
-   "kind": "town_gate"
+   "kind": "town_gate",
+   "front_y": 1023
+  },
+  {
+   "x": 232,
+   "y": 749,
+   "sort_y": 764.99,
+   "big": 0,
+   "tiny": 0,
+   "lamp": 1,
+   "camp": 0,
+   "hidden": false,
+   "kind": "lantern",
+   "front_y": null,
+   "strip": "lantern_B",
+   "phase": -34.8
+  },
+  {
+   "x": -24,
+   "y": 653,
+   "sort_y": 668.99,
+   "big": 0,
+   "tiny": 0,
+   "lamp": 1,
+   "camp": 0,
+   "hidden": false,
+   "kind": "lantern",
+   "front_y": 717,
+   "strip": "lantern_B",
+   "phase": -109.03999999999999
   },
   {
    "x": 312,
@@ -302,7 +355,8 @@
    "lamp": 0,
    "camp": 0,
    "hidden": false,
-   "kind": "torch"
+   "kind": "torch",
+   "front_y": 749
   },
   {
    "x": 312,
@@ -313,7 +367,8 @@
    "lamp": 0,
    "camp": 0,
    "hidden": false,
-   "kind": "torch"
+   "kind": "torch",
+   "front_y": 844
   },
   {
    "x": 188,
@@ -324,29 +379,34 @@
    "lamp": 0,
    "camp": 0,
    "hidden": false,
-   "kind": "flowers"
+   "kind": "flowers",
+   "front_y": 839
   },
   {
    "x": 712,
    "y": 107,
-   "sort_y": 105.99000000000001,
+   "sort_y": 107.99000000000001,
    "big": 1,
    "tiny": 0,
    "lamp": 0,
    "camp": 0,
    "hidden": false,
-   "kind": "campfire"
+   "kind": "campfire",
+   "front_y": 189
   },
   {
-   "x": 792,
-   "y": 335,
-   "sort_y": 347.99,
+   "x": 798,
+   "y": 338,
+   "sort_y": 348.99,
    "big": 0,
    "tiny": 0,
    "lamp": 1,
    "camp": 0,
    "hidden": false,
-   "kind": "lantern"
+   "kind": "lantern",
+   "front_y": null,
+   "strip": "lantern_C",
+   "phase": 129.34
   },
   {
    "x": 768,
@@ -357,7 +417,8 @@
    "lamp": 0,
    "camp": 0,
    "hidden": false,
-   "kind": "campfire"
+   "kind": "campfire",
+   "front_y": null
   },
   {
    "x": 654,
@@ -368,18 +429,22 @@
    "lamp": 0,
    "camp": 0,
    "hidden": false,
-   "kind": "forge"
+   "kind": "forge",
+   "front_y": 1263
   },
   {
-   "x": 830,
-   "y": 1135,
-   "sort_y": 1134,
+   "x": 888,
+   "y": 1117,
+   "sort_y": 1132.99,
    "big": 0,
    "tiny": 0,
    "lamp": 1,
    "camp": 0,
    "hidden": false,
-   "kind": "lantern"
+   "kind": "lantern",
+   "front_y": null,
+   "strip": "lantern_B",
+   "phase": 155.44
   },
   {
    "x": 683,
@@ -390,18 +455,22 @@
    "lamp": 1,
    "camp": 0,
    "hidden": false,
-   "kind": "gem_table"
+   "kind": "gem_table",
+   "front_y": null
   },
   {
-   "x": 648,
-   "y": 1167,
-   "sort_y": 1179.99,
+   "x": 654,
+   "y": 1169,
+   "sort_y": 1180.99,
    "big": 0,
    "tiny": 0,
    "lamp": 1,
    "camp": 0,
    "hidden": false,
-   "kind": "lantern"
+   "kind": "lantern",
+   "front_y": 1196,
+   "strip": "lantern_A",
+   "phase": 87.58
   },
   {
    "x": 809,
@@ -412,10 +481,72 @@
    "lamp": 1,
    "camp": 0,
    "hidden": false,
-   "kind": "stable"
+   "kind": "stable",
+   "front_y": 1295
   }
  ],
- "flames_note": "Flames are drawn after the light, unlit, animated (world.js glowFlame / flame): tiny = 1x2 px candle #ffb347 with a #ffe9a8 top pixel, flickering 6 fps; lamp = a 2x3 px #ffd27a/#ffb347 at (x+4, y-4); otherwise the flame() sprite (big for campfires and braziers). hidden = behind a tree crown, never drawn. sort_y: a character whose feet are south of it (y > sort_y) and overlaps it covers the flame.",
+ "flame_strips": {
+  "campfire_A": {
+   "y": 2,
+   "frames": 6,
+   "fps": 9,
+   "frame_size": [
+    5,
+    8
+   ],
+   "offset": [
+    -2,
+    -8
+   ]
+  },
+  "lantern_A": {
+   "y": 11,
+   "frames": 5,
+   "fps": 6,
+   "frame_size": [
+    3,
+    4
+   ],
+   "offset": [
+    -1,
+    -4
+   ]
+  },
+  "lantern_B": {
+   "y": 16,
+   "frames": 5,
+   "fps": 6,
+   "frame_size": [
+    4,
+    5
+   ],
+   "offset": [
+    -2,
+    -5
+   ]
+  },
+  "lantern_C": {
+   "y": 22,
+   "frames": 5,
+   "fps": 6,
+   "frame_size": [
+    3,
+    4
+   ],
+   "offset": [
+    -1,
+    -4
+   ]
+  }
+ },
+ "flame_strips_note": "A flame with `strip` is a row of pictures in flames.png (top `y`, frames side by side; pixel 0,0 is white), not the drawn flame below: frame = floor(t * fps + phase) mod frames, its top-left at (x, y) + offset.",
+ "rat_holes": [],
+ "rat_holes_note": "Where Gnawbone's rats climb out (js/anim.js emergeDraw): mouth = [left, top, width] of the dark hole, floor_y = the floor line under it; x, y = where the rat really stands (same order and spots as rat_holes in area.json).",
+ "shafts": [],
+ "motes": [],
+ "glow_caps": [],
+ "live_glow_note": "Drawn live after the light, not in any picture here: shafts and motes = daylight beams and their dust (js/world.js drawGlows, A.shafts / A.motes), glow_caps = the breathing cap tops (glowCap; spots are offsets from x, y).",
+ "flames_note": "Flames are drawn after the light, unlit, animated (world.js glowFlame / flame): tiny = 1x2 px candle #ffb347 with a #ffe9a8 top pixel, flickering 6 fps; lamp = a 2x3 px #ffd27a/#ffb347 at (x+4, y-4); otherwise the flame() sprite (big for campfires and braziers). hidden = behind a tree crown, never drawn. sort_y: a character whose feet are south of it (y > sort_y) and overlaps it covers the flame: it is then drawn in the depth sort, before the darkness. front_y: the sort line of the first tree or building that always does so, or null.",
  "fogs": [
   {
    "x": 400,
@@ -708,7 +839,7 @@
  "notes": [
   "All positions are in ground.png pixel space (top-left = 0,0); add origin to map pixels to get there.",
   "ground.png includes 352 px of edge past every map side: the game's mirrored edge strips plus the neighbours' real ground past joined borders.",
-  "things include the edge woods and the neighbours' trees past joined borders (Wolfwood north, graveyard west). Their crowns can reach past ground.png; positions may be negative.",
+  "things include the edge woods and the neighbours' trees past joined borders (at the crossroads: Wolfwood north, graveyard west). Their crowns can reach past ground.png; positions may be negative.",
   "live=true things animate in the game (a swinging bell, stable horses, the orb eye); they are exported as their still picture.",
   "Not in these files (drawn live in the game): critters (moths, crows, frogs, owl), fog, flames, mobs, NPCs, the creek wading effect.",
   "The game draws the light maps (2x2 px cells) with smoothing; light.png/glow.png are those maps as Chrome draws them at this alignment, so they can differ from a moving camera by at most a rounding step."

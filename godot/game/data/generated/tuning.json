@@ -34,6 +34,21 @@
   "wardHP": 1.1
  },
  "CAST_PUSH": 0.15,
+ "CHEST_ODDS": {
+  "crossroads": {
+   "cu": 5,
+   "lv": 2,
+   "rare": 0,
+   "unc": 0.25
+  },
+  "rat_tunnel": {
+   "cu": 10,
+   "lv": 4,
+   "rare": 0.025,
+   "unc": 0.4
+  }
+ },
+ "CHEST_REFILL": 1200,
  "CRIT": {
   "base": 0.05,
   "cls": {
@@ -58,6 +73,11 @@
   1.19,
   1.19
  ],
+ "HOLE_CLIMB": {
+  "climb": 0.9,
+  "down": 0.5,
+  "turn": 0.35
+ },
  "KILLS_PER_LEVEL": [
   0,
   8,
@@ -111,6 +131,12 @@
   "snare": 0.5
  },
  "PSPEED": 34,
+ "RIM": {
+  "hold": 0.15,
+  "into": 0.6,
+  "reach": 6,
+  "tapReach": 16
+ },
  "ROLL": {
   "hit": [
    0.85,
@@ -143,6 +169,12 @@
   "hp": 50,
   "hpl": 20
  },
+ "SUMMON_TEXT": {
+  "gnaw_pile": {
+   "act": "You toss the severed paw onto the bones. Something huge scrabbles in the walls...",
+   "hint": "A heap of gnawed bones. A severed paw from the tunnel rats might draw out whatever made it."
+  }
+ },
  "TOUGH_RANGE": [
   0.5,
   2
@@ -153,6 +185,7 @@
   "grow": 1.08
  },
  "ZONE_OF": {
+  "boar_cave": "boarcave",
   "chapel": "chapel",
   "crossroads": "cross",
   "crypt": "crypt",
@@ -163,7 +196,8 @@
   "town1": "town",
   "wolfwood": "wolf"
  },
- "_source": "js/data/*.js, combat.js (ROLL LVGAP CAST_PUSH DOT_TICK MOBX ARRIVE), state.js (GCD PSPEED BUFFX), fx.js (WADE)",
+ "_source": "js/data/*.js, combat.js (ROLL LVGAP CAST_PUSH DOT_TICK MOBX ARRIVE), state.js (GCD PSPEED BUFFX), fx.js (WADE), path.js (RIM), world.js (HOLE_CLIMB SUMMON_TEXT)",
+ "orbChest": 0.1,
  "pools": {
   "warrior": {
    "common": [

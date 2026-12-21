@@ -11,6 +11,7 @@ var pics: SpriteSet
 var state: GameState
 var origin := Vector2.ZERO
 var gone := false                 # the rules removed it (a body): it plays its death out on its own clock, then fades
+var hole := {}                    # the wall hole it is climbing out of (world_view.hole_near)
 var _d := "se"                    # the 8-way view showing now
 var _dead_t := -1.0               # real seconds since it fell (bodies outlive the model by a moment)
 var _phase := 0.0                 # idle loop phase (from the spawn spot, so a camp doesn't breathe in step)
@@ -117,7 +118,52 @@ func _show_player(p: PlayerModel) -> void:
 		_body.position.y += 2
 
 
+## js/anim.js emergeDraw. Head-on down through the hole's dark mouth, out onto the floor, then it turns side-on and slides
+## to where it really stands. Returns true while it is drawn head-on (by _draw, clipped to the mouth and the floor).
+const CLIMB := 0.9
+const DOWN := 0.5
+const TURN := 0.35
+
+
+func _climbing(m: MobModel) -> bool:
+	if hole.is_empty() or pics.climb.is_empty():
+		return false
+	var t := state.time - m.pose_at
+	if m.climb <= 0.0 or _dead_t >= 0.0:
+		hole = {}
+		_body.visible = true
+		queue_redraw()
+		return false
+	_body.visible = t >= CLIMB + DOWN
+	_shadow.visible = _body.visible
+	queue_redraw()
+	if not _body.visible:
+		return true
+	var k := clampf((t - CLIMB - DOWN) / TURN, 0.0, 1.0)
+	var foot := Vector2(hole.mouth[0] + hole.mouth[2] / 2.0, hole.floor_y + 7.0)
+	position = feet() + ((foot - feet()) * (1.0 - k * k * (3.0 - 2.0 * k))).round()
+	return false
+
+
+func _draw_climb(m: MobModel) -> void:
+	var t := state.time - m.pose_at
+	if t >= CLIMB + DOWN:
+		return
+	var tex: Texture2D = pics.climb[int(t / pics.climb_frame_s) % pics.climb.size()]
+	var my: float = hole.mouth[1]
+	var f: float = hole.floor_y
+	var foot := my + 3.0 + (f - my - 3.0) * t / CLIMB if t < CLIMB else f + 7.0 * (t - CLIMB) / DOWN
+	var sz := tex.get_size()
+	var at := Vector2(roundf(hole.mouth[0] + hole.mouth[2] / 2.0 - sz.x / 2.0), roundf(foot - sz.y))
+	for clip: Rect2 in [Rect2(hole.mouth[0], my, hole.mouth[2], f + 1.0 - my), Rect2(hole.mouth[0] - 20.0, f + 1.0, hole.mouth[2] + 40.0, 40.0)]:
+		var r := Rect2(at, sz).intersection(clip)
+		if r.has_area():
+			draw_texture_rect_region(tex, Rect2(r.position - position, r.size), Rect2(r.position - at, r.size))
+
+
 func _show_mob(m: MobModel) -> void:
+	if _climbing(m):
+		return
 	var side := "e" if m.dir >= 0 else "w"
 	if _dead_t >= 0.0 and not pics.dead.is_empty():
 		var frames: Array = pics.dead[side]
@@ -140,6 +186,11 @@ func _show_mob(m: MobModel) -> void:
 		var nudge := Vector2(m.face.x, m.face.y * 0.7) * push
 		_show(e.bite[k], e.anchor, pics.bite_shadow.get(e.bite_view, e.shadow), e.shadow_off, nudge)
 		return
+	if pics.moves.has(String(m.pose)):
+		var mv: Dictionary = pics.moves[String(m.pose)]
+		var fr2: Array = mv[side]
+		_show(fr2[mini(SpriteSet.frame_at(mv.frame_s, since, false), fr2.size() - 1)], mv.anchor, e.shadow, e.shadow_off)
+		return
 	if m.state == &"chase" and not m.moved and m.atk < float(bt.wind) and e.bite.size() >= 4:
 		_show(e.bite[0], e.anchor, pics.bite_shadow.get(e.bite_view, e.shadow), e.shadow_off)
 		return
@@ -155,6 +206,8 @@ func _show_mob(m: MobModel) -> void:
 
 func _draw() -> void:
 	if pics != null:
+		if not hole.is_empty() and model is MobModel:
+			_draw_climb(model as MobModel)
 		return
 	var c: Color = PLACEHOLDER.get((model as MobModel).type if model is MobModel else &"", Color("#c8b48a"))
 	draw_rect(Rect2(-5, -1, 11, 2), Color(0, 0, 0, 0.5))

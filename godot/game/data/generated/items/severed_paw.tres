@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"severed_paw"
+display_name = "Severed Paw"
+rarity = &"key"
+value = 1
+stackable = true
+description = "Summon key · lay it on the bone pile at the bottom of the rat tunnel to call Old Gnawbone"

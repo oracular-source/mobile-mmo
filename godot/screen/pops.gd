@@ -23,6 +23,14 @@ func setup(s: GameState, a: Node, player_id: int) -> void:
 	s.events.listen(_on_event)
 
 
+## A new area: words still floating belong to the old one.
+func clear() -> void:
+	for p in _live:
+		p[0].queue_free()
+	_live.clear()
+	_wait.clear()
+
+
 func _on_event(kind: StringName, d: Dictionary) -> void:
 	match kind:
 		&"hit":
@@ -39,6 +47,10 @@ func _on_event(kind: StringName, d: Dictionary) -> void:
 		&"healed":
 			if d.player == me:
 				_add(0.0, me, "+%d" % int(round(d.amount)), Color("#7ee081"), 24)
+		&"calls_adds":
+			_add(0.0, d.mob, "SQUEAL!", Color("#ffb37a"), 30)
+		&"flees":
+			_add(0.0, d.mob, "flees!", Color("#ffb37a"), 20)
 		&"stunned":
 			_add(0.0, d.mob, "Stunned", Color("#9fb4ee"), 20)
 		&"level_up":

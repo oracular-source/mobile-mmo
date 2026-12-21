@@ -5,6 +5,7 @@ extends RefCounted
 ## Pilot: players use the monsters' grid too (the web game's own tap grid also keeps you off exit tiles: to do).
 
 const T := 16
+const BAKE_VERSION := 1              # raise when the walk grid is worked out differently (area_store.gd)
 const FAR := 0xffff
 const LOOK := 4                      # path.js PATH_LOOK: tiles ahead it looks to cut corners
 const CACHE := 24
@@ -250,6 +251,49 @@ func _sync() -> void:
 				var dd: Vector2i = DIRS[k]
 				if _step(x, y, dd.x, dd.y):
 					_nbr[(y * map.w + x) * 8 + k] = (y + dd.y) * map.w + x + dd.x
+
+
+## The finished walk grid, for paths.bin.
+func baked() -> Dictionary:
+	return {"open": _open, "spot": _spot, "no": _no, "nbr": _nbr}
+
+
+func load_baked(d: Dictionary) -> bool:
+	var n := map.w * map.h
+	if d.open.size() != n or d.nbr.size() != n * 8:
+		return false
+	_open = d.open
+	_spot = d.spot
+	_no = d.no
+	_nbr = d.nbr
+	_built_version = map.version
+	_fields.clear()
+	return true
+
+
+## path.js walkGoal: the tapped spot if you can stand there, else the reachable ground nearest to it.
+func nearest_open(e: Actor, at: Vector2) -> Vector2:
+	_sync()
+	var gx := int(floor(at.x / T))
+	var gy := int(floor(at.y / T))
+	if _ok(gx, gy):
+		return at
+	var from := Vector2i(int(floor(e.x / T)), int(floor(e.y / T)))
+	if not _ok(from.x, from.y):
+		return at
+	var f := _field(from.x, from.y)                  # steps from you: anything not FAR can be reached
+	var best := at
+	var bd := INF
+	for y in map.h:
+		for x in map.w:
+			if f[y * map.w + x] == FAR:
+				continue
+			var spot := Vector2(_sx(x, y), _sy(x, y))
+			var d := spot.distance_squared_to(at)
+			if d < bd:
+				bd = d
+				best = spot
+	return best
 
 
 func _ok(x: int, y: int) -> bool:

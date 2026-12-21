@@ -6,7 +6,8 @@ godot/game/data/generated/. The JS stays the source of truth until the switch, s
 Code changes a number: output is deterministic (sorted, stable ids, fixed float format) so a re-run only changes the
 lines whose numbers changed.
 
-Pilot scope (GODOT2 first slice): the Warrior with every ability and fork, the crossroads' monsters, and the items and
+Pilot scope (GODOT2 first slice): the Warrior with every ability and fork, the monsters of the crossroads and
+the rat tunnel, and the items and
 loot tables they can drop for a Warrior. Widen PILOT_CLASSES / PILOT_AREAS to grow it.
 
 Usage: python3 tools/godot_convert_data.py            (writes the files, prints a summary)
@@ -24,7 +25,7 @@ RES_OUT = 'res://game/data/generated'
 DEFS = 'res://game/data/defs'
 
 PILOT_CLASSES = ['warrior']
-PILOT_AREAS = ['crossroads']
+PILOT_AREAS = ['crossroads', 'rat_tunnel']
 
 # Glossary names in new code (GODOT2 Q9, docs/glossary.md). Old ids stay in js_id so saves/sims/docs can be matched.
 ID_RENAME = {'malrec': 'iris'}
@@ -64,8 +65,8 @@ BEHAVIOUR_CHAIN = [
 ]
 # Corpses' Grave Rag is a literal in combat.js:547 (lootIds), not in items.js.
 EXTRA_JUNK = {'dead': {'rag': 0.3}}
-# Rat tunnel and crypt pay better: combat.js:548 checks these zone ids.
-CAVE_ZONES = ['crypt', 'tunnel']
+# Rat tunnel, crypt and boar cave pay better: combat.js:549 checks these zone ids.
+CAVE_ZONES = ['crypt', 'tunnel', 'boarcave']
 
 # JS ability field -> AbilityDef field. Anything not listed goes into params under its JS name.
 AB_FIELDS = {'lvl': 'level', 'mana': 'mana', 'cast': 'cast_time', 'cd': 'cooldown', 'range': 'cast_range',
@@ -531,10 +532,17 @@ def build(d):
     tuning = {k: d[k] for k in ('XP_KILL', 'KILLS_PER_LEVEL', 'LEVEL_CAP', 'STD_MOB', 'TOUGH_RANGE', 'AREA_XP', 'AGGRO',
                                 'STATS', 'CRIT', 'MOBX', 'ROLL', 'LVGAP', 'CAST_PUSH', 'DOT_TICK', 'GCD', 'PSPEED', 'BUFFX',
                                 'ARRIVE', 'WADE', 'GROUP_XP', 'SOUL_XP', 'SOUL_FREE_LV', 'SOUL_TOUCH', 'ZONE_OF')}
+    # Changing areas and the rat tunnel's fight: js/path.js RIM (walking into a hole), js/world.js HOLE_CLIMB (seconds a rat takes
+    # out of its wall hole) and SUMMON_TEXT (what a named's spot says), items.js chests per map. Only the pilot maps' own.
+    tuning.update({k: d[k] for k in ('RIM', 'HOLE_CLIMB', 'CHEST_REFILL')})
+    summons = {w[7:] for a in PILOT_AREAS for line in d['MAPS'][a]['things'].split('\n') for w in line.split('#')[0].split() if w.startswith('summon=')}
+    tuning['SUMMON_TEXT'] = {k: v for k, v in d['SUMMON_TEXT'].items() if k in summons}
+    tuning['CHEST_ODDS'] = {k: v for k, v in d['CHEST_ODDS'].items() if k in PILOT_AREAS}
+    tuning['orbChest'] = L['orbChest']
     tuning['LOOT'] = {k: L[k] for k in ('coin', 'junk', 'mobCommon', 'mobCommonLv', 'mobUnc', 'mobRare', 'mobRareLv', 'caveX',
                                         'namedPink', 'pinkStep', 'namedBlue', 'blueCD', 'orbMob', 'orbMobLv', 'orbNamed', 'orbRare')}
     tuning['pools'] = pools
-    tuning['_source'] = 'js/data/*.js, combat.js (ROLL LVGAP CAST_PUSH DOT_TICK MOBX ARRIVE), state.js (GCD PSPEED BUFFX), fx.js (WADE)'
+    tuning['_source'] = 'js/data/*.js, combat.js (ROLL LVGAP CAST_PUSH DOT_TICK MOBX ARRIVE), state.js (GCD PSPEED BUFFX), fx.js (WADE), path.js (RIM), world.js (HOLE_CLIMB SUMMON_TEXT)'
     write(files, 'tuning.json', json.dumps(tuning, indent=1, sort_keys=True) + '\n')
 
     # What the test compares against: a few numbers straight from the JS.

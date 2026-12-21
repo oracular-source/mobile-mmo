@@ -5,6 +5,8 @@ extends Control
 
 signal slot_pressed(slot: int)
 signal respawn_pressed
+signal dev_pressed(what: String)     # the developer menu asks the rules for something
+signal start_over
 
 const W := 720.0
 const SlotScript := preload("res://screen/action_slot.gd")
@@ -31,9 +33,11 @@ var _xp: Control
 var _slots: Array = []
 var _log: Label
 var _lines: Array = []            # [text, game time]
-var _respawn: Button
-var _copy: Button
-var _cap: Button
+var bag := BagWindow.new()
+var loot_card := LootCard.new()
+var death := DeathPanel.new()
+var _dev: DevMenu
+var _place: Label                 # the area's name, shown for a moment as you arrive
 var perf: PerfReport
 var _item_names := {}
 
@@ -63,49 +67,21 @@ func setup(s: GameState, player_id: int) -> void:
 	_xp = _bar(Vector2.ZERO, Vector2(698, 18))
 	_log = _label(Vector2.ZERO, 20, Color("#e8e2cf"))
 	_log.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
-	_respawn = Button.new()
-	_respawn.text = "Wake at the crossroads"
-	_respawn.add_theme_font_size_override("font_size", 30)
-	_respawn.size = Vector2(420, 90)
-	_respawn.visible = false
-	_respawn.pressed.connect(func() -> void: respawn_pressed.emit())
-	add_child(_respawn)
-	_copy = Button.new()
-	_copy.text = "Copy FPS report"
-	_copy.add_theme_font_size_override("font_size", 18)
-	_copy.position = Vector2(12, 96)
-	_copy.size = Vector2(190, 40)
-	_copy.modulate.a = 0.75
-	_copy.pressed.connect(_copy_report)
-	add_child(_copy)
-	# Frame cap test (his jitter, Dec 20 17:00): ~100 fps on a 120 Hz screen means some frames stay up twice as long
-	# as others, which reads as jitter; a steady 60 can look smoother than an uneven 100. He picks by eye.
-	_cap = Button.new()
-	_cap.add_theme_font_size_override("font_size", 18)
-	_cap.position = Vector2(210, 96)
-	_cap.size = Vector2(150, 40)
-	_cap.modulate.a = 0.75
-	_cap.pressed.connect(_toggle_cap)
-	add_child(_cap)
-	_show_cap()
+	_log.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_log.clip_text = true
+	_dev = DevMenu.new()
+	add_child(_dev)
+	_dev.setup(self)
+	_place = _label(Vector2(0, 220), 44, Color("#e8e2cf"))
+	_place.size = Vector2(W, 60)
+	_place.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_place.add_theme_constant_override("outline_size", 10)
+	_place.modulate.a = 0.0
+	for c: Control in [bag, loot_card, death]:       # death last: it sits on top
+		add_child(c)
+		c.call(&"setup", s, player_id)
+	death.respawn_pressed.connect(func() -> void: respawn_pressed.emit())
 	s.events.listen(_on_event)
-
-
-func _toggle_cap() -> void:
-	Engine.max_fps = 0 if Engine.max_fps == 60 else 60
-	_show_cap()
-
-
-func _show_cap() -> void:
-	_cap.text = "Cap: 60 fps" if Engine.max_fps == 60 else "Cap: none"
-
-
-func _copy_report() -> void:
-	if perf == null:
-		return
-	DisplayServer.clipboard_set(perf.text())
-	_copy.text = "Copied! Paste it in chat"
-	get_tree().create_timer(2.5).timeout.connect(func() -> void: _copy.text = "Copy FPS report")
 
 
 ## Screen px this page covers with something you can press (the input router doesn't treat these as world taps).
@@ -114,9 +90,7 @@ func covers(screen_pos: Vector2) -> bool:
 	for b in _slots:
 		if Rect2(b.position, b.size).has_point(p):
 			return true
-	if Rect2(_copy.position, _copy.size).has_point(p) or Rect2(_cap.position, _cap.size).has_point(p):
-		return true
-	return _respawn.visible and Rect2(_respawn.position, _respawn.size).has_point(p)
+	return bag.covers(p) or death.covers(p) or _dev.covers(p)
 
 
 func layout(view: Vector2) -> void:
@@ -128,9 +102,10 @@ func layout(view: Vector2) -> void:
 	for i in 8:
 		_slots[i].position = Vector2(11 + i * 88, y)
 	_xp.position = Vector2(11, y - 28)
-	_log.position = Vector2(14, y - 40 - 4 * 26)
-	_log.size = Vector2(690, 4 * 26)
-	_respawn.position = Vector2((W - _respawn.size.x) / 2, h * 0.45)
+	_log.position = Vector2(14, y - 40 - 5 * 26)
+	_log.size = Vector2(590, 5 * 26)                 # the bag button stands to its right
+	for c: Control in [bag, loot_card, death]:
+		c.call(&"layout", size)
 
 
 func refresh() -> void:
@@ -154,10 +129,20 @@ func refresh() -> void:
 		_tg_hp.set_bar(t.hp / t.maxhp, Color("#b83a2e"), "%d%%" % ceili(100.0 * t.hp / t.maxhp))
 	for b in _slots:
 		b.refresh()
-	_respawn.visible = p.dead
 	while not _lines.is_empty() and state.time - _lines[0][1] > LOG_LIFE:
 		_lines.pop_front()
-	_log.text = "\n".join(_lines.map(func(l: Array) -> String: return l[0]))
+	var text := "\n".join(_lines.map(func(l: Array) -> String: return l[0]))
+	if text != _log.text:
+		_log.text = text
+
+
+## The area's name, big, fading after a moment.
+func _announce(t: String) -> void:
+	_place.text = t
+	_place.modulate.a = 1.0
+	var tw := create_tween()
+	tw.tween_interval(1.6)
+	tw.tween_property(_place, "modulate:a", 0.0, 0.8)
 
 
 func _perf_line() -> void:
@@ -182,6 +167,10 @@ static func _con(gap: int) -> Color:
 
 
 func _on_event(kind: StringName, d: Dictionary) -> void:
+	if d.has("mob") and kind in [&"calls_adds", &"flees"]:
+		var m := state.mob(d.mob)
+		_say(("%s squeals, and rats pour out of the walls!" if kind == &"calls_adds" else "%s turns tail and runs, squeaking for help!") % (m.def.display_name.left(1).to_upper() + m.def.display_name.substr(1)))
+		return
 	if d.get("player", -1) != me:
 		return
 	match kind:
@@ -191,8 +180,6 @@ func _on_event(kind: StringName, d: Dictionary) -> void:
 				bits.append("+%d XP" % d.xp)
 			if int(d.coin) > 0:
 				bits.append("%d copper" % d.coin)
-			for id: StringName in d.items:
-				bits.append(_item(id))
 			if not bits.is_empty():
 				_say("  ".join(bits))
 		&"level_up":
@@ -203,11 +190,20 @@ func _on_event(kind: StringName, d: Dictionary) -> void:
 				names.append(a.display_name if a else String(id))
 			_say("You reached level %d!%s" % [d.lv, ("  New: " + ", ".join(names)) if not names.is_empty() else ""])
 		&"died":
-			_say("You died." + ("  Your soul holds %d XP where you fell." % d.soul_xp if int(d.soul_xp) > 0 else ""))
+			_say("You have been slain by %s." % d.by_name if d.by_name != "" else "You have died.")
 		&"respawned":
-			_say("You wake at the crossroads.")
+			_say({"crossroads": "You wake on the road by Town 1.", "rat_tunnel": "You wake under the sinkhole."}.get(state.map.id, "You wake in the %s." % state.map.display_name))
 		&"soul_back":
-			_say("Your soul returns: +%d XP" % d.xp)
+			_say("You take back your soul. %d experience returns." % d.xp)
+		&"loot":
+			_say("You loot: %s%s" % [_item(d.id), "  (bags full, it waits)" if d.full else ""])
+		&"area_changed":
+			if d.chased:
+				_say("You slip away. What was chasing you loses your trail.")
+			_say("You climb out of the dark into the open air." if d.from == "rat_tunnel" else state.map.enter_text)
+			_announce(state.map.display_name)
+		&"exit_closed":
+			_say("That way isn't in the Godot build yet.")
 		&"cast_failed":
 			var why := {&"out_of_range": "Too far away", &"no_target": "No target", &"no_sight": "Can't see it",
 				&"cooldown": "Not ready yet", &"not_learned": "Not learned yet", &"stunned": "You're stunned"}
@@ -219,7 +215,7 @@ func _item(id: StringName) -> String:
 	if not _item_names.has(id):
 		var path := "res://game/data/generated/items/%s.tres" % id
 		_item_names[id] = (load(path) as ItemDef).display_name if ResourceLoader.exists(path) else String(id)
-	return "Loot: " + _item_names[id]
+	return _item_names[id]
 
 
 func _say(t: String) -> void:

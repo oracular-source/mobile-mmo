@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="MonsterDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/monster_def.gd" id="1"]
+[ext_resource type="Script" path="res://game/data/defs/behaviour_def.gd" id="2"]
+[ext_resource type="Resource" path="res://game/data/generated/loot/palerat.tres" id="3"]
+
+[sub_resource type="Resource" id="beh_call_for_help"]
+script = ExtResource("2")
+kind = &"call_for_help"
+can_end_tick = true
+params = {
+"at": 0.3
+}
+
+[sub_resource type="Resource" id="beh_chase_and_swing"]
+script = ExtResource("2")
+kind = &"chase_and_swing"
+can_end_tick = true
+
+[resource]
+script = ExtResource("1")
+id = &"palerat"
+display_name = "the Pale Rat"
+look_id = &"palerat"
+levels = Vector2i(5, 5)
+hp = 135.0
+hp_per_level = 42.0
+damage = 4.08
+damage_per_level = 1.92
+speed = 37.0
+aggro = 52.0
+armor = 0.05
+reach = 23.0
+lunge = 3.0
+attack_time = 2.0
+rank = 2
+undead = false
+gives_xp = true
+death = &"flip"
+zone_name = "Rat tunnel"
+params = {}
+behaviours = Array[ExtResource("2")]([SubResource("beh_call_for_help"), SubResource("beh_chase_and_swing")])
+loot = ExtResource("3")

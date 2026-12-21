@@ -1,5 +1,5 @@
 {
- "items": 27,
+ "items": 30,
  "loot_junk_chance": 0.7,
  "monsters": {
   "beetle": {
@@ -10,6 +10,23 @@
    "hp": 41,
    "hpl": 17
   },
+  "brat": {
+   "behaviours": [
+    "chase_and_swing"
+   ],
+   "dmg": 3,
+   "hp": 56,
+   "hpl": 21
+  },
+  "gnaw": {
+   "behaviours": [
+    "summon_adds",
+    "chase_and_swing"
+   ],
+   "dmg": 4.6,
+   "hp": 125,
+   "hpl": 31
+  },
   "ironshell": {
    "behaviours": [
     "chase_and_swing"
@@ -18,12 +35,29 @@
    "hp": 120,
    "hpl": 36
   },
+  "palerat": {
+   "behaviours": [
+    "call_for_help",
+    "chase_and_swing"
+   ],
+   "dmg": 4.08,
+   "hp": 135,
+   "hpl": 42
+  },
   "rat": {
    "behaviours": [
     "chase_and_swing"
    ],
    "dmg": 2.2,
    "hp": 46,
+   "hpl": 18
+  },
+  "trat": {
+   "behaviours": [
+    "chase_and_swing"
+   ],
+   "dmg": 2.4,
+   "hp": 48,
    "hpl": 18
   }
  },

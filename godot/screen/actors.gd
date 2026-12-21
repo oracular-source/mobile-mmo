@@ -17,6 +17,15 @@ func setup(s: GameState, w: Node2D) -> void:
 	world = w
 
 
+## A new area: every body and picture from the old one goes.
+func clear(w: Node2D) -> void:
+	for v: ActorView in views.values() + _bodies:
+		v.queue_free()
+	views.clear()
+	_bodies.clear()
+	world = w
+
+
 func view(id: int) -> ActorView:
 	return views.get(id)
 
@@ -62,6 +71,8 @@ func _ensure(m: Actor, pics: String) -> ActorView:
 		v = ActorView.new()
 		world.sorted.add_child(v)
 		v.setup(m, state, world.origin, SpriteSet.get_set(pics))
+		if m is MobModel and (m as MobModel).climb > 0.0:
+			v.hole = world.hole_near(v.feet())
 		views[m.id] = v
 	return v
 

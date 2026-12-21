@@ -2,10 +2,11 @@ extends Node
 ## The one input router: touch, mouse and keys become Intents for the Authority. Nothing else on the screen writes the
 ## game. Drag anywhere = an invisible joystick; a quick tap on the ground = walk there; a tap on a monster = target it
 ## and switch auto-attack on (web input.js: the monster under the press is picked when the press lands); action-bar
-## buttons and keys 1-8 = cast that slot; WASD / arrows walk.
+## buttons and keys 1-8 = cast that slot; WASD / arrows walk; two fingers spread or squeezed (or the mouse wheel) = zoom.
 
 const TAP_MS := 400
 const TAP_SLOP := 20.0            # screen px a tap may slide
+const PINCH_AT := 20.0            # screen px two fingers must spread or squeeze before it is a pinch (js/input.js)
 const STEER_AT := 12.0            # screen px before a drag steers (24 when the press landed on a monster)
 
 var state: GameState
@@ -13,25 +14,30 @@ var auth: Authority
 var me := -1
 var actors: Node                  # actors.gd (mob_at)
 var hud: Control                  # hud.gd (covers, presses)
-var origin := Vector2.ZERO        # ground px - map px
+var zoom: ViewZoom
+var _fingers := {}                # touch index -> screen spot, fingers on the world only (not on a button)
+var _spread0 := 0.0               # how far apart two fingers landed
+var _pinching := false
 var _joy := -1                    # touch index steering, -1 = none
 var _start := Vector2.ZERO
 var _t0 := 0
 var _hit: MobModel = null         # the monster under the press
+var _eat := false                 # the bags were open: this tap only closes them
 var _vec := Vector2.ZERO          # joystick direction, zero = not steering
 var _last_dir := Vector2.ZERO     # the last steer sent
 var _steering := false            # a direction was held last tick (so letting go sends one stop)
 
 
-func setup(s: GameState, a: Authority, player_id: int, act: Node, h: Control, o: Vector2) -> void:
+func setup(s: GameState, a: Authority, player_id: int, act: Node, h: Control, z: ViewZoom) -> void:
 	state = s
 	auth = a
 	me = player_id
 	actors = act
 	hud = h
-	origin = o
+	zoom = z
 	h.slot_pressed.connect(cast_slot)
 	h.respawn_pressed.connect(func() -> void: _send(Intent.respawn()))
+	h.dev_pressed.connect(func(what: String) -> void: _send(Intent.dev(what)))
 
 
 func cast_slot(i: int) -> void:
@@ -40,7 +46,7 @@ func cast_slot(i: int) -> void:
 
 ## Walk to a map spot (a ground tap; the screenshot driver uses it too).
 func walk_to(map_pos: Vector2) -> void:
-	_send(Intent.move_to(map_pos))
+	_send(Intent.tap_ground(map_pos))
 
 
 ## Pick a monster: target it and swing at it automatically.
@@ -54,15 +60,64 @@ func _send(i: Intent) -> void:
 
 
 func _to_map(screen_pos: Vector2) -> Vector2:
-	return get_viewport().get_canvas_transform().affine_inverse() * screen_pos - origin
+	return get_viewport().get_canvas_transform().affine_inverse() * screen_pos - actors.world.origin
+
+
+## The world changed under the fingers (a new area): let go of everything.
+func let_go() -> void:
+	_joy = -1
+	_vec = Vector2.ZERO
+	_last_dir = Vector2.ZERO                     # the rules dropped the held direction too; a held key sends it afresh
+	_hit = null
+
+
+func _finger_gap() -> float:
+	var f: Array = _fingers.values()
+	return (f[0] as Vector2).distance_to(f[1])
+
+
+## Two fingers on the world. True while the touch belongs to a pinch (it then never walks or targets).
+func _pinch(e: InputEvent) -> bool:
+	if e is InputEventScreenTouch:
+		if e.pressed:
+			if hud.covers(e.position):
+				return false
+			_fingers[e.index] = e.position
+			if _fingers.size() == 2:
+				_spread0 = _finger_gap()
+			return _pinching or _fingers.size() > 2
+		_fingers.erase(e.index)
+		var was := _pinching
+		if _pinching and _fingers.size() < 2:
+			_pinching = false
+			zoom.pinch_end()
+			let_go()
+		return was
+	if e is InputEventScreenDrag and _fingers.has(e.index):
+		_fingers[e.index] = e.position
+		if _fingers.size() == 2 and not _pinching and absf(_finger_gap() - _spread0) >= PINCH_AT:
+			_pinching = true
+			let_go()
+			zoom.pinch_start(_finger_gap())
+		if _pinching:
+			zoom.pinch_move(_finger_gap())
+	return _pinching
 
 
 func _unhandled_input(e: InputEvent) -> void:
+	if e is InputEventMouseButton and e.pressed and not hud.covers(e.position):
+		if e.button_index == MOUSE_BUTTON_WHEEL_UP:
+			zoom.nudge(1)
+		elif e.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			zoom.nudge(-1)
+	if _pinch(e):
+		return
 	if e is InputEventScreenTouch:
 		if e.pressed and _joy == -1:
 			if hud.covers(e.position):
 				return
 			_joy = e.index
+			_eat = hud.bag.is_open()
 			_start = e.position
 			_t0 = Time.get_ticks_msec()
 			_vec = Vector2.ZERO
@@ -71,7 +126,9 @@ func _unhandled_input(e: InputEvent) -> void:
 		elif not e.pressed and e.index == _joy:
 			var quick := Time.get_ticks_msec() - _t0 < TAP_MS
 			if _vec == Vector2.ZERO and quick and e.position.distance_to(_start) < TAP_SLOP:
-				if _hit and not _hit.dead:
+				if _eat:
+					pass
+				elif _hit and not _hit.dead:
 					pick(_hit)
 				else:
 					walk_to(_to_map(_start))

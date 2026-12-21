@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/loot_table.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+monster_id = &"palerat"
+coin_per_level = 3.0
+junk_item = &"whisker"
+junk_chance = 0.7
+junk_always = false
+cave_areas = PackedStringArray("crypt", "tunnel", "boarcave")
+cave_multiplier = 1.5
+rare_mob = true
+rare_blue_chance = 0.35
+own_item = &"tunnelboots"
+blue_cooldown_min = 30.0
+orb_chance = 0.8
+orb_min_level = 0

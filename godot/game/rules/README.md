@@ -1,7 +1,9 @@
 # godot/game/rules: the rules layer (GODOT2 layers 2 + 3), pilot
 
 Plain GDScript classes (RefCounted), no nodes, no drawing, no sound, no saving. Runs under `godot --headless` with no
-scene. Pilot scope: the Warrior against the crossroads monsters (grave rat, mire beetle, Ironshell), solo.
+scene. Scope so far: the Warrior in the crossroads and the rat tunnel, solo.
+
+Checks: `godot --headless --path godot -s res://game/tests/step2_test.gd` (travel, bosses, bags, souls, saving; 1 s).
 
 ```
 godot --headless --path godot --import                                  # once (class names)
@@ -37,6 +39,10 @@ godot --headless --path godot -s res://game/tests/sim_warrior.gd        # ~75 s;
 | `behaviours.gd` | Monster ticks: idle (stroll, notice), the fight steps from `MonsterDef.behaviours` in order, walking home, DoT ticks. |
 | `kill_payout.gd` | A kill in named steps: fall, payout, notice, world reactions. |
 | `loot.gd` | lootIds with the same dice in the same order. |
+| `travel.gd` | Ways out: stepping onto one, pushing into a hole, arriving, the 1 s guard. The area swaps between ticks (`Travel.apply`), then `area_changed`. |
+| `bags.gd` | 16 squares, stacks, what waits when they're full. The only file that changes `PlayerModel.bags`. |
+| `../world/area_store.gd` | The one door to an area's map and its walk grid (worked out beforehand: `tools/godot_bake_areas.sh`). |
+| `../save/` | Saving, a listener: `save_schema.gd` owns every key and upgrade step, `save_file.gd` the file and its backup, `save_keeper.gd` when to write. |
 | `progress.gd` | Level-ups, a new character, souls coming back. |
 
 ## Two clocks (the fix for js/combat.js:698)
@@ -61,7 +67,8 @@ home, a flee step; DoTs; XP, coin, loot, level-ups; death, souls, respawn, safe 
 crossroads map and collision.
 **Faked or simplified:** no gear (STR/STA/DEX/AC from items are 0, like the web sim's empty starter kit); no forks
 picked; slow ground slows fully on any slow tile (the creek's drawn banks aren't read); players walk on the monsters'
-grid (the web tap grid also keeps you off exit tiles); exits, joins, NPCs, guards, pets, quests, the tutorial and bosses
+grid (the web tap grid also keeps you off exit tiles); joined borders, NPCs, guards, pets, quests, the tutorial and bosses
 aren't in; the corpse's Grave Rag and summon keys are rolled but untested; tuning is JSON, not a Resource.
-**To do:** the other 13 classes' kinds and passives, pets, bosses' behaviours, exits and area changes (`AreaState` thrown
-away and rebuilt), saving and net as listeners, GUT/gdUnit4 tests for loot odds and souls.
+**Step 2 (Dec 20):** area travel, Gnawbone's calls (`summon_adds`), the Pale Rat (`call_for_help`), the rare's own loot, bags, souls per area, saving, the class damage dial (`tierX`).
+**One GameState = one area's live world.** Solo it swaps area with you; with friends in different areas the host keeps one per area and `Travel` hands the player over.
+**To do:** wearing gear, summoning Gnawbone with a paw, hidden chests, the Gnawed Ring's heal; tap walks still may cross an exit tile; the other 13 classes' kinds and passives, pets, bosses' behaviours, joined borders, net as a listener, GUT/gdUnit4 tests for loot odds and souls.

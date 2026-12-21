@@ -25,6 +25,11 @@ godot --headless --path godot res://screen/tests/input_check.tscn       # real t
 | File | Owns |
 | --- | --- |
 | `slice.gd`, `slice.tscn` | The one GameState + HostAuthority (crossroads map, spawns, the Warrior at the start), the fixed 1/30 s clock, wiring, camera zoom. |
+| `view_zoom.gd` | How close the view is: pinch, wheel, glide, whole steps (render.js zoomSteps). |
+| `soul_view.gd` | Your souls on the ground and the soul rushing back into you. |
+| `bag_window.gd`, `loot_card.gd`, `death_panel.gd` | Bags, the card for a good drop, the death panel; the HUD owns them. |
+| `ui_theme.gd` | One home for UI colours and sizes (the Grave-iron UI later changes it here). |
+| `dev_menu.gd` | The test buttons (FPS report, +1 level, tunnel/crossroads, die, start over); they send `Intent.dev`. |
 | `input_router.gd` | All input -> Intents: drag = joystick, quick tap = walk there, tap a monster = target + auto-attack, bar buttons and keys 1-8 = cast_slot, WASD / arrows, respawn. |
 | `world_view.gd` | The area's pictures in the pilot's draw order: ground, fog, floor layer, y-sorted things and characters, darkness, glow, flicker, flames, overlay. See-through trees. |
 | `flames.gd` | Flames drawn after the darkness (copied from the pilot). |
@@ -36,11 +41,15 @@ godot --headless --path godot res://screen/tests/input_check.tscn       # real t
 | `pops.gd` | Floating numbers and words (hits, crits, misses, heals, Stunned, Level N!), a monster's hit timed to its bite frame. |
 | `hud.gd`, `hud_bar.gd`, `action_slot.gd` | The portrait HUD: FPS and build id, your health, target frame (con colour), XP bar and level, 8-button action bar with cooldown sweep, log lines (XP, coin, loot, level up, death), respawn button. |
 | `../version.gd` | The one build stamp (`BuildStamp.ID`), written by `tools/godot_export_web.py`. |
+| `tests/step2_shots.tscn` | Plays step 2 with real touches (hole, pinch, fight, bag, Gnawbone, death, soul, reopen) and saves pictures. Run it after any screen change. |
+| `tests/ui_shots.tscn` | The bag, card and death panel on their own, with fake data. |
 | `tests/shots.gd` | Screenshot driver (not exported): plays the slice through the router and saves pictures. |
 | `tests/input_check.gd` | Headless check (not exported): ground tap walks, drag steers, monster tap targets + auto-attack. |
 
+## Changing area
+The rules move the player and say `area_changed`; `slice.gd` goes black for a frame, builds that area's `WorldView` (or takes back a kept one), moves ring, souls and bars into it, warms up its pictures behind the veil, then fades in. The rules stand still meanwhile (solo).
+
 ## Not in yet
-Warrior attack, sit and death pictures (not exported: he stands to swing, lies down rotated when dead); his gear as
-layers; sounds; saving; zoom buttons and pinch; the Grave-iron UI look (MENU1); exits to other areas; the rat tunnel.
+Warrior attack, sit and death pictures (he stands to swing, lies down rotated when dead); his gear as layers; sounds; the Grave-iron UI look (MENU1); NPCs and critters; areas past the crossroads and the rat tunnel.
 
 `perf_report.gd`: the copyable FPS report. Each frame is filed as fight / walking / calm / dead; each second becomes a sample (fps, slowest frame, draw calls, objects, our own work, monsters near, spot). The HUD's "Copy FPS report" button puts the last 2 minutes on the clipboard as text.

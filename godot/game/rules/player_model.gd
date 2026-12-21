@@ -32,9 +32,18 @@ var stuck_t: float = 0.0
 var stun_t: float = 0.0
 var arriving: bool = false
 var arrive_t: float = 0.0
-var souls: Array[Dictionary] = []    # {x, y, xp}: XP left where you fell (combat.js soulDrop)
+var at_exit: int = -1                # the way out you stand on (travel.gd), so it asks once per step onto it
+var exit_guard: int = -1             # the way out you just came by, asleep for a moment
+var exit_guard_t: float = 0.0
+var exit_tap: int = -1               # a hole you tapped: you step in when you get there
+var rim_t: float = 0.0               # seconds pushing at a hole's edge
+var souls: Array[Dictionary] = []    # {area, x, y, xp, born}: XP left where you fell (combat.js soulDrop)
+var soul_told: bool = false          # the one-time "you lost your soul" tip has been shown
+var death: Dictionary = {}           # the last "died" event while you lie there (who, what it cost); empty = alive
+var kills: Dictionary = {}           # journal: monster type -> kills
 var copper: int = 0
-var bags: Array[Dictionary] = []     # {id, lv}
+var bags: Array[Dictionary] = Bags.empty()   # 16 squares: {} or {id, n, lv}; only bags.gd changes them
+var over: Array[Dictionary] = []     # items waiting for a free square
 var loot_mem: Dictionary = {"first": {}, "dry": {}, "blue_at": {}}
 
 

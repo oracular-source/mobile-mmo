@@ -1,32 +1,242 @@
 extends Node2D
-## Flames, drawn after the darkness so they stay bright (web game glowFlame / flame). Copied from pilot/flames.gd.
-## Positions are ground-picture pixels (meta.json flames).
+## Flames and glow caps, drawn after the darkness so they stay bright (web game world.js glowFlame, glowCap). Positions are
+## ground-picture pixels (meta.json flames, flame_strips, glow_caps).
+## The web game's cover rule (render.js flmDraw): when a tree, a building or a character in front overlaps one, it is drawn
+## in the depth sort just before the first of them instead, under the darkness, so whoever stands in front covers it.
+## All flames over the darkness are one draw call (one sheet), redrawn only when a flame changes picture.
 
-var flames: Array = []
+
+## One flame or cap while it's in the depth sort.
+class InSort:
+	extends Node2D
+	var who: Glow
+	var host: Node2D
+
+	func _draw() -> void:
+		draw_set_transform(Vector2(0, -position.y))   # drawn in ground pixels whatever its sort line is
+		if who.cap:
+			host.draw_cap(self, who)
+		else:
+			host.draw_flame(self, who)
+
+
+class Glow:
+	extends RefCounted
+	var pos: Vector2
+	var by: float                 # its sort line: feet south of it are in front
+	var front: float              # the first tree or building always in front, INF if none
+	var box: Rect2                # what has to be overlapped to cover it
+	var cap := false
+	var kind := 0                 # STRIP, TINY, LAMP, FIRE
+	var big := false
+	var phase := 0.0
+	var spots: PackedVector2Array
+	var strip_y := 0.0
+	var frames := 1
+	var fps := 8.0
+	var size: Vector2
+	var off: Vector2
+	var frame := -1
+	var home := 0                 # 0 off screen, 1 over the darkness, 2 in the sort
+	var node: InSort
+
+
+enum { STRIP, TINY, LAMP, FIRE }
+
+const HOT := Color("#ffb347")
+const PALE := Color("#ffe9a8")
+const RED := Color("#e0611f")
+const LAMP_ON := Color("#ffd27a")
+const CAP := Color("#b8fff0")
+const SPORE := Color("#9af0e0")
+
+var _flames: Array[Glow] = []
+var _caps: Array[Glow] = []
+var _near: Array[ActorView] = []  # everyone in the depth sort
+var _sheet: Texture2D
+var _cap_layer := Node2D.new()
+var _t := 0.0
+
+
+## sorted: the world's depth sort (things and characters).
+func setup(meta: Dictionary, area_id: String, sorted: Node2D) -> void:
+	var path := "res://assets/%s/flames.png" % area_id
+	if ResourceLoader.exists(path):
+		_sheet = load(path)
+	var strips: Dictionary = meta.get("flame_strips", {})
+	var ox := float(meta.origin[0])
+	for f: Dictionary in meta.get("flames", []):
+		if f.hidden:
+			continue
+		var g := _glow(f, sorted)
+		g.box = Rect2(g.pos + Vector2(-3, -7), Vector2(10, 10))
+		g.big = bool(f.big)
+		if f.has("strip"):
+			var s: Dictionary = strips[f.strip]
+			g.kind = STRIP
+			g.phase = f.phase
+			g.fps = s.fps
+			g.frames = int(s.frames)
+			g.strip_y = s.y
+			g.size = Vector2(s.frame_size[0], s.frame_size[1])
+			g.off = Vector2(s.offset[0], s.offset[1])
+		elif f.tiny:
+			g.kind = TINY
+			g.fps = 6.0
+			g.phase = g.pos.x - ox
+			g.frames = 3
+		elif f.lamp:
+			g.kind = LAMP
+			g.fps = 5.0
+			g.frames = 4
+		else:
+			g.kind = FIRE
+			g.frames = 3
+		_flames.append(g)
+	for c: Dictionary in meta.get("glow_caps", []):
+		var g := _glow(c, sorted)
+		g.cap = true
+		g.phase = c.phase
+		g.box = Rect2(g.pos + Vector2(-2, -10), Vector2(20, 26))
+		for q: Array in c.spots:
+			g.spots.append(g.pos + Vector2(q[0], q[1]))
+		_caps.append(g)
+	add_child(_cap_layer)
+	_cap_layer.draw.connect(_draw_caps)
+	sorted.child_entered_tree.connect(_came)
+	sorted.child_exiting_tree.connect(_left)
+
+
+func _glow(d: Dictionary, sorted: Node2D) -> Glow:
+	var g := Glow.new()
+	g.pos = Vector2(d.x, d.y)
+	g.by = d.sort_y
+	g.front = INF if d.get("front_y") == null else float(d.front_y) + 0.5   # things sort half a pixel lower (world_view.gd)
+	g.node = InSort.new()
+	g.node.who = g
+	g.node.host = self
+	g.node.visible = false
+	sorted.add_child(g.node)
+	return g
+
+
+func _came(n: Node) -> void:
+	if n is ActorView and not _near.has(n):
+		_near.append(n)
+
+
+func _left(n: Node) -> void:
+	if n is ActorView:
+		_near.erase(n)
 
 
 func _process(_d: float) -> void:
-	queue_redraw()
+	_t = Time.get_ticks_msec() / 1000.0
+	var view := get_viewport().canvas_transform.affine_inverse() * get_viewport_rect()
+	var redraw := false
+	for g in _flames:
+		var was := g.home
+		_place(g, view)
+		redraw = redraw or was != g.home and (was == 1 or g.home == 1)
+		if g.home == 0:
+			continue
+		var k := posmod(floori(_t * g.fps + g.phase), g.frames)
+		if g.kind == LAMP:
+			k = mini(k, 1)        # one beat in four is darker
+		if k != g.frame:
+			g.frame = k
+			if g.home == 2:
+				g.node.queue_redraw()
+			else:
+				redraw = true
+	if redraw:
+		queue_redraw()
+	var caps := false             # caps breathe, so they redraw while in view
+	for g in _caps:
+		var was := g.home
+		_place(g, view)
+		caps = caps or g.home == 1 or was == 1
+		if g.home == 2:
+			g.node.queue_redraw()
+	if caps:
+		_cap_layer.queue_redraw()
+
+
+## Off screen, over the darkness, or in the sort just before the first thing or character in front of it.
+func _place(g: Glow, view: Rect2) -> void:
+	if not view.intersects(g.box):
+		if g.home == 2:
+			g.node.visible = false
+		g.home = 0
+		return
+	var y := g.front
+	for v in _near:
+		var p := v.position
+		# render.js flmDraw: a character's picture is taken as 48 px to each side, 96 up, 16 down.
+		if p.y > g.by and p.y < y and g.box.end.x > floorf(p.x) - 48.0 and g.box.position.x < floorf(p.x) + 48.0 \
+				and g.box.end.y > floorf(p.y) - 96.0 and g.box.position.y < floorf(p.y) + 16.0:
+			y = p.y
+	if y == INF:
+		if g.home == 2:
+			g.node.visible = false
+		g.home = 1
+		return
+	y -= 0.01
+	if g.home != 2 or g.node.position.y != y:
+		g.node.position.y = y
+		g.node.visible = true
+		g.node.queue_redraw()
+	g.home = 2
 
 
 func _draw() -> void:
-	var t := Time.get_ticks_msec() / 1000.0
-	for f in flames:
-		if f["hidden"]:
-			continue
-		var x: float = f["x"]
-		var y: float = f["y"]
-		if f["tiny"]:
-			var k := int(t * 6 + x) % 3
-			draw_rect(Rect2(x, y - 2 - (1 if k == 1 else 0), 1, 2), Color("#ffb347"))
-			draw_rect(Rect2(x, y - 1, 1, 1), Color("#ffe9a8"))
-		elif f["lamp"]:
-			draw_rect(Rect2(x + 4, y - 4, 2, 3), Color("#ffd27a") if int(t * 5) % 4 else Color("#ffb347"))
-		else:
-			var k := int(t * 8) % 3
-			draw_rect(Rect2(x - 1, y - 4 - (1 if k == 1 else 0), 3, 4), Color("#e0611f"))
-			if f["big"]:
-				draw_rect(Rect2(x - 2, y - 2, 5, 2), Color("#e0611f"))
-			draw_rect(Rect2(x, y - 3, 1, 2), Color("#ffb347"))
+	for g in _flames:
+		if g.home == 1:
+			draw_flame(self, g)
+
+
+func _draw_caps() -> void:
+	for g in _caps:
+		if g.home == 1:
+			draw_cap(_cap_layer, g)
+
+
+func _px(on: Node2D, x: float, y: float, w: float, h: float, c: Color) -> void:
+	if _sheet:                    # the sheet's white pixel, so it stays in the same draw call as the pictures
+		on.draw_texture_rect_region(_sheet, Rect2(x, y, w, h), Rect2(0, 0, 1, 1), c)
+	else:
+		on.draw_rect(Rect2(x, y, w, h), c)
+
+
+func draw_flame(on: Node2D, g: Glow) -> void:
+	var x := g.pos.x
+	var y := g.pos.y
+	var k := g.frame
+	match g.kind:
+		STRIP:
+			on.draw_texture_rect_region(_sheet, Rect2(g.pos + g.off, g.size), Rect2(Vector2(k * g.size.x, g.strip_y), g.size))
+		TINY:
+			_px(on, x, y - 2 - (1 if k == 1 else 0), 1, 2, HOT)
+			_px(on, x, y - 1, 1, 1, PALE)
+		LAMP:
+			_px(on, x + 4, y - 4, 2, 3, LAMP_ON if k else HOT)
+		FIRE:
+			_px(on, x - 1, y - 4 - (1 if k == 1 else 0), 3, 4, RED)
+			if g.big:
+				_px(on, x - 2, y - 2, 5, 2, RED)
+			_px(on, x, y - 3, 1, 2, HOT)
 			if k != 2:
-				draw_rect(Rect2(x, y - 2, 1, 1), Color("#ffe9a8"))
+				_px(on, x, y - 2, 1, 1, PALE)
+
+
+## world.js glowCap: each cap's top breathes a cold blue-green, a spore drifts up now and then.
+func draw_cap(on: Node2D, g: Glow) -> void:
+	for i in g.spots.size():
+		var p := 0.5 + 0.5 * sin(_t * 0.8 + g.phase + i * 1.3)
+		var q := g.spots[i]
+		on.draw_rect(Rect2(q.x, q.y, 1, 1), Color(CAP, 0.45 + 0.55 * p))
+		if p > 0.7:
+			on.draw_rect(Rect2(q.x - 1, q.y, 3, 1), Color(CAP, 0.5 * p))
+	var ph := fposmod(_t * 0.15 + g.phase, 1.0)
+	on.draw_rect(Rect2(g.pos.x + 8 + floorf(sin(_t * 0.9 + g.phase) * 3 + 0.5), floorf(g.pos.y + 8 - ph * 16 + 0.5), 1, 1),
+		Color(SPORE, 0.6 * sin(ph * PI)))

@@ -45,7 +45,7 @@ static func _payout(s: GameState, m: MobModel, p: PlayerModel) -> Dictionary:
 		out.coin = coin
 		var items := LootRoller.roll(s, m, p, s.map.zone)
 		for id: StringName in items:
-			p.bags.append({"id": id, "lv": m.lv})
+			Bags.give(s, p, id, 1, m.lv)
 		out.items = items
 	if p.target_id == m.id:
 		p.target_id = -1
@@ -63,6 +63,6 @@ static func _notice(s: GameState, m: MobModel, p: PlayerModel, pay: Dictionary) 
 
 
 static func _world_reactions(s: GameState, m: MobModel, p: PlayerModel) -> void:
-	s.kills[m.type] = int(s.kills.get(m.type, 0)) + 1
+	p.kills[m.type] = int(p.kills.get(m.type, 0)) + 1
 	for f in s.world_reactions:
 		f.call(s, m, p)

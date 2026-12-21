@@ -3,7 +3,7 @@ extends RefCounted
 ## What a player asks for. Touch, keys, a bot or a guest's network message all become these and go to the Authority,
 ## which checks and applies them inside the tick. Nothing else changes a player.
 
-enum Kind { MOVE_TO, STEER, STOP, SET_TARGET, CAST_SLOT, CAST_ABILITY, AUTO_ATTACK, SIT, RESPAWN }
+enum Kind { MOVE_TO, STEER, STOP, SET_TARGET, CAST_SLOT, CAST_ABILITY, AUTO_ATTACK, SIT, RESPAWN, DEV }
 
 var kind: Kind
 var at: Vector2 = Vector2.ZERO
@@ -11,6 +11,22 @@ var target_id: int = -1
 var slot: int = 0
 var ability_id: StringName
 var on: bool = false
+
+
+## A finger tap on the ground: like move_to, but a tapped hole means "go down it", and a tap on a tree, a wall or water
+## walks to the nearest ground you can stand on.
+static func tap_ground(p: Vector2) -> Intent:
+	var i := move_to(p)
+	i.on = true
+	return i
+
+
+## The developer panel's buttons: "level", "die", "goto:<area>". Refused unless the authority allows them.
+static func dev(what: String) -> Intent:
+	var i := Intent.new()
+	i.kind = Kind.DEV
+	i.ability_id = StringName(what)
+	return i
 
 
 static func move_to(p: Vector2) -> Intent:

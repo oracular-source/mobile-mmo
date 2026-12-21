@@ -4,6 +4,7 @@ extends RefCounted
 
 const ROOT_BREAK := 0.25             # combat.js:20
 const GROUP_PULL := 70.0             # combat.js:105: a pack joins from this far
+const SOUL_MAX := 20                 # mobs.js SOUL_MAX: a safety cap, every soul is kept
 
 
 ## Who a monster goes for: the living player with the most threat on it (combat.js victim; solo that's always you).
@@ -74,6 +75,7 @@ static func hit_mob(s: GameState, m: MobModel, dmg: float, kind: StringName, lab
 	var t := s.tuning
 	if m.crack > 0.0:
 		dmg *= 1.2
+	dmg *= float(p.cls.params.get("tierX", 1.0))      # BAL3: one damage dial per class, every hit and DoT
 	var lg := t.lvgap
 	if float(lg.x) > 0.0 and not (melee and float(lg.melee) == 0.0 and (kind == &"direct" or kind == &"shatter")):
 		var ld := m.lv - p.lvl
@@ -163,11 +165,14 @@ static func player_die(s: GameState, p: PlayerModel, m: MobModel) -> void:
 	p.auto_attack = false
 	p.set_pose(&"dead", s.time)
 	var loss := 0
+	var first := false
 	if p.lvl > t.soul_free_lv and p.lvl < t.level_cap and not p.xp_frozen:   # combat.js:433 soulLoss
 		loss = maxi(0, mini(p.xp, Rules.js_round(t.need(p.lvl) * t.soul_xp)))
 		if loss > 0:
 			p.xp -= loss
-			p.souls.append({"x": p.x, "y": p.y, "xp": loss})
+			first = not p.soul_told
+			p.soul_told = true
+			_leave_soul(s, p, loss)
 	for o in s.mobs:
 		if o.dead:
 			continue
@@ -183,18 +188,26 @@ static func player_die(s: GameState, p: PlayerModel, m: MobModel) -> void:
 			o.state = &"return"
 	p.buffs.clear()
 	p.ls_used = false
-	s.events.emit(&"died", {"player": p.id, "by": m.id if m else -1, "soul_xp": loss})
+	p.death = {"player": p.id, "by": m.id if m else -1, "by_name": m.def.display_name if m else "", "soul_xp": loss,
+		"souls": p.souls.size(), "first_soul": first, "free": p.lvl <= t.soul_free_lv}
+	s.events.emit(&"died", p.death)
+
+
+## combat.js:436 soulDrop: every death keeps its own soul; past the cap the oldest one's XP joins the new one, never lost.
+static func _leave_soul(s: GameState, p: PlayerModel, xp: int) -> void:
+	if p.souls.size() >= SOUL_MAX:
+		xp += int(p.souls.pop_front().xp)
+	p.souls.append({"area": s.map.id, "x": p.x, "y": p.y, "xp": xp, "born": s.time})
 
 
 ## combat.js:418 respawnPlayer: back at the area's start with half health, safe for a moment.
 static func respawn(s: GameState, p: PlayerModel) -> void:
-	p.x = s.map.start.x
-	p.y = s.map.start.y
+	Travel.place(s, p, s.map.start)
 	p.hp = Rules.js_round(Rules.max_hp(p.cls, p.lvl) * 0.5)
 	p.mp = Rules.js_round(Rules.max_mp(p.cls, p.lvl) * 0.5)
 	p.dead = false
-	p.stun_t = 0.0
-	p.set_pose(&"idle", s.time)
+	p.death = {}
+	p.at_exit = -1
 	arrive_safe(s, p)
 	s.events.emit(&"respawned", {"player": p.id})
 

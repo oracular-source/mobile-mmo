@@ -3,6 +3,8 @@ extends RefCounted
 ## What players and monsters share: where they stand, which way they face, and the animation beat the screen shows.
 ## Facing and pose are decided in the rules tick (in game time), so a 60 or 120 fps screen draws the same frame.
 
+const CALL_HOLD := 0.75              # a boss's squeal, the Pale Rat rearing up: the length of their pictures
+
 var id: int = 0
 var x: float = 0.0
 var y: float = 0.0
@@ -11,7 +13,7 @@ var face: Vector2 = Vector2.RIGHT    # the way it heads (8-direction sprites rea
 var walk: float = 0.0                # seconds spent walking (the walk cycle's clock)
 var moved: bool = false              # moved this tick
 var wp: Dictionary = {}              # the corner it's walking to (path.js e.wp), empty = none
-var pose: StringName = &"idle"       # idle, walk, swing, cast, hurt, dead
+var pose: StringName = &"idle"       # idle, walk, swing, cast, hurt, squeal, call, climb, dead
 var pose_at: float = 0.0             # game time the pose started: the screen's frame = (time - pose_at) * fps
 
 
@@ -32,6 +34,8 @@ func set_pose(p: StringName, now: float) -> void:
 ## The resting pose for this tick: walking if it moved, else idle; a one-off pose plays out first.
 func settle_pose(now: float, hold: float) -> void:
 	if (pose == &"swing" or pose == &"hurt") and now - pose_at < hold:
+		return
+	if (pose == &"squeal" or pose == &"call") and now - pose_at < CALL_HOLD:
 		return
 	var p: StringName = &"walk" if moved else &"idle"
 	if p != pose:

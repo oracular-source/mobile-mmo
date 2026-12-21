@@ -1,0 +1,73 @@
+class_name DevMenu
+extends Control
+## The test buttons, folded behind one small "Dev" button under your health bar: the FPS report, a level up, a trip, a
+## death, a fresh start. They ask the rules through the same door as every tap (Intent.dev), so nothing is faked here.
+
+const ITEMS := [["report", "Copy FPS report"], ["level", "+1 level"], ["trip", "Tunnel / crossroads"], ["die", "Die here"],
+	["over", "Start over"]]
+const SIZE := Vector2(250, 54)
+const TOP := Vector2(12, 96)
+
+var hud: Control
+var _toggle: Button
+var _list: Array[Button] = []
+var _sure := false                # "Start over" was pressed once
+
+
+func setup(h: Control) -> void:
+	hud = h
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_toggle = _button("Dev", TOP, Vector2(76, 44))
+	_toggle.modulate.a = 0.7
+	_toggle.pressed.connect(func() -> void: _open(not _list[0].visible))
+	for i in ITEMS.size():
+		var b := _button(ITEMS[i][1], TOP + Vector2(0, 52 + i * (SIZE.y + 6)), SIZE)
+		b.pressed.connect(_press.bind(String(ITEMS[i][0]), b))
+		_list.append(b)
+	_open(false)
+
+
+func _button(text: String, at: Vector2, sz: Vector2) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.position = at
+	b.size = sz
+	b.focus_mode = Control.FOCUS_NONE            # or the space bar and arrows would press it on a PC
+	b.add_theme_font_size_override("font_size", 20)
+	add_child(b)
+	return b
+
+
+func _open(on: bool) -> void:
+	_sure = false
+	for i in _list.size():
+		_list[i].visible = on
+		_list[i].text = ITEMS[i][1]
+
+
+func covers(p: Vector2) -> bool:
+	for b: Button in [_toggle] + _list:
+		if b.visible and Rect2(b.position, b.size).has_point(p):
+			return true
+	return false
+
+
+func _press(what: String, b: Button) -> void:
+	match what:
+		"report":
+			if hud.perf:
+				DisplayServer.clipboard_set(hud.perf.text())
+				b.text = "Copied! Paste it in chat"
+		"level", "die":
+			hud.dev_pressed.emit(what)
+			if what == "die":
+				_open(false)
+		"trip":
+			hud.dev_pressed.emit("goto:crossroads" if hud.state.map.id == "rat_tunnel" else "goto:rat_tunnel")
+			_open(false)
+		"over":
+			if _sure:
+				hud.start_over.emit()
+			else:
+				_sure = true
+				b.text = "Sure? Tap again"

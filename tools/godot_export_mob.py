@@ -56,6 +56,12 @@ CAPTURE = r"""(arg)=>{
     alpha:D.f.map(p=>p.a===undefined?1:p.a),
     e:D.f.map(p=>({png:png(p.im.c),ax:p.ax,ay:p.im.h-1-(p.by||0)-(p.im.by||0)})),
     w:D.f.map(p=>({png:png(p.im.f),ax:p.im.w-1-p.ax-(iw-1-2*(iw>>1)),ay:p.im.h-1-(p.by||0)-(p.im.by||0)}))}}
+  // Moves of its own (castPlay in js/anim.js, drawn by drawPose like the death): Gnawbone's squeal, the Pale Rat's call.
+  const K=MOB_CAST_IMG[k]||{};out.casts={};Object.keys(K).forEach(n=>{const Q=(L,fl)=>L.map(p=>fl?
+      {png:png(p.im.f),ax:p.im.w-1-p.ax-(iw-1-2*(iw>>1)),ay:p.im.h-1-(p.by||0)-(p.im.by||0)}:{png:png(p.im.c),ax:p.ax,ay:p.im.h-1-(p.by||0)-(p.im.by||0)});
+    const C=K[n];if(!C.r.length)return;if(C.h.length)out.errors.push('cast '+n+' has hold frames, only its release is exported');out.casts[n]={t:C.rt,e:Q(C.r,0),w:Q(C.r,1)}});
+  // Head-on, climbing out of a wall hole (js/anim.js emergeDraw): x = hole middle - width/2, y = the bottom of the picture.
+  const TF=IMG[k+'front'];if(TF&&TF.steps)out.climb=[TF,TF.steps[0]].map(im=>png(im.c));
   out.dsr=Math.max(4,Math.round(iw/2.4));
   out.sh=DV.sh||null;out.t=mobT(k);out.pose_t=MOB_POSES[k]?MOB_POSES[k].t:null;out.def=TYPES[k]||null;out.atk=MOBX.atk;out.wk=DV.wk||null;
   return out}"""
@@ -102,7 +108,7 @@ def write(t, res, label=None):
         raise SystemExit('%s: nothing captured' % t)
     os.makedirs(OUT, exist_ok=True)
     for f in os.listdir(OUT):
-        if f.endswith('.png'):
+        if f.endswith('.png'):  # the .import files stay, so a re-export keeps Godot's ids
             os.remove(os.path.join(OUT, f))
     F = []
     for d in DIRS:
@@ -135,6 +141,26 @@ def write(t, res, label=None):
         c.paste(im, (left - ax, up - ay))
         c.save(os.path.join(OUT, n + '.png'))
         padded[n] = c
+
+    # Moves and the climb keep their own canvas and anchor, so a tall move never changes the body's anchor (SpriteSet's height).
+    moves = {}
+    for n, C in sorted(res['casts'].items()):
+        fr = {'%s_%d' % (s, i): (img(q['png']), q['ax'], q['ay']) for s in ('e', 'w') for i, q in enumerate(C[s])}
+        l = max(a for _, a, _ in fr.values()); r = max(im.width - 1 - a for im, a, _ in fr.values())
+        u = max(a for _, _, a in fr.values()); dn = max(im.height - 1 - a for im, _, a in fr.values())
+        for kf, (im, ax, ay) in fr.items():
+            c = Image.new('RGBA', (l + r + 1, u + dn + 1), (0, 0, 0, 0))
+            c.paste(im, (l - ax, u - ay))
+            c.save(os.path.join(OUT, 'move_%s_%s.png' % (n, kf)))
+        moves[n] = {'e': ['move_%s_e_%d.png' % (n, i) for i in range(len(C['e']))], 'w': ['move_%s_w_%d.png' % (n, i) for i in range(len(C['w']))],
+                    'frame_s': C['t'], 'frame_size': [l + r + 1, u + dn + 1], 'anchor': [l, u]}
+    climb = None
+    if res.get('climb'):
+        for i, u8 in enumerate(res['climb']):
+            im = img(u8)
+            im.save(os.path.join(OUT, 'climb_%d.png' % i))
+        climb = {'frames': ['climb_%d.png' % i for i in range(len(res['climb']))], 'frame_s': 0.09, 'frame_size': list(im.size),
+                 'note': 'Head-on, coming out of a wall hole: left = round(hole middle - width/2), top = round(y - height) (js/anim.js emergeDraw).'}
 
     # shadow(x,y,r): rows y-1,y: x-r..x+r; row y+1: x-r+1..x+r-1; black 50%. Sized per view unless DIR_IMG has sh:
     # r = max(3, round(stand width / 2.6)) (render.js), so side views get a long shadow, front/back a short one.
@@ -232,6 +258,11 @@ def write(t, res, label=None):
                        'While biting the game sizes it off the bite view (bite.shadow_by_view).',
         'notes': ['Captured from the web game (DIR_IMG / MOB_IDLE_IMG / MOB_DEATH_IMG / IMG) by tools/godot_export_mob.py, not redrawn.'],
     })
+    if moves:
+        js['moves'] = moves
+        js['moves_note'] = 'One-shot moves (castPlay): played once over the stand, left/right only (m.dir), each with its own frame_size and anchor.'
+    if climb:
+        js['climb'] = climb
     with open(os.path.join(OUT, label + '.json'), 'w') as f:
         json.dump(js, f, indent=1)
 

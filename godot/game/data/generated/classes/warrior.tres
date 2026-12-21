@@ -122,7 +122,8 @@ params = {
 "lastStand": {
 "dr": 0.75,
 "dur": 5
-}
+},
+"tierX": 0.88
 }
 loadout = PackedStringArray("strike", "bandage", "bash", "ham", "wtaunt", "stance", "cleave", "throw")
 abilities = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10")])

@@ -17,7 +17,8 @@ var mobs: Array[MobModel] = []
 var spawns: Array[SpawnPoint] = []
 var monsters: Dictionary = {}        # type id -> MonsterDef
 var timers: Array[Dictionary] = []   # {at, kind, data}: game-time timers (no Timer nodes, no setTimeout)
-var kills: Dictionary = {}           # journal: monster type -> kills
+var travel: Dictionary = {}          # a trip asked for this tick {player, to, at}; Travel.apply carries it out after it
+var _areas: Dictionary = {}          # area id -> [GameMap, Pathing]: areas already loaded, for walking back in
 var world_reactions: Array[Callable] = []   # kill payout's last step: quest credit, seals, a finale (s, mob, player)
 var next_id: int = 1
 
@@ -33,6 +34,25 @@ func set_map(m: GameMap) -> void:
 	mobs.clear()
 	spawns.clear()
 	timers.clear()
+
+
+## Swaps in an area (loaded once, then kept) with all its monsters fresh, as walking in always did (world.js enterZone).
+## Players are placed by Travel. False if the area isn't there.
+func enter_area(id: String) -> bool:
+	if not _areas.has(id):
+		var m := AreaStore.load_map(id, tuning)
+		if m == null:
+			return false
+		_areas[id] = [m, AreaStore.load_paths(m, tuning)]
+	map = _areas[id][0]
+	paths = _areas[id][1]
+	mobs.clear()
+	spawns.clear()
+	timers.clear()
+	load_spawns()
+	for sp in spawns:
+		spawn(sp)
+	return true
 
 
 func new_id() -> int:

@@ -45,6 +45,13 @@ function __build(id){const g=buildAreaGen(id);try{for(let i=0;i<1e8;i++)if(g.nex
 const out=vm.runInContext(`(()=>{const id=${JSON.stringify(AREA)};if(!MAPS[id])throw new Error('no map '+id);
 const A=__build(id),M=MAPS[id];
 // Which line made each spawn (spawn / named / rare / pack follower), in file order, as buildAreaGen reads them.
+const exitOut=e=>{const o={name:e.name,tx:e.tx,ty:e.ty,to:e.to,at:e.at,land:e.land,rim:e.rim,tiles:[]};
+  // What changing areas needs, asked of the game's own functions (js/path.js rimPit, exitTrigger; js/world.js areaSpot).
+  if(e.rim){const p=rimPit(A,e);if(!p)throw new Error('exit '+e.name+' is a rim exit with no hole beside it');
+    o.pit=OBJECT_HIT[p.kind].map(b=>[p.x*T+b[0],p.y*T+b[1],p.x*T+b[2],p.y*T+b[3]]);
+    o.pitC=[p.x*T+p.w*T/2,p.y*T+p.h*T/2];o.pitBox=[p.x*T,p.y*T,(p.x+p.w)*T,(p.y+p.h)*T]}
+  else for(let y=0;y<A.h;y++)for(let x=0;x<A.w;x++)if(exitTrigger(A,e,x,y))o.tiles.push([x,y]);
+  const s=areaSpot(A,e);o.arrive=s?[s.x,s.y]:null;o.join=e.join?e.join.side:'';return o};
 const kinds=[];M.things.split('\\n').forEach(line=>{const p=line.split('#')[0].trim().split(/\\s+/);if(!p[0])return;
   if(p[0]==='spawn')kinds.push({k:'spawn',name:p[1]});
   else if(p[0]==='named'){kinds.push({k:'named',name:p[1]});const o=(p.find(s=>s.indexOf('pack=')===0)||'').slice(5);for(let i=0;i<(+o||0);i++)kinds.push({k:'pack',name:'wolf',of:p[1]})}
@@ -61,7 +68,7 @@ return {loadErr:${JSON.stringify([])},id,name:A.name,w:A.w,h:A.h,T,hitCell:HIT_C
   tiles:Object.fromEntries([...new Set(A.rows0.join(''))].sort().map(c=>[c,AREA_TILES[c]])),
   objs,spawns,types,
   named:A.named.map(n=>({name:n.name,type:n.sp.type,x:n.x,y:n.y,spawn:A.spawns.indexOf(n.sp),summon:n.summon||'',key:n.key||''})),
-  exits:A.exits,chests:A.chests.map(c=>({tx:c.tx,ty:c.ty,x:c.x,y:c.y,small:!!c.small})),fogs:A.fogs,
+  exits:A.exits.map(exitOut),chests:A.chests.map(c=>({tx:c.tx,ty:c.ty,x:c.x,y:c.y,small:!!c.small})),fogs:A.fogs,
   lights:A.lights.map(l=>({x:l.x,y:l.y,r:l.r,w:l.w||0,c:l.c||0})),
   flames:A.flames.map(f=>({x:f.x,y:f.y,sort_y:f.by,big:f.big?1:0,tiny:f.tiny?1:0,lamp:f.lamp?1:0,camp:f.camp?1:0,kind:f.k||'',look:f.look||''})),
   critters:A.critDefs||[],npcs:(A.folk||[]).map(f=>({kind:f.folk,name:f.name,x:f.x,y:f.y})),holes:A.holes,
@@ -218,7 +225,12 @@ def main(area, quiet=False):
         'camps': camps,
         'named': R['named'],
         'exits': [{'name': e['name'], 'tile': [e['tx'], e['ty']], 'to': e['to'], **({'at': e['at']} if e['at'] else {}),
-                   **({'land_tile': e['land']} if e['land'] else {}), **({'rim': True} if e['rim'] else {})} for e in R['exits']],
+                   **({'land_tile': e['land']} if e['land'] else {}), **({'rim': True, 'pit_px': e['pit'], 'pit_center': e['pitC'], 'pit_box_px': e['pitBox']} if e['rim'] else {}),
+                   'trigger_tiles': e['tiles'], 'arrive_px': e['arrive'], **({'joined': e['join']} if e['join'] else {})} for e in R['exits']],
+        'exits_note': 'trigger_tiles: every tile where the game\'s exitTrigger is true (joined border: the whole gap). A rim exit has none: you '
+                      'walk into its hole (pit_px = the hole\'s hitbox rectangles, pit_center = where a push aims, pit_box_px = where a tap '
+                      'counts; js/path.js rimStep). arrive_px: where you step out when you arrive BY this exit (areaSpot, no walking '
+                      'direction). land_tile: leaving by this exit puts you there on the other map instead (tiles, times 16).',
         'join': join, 'edge': md['edge'], 'edge_thin': md['edgeThin'],
         'chests': R['chests'], 'fogs_px': R['fogs'], 'lights_px': R['lights'], 'flames_px': R['flames'],
         'flames_note': 'This area\'s own lights and flames (the neighbours\' come from their own files). A flame\'s sort_y here is '

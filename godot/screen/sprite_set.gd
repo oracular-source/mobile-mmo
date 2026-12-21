@@ -17,6 +17,9 @@ var dead_shadow_off := Vector2.ZERO
 var idle := {}                  # "e"/"w" -> [Texture2D] (beetle, Ironshell)
 var idle_frame_s: Array = []
 var stun := {}                  # "e"/"w" -> Texture2D
+var moves := {}                 # "squeal", "call" -> {e, w: [Texture2D], frame_s, anchor}
+var climb: Array = []           # head-on, coming out of a wall hole (tunnel rats)
+var climb_frame_s := 0.09
 var walk_frame_s := 1.0 / 6.0
 var bite_t := {"wind": 0.25, "smear": 0.05, "hit": 0.06, "rec": 0.1}
 var bite_shadow := {}           # bite view -> Texture2D
@@ -68,6 +71,12 @@ func _read(path: String) -> void:
 	if d.get("idle") is Dictionary:
 		idle = {"e": list.call(d.idle.get("e")), "w": list.call(d.idle.get("w"))}
 		idle_frame_s = t.get("idle_frame_s", d.idle.get("frame_s", []))
+	for k: String in d.get("moves", {}):
+		var mv: Dictionary = d.moves[k]
+		moves[k] = {"e": list.call(mv.e), "w": list.call(mv.w), "frame_s": mv.frame_s, "anchor": Vector2(mv.anchor[0], mv.anchor[1])}
+	if d.get("climb") is Dictionary:
+		climb = list.call(d.climb.frames)
+		climb_frame_s = float(d.climb.frame_s)
 	if d.get("stun") is Dictionary:
 		stun = {"e": tex.call(d.stun.get("e")), "w": tex.call(d.stun.get("w"))}
 

@@ -2233,3 +2233,4 @@ ORB1. ✅ **The Seeing Stone with the eye, live v0.620** (owner's pick B): the q
 - Art 1 Dec 20: a rite at the Ring of Ash: Brother Tallow, his chanters and a zealot chant round the circle, embers rising, until you walk right up and pull them; Tallow now really stands at the Ring (CHAPEL1, question 46)
 - Sound Dec 20: Brother Iris has his own fight music, a monks' mass over a heartbeat that warps and gets heavier when his second arms come out (MUS14, his pick)
 - Code Dec 20: a missing finale file no longer crashes the game every frame while it loads; the stone eye's timer waits for the game to start (CRASH9)
+- Code Dec 20: every class gets a hitting skill first, then hitting and defending alternate (9 classes moved, his picks); Monk's weave worth ~8% (was 30%); Dirge 10% softer; Mind Lash slows attacks a little (SKILLFLOW1)

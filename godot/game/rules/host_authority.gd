@@ -4,6 +4,7 @@ extends Authority
 ## checked first), tick the players, bring back monsters whose time is up, think for every monster, run game-time timers,
 ## advance the clock. Same order as the web game's update() (js/update.js), with the input reading moved out to intents.
 
+var dev := false                     # the developer panel may act (Intent.dev)
 var _inbox: Array = []               # [player id, Intent], in arrival order
 
 
@@ -32,6 +33,7 @@ func step(dt: float) -> void:
 	_run_timers()
 	s.time += dt
 	s.tick_n += 1
+	Travel.apply(s)
 
 
 ## Checks an intent and applies it. Anything a player can't do right now is refused here (and told, by an event).
@@ -42,13 +44,15 @@ func _apply(p: PlayerModel, it: Intent) -> void:
 	match it.kind:
 		Intent.Kind.MOVE_TO:
 			if p.stun_t <= 0.0:
-				p.goal = it.at
+				p.exit_tap = Travel.tapped_pit(s.map, it.at) if it.on else -1
+				p.goal = s.paths.nearest_open(p, it.at) if it.on else it.at
 				p.sit = false
 				p.stuck_t = 0.0
 		Intent.Kind.STEER:
 			p.steer = it.at
 			if it.at != Vector2.ZERO:
 				p.goal = Vector2.INF
+				p.exit_tap = -1
 				p.sit = false
 		Intent.Kind.STOP:
 			p.goal = Vector2.INF
@@ -74,6 +78,22 @@ func _apply(p: PlayerModel, it: Intent) -> void:
 		Intent.Kind.RESPAWN:
 			if p.dead:
 				Combat.respawn(s, p)
+		Intent.Kind.DEV:
+			if dev:
+				_dev(p, String(it.ability_id))
+
+
+## The developer panel, through the real rules functions so a test here tests the game.
+func _dev(p: PlayerModel, what: String) -> void:
+	var s := state
+	if what == "level" and p.lvl < s.tuning.level_cap:
+		p.xp = s.tuning.need(p.lvl)
+		Progress.level_ups(s, p)
+		p.xp = s.tuning.need(p.lvl) >> 1             # some XP in hand, so a death has something to put in a soul
+	elif what == "die":
+		Combat.player_die(s, p, null)
+	elif what.begins_with("goto:"):
+		s.travel = {"player": p.id, "to": what.trim_prefix("goto:"), "at": ""}
 
 
 func _run_timers() -> void:

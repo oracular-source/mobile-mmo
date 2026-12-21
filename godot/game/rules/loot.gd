@@ -37,6 +37,14 @@ static func roll(s: GameState, m: MobModel, p: PlayerModel, zone: String) -> Arr
 		var kd: Array = lt.key_drops[zone]
 		if rng.next() < float(kd[1]):
 			got.append(StringName(kd[0]))
+	if lt.rare_mob:                                  # a rare always pays one item: green, sometimes its own blue
+		var blue := rng.next() < lt.rare_blue_chance and _blue_ready(s, p, m.type)
+		if blue:
+			p.loot_mem.blue_at[m.type] = s.time / 60.0
+		if blue and lt.own_item != &"" and not _owned(p, lt.own_item):
+			got.append(lt.own_item)
+		else:
+			got.append(StringName(rng.pick(rares if blue and not rares.is_empty() else uncommons)))
 	if not lt.named_pinks.is_empty():
 		got.append(_named_offer(s, p, m.type, lt, uncommons, rares))
 	if zone != "arena":                              # the arena never rolls orbs (combat.js:559)
@@ -93,7 +101,4 @@ static func _rarity(id: StringName) -> StringName:
 
 
 static func _owned(p: PlayerModel, id: StringName) -> bool:
-	for b in p.bags:
-		if b.id == id:
-			return true
-	return false
+	return Bags.count(p, id) > 0

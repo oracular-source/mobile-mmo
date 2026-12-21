@@ -27,6 +27,11 @@ var aslow_x: float = 0.0
 var stun: float = 0.0
 var mez: float = 0.0
 var calm: float = 0.0
+var speed_own: float = 0.0           # this one runs at its own speed (a boss's called rats); 0 = its type's
+var climb: float = 0.0               # still climbing out of a wall hole: can be hit, doesn't act
+var waves_done: int = 0              # how many of its calls for adds it has made
+var called: bool = false             # the Pale Rat has called its friends
+var friend_id: int = -1              # who it runs to
 var crack: float = 0.0
 var lost: float = 0.0
 var fled: bool = false
@@ -36,6 +41,10 @@ var arr_calm: bool = false
 var arr_d: float = 0.0
 var at_pull: bool = false
 var gn: int = 1                      # group size it was made for
+
+
+func speed() -> float:
+	return speed_own if speed_own > 0.0 else def.speed
 
 
 func reach() -> float:

@@ -1,3 +1,4 @@
+class_name WorldView
 extends Node2D
 ## Draws one area from its exported pictures (godot/assets/<area>/, tools/godot_export_area.py), the pilot's method:
 ## ground -> fog -> target ring -> things and characters sorted north to south -> darkness (light.png) -> firelight
@@ -7,6 +8,7 @@ extends Node2D
 const FlamesScript := preload("res://screen/flames.gd")
 
 var meta: Dictionary
+var area_id := ""
 var origin := Vector2.ZERO
 var sorted: Node2D                 # things + actors, y-sorted
 var floor_layer: Node2D            # on the ground, under everything standing (target ring, bodies)
@@ -17,8 +19,9 @@ var _fade_cells := {}              # 64 px cell -> [[Sprite2D, box, sort_y]]
 var _fading: Array = []
 
 
-func build(area_id: String) -> void:
-	var dir := "res://assets/%s/" % area_id
+func build(id: String) -> void:
+	area_id = id
+	var dir := "res://assets/%s/" % id
 	meta = JSON.parse_string(FileAccess.get_file_as_string(dir + "meta.json"))
 	origin = Vector2(meta["origin"][0], meta["origin"][1])
 	_sprite(load(dir + "ground.png"))
@@ -40,10 +43,25 @@ func build(area_id: String) -> void:
 	_add_flicker(flicker, add)
 	var flames := Node2D.new()
 	flames.set_script(FlamesScript)
-	flames.flames = meta["flames"]
 	add_child(flames)
+	flames.setup(meta, id, sorted)
+	var area_glow := AreaGlow.new()
+	add_child(area_glow)
+	area_glow.setup(meta, id)
 	overlay = Node2D.new()
 	add_child(overlay)
+
+
+## The rat hole in the wall just above a spot (meta.json rat_holes), {} if none is close.
+func hole_near(at: Vector2) -> Dictionary:
+	var best := {}
+	var bd := 40.0
+	for h: Dictionary in meta.get("rat_holes", []):
+		var d := at.distance_to(Vector2(h.x, h.y))
+		if d < bd:
+			bd = d
+			best = h
+	return best
 
 
 func _sprite(tex: Texture2D) -> Sprite2D:
@@ -97,7 +115,7 @@ func _add_fog() -> void:
 			s.texture = tex
 			s.modulate.a = 0.22
 			var h := float(i * 37 % 100) / 100.0
-			s.position = origin + Vector2(f["x"] + f["w"] * h, f["y"] + f["h"] * float(i * 61 % 100) / 100.0)
+			s.position = Vector2(f["x"] + f["w"] * h, f["y"] + f["h"] * float(i * 61 % 100) / 100.0)
 			s.set_meta("x0", s.position.x)
 			s.set_meta("ph", i * 1.7)
 			_fog.add_child(s)

@@ -1,0 +1,404 @@
+{
+ "dirs": {
+  "s": {
+   "stand": [
+    "s_stand_0.png"
+   ],
+   "walk": [
+    "s_walk_0.png",
+    "s_walk_1.png",
+    "s_walk_2.png",
+    "s_walk_3.png"
+   ],
+   "bite": [
+    "bite_s_wind.png",
+    "bite_s_smear.png",
+    "bite_s_hit.png",
+    "bite_s_rec.png"
+   ],
+   "bite_view": "s",
+   "mirrored_from_east": false,
+   "anchor": [
+    10,
+    10
+   ],
+   "shadow": "shadow_r3.png",
+   "shadow_offset": [
+    -3,
+    -1
+   ]
+  },
+  "se": {
+   "stand": [
+    "se_stand_0.png"
+   ],
+   "walk": [
+    "se_walk_0.png",
+    "se_walk_1.png",
+    "se_walk_2.png",
+    "se_walk_3.png"
+   ],
+   "bite": [
+    "bite_e_wind.png",
+    "bite_e_smear.png",
+    "bite_e_hit.png",
+    "bite_e_rec.png"
+   ],
+   "bite_view": "e",
+   "mirrored_from_east": false,
+   "anchor": [
+    10,
+    10
+   ],
+   "shadow": "shadow_r7.png",
+   "shadow_offset": [
+    -7,
+    -1
+   ]
+  },
+  "e": {
+   "stand": [
+    "e_stand_0.png"
+   ],
+   "walk": [
+    "e_walk_0.png",
+    "e_walk_1.png",
+    "e_walk_2.png",
+    "e_walk_3.png"
+   ],
+   "bite": [
+    "bite_e_wind.png",
+    "bite_e_smear.png",
+    "bite_e_hit.png",
+    "bite_e_rec.png"
+   ],
+   "bite_view": "e",
+   "mirrored_from_east": false,
+   "anchor": [
+    10,
+    10
+   ],
+   "shadow": "shadow_r6.png",
+   "shadow_offset": [
+    -6,
+    -1
+   ]
+  },
+  "ne": {
+   "stand": [
+    "ne_stand_0.png"
+   ],
+   "walk": [
+    "ne_walk_0.png",
+    "ne_walk_1.png",
+    "ne_walk_2.png",
+    "ne_walk_3.png"
+   ],
+   "bite": [
+    "bite_e_wind.png",
+    "bite_e_smear.png",
+    "bite_e_hit.png",
+    "bite_e_rec.png"
+   ],
+   "bite_view": "e",
+   "mirrored_from_east": false,
+   "anchor": [
+    10,
+    10
+   ],
+   "shadow": "shadow_r7.png",
+   "shadow_offset": [
+    -7,
+    -1
+   ]
+  },
+  "n": {
+   "stand": [
+    "n_stand_0.png"
+   ],
+   "walk": [
+    "n_walk_0.png",
+    "n_walk_1.png",
+    "n_walk_2.png",
+    "n_walk_3.png"
+   ],
+   "bite": [
+    "bite_n_wind.png",
+    "bite_n_smear.png",
+    "bite_n_hit.png",
+    "bite_n_rec.png"
+   ],
+   "bite_view": "n",
+   "mirrored_from_east": false,
+   "anchor": [
+    10,
+    10
+   ],
+   "shadow": "shadow_r3.png",
+   "shadow_offset": [
+    -3,
+    -1
+   ]
+  },
+  "nw": {
+   "stand": [
+    "nw_stand_0.png"
+   ],
+   "walk": [
+    "nw_walk_0.png",
+    "nw_walk_1.png",
+    "nw_walk_2.png",
+    "nw_walk_3.png"
+   ],
+   "bite": [
+    "bite_w_wind.png",
+    "bite_w_smear.png",
+    "bite_w_hit.png",
+    "bite_w_rec.png"
+   ],
+   "bite_view": "w",
+   "mirrored_from_east": true,
+   "anchor": [
+    10,
+    10
+   ],
+   "shadow": "shadow_r7.png",
+   "shadow_offset": [
+    -7,
+    -1
+   ]
+  },
+  "w": {
+   "stand": [
+    "w_stand_0.png"
+   ],
+   "walk": [
+    "w_walk_0.png",
+    "w_walk_1.png",
+    "w_walk_2.png",
+    "w_walk_3.png"
+   ],
+   "bite": [
+    "bite_w_wind.png",
+    "bite_w_smear.png",
+    "bite_w_hit.png",
+    "bite_w_rec.png"
+   ],
+   "bite_view": "w",
+   "mirrored_from_east": true,
+   "anchor": [
+    10,
+    10
+   ],
+   "shadow": "shadow_r6.png",
+   "shadow_offset": [
+    -6,
+    -1
+   ]
+  },
+  "sw": {
+   "stand": [
+    "sw_stand_0.png"
+   ],
+   "walk": [
+    "sw_walk_0.png",
+    "sw_walk_1.png",
+    "sw_walk_2.png",
+    "sw_walk_3.png"
+   ],
+   "bite": [
+    "bite_w_wind.png",
+    "bite_w_smear.png",
+    "bite_w_hit.png",
+    "bite_w_rec.png"
+   ],
+   "bite_view": "w",
+   "mirrored_from_east": true,
+   "anchor": [
+    10,
+    10
+   ],
+   "shadow": "shadow_r7.png",
+   "shadow_offset": [
+    -7,
+    -1
+   ]
+  }
+ },
+ "type": [
+  0.24,
+  0.05,
+  0.06,
+  0.1
+ ],
+ "name": "a tunnel rat",
+ "views_drawn": [
+  "e",
+  "se",
+  "ne",
+  "s",
+  "n"
+ ],
+ "bite_views_drawn": [
+  "e",
+  "s",
+  "n"
+ ],
+ "views_note": "views_drawn = the views the game really has; every other direction is a mirror (mirrored_from_east). Bites: ['e', 's', 'n'] drawn, west = east mirrored; diagonals bite with the side picture.",
+ "frame_size": [
+  20,
+  13
+ ],
+ "anchor": [
+  10,
+  10
+ ],
+ "anchor_note": "anchor [x,y] = frame pixel on the monster position (round(x), round(y)), its feet; same for every frame. Godot: Sprite2D centered=false, offset = -anchor.",
+ "timing": {
+  "note": "THE one timing table for this monster (seconds). bite = EATK_T (js/anim.js), what the web game plays.",
+  "walk_frame_s": [
+   0.16666666666666666,
+   0.16666666666666666,
+   0.16666666666666666,
+   0.16666666666666666
+  ],
+  "idle_frame_s": null,
+  "bite": {
+   "wind": 0.24,
+   "smear": 0.05,
+   "hit": 0.06,
+   "rec": 0.1
+  },
+  "bite_old_pose_t": {
+   "wind": 0.15,
+   "smear": 0.06,
+   "hit": 0.12,
+   "rec": 0.1
+  },
+  "dead_frame_s": [
+   0.09,
+   0.16,
+   0.09,
+   0.09,
+   0.09,
+   0.15
+  ],
+  "dead_hold_s": 0.25,
+  "dead_fade_s": 0.35,
+  "swing_interval_s": 2
+ },
+ "dead": {
+  "e": [
+   "dead_e_0.png",
+   "dead_e_1.png",
+   "dead_e_2.png",
+   "dead_e_3.png",
+   "dead_e_4.png",
+   "dead_e_5.png"
+  ],
+  "w": [
+   "dead_w_0.png",
+   "dead_w_1.png",
+   "dead_w_2.png",
+   "dead_w_3.png",
+   "dead_w_4.png",
+   "dead_w_5.png"
+  ],
+  "frame_s": [
+   0.09,
+   0.16,
+   0.09,
+   0.09,
+   0.09,
+   0.15
+  ],
+  "hold_s": 0.25,
+  "fade_s": 0.35,
+  "frame_alpha": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "shadow": "shadow_r7.png",
+  "shadow_offset": [
+   -7,
+   -1
+  ],
+  "note": "Death faces only left/right (m.dir), not 8 ways. The body lies on the floor layer, holds, then fades; its shadow (sized off the old side picture) stays under it at the same alpha. Variants in game: ['trat'] (only the first exported)."
+ },
+ "walk_frame_s": 0.16666666666666666,
+ "walk_note": "4 frames of 1/6 s (floor(walk*6)%4), walk clock runs only while moving. Frame 0 = the stand picture.",
+ "idle_loop": false,
+ "idle": null,
+ "stun": {
+  "e": "stun_e.png",
+  "w": "stun_w.png",
+  "size_px": [
+   16,
+   8
+  ],
+  "note": "Stunned or mezzed (and casting, for casters) the game drops the 8-way views and shows its old one-view side picture (IMG[type], js/data/sprites.js / render.js), facing m.dir. Same anchor."
+ },
+ "hurt": null,
+ "hurt_note": "The web game has no hurt picture for this monster (no flinch or flash; a hit shows only the number).",
+ "bite": {
+  "order": [
+   "wind",
+   "smear",
+   "hit",
+   "rec"
+  ],
+  "wind_s": 0.24,
+  "smear_s": 0.05,
+  "hit_s": 0.06,
+  "rec_s": 0.1,
+  "note": "Wind-up shows for the last wind_s before the bite lands (m.atk < t0); the damage tick starts the swing: smear, hit, rec. Lunge: the bite frames slide toward the target def.lunge px (x0.5 smear, x1 hit, x0.35 rec; y x0.7) - NOT baked into the PNGs.",
+  "lunge_px": 3,
+  "shadow_by_view": {
+   "e": "shadow_r6.png",
+   "s": "shadow_r3.png",
+   "n": "shadow_r3.png",
+   "w": "shadow_r6.png"
+  }
+ },
+ "speed_px_per_s": 31,
+ "speed_note": "def.spd (js/data/mobs.js); going home after a leash runs at 1.6x.",
+ "attack": {
+  "range_px": 16,
+  "swing_interval_s": 2,
+  "damage_at_level_10": 15.9,
+  "damage_note": "(dmg + dmgl*lv) x random 0.7..1.25, before armour. Interval MOBX.atk = 2 s (slows stretch it)."
+ },
+ "hp_at_level_10": 228,
+ "level_range": [
+  2,
+  4
+ ],
+ "aggro_radius_px": 44,
+ "aggro_note": "base notice range; x (1 + 0.10 x (mob lv - your lv)) clamped 0.8..1.25.",
+ "dir_rule": {
+  "moving": "mobDir8 on smoothed velocity: angle a = atan2(|vy|,|vx|); <22.5 deg side (e/w), <67.5 diagonal, else n/s; stays in its band until 6 deg past the edge (no flicker).",
+  "standing_in_fight": "faces the target with mobFaceDir: |dy| > 1.2|dx| -> s/n, else e/w.",
+  "bite": "mobFaceDir toward the target (e, w, s or n only).",
+  "chasing_but_stopped": "side-on (e or w by m.dir); otherwise keeps last view."
+ },
+ "shadow_note": "per direction: dirs[d].shadow top-left = monster position + shadow_offset, under the sprite, black 50%. While biting the game sizes it off the bite view (bite.shadow_by_view).",
+ "notes": [
+  "Captured from the web game (DIR_IMG / MOB_IDLE_IMG / MOB_DEATH_IMG / IMG) by tools/godot_export_mob.py, not redrawn."
+ ],
+ "climb": {
+  "frames": [
+   "climb_0.png",
+   "climb_1.png"
+  ],
+  "frame_s": 0.09,
+  "frame_size": [
+   8,
+   10
+  ],
+  "note": "Head-on, coming out of a wall hole: left = round(hole middle - width/2), top = round(y - height) (js/anim.js emergeDraw)."
+ }
+}

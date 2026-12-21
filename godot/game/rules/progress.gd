@@ -49,8 +49,9 @@ static func new_player(s: GameState, cls: ClassDef, lv: int, at: Vector2) -> Pla
 static func soul_tick(s: GameState, p: PlayerModel) -> void:
 	for i in range(p.souls.size() - 1, -1, -1):
 		var q: Dictionary = p.souls[i]
-		if Vector2(p.x - q.x, p.y - q.y).length() <= s.tuning.soul_touch:
+		if q.area == s.map.id and Vector2(p.x - q.x, p.y - q.y).length() <= s.tuning.soul_touch:
 			p.xp += int(q.xp)
 			p.souls.remove_at(i)
-			s.events.emit(&"soul_back", {"player": p.id, "xp": q.xp})
+			s.events.emit(&"soul_back", {"player": p.id, "xp": q.xp, "x": q.x, "y": q.y})
 			level_ups(s, p)
+			return                               # one a tick: two on one spot come back a moment apart

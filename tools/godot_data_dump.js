@@ -33,7 +33,7 @@ const ctx = vm.createContext(sandbox);
 // tables they still hold (JUNK, AREA_MOBS, NAMED_PINKS, MOBX); a failure after those lines is reported, not fatal.
 const files = ['js/core.js', 'js/rng.js', 'js/fx.js', 'js/save.js', 'js/data/classes.js', 'js/data/mobs.js', 'js/data/items.js',
   'js/data/tiles.js', ...fs.readdirSync(path.join(root, 'js/data/maps')).sort().map(f => 'js/data/maps/' + f),
-  'js/state.js', 'js/area.js', 'js/combat.js'];
+  'js/state.js', 'js/area.js', 'js/combat.js', 'js/path.js', 'js/world.js'];
 const warnings = [];
 for (const f of files) {
   try { vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx, { filename: f }); }
@@ -46,7 +46,7 @@ const out = vm.runInContext(`(function(){
     AREA_XP, GROUP_SCALE, ITEMS, RAR, TRICKS, WPN_OF, KEY_DROPS, KEY_CHANCE, CHEST_ODDS, ILV, LOOT, JUNK, AREA_MOBS, MOBX,
     MAPS, GROUP_XP, SOUL_XP, SOUL_FREE_LV, SOUL_TOUCH,
     // Rules-wide numbers that still live in rules files (combat.js, state.js); read for the rules layer's tuning.json.
-    ROLL, LVGAP, CAST_PUSH, DOT_TICK, GCD, PSPEED, BUFFX, ARRIVE, WADE, ITEM_ORDER: Object.keys(ITEMS), AREA_OF: (typeof AREA_OF !== 'undefined' ? AREA_OF : {}), ZONE_OF: (typeof ZONE_OF !== 'undefined' ? ZONE_OF : {})};
+    ROLL, LVGAP, CAST_PUSH, DOT_TICK, GCD, PSPEED, HOLE_CLIMB, RIM, SUMMON_TEXT, CHEST_REFILL, BUFFX, ARRIVE, WADE, ITEM_ORDER: Object.keys(ITEMS), AREA_OF: (typeof AREA_OF !== 'undefined' ? AREA_OF : {}), ZONE_OF: (typeof ZONE_OF !== 'undefined' ? ZONE_OF : {})};
   const pinks = {}; Object.keys(NAMED_PINKS).forEach(k => pinks[k] = NAMED_PINKS[k]());
   need.NAMED_PINKS = pinks;
   return need; })()`, ctx);

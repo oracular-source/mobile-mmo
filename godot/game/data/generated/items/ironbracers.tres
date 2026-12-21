@@ -6,7 +6,7 @@
 script = ExtResource("1")
 id = &"ironbracers"
 display_name = "Ironshell Bracers"
-rarity = &"rare"
+rarity = &"named"
 slot = &"hands"
 value = 70
 stackable = false

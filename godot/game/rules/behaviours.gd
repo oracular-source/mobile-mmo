@@ -61,6 +61,79 @@ class Flee:
 		return true
 
 
+## world.js:431 namedAdds: at each share of its health it calls help: rats pour out of the nearest holes in the walls, or
+## come up beside it where there are none. They're after you from the start, but each must climb out first.
+class SummonAdds:
+	extends Behaviour
+	const HOLE_REACH := 160.0
+
+	func think(s: GameState, m: MobModel, v: PlayerModel, _d: float, _spd: float, _dt: float, b: BehaviourDef) -> bool:
+		var waves: Array = b.params.waves
+		while m.waves_done < waves.size() and m.hp <= m.maxhp * float(waves[m.waves_done].at):
+			var w: Dictionary = waves[m.waves_done]
+			m.waves_done += 1
+			m.set_pose(&"squeal", s.time)
+			s.events.emit(&"calls_adds", {"mob": m.id})
+			var holes: Array = s.map.holes.filter(func(h: Vector2) -> bool: return h.distance_to(m.pos()) < HOLE_REACH)
+			holes.sort_custom(func(p: Vector2, q: Vector2) -> bool: return p.distance_to(m.pos()) < q.distance_to(m.pos()))
+			for i in int(w.n):
+				var from_hole := not holes.is_empty()
+				var at: Vector2 = holes[i % holes.size()] if from_hole else m.pos() + Vector2(16 if i > 0 else -16, 6)
+				if s.map.blocked(at.x, at.y):
+					at = m.pos()
+				var sp := SpawnPoint.new()
+				sp.type = StringName(str(w.type))
+				sp.x = at.x
+				sp.y = at.y
+				sp.lv = Vector2i(int(w.lv), int(w.lv))
+				sp.no_respawn = true
+				var r := s.spawn(sp)
+				r.maxhp = Rules.js_round(r.maxhp * float(w.get("hpX", 1.0)))
+				r.hp = r.maxhp
+				r.speed_own = float(w.get("spd", 0.0))
+				r.state = &"chase"
+				r.threat[v.id] = 1.0
+				if from_hole:
+					r.climb = CLIMB_S
+					r.set_pose(&"climb", s.time)
+		return false
+
+
+## world.js:958 rareCall: hurt badly, it runs for the nearest monster that isn't fighting and brings back everything idle
+## around it. Once. Slow or root it and it can't get there.
+class CallForHelp:
+	extends Behaviour
+	const LOOK := 220.0
+	const THERE := 20.0
+	const HEARS := 48.0
+
+	func think(s: GameState, m: MobModel, v: PlayerModel, _d: float, spd: float, dt: float, b: BehaviourDef) -> bool:
+		if m.called or m.hp > m.maxhp * float(b.params.at):
+			return false
+		if m.friend_id < 0:
+			var best: MobModel = null
+			for o in s.mobs:
+				if o != m and not o.dead and o.state == &"idle" and o.dist_to(m) < LOOK and (best == null or o.dist_to(m) < best.dist_to(m)):
+					best = o
+			if best == null:
+				m.called = true
+				return false
+			m.friend_id = best.id
+			m.set_pose(&"call", s.time)
+			s.events.emit(&"flees", {"mob": m.id})
+		var f := s.mob(m.friend_id)
+		if f == null or f.dead or f.state != &"idle" or f.dist_to(m) < THERE:
+			m.called = true
+			for o in s.mobs.duplicate():
+				if o != m and not o.dead and o.state == &"idle" and o.dist_to(m) < HEARS:
+					Combat.engage(s, o, v)
+			return false
+		if spd > 0.0:
+			s.paths.path_to(m, f.x, f.y, spd, dt)
+		return true
+
+
+const CLIMB_S := 1.75                # world.js HOLE_CLIMB: 0.9 through the hole, 0.5 down the wall, 0.35 turning
 static var _kinds: Dictionary = {}
 
 
@@ -68,6 +141,8 @@ static func _build() -> void:
 	_kinds = {
 		&"chase_and_swing": ChaseAndSwing.new(),
 		&"flee": Flee.new(),
+		&"summon_adds": SummonAdds.new(),
+		&"call_for_help": CallForHelp.new(),
 	}
 
 
@@ -85,6 +160,9 @@ static func tick_mob(s: GameState, m: MobModel, dt: float) -> void:
 	m.moved = false
 	if _tick_dots(s, m, dt):
 		return
+	if m.climb > 0.0:
+		m.climb -= dt
+		return
 	m.root = maxf(0.0, m.root - dt) if m.root > 0.0 else 0.0
 	m.snare = maxf(0.0, m.snare - dt) if m.snare > 0.0 else 0.0
 	if m.aslow > 0.0:
@@ -99,7 +177,7 @@ static func tick_mob(s: GameState, m: MobModel, dt: float) -> void:
 	if m.stun > 0.0:
 		m.stun -= dt
 		return
-	var spd := m.def.speed * (s.tuning.snare_keep if m.snare > 0.0 else 1.0) * (0.0 if m.root > 0.0 else 1.0)
+	var spd := m.speed() * (s.tuning.snare_keep if m.snare > 0.0 else 1.0) * (0.0 if m.root > 0.0 else 1.0)
 	match m.state:
 		&"idle":
 			_stroll(s, m, dt)
@@ -144,12 +222,12 @@ static func _stroll(s: GameState, m: MobModel, dt: float) -> void:
 		if s.map.blocked(m.wx, m.wy):
 			m.wx = m.hx
 			m.wy = m.hy
-	s.paths.step_toward(m, m.wx, m.wy, m.def.speed * 0.35, dt)
+	s.paths.step_toward(m, m.wx, m.wy, m.speed() * 0.35, dt)
 
 
 ## update.js:218 mobGoHome: back home fast, then full health and a clean slate.
 static func _go_home(s: GameState, m: MobModel, dt: float) -> void:
-	if s.paths.path_to(m, m.hx, m.hy, m.def.speed * 1.6, dt) or Vector2(m.x - m.hx, m.y - m.hy).length() < 3.0:
+	if s.paths.path_to(m, m.hx, m.hy, m.speed() * 1.6, dt) or Vector2(m.x - m.hx, m.y - m.hy).length() < 3.0:
 		m.state = &"idle"
 		m.hp = m.maxhp
 		m.root = 0.0
