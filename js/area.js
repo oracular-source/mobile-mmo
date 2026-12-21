@@ -586,6 +586,7 @@ function* paintGroundGen(A,g,groundOf){ // pauses after each row of tiles (see B
   needles2Px(A,types,at,d32,W,H); // GRD2 Wolfwood needles draft, ?needles2 only
   g2Road(A,types,at,d32,W,H); // ROAD1 draft, ?ground2&road2 only
   g2Cob(A,types,at,d32,W,H); // COB1 draft, ?cob2 only (Town 1)
+  crypt3Px(A,types,at,d32,W,H); // CRYPT3 draft, ?crypt3=A|B|C only
   gyMood(A,d32,W,H); // GRD3 (live): the graveyard's darker ground with a lead-in from the crossroads
   putPx(g,img);
   if(!readsPixels())A.groundPx=img.data; // the minimap's colours when this browser can't read the canvas back (Firefox privacy)
@@ -648,6 +649,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
       else if(gname==='marsh'){const dead=A.tint==='moonlit'; // reeds inside the graveyard are dead and tan, with a few seed heads (v0.49)
         if(i<3){R(x,y-2,1,3,dead?'#5e5638':AP.reed);R(x,y-2,1,1,dead?'#8a7d52':AP.reedHi);if(dead&&i===0&&r1<0.5)R(x,y-4,1,2,'#3b2a1e')}else if(i===3)R(x,y,3,1,AP.water)}
       else if(gname==='water'){if(i<2)R(x,y,3,1,AP.waterHi);if(i===2&&r1<0.15)R(x,y,1,1,AP.glint)}
+      else if(gname==='floor'&&crypt3On(A)){}
       else if(gname==='floor'){if(i===0){R(bx,by+15,16,1,AP.flrLine);R(bx+((ty%2)?7:15),by,1,16,AP.flrLine)}else if(i===1&&r1<0.3)R(x,y,3,1,AP.flrLine);else if(i===2&&r1<0.2)R(x,y,1,1,AP.boneDk)}
       else if(gname==='cave_dirt'){
         if(i<2)R(x,y,1,1,AP.caveHi);else if(i===2)R(x,y,2,1,AP.caveDk);
@@ -769,7 +771,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
       // grew a brick face every other tile down the ossuary's walls, reading as stubs sticking out (audit, Dec 14)
       // ED1c: stairs cut into a wall count as that wall for the rock below them, so no lip strip shows under the last step
       else if(n==='rock'){const rk=(x,y)=>{const m=name(x,y);return m==='rock'||m==='stairs'&&y===ty-1||m==='bone_niche'&&(name(x,y+1)==='rock'||name(x,y+1)==='bone_niche')};
-        drawRock(R,bx,by,!rk(tx,ty+1)&&ty+1<A.h,!rk(tx,ty-1)&&ty>0,ah(tx,ty,9))}
+        drawRock(R,bx,by,!rk(tx,ty+1)&&ty+1<A.h,!rk(tx,ty-1)&&ty>0,ah(tx,ty,9));if(crypt3On(A)&&!rk(tx,ty+1)&&ty+1<A.h)crypt3Wall(R,bx,by)}
       else if(n==='bones')drawBones(R,bx,by,ah(tx,ty,11));
       else if(n==='stairs'){const W_=m=>m==='rock'||m==='bone_niche';drawCutStairs(R,bx,by,W_(name(tx-1,ty)),W_(name(tx+1,ty)),name(tx,ty-1)==='stairs')}
       else if(n==='stone_wall'){const isW=(x,y)=>{const m=name(x,y)||joinName(A,x,y);return m==='stone_wall'||m==='gate'||A.objs.some(o=>o.kind==='town_gate'&&x>=o.x&&x<o.x+o.w&&y>=o.y+o.h-1&&y<o.y+o.h)}; /* v0.172: runs on under the gatehouse's towers */ drawStoneWall(R,g,bx,by,isW(tx,ty-1),isW(tx,ty+1),isW(tx+1,ty),isW(tx-1,ty),tx,ty)}
@@ -3348,6 +3350,82 @@ function g2Cob(A,types,at,d32,W,H){
       const t=h3>=0.16&&h3<0.185?DARKT:h3>=0.185&&h3<0.21?LIGHTT:TONE[Math.floor(h2*TONE.length)],wear=big(x,y*1.4)>0.6&&thin<0.2;
       const c=wear&&t!==DARKT?WORN:t;d32[i]=ry===0?c[0]:c[1];
       if(ry===RH-2&&sx>=1)d32[i]=JOINT2===0?0:(wear?WORN[1]:t[1])}}}
+/* ---------- CRYPT3 the crypt's floor (Art 2, Dec 20; DRAFT, ?crypt3=A|B|C, off otherwise) ----------
+   Owner: "the ground doesn't look as good as the cobblestone does, and just the fine details." Today: one flat colour with a
+   ruled 16 px grid. Same calm recipe as the town's stone (g2Cob), in the crypt's blue-grey: big worn slabs in rows of uneven
+   height, no grid; a lit top edge, a dark joint; tones close together; about one slab in five cracked, split or chipped; a
+   path worn paler where the dead (and robbers) walk, door to door; dust and grit drifted against the walls, a shadow under
+   the north wall, a few damp patches. A = slabs only. B = A plus grave slabs laid in the floor, carved and worn nearly
+   smooth. C = broken: in places the floor has given way to bare earth. */
+const CRYPT3=(typeof location!=='undefined'&&(/[?&]crypt3=([ABC])/.exec(location.search)||[])[1])||'';
+const crypt3On=A=>!!CRYPT3&&A.id==='crypt';
+const CRYPT3_WALK=[[22,20,22,31],[10,27,33,27],[22,31,22,43],[6,38,37,38]].map(l=>l.map(v=>v*T)); // the aisles, tiles
+const CRYPT3_GRAVES=[[21.35,26.1,0],[14.7,25.2,1],[27.4,25.9,2],[12.2,26.7,3],[18.9,27.1,4]];        // grave slabs (tile, look)
+function crypt3Px(A,types,at,d32,W,H){
+  if(!crypt3On(A))return;const fi=types.indexOf('floor');if(fi<0)return;
+  const pack=h=>(255<<24)|(parseInt(h.slice(5,7),16)<<16)|(parseInt(h.slice(3,5),16)<<8)|parseInt(h.slice(1,3),16);
+  const TONE=[['#3e3a48','#34313d'],['#3b3846','#322f3b'],['#413c49','#36323e'],['#3d3b4a','#33323f'],['#403a43','#353038']].map(t=>t.map(pack));
+  const WORN=['#4b4753','#403c48'].map(pack),DARKT=['#33303c','#2a2832'].map(pack),JOINT=pack('#1f1d27'),JOINT2=pack('#25232d'),CRK=pack('#1d1b24');
+  const DUST=['#4a444b','#443e46','#3f3a42'].map(pack),GRIT=pack('#5e5759'),EARTH=['#2e2621','#332a24','#2a231f','#3b3129'].map(pack),MOSS=pack('#2c3529');
+  const open=(tx,ty)=>{const t=AREA_TILES[(A.rows[ty]||'')[tx]];return !!t&&(t.walk||t.name==='bones'||t.name==='coffin')};
+  const wall=new Uint8Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(!open(x>>4,y>>4))wall[y*W+x]=1;
+  const dE=g2Dist(wall,W,H,24),big=noiseGrid(W+64,H+64,44,901),mid=noiseGrid(W+64,H+64,13,902),sml=noiseGrid(W+64,H+64,5,903);
+  const walk=(x,y)=>{let b=99;for(const [x0,y0,x1,y1] of CRYPT3_WALK){const u=Math.max(0,Math.min(1,((x-x0)*(x1-x0)+(y-y0)*(y1-y0))/((x1-x0)**2+(y1-y0)**2)));b=Math.min(b,Math.hypot(x-x0-u*(x1-x0),y-y0-u*(y1-y0)))}return b};
+  const shade=(c,k)=>{const f=v=>Math.max(0,Math.min(255,Math.round(v*k)));return (c&0xff000000)|(f((c>>16)&255)<<16)|(f((c>>8)&255)<<8)|f(c&255)};
+  const rowsY=[];for(let y=0,r=0;y<H;r++){const h=10+Math.floor(ah(r,3,904)*5);const cuts=[];let x=-Math.floor(ah(r,7,905)*20);while(x<W+40){cuts.push(x);x+=15+Math.floor(ah(r,x,906)*15)}rowsY.push([y,h,cuts]);y+=h}
+  const G=CRYPT3==='B'?CRYPT3_GRAVES.map(([x,y,k])=>({x:Math.round(x*T),y:Math.round(y*T),w:21,h:33,k})):[];
+  const C3=CRYPT3==='C';let ri=0;
+  for(let y=0;y<H;y++){while(rowsY[ri+1]&&rowsY[ri+1][0]<=y)ri++;const [y0,RH,cuts]=rowsY[ri],ry=y-y0;let ci=0;
+    for(let x=0;x<W;x++){const i=y*W+x;while(cuts[ci+1]<=x)ci++;if(at[i]!==fi)continue;
+      const x0=cuts[ci],w=cuts[ci+1]-x0-1,sx=x-x0,id=ri*1000+ci,e=dE[i],h1=ah(id,3,907),h2=ah(id,5,908),h3=ah(id,9,909);let c;
+      const wd=walk(x0+w/2,y0+RH/2),worn=wd<20+h2*12,drop=C3&&h1>0.9; // drop = a slab sunk a little
+      const corner=(sx===0||sx===w-1)&&(ry===0||ry===RH-2),t=h3>0.9?DARKT:TONE[Math.floor(h2*5)],body=worn&&mid(x,y)>0.3?WORN:t;
+      if(ry===RH-1||sx===w)c=mid(x+31,y)>0.66?JOINT2:JOINT;
+      else if(corner)c=JOINT2;
+      else{c=ry===0?body[0]:sx===0&&ry<RH-3?shade(body[1],1.07):ry===RH-2||sx===w-1?shade(body[1],0.88):body[1];
+        // the stone's own wear: soft shallow hollows, never specks
+        if(ry>1&&ry<RH-3&&sml(x,y*1.5)>0.72)c=shade(c,0.93);
+        // one slab in five has a story
+        const cx=w*(0.3+ah(id,11,910)*0.4);
+        if(h3<0.07){const z=Math.round(cx+(ry-RH/2)*0.7+(ah(id,ry>>1,911)-0.5)*3);if(sx===z)c=CRK;else if(sx===z+1)c=shade(body[0],1.05)}
+        else if(h3<0.11){const z=Math.round(RH/2+(ah(id,sx>>2,912)-0.5)*3);if(ry===z)c=CRK;else if(ry===z+1)c=shade(body[0],1.03)}
+        else if(h3<0.17&&w-sx+RH-ry<6+ah(id,x,913)*2)c=w-sx+RH-ry>5?CRK:DUST[2];
+        if(drop){c=shade(c,0.72);if(ry<2)c=CRK;else if(ry===2)c=shade(c,0.85)}}
+      // C: hollows where the floor has given way: ragged pits of bare earth, a few slab pieces left lying in them
+      if(C3){const v=big(x*1.15+9,y*1.4+5)+(mid(x+50,y)-0.5)*0.3+(sml(x,y)-0.5)*0.12-(e<8?0.12:0)-(wd<9?0.1:0);
+        const up3=big(x*1.15+9,(y-2)*1.4+5)+(mid(x+50,y-2)-0.5)*0.3+(sml(x,y-2)-0.5)*0.12-(e<8?0.12:0)-(wd<9?0.1:0);
+        const left=ah(id,21,920)<0.3&&ry>1&&ry<RH-2&&sx>1&&sx<w*0.62;
+        if(v>0.66){if(left)c=ry===2?shade(t[0],0.98):shade(t[1],0.86);
+          else{c=EARTH[Math.floor(ah(x>>1,y>>1,914)*4)];if(up3<=0.66)c=CRK;else if(ah(x,y,921)<0.035)c=pack('#4a4038')}} // the pit's north rim is in shadow
+        else if(v>0.635)c=shade(c,1.1)}
+      // B: grave slabs laid in the floor
+      for(const q of G){const gx=x-q.x,gy=y-q.y;if(gx<-1||gy<-1||gx>q.w||gy>q.h)continue;
+        if(gx<0||gy<0||gx===q.w||gy===q.h){c=JOINT;break}
+        const rub=mid(x+q.k*40,y)>0.7,cut=(gx===2||gx===q.w-3)&&gy>1&&gy<q.h-2||(gy===2||gy===q.h-3)&&gx>1&&gx<q.w-2;
+        const m=(q.w-1)/2,cross=(Math.abs(gx-m)<1&&gy>5&&gy<20)||(Math.abs(gy-10)<1&&Math.abs(gx-m)<5),circ=Math.abs(Math.hypot(gx-m,gy-10)-4)<0.55;
+        const text=q.k%2?gy>22&&gy<29&&(gy%3===0)&&gx>4&&gx<q.w-5&&ah(gx,gy+q.k*7,915)<0.72:gy>22&&gy<26&&gy%3===2&&gx>4&&gx<q.w-5&&ah(gx,gy+q.k*7,915)<0.72;
+        const lit=(gx===3||gy===3)&&gx>2&&gy>2&&gx<q.w-3&&gy<q.h-3;
+        const base=[pack('#46424f'),pack('#3f3b47'),pack('#48434c'),pack('#413f4d'),pack('#443e46')][q.k];
+        c=gy===0?shade(base,1.16):gx===0?shade(base,1.08):gy===q.h-1||gx===q.w-1?shade(base,0.85):base;
+        if(!rub){if(cut||cross||(q.k===1||q.k===4)&&circ||text)c=shade(base,0.62);else if(lit)c=shade(base,1.1)}
+        if(q.k===2){const z=Math.round(gx*0.55+13+(ah(gx>>2,3,916)-0.5)*3);if(gy===z)c=CRK;else if(gy===z+1)c=shade(base,1.14)}
+        if(q.k===3&&gx+gy<7+ah(gx,gy,917)*2)c=gx+gy>5?CRK:DUST[2];
+        break}
+      // Dust and grit drifted along the walls, thicker in the corners; damp patches; the wall's own shadow on the north side.
+      const dr=7*mid(x+7,y+3)+4*sml(x,y)-1.5;
+      if(e<dr){c=DUST[e<dr-3?0:e<dr-1.5?1:2];if(ah(x,y,918)<0.02)c=GRIT}
+      else if(big(x+20,y+9)+0.25*mid(x,y+40)>0.76){const wv=big(x+20,y+9)+0.25*mid(x,y+40);c=shade(c,wv>0.84?0.84:0.92);if(ry===RH-1&&ah(x>>2,y,919)<0.35)c=MOSS}
+      let up=0;while(up<7&&y-up-1>=0&&!wall[(y-up-1)*W+x])up++;if(up<7)c=shade(c,up<3?0.62:up<5?0.78:0.9);
+      d32[i]=c}}}
+// The wall over that floor: the same ten rows, but dressed blocks of uneven length instead of ruled bricks, each its own tone,
+// a worn lip with nicks, damp at the foot.
+function crypt3Wall(R,bx,by){
+  const TOP=['#5a5262','#534c5b','#60586a'],B=['#443d4b','#3e3845','#494150','#3a3540'],J='#25212c';
+  for(let x=bx;x<bx+16;x++){R(x,by+6,1,1,TOP[Math.floor(ah(x>>2,by,921)*3)]);
+    for(let k=0;k<2;k++){const y=by+7+k*4;let a=0,n=0,b=0;const o=Math.floor(ah(k,by,922)*9);while(true){b=a+7+Math.floor(ah(n,by+k,923)*8);if(b>x+o)break;a=b;n++}
+      const j=x+o===a,c=B[Math.floor(ah(n,by+k,924)*4)];R(x,y,1,3,j?J:c);if(!j)R(x,y,1,1,ah(n,by+k,925)<0.6?'#524a5a':c);R(x,y+3,1,1,J);
+      if(!j&&ah(n,by+k,926)<0.14&&(x+o-a)===3)R(x,y+1,1,2,J)}
+    if(ah(x>>2,by,927)<0.2)R(x,by+12,1,2,'#2f3a30');R(x,by+15,1,1,AP.out)}}
 /* ---------- GRD3 graveyard mood (Art 2, Dec 19; live, ?gymood=0 turns it off) ----------
    Owner, Dec 19 01:25 (via Desk): the graveyard's ground carries its mood, darker soil and darker grass, and the ground eases
    into it as you walk toward it: a few tiles where the colours drift, not a hard line. Don't overdo it (a strong shift reads
