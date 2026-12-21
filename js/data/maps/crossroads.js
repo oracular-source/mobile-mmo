@@ -9,7 +9,7 @@ MAPS.crossroads = {
   enter: 'You stand at the crossroads outside Town 1. Roads run off in every direction.',
   // ED1: Wolfwood one for one past the north edge (my tile x,y = their x+31,y+45) and the graveyard past the west edge (their
   // x+45,y+5; my first 3 columns are its last 3). The north one starts at 0: the corner is graveyard (docs/map-format.md, js/join.js)
-  edgeThin: [['east', 3, 41, 0.4, 0]],   // THIN1: the closed wood past the east edge spread out too
+  edgeThin: [['east', -22, 66, 0.6, 0, 2.2]],   // THIN1: the closed wood past the east edge spread out too
   join: [['west','graveyard',45,5],['north','wolfwood',31,45,0],['south','town1',-5,-42,0]],
   // ED1: what crosses each border; everything else past the edge is closed wood (docs/map-format.md)
   edge: [['north',24,26,'road',[[0,0],[4,0],[14,-9]]],['south',25,26,'road'],['west',30,31,'road'],['west',16,18,'water',[[0,0],[5,0],[14,-5]]],['east',5,6,'water',[[0,0],[4,0],[14,3]]]],
@@ -42,7 +42,7 @@ MAPS.crossroads = {
     'TTT,,,,,,,,,,,,b,,,,,,,,,==,,,:::::::,,,,,,,,,v,',
     'TTT,b,fTt,,,T,,,T,,,,,,T,===::::::,,,,r,,,,,,T,,',
     ',,,,,,,,,,,,,,,,,,,,,,,,,===:::,,,,,,,,,,,,,,ffv',
-    ',,,,,,,,,v,T,,,,,,,,========,,,,b,,,,f,,,T,,T,,,',
+    ',,,,,,,,,v,T,,,,,,,,========,,,,b,,,,f,,,,,,T,,,',
     ',,,,,,,,,,,,,,=============,,,,,,,,T,v,v,,,fv,,T',
     '=====================,,,,==,,,,,,,,,,,T,,,,,,T,,',
     '===============,,,,,,,,,,==,,f,T,,,,,,,,v,,,,b,,',
@@ -56,9 +56,9 @@ MAPS.crossroads = {
     'TTT,,,,,TffT,,T,,Tb,f,,,,==,,,,,T,v,b,,fT,fT,f,,',
     'T,T,,,,,,,,,,,,,,b,,,,,,,==,,,,,,,,,v,,,v,,v,v,,',
     'TTT,b,,,,bf,,,,,,,,,,WW,,==,,WW,,f,,,,,,,,,,f,ff',
-    'TT,TTTTTTT,,TT,TTTTWWW,,,ss,,,WWWTTTTTTTTTTTTTTT',
-    'TTTTTTTT,TT,TTTTTTWW,,,,,ss,,,,,WWTTTTTT,,,T,TTT',
-    'T,TTTTTTTT,TTTTTTTW,,,,,,ss,,,,,,WWTTTTTTTTTTTT,',
+    'TTjjjjjjjjjjjjjjjjjWWW,,,ss,,,WWWjjjjjjjjjjjjjjj',
+    'TTTTTv,,,bf,,,,b,,WW,,,,,ss,,,,,WW,,,,Tf,,T,,v,T',
+    'T,TTT,,T,,,T,,,vT,W,,,,,,ss,,,,,,WWT,,,,,,,,,,f,',
   ],
   things: `
 # v0.190 (owner: no rod standing up on its own): Old Wick fishes the creek from its north bank, water to his right and in

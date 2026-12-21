@@ -201,4 +201,4 @@ if __name__ == '__main__':
     os.makedirs(os.path.join(ROOT, 'out'), exist_ok=True)
     bg = Image.new('RGBA', im.size, (46, 45, 46, 255)); bg.alpha_composite(im); bg.resize((im.width * 6, im.height * 6), 0).save(os.path.join(ROOT, 'out/chapel2.png'))
     im.save(os.path.join(ROOT, 'out/chapel2-raw.png')); print(im.size, -x0, -y0)
-    open(os.path.join(ROOT, 'js', 'data', 'chapel2.js'), 'w').write(picdata.js('CHAPEL2', {'chapel': picdata.encode(P)}, "The Ruined Chapel as a picture (CHDOOR1 draft, shown with ?chapel2=A), written by tools/chapel2/draw.py. Do not edit by hand."))
+    open(os.path.join(ROOT, 'js', 'data', 'chapel2.js'), 'w').write(picdata.js('CHAPEL2', {'chapel': picdata.encode(P)}, "The Ruined Chapel as a picture (CHDOOR1), written by tools/chapel2/draw.py. Do not edit by hand."))

@@ -209,6 +209,6 @@ def sheet(pics):
 
 if __name__ == '__main__':
     pics = {'sinkhole': picdata.encode(sinkhole()), 'signpost': picdata.encode(signpost())}
-    open(os.path.join(ROOT, 'js', 'data', 'sink2.js'), 'w').write(picdata.js('SINK2', pics, "SINK2 draft: Gnawbone's sinkhole and the crossroads signpost as pictures, written by tools/sink2/draw.py. Do not edit by hand."))
+    open(os.path.join(ROOT, 'js', 'data', 'sink2.js'), 'w').write(picdata.js('SINK2', pics, "Gnawbone's sinkhole and the crossroads signpost as pictures, written by tools/sink2/draw.py. Do not edit by hand."))
     sheet(list(pics.values()))
     print({k: (p['w'], p['h'], len(p['pal'])) for k, p in pics.items()})

@@ -4,6 +4,10 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 20',items:[
+    'Ruined Chapel: the chapel itself is redrawn. A stone archway with a watching eye painted over the door, one door hanging open on stairs going down.',
+    'Ruined Chapel: far fewer trees, spread out, and a small cult camp round a fire in the west wood.',
+    'Town 1: the woods round the town are thinned out so you can see the whole wall; a wooden fence runs out from it on both sides. The bank\'s barrels sit up against the bank, clear of the lantern.',
+    'Crossroads: Gnawbone\'s hole is now a mudslide going down into the dark, and the signpost has a board for each road.',
     'The stable in town got a love pass: a wood shingle roof with a hay loft over a stone ground floor, and the horses now look straight at you with their heads out over their stall doors, lifting and shaking their heads when they snort.',
     'Crossroads: far fewer trees, spread out so each one stands on its own; rats now roam the woods off the roads.',
     'The first horse is a little slower (1.4 times walking speed, was 1.6), so later mounts have room to feel faster.',

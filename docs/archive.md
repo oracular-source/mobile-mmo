@@ -2227,3 +2227,8 @@ ORB1. ✅ **The Seeing Stone with the eye, live v0.620** (owner's pick B): the q
 - Art 1 Dec 20: the way up to the Ruined Chapel opened: fewer pines, dead oaks, a cult camp below the wall, 11 packs on the way from easy to hard, Brother Tallow at the Ring of Ash (CHAPEL1)
 - Art 1 Dec 20: delete a character from the start screen to start that class over (two taps; bank and settings stay) (DEL1)
 - Code Dec 20: passive pass: Druid's Thornlash +20% on a snared mob, Enchanter's summon steals up to 70% speed, the Bard's sim bot plays the songs he knows; each passive now adds ~10% (BAL2 step 1)
+
+## Status: Last shipped lines moved Dec 20 (Art 2, THIN1)
+- Art 1 Dec 20: a rite at the Ring of Ash: Brother Tallow, his chanters and a zealot chant round the circle, embers rising, until you walk right up and pull them; Tallow now really stands at the Ring (CHAPEL1, question 46)
+- Sound Dec 20: Brother Iris has his own fight music, a monks' mass over a heartbeat that warps and gets heavier when his second arms come out (MUS14, his pick)
+- Code Dec 20: a missing finale file no longer crashes the game every frame while it loads; the stone eye's timer waits for the game to start (CRASH9)

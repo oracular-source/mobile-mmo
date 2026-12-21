@@ -65,7 +65,7 @@ obj barrels 18 15
 # COB1 (owner, Dec 19 01:10): the stone runs the bank's full width up to his steps (row 6, x 22-26), joined to the square
 obj bank 22 3
 # ED1b (Dec 18, audit: the bank was the only bare yard): his stores stacked by the east corner and a lamp post by his trail (a tile clear of the walls, mapcheck rule)
-obj barrels 28 5
+obj barrels 27 5 against   # owner, Dec 20 18:17: up against the bank (the stone lantern stood in front of them at 28,5)
 obj lantern 28 6 look=B   # OLD1 (owner, Dec 20): the stone lantern beside the bank, by the end of his stone walk (was hung out west over it, 25,7)
 # west of the square: the gem cutter's stall on a trodden patch, him under the lamppost (its moths give him away);
 # Marrow the Peddler's wagon tucked in the corner between the tower and the gems (sell junk, buy orbs)

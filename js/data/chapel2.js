@@ -1,4 +1,4 @@
-// The Ruined Chapel as a picture (CHDOOR1 draft, shown with ?chapel2=A), written by tools/chapel2/draw.py. Do not edit by hand.
+// The Ruined Chapel as a picture (CHDOOR1), written by tools/chapel2/draw.py. Do not edit by hand.
 'use strict';
 const CHAPEL2={
   "chapel":{ox:0,oy:-21,w:112,h:169,pal:["#6a6778","#3f3c4c","#1a151c","#6b5c62","#57494f","#372c33","#46393f","#282028","#0b090e","#483226","#33231e","#3f5736","#2c3f2a","#a3a0a6","#6a6872","#423f4c","#201d29","#84828c","#55535f","#302c39","#25222e","#c08a34","#fff0c8","#ffd070","#5f4432","#7a5a40","#587545","#8e2f2a","#5c1f22","#211718","#b4561f","#6b2c18","#ff9a48","#3a1a16"],rows:[

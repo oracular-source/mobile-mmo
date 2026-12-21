@@ -1,4 +1,4 @@
-// SINK2 draft: Gnawbone's sinkhole and the crossroads signpost as pictures, written by tools/sink2/draw.py. Do not edit by hand.
+// Gnawbone's sinkhole and the crossroads signpost as pictures, written by tools/sink2/draw.py. Do not edit by hand.
 'use strict';
 const SINK2={
   "sinkhole":{ox:-9,oy:-6,w:81,h:59,pal:["#1f181e","#574331","#413228","#d0c6b0","#34452b","#a89d8a","#5c7442","#475c36","#9a93a0","#77707c","#2c2630","#544e5a","#6a6068","#242f22","#37323f","#8a7050","#66503a","#40302a","#2e2424","#070509","#6e563e","#130f16","#8a6e50"],rows:[

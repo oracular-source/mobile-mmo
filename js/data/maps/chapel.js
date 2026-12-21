@@ -10,7 +10,9 @@ MAPS.chapel = {
   blend: [['south','wood',12]],
   // CHAPEL1 (owner Dec 20, 41 B): the closed wood past the west edge thins along the west path, dead oaks among the firs
   // and past the south edge (left and right of the road in), where Wolfwood beyond is mostly open ground anyway (42)
-  edgeThin: [['west', 4, 30, 0.3, 0.3], ['south', -22, 25, 0.25, 0.3], ['south', 30, 69, 0.25, 0.3]],
+  edgeThin: [['west', -22, 61, 0.6, 0.25, 3], ['south', -22, 25, 0.6, 0.25, 3], ['south', 30, 69, 0.6, 0.25, 3],
+    // THIN1 (owner Dec 20): the north and east sides too, one tree at a time, no solid wall of firs over the chapel wall
+    ['north', -22, 69, 0.6, 0.2, 3], ['east', -22, 61, 0.6, 0.2, 3]],
   levels: [10, 14], // shown on the map when you tap a way in (js/minimap.js)
   name: 'Ruined Chapel', zone: [32, -24], tint: 'chapel', start: 'south', rules: '', wade: 1,
   enter: 'The firs open onto a low stone wall. Candles burn on it, and smoke hangs over the grass.',
@@ -19,46 +21,46 @@ MAPS.chapel = {
   // ED1: what crosses each border; everything else past the edge is closed wood (docs/map-format.md)
   edge: [['south',27,28,'road',[[0,0],[6,0],[14,1.5]]]],
   tiles: [
-    'FFvvvnnnnvnnnvnnnannFFvFFFFFFFFFFFFFFFFFFFFFFFFF',
-    'FFFFnn::::::::::::nnannFFFFFFFFFFFFFFFFFFFFFFFFF',
-    'FFFvnn:nfannnnnf:annFfnFFFFFFFFFFFFFFFFFFFFFFbFF',
-    'FFFnnn:nnnWWWWWWqrWWWWWWWWWWWWWWWWWWWWWWWWWWWbFF',
-    'Fnnvn::nnaWaqaqaaqaqaqqaaqaaaaaaqPsssssssssaWbFF',
-    'Fnnnvv:avaWqeeeeeeeeaaaaaaaaaqaaqssssssssssaWbFF',
-    'ntnfnv:vnFWaaaaqaaaaaaaqaqqqaqaaaPs,,,,,,sPaWbFF',
-    'nnnfvv:nvnWqeeeeeeeeaaaaaaaqaaaaass,,,,,,ssqWbFF',
-    'FFnnn::navWqaqaaqaaaqaaaaqqaaaqqaPs,,,,,,sPqWbFF',
-    'FFnnna:vnaWaeeeeeeeeaaaaaqqaaaaaass,,,,,,ssaWbFF',
-    'Fnnnna:vfnWaaqaaaa~~~aaaaaaaqqqaaPssssssssPaWbFF',
-    'nnnvvn:vanWaeeeea~~~~aqaaaaaaaaaaPsPsPsPsPPaWbFF',
-    'vftnf::nfnWaaqaaaaaaaaaaaaaaaaaaaaaaaaqqaqaqWbFF',
-    'nnvvnn:nnnWaaaqaaqaaqaaaaaqaaaqaaqaaqaaaqaaaWbFF',
-    'fnnnnv:nnnWqaqaaqaaaaqaaaqqaaqaaaqaqaaaaaaqaWbFF',
-    'Fnnnnv:annWaqqqqaaaaaqaqaqaaqaaqaaaaaaaaaaaaWOOO',
-    'FFvnf::nnvWaaqqqaaqqaaaaaaaqaaaaaaaaaqaaaqaqWOOF',
-    'nvnnnf:nnvWaqaqqaaaaaaaaaaaqaaqaaaaaqaaaaaaaWOOF',
-    'nnnnnn:nnFWaaaqqaqaaaaaaqaaaaaqaaqaaqaaaaaaaG::O',
-    'ftvnfa:nrFWaaqqaaaaqqaaaaaaaaqaqaaqaaaaaqaqaW::F',
-    'nnnnn::vvFWqaaqaaaaaaaqqaaaqaaaqaaqaaaaaaaaaW::F',
+    'nfvvFnnnnvnnnvnnnannvFvnWfnFvfvFnfFnnvftnnnnnntf',
+    'Fnnvnn::::::::::::nnannfWnnnnvnnvnfvnnnnnvnfnnnn',
+    'vfnvnn:nfannnnnf:annvfnrWnnnnnnnnnnnvfnnnnfnvnnn',
+    'nvfnnn:nnnWWWWWWqrWWWWWWWWWWWWWWWWWWWWWWWWWWWbnn',
+    'nnnvn::nnaWaqaqaaqaqaqqaaqaaaaaaqPsssssssssaWbfn',
+    'nnnnvv:avaWqeeeeeeeeaaaaaaaaaqaaqssssssssssaWnnn',
+    'nfnfnv:vntWaaaaqaaaaaaaqaqqqaqaaaPs,,,,,,sPaWnnn',
+    'nnnfvv:nvnWqeeeeeeeeaaaaaaaqaaaaass,,,,,,ssqWnnn',
+    'nnnnn::navWqaqaaqaaaqaaaaqqaaaqqaPs,,,,,,sPqWnnF',
+    'nnnnna:vnaWaeeeeeeeeaaaaaqqaaaaaass,,,,,,ssaWbvn',
+    'Fnnnna:vfnWaaqaaaa~~~aaaaaaaqqqaaPssssssssPaWnfn',
+    'nnnvvn:vanWaeeeea~~~~aqaaaaaaaaaaPsPsPsPsPPaWnnn',
+    'vfnFf::nfnWaaqaaaaaaaaaaaaaaaaaaaaaaaaqqaqaqWnnF',
+    'nnvvnn:nnnWaaaqaaqaaqaaaaaqaaaqaaqaaqaaaqaaaWbnn',
+    'fnnnnv:nnnWqaqaaqaaaaqaaaqqaaqaaaqaqaaaaaaqaWFfn',
+    'Fnnnnv:annWaqqqqaaaaaqaqaqaaqaaqaaaaaaaaaaaaWnvO',
+    'nnvnf::nnvWaaqqqaaqqaaaaaaaqaaaaaaaaaqaaaqaqWOOF',
+    'nvnFnf:nnvWaqaqqaaaaaaaaaaaqaaqaaaaaqaaaaaaaWOOn',
+    'nnnnnn:nntWaaaqqaqaaaaaaqaaaaaqaaqaaqaaaaaaaG::O',
+    'fnvnfa:nrnWaaqqaaaaqqaaaaaaaaqaqaaqaaaaaqaqaW::f',
+    'nnnnn::vvnWqaaqaaaaaaaqqaaaqaaaqaaqaaaaaaaaaW::n',
     'nnnnvnqqqqqaaqqaaaaaaqaaaaaaaaaqaaaaaqaqaaaaW::O',
-    'nntvvnqqqqqaaaaaaqqqaaaaasssssqaaaaaaaaaaqaaW::F',
-    'nnnnnn:nnnWqa+o++o+aaaaqqsssssaaaaaaqqaaaaaaW::F',
-    'FFnnn::nvrWaaqaaaaaqaaaqqsssssqaaaaaaaaaaaqaW:OO',
-    'FFnnna:avFWaaaaaaqaaaqaaaqaaaaaaaaaqaaaaqaqaW::O',
-    'Fnnnnn:naFWqq++o+++aaqaaqaqaqqqaaaqaqaaaaqaaWOOF',
-    'nntnvn:anFWaTaaqaaaqqqaaaaaaaaaaaaqaaaaqaaaaWOOO',
-    'nnnnn::vnFWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWbbF',
-    'vFFFnn:naaatnvvvnnvfvnnfvnnfvnnfvnnnvnnnnnnbbbbF',
-    'nFFvvn:antaFvnnnnnnnfvnvftvnfvnnfvnnftnvnnvnnFFF',
-    'nnnfnv:fnnFannnvvnvnvnnnnnnvvnnnnnfaavvFaannvFFF',
-    'nnnnn::ffnvnvnnvffvnnvnvnnnnnnvnnvnnnfnnnnnnnFFF',
-    'Fnnnnn:fnn:fnnn:nvnn:vnfn:nnnnnnnnn::vnntnntnFFF',
-    'Fnnnnn:::::::::::::::::::::::nnnnnnnnnfvnnnnnnnv',
-    'nvntvnnffftnnnnnnnvffntnfnn::nnnnnnntnffnnnnnnFF',
-    'vnnvntnnntvnnvftnvfnnfnfnnn::nnnnnnnnftvnnvnnvFF',
-    'FFvnnvnnvnnvnnvnntnnfnnnnvn::nnnnfnnnnvnnFFnvtnF',
-    'FFnnvtnvnnvnnFFnvnnvFnfntvn::nntnFFnnvnfnnFvnnvF',
-    'FFFvnnnnnvnnOFFFnnvOFFfnnnn::nnnnvFnvtnvnnnntvFF',
+    'nnnvvnqqqqqaaaaaaqqqaaaaasssssqaaaaaaaaaaqaaW::v',
+    'nnnnnn:nnnWqa+o++o+aaaaqqsssssaaaaaaqqaaaaaaW::n',
+    'ntnnn::nvrWaaqaaaaaqaaaqqsssssqaaaaaaaaaaaqaW:OO',
+    'nnnnna:avfWaaaaaaqaaaqaaaqaaaaaaaaaqaaaaqaqaW::O',
+    'nnnnnn:nanWqq++o+++aaqaaqaqaqqqaaaqaqaaaaqaaWOOF',
+    'nnnnvn:annWaTaaqaaaqqqaaaaaaaaaaaaqaaaaqaaaaWnnO',
+    'nnnnn::vnnWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWbnn',
+    'vnnnnn:naaannvvvnnvfvnnfvnnfvnnfFnnnvnnnnnnbbbbn',
+    'nffvvn:anFanvnnnnnnnfvnvftvnfvnnfvnnfnnvnnvnnnnf',
+    'nnnfnv:fnnvannnvvnvnvnnnnnnvvnnnnnfaavvFaannvnvn',
+    'nnnnn::ffnvnvnnvffvnnvnvnnnnnnvnnvnnnfnnnnnnnnnn',
+    'nnnnnn:fnn:fnnn:nvnn:vnfn:nnnnnnnnn::vnnnnnnnfvn',
+    'fnnnnn:::::::::::::::::::::::nnnnnnnnnfvnnnnnnnv',
+    'nvnnvnnfffnnnnnnnnvffnnnfnn::nnnnnnnnnffnnnnnnnt',
+    'vnnvnvnnnnvnnvfnnvfnnfnfnnn::nnnnnnnnfnvnnvnnvvn',
+    'tvvnnvnnvnnvnnvnnnnnfnnnnvn::nnnnfnnnnvnntvnvnnf',
+    'vnnnvFnvnnvnnnnnFnnvnnfnFvn::nnnnnfnnvnfnnvvnnvn',
+    'nnnvnnnnnFnnOnnvnnvOnFfnnnn::nnnnvnFvnnvnnnnvvnn',
   ],
   things: `
 # landmarks and props
@@ -102,6 +104,8 @@ obj cart 19 29
 obj bedroll 17 33
 obj bedroll 14 30
 obj stump 12 36
+obj campfire 2 6 look=E
+obj bedroll 2 4
 # the pilgrim's lantern that stood by the road in is a few steps south now, in js/data/maps/wolfwood.js
 # ways in and out
 exit south 28 39 to=wolfwood at=north
@@ -132,6 +136,12 @@ spawn ash_wisp 11 43 30
 spawn cult_zealot 11 3 15
 spawn cult_chanter 11 2 14
 spawn ash_wisp 11 8 9
+# THIN1 (owner Dec 20: "a couple more spawns, or like another camp in the trees ... in the forest to the west"): a small fire
+# among the firs in the north-west, three round it (11-12), a step up from the pair below them; and a lone wisp lower down (11)
+spawn cult_zealot 11-12 1 6
+spawn cult_ashcaller 12 3 7
+spawn cult_chanter 12 3 5
+spawn ash_wisp 11 2 30
 spawn ash_wisp 12-13 12 1
 # inside the gap: the monks' plot, a pair (12)
 spawn cult_zealot 11 13 24

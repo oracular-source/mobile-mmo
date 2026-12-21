@@ -844,7 +844,6 @@ function shiftCol(hex,d){const n=parseInt(hex.slice(1),16),c=[n>>16,(n>>8)&255,n
 function pickByWeight(list,r){for(const [k,w] of list){if(r<w)return k;r-=w}return list[list.length-1][0]}
 // OLD1 lanterns (Art 1, Dec 20, owner: "too cute and basic", then his set): three lantern posts as pictures (js/data/lantern2.js,
 // tools/lantern2/draw.py); each lantern picks one with look=A|B|C on its map line (A if none); ?lamp=X shows that one everywhere.
-const SINK2_ON=typeof location!=='undefined'&&/[?&]sink2=A/.test(location.search); // SINK2 draft: ?sink2=A shows the new sinkhole and signpost pictures
 const STABLE2_TAKE=(typeof location!=='undefined'&&(location.search.match(/[?&]stable=([ABC])/)||[])[1])||'B'; // BLD1: take B (owner, Dec 20 17:18); ?stable=A|C still previews the others
 const LAMP2_TAKE=typeof location!=='undefined'&&(location.search.match(/[?&]lamp=([ABC])/)||[])[1];
 function lamp2Take(look){const T2=LANTERN2.takes;return T2[LAMP2_TAKE||look]||T2.A}
@@ -2211,46 +2210,11 @@ function gateImg(o){
   const PAD=4,UP=16,W=o.w*T,H=o.h*T,c=document.createElement('canvas');c.width=W+PAD*2;c.height=H+UP;const g=c.getContext('2d');
   g.translate(PAD-o.x*T,UP-o.y*T);drawObj(g,(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)},o);
   return{c:c,ox:PAD,oy:UP,box:[0,0,c.width-1,c.height-1]}}
-const CHAPEL2_ON=typeof location!=='undefined'&&/[?&]chapel2=A/.test(location.search); // CHDOOR1 draft: ?chapel2=A shows the redrawn chapel
+// The Ruined Chapel, whose front door is Dungeon 1: a picture from tools/chapel2/draw.py (CHDOOR1), with its shadow on the ground.
 function chapelImg(o){
-  if(CHAPEL2_ON){const p=CHAPEL2.chapel,PAD=8,UP=72,c=document.createElement('canvas');c.width=o.w*T+PAD*2;c.height=o.h*T+UP+6;const g=c.getContext('2d'); // tools/chapel2/draw.py
-    g.fillStyle='rgba(0,0,0,0.35)';g.fillRect(PAD+6,UP+o.h*T-2,o.w*T-6,5);drawPic((x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)},p,PAD,UP);return {c:c,ox:PAD,oy:UP,box:null}}
-  const W=o.w*T,H=o.h*T,PAD=8,UP=72,c=document.createElement('canvas');c.width=W+PAD*2;c.height=H+UP+4;const g=c.getContext('2d');
-  const R=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x+PAD,y+UP,w,h)};
-  const brick=(x0,y0,w,h,lit)=>{R(x0,y0,w,h,AP.cst);for(let yy=0;yy<h;yy+=4){R(x0,y0+yy+3,w,1,AP.cstMor);const off=((yy/4)%2)?4:0;for(let xx=off;xx<w;xx+=8)R(x0+xx,y0+yy,1,3,AP.cstMor)}if(lit)R(x0,y0,3,h,AP.cstHi)};
-  const fy=H-1,mid=Math.round(W/2),fx0=3,fx1=W-3;
-  // shadow on the ground behind the front
-  g.fillStyle='rgba(0,0,0,0.35)';g.fillRect(PAD+fx0+4,UP+fy-2,fx1-fx0,5);
-  // roof: two slopes running back north from the gable, slate rows, a dark ridge; two holes with the rafters showing
-  const ry0=8,ry1=fy-34;R(fx0+1,ry0-1,fx1-fx0-2,ry1-ry0+2,AP.out);
-  for(let y=ry0;y<ry1;y++){for(let x=fx0+2;x<fx1-2;x++){let col=x<mid?AP.slateHi:AP.slate;if((y+(x%6))%6===0)col=AP.slateDk;if(x===mid||x===mid-1)col=AP.out;R(x,y,1,1,col)}}
-  [[mid+18,30,9,6],[mid-30,52,7,5]].forEach(([hx,hy,rw,rh])=>{for(let y=-rh;y<=rh;y++)for(let x=-rw;x<=rw;x++){const q=(x*x)/(rw*rw)+(y*y)/(rh*rh);if(q<1)R(hx+x,hy+y,1,1,q>0.7?AP.out:'#141117')}
-    for(let x=-rw+2;x<rw-1;x+=4)R(hx+x,hy-rh+1,1,rh*2-1,AP.woodDk)});
-  R(fx0+8,ry0+20,3,2,AP.moss);R(fx1-16,ry0+60,4,2,AP.moss);
-  // front wall with the gable over it
-  R(fx0-1,fy-35,fx1-fx0+3,37,AP.out);brick(fx0,fy-34,fx1-fx0+1,34,true);R(fx0,fy-1,fx1-fx0+1,1,AP.cstDk);
-  for(let j=0;j<22;j++){const half=Math.round((fx1-fx0)/2-j*((fx1-fx0)/2)/22);R(mid-half-1,fy-35-j,half*2+3,1,AP.out);R(mid-half,fy-35-j,half*2+1,1,(j%4===3)?AP.cstMor:AP.cst);R(mid-half,fy-35-j,3,1,AP.cstHi)}
-  // two narrow dark windows in the front wall, either side of the tower
-  [fx0+12,fx1-17].forEach(wx=>{R(wx-1,fy-28,7,16,AP.out);R(wx,fy-27,5,14,'#18141c');R(wx+2,fy-29,1,1,AP.out);R(wx,fy-14,5,1,AP.cstHi)});
-  // ivy up the east corner, rubble at the foot
-  for(let y=fy-30;y<fy;y++)R(fx1-1-(y%3===0?1:0),y,1,1,y%2?AP.ivy:AP.ivyHi);R(fx1-3,fy-31,4,2,AP.ivy);
-  for(let x=fx0+3;x<fx1-2;x+=9){R(x,fy+1,2,1,AP.cstDk);R(x+1,fy,1,1,AP.cst)}
-  // the steeple: a square tower over the door, running-bond stone lit from the left, a cornice band, a pointed slate spire
-  const tx0=mid-15,tx1=mid+15,tt=fy-100;
-  R(tx0-1,tt-1,tx1-tx0+3,fy-tt+2,AP.out);brick(tx0,tt,tx1-tx0+1,fy-tt,true);R(tx1-2,tt,3,fy-tt,AP.cstDk);
-  R(tx0-3,tt-2,tx1-tx0+7,5,AP.out);R(tx0-2,tt-1,tx1-tx0+5,3,AP.cstHi);R(tx0-2,tt+1,tx1-tx0+5,1,AP.cstDk); // cornice
-  R(tx0-1,fy-58,tx1-tx0+3,3,AP.out);R(tx0,fy-57,tx1-tx0+1,1,AP.cstHi); // string course between door and window
-  for(let j=0;j<50;j++){const half=Math.max(0,15-Math.floor(j*15/48));R(mid-half-1,tt-3-j,half*2+3,1,AP.out);if(half>0){R(mid-half,tt-3-j,half,1,AP.slateHi);R(mid,tt-3-j,half+1,1,AP.slate);if(j%5===4)R(mid-half,tt-3-j,half*2+1,1,AP.slateDk)}}
-  R(mid,tt-58,1,6,AP.out);R(mid-2,tt-56,5,1,AP.out); // a small iron cross at the tip
-  // the one lit window (gold), arched, high in the tower
-  const wy=fy-86;R(mid-6,wy-1,13,17,AP.out);R(mid-5,wy+3,11,12,AP.gold);for(let y=0;y<4;y++){const h=[2,4,5,5][y];R(mid-h,wy+y,h*2+1,1,AP.gold)}R(mid,wy,1,15,'#c89a40');R(mid-5,wy+8,11,1,'#c89a40');R(mid-3,wy+2,2,3,AP.goldHi);
-  // the empty belfry where the bell hung: a dark arch with the beam still across it
-  const by=fy-72;R(mid-7,by-1,15,13,AP.out);R(mid-6,by+2,13,9,'#141117');for(let y=0;y<3;y++){const h=[3,5,6][y];R(mid-h,by+y,h*2+1,1,'#141117')}R(mid-6,by+3,13,2,AP.woodDk);R(mid-1,by+5,2,2,AP.out);
-  // the arched door (the way into Dungeon 1): 17 wide, 26 tall, dark old wood in planks with iron bands, a pale stone surround
-  const dy=fy-26;R(mid-10,dy-4,21,31,AP.out);R(mid-9,dy-3,19,29,AP.cstHi);R(mid-8,dy,17,26,AP.out);
-  for(let y=0;y<26;y++){const h=y<5?[4,6,7,8,8][y]:8;for(let x=-h;x<=h;x++)R(mid+x,dy+y,1,1,(x===0)?AP.out:(x+8)%4===0?'#2a1a12':x<0?'#3e2a1c':'#4a3222')}
-  R(mid-8,dy+9,17,1,'#2b2738');R(mid-8,dy+19,17,1,'#2b2738');R(mid+3,dy+14,2,2,'#c9a227'); // iron bands, the ring
-  R(mid-11,fy-1,23,2,AP.cstDk); // the step
+  const PAD=8,UP=72,c=document.createElement('canvas');c.width=o.w*T+PAD*2;c.height=o.h*T+UP+6;const g=c.getContext('2d');
+  g.fillStyle='rgba(0,0,0,0.35)';g.fillRect(PAD+6,UP+o.h*T-2,o.w*T-6,5);
+  drawPic((x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)},CHAPEL2.chapel,PAD,UP);
   return {c:c,ox:PAD,oy:UP,box:null}}
 // The stable's three stalls (left edge from the stable's left, or from its right when negative), with the horse that
 // looks out over each half door, facing in toward the big door.
@@ -2562,26 +2526,8 @@ function drawObj(g,R,o){
       const py=Y-8;R(X+3,py,11,9,AP.out);R(X+4,py+1,9,7,'#2a2a30');R(X+4,py+1,2,6,'#4a4a54');R(X+3,py,11,2,AP.out);R(X+4,py,9,1,'#5a5a64'); // the black pot, lit on the left, a rim
       R(X+5,py+1,7,1,'#8a5a2a');R(X+6,py+1,2,1,'#b07a3a');R(X+10,py+1,1,1,'#6a8a3a')} // stew showing at the rim
     return}
-  if(k==='signpost'&&SINK2_ON){shadow(X+4,Y+14,11,2);drawPic(R,SINK2.signpost,X,Y);return} // SINK2 draft (tools/sink2/draw.py)
-  if(k==='sinkhole'&&SINK2_ON){drawPic(R,SINK2.sinkhole,X,Y);return}
-  if(k==='signpost'){
-    // Wooden signpost at the crossroads (heart pass, v0.59): an old post with a cap, one arm for each road. The west arm
-    // points to the graveyard, the east one to the sinkhole, the north one up toward Wolfwood; the lower arm has lost a
-    // nail and hangs crooked. Weathered: a split in the post, moss at the foot and on the cap, lichen on a board.
-    shadow(X+3,Y+14,10,2);R(X+7,Y-16,3,31,AP.out);R(X+8,Y-15,1,29,AP.wood);R(X+8,Y-3,1,4,AP.woodDk);
-    R(X+6,Y-18,5,3,AP.out);R(X+7,Y-17,3,1,AP.woodHi);R(X+7,Y-18,2,1,AP.moss);
-    R(X+6,Y-14,8,4,AP.out);R(X+7,Y-13,6,2,AP.woodHi);R(X+13,Y-13,1,2,AP.wood);R(X+14,Y-12,1,1,AP.out); // north arm (short, up the road)
-    R(X-2,Y-9,11,5,AP.out);R(X-1,Y-8,9,3,AP.woodHi);R(X-3,Y-7,1,1,AP.out);R(X+1,Y-7,5,1,AP.woodDk);R(X+2,Y-8,2,1,'#8a8a6a'); // west arm, lichen
-    R(X+9,Y-6,9,5,AP.out);R(X+10,Y-5,7,3,AP.wood);R(X+18,Y-4,1,1,AP.out);R(X+11,Y-4,4,1,AP.woodDk); // east arm
-    for(let i=0;i<9;i++){R(X+2+i,Y+1+Math.round(i*0.6),1,4,AP.out);R(X+3+i,Y+2+Math.round(i*0.6),1,2,i%4===0?AP.woodDk:AP.wood)}R(X+8,Y+1,2,2,AP.ironHi); // the crooked arm on its last nail
-    R(X+6,Y+13,5,2,AP.moss);R(X+7,Y+12,2,1,'#5f7a4a');return}
-  if(k==='sinkhole'){
-    // The sinkhole: the ground has fallen in. Torn turf at the lip, roots hanging into the dark, dust in the air (world.js).
-    const cx=X+W/2,cy=Y+H/2;
-    for(let y=-H/2-2;y<=H/2+2;y++)for(let x=-W/2-2;x<=W/2+2;x++){const d=(x*x)/((W/2+1)*(W/2+1))+(y*y)/((H/2+1)*(H/2+1));const wob=1+0.08*Math.sin(Math.atan2(y,x)*5);
-      if(d>wob*1.05)continue;let col;if(d>wob*0.92)col=AP.out;else if(d>wob*0.72)col=y<0?'#4a3c2c':'#3a2e22';else if(d>wob*0.5)col=y<0?'#2a2018':'#16110c';else col='#050404';R(cx+x,cy+y,1,1,col)}
-    for(let i=0;i<7;i++){const a=ah(o.x,i,1)*Math.PI,x=Math.round(cx+Math.cos(a)*(W/2-6)),y0=Math.round(cy-Math.sin(a)*(H/2-6)*0.6),len=4+Math.floor(ah(o.y,i,2)*6);for(let k=0;k<len;k++)R(x,y0+k,1,1,k<len-1?AP.root:AP.rootHi)}
-    [[-W/2-1,-4],[W/2-3,-6],[-6,-H/2-1],[8,H/2-2]].forEach(([dx,dy])=>{R(cx+dx,cy+dy,5,3,AP.out);R(cx+dx+1,cy+dy,3,2,AP.ggTuft)});return}
+  if(k==='signpost'){shadow(X+4,Y+14,11,2);drawPic(R,SINK2.signpost,X,Y);return} // the crossroads sign and Gnawbone's mudslide hole: pictures from tools/sink2/draw.py (SINK2)
+  if(k==='sinkhole'){drawPic(R,SINK2.sinkhole,X,Y);return}
   if(k==='burrow'){
     // The back hole: a narrow burrow mouth under a tree root, where the rat tunnel climbs out into the woods.
     const cx=X+W/2,cy=Y+H/2+4;shadow(X+2,Y+H-4,W-4,3);
@@ -3095,7 +3041,7 @@ function propSorter(A,g0,use){
       const th=TILE_HIT[A.rows[ty][tx]];if(AREA_TILES[A.rows[ty][tx]].walk||th==='none')return false;
       const wall=HB_WALLS.has(n)||th==='rail';if(wall&&!openAt(tx,ty-1))return false; // only a wall's north side can be walked behind
       return begin(tx*T,ty*T,T,T,{wall:wall?ty*T+(th==='rail'?4:0):null,flat:HB_FLAT.has(n),half:n==='bush',edge:wall})},
-    obj(o){if(!HB3_AREAS.has(A.id))return false;if(SINK2_ON&&o.kind==='sinkhole')return false; /* SINK2: a hole is flat, it stays in the ground under your feet */const st=HB_STAND.has(o.kind)?1:HB_OVER.has(o.kind)?2:0;if(!o.blocks&&!st)return false;
+    obj(o){if(!HB3_AREAS.has(A.id))return false;if(o.kind==='sinkhole')return false; /* SINK2: a hole is flat, it stays in the ground under your feet */const st=HB_STAND.has(o.kind)?1:HB_OVER.has(o.kind)?2:0;if(!o.blocks&&!st)return false;
       if(st===1){const r=A.rows[o.y+o.h],t=r&&AREA_TILES[r[o.x]];if(t&&HB_WALLS.has(t.name))return false} // right behind a wall: the wall's top covers its foot, so it stays in the groundif(o.kind==='sconce'||o.kind==='banner'||o.kind==='bone_wall'||o.kind==='sinkhole')return false;
       return begin(o.x*T+(o.ox||0),o.y*T,o.w*T,o.h*T,{big:1,still:o.kind==='open_coffin'||HB_POST.has(o.kind),stand:st,flat:HB_FLAT.has(o.kind)&&!(o.kind==='open_coffin'&&(o.x*7+o.y*3)%4===3),half:HB_HALF.has(o.kind),wall:HB_KEEP.has(o.kind)?o.y*T:null,eye:o.kind==='orb_stand'})},
     done(){const k=cur,w=cv.width,h=cv.height;cur=null;use(g0);let y0=1e9,y1=-1,x0=1e9,x1=-1;
