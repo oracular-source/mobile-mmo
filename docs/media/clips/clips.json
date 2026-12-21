@@ -26270,6 +26270,17 @@
   "tag": "live",
   "file": "v0.888-stable-heads.gif",
   "title": "IN GAME: the stable horses, heads over the doors (pass 2)",
-  "note": "Your note: the head comes over the door, not the body. Each horse now has its own front-view head (its coat's colours): ears at the top of the opening, a long face with the blaze, the muzzle hanging over the door, shoulders lower behind it. Their snort is a small nod. True light, 4x."
+  "note": "Your note: the head comes over the door, not the body. Each horse now has its own front-view head (its coat's colours): ears at the top of the opening, a long face with the blaze, the muzzle hanging over the door, shoulders lower behind it. Their snort is a small nod. True light, 4x.",
+  "passed": true,
+  "answered": true
+ },
+ {
+  "version": "v0.890",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "live",
+  "file": "v0.890-stable-heads.gif",
+  "title": "IN GAME: the stable horses, heads over the doors (pass 3, from your photo)",
+  "note": "From your photo of the big horse: a long head filling most of the opening, ears near the top, wide at the eyes and tapering to the nose, a star and a snip; the lower half hangs out over the door; the neck slopes back into the stall's shade to one side (mirrored on the middle horse). True light, 4x."
  }
 ]

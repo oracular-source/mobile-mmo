@@ -2250,23 +2250,24 @@ function stallHead(R,sx,wt,coat,dir,G){const r0=G.length-26;
 // in the 18 x 10 opening, muzzle resting on the door's top rail. Its snort (HS1) is a nod: the head dips dy px and comes back,
 // what sinks below the opening hidden behind the door.
 const STALL_NOD=[1,1,1,0];
-// The head over the door, front view (owner, Dec 20 17:26: "the nose come out and the head come over the door, not the whole
-// body ... shoulders a little lower"): ears at the top of the opening, a long face with the blaze, the muzzle hanging over the
-// door's top rail; the shoulders lower down behind it. Colours come from each coat's approved front stand frame (L lit, M coat,
-// D shade, B blaze, F forelock, N nostril), so the chestnut, bay and grey stay themselves.
-const STALL_FACE=['.k.........k.','kLk.......kLk','kMLkkkkkkkLMk','.kMLLFFFLLMk.','.kMLLLFLLLMk.','kMkkLLBLLkkMk','.kMMLLBLLMMk.',
-  '.kDMMLBLMMDk.','..kMMLBLMMk..','..kDMMBMMDk..','..kMMMBMMMk..','..kMMMMMMMk..','..kDNDDDNDk..','...kDDDDDk...','....kkkkk....'];
-function stallHeadS(R,sx,wt,coat,dy){const G=HORSES[coat].s_stand[0],P=HORSE_PAL,
-  C={k:P.k,L:P[G[2][8]],M:P[G[10][5]],D:P[G[11][5]],B:P[G[6][10]],F:P[G[9][6]],N:P[G[11][9]]};
-  R(sx+1,wt+12,16,1,P.k);R(sx,wt+13,18,3,P.k);R(sx+1,wt+13,16,3,C.D);R(sx+2,wt+13,14,1,C.M); // shoulders, low behind the head
-  STALL_FACE.forEach((r,j)=>{for(let i=0;i<13;i++){const ch=r[i];if(ch!=='.')R(sx+2+i,wt+6+j+dy,1,1,C[ch])}})}
+// The head over the door (owner, Dec 20 17:40-17:44: his photo of a horse looking out of a stall, "big horse is a good example";
+// "use the size of its head", the approved south-facing mount's): a front-view head like the photo, drawn at the mount head's
+// size (11 x 12, ears to chin): ears up, wide at the eyes with a white star, tapering to a dark muzzle that comes out 3 px over the
+// door's top board; the neck behind it in the stall's shade sloping down and back to one side (mirrored by dir). Colours from
+// each coat's approved front stand frame (L lit, M coat, D shade, F forelock, W muzzle), so each horse stays itself.
+const STALL_FACE=['.k.......k.','kLk.....kLk','kLMkkkkkMLk','.kMLFFFLMk.','kkLLLBLLLkk','kDMLLLLLMDk','.kDMLLLMDk.',
+  '.kDMLLLMDk.','..kMLBLMk..','..kMMMMMk..','..kWkWkWk..','...kkkkk...'];
+function stallHeadS(R,sx,wt,coat,dy,dir){const G=HORSES[coat].s_stand[0],P=HORSE_PAL,left=dir!==-1,hx=left?sx+5:sx+2,
+  C={k:P.k,L:P[G[2][8]],M:P[G[10][5]],D:P[G[11][5]],B:P.f,F:P[G[9][6]],W:P[G[13][5]]};
+  for(let x=sx;x<sx+18;x++){const d=left?hx+2-x:x-(hx+8);if(d<0)continue;for(let y=wt+10+(d>>1);y<=wt+15;y++)R(x,y,1,1,y===wt+10+(d>>1)?C.D:C.W)} // the neck, back in the shade
+  STALL_FACE.forEach((r,j)=>{for(let i=0;i<11;i++){const ch=r[i];if(ch!=='.')R(hx+i,wt+7+j+dy,1,1,C[ch])}})}
 // HS1 (owner, Dec 14): the stall horses snort and toss their heads too. The stable is one cached picture, so a horse
 // that is mid-toss is drawn live over it: the dark of its opening is painted back, then the toss frame on top.
 // Called from the depth sort in render.js right after the stable picture, at the picture's fade.
 function stableStallsInit(A,o){const X=o.x*T+(o.ox||0),W=o.w*T,wt=(o.y+o.h)*T-30;
   STABLE_STALLS.forEach(s=>{const sx=s.o<0?X+W+s.o:X+s.o;(A.stalls=A.stalls||[]).push({obj:o,sx:sx,wt:wt,coat:s.coat,dir:s.dir,x:sx+9,y:wt+12})})}
 function drawStallHeads(A,e){if(!A.stalls)return;const R=(x,y,w,h,c)=>{lx.fillStyle=c;lx.fillRect(x,y,w,h)};lx.globalAlpha=e.a;
-  A.stalls.forEach(s=>{if(s.obj!==e.obj)return;stallHeadS(R,s.sx,s.wt,s.coat,s.toss==null?0:STALL_NOD[tossFrame(s)]||0)});
+  A.stalls.forEach(s=>{if(s.obj!==e.obj)return;stallHeadS(R,s.sx,s.wt,s.coat,s.toss==null?0:STALL_NOD[tossFrame(s)]||0,s.dir)});
   lx.globalAlpha=1}
 // The bell tower's bell swings when it tolls (CR1, Dec 15). The tower is one picture (objImg); while the bell moves, the same
 // picture with the bell redrawn tilted takes its place (bellPic, from the depth sort in render.js), so the order, the fade when
