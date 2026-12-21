@@ -111,10 +111,10 @@ obj book_pyre 24 21
 obj bedroll 18 28
 obj bedroll 20 28
 obj cage 27 26
-obj candle 26 28
+obj candle 26 28 look=B
 # the floor's chest, in a little alcove off the west wall, one candle left burning by it
 chest 15 22
-obj candle 15 23
+obj candle 15 23 look=B
 # v0.143 love pass (D3): the pool is a rounded, uneven shape now, not a square sheet with notches (dry floor all round).
 # 3. FLOODED CHAMBER: the only water in the dungeon (slows a little all the time); a pool in the middle until you're locked in. MINI BOSS: the Drowned Prior with
 # two drowned dead. His grip: ripples under you (about 1.5 s), step off or hands rise and slow you hard (light damage).

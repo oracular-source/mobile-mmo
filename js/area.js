@@ -191,8 +191,7 @@ function* buildAreaGen(id){
     if(o.kind==='shack')A.lights.push({x:o.x*T+15,y:o.y*T+30,r:30,w:24}); // the gravedigger is home: his window throws a little warm light (v0.82)
     if(o.kind==='flowers'){A.lights.push({x:o.x*T+12,y:o.y*T+2,r:20,w:18});A.flames.push({x:o.x*T+12,y:o.y*T+2,big:0,tiny:1,by:o.y*T+6})} // a mourner's candle (v0.49)
     if(o.kind==='candlestand'){A.lights.push({x:cx,y:o.y*T,r:26,w:20,cand:o});A.flames.push({x:cx-1,y:o.y*T-6,big:0,tiny:1,by:o.y*T+17,cand:o})} // Malrec's (js/malrec_fight.js): cand = whose flame, hidden while he has it
-    if(o.kind==='candle'&&CANDLE2){A.lights.push({x:cx,y:o.y*T+8,r:26,w:20});LOGCANDLE2.candles[CANDLE2].wicks.forEach(([x,y],i)=>A.flames.push({x:o.x*T+x,y:o.y*T+y,big:0,tiny:1,c2:1+i,by:o.y*T+14}))}
-    else if(o.kind==='candle'){A.lights.push({x:cx,y:o.y*T+8,r:26,w:20});A.flames.push({x:cx-3,y:o.y*T+9,big:0,tiny:1,by:o.y*T+12},{x:cx+2,y:o.y*T+11,big:0,tiny:1,by:o.y*T+14})}
+    if(o.kind==='candle'){A.lights.push({x:cx,y:o.y*T+8,r:26,w:20});candle2Take(o.look).wicks.forEach(([x,y],i)=>A.flames.push({x:o.x*T+x,y:o.y*T+y,big:0,tiny:1,c2:1+i,by:o.y*T+14}))}
     if(o.kind==='brazier'){A.lights.push({x:cx,y:o.y*T-2,r:56,w:30});A.flames.push({x:cx,y:o.y*T+3,big:1})}
     if(o.kind==='crypt_mouth'){A.lights.push({x:cx,y:(o.y+o.h)*T-10,r:46,w:0})}
     if(o.kind==='campfire'){A.lights.push({x:cx,y:o.y*T+6,r:72,w:38});A.flames.push({x:cx,y:o.y*T+11,big:1,camp:1,look:o.look})}
@@ -851,10 +850,12 @@ function lamp2Take(look){const T2=LANTERN2.takes;return T2[LAMP2_TAKE||look]||T2
 // each campfire picks one with look=A|C|D|E on its map line (A if none); ?fire=X shows that one everywhere (for comparing).
 const CF2_TAKE=typeof location!=='undefined'&&(location.search.match(/[?&]fire=([ACDE])/)||[])[1];
 function cf2Take(look){const T2=CAMPFIRE2.takes;return T2[CF2_TAKE||look]||T2.A}
-// OLD1 add-on (Art 1 DRAFT, Dec 20): fallen logs and floor candles as pictures (js/data/logcandle2.js, tools/logcandle2/draw.py).
-// Only with ?log=A|B|C and ?candle=A|B|C until he picks; without them the old drawings stay.
-const lcTake=k=>(typeof LOGCANDLE2!=='undefined'&&typeof location!=='undefined'&&(location.search.match(new RegExp('[?&]'+k+'=([ABC])'))||[])[1])||'';
-const LOG2=lcTake('log'),CANDLE2=lcTake('candle');
+// OLD1 add-on (Art 1, Dec 20, owner: "use where applicable"): fallen logs and floor candles as pictures (js/data/logcandle2.js,
+// tools/logcandle2/draw.py); each picks look=A|B|C on its map line (A if none); ?log=X or ?candle=X shows one everywhere.
+const lcTake=k=>typeof location!=='undefined'&&(location.search.match(new RegExp('[?&]'+k+'=([ABC])'))||[])[1];
+const LOG2_TAKE=lcTake('log'),CANDLE2_TAKE=lcTake('candle');
+function log2Take(look){const L=LOGCANDLE2.logs;return L[LOG2_TAKE||look]||L.A}
+function candle2Take(look){const L=LOGCANDLE2.candles;return L[CANDLE2_TAKE||look]||L.A}
 function lcPic(R,X,Y,t){const P=LOGCANDLE2.pal;t.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+t.ox+x,Y+t.oy+y,1,1,P[r[x]])})}
 // TREE1 (Art 2 DRAFT, Dec 19): the new trees, drawn as pixel pictures in tools/trees2/ (js/data/trees2.js): taller, in a range
 // of sizes, crowns of lit clumps. Live in the crossroads (his OK, Dec 19); other areas join TREES2_AREAS one at a time.
@@ -2802,11 +2803,7 @@ function drawObj(g,R,o){
   if(k==='trap'){
     // A sprung iron jaw trap, its teeth shut on nothing.
     R(X+3,Y+9,10,5,AP.out);R(X+4,Y+10,8,3,AP.iron);R(X+4,Y+10,8,1,AP.ironHi);[5,7,9,11].forEach(x=>R(X+x,Y+8,1,2,AP.ironTip));R(X+12,Y+11,4,1,AP.ironHi);return}
-  if(k==='fallen_log'&&LOG2){shadow(X+2,Y+13,W-1,3);lcPic(R,X,Y,LOGCANDLE2.logs[LOG2]);return}
-  if(k==='fallen_log'){
-    // A fallen fir trunk lying across the ground: bark on top, a pale cut end, moss.
-    shadow(X+2,Y+12,W-2,3);R(X,Y+3,W,11,AP.out);R(X+1,Y+4,W-2,9,AP.trunk);R(X+1,Y+4,W-2,2,AP.trunkHi);for(let x=6;x<W-6;x+=7)R(X+x,Y+7,3,1,AP.woodDk);
-    R(X+W-8,Y+3,8,11,AP.out);R(X+W-7,Y+4,6,9,'#a88a64');R(X+W-5,Y+6,2,5,'#7a5a42');R(X+8,Y+3,6,2,AP.mossHi);return}
+  if(k==='fallen_log'){shadow(X+2,Y+13,W-1,3);lcPic(R,X,Y,log2Take(o.look));return}
   if(k==='stump'){
     // An old cut stump with its rings showing.
     shadow(X+2,Y+12,13,3);R(X+3,Y+4,11,10,AP.out);R(X+4,Y+5,9,8,AP.trunk);R(X+4,Y+5,9,3,'#a88a64');R(X+6,Y+6,5,1,'#7a5a42');R(X+2,Y+12,3,2,AP.out);R(X+12,Y+12,3,2,AP.out);return}
@@ -2821,8 +2818,7 @@ function drawObj(g,R,o){
   if(k==='candlestand'){const x=X+7,y=Y+14; // a tall brass candlestick with one fat candle: foot, knotted stem, drip tray
     shadow(X+8,y+1,4,2);R(x-4,y-1,9,3,AP.out);R(x-1,y-13,3,13,AP.out);R(x-3,y-14,7,3,AP.out);R(x-1,y-20,3,7,AP.out);
     R(x-3,y,7,1,AP.bell);R(x-2,y-1,4,1,AP.bellHi);R(x,y-12,1,12,AP.bell);R(x-1,y-7,3,2,AP.bellHi);R(x-2,y-13,5,1,AP.bellHi);R(x,y-19,1,6,'#e8e0c8');R(x+1,y-17,1,3,'#b8ad94');return true}
-  if(k==='candle'&&CANDLE2){lcPic(R,X,Y,LOGCANDLE2.candles[CANDLE2]);return}
-  if(k==='candle'){[[4,10,3],[9,12,4],[12,9,2]].forEach(([x,y,h])=>{R(X+x-1,Y+y-1,3,h+2,AP.out);R(X+x,Y+y,1,h,'#e8e0c8')});R(X+3,Y+14,11,1,'#cfc8b2');return}
+  if(k==='candle'){lcPic(R,X,Y,candle2Take(o.look));return}
   if(k==='wagon'){
     // Small story (crossroads heart pass, v0.59): a trader's covered wagon that lost a wheel and was pushed off the road.
     // What makes it read as a wagon: a spoked wheel, a planked box and the canvas hoops. Here the front wheel has come

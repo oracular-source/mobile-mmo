@@ -122,7 +122,7 @@ function lamp2Flame(f){if(typeof LANTERN2==='undefined')return false;const L=lam
 // OLD1 campfires: the look's flame pictures, 6 frames at 9 a second, bottom-middle on the fire (js/area.js cf2Take).
 function cf2Flame(f){if(typeof CAMPFIRE2==='undefined')return false;const CF=cf2Take(f.look);const F=CF.flame,P=CAMPFIRE2.pal,im=F[((Math.floor(time*9+f.x*0.37)%F.length)+F.length)%F.length],h=im.length,w=im[0].length;
   const x0=Math.round(f.x-8+CF.fx-(w>>1)),y0=Math.round(f.y-11+CF.fy-h+1);for(let y=0;y<h;y++){const r=im[y];for(let x=0;x<w;x++){const c=r[x];if(c!=='.'){lx.fillStyle=P[c];lx.fillRect(x0+x,y0+y,1,1)}}}return true}
-// OLD1 candles (draft): the drop-shaped flame, 6 pictures at 7 a second, its foot on the wick; each candle on its own beat.
+// OLD1 candles: the drop-shaped flame, 6 pictures at 7 a second, its foot on the wick; each candle on its own beat.
 function candle2Flame(f){const F=LOGCANDLE2.flame,P=LOGCANDLE2.pal,n=F.length,im=F[((Math.floor(time*7+f.x*0.37+f.c2*2.3)%n)+n)%n];
   im.forEach((r,y)=>{for(let x=0;x<3;x++)if(r[x]!=='.'){lx.fillStyle=P[r[x]];lx.fillRect(f.x-1+x,f.y-4+y,1,1)}});return true}
 function glowFlame(f){if(f.hid||(f.ent&&!malEntLit(f)))return;if(f.camp&&cf2Flame(f))return;if(f.l2&&lamp2Flame(f))return;if(f.out&&!f.out.dead){if(Math.floor(time*3+f.x)%2){lx.fillStyle='#8a8690';lx.fillRect(f.x,f.y-3,1,1);lx.fillRect(f.x+(Math.floor(time*1.5)%2),f.y-5,1,1)}return}if(f.c2){candle2Flame(f);return}if(f.tiny){const k=Math.floor(time*6+f.x)%3;lx.fillStyle='#ffb347';lx.fillRect(f.x,f.y-2-(k===1?1:0),1,2);lx.fillStyle='#ffe9a8';lx.fillRect(f.x,f.y-1,1,1)}else if(f.lamp){lx.fillStyle=Math.floor(time*5)%4?'#ffd27a':'#ffb347';lx.fillRect(f.x+4,f.y-4,2,3)}else flame(f.x,f.y,f.big)}

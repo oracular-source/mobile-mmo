@@ -26479,7 +26479,9 @@
    "v0.895-old1-candle-b.gif",
    "v0.895-old1-candle-c.gif",
    "v0.895-old1-candle-today.gif"
-  ]
+  ],
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.895",
@@ -26488,7 +26490,9 @@
   "tag": "draft",
   "file": "v0.895-old1-log-a.gif",
   "title": "DRAFT: LOG A: mossy, sinking into the ground",
-  "note": "Moss draped over the top, orange shelf fungus on the side, earth and grass creeping up its foot, rings on the cut end."
+  "note": "Moss draped over the top, orange shelf fungus on the side, earth and grass creeping up its foot, rings on the cut end.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.895",
@@ -26497,7 +26501,9 @@
   "tag": "draft",
   "file": "v0.895-old1-log-b.gif",
   "title": "DRAFT: LOG B: split and hollow",
-  "note": "A rotted hole you can look into, the top cracked open to pale wood, the far end snapped into splinters."
+  "note": "A rotted hole you can look into, the top cracked open to pale wood, the far end snapped into splinters.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.895",
@@ -26506,7 +26512,9 @@
   "tag": "draft",
   "file": "v0.895-old1-log-c.gif",
   "title": "DRAFT: LOG C: blown over",
-  "note": "An old grey tree torn up by its roots: the root plate standing on edge with earth in it, two broken branch stubs."
+  "note": "An old grey tree torn up by its roots: the root plate standing on edge with earth in it, two broken branch stubs.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.895",
@@ -26515,7 +26523,9 @@
   "tag": "draft",
   "file": "v0.895-old1-log-today.gif",
   "title": "DRAFT: LOG TODAY (for comparison)",
-  "note": "The log as it is in the game now."
+  "note": "The log as it is in the game now.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.895",
@@ -26524,7 +26534,9 @@
   "tag": "draft",
   "file": "v0.895-old1-candle-a.gif",
   "title": "DRAFT: CANDLES A: melted cluster",
-  "note": "Stubs of different heights grown together in one pool of wax, each flame on its own beat."
+  "note": "Stubs of different heights grown together in one pool of wax, each flame on its own beat.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.895",
@@ -26533,7 +26545,9 @@
   "tag": "draft",
   "file": "v0.895-old1-candle-b.gif",
   "title": "DRAFT: CANDLES B: iron holder",
-  "note": "One candle in a black iron dish with a finger ring, wax running down one side."
+  "note": "One candle in a black iron dish with a finger ring, wax running down one side.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.895",
@@ -26542,7 +26556,9 @@
   "tag": "draft",
   "file": "v0.895-old1-candle-c.gif",
   "title": "DRAFT: CANDLES C: on a skull",
-  "note": "A stub melted onto an old skull, wax over the brow."
+  "note": "A stub melted onto an old skull, wax over the brow.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.895",
@@ -26551,7 +26567,9 @@
   "tag": "draft",
   "file": "v0.895-old1-candle-today.gif",
   "title": "DRAFT: CANDLES TODAY (for comparison)",
-  "note": "The candles as they are in the game now."
+  "note": "The candles as they are in the game now.",
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.888",
@@ -26561,5 +26579,59 @@
   "file": "v0.888-bank-barrels.png",
   "title": "IN GAME: Barrels up against the bank",
   "note": "Moved one step in beside the bank, so the stone lantern no longer stands in front of them. Phone view, true light."
+ },
+ {
+  "version": "v0.897",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "live",
+  "file": "v0.897-old1-log-crossroads.gif",
+  "title": "IN GAME: The mossy log by the crossroads campfire",
+  "note": "The three light brown bits under the right moss patch are gone (they were mushrooms). True light, 6x."
+ },
+ {
+  "version": "v0.897",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "live",
+  "file": "v0.897-old1-log-wolfwood.gif",
+  "title": "IN GAME: Split, hollow log in Wolfwood, by the road",
+  "note": "Out in the open beside the road, just before the hunter's camp. The second one lies in the clearing further west, near the paw prints. True light, 6x."
+ },
+ {
+  "version": "v0.897",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "live",
+  "file": "v0.897-old1-log-graveyard.gif",
+  "title": "IN GAME: Blown-over tree in the graveyard",
+  "note": "On open grass between the graves and the path from the east gate. True light, 6x."
+ },
+ {
+  "version": "v0.897",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "live",
+  "file": "v0.897-old1-candles-crypt.gif",
+  "title": "IN GAME: Skull candles at the crypt steps",
+  "note": "One either side. A dead tree was hiding the left one, so the tree moved two tiles down. True light, 8x."
+ },
+ {
+  "version": "v0.897",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "live",
+  "file": "v0.897-old1-candles-rite.gif",
+  "title": "IN GAME: Skull candles round the Ring of Ash",
+  "note": "All four corners of the chapel cult's circle. True light, 6x."
+ },
+ {
+  "version": "v0.897",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "live",
+  "file": "v0.897-old1-candles-stairs.gif",
+  "title": "IN GAME: Melted candles by the monastery stairs",
+  "note": "Either side of the stairs up on Dungeon 1's second floor. The chapel door and wall gap have the same cluster. True light, 6x."
  }
 ]

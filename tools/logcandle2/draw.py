@@ -1,6 +1,6 @@
-"""OLD1 add-on pilot (Art 1, Dec 20): three takes of the fallen log and three of the floor candles, as pixel pictures at true size.
+"""OLD1 add-on (Art 1, Dec 20): three takes of the fallen log and three of the floor candles, as pixel pictures at true size.
 Run from the repo root: python3 tools/logcandle2/draw.py -> writes js/data/logcandle2.js and out/logcandle2-sheet.png (8x).
-In the game they only show with ?log=A|B|C and ?candle=A|B|C (draft); without them the old drawings stay.
+Each log or candle picks one with look=A|B|C on its map line; ?log=X and ?candle=X preview one everywhere.
 Log: 3x1 tiles, same footprint. Candle: 1 tile. (ox, oy) = the picture's top-left from the tile's top-left. Candle wicks = where
 each live flame's bottom sits, from the tile's top-left. Edges are a dark shade of the thing's own colour (art rulebook 3)."""
 import json, math, random, os
@@ -86,8 +86,6 @@ def log_A():
         if h>2: g.px(x,y0-1,'q' if rnd.random()<0.5 else 'o')
     soil(g,3,47,17,2)
     for x in (7,17,30,42): tuft(g,x,17)
-    for x,y in((25,12),(28,13),(24,14)): # shelf fungus on the shaded side
-        g.row(x,y,'KKJ');g.row(x,y+1,'aaa')
     return dict(rows=g.rows(),ox=-2,oy=-3)
 def log_B():
     # B, split and hollow: the near end is a black hole you can look into, the top has cracked open to pale wood, the far end snapped to splinters
@@ -178,7 +176,7 @@ LOGS={'A':log_A(),'B':log_B(),'C':log_C()}; CANDLES={'A':candle_A(),'B':candle_B
 if __name__=='__main__':
     root=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     with open(os.path.join(root,'js/data/logcandle2.js'),'w') as f:
-        f.write("// OLD1 add-on (Art 1 DRAFT, Dec 20): fallen logs and floor candles as pixel pictures (written by tools/logcandle2/draw.py).\n// Shown only with ?log=A|B|C and ?candle=A|B|C.\n'use strict';\nconst LOGCANDLE2="+json.dumps(dict(pal=PAL,logs=LOGS,candles=CANDLES,flame=FLAME),separators=(',',':'))+';\n')
+        f.write("// OLD1 add-on (Art 1, Dec 20): fallen logs and floor candles as pixel pictures (written by tools/logcandle2/draw.py).\n// Picked per map line with look=A|B|C (js/area.js log2Take, candle2Take).\n'use strict';\nconst LOGCANDLE2="+json.dumps(dict(pal=PAL,logs=LOGS,candles=CANDLES,flame=FLAME),separators=(',',':'))+';\n')
     from PIL import Image
     im=Image.new('RGB',(170,54),(44,46,36)); 
     def put(rows,X,Y):

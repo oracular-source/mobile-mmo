@@ -79,14 +79,14 @@ obj pack 34 35
 obj shovel 16 25
 # light: candles at the wall gap, the door and the ash circle (the shrine carries its own candle); censers hung from the
 # cloister's arches where the monks swung them, smoking
-obj candle 11 20
-obj candle 11 23
-obj candle 25 22
-obj candle 29 22
-obj candle 34 19
-obj candle 38 19
-obj candle 34 23
-obj candle 38 23
+obj candle 11 20 look=A
+obj candle 11 23 look=A
+obj candle 25 22 look=A
+obj candle 29 22 look=A
+obj candle 34 19 look=C
+obj candle 38 19 look=C
+obj candle 34 23 look=C
+obj candle 38 23 look=C
 obj hung_censer 35 12
 obj hung_censer 39 12
 obj banner 14 3
@@ -97,7 +97,7 @@ obj banner 44 10
 obj bedroll 19 20
 obj bedroll 41 14
 obj bedroll 29 9
-obj fallen_log 22 31
+obj fallen_log 22 31 look=A
 # CHAPEL1 (owner Dec 20): the cult's camp below the wall: just the fire, their hand cart and a couple of bedrolls ("they're not loggers")
 obj campfire 16 31 look=E
 obj cart 19 29

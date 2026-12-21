@@ -120,7 +120,7 @@ spawn rat 2-3 44 21   # v0.212: moved out of Ironshell's glade
 # small stories and wear (heart pass, v0.59)
 obj town_gate 23 38   # v0.168: a stone gatehouse in a stone wall (matches Town 1's wall), gate open; v0.172: 6 x 4 footprint, the same gatehouse as in Town 1, walk through the arch
 obj wagon 11 32
-obj fallen_log 19 27
+obj fallen_log 19 27 look=A   # OLD1 (owner, Dec 20): the mossy log by the campfire
 fog 3 10 17 8
 # critters: moths at every light, crows on the signpost and the wagon, frogs on the creek banks, an owl over the
 # crossing, fireflies over the marsh, rabbits in the meadows that bolt for the trees

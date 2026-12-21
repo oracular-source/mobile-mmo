@@ -33,9 +33,9 @@ MAPS.graveyard = {
     ',:,TT,,T,#.............::...............x#~w,TT,',
     ',:,TT,,,,#...::........::..+.+.+.+.+.+...#~wwwww',
     ',:,TTTTT,#...::::......::................#~~w,,,',
-    ',:,,TTTT,#t...:::::....::..+.+.o.+.+.+...#~~~~~~',
+    ',:,,TTTT,#....:::::....::..+.+.o.+.+.+...#~~~~~~',
     ',:,,TTT,,#.....::::::..::................#w~~~~~',
-    ',:,,T,,,,#.......::::::::..+.+.+.+.+.+..t#,,wwww',
+    ',:,,T,,,,#t......::::::::..+.+.+.+.+.+..t#,,wwww',
     ',:,,,,,,,#....t.....::::::...............#,,,,,,',
     ',:,,,,,,,#............:::::..+.+.+.+.+.t.#,TTTTT',
     ',:,,,,,,,#.++.....+.+...::::.............#,TTT,T',
@@ -80,8 +80,9 @@ obj lantern 21 24 look=B   # and beside the middle path
 obj cart 6 24
 obj torch 42 30
 obj torch 42 35
-obj candle 12 18
-obj candle 14 18
+obj candle 12 18 look=C   # OLD1 (owner, Dec 20): candles on skulls either side of the crypt steps (the dead tree at 10,21 moved to 10,23: its branches hid this one)
+obj candle 14 18 look=C
+obj fallen_log 30 27 look=C   # OLD1 (owner, Dec 20): a dead tree blown over, roots and all
 # small stories (Heart pass, v0.49): someone still brings flowers
 obj flowers 34 35
 # the half-dug grave (love pass v0.111, G4): the gravedigger's work in the empty middle, left in a hurry. His spade moved
@@ -146,7 +147,7 @@ critter bat 23.5 6.4 2
 # with the open grave a second climbs out of it, so it's two fights, not one. No wolves here (owner).
 npc digger 6.5 29.8
 obj fresh_dig 2 12 old half
-obj candle 5 11
+obj candle 5 11 look=A
 spawn corpse 5-6 1 10 route=1,8;1,16
 spawn corpse 5-6 3 13 lying=2.5
 critter crow 5.5 10.2 1 high

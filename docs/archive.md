@@ -2080,6 +2080,7 @@ ORB1. ✅ **The Seeing Stone with the eye, live v0.620** (owner's pick B): the q
 
 
 ## Status trim, Dec 20 (Desk retro): older Last shipped lines
+- Code Dec 20: every class gets a hitting skill first, then hitting and defending alternate (9 classes moved, his picks); Monk's weave worth ~8% (was 30%); Dirge 10% softer; Mind Lash slows attacks a little (SKILLFLOW1)
 - Sound Dec 20: Dungeon 1's new song (Drowned nave, 4:55, ominous, its own instruments) in the game on both floors (MUS11, his OK)
 - Desk Dec 20: a full kit of Zone 1 pinks planned: the Boar boss drops boots, the Weeping Bride legs, Brother Tallow an off-hand (KIT1); named rares come back on a 20-30 minute window instead of pure luck (RARE2); a new purple tier: only dungeon bosses' purples carry a trick, pinks are stats only (PURP1)
 - Sound Dec 20: the crypt's own song started: 4 new instruments and 3 one-minute samples to pick from (MUS12, showcase only)

@@ -87,8 +87,9 @@ obj campfire 53 29 pot look=D
 obj drying_rack 57 28
 obj trap 55 31
 obj trap 56 31
-obj fallen_log 36 27
-obj fallen_log 18 33
+# OLD1 (owner, Dec 20): split, hollow logs, moved out from under the trees that hid them (were 36,27 and 18,33)
+obj fallen_log 47 26 look=B
+obj fallen_log 15 25 look=B
 obj stump 43 37
 obj stump 21 20
 obj lantern 58 44 look=C

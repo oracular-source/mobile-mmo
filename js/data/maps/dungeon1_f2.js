@@ -86,8 +86,8 @@ MAPS.dungeon1_f2 = {
 # Rows 40+ were pushed south 14 rows for it: the stairs up were rows 40-42 (exit at 16,42), now rows 54-56 (exit at 16,56).
 exit up 16 56 to=dungeon1 at=down lit
 # a candle left burning either side of the top step (the way back up is marked)
-obj candle 15 54
-obj candle 18 54
+obj candle 15 54 look=A
+obj candle 18 54 look=A
 # two wall torches on the north wall, either side of the door on to the foundry
 obj sconce 12 42
 obj sconce 21 42
@@ -136,10 +136,10 @@ seal 16 29 17 30 bellringer
 # v0.143 (D2): the pole censers by the ember pit are gone (they read as street lamps); the pit lights the room
 obj banner 10 16
 obj banner 23 16
-obj candle 6 17
-obj candle 27 17
-obj candle 6 27
-obj candle 27 27
+obj candle 6 17 look=C
+obj candle 27 17 look=C
+obj candle 6 27 look=C
+obj candle 27 27 look=C
 spawn cult_summoner 15 8 22 group=west
 spawn cult_zealot 15 9 24 group=west
 spawn great_wisp 15 7 20 group=west

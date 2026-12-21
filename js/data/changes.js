@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 20',items:[
+    'Fallen logs and candles got a love pass: a mossy log by the crossroads campfire, split hollow logs in Wolfwood, a tree blown over in the graveyard, and melted candles, iron holders and candles on skulls round the chapel, the crypt steps and the monastery.',
     'Ruined Chapel: the chapel itself is redrawn. A stone archway with a watching eye painted over the door, one door hanging open on stairs going down.',
     'Ruined Chapel: far fewer trees, spread out, and a small cult camp round a fire in the west wood.',
     'Town 1: the woods round the town are thinned out so you can see the whole wall; a wooden fence runs out from it on both sides. The bank\'s barrels sit up against the bank, clear of the lantern.',
