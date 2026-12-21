@@ -221,7 +221,8 @@ const OBJECT_HIT = {
   dead_oak: [[12, 20, 20, 32]],                       // the trunk only (2x2 footprint)
   cot: [[-6, 2, 22, 14]],                             // the whole bed: it's drawn 28 px wide over its one tile
   // Tables, racks and benches: their legs; the top drawn above is walk-behind.
-  table: [[3, 8, 45, 16]], feast_table: [[3, 8, 45, 16]], slab: [[3, 8, 29, 16]], gem_table: [[2, 8, 30, 16]],
+  table: [[3, 8, 45, 16]], feast_table: [[3, 8, 45, 16]], slab: [[3, 8, 29, 16]], gem_table: [[1, 7, 35, 16]], // the gem cutter's counter (STALL1), 2 px right of its tiles
+ 
   bench: [[4, 8, 28, 16]], drying_rack: [[0, 8, 32, 16]],
   cage: [[4, 20, 28, 32]], bell_mold: [[4, 16, 28, 32]], // the cage's floor bars; the mould's base and pit
   throne: [[0, 24, 48, 32], [12, 8, 36, 24]],         // the dais, and the seat between its arms

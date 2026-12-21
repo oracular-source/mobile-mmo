@@ -27116,6 +27116,15 @@
   "passed": true
  },
  {
+  "version": "v0.909",
+  "date": "2026-12-20",
+  "lane": "animation",
+  "tag": "live",
+  "file": "v0.909-stall1-live.gif",
+  "title": "IN GAME: the gem cutter's stall",
+  "note": "Your pick A with C's big crystals, stepped up at the back over the row of cut stones. The street lantern now hangs over the gem cutter instead of the stall, the stall's own lamp flickers and throws a small light, and about every 5 seconds one stone sparkles. True light, 7x."
+ },
+ {
   "version": "v0.905",
   "date": "2026-12-20",
   "lane": "animation",
@@ -27132,7 +27141,9 @@
    "v0.905-stall1-b.gif",
    "v0.905-stall1-c.gif",
    "v0.905-stall1-today.gif"
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.905",
@@ -27141,7 +27152,8 @@
   "tag": "Draft: gem cutter's stall",
   "title": "DRAFT: take A, the striped awning",
   "note": "Today's teal and cream awning, now a proper sloped canvas with a scalloped edge. Plum velvet counter with a gold fringe, big cut stones on a tray, rough stones waiting on a shelf behind. The brightest roof in town, so you spot him from the square. True light, 7x.",
-  "file": "v0.905-stall1-a.gif"
+  "file": "v0.905-stall1-a.gif",
+  "passed": true
  },
  {
   "version": "v0.905",
@@ -27150,7 +27162,8 @@
   "tag": "Draft: gem cutter's stall",
   "title": "DRAFT: take B, the timber shop",
   "note": "Shingle roof from the same family as the stable, a cut-gem sign, a wall of little drawers, a glass case and brass scales. Sturdiest, but it's brown between the brown wagon and the smith. True light, 7x.",
-  "file": "v0.905-stall1-b.gif"
+  "file": "v0.905-stall1-b.gif",
+  "passed": true
  },
  {
   "version": "v0.905",
@@ -27159,7 +27172,8 @@
   "tag": "Draft: gem cutter's stall",
   "title": "DRAFT: take C, the velvet tent",
   "note": "Plum canopy with gold trim, curtains tied back, a purple crystal cluster as the showpiece on a teal cloth. The most mysterious, a little closer to a fortune teller. True light, 7x.",
-  "file": "v0.905-stall1-c.gif"
+  "file": "v0.905-stall1-c.gif",
+  "passed": true
  },
  {
   "version": "v0.905",
@@ -27168,7 +27182,8 @@
   "tag": "Draft: gem cutter's stall",
   "title": "DRAFT: for comparison, today's stall",
   "note": "A flat strip on two sticks with tiny gems, grass showing through the back, and the lamp's flame floating off the lamp. True light, 7x.",
-  "file": "v0.905-stall1-today.gif"
+  "file": "v0.905-stall1-today.gif",
+  "passed": true
  },
  {
   "version": "v0.905",

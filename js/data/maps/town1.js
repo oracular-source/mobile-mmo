@@ -71,7 +71,7 @@ obj lantern 28 6 look=B   # OLD1 (owner, Dec 20): the stone lantern beside the b
 # Marrow the Peddler's wagon tucked in the corner between the tower and the gems (sell junk, buy orbs)
 obj gem_table 14 10
 obj wagon 11 6
-obj lantern 13 9 look=A
+obj lantern 13 9 w look=A   # STALL1 (owner, Dec 20: over the gem cutter, not the stall): hangs to the west, above his head
 # south: the well (paths from the square and on to the herb garden, a nook to meet at); townhouse cut (owner)
 obj well 19 17
 # the garden (GARDEN1, owner, Dec 20: the fenced plot with the scarecrow), a worn path from the well to its gate
@@ -93,15 +93,15 @@ critter horse 30.6 9.7
 critter horse 28.6 10.9
 # townsfolk (v0.158): each stands at their station; tap one for their service
 npc smith 14.3 15.3
-npc gems 13.5 10.9
+npc gems 13 10.9
 npc bank 23.5 6.3
-npc marrow 12.6 8.6
+npc marrow 12.2 8.6
 npc wizard 17.6 6.4   # v0.172 (owner): beside his orb on its left, feet on the same line (behind it read as standing on it)
 npc stable 26.7 10.4   # SB1 (owner, Dec 14): the stable master, outside with the paddock horses by the west rail (grass between the square and the fence, off the paths); tap him for a horse
 # life
 critter crow 25.2 14.6 1 high
 critter crow 15.3 12.4 1 high
-critter moth 13.5 9 2
+critter moth 13.1 9 2
 # the smith's dog sleeps in the warmth beside the forge, a tile clear of it and off the path to the door
 critter dog 12.4 14.6
 label 22 11 Hearth

@@ -2246,4 +2246,6 @@ ORB1. ✅ **The Seeing Stone with the eye, live v0.620** (owner's pick B): the q
 - Code Dec 20: Warrior's Defensive Stance is a switch: Battle (hit harder) or Defensive (25% less damage, double threat); Shield Bash and the stance fire mid-swing; Hamstring slows swings and bleeds; Bash into Cleave hits stunned mobs 20% harder (WAR2)
 - Code Dec 20: Enchanter gets Animate Blade at level 2 (was 3), so the sword is out early to steal speed from Mind Lash's slow
 - Art 1 Dec 20: lanterns got a love pass: wooden posts, stone lanterns and crooked rope-lashed posts, each place its own; two new stone lanterns in the graveyard (OLD1)
+- Art 1 Dec 20: the crooked lanterns in Wolfwood and by the sinkhole are lit: a tree in front was hiding their flame; brighter glow (OLD1)
 - Code Dec 20: classes much closer in kill speed, in tiers (pure damage fastest, hybrids, then tanks and the Cleric): one damage dial per class, Ranger +55%, Shadow Knight +32%, Warrior -12%, Bard and Shaman -15%; Wizard mana bar +25% (BAL3 step 1)
+- Art 2 Dec 20: a boar cave in Wolfwood where Greyfang's den was, and the Boar Boss: step out of his charge so he skids or crashes into rock; Curled Tusk calls him, Wallowed Boots drop (BOAR1)

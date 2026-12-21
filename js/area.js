@@ -186,7 +186,9 @@ function* buildAreaGen(id){
     if(o.kind==='forge'){A.lights.push({x:o.x*T+14,y:o.y*T+24,r:48,w:40});A.flames.push({x:o.x*T+14,y:o.y*T+26,big:0})} // SM1: flame down on the coals inside the firebox
     if(o.kind==='townhouse'||o.kind==='bank')A.lights.push({x:o.x*T+(o.kind==='bank'?24:20),y:(o.y+o.h)*T-8,r:28,w:22});
     if(o.kind==='wizard_tower')A.lights.push({x:o.x*T+(o.ox||0)+24,y:(o.y+o.h)*T-28,r:30,w:0,c:30});
-    if(o.kind==='gem_table'){A.lights.push({x:o.x*T+16,y:o.y*T,r:30,w:24});if(!GEMSTALL2_TAKE)A.flames.push({x:o.x*T+27,y:o.y*T-6,big:0,lamp:1})} // the new takes have the flame drawn inside the lamp's glass
+    if(o.kind==='gem_table'&&typeof GEMSTALL2!=='undefined'){const X=o.x*T+2,Y=o.y*T,G2=GEMSTALL2,by=Y+16; // STALL1: the stall's own lamp, and the stones that sparkle now and then
+      A.lights.push({x:X+G2.lamp.x,y:Y+G2.lamp.y-2,r:38,w:28});A.flames.push({x:X+G2.lamp.x,y:Y+G2.lamp.y,big:0,lamp:1,gl:1,by});
+      G2.glints.forEach(([x,y],i)=>A.flames.push({x:X+x,y:Y+y,big:0,gs:1+i,gn:G2.glints.length,by}))}
     if(o.kind==='orb_stand')A.lights.push({x:cx,y:o.y*T-6,r:36,w:0,c:46});
     if(o.kind==='stable'){stableStallsInit(A,o);A.lights.push({x:o.x*T+24,y:(o.y+o.h)*T-6,r:34,w:26});A.flames.push({x:o.x*T+25,y:(o.y+o.h)*T-24,big:0,lamp:1})} // a lantern hung by the stable door
     if(o.kind==='shack')A.lights.push({x:o.x*T+15,y:o.y*T+30,r:30,w:24}); // the gravedigger is home: his window throws a little warm light (v0.82)
@@ -847,7 +849,6 @@ function shiftCol(hex,d){const n=parseInt(hex.slice(1),16),c=[n>>16,(n>>8)&255,n
 function pickByWeight(list,r){for(const [k,w] of list){if(r<w)return k;r-=w}return list[list.length-1][0]}
 // OLD1 lanterns (Art 1, Dec 20, owner: "too cute and basic", then his set): three lantern posts as pictures (js/data/lantern2.js,
 // tools/lantern2/draw.py); each lantern picks one with look=A|B|C on its map line (A if none); ?lamp=X shows that one everywhere.
-const GEMSTALL2_TAKE=(typeof location!=='undefined'&&(location.search.match(/[?&]gems=([ABC])/)||[])[1])||null; // STALL1 pilot: only with ?gems=A|B|C until the owner picks
 const STABLE2_TAKE=(typeof location!=='undefined'&&(location.search.match(/[?&]stable=([ABC])/)||[])[1])||'B'; // BLD1: take B (owner, Dec 20 17:18); ?stable=A|C still previews the others
 const LAMP2_TAKE=typeof location!=='undefined'&&(location.search.match(/[?&]lamp=([ABC])/)||[])[1];
 function lamp2Take(look){const T2=LANTERN2.takes;return T2[LAMP2_TAKE||look]||T2.A}
@@ -2050,12 +2051,9 @@ function drawTownProp(g,R,o,X,Y,W,H,shadow){const k=o.kind,B=Y+H;
     const S=SEEING_STONE;S.big.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+2+x,B-24+y,1,1,S.pal[r[x]])});
     const [px,py,pw,ph]=S.pupil;R(X+2+px,B-24+py,pw,ph,S.pal.p);return true} // looking ahead; orbLook moves the pupil
   if(k==='gem_table'){
-    if(GEMSTALL2_TAKE){shadow(X-1,B-2,W+4,4);const G2=GEMSTALL2.takes[GEMSTALL2_TAKE],GP=GEMSTALL2.pal; // STALL1: a pixel picture (tools/gemstall2/draw.py), 2 px right so the street lantern hangs clear
-      G2.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+2+G2.ox+x,Y+G2.oy+y,1,1,GP[r[x]])});return true}
-    shadow(X,B-2,W+2,3);R(X+1,B-10,W-2,4,AP.out);R(X+2,B-9,W-4,2,'#6a4c36');R(X+2,B-9,W-4,1,'#8a6a4e');[X+3,X+W-6].forEach(lx=>R(lx,B-6,3,6,'#3e2c1e'));
-    [[6,'#e04060'],[11,'#40c060'],[16,'#4080e0'],[21,'#e0c040']].forEach(([x,c])=>{R(X+x,B-12,3,3,AP.out);R(X+x,B-12,2,2,c);R(X+x,B-12,1,1,'#ffffff')}); // gems
-    R(X-1,B-30,W+2,4,AP.out);for(let x=0;x<W;x+=4)R(X+x,B-29,4,3,(x/4)%2?'#2a7a7a':'#d8d0b8');[X,X+W-2].forEach(px=>R(px,B-26,2,18,'#3e2c1e')); // striped awning on poles
-    R(X+25,B-18,5,6,AP.out);R(X+26,B-17,3,4,'#ffb860');return true} // the lamp
+    // STALL1 (Art 1, Dec 20; owner: A with C's crystals): a pixel picture (tools/gemstall2/draw.py), 2 px right of its tiles.
+    if(typeof GEMSTALL2==='undefined')return true;const G2=GEMSTALL2,GP=G2.pal;shadow(X+1,B-2,W+4,4);
+    G2.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+2+G2.ox+x,Y+G2.oy+y,1,1,GP[r[x]])});return true}
   if(k==='stable'){
     // BLD1 stable love pass (Art 1, Dec 20; owner 17:18: "I like B. Let's do B"): take B as a pixel picture (tools/stable2/draw.py),
     // wood shingles over a stone ground floor. Same layout as today's, so the stall heads, their tosses and the door lantern still fit.

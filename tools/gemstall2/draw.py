@@ -79,14 +79,19 @@ def canopy(c, top, eave, inset, colour):
         yield y, a, b
 
 
+WARES = [(1, 'r', CUT), (7, 'e', CUT), (13, 's', CUT), (19, 't', CUT), (25, 'm', SMALL), (29, 'r', SMALL)]
+
+
 def take_A():
-    """A: today's striped awning, done properly: a sloped canvas with a scalloped edge, a back cloth, plum velvet"""
+    """A: today's striped awning, done properly: a sloped canvas with a scalloped edge, a back cloth, plum velvet.
+    The owner's pick (Dec 20 19:54), with C's crystals: this is the one in the game."""
     c = C(); posts(c, -10)
     c.r(2, -10, 28, 12, 'h'); c.r(2, -4, 28, 5, 'H')
-    # the back shelf: a plank with cloth rolls of rough stone waiting to be cut
-    c.r(3, -4, 20, 1, 'b'); c.r(3, -3, 20, 1, 'e')
-    for x, w in ((4, 4), (10, 3), (15, 5)): c.r(x, -6, w, 2, 'k'); c.r(x, -7, w - 1, 1, 'K'); c.p(x, -7, 'j')
-    c.p(6, -6, 'N'); c.p(11, -6, '5'); c.p(17, -6, '8')
+    # the wares climb in steps (owner: "a step up in the crystals on the display of A", C's big cluster): two standing
+    # crystal clusters on a raised step at the back, tall amethyst then a smaller sea-blue one, the cut stones in front
+    c.r(2, -1, 22, 1, 'L'); c.r(2, 0, 22, 2, 'b'); c.r(2, 1, 22, 1, 'd')
+    c.art(3, -9, ['....O......', '...wON.....', '.O.ONn..O..', '.ONONnONn..', '.ONONnONnO.', 'kONONnONnNk', 'jKNNnkNnkNk', '.jKkKkkKkk.'])
+    c.art(15, -7, ['...9....', '..w98.9.', '.9.98.98', '.989879k', 'j8K87k8k', '.jKkKkk.'])
     def stripe(u, r, t):
         k = int(u * 8) % 2
         band = 0 if t < .3 else 1 if t < .75 else 2
@@ -98,10 +103,8 @@ def take_A():
         x = -2 + n * 4; k = n % 2; m, dk, ed = ('C', 'c', 'z') if k == 0 else ('T', 't', 'x')
         c.r(x, -13, 4, 2, m); c.r(x, -13, 4, 1, dk); c.r(x, -11, 4, 1, dk); c.r(x + 1, -10, 2, 1, ed); c.p(x, -11, ed); c.p(x + 3, -11, ed)
     lamp(c, -10); velvet_counter(c)
-    # the wares: a raised tray of four big cut stones and the hero on a brass stand
-    c.r(1, 1, 23, 4, 'e'); c.r(2, 1, 21, 3, 'v')
-    for x, k in ((2, 'r'), (8, 'e'), (14, 's'), (19, 't')): c.art(x, 0 if k != 't' else 0, CUT, GEMS[k])
-    c.r(25, 4, 6, 1, 'g'); c.art(25, 1, SMALL, GEMS['m']); c.art(28, 1, SMALL, GEMS['r'])
+    # the cut stones lie straight on the velvet, one row, each with its own soft shadow
+    for x, k, a in WARES: c.r(x + 1, 5 if a is CUT else 4, len(a[0]) - 1, 1, 'v'); c.art(x, 1, a, GEMS[k])
     return c.out()
 
 
@@ -169,19 +172,20 @@ def take_C():
     return c.out()
 
 
+# Live bits, drawn after the light (js/world.js): the lamp's flame flickering in its glass, and a sparkle that now and then
+# opens and closes on one of the stones (dot, small star, big star; 5 x 5 round the spot).
+LAMP = {'x': 27, 'y': -3, 'f': [['lol', 'ooo', 'lol', 'rlr'], ['ooo', 'lol', 'lol', 'rlr'], ['lll', 'lol', 'ooo', 'rlr'], ['lol', 'lol', 'ooo', 'lrl'], ['rlr', 'lol', 'lol', 'lll']]}
+STAR = [['.....', '.....', '..w..', '.....', '.....'], ['.....', '..o..', '.owo.', '..o..', '.....'], ['..o..', '..w..', 'owwwo', '..w..', '..o..']]
+
+
 def main():
     here = os.path.dirname(os.path.abspath(__file__)); root = os.path.dirname(os.path.dirname(here))
-    out = {'pal': PAL, 'takes': {'A': take_A(), 'B': take_B(), 'C': take_C()}}
+    out = {'pal': PAL, **take_A(), 'lamp': LAMP, 'star': STAR,
+           'glints': [[x + 1, 2] for x, _, _ in WARES] + [[7, -8], [18, -6]]}
     open(os.path.join(root, 'js/data/gemstall2.js'), 'w').write(
-        "// STALL1 gem cutter's stall (Art 1, Dec 20): takes as pictures, made by tools/gemstall2/draw.py (do not hand-edit).\n"
+        "// STALL1 gem cutter's stall (Art 1, Dec 20; take A with C's crystals), made by tools/gemstall2/draw.py (do not hand-edit).\n"
+        '// rows = the stall; lamp = its flame, 4-high pictures; star = the sparkle; glints = where a stone can sparkle.\n'
         'const GEMSTALL2=' + json.dumps(out, separators=(',', ':')) + ';\n')
-    from PIL import Image
-    sheet = Image.new('RGB', (150, 60), (48, 42, 38))
-    for n, t in enumerate(out['takes'].values()):
-        for y, row in enumerate(t['rows']):
-            for x, ch in enumerate(row):
-                if ch != '.': sheet.putpixel((8 + n * 48 + t['ox'] + 2 + x, 38 + t['oy'] + y), tuple(int(PAL[ch][i:i + 2], 16) for i in (1, 3, 5)))
-    os.makedirs('/tmp/gs', exist_ok=True); sheet.resize((1200, 480), 0).save('/tmp/gs/sheet.png')
 
 
 if __name__ == '__main__': main()
