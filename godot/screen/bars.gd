@@ -1,6 +1,9 @@
 extends Node2D
 ## Small health bars over anyone hurt (monsters below full, you when hurt), drawn over the darkness. Reads state only.
 
+## Off (owner, Dec 20 17:27): the game has no bars over heads. An on/off setting is on the backlog (HPBAR1).
+const SHOW := false
+
 var state: GameState
 var actors: Node
 
@@ -10,7 +13,7 @@ func _process(_d: float) -> void:
 
 
 func _draw() -> void:
-	if state == null:
+	if state == null or not SHOW:
 		return
 	for m in state.mobs:
 		if not m.dead and m.hp < m.maxhp:
