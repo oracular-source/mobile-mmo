@@ -27186,7 +27186,9 @@
   "tag": "draft",
   "file": "v0.906-cryptfloor-today.png",
   "title": "DRAFT: Crypt floor, today",
-  "note": "For comparison: one flat colour with a ruled grid."
+  "note": "For comparison: one flat colour with a ruled grid.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.906",
@@ -27195,7 +27197,9 @@
   "tag": "draft",
   "file": "v0.906-cryptfloor-a.png",
   "title": "DRAFT: Crypt floor A, worn slabs",
-  "note": "Big uneven slabs, cracks and chips, paler where people walk, dust along the walls. The wall behind has real blocks now too (same in B and C)."
+  "note": "Big uneven slabs, cracks and chips, paler where people walk, dust along the walls. The wall behind has real blocks now too (same in B and C).",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.906",
@@ -27204,7 +27208,9 @@
   "tag": "draft",
   "file": "v0.906-cryptfloor-b.png",
   "title": "DRAFT: Crypt floor B, grave slabs",
-  "note": "A, plus old graves set flat into the floor, their crosses and names worn almost smooth."
+  "note": "A, plus old graves set flat into the floor, their crosses and names worn almost smooth.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.906",
@@ -27212,8 +27218,10 @@
   "lane": "art2",
   "tag": "draft",
   "file": "v0.906-cryptfloor-c.png",
-  "title": "DRAFT: Crypt floor C, broken",
-  "note": "A, but in places the floor has given way to bare earth."
+  "title": "LIVE: Crypt floor C, broken",
+  "note": "A, but in places the floor has given way to bare earth. Owner, Dec 20 19:37: \"I like the broken. I think broken looks the best.\"",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.906",
@@ -27222,7 +27230,9 @@
   "tag": "draft",
   "file": "v0.906-cryptexit-today.png",
   "title": "DRAFT: Crypt exit, today",
-  "note": "For comparison."
+  "note": "For comparison.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.906",
@@ -27231,7 +27241,9 @@
   "tag": "draft",
   "file": "v0.906-cryptexit-a.png",
   "title": "DRAFT: Crypt exit A, stone doorway",
-  "note": "A low mossy bank, a cracked lintel, a rusty gate hanging open."
+  "note": "A low mossy bank, a cracked lintel, a rusty gate hanging open.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.906",
@@ -27240,7 +27252,9 @@
   "tag": "draft",
   "file": "v0.906-cryptexit-b.png",
   "title": "DRAFT: Crypt exit B, stairs in the ground",
-  "note": "No hill: a broken stone edge round stairs going down, the lid that covered it thrown aside."
+  "note": "No hill: a broken stone edge round stairs going down, the lid that covered it thrown aside.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.906",
@@ -27249,7 +27263,9 @@
   "tag": "draft",
   "file": "v0.906-cryptexit-c.png",
   "title": "DRAFT: Crypt exit C, broken vault",
-  "note": "The ground fell in on an old arch; a grave marker leans over it."
+  "note": "The ground fell in on an old arch; a grave marker leans over it.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.906",
@@ -27272,6 +27288,85 @@
    "1. Which crypt floor: A, B or C? My pick: B, with a little of C's bare earth in the far corners.",
    "2. Which crypt exit: A, B or C? My pick: B, it reads fastest as stairs down into a crypt.",
    "3. Use the floor you pick through the whole crypt, with the Skeleton King's rooms getting a finer, better kept version? My pick: yes."
+  ],
+  "passed": true,
+  "answered": true
+ },
+ {
+  "version": "v0.908",
+  "date": "2026-12-20",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.908-cryptexit-d.png",
+  "title": "DRAFT: Crypt exit, A with torn earth",
+  "note": "The doorway, gate and small mound you liked. The top is torn open: bare soil, more roots, a few loose stones, edges that fade into the needles. The wooden grid in front is worn dirt now."
+ },
+ {
+  "version": "v0.908",
+  "date": "2026-12-20",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.908-kings-today.png",
+  "title": "DRAFT: Skeleton King's rooms, today",
+  "note": "For comparison."
+ },
+ {
+  "version": "v0.908",
+  "date": "2026-12-20",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.908-kings-new.png",
+  "title": "DRAFT: Skeleton King's rooms, new",
+  "note": "Long squared stones, evenly laid, with a dark border along the walls and round the pillars. Better kept than the rest, because he still holds court here."
+ },
+ {
+  "version": "v0.908",
+  "date": "2026-12-20",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.908-cryptlights-today.gif",
+  "title": "DRAFT: Crypt lights and coffins, today",
+  "note": "For comparison, on the new floor.",
+  "wide": true
+ },
+ {
+  "version": "v0.908",
+  "date": "2026-12-20",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.908-cryptlights-new.gif",
+  "title": "DRAFT: Crypt lights and coffins, new",
+  "note": "The two fire bowls, the wall torches, the plain wooden coffin and the plain stone one are redrawn. The other coffins are still the old ones.",
+  "wide": true
+ },
+ {
+  "version": "v0.908",
+  "date": "2026-12-20",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.908-coffins-close.png",
+  "title": "DRAFT: Coffins close up, today left, new right",
+  "note": "Wooden coffin and stone coffin, four times bigger than the clip above."
+ },
+ {
+  "version": "v0.908",
+  "date": "2026-12-20",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "",
+  "title": "DRAFT: Crypt round 2, questions",
+  "for": [
+   "v0.908-cryptexit-d.png",
+   "v0.908-kings-today.png",
+   "v0.908-kings-new.png",
+   "v0.908-cryptlights-today.gif",
+   "v0.908-cryptlights-new.gif",
+   "v0.908-coffins-close.png"
+  ],
+  "ask": [
+   "1. Crypt exit: is this the mix you meant, and can it go in? My pick: yes.",
+   "2. Skeleton King's rooms: use this finer floor there? My pick: yes.",
+   "3. Lights and coffins: put these in, then redraw the other coffins and tombs the same way? My pick: yes, the lights are the biggest gain; the coffins could take one more pass if they don't read to you."
   ]
  }
 ]

@@ -15,6 +15,12 @@ y 96, so every opening is centred on x 80 (today's mouth sits 8 px left of its o
   C  "broken open vault": the ground fell into a small vault: torn sod, soil, a broken arch of vault stone over the dark,
      rubble down the right, a few steps left, a leaning grave marker on the lip.
 
+  D  (round 2, owner: "a mixture of A and C ... the gate ... the mound of dirt ... a little bit more unearthed at the top"): take A
+     with the top of its bank torn open: a ragged sod lip, bare soil over and beside the lintel, roots hanging out of it, a few
+     stones working loose; the bank's edge crumbles into the needles. The gate's bars are 2 px (lit left, dark right).
+  python3 tools/cryptdoor/draw.py --export -> js/data/cryptdoor.js (take D). The game draws it with ?cryptdoor=D.
+  python3 tools/cryptdoor/draw.py --film d -> film_d.png through that switch, nothing swapped in the page.
+
 How it's drawn (recipe): crypt stone is a few BIG dressed blocks placed by hand (8-20 px, no two alike, never a grid): lit
 top row and left column, dark right and bottom, corners knocked off, a shade up or down per block, damp and moss at the foot.
 Steps: a lit nosing on each tread's near edge, treads get shorter and a shade darker with each one down, broken by chips and
@@ -34,7 +40,7 @@ C = {k: hx(v) for k, v in dict(
     e0='#120f14', e1='#1d181b', e2='#2b2322', e3='#3d3028', e4='#514031', e5='#66523c',                 # soil
     n0='#1c1b16', n1='#28261c', n2='#37362a', n3='#454030', n4='#5a4c33',                               # needles
     m0='#1b2619', m1='#28371f', m2='#374c2b', m3='#4b643a', m4='#627c49',                               # moss
-    r1='#33271f', r2='#53402f', r3='#735c43', i0='#131217', i1='#25232b', i2='#3f3b42', i3='#6b5348', i4='#8a6a52',
+    r1='#33271f', r2='#53402f', r3='#735c43', i0='#131217', i1='#25232b', i2='#3f3b42', i3='#6b5348', i4='#8a6a52', i5='#a58262',
     bk='#040306', b1='#0a090e', b2='#111018').items()}
 S = ['s0', 's1', 's2', 's3', 's4', 's5', 's6']; E = ['e0', 'e1', 'e2', 'e3', 'e4', 'e5']
 
@@ -51,7 +57,7 @@ class Pic(dict):
             for i in range(w): s.p(x + i, y + j, c)
     def shade(s, x, y, a):   # a soft shadow: darkens what is drawn, or lies see-through on the game's ground
         q = (int(x), int(y)); o = s.get(q); sh = (8, 7, 14)
-        if o is None: s[q] = sh + (int(a * 255),)
+        if o is None: s[q] = sh + (round(a * 20) * 255 // 20,)
         elif o[3] < 255: s[q] = sh + (max(o[3], int(a * 255)),)
         else: s[q] = tuple(int(o[i] * (1 - a) + sh[i] * a) for i in range(3)) + (255,)
     def image(s):
@@ -134,7 +140,7 @@ def stairs(P, x0, x1, ys, narrow=0.0, base=4, seed=0):
                 P.p(x, y, S[max(0, min(6, int(round(f))))] if f > -0.4 else 'b2' if f > -1.2 else 'bk')
 
 # ---- A: the worn stone doorway
-def take_a():
+def take_a(d=False):   # d = take D: the torn-open top, crumbling edges, the stronger gate
     P = Pic(); s = 40
     top = lambda x: 26 + (30 * ((74 - x) / 66) ** 2 if x < 74 else 34 * ((x - 74) / 72) ** 2.4) + (ah(x // 5, 0, s) - .5) * 3
     bot = lambda x: 94 - (22 * max(0, (34 - x) / 26) ** 2 if x < 34 else 18 * max(0, (x - 116) / 28) ** 2) + (ah(x // 4, 9, s) - .5) * 2
@@ -149,11 +155,34 @@ def take_a():
         for y in (round(top(x)), round(bot(x))):
             if ah(x, y, s + 4) < .4: P.pop((x, y), None)
     litter(P, 26, 128, 34, 88, 40, s + 5)
+    if d:
+        for x in range(4, 149):                                        # the edge breaks up: gaps inside it, crumbs outside it
+            for e, way in ((top(x), 1), (bot(x), -1)):
+                if not 8 <= x <= 144 and ah(x, 3, s) < .5: continue
+                for k in range(-5, 6):
+                    y = round(e + k * way); r = ah(x // 2, y, s + 7)
+                    if k >= 0 and r < .55 - k * .1: P.pop((x, y), None)
+                    elif k < 0 and r < .3 + k * .05: P.p(x, y, 'n3' if ah(x, y, s) < .3 else 'n1' if way > 0 else 'e2')
+        # the torn top: bare soil from a ragged sod lip down to the stone, biggest right of the middle, through the skyline there
+        tear = lambda x: 27 - 4 * (78 < x < 99) + (.55 * (66 - x) if x < 66 else 0) + max(0, x - 100) * 1.05 + (ah(x // 4, 5, s) - .5) * 7 + (ah(x // 2, 6, s) - .5) * 3
+        for x in range(36, 128):
+            t0 = max(tear(x), top(x) - 1)
+            for y in range(round(t0), 80):
+                if not hill(x, max(y, round(top(x)) + 1)): continue
+                k = y - t0; v = 4.7 - k * .1 - max(0, x - 92) * .02 + (ah(x // 3, y // 2, s + 8) - .5) * 1.7
+                if k < 1.5: v = .4                                     # dark right under the sod
+                P.p(x, y, E[max(0, min(5, round(v)))])
+            n = round(ah(x // 3, 8, s) * 5)                            # sod hanging over it in torn tongues, lit where it folds
+            for j in range(-2, n):
+                if hill(x, round(t0) + 2): P.p(x, round(t0) + j, 'm3' if j == -2 and x < 90 and ah(x, 9, s) < .6 else 'm2' if j < 1 else 'm1' if j < n - 1 else 'n1')
+        for x, y, w, h, b in ((101, 34, 7, 5, 2), (50, 47, 6, 5, 2), (112, 47, 8, 6, 2)): chunk(P, x, y, w, h, b, s + x)   # stones working loose
+        for k in range(26):                                            # clods and grit
+            x = 46 + int(ah(k, 1, s + 9) * 74); y = round(max(tear(x), top(x)) + 4 + ah(k, 2, s + 9) * 14); P.p(x, y, 'e5'); P.p(x + 1, y + 1, 'e1')
     # soil cut round the front, darkest right against the stone
     for x in range(36, 126):
         t = 47 + abs(x - 80) * .62 + (ah(x // 3, 3, s) - .5) * 4
         for y in range(int(t), 95):
-            if hill(x, y): P.p(x, y, E[1 if y < t + 2 else 2 if ah(x // 3, y // 2, s + 6) < .7 else 3])
+            if hill(x, y) and not (d and y < 66): P.p(x, y, E[1 if y < t + 2 else 2 if ah(x // 3, y // 2, s + 6) < .7 else 3])
     # wing walls: low, broken, stepping down away from the door
     for a in ((31, 80, 9, 15, 3, 3), (23, 87, 9, 8, 3, 4),
               (105, 72, 11, 10, 2, 5), (104, 82, 14, 13, 2, 6), (118, 85, 9, 10, 1, 7)): block(P, *a[:4], b=a[4], seed=a[5] + s, top=3)
@@ -179,16 +208,29 @@ def take_a():
     for y in range(61, 95):                                            # a dark hollow behind it so the bars stand out
         for x in range(39, 57):
             if x > 39 + ah(y // 3, 1, s) * 4 + max(0, 68 - y) * .9 and y > 62 + ah(x // 3, 2, s) * 3: P.p(x, y, 'e1' if ah(x // 2, y // 2, s + 41) < .6 else 'e2' if ah(x, y // 2, s + 42) < .5 else 'e0')
-    gx, gy = 40, 62
-    for j in range(33):
-        L = gx + round(j * .12)
-        for i in range(15):
-            y = gy + j + round(i * .2); bar = i in (0, 1, 5, 9, 13, 14); rail = j in (4, 5, 17, 28, 29)
-            if (not bar and not rail) or (i == 9 and 19 <= j <= 26) or (rail and j == 17 and i > 9 and not bar): continue
-            c = 'i4' if ah(i, j // 3, s + 40) < .3 else 'i3'
-            if i in (1, 14) or j in (5, 29) and not bar: c = 'i2'
-            P.p(L + i, y, c)
-    for i in (0, 5, 9, 13): P.p(gx + i - 1, gy + 1 + round(i * .2), 'i3'); P.p(gx + i + 1, gy + 1 + round(i * .2), 'i3'); P.p(gx + i, gy - 1 + round(i * .2), 'i4')
+    if d:
+        root(P, 69, 30, [(-3, 5), (2, 6), (-1, 6)]); root(P, 105, 41, [(2, 7), (-3, 8), (1, 9)]); root(P, 52, 40, [(-3, 6), (2, 6), (-2, 5)])
+        root(P, 84, 29, [(9, 3), (6, 6), (5, 2)]); root(P, 113, 53, [(4, 6), (-1, 8)]); root(P, 97, 33, [(-2, 6), (2, 8)])
+        gx, gy = 37, 60
+        for j in range(36):
+            L = gx + round(j * .1)
+            for i in range(18):
+                y = gy + j + round(i * .2); bar = i % 5 in (0, 1) and i < 17; rail = j in (5, 6, 18, 19, 31, 32) and i < 17
+                if (i in (10, 11) and 20 <= j <= 29) or not (bar or rail): continue        # one bar rusted through
+                c = ('i5' if ah(i, j // 3, s + 40) < .35 else 'i4') if (bar and i % 5 == 0) or j in (5, 18, 31) else 'i2'
+                P.p(L + i, y, c)
+        for i in (0, 5, 10, 15): y = gy + round(i * .2); P.p(gx + i, y - 1, 'i5'); P.p(gx + i, y - 2, 'i4'); P.p(gx + i - 1, y, 'i4'); P.p(gx + i + 2, y, 'i2')
+    else:
+        gx, gy = 40, 62
+        for j in range(33):
+            L = gx + round(j * .12)
+            for i in range(15):
+                y = gy + j + round(i * .2); bar = i in (0, 1, 5, 9, 13, 14); rail = j in (4, 5, 17, 28, 29)
+                if (not bar and not rail) or (i == 9 and 19 <= j <= 26) or (rail and j == 17 and i > 9 and not bar): continue
+                c = 'i4' if ah(i, j // 3, s + 40) < .3 else 'i3'
+                if i in (1, 14) or j in (5, 29) and not bar: c = 'i2'
+                P.p(L + i, y, c)
+        for i in (0, 5, 9, 13): P.p(gx + i - 1, gy + 1 + round(i * .2), 'i3'); P.p(gx + i + 1, gy + 1 + round(i * .2), 'i3'); P.p(gx + i, gy - 1 + round(i * .2), 'i4')
     P.p(61, 90, 'i4'); P.p(62, 90, 'i3'); P.p(63, 90, 'i1'); P.r(58, 66, 3, 1, 'i3'); P.p(58, 67, 'i0')   # the last hinge, the torn one
     # fallen stones and forest at its foot (clear of the way in)
     chunk(P, 108, 91, 12, 8, 3, s + 50); chunk(P, 122, 95, 6, 5, 2, s + 51); chunk(P, 30, 95, 7, 5, 3, s + 52); P.p(100, 97, 's3'); P.p(101, 97, 's2')
@@ -335,7 +377,7 @@ def take_c():
     litter(P, 66, 92, 80, 97, 8, s + 72); litter(P, 34, 132, 26, 104, 26, s + 73)
     return P
 
-TAKES = {'a': take_a, 'b': take_b, 'c': take_c}
+TAKES = {'a': take_a, 'b': take_b, 'c': take_c, 'd': lambda: take_a(True)}
 
 # ---- filming the real game (in the page only)
 BOX = (60, 128, 200, 180); HERO = (160, 285)
@@ -346,7 +388,7 @@ async def film(names):
         for name in names:
             pg = await b.new_page(viewport={'width': 1000, 'height': 1300}, device_scale_factor=1)
             errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
-            if name != 'today':
+            if name not in ('today', 'd'):
                 # swap the drawing, and drop the mouth's cold light
                 hook = ("\n;(function(){const M=%s;const _d=drawObj;drawObj=function(g,R,o){if(o.kind==='hill_face'){"
                         "for(const q of M)R(o.x*T+q[0],o.y*T+q[1],1,1,q[2]);return}return _d(g,R,o)}})();\n") % json.dumps(TAKES[name]().rows())
@@ -359,7 +401,7 @@ async def film(names):
                 async def r1(r, *_, body=js): await r.fulfill(status=200, content_type='application/javascript', body=body)
                 async def r2(r, *_, body=mp): await r.fulfill(status=200, content_type='application/javascript', body=body)
                 await pg.route('**/js/area.js*', r1); await pg.route('**/js/data/maps/wolfwood.js*', r2)
-            await pg.goto('file://' + ROOT + '/index.html?debug&film&area=wolfwood'); await pg.wait_for_timeout(1500)
+            await pg.goto('file://' + ROOT + '/index.html?debug&film&area=wolfwood' + ('&cryptdoor=D' if name == 'd' else '')); await pg.wait_for_timeout(1500)
             try: await pg.click('text=Play', timeout=1500)
             except Exception: pass
             await pg.wait_for_timeout(1200)
@@ -380,8 +422,14 @@ async def film(names):
         await b.close()
 
 if __name__ == '__main__':
-    os.makedirs(OUT, exist_ok=True); args = [a for a in sys.argv[1:] if a != '--film']
+    os.makedirs(OUT, exist_ok=True); args = [a for a in sys.argv[1:] if a[0] != '-']
     for n, f in TAKES.items():
         im = f().image(); im.save(OUT + '/%s.png' % n); bg = Image.new('RGBA', im.size, C['n2'] + (255,)); bg.alpha_composite(im)
         bg.convert('RGB').resize((PW * 5, PH * 5), Image.NEAREST).save(OUT + '/%s_x5.png' % n)
+    if '--export' in sys.argv:
+        sys.path.insert(0, os.path.join(ROOT, 'tools')); import picdata
+        pic = picdata.encode(TAKES['d']()); out = os.path.join(ROOT, 'js/data/cryptdoor.js')
+        open(out, 'w', encoding='utf-8').write(picdata.js('CRYPTDOOR', {'D': pic},
+            "The crypt's back way out in Wolfwood (CRYPTDOOR1, take D): a picture, written by tools/cryptdoor/draw.py --export. Do not edit by hand."))
+        print('wrote', out, len(pic['pal']), 'colours')
     if '--film' in sys.argv: asyncio.run(film(args or ['today', 'a', 'b', 'c']))

@@ -119,6 +119,7 @@ function* buildAreaGen(id){
           sp.group=mate?(mate.group=mate.group||'cp'+A.spawns.indexOf(mate)):null}}
     else if(k==='exit')A.exits.push({name:p[1],tx:+p[2],ty:+p[3],to:(p.find(s=>s.indexOf('to=')===0)||'to=?').slice(3),at:(p.find(s=>s.indexOf('at=')===0)||'at=').slice(3),land:(p.find(s=>s.indexOf('land=')===0)||'').slice(5).split(',').filter(Boolean).map(Number),rim:p.indexOf('rim')>3}); // land=x,y (tiles, v0.172): exactly where you step out on the other side when you leave by this exit (a gate's far side) // at = the exit you arrive by on the other side
     else if(k==='npc'&&TOWNSFOLK[p[1]])(A.folk=A.folk||[]).push({folk:p[1],name:TOWNSFOLK[p[1]].name,x:+p[2]*T,y:+p[3]*T,ph:(A.folk||[]).length*0.37}); // townsfolk (v0.158, Town 1): stand at their station, tap for their service
+    else if(k==='critter'&&CRYPTDOOR_ON&&id==='wolfwood'&&p[1]==='moth'&&p[2]==='9.5'&&p[3]==='15.6'){}
     else if(k==='critter')(A.critDefs=A.critDefs||[]).push({kind:p[1],x:+p[2]*T,y:+p[3]*T,n:+p[4]||1,high:p.indexOf('high')>0,tied:p.indexOf('tied')>0,rock:p.indexOf('rock')>0}); // small living things (v0.49, world.js)
     // A barred gate (v0.62, the chapel's east gate): closed until you lift the bar from the inside (the side named, W = west).
     // Once opened it stays open for every character (saved under ashfen-gates).
@@ -168,9 +169,9 @@ function* buildAreaGen(id){
   // Holes in the tunnel walls: where Old Gnawbone's rats burrow out (the open floor just below each hole).
   for(let y=0;y<h-1;y++)for(let x=0;x<w;x++)if(rows[y][x]==='h'&&A.map[y+1][x]===0)A.holes.push({x:x*T+8,y:(y+1)*T+10,tx:x,ty:y});
   // Lights: torches and lanterns are warm, the crypt mouth is cold.
-  A.objs.forEach(o=>{const cx=o.x*T+(o.ox||0)+o.w*T/2,nf=A.flames.length;
+  A.objs.forEach(o=>{const cx=o.x*T+(o.ox||0)+o.w*T/2,nf=A.flames.length;if(CRYPTPROPS_ON)o.cp=cpKind(A,o);
     // Wall torch (v0.96): hangs on the face of a north wall; its light starts on the floor just in front (never inside the wall).
-    if(o.kind==='sconce'){A.lights.push({x:cx,y:(o.y+1)*T+3,r:50,w:32});A.flames.push({x:cx,y:o.y*T+3,big:0})}
+    if(o.kind==='sconce'){A.lights.push({x:cx,y:(o.y+1)*T+3,r:50,w:32});A.flames.push({x:cx,y:o.y*T+3,big:0,cp:o.cp})}
     if(o.kind==='torch'){A.lights.push({x:cx,y:o.y*T-6,r:58,w:34});A.flames.push({x:cx,y:o.y*T-4,big:0})}
     if(o.kind==='town_gate'){const m=o.x*T+o.w*T/2,B=(o.y+o.h)*T;[m-22,m+23].forEach(x=>{A.lights.push({x:x,y:B-26,r:48,w:30});A.flames.push({x:x-6,y:B-22,big:0,lamp:1})});A.lights.push({x:m,y:B-6,r:34,w:22})} // v0.168: plus the town's glow through the open arch
     if(o.kind==='ground_lantern'){A.lights.push({x:o.x*T+8,y:o.y*T+9,r:30,w:24});A.flames.push({x:o.x*T+7,y:o.y*T+10,big:0,tiny:1,by:o.y*T+13})} // the gravedigger's lantern, left burning (v0.111)
@@ -179,7 +180,7 @@ function* buildAreaGen(id){
     // and foxfire's cold glow round the blight. Both drawn live too (world.js drawGlows).
     if(o.kind==='sunbeam'){A.lights.push({x:cx,y:o.y*T+8,r:46,w:20});(A.beams=A.beams||[]).push({x:cx,y:o.y*T+12,ph:ah(o.x,o.y,63)*6.3})}
     // v0.118: a faint cold breath of crypt air out of the tunnel mouth in the hillside, so the way down shows in the dark.
-    if(o.kind==='hill_face'){A.lights.push({x:o.x*T+72,y:o.y*T+o.h*T-10,r:30,w:0,c:26})}
+    if(o.kind==='hill_face'&&!CRYPTDOOR_ON){A.lights.push({x:o.x*T+72,y:o.y*T+o.h*T-10,r:30,w:0,c:26})}
     if(o.kind==='foxfire'){A.lights.push({x:cx,y:o.y*T+10,r:22,w:0,c:26});(A.fox=A.fox||[]).push({x:o.x*T,y:o.y*T,ph:ah(o.x,o.y,64)*6.3,by:o.y*T+14})}
     // Town 1 (v0.143, owner Nov 27: a small hub round one square): the forge's open hearth, lit windows, the gem cutter's lamp, the wizard's orb.
     if(o.kind==='forge'){A.lights.push({x:o.x*T+14,y:o.y*T+24,r:48,w:40});A.flames.push({x:o.x*T+14,y:o.y*T+26,big:0})} // SM1: flame down on the coals inside the firebox
@@ -192,7 +193,7 @@ function* buildAreaGen(id){
     if(o.kind==='flowers'){A.lights.push({x:o.x*T+12,y:o.y*T+2,r:20,w:18});A.flames.push({x:o.x*T+12,y:o.y*T+2,big:0,tiny:1,by:o.y*T+6})} // a mourner's candle (v0.49)
     if(o.kind==='candlestand'){A.lights.push({x:cx,y:o.y*T,r:26,w:20,cand:o});A.flames.push({x:cx-1,y:o.y*T-6,big:0,tiny:1,by:o.y*T+17,cand:o})} // Malrec's (js/malrec_fight.js): cand = whose flame, hidden while he has it
     if(o.kind==='candle'){A.lights.push({x:cx,y:o.y*T+8,r:26,w:20});candle2Take(o.look).wicks.forEach(([x,y],i)=>A.flames.push({x:o.x*T+x,y:o.y*T+y,big:0,tiny:1,c2:1+i,by:o.y*T+14}))}
-    if(o.kind==='brazier'){A.lights.push({x:cx,y:o.y*T-2,r:56,w:30});A.flames.push({x:cx,y:o.y*T+3,big:1})}
+    if(o.kind==='brazier'){A.lights.push({x:cx,y:o.y*T-2,r:56,w:30});A.flames.push({x:cx,y:o.y*T+3,big:1,cp:o.cp})}
     if(o.kind==='crypt_mouth'){A.lights.push({x:cx,y:(o.y+o.h)*T-10,r:46,w:0})}
     if(o.kind==='campfire'){A.lights.push({x:cx,y:o.y*T+6,r:72,w:38});A.flames.push({x:cx,y:o.y*T+11,big:1,camp:1,look:o.look})}
     // Ruined Chapel (v0.62): the steeple's gold window, censer embers, the shrine's candle, the ash circle's coals, the smouldering books.
@@ -586,7 +587,7 @@ function* paintGroundGen(A,g,groundOf){ // pauses after each row of tiles (see B
   needles2Px(A,types,at,d32,W,H); // GRD2 Wolfwood needles draft, ?needles2 only
   g2Road(A,types,at,d32,W,H); // ROAD1 draft, ?ground2&road2 only
   g2Cob(A,types,at,d32,W,H); // COB1 draft, ?cob2 only (Town 1)
-  crypt3Px(A,types,at,d32,W,H); // CRYPT3 draft, ?crypt3=A|B|C only
+  crypt3Px(A,types,at,d32,W,H); // CRYPT3: the crypt's broken slabs
   gyMood(A,d32,W,H); // GRD3 (live): the graveyard's darker ground with a lead-in from the crossroads
   putPx(g,img);
   if(!readsPixels())A.groundPx=img.data; // the minimap's colours when this browser can't read the canvas back (Firefox privacy)
@@ -608,7 +609,7 @@ function areaGroundOf(A){
     if(A.tint==='wood')return n==='dead_tree'?'blight':'needles'; // firs and boulders on needles, dead trees in the blight
     if(A.tint==='chapel')return n==='fir'||n==='boulder'||n==='tree'?'needles':n==='stone_wall'||n==='pillar'?'gravel':'ash'; // inside the wall it's trampled ash
     return 'dead_grass'};
-  const groundOf=(x,y)=>{x=Math.max(0,Math.min(A.w-1,x));y=Math.max(0,Math.min(A.h-1,y));const t=AREA_TILES[tile(x,y)];return t.name==='bridge'?'water':t.walk||t.name==='water'?t.name:under(x,y)};
+  const groundOf=(x,y)=>{x=Math.max(0,Math.min(A.w-1,x));y=Math.max(0,Math.min(A.h-1,y));const t=AREA_TILES[tile(x,y)];return t.name==='bridge'?'water':t.name==='dirt_slope'&&CRYPTDOOR_ON&&A.id==='wolfwood'?'road':t.walk||t.name==='water'?t.name:under(x,y)};
   return groundOf}
 // HB2 (owner, Dec 14): while an HB2 area paints, every solid rect a scenery tile or prop draws is noted against it (HB_CUR),
 // so its hitbox can be read off its own drawing afterwards (hb2Refine). See-through colours (shadows) are skipped.
@@ -672,6 +673,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
       // gravel paths with pebbles, broken flagstone slabs before the door (seams, cracks, the odd missing corner), herb rows.
       else if(gname==='ash'){if(i<2)R(x,y,1,1,AP.ashHi);else if(i===2)R(x,y,2,1,AP.ashDk);else if(i===3&&r1<0.25){R(x,y,3,1,'#1a1a1b');R(x+1,y-1,1,1,'#1a1a1b')}else if(i===4&&r1<0.07)R(x,y,1,1,'#a8502a')}
       else if(gname==='gravel'){if(i<3){R(x,y,2,1,AP.gravHi);R(x,y+1,2,1,AP.gravDk)}else if(i===3)R(x,y,1,1,AP.gravDk)}
+      else if(gname==='flagstone'&&CRYPT3K&&crypt3On(A)){}
       else if(gname==='flagstone'&&i===0&&!cobOn(A)){const sx=(ty%2)?8:0;R(bx,by,16,1,AP.flagLine);R(bx+sx,by,1,16,AP.flagLine);R(bx+1,by+1,6,1,AP.flagHi);
         if(r1<0.35){R(bx+4,by+5,1,1,AP.flagLine);R(bx+5,by+6,2,1,AP.flagLine);R(bx+7,by+7,1,2,AP.flagLine)} // a crack
         if(r2<0.18){R(bx+11,by+10,5,6,AP.ashG[1]);R(bx+11,by+10,5,1,AP.flagLine);R(bx+11,by+10,1,6,AP.flagLine);R(bx+13,by+13,1,1,AP.ashHi)}} // a corner gone, ash showing
@@ -855,6 +857,9 @@ const CF2_TAKE=typeof location!=='undefined'&&(location.search.match(/[?&]fire=(
 function cf2Take(look){const T2=CAMPFIRE2.takes;return T2[CF2_TAKE||look]||T2.A}
 // OLD1 add-on (Art 1, Dec 20, owner: "use where applicable"): fallen logs and floor candles as pictures (js/data/logcandle2.js,
 // tools/logcandle2/draw.py); each picks look=A|B|C on its map line (A if none); ?log=X or ?candle=X shows one everywhere.
+// CRYPTDOOR1 draft (Art 2, Dec 20): ?cryptdoor=D shows the crypt's new way out in Wolfwood: the picture, no light or moths in
+// the mouth (the owner read the moths as eyes), and worn path under it instead of the root ladder. Off without the switch.
+const CRYPTDOOR_ON=typeof location!=='undefined'&&/[?&]cryptdoor=D\b/.test(location.search)&&typeof CRYPTDOOR!=='undefined';
 const lcTake=k=>typeof location!=='undefined'&&(location.search.match(new RegExp('[?&]'+k+'=([ABC])'))||[])[1];
 const LOG2_TAKE=lcTake('log'),CANDLE2_TAKE=lcTake('candle');
 // OLD1, the last old props (Art 1, Dec 20, owner: "everything else looks really good, we can ship"): boulders, round bushes, little stones, hand carts as pictures (js/data/oldprops.js,
@@ -867,6 +872,11 @@ const inTown=(area,tx,ty)=>area==='town1'&&tx>9&&tx<32&&ty>2&&ty<22; // inside t
 const BUSH_MIX={crossroads:[['W',0.4],['E',0.18],['D',0.16],['C',0.14],['A',0.12]],town1:[['W',0.45],['D',0.25],['B',0.18],['A',0.12]],
   chapel:[['W',0.45],['G',0.35],['C',0.2]],wolfwood:[['W',0.7],['C',0.3]]};
 function opPic(R,k,X,Y,look){const r=ah(X/T,Y/T,151),t=look||(OP_TAKE[k]==='M'?(r<0.4?'A':r<0.75?'B':'C'):OP_TAKE[k]);if(!t||typeof OLDPROPS==='undefined')return false;const P=OLDPROPS.pal,O=OLDPROPS[k][t];O.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+O.ox+x,Y+O.oy+y,1,1,P[r[x]])});return true}
+// Crypt props love pass (Art 2 DRAFT, Dec 20): new wood and stone coffins, braziers and wall torches as pictures (js/data/cryptprops.js,
+// tools/cryptprops/draw.py). Only in the crypt and only with ?cryptprops=1; the other coffin versions stay as they were.
+const CRYPTPROPS_ON=typeof CRYPTPROPS!=='undefined'&&typeof location!=='undefined'&&/[?&]cryptprops=1\b/.test(location.search);
+const cpKind=(A,o)=>!CRYPTPROPS_ON||!A||A.id!=='crypt'?'':o.kind==='brazier'||o.kind==='sconce'?o.kind:o.kind==='coffin'&&(o.opt==='wood'||!o.opt||o.opt==='stone')?'coffin_'+(o.opt||'stone'):'';
+function cpPic(R,X,Y,k){const P=CRYPTPROPS.pal,t=CRYPTPROPS.props[k];t.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+t.ox+x,Y+t.oy+y,1,1,P[r[x]])})}
 function log2Take(look){const L=LOGCANDLE2.logs;return L[LOG2_TAKE||look]||L.A}
 function candle2Take(look){const L=LOGCANDLE2.candles;return L[CANDLE2_TAKE||look]||L.A}
 function lcPic(R,X,Y,t){const P=LOGCANDLE2.pal;t.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+t.ox+x,Y+t.oy+y,1,1,P[r[x]])})}
@@ -2324,6 +2334,7 @@ function drawObj(g,R,o){
   const shadow=(x,y,w,h)=>{g.fillStyle='rgba(0,0,0,0.35)';g.fillRect(x,y,w,h)};
   const bricks=(x,y,w,h,base,hi)=>{R(x,y,w,h,base);for(let yy=0;yy<h;yy+=4){R(x,y+yy,w,1,AP.mortar);const off=(yy/4)%2?4:0;for(let xx=off;xx<w;xx+=8)R(x+xx,y+yy,1,4,AP.mortar);if(hi)for(let xx=off+1;xx<w;xx+=8)R(x+xx,y+yy+1,3,1,hi)}};
   if(k==='frog_rock'){drawFrogRock(R,X,Y);return}
+  if(o.cp){cpPic(R,X,Y,o.cp);return} // ?cryptprops=1 draft
   if(drawTownProp(g,R,o,X,Y,W,H,shadow))return;
   if(drawChapelProp(g,R,o,X,Y,W,H,shadow))return;
   if(drawDungeonProp(g,R,o,X,Y,W,H,shadow))return;
@@ -2605,6 +2616,7 @@ function drawObj(g,R,o){
     R(X+8,Y,4,H,AP.out);R(X+9,Y+1,2,H-1,AP.woodDk);R(X+W-12,Y,4,H,AP.out);R(X+W-11,Y+1,2,H-1,AP.woodDk);R(X+7,Y-2,W-14,4,AP.out);R(X+8,Y-1,W-16,2,AP.wood);R(X+8,Y-1,W-16,1,AP.woodHi);
     [[14,6],[22,9],[31,5]].forEach(([x,l])=>{for(let k=0;k<l;k++)R(X+x+(k>3?1:0),Y+2+k,1,1,k<l-1?AP.root:AP.rootHi)});
     R(X+4,top+6,4,2,AP.mossHi);R(X+W-10,top+4,5,2,AP.mossHi);return}
+  if(k==='hill_face'&&CRYPTDOOR_ON){drawPic(R,CRYPTDOOR.D,X,Y);return} // CRYPTDOOR1 draft: a picture (tools/cryptdoor/draw.py --export)
   if(k==='hill_face'){
     // v0.118 (love pass W1, owner picked D): the hillside the crypt tunnel comes up through, drawn as ONE shape, not a row of
     // round boulders. 3/4 view: you see the hill's turf from above, sloping down to the ground at its sides, and in the
@@ -3353,35 +3365,34 @@ function g2Cob(A,types,at,d32,W,H){
       const t=h3>=0.16&&h3<0.185?DARKT:h3>=0.185&&h3<0.21?LIGHTT:TONE[Math.floor(h2*TONE.length)],wear=big(x,y*1.4)>0.6&&thin<0.2;
       const c=wear&&t!==DARKT?WORN:t;d32[i]=ry===0?c[0]:c[1];
       if(ry===RH-2&&sx>=1)d32[i]=JOINT2===0?0:(wear?WORN[1]:t[1])}}}
-/* ---------- CRYPT3 the crypt's floor (Art 2, Dec 20; DRAFT, ?crypt3=A|B|C, off otherwise) ----------
-   Owner: "the ground doesn't look as good as the cobblestone does, and just the fine details." Today: one flat colour with a
-   ruled 16 px grid. Same calm recipe as the town's stone (g2Cob), in the crypt's blue-grey: big worn slabs in rows of uneven
-   height, no grid; a lit top edge, a dark joint; tones close together; about one slab in five cracked, split or chipped; a
-   path worn paler where the dead (and robbers) walk, door to door; dust and grit drifted against the walls, a shadow under
-   the north wall, a few damp patches. A = slabs only. B = A plus grave slabs laid in the floor, carved and worn nearly
-   smooth. C = broken: in places the floor has given way to bare earth. */
-const CRYPT3=(typeof location!=='undefined'&&(/[?&]crypt3=([ABC])/.exec(location.search)||[])[1])||'';
-const crypt3On=A=>!!CRYPT3&&A.id==='crypt';
+/* ---------- CRYPT3 the crypt's floor (Art 2, Dec 20; live, ?crypt3=0 = the old grid) ----------
+   Owner: "the ground doesn't look as good as the cobblestone does, and just the fine details"; his pick of three: "I like the
+   broken. I think broken looks the best" (grave slabs in the floor didn't read). Same calm recipe as the town's stone (g2Cob)
+   in the crypt's blue-grey: big worn slabs in rows of uneven height, no grid; a lit top edge, a dark joint; tones close
+   together; about one slab in six cracked or chipped, one in ten sunk a little; paler where the dead (and robbers) walk, door
+   to door; dust drifted against the walls, a shadow under the north wall, soft damp patches; and in places the floor has given
+   way to bare earth, never on the walked line. The King's rooms (flagstone) in a finer, better kept cut: DRAFT, ?crypt3k only. */
+const CRYPT3=!(typeof location!=='undefined'&&/[?&]crypt3=0\b/.test(location.search)),CRYPT3K=CRYPT3&&typeof location!=='undefined'&&/[?&]crypt3k\b/.test(location.search);
+const crypt3On=A=>CRYPT3&&A.id==='crypt';
 const CRYPT3_WALK=[[22,20,22,31],[10,27,33,27],[22,31,22,43],[6,38,37,38]].map(l=>l.map(v=>v*T)); // the aisles, tiles
-const CRYPT3_GRAVES=[[21.35,26.1,0],[14.7,25.2,1],[27.4,25.9,2],[12.2,26.7,3],[18.9,27.1,4]];        // grave slabs (tile, look)
 function crypt3Px(A,types,at,d32,W,H){
-  if(!crypt3On(A))return;const fi=types.indexOf('floor');if(fi<0)return;
+  if(!crypt3On(A))return;const fi=types.indexOf('floor');if(fi<0)return;const ki=CRYPT3K?types.indexOf('flagstone'):-1;
   const pack=h=>(255<<24)|(parseInt(h.slice(5,7),16)<<16)|(parseInt(h.slice(3,5),16)<<8)|parseInt(h.slice(1,3),16);
   const TONE=[['#3e3a48','#34313d'],['#3b3846','#322f3b'],['#413c49','#36323e'],['#3d3b4a','#33323f'],['#403a43','#353038']].map(t=>t.map(pack));
   const WORN=['#4b4753','#403c48'].map(pack),DARKT=['#33303c','#2a2832'].map(pack),JOINT=pack('#1f1d27'),JOINT2=pack('#25232d'),CRK=pack('#1d1b24');
-  const DUST=['#4a444b','#443e46','#3f3a42'].map(pack),GRIT=pack('#5e5759'),EARTH=['#2e2621','#332a24','#2a231f','#3b3129'].map(pack),MOSS=pack('#2c3529');
+  const DUST=['#4a444b','#443e46','#3f3a42'].map(pack),GRIT=pack('#5e5759'),EARTH=['#2c2625','#2f2927','#2a2423','#332c2a'].map(pack),MOSS=pack('#2c3529');
   const open=(tx,ty)=>{const t=AREA_TILES[(A.rows[ty]||'')[tx]];return !!t&&(t.walk||t.name==='bones'||t.name==='coffin')};
   const wall=new Uint8Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(!open(x>>4,y>>4))wall[y*W+x]=1;
   const dE=g2Dist(wall,W,H,24),big=noiseGrid(W+64,H+64,44,901),mid=noiseGrid(W+64,H+64,13,902),sml=noiseGrid(W+64,H+64,5,903);
   const walk=(x,y)=>{let b=99;for(const [x0,y0,x1,y1] of CRYPT3_WALK){const u=Math.max(0,Math.min(1,((x-x0)*(x1-x0)+(y-y0)*(y1-y0))/((x1-x0)**2+(y1-y0)**2)));b=Math.min(b,Math.hypot(x-x0-u*(x1-x0),y-y0-u*(y1-y0)))}return b};
   const shade=(c,k)=>{const f=v=>Math.max(0,Math.min(255,Math.round(v*k)));return (c&0xff000000)|(f((c>>16)&255)<<16)|(f((c>>8)&255)<<8)|f(c&255)};
   const rowsY=[];for(let y=0,r=0;y<H;r++){const h=10+Math.floor(ah(r,3,904)*5);const cuts=[];let x=-Math.floor(ah(r,7,905)*20);while(x<W+40){cuts.push(x);x+=15+Math.floor(ah(r,x,906)*15)}rowsY.push([y,h,cuts]);y+=h}
-  const G=CRYPT3==='B'?CRYPT3_GRAVES.map(([x,y,k])=>({x:Math.round(x*T),y:Math.round(y*T),w:21,h:33,k})):[];
-  const C3=CRYPT3==='C';let ri=0;
+  const tx3=x=>x>=11*T&&x<33*T; // the coffin hall is the most broken room; the others a little less
+  let ri=0;
   for(let y=0;y<H;y++){while(rowsY[ri+1]&&rowsY[ri+1][0]<=y)ri++;const [y0,RH,cuts]=rowsY[ri],ry=y-y0;let ci=0;
-    for(let x=0;x<W;x++){const i=y*W+x;while(cuts[ci+1]<=x)ci++;if(at[i]!==fi)continue;
+    for(let x=0;x<W;x++){const i=y*W+x;while(cuts[ci+1]<=x)ci++;if(at[i]===ki){d32[i]=crypt3King(x,y,dE[i],mid,big,sml,pack,shade,wall,W);continue}if(at[i]!==fi)continue;
       const x0=cuts[ci],w=cuts[ci+1]-x0-1,sx=x-x0,id=ri*1000+ci,e=dE[i],h1=ah(id,3,907),h2=ah(id,5,908),h3=ah(id,9,909);let c;
-      const wd=walk(x0+w/2,y0+RH/2),worn=wd<20+h2*12,drop=C3&&h1>0.9; // drop = a slab sunk a little
+      const wd=walk(x0+w/2,y0+RH/2),worn=wd<20+h2*12,drop=h1>0.9; // drop = a slab sunk a little
       const corner=(sx===0||sx===w-1)&&(ry===0||ry===RH-2),t=h3>0.9?DARKT:TONE[Math.floor(h2*5)],body=worn&&mid(x,y)>0.3?WORN:t;
       if(ry===RH-1||sx===w)c=mid(x+31,y)>0.66?JOINT2:JOINT;
       else if(corner)c=JOINT2;
@@ -3394,32 +3405,33 @@ function crypt3Px(A,types,at,d32,W,H){
         else if(h3<0.11){const z=Math.round(RH/2+(ah(id,sx>>2,912)-0.5)*3);if(ry===z)c=CRK;else if(ry===z+1)c=shade(body[0],1.03)}
         else if(h3<0.17&&w-sx+RH-ry<6+ah(id,x,913)*2)c=w-sx+RH-ry>5?CRK:DUST[2];
         if(drop){c=shade(c,0.72);if(ry<2)c=CRK;else if(ry===2)c=shade(c,0.85)}}
-      // C: hollows where the floor has given way: ragged pits of bare earth, a few slab pieces left lying in them
-      if(C3){const v=big(x*1.15+9,y*1.4+5)+(mid(x+50,y)-0.5)*0.3+(sml(x,y)-0.5)*0.12-(e<8?0.12:0)-(wd<9?0.1:0);
+      // Hollows where the floor has given way: ragged pits of bare earth, a few slab pieces left lying in them
+      {const th=tx3(x)&&y>20*T&&y<32*T?0.66:0.715,v=big(x*1.15+9,y*1.4+5)+(mid(x+50,y)-0.5)*0.3+(sml(x,y)-0.5)*0.12-(e<8?0.12:0)-(wd<9?0.1:0);
         const up3=big(x*1.15+9,(y-2)*1.4+5)+(mid(x+50,y-2)-0.5)*0.3+(sml(x,y-2)-0.5)*0.12-(e<8?0.12:0)-(wd<9?0.1:0);
         const left=ah(id,21,920)<0.3&&ry>1&&ry<RH-2&&sx>1&&sx<w*0.62;
-        if(v>0.66){if(left)c=ry===2?shade(t[0],0.98):shade(t[1],0.86);
-          else{c=EARTH[Math.floor(ah(x>>1,y>>1,914)*4)];if(up3<=0.66)c=CRK;else if(ah(x,y,921)<0.035)c=pack('#4a4038')}} // the pit's north rim is in shadow
-        else if(v>0.635)c=shade(c,1.1)}
-      // B: grave slabs laid in the floor
-      for(const q of G){const gx=x-q.x,gy=y-q.y;if(gx<-1||gy<-1||gx>q.w||gy>q.h)continue;
-        if(gx<0||gy<0||gx===q.w||gy===q.h){c=JOINT;break}
-        const rub=mid(x+q.k*40,y)>0.7,cut=(gx===2||gx===q.w-3)&&gy>1&&gy<q.h-2||(gy===2||gy===q.h-3)&&gx>1&&gx<q.w-2;
-        const m=(q.w-1)/2,cross=(Math.abs(gx-m)<1&&gy>5&&gy<20)||(Math.abs(gy-10)<1&&Math.abs(gx-m)<5),circ=Math.abs(Math.hypot(gx-m,gy-10)-4)<0.55;
-        const text=q.k%2?gy>22&&gy<29&&(gy%3===0)&&gx>4&&gx<q.w-5&&ah(gx,gy+q.k*7,915)<0.72:gy>22&&gy<26&&gy%3===2&&gx>4&&gx<q.w-5&&ah(gx,gy+q.k*7,915)<0.72;
-        const lit=(gx===3||gy===3)&&gx>2&&gy>2&&gx<q.w-3&&gy<q.h-3;
-        const base=[pack('#46424f'),pack('#3f3b47'),pack('#48434c'),pack('#413f4d'),pack('#443e46')][q.k];
-        c=gy===0?shade(base,1.16):gx===0?shade(base,1.08):gy===q.h-1||gx===q.w-1?shade(base,0.85):base;
-        if(!rub){if(cut||cross||(q.k===1||q.k===4)&&circ||text)c=shade(base,0.62);else if(lit)c=shade(base,1.1)}
-        if(q.k===2){const z=Math.round(gx*0.55+13+(ah(gx>>2,3,916)-0.5)*3);if(gy===z)c=CRK;else if(gy===z+1)c=shade(base,1.14)}
-        if(q.k===3&&gx+gy<7+ah(gx,gy,917)*2)c=gx+gy>5?CRK:DUST[2];
-        break}
+        if(v>th){if(left)c=ry===2?shade(t[0],0.98):shade(t[1],0.86);
+          else{c=EARTH[Math.floor(ah(x>>1,y>>1,914)*4)];if(up3<=th)c=CRK;else if(ah(x,y,921)<0.035)c=pack('#423a38')}} // the pit's north rim is in shadow
+        else if(v>th-0.025)c=shade(c,1.1)}
       // Dust and grit drifted along the walls, thicker in the corners; damp patches; the wall's own shadow on the north side.
       const dr=7*mid(x+7,y+3)+4*sml(x,y)-1.5;
       if(e<dr){c=DUST[e<dr-3?0:e<dr-1.5?1:2];if(ah(x,y,918)<0.02)c=GRIT}
       else if(big(x+20,y+9)+0.25*mid(x,y+40)>0.76){const wv=big(x+20,y+9)+0.25*mid(x,y+40);c=shade(c,wv>0.84?0.84:0.92);if(ry===RH-1&&ah(x>>2,y,919)<0.35)c=MOSS}
       let up=0;while(up<7&&y-up-1>=0&&!wall[(y-up-1)*W+x])up++;if(up<7)c=shade(c,up<3?0.62:up<5?0.78:0.9);
       d32[i]=c}}}
+// The King's rooms: long squared slabs, evenly laid, cleaner and a shade colder, with a dark border course along the walls.
+function crypt3King(x,y,e,mid,big,sml,pack,shade,wall,W){
+  const BR=6;let c;
+  if(e<BR){c=e<BR-1.5?pack('#33323e'):pack('#1f1e28');if(e<BR-1.5&&((x+y)>>4)%2===0&&((x%16)===0||(y%16)===0))c=pack('#26252f')}
+  else{const RH=16,r=Math.floor(y/RH),ry=y-r*RH,off=(r%2)*15,cw=30,ci=Math.floor((x+off)/cw),sx=x+off-ci*cw,id=r*100+ci,h=ah(id,3,930),k=ah(id,5,931);
+    const t=[['#4a4855','#403e4b'],['#474552','#3d3b48'],['#4c4a58','#42404e'],['#464553','#3c3b49']][Math.floor(h*4)].map(pack);
+    if(ry===RH-1||sx===cw-1)c=pack('#25242e');
+    else{c=ry===0?t[0]:sx===0?shade(t[1],1.06):ry===RH-2||sx===cw-2?shade(t[1],0.9):t[1];
+      if(sml(x,y*1.5)>0.75)c=shade(c,0.95);
+      if(k<0.1){const z=Math.round(9+(ry-8)*0.8+(ah(id,ry>>1,932)-0.5)*3);if(sx===z)c=pack('#211f2a');else if(sx===z+1)c=shade(t[0],1.05)}
+      else if(k<0.17&&cw-sx+RH-ry<8)c=cw-sx+RH-ry>6?pack('#211f2a'):pack('#3f3a42')}}
+  if(e<9*mid(x+7,y+3)-3)c=pack(e<2?'#4a444b':'#3f3a42');
+  if(big(x+20,y+9)>0.7)c=shade(c,0.92);
+  let up=0;while(up<7&&y-up-1>=0&&!wall[(y-up-1)*W+x])up++;return up<7?shade(c,up<3?0.62:up<5?0.78:0.9):c}
 // The wall over that floor: the same ten rows, but dressed blocks of uneven length instead of ruled bricks, each its own tone,
 // a worn lip with nicks, damp at the foot.
 function crypt3Wall(R,bx,by){

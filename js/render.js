@@ -1280,7 +1280,7 @@ function flmMarkers(A){FLM.length=0;flmSkip.clear();
   for(let i=0;i<ringBox.length;i+=4)put(-1e9,ringBox[i],ringBox[i+1],ringBox[i+2],ringBox[i+3],1);
   if(!A||!A.flames)return;
   const add=(f,x0,y0,x1,y1,draw)=>{if(f.by==null||x1<camX||x0>camX+VW||y1<camY||y0>camY+VH)return;put(f.by,x0,y0,x1,y1,0,f,draw)};
-  A.flames.forEach(f=>{if(!f.hid)add(f,f.x-3,f.y-7,f.x+7,f.y+3,glowFlame)}); // every flame shape (big, tiny, lamp, snuffed smoke) fits this box
+  A.flames.forEach(f=>{if(!f.hid)f.cp?add(f,f.x-5,f.y-9,f.x+5,f.y+4,glowFlame):add(f,f.x-3,f.y-7,f.x+7,f.y+3,glowFlame)}); // every flame shape (big, tiny, lamp, snuffed smoke) fits this box
   (A.caps||[]).forEach(c=>add(c,c.x-2,c.y-10,c.x+18,c.y+16,glowCap));
   (A.fox||[]).forEach(f=>add(f,f.x-1,f.y-8,f.x+17,f.y+14,glowFox))}
 // teeLx stands in for lx and draws the same thing on every picture in teeTo, so nobody is drawn twice (their drawing moves clocks along).

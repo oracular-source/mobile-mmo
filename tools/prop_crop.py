@@ -17,7 +17,7 @@ async def main(a):
         b = await p.chromium.launch(executable_path=os.environ.get("CHROME") or None)
         pg = await b.new_page(viewport={'width': 900, 'height': 900}, device_scale_factor=1)
         errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
-        await pg.goto('file://' + ROOT + '/index.html?debug&film&area=' + a.area)
+        await pg.goto('file://' + ROOT + '/index.html?debug&film&area=' + a.area + a.url)
         await pg.wait_for_timeout(1500)
         try: await pg.click('text=Play', timeout=1500)
         except Exception: pass
@@ -47,5 +47,6 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('area'); ap.add_argument('out'); ap.add_argument('box')
     ap.add_argument('--hero', required=True); ap.add_argument('--scale', type=int, default=3)
+    ap.add_argument('--url', default='')  # extra URL switches, e.g. "&crypt3=C&cryptprops=1"
     ap.add_argument('--hide-hero', action='store_true')  # unused (kept for old calls): put --hero outside the box instead
     asyncio.run(main(ap.parse_args()))
