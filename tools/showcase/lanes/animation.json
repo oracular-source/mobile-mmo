@@ -7,6 +7,24 @@
    "date": "2026-12-20",
    "lane": "animation",
    "tag": "draft",
+   "title": "DRAFT: The town garden: questions",
+   "note": "The garden is a draft; the bushes and carts below it are live. True game light.",
+   "ask": [
+    "1. Which garden: A raised plank beds, or B a fenced plot with a scarecrow? My pick: B, the scarecrow makes it a spot you remember.",
+    "2. Do the few small bushes beside the town wall look natural now? My pick: yes."
+   ],
+   "for": [
+    "v0.903-old1-garden-a.gif",
+    "v0.903-old1-garden-b.gif",
+    "v0.903-old1-garden-today.gif",
+    "v0.903-old1-town-bushes.gif"
+   ]
+  },
+  {
+   "version": "v0.903",
+   "date": "2026-12-20",
+   "lane": "animation",
+   "tag": "draft",
    "file": "v0.903-old1-garden-a.gif",
    "title": "DRAFT: GARDEN A: raised beds",
    "note": "Three plank beds with paths between: beans on poles, lavender, then cabbages and carrots. True light, 7x."
