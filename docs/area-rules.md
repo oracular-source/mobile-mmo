@@ -12,6 +12,7 @@ Every art chat reads this before drawing. The long history below is the archive.
 8. **Darkness:** areas as dark as the mood wants, but at the darkest spot you can always make out yourself and nearby monsters; clips never brightened.
 9. **Colours:** 3 shades + a highlight per material, shadows lean blue/purple, highlights lean warm; no flat grey shadows.
 10. **Effects:** the brightest things on screen apart from danger warnings; new effects drawn as pictures (carry to Godot).
+11. **Tone: dark, not grim (owner, TONE1, Dec 20 15:04).** His words: "I do want things to be dark, but it's not super dark ... it kinda has Diablo themes to it ... Realm of the Mad God themes ... but I feel like it's unique ... it's its own." Diablo-style dread (cults, crypts, the watching eye, the blood pact) with chunky pixel charm (Realm of the Mad God); grotesque is fine when it's short and pixel-sized (the eye, the blood pact's cut palms), never lingering gore; the world still has life and small warm moments (critters, campfires, songbirds). Our own look, never a copy of either.
 **Floors still under the bar (his round 2, all seven yes):** the graveyard and Wolfwood meet it. Love passes in this order, pilot one room each with his OK: (1) the Ruined Chapel grounds (flat ash), (2) the crypt (CRYPT3), (3) Dungeon 1, (4) the rat tunnel (TUN1).
 
 
