@@ -494,6 +494,11 @@ for _k,(_a,_x,_y,_px,_py,_w,_h) in {'opboulder':('crossroads',45.5,17.2,46.6,18.
 # FILM_QS='&stable=A' (B, C) films a take.
 SETUP['stable']="G.mobs.forEach(o=>o.dead=true);P.x=21*16+4;P.y=17*16+10;P.dir=1;P.tx=null;W.god=1;W.focus={x:22*16+58,y:14*16+18};W.crop=[176,120];W.n=90;";AREA['stable']='town'
 
+# STALL1 gem cutter's stall pilot (Art 1, Dec 20): the stall up close at true light, him beside it and you as the customer.
+# FILM_QS='&gems=A' (B, C) films a take; without it, what is in the game.
+SETUP['gemstall']="G.mobs.forEach(o=>o.dead=true);P.x=16*16+10;P.y=11*16+14;P.dir=-1;P.tx=null;W.god=1;W.focus={x:14*16+12,y:10*16+0};W.crop=[112,96];W.n=90;";AREA['gemstall']='town'
+SETUP['gembehind']="G.mobs.forEach(o=>o.dead=true);P.x=15*16;P.y=9*16+10;P.dir=1;P.tx=null;W.god=1;W.focus={x:14*16+12,y:10*16+0};W.crop=[112,96];W.n=2;";AREA['gembehind']='town'
+
 # BOAR1 (Code helper for Art 2, Dec 20): the Boar boss's charge in the testing grounds (the cave map comes from its own helper).
 # Charge 1: you sidestep, he runs out, skids and stands open. Then you walk under the north brazier; charge 2: you sidestep
 # again and he runs headlong into it: stunned. Your character steps out of his lane the way the sim's player does (bcDodge).
