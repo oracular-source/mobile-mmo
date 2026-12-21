@@ -777,7 +777,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
         drawRock(R,bx,by,!rk(tx,ty+1)&&ty+1<A.h,!rk(tx,ty-1)&&ty>0,ah(tx,ty,9));if(crypt3On(A)&&!rk(tx,ty+1)&&ty+1<A.h)crypt3Wall(R,bx,by)}
       else if(n==='bones')drawBones(R,bx,by,ah(tx,ty,11));
       else if(n==='stairs'){const W_=m=>m==='rock'||m==='bone_niche';drawCutStairs(R,bx,by,W_(name(tx-1,ty)),W_(name(tx+1,ty)),name(tx,ty-1)==='stairs')}
-      else if(n==='stone_wall'){const isW=(x,y)=>{const m=name(x,y)||joinName(A,x,y);return m==='stone_wall'||m==='gate'||A.objs.some(o=>o.kind==='town_gate'&&x>=o.x&&x<o.x+o.w&&y>=o.y+o.h-1&&y<o.y+o.h)}; /* v0.172: runs on under the gatehouse's towers */ drawStoneWall(R,g,bx,by,isW(tx,ty-1),isW(tx,ty+1),isW(tx+1,ty),isW(tx-1,ty),tx,ty)}
+      else if(n==='stone_wall'){const isW=(x,y)=>{const m=name(x,y)||joinName(A,x,y);return m==='stone_wall'||m==='gate'||A.objs.some(o=>o.kind==='town_gate'&&x>=o.x&&x<o.x+o.w&&y>=o.y+o.h-1&&y<o.y+o.h)}; /* v0.172: runs on under the gatehouse's towers */ (GATE2_TAKE&&GATE2_AREAS[A.id]?gate2Wall:drawStoneWall)(R,g,bx,by,isW(tx,ty-1),isW(tx,ty+1),isW(tx+1,ty),isW(tx-1,ty),tx,ty)}
       else if(n==='pillar')drawColumn(R,g,bx,by,ah(tx,ty,17));
       else if(n==='palisade'){const isP=(x,y)=>name(x,y)==='palisade';drawPalisade(R,bx,by,isP(tx-1,ty),isP(tx+1,ty),tx,ty)}
       else if(n==='rail_fence'){const isJ=(x,y)=>{const m=name(x,y);return m==='rail_fence'||m==='rail_gate'||m==='palisade'||m==='stone_wall'},isR=(x,y)=>name(x,y)==='rail_fence';drawRailFence(R,g,bx,by,isJ(tx-1,ty),isJ(tx+1,ty),isR(tx,ty-1),isR(tx,ty+1),tx,ty)}
@@ -848,6 +848,11 @@ function shiftCol(hex,d){const n=parseInt(hex.slice(1),16),c=[n>>16,(n>>8)&255,n
 function pickByWeight(list,r){for(const [k,w] of list){if(r<w)return k;r-=w}return list[list.length-1][0]}
 // OLD1 lanterns (Art 1, Dec 20, owner: "too cute and basic", then his set): three lantern posts as pictures (js/data/lantern2.js,
 // tools/lantern2/draw.py); each lantern picks one with look=A|B|C on its map line (A if none); ?lamp=X shows that one everywhere.
+// GATE1 pilot (Art 1, Dec 20): the crossroads gate and the town wall as pictures, only with ?gate=A|B|C until the owner picks.
+const GATE2_TAKE=(typeof location!=='undefined'&&typeof GATE2!=='undefined'&&(location.search.match(/[?&]gate=([ABC])/)||[])[1])||null,GATE2_AREAS={crossroads:1,town1:1};
+function gate2Pic(R,t,X,Y){const P=GATE2.pal;t.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+t.ox+x,Y+t.oy+y,1,1,P[r[x]])})}
+function gate2Wall(R,g,bx,by,n,s,e,w,tx,ty){g.fillStyle='rgba(8,7,14,0.35)';if(!s||e||w)g.fillRect(w?bx:bx+3,by+16,(e?16:13)-(w?0:3),3);
+  gate2Pic(R,GATE2.walls[((n?1:0)|(s?2:0)|(e?4:0)|(w?8:0)).toString(16)+Math.floor(ah(tx,ty,181)*4)],bx,by)}
 const STABLE2_TAKE=(typeof location!=='undefined'&&(location.search.match(/[?&]stable=([ABC])/)||[])[1])||'B'; // BLD1: take B (owner, Dec 20 17:18); ?stable=A|C still previews the others
 const LAMP2_TAKE=typeof location!=='undefined'&&(location.search.match(/[?&]lamp=([ABC])/)||[])[1];
 function lamp2Take(look){const T2=LANTERN2.takes;return T2[LAMP2_TAKE||look]||T2.A}
@@ -887,10 +892,23 @@ const t2On=A=>TREES2_ON; // every area (owner, Dec 19 23:37: "make sure all the 
 // Scots pines and firs in stands, spruces darker between, more old giants, the leafy trees only at the far south edge.
 const WOOD2_MIX=[['pine',0.42],['fir',0.34],['spruce',0.24]];
 let T2_NOW=false; // set by pickTree for the area being built, read by treeImg
+// LINES1 tree pilot (Art 1, Dec 20): the black line round every tree, only with ?treeline=A|B until the owner picks.
+// A: the line turns to the tree's own dark green or brown. B: no line at all (the outer row of pixels goes, the rest as A).
+const TREELINE=(typeof location!=='undefined'&&(location.search.match(/[?&]treeline=([AB])/)||[])[1])||null;
+function treeLinePic(D,pal){
+  const G=D.rows.map(r=>{let o='';r.replace(/(\d*)(.)/g,(m,n,ch)=>{o+=ch.repeat(n?+n:1);return ''});return o.padEnd(D.w,'.')}),at=(x,y)=>(G[y]||'')[x]||'.';
+  const mix=(a,b)=>'#'+[1,3,5].map(i=>Math.round((parseInt(a.substr(i,2),16)+parseInt(b.substr(i,2),16))/2).toString(16).padStart(2,'0')).join('');
+  const leaf=mix(pal.b,pal.c),bark=pal.i,c=document.createElement('canvas');c.width=D.w;c.height=D.h;const g=c.getContext('2d'),N=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]];
+  for(let y=0;y<D.h;y++)for(let x=0;x<D.w;x++){const ch=at(x,y);if(ch==='.')continue;let col=pal[ch];
+    if(ch==='o'){let L=0,K=0,out=0;N.forEach(([a,b],i)=>{const q=at(x+a,y+b);if('abcdefg'.indexOf(q)>=0)L++;else if('hijklpqrs'.indexOf(q)>=0)K++;if(i<4&&q==='.')out=1});
+      if(out&&TREELINE==='B')continue;col=K>L?bark:leaf}
+    g.fillStyle=col;g.fillRect(x,y,1,1)}
+  return c}
 function tree2Img(kind,size,shade,v){
   const key=kind+'|'+size+'|'+v,D=TREES2.pics[key];if(!D)return null;
   const ck='t2|'+key+'|'+shade;if(TREE_IMGS[ck])return TREE_IMGS[ck];
   const pal={},P=TREES2.pal[kind];for(const k in P)pal[k]='abcdefg'.indexOf(k)>=0?shiftCol(P[k],SHADE[shade]):P[k]; // the shade shifts touch only the leaves
+  if(TREELINE)return TREE_IMGS[ck]={c:treeLinePic(D,pal),ox:D.ox,oy:D.oy,box:[0,0,D.w-1,D.h-1],sh:D.sh,shx:0};
   const c=document.createElement('canvas');c.width=D.w;c.height=D.h;const g=c.getContext('2d');
   D.rows.forEach((r,y)=>{let x=0;r.replace(/(\d*)(.)/g,(m,n,ch)=>{const k=n?+n:1;if(ch!=='.'){g.fillStyle=pal[ch];g.fillRect(x,y,k,1)}x+=k;return ''})});
   return TREE_IMGS[ck]={c:c,ox:D.ox,oy:D.oy,box:[0,0,D.w-1,D.h-1],sh:D.sh,shx:0}}
@@ -2224,7 +2242,7 @@ function drawChapelProp(g,R,o,X,Y,W,H,shadow){
 // Drawn on its own picture and sorted like a tree, so anyone north of its front wall is behind it and it fades for you.
 // The town gatehouse on its own picture (v0.172): drawObj's town_gate drawing, shifted into a canvas with room above for the towers.
 function gateImg(o){
-  const PAD=4,UP=16,W=o.w*T,H=o.h*T,c=document.createElement('canvas');c.width=W+PAD*2;c.height=H+UP;const g=c.getContext('2d');
+  const PAD=GATE2_TAKE?8:4,UP=GATE2_TAKE?24:16,W=o.w*T,H=o.h*T,c=document.createElement('canvas');c.width=W+PAD*2;c.height=H+UP;const g=c.getContext('2d');
   g.translate(PAD-o.x*T,UP-o.y*T);drawObj(g,(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)},o);
   return{c:c,ox:PAD,oy:UP,box:[0,0,c.width-1,c.height-1]}}
 // The Ruined Chapel, whose front door is Dungeon 1: a picture from tools/chapel2/draw.py (CHDOOR1), with its shadow on the ground.
@@ -2824,6 +2842,7 @@ function drawObj(g,R,o){
     R(X+30,Y-5,1,15,'rgba(220,220,210,0.45)');R(X+29,Y+10,3,1,'#c0302a'); // the line and a red float
     R(X+3,Y+8,7,7,AP.out);R(X+4,Y+9,5,5,AP.wood);R(X+4,Y+9,5,1,AP.woodHi);R(X+4,Y+11,5,1,AP.ironHi);R(X+5,Y+9,3,1,AP.water);return}
   if(k==='town_gate'){
+    if(GATE2_TAKE){shadow(X+2,Y+H-3,W-4,5);gate2Pic(R,GATE2.takes[GATE2_TAKE],X,Y);return} // GATE1 pilot
     // The way south to Town 1. v0.168 (owner: match Town 1's stone wall; the town is open now): a stone gatehouse in the
     // same grey ashlar as the town wall. What makes it read (refs: pixel castle gate, video game town gate): two square
     // towers with merlons taller than everything round them, a crenellated wall between them over a round arch with a

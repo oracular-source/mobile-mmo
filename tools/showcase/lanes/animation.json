@@ -3,13 +3,141 @@
  "title": "Art lane",
  "clips": [
   {
-   "version": "v0.909",
+   "version": "v0.912",
    "date": "2026-12-20",
    "lane": "animation",
-   "tag": "live",
-   "file": "v0.909-stall1-live.gif",
-   "title": "IN GAME: the gem cutter's stall",
-   "note": "Your pick A with C's big crystals, stepped up at the back over the row of cut stones. The street lantern now hangs over the gem cutter instead of the stall, the stall's own lamp flickers and throws a small light, and about every 5 seconds one stone sparkles. True light, 7x."
+   "tag": "Draft: crossroads gate and town wall",
+   "title": "DRAFT: the crossroads gate and town wall",
+   "note": "",
+   "ask": [
+    "Which gate goes in: A, B or C? My pick: C, it has a story you can read at a glance and still says \"this town is lived in\".",
+    "Does the new wall stone go all the way round Town 1 with it? My pick: yes, gate and wall have to match."
+   ],
+   "for": [
+    "v0.912-gate1-a.gif",
+    "v0.912-gate1-b.gif",
+    "v0.912-gate1-c.gif",
+    "v0.912-gate1-walk.gif",
+    "v0.912-gate1-today.gif"
+   ]
+  },
+  {
+   "version": "v0.912",
+   "date": "2026-12-20",
+   "lane": "animation",
+   "tag": "Draft: crossroads gate and town wall",
+   "file": "v0.912-gate1-a.gif",
+   "title": "DRAFT: gate A, the gate you know in proper stone",
+   "note": "Same two square towers and open arch. Big uneven stones with no black lines, tower tops you can see onto, a cloth crest, warm flagstones in the arch. The cleanest one. True light, 6x."
+  },
+  {
+   "version": "v0.912",
+   "date": "2026-12-20",
+   "lane": "animation",
+   "tag": "Draft: crossroads gate and town wall",
+   "file": "v0.912-gate1-b.gif",
+   "title": "DRAFT: gate B, round towers",
+   "note": "Drum towers with flared tops, the shading rolls round them. The grandest, more castle than small town. True light, 6x."
+  },
+  {
+   "version": "v0.912",
+   "date": "2026-12-20",
+   "lane": "animation",
+   "tag": "Draft: crossroads gate and town wall",
+   "file": "v0.912-gate1-c.gif",
+   "title": "DRAFT: gate C, an old gate that has seen trouble",
+   "note": "The right tower lost its top and the town patched it with a timber lookout. Worn-down teeth on the wall, more ivy. True light, 6x."
+  },
+  {
+   "version": "v0.912",
+   "date": "2026-12-20",
+   "lane": "animation",
+   "tag": "Draft: crossroads gate and town wall",
+   "file": "v0.912-gate1-walk.gif",
+   "title": "DRAFT: walking in through gate C",
+   "note": "It fades while you are behind it, same as today; the way through, the light and the walls you bump into have not moved. True speed, 6x."
+  },
+  {
+   "version": "v0.912",
+   "date": "2026-12-20",
+   "lane": "animation",
+   "tag": "Draft: crossroads gate and town wall",
+   "file": "v0.912-gate1-today.gif",
+   "title": "DRAFT: for comparison, today's gate",
+   "note": "Black frame, an even brick grid, flat tops. True light, 6x."
+  },
+  {
+   "version": "v0.912",
+   "date": "2026-12-20",
+   "lane": "animation",
+   "tag": "Draft: tree outlines",
+   "title": "DRAFT: trees without the black line",
+   "note": "",
+   "ask": [
+    "Trees: A, B or keep today's? My pick: A on living trees only; dead trees keep the black line, their thin branches vanish without it (watch the left side of the Wolfwood clips)."
+   ],
+   "for": [
+    "v0.912-lines1-trees-a.gif",
+    "v0.912-lines1-trees-b.gif",
+    "v0.912-lines1-trees-today.gif",
+    "v0.912-lines1-wolfwood-a.gif",
+    "v0.912-lines1-wolfwood-b.gif",
+    "v0.912-lines1-wolfwood-today.gif"
+   ]
+  },
+  {
+   "version": "v0.912",
+   "date": "2026-12-20",
+   "lane": "animation",
+   "tag": "Draft: tree outlines",
+   "file": "v0.912-lines1-trees-a.gif",
+   "title": "DRAFT: trees A, the line in the tree's own dark colour",
+   "note": "Oak, birch, poplar, pine, fir, spruce, dead oak, with rats in front. Same shapes; only the line changes. The rats and you stand out more. True light, 4x."
+  },
+  {
+   "version": "v0.912",
+   "date": "2026-12-20",
+   "lane": "animation",
+   "tag": "Draft: tree outlines",
+   "file": "v0.912-lines1-trees-b.gif",
+   "title": "DRAFT: trees B, no line at all",
+   "note": "The outer line is gone, so every tree is a pixel thinner. Softest, but trunks and branches get weak. True light, 4x."
+  },
+  {
+   "version": "v0.912",
+   "date": "2026-12-20",
+   "lane": "animation",
+   "tag": "Draft: tree outlines",
+   "file": "v0.912-lines1-trees-today.gif",
+   "title": "DRAFT: for comparison, today's trees",
+   "note": "A black line all the way round. True light, 4x."
+  },
+  {
+   "version": "v0.912",
+   "date": "2026-12-20",
+   "lane": "animation",
+   "tag": "Draft: tree outlines",
+   "file": "v0.912-lines1-wolfwood-a.gif",
+   "title": "DRAFT: Wolfwood, trees A",
+   "note": "The pine sits back and the wolf comes forward, but the dead firs on the left get faint. True light, 7x."
+  },
+  {
+   "version": "v0.912",
+   "date": "2026-12-20",
+   "lane": "animation",
+   "tag": "Draft: tree outlines",
+   "file": "v0.912-lines1-wolfwood-b.gif",
+   "title": "DRAFT: Wolfwood, trees B",
+   "note": "The dead firs lose most of their branches. True light, 7x."
+  },
+  {
+   "version": "v0.912",
+   "date": "2026-12-20",
+   "lane": "animation",
+   "tag": "Draft: tree outlines",
+   "file": "v0.912-lines1-wolfwood-today.gif",
+   "title": "DRAFT: for comparison, Wolfwood today",
+   "note": "True light, 7x."
   },
   {
    "version": "v0.905",

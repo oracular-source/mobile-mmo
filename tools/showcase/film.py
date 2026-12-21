@@ -498,6 +498,16 @@ SETUP['stable']="G.mobs.forEach(o=>o.dead=true);P.x=21*16+4;P.y=17*16+10;P.dir=1
 # FILM_QS='&gems=A' (B, C) films a take; without it, what is in the game.
 SETUP['gemstall']="G.mobs.forEach(o=>o.dead=true);P.x=16*16+10;P.y=11*16+14;P.dir=-1;P.tx=null;W.god=1;W.focus={x:14*16+12,y:10*16+0};W.crop=[112,96];W.n=360;";AREA['gemstall']='town'
 SETUP['gembehind']="G.mobs.forEach(o=>o.dead=true);P.x=15*16;P.y=9*16+10;P.dir=1;P.tx=null;W.god=1;W.focus={x:14*16+12,y:10*16+0};W.crop=[112,96];W.n=2;";AREA['gembehind']='town'
+# GATE1 (Art 1, Dec 20): the crossroads gate and a stretch of wall at true light, you on the road. FILM_QS='&gate=A' (B, C) films a take.
+SETUP['gatefront']="G.mobs.forEach(o=>o.dead=true);P.x=26.6*16;P.y=36.3*16;P.dir=1;P.tx=null;W.god=1;W.pre=30;W.focus={x:26*16,y:39*16};W.crop=[200,136];W.n=90;";AREA['gatefront']='crossroads'
+SETUP['gatewalk']="G.mobs.forEach(o=>o.dead=true);P.x=26*16;P.y=35.6*16;P.dir=1;P.tx=26*16;P.ty=40*16;W.god=1;W.pre=2;W.focus={x:26*16,y:39*16};W.crop=[200,136];W.n=130;";AREA['gatewalk']='crossroads'
+SETUP['gatetown']="G.mobs.forEach(o=>o.dead=true);P.x=21*16;P.y=3*16;P.dir=1;P.tx=null;W.god=1;W.focus={x:21*16,y:3*16};W.crop=[224,144];W.n=2;";AREA['gatetown']='town'
+# LINES1 tree pilot (Art 1, Dec 20): one tree of each kind in a row, with rats walking in front and you beside them, true light.
+# FILM_QS='&treeline=A' (B); without it, today's trees. treerow: the crossroads; treewolf: real Wolfwood trees with a wolf in front.
+SETUP['treerow']="const A=curArea();A.trees=A.trees.filter(t=>t.y<27*16||t.y>40*16);['oak','birch','poplar','pine','fir','spruce','deadoak'].forEach((k,i)=>A.trees.push(treeAt(tree2Img(k,1,0,0),(4+i*3)*16,33*16,34*16-2)));A.trees.sort((a,b)=>a.y-b.y);"\
+  "const ms=G.mobs.filter(m=>m.type==='rat'||m.type==='beetle').slice(0,4);G.mobs.forEach(o=>{if(ms.indexOf(o)<0)o.dead=true});ms.forEach((m,i)=>{m.x=m.hx=(5+i*5)*16+6;m.y=m.hy=34*16-1;m.state='idle';m.root=99});P.x=13.2*16;P.y=34*16;P.dir=1;P.tx=null;W.god=1;W.hold=1;W.focus={x:13.4*16,y:32*16+2};W.crop=[352,112];W.n=30;";AREA['treerow']='crossroads'
+SETUP['treewolf']="const m=G.mobs.find(m=>m.type==='wolf'&&!m.dead);G.mobs.forEach(o=>{if(o!==m)o.dead=true});m.x=m.hx=46.2*16;m.y=m.hy=22.6*16;m.state='idle';m.root=99;P.x=44*16;P.y=23*16;P.dir=1;P.tx=null;W.god=1;W.hold=1;W.focus={x:45*16,y:20.4*16};W.crop=[224,144];W.n=30;";AREA['treewolf']='wolfwood'
+VIEW['treerow']=(1500,900,1);VIEW['gatefront']=VIEW['gatewalk']=(1200,1400,1);VIEW['gatetown']=VIEW['treewolf']=(1200,900,1)
 # The whole square in one still, for comparing the buildings' drawing style side by side (LINES1).
 SETUP['townwide']="G.mobs.forEach(o=>o.dead=true);P.x=19*16;P.y=13*16;P.tx=null;W.god=1;W.focus={x:20*16,y:9.6*16};W.crop=[340,260];W.n=2;";AREA['townwide']='town';VIEW['townwide']=(1400,1100,1)
 
@@ -535,6 +545,7 @@ async def main(scene):
     try: await pg.click('text=Play',timeout=1500)
     except Exception: pass
     await pg.wait_for_timeout(1500)
+    if scene in ('gatefront','gatewalk'): await pg.wait_for_timeout(5000)   # the town past the gate is built a moment after you arrive
     if AREA.get(scene)=='town':   # Town 1 is DEV-only (no ?area= entry yet): walk in by hand and let it build
       await pg.evaluate("()=>__game.enterZone('town')");await pg.wait_for_timeout(2500)
     js='''()=>{const G=__game,P=G.player,W={};simState.busy=true;'''+SETUP[scene]+('W.clean=1;' if CLEAN else '')+'''
