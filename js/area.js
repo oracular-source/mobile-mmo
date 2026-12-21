@@ -3353,11 +3353,14 @@ function g2Cob(A,types,at,d32,W,H){
    their 3 overlapping columns, so both sides compute the same colour at the seam. Painter's own hash only (no rng). */
 const GYMOOD=!(typeof location!=='undefined'&&/[?&]gymood=0\b/.test(location.search)); // live since the owner's yes (Dec 19 02:33: "it all looks good"); ?gymood=0 = the old ground
 function gyMood(A,d32,W,H){
-  if(!GYMOOD||(A.id!=='graveyard'&&A.id!=='crossroads'))return;
-  const off=A.id==='graveyard'?-45*T:0,x0=10*T,x1=-4*T,SOIL=0.17,GRASS=0.11,GREY=0.14; // how much darker soil and grass get, how much colour goes
+  if(!GYMOOD||(A.id!=='graveyard'&&A.id!=='crossroads'&&!(A.id==='wolfwood'&&MAPS.wolfwood.edgeThin)))return;
+  // THIN1 (Dec 20): with the trees spread out, the line where Wolfwood's ground met the graveyard's showed, so Wolfwood eases in too,
+  // southward from its row 30 to the shared rows (40 on).
+  const wolf=A.id==='wolfwood',off=A.id==='graveyard'?-45*T:wolf?-31*T:0,x0=10*T,x1=-4*T,SOIL=0.17,GRASS=0.11,GREY=0.14; // how much darker soil and grass get, how much colour goes
   const wob=noiseGrid(W+64,H+64,48,881);
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){
     const wx=x+off+(wob(x,y)-0.5)*3*T;let f=(x0-wx)/(x0-x1);if(f<=0)continue;if(f>1)f=1;f=f*f*(3-2*f); // smooth ease in and out
+    if(wolf){let v=(y+(wob(x+31,y+17)-0.5)*2*T-30*T)/(9*T);if(v<=0)continue;if(v<1)f*=v*v*(3-2*v)}
     const i=y*W+x,c=d32[i],r=c&255,g=(c>>8)&255,b=(c>>16)&255;
     const soil=r>g+3,k=1-(soil?SOIL:GRASS)*f,l=(r*0.3+g*0.59+b*0.11),s=GREY*f;
     const R=Math.round((r+(l-r)*s)*k),G=Math.round((g+(l-g)*s)*k),B=Math.round((b+(l-b)*s)*k);

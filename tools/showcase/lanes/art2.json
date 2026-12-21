@@ -3,555 +3,118 @@
  "title": "Art 2 lane",
  "clips": [
   {
-   "file": "v0.838-boar1-room.gif",
-   "answered": true,
-   "reply": "Owner Dec 20 02:11: good feeling; pillars solid dirt/rock, not twisted roots; 3 tougher (higher level) boars, not 5; boulders another pass; a bit darker at the back; normal red eyes; middle pillar good, the other two toward the middle; a new Boar boss look.",
-   "title": "DRAFT: the boar cave, inside (one-room mock-up, picture only)",
-   "version": "v0.838",
+   "version": "v0.898",
    "date": "2026-12-20",
-   "tag": "draft",
    "lane": "art2",
-   "note": "Your picks: C (dirt floor, roots, boulders), dark with only daylight from the way in, about 2/3 of Gnawbone's den (99 floor tiles vs ~150). Two boar packs on the way in, the boss (a stand-in: a big boar, his real design comes later) asleep at the back on a straw bed, three root pillars and four boulders to bait his charge into. Not in the game; where the cave sits in Wolfwood waits on 44.",
+   "tag": "draft",
+   "file": "v0.898-wolfwest-today.png",
+   "title": "DRAFT: Wolfwood, west side, today",
+   "note": "Today, for comparison."
+  },
+  {
+   "version": "v0.898",
+   "date": "2026-12-20",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.898-wolfwest-new.png",
+   "title": "DRAFT: Wolfwood, west side, new",
+   "note": "Every tree on its own, still a forest. The crypt cave shows now, and the woods run open down to the graveyard."
+  },
+  {
+   "version": "v0.898",
+   "date": "2026-12-20",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.898-wolfeast-today.png",
+   "title": "DRAFT: Wolfwood, the road and the hunter's camp, today",
+   "note": "Today, for comparison."
+  },
+  {
+   "version": "v0.898",
+   "date": "2026-12-20",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.898-wolfeast-new.png",
+   "title": "DRAFT: Wolfwood, the road and the hunter's camp, new",
+   "note": "The dead giant's grey patch and its dead trees are untouched. Nothing stands in front of the camp, the cart or the new logs."
+  },
+  {
+   "version": "v0.898",
+   "date": "2026-12-20",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.898-gravewest-today.png",
+   "title": "DRAFT: Graveyard, outside the fence, today",
+   "note": "Today, for comparison."
+  },
+  {
+   "version": "v0.898",
+   "date": "2026-12-20",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.898-gravewest-new.png",
+   "title": "DRAFT: Graveyard, outside the fence, new",
+   "note": "Only the woods outside the fence changed. Inside, every dead tree and grave stays put."
+  },
+  {
+   "version": "v0.898",
+   "date": "2026-12-20",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.898-crossnorth-today.png",
+   "title": "DRAFT: Crossroads, the way north, today",
+   "note": "Today, for comparison."
+  },
+  {
+   "version": "v0.898",
+   "date": "2026-12-20",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.898-crossnorth-new.png",
+   "title": "DRAFT: Crossroads, the way north, new",
+   "note": "The last clumped firs by the north road are spread out. Below the creek nothing changed."
+  },
+  {
+   "version": "v0.898",
+   "date": "2026-12-20",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.898-cornerfence-new.png",
+   "title": "DRAFT: The old fence where three areas meet",
+   "note": "The short upright run of iron fence on the left of the birches. The graveyard, the crossroads and Wolfwood all touch here, and it is the one spot the game can't carry you across."
+  },
+  {
+   "version": "v0.898",
+   "date": "2026-12-20",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "",
+   "title": "DRAFT: Wolfwood and graveyard trees, questions",
+   "for": [
+    "v0.898-wolfwest-today.png",
+    "v0.898-wolfwest-new.png",
+    "v0.898-wolfeast-today.png",
+    "v0.898-wolfeast-new.png",
+    "v0.898-gravewest-today.png",
+    "v0.898-gravewest-new.png",
+    "v0.898-crossnorth-today.png",
+    "v0.898-crossnorth-new.png",
+    "v0.898-cornerfence-new.png"
+   ],
    "ask": [
-    "46. Overall feel: is this the boar cave? Recommendation: yes as a base; fix 47-48 in round 2.",
-    "47. The boulders read a bit like grey pillows (smooth domes). Rougher, chunkier rock with flat faces and edges, like a big broken stone? Recommendation: yes, it's the same note you gave on the cave mouth.",
-    "48. The back: dark enough, or darker so you see less of what's going on? Recommendation: a step darker; the boss should still be visible as a shape.",
-    "49. The boars' eyes: their normal red eyes (like outside), or dark so nothing glows in here? Recommendation: normal red: same boar as outside, and it helps you spot them in the dark.",
-    "50. The middle root pillar between the way in and the boss: good spot (it's cover to bait his charge into)? Recommendation: yes."
+    "1. Put the spread-out trees in the game for Wolfwood, the graveyard's outside and the crossroads' north side? My pick: yes.",
+    "2. Is Wolfwood dense enough to still feel like a forest? My pick: yes; if it feels thin, I'd add about 30 more trees on the west side only.",
+    "3. Close the corner where three areas meet with a short run of old graveyard fence? My pick: yes, it belongs there and it's plain you can't walk through."
    ]
   },
   {
-   "version": "v0.829",
+   "version": "v0.888",
    "date": "2026-12-20",
-   "tag": "draft",
    "lane": "art2",
-   "file": "v0.829-boar1-caveden.gif",
-   "title": "BOAR1: Greyfang's den (today), for comparison",
-   "note": "North of the wood. OLD1 turns this into the walk-in den with a chest; it shouldn't look like the boar cave."
-  },
-  {
-   "version": "v0.814",
-   "date": "2026-12-19",
-   "lane": "art2",
-   "tag": "Trees: every area",
-   "file": "v0.814-tree1-gb.gif",
-   "title": "LIVE: the big dead oak by the crypt, redrawn",
-   "note": "Your note: the big oak needs changing too. Now a huge gnarled dead oak in the same style as the rest: a stout hollow trunk on root buttresses, heavy crooked limbs spreading wide, an old broken bough, fine twigs. The owl still sits on its low limb. Old vs new, true light."
-  },
-  {
-   "version": "v0.814",
-   "date": "2026-12-19",
-   "lane": "art2",
-   "tag": "Trees: every area",
-   "file": "v0.814-tree1-wg.gif",
-   "title": "LIVE: Wolfwood's dead giant, redrawn",
-   "note": "The pale dead giant in Wolfwood, redrawn the same way, still bleached and the tallest thing in the wood; its owl moved onto one of the new limbs. Old vs new. The chapel and Town 1 also have the new trees now, and the dead trees in the crossroads and Wolfwood's blight match the rest (dead firs in Wolfwood, it's a pine wood)."
-  },
-  {
-   "version": "v0.809",
-   "date": "2026-12-19",
-   "lane": "art2",
-   "tag": "Trees: graveyard live",
-   "file": "v0.809-tree1-deadoaks8.gif",
-   "title": "LIVE: the graveyard's dead oaks, 8 of each size",
-   "note": "Your notes: more variety, not all with a hole, and the extra ones branching their own way; then \"some look cut clean off\" and one \"looks like a tree growing into another tree\". Now 8 per size (large, medium, small rows): only 3 of 8 hollow; 4 of them twistier and reaching wider and lower; snapped limbs end in splinters of uneven length with pale broken wood, and nothing grows up out of a break any more. 2x bigger."
-  },
-  {
-   "version": "v0.809",
-   "date": "2026-12-19",
-   "lane": "art2",
-   "tag": "Trees: graveyard live",
-   "file": "v0.809-tree1-ga.gif",
-   "title": "LIVE: dead oaks along the graveyard's east side, old vs new",
-   "note": "In the game now, true light, on a horse."
-  },
-  {
-   "version": "v0.809",
-   "date": "2026-12-19",
-   "lane": "art2",
-   "tag": "Trees: graveyard live",
-   "file": "v0.809-tree1-gb.gif",
-   "title": "LIVE: by the crypt, old vs new",
-   "note": "The big dead oak by the crypt is unchanged (you like it); the trees round it are the new set."
-  },
-  {
-   "version": "v0.800",
-   "date": "2026-12-19",
-   "lane": "art2",
-   "tag": "Trees: Wolfwood and graveyard",
-   "file": "v0.800-tree1-wd.gif",
-   "title": "DRAFT: Wolfwood as a pine wood, the road through the north",
-   "note": "Your note: lean into the pines for a woodsy feel. Wolfwood now grows mostly Scots pines (tall bare orange trunks, flat needle tops), big drooping firs and dark spruces in stands, more old giants than elsewhere; most of its leafy spots grow conifers too, with oaks and birches left only at the far south edge by the crossroads. Trees right beside a path stay smaller so the narrow forest paths aren't buried. Today vs new, on a horse, true game light.",
-   "ask": [
-    "19. Wolfwood as a pine wood: live as it is? Recommendation: yes."
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.800",
-   "date": "2026-12-19",
-   "lane": "art2",
-   "tag": "Trees: Wolfwood and graveyard",
-   "file": "v0.800-tree1-we.gif",
-   "title": "DRAFT: Wolfwood, the open needle floor among the pines",
-   "note": "The north-west, near the old cave mouth: pines and firs over the open needle floor. Under the conifers the dark carpet that read as shadow is now a rusty bed with clumps of fallen needles and more pine cones (your 16:27 note). Today vs new.",
-   "ask": [
-    "20. Can you see the rusty needle clumps under the pines, or should they be a step brighter? Recommendation: one step brighter if you have to look for them."
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.800",
-   "date": "2026-12-19",
-   "lane": "art2",
-   "tag": "Trees: Wolfwood and graveyard",
-   "file": "v0.800-tree1-wa.gif",
-   "title": "DRAFT: Wolfwood, the south road from the crossroads",
-   "note": "Where you ride in from the crossroads: the first tall pines by the lantern, the wood thickening behind them. Today vs new.",
-   "answered": true
-  },
-  {
-   "version": "v0.800",
-   "date": "2026-12-19",
-   "lane": "art2",
-   "tag": "Trees: Wolfwood and graveyard",
-   "file": "v0.800-tree1-deadoaks.gif",
-   "title": "DRAFT: the graveyard's new dead oaks",
-   "note": "Your note: you like the old dead trees that look like dead oaks, not dead pines. The graveyard's bare trees are now drawn as old dead oaks in the same spirit as the big one by the crypt (which stays as it is): a short thick trunk splitting low into heavy crooked limbs that fork again and again into fine twigs, wider than tall, a hollow, a snapped limb, grey lichen, the odd rusty dead leaf. Also broken snags and old stumps. Three sizes, four of each. 2x bigger.",
-   "ask": [
-    "21. The dead oaks: right vibe? Recommendation: yes; the small ones are the twiggiest, say if they should be stouter."
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.800",
-   "date": "2026-12-19",
-   "lane": "art2",
-   "tag": "Trees: Wolfwood and graveyard",
-   "file": "v0.800-tree1-ga.gif",
-   "title": "DRAFT: dead oaks along the graveyard's east side",
-   "note": "The row of bare trees by the mausoleum and the water, today vs new dead oaks. The graveyard's living trees round its edge get the new set too (like the crossroads). True game light.",
-   "ask": [
-    "22. Graveyard trees live as they are? Recommendation: yes."
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.800",
-   "date": "2026-12-19",
-   "lane": "art2",
-   "tag": "Trees: Wolfwood and graveyard",
-   "file": "v0.800-tree1-gb.gif",
-   "answered": true,
-   "reply": "Owner Dec 20 02:25: doesn't remember what he meant; closed (graveyard trees are done, nothing planned for the crypt underground).",
-   "title": "DRAFT: the crypt and the big dead oak",
-   "note": "By the crypt: the big old dead oak you like is unchanged, with its owl; the trees round it are the new set. Today vs new.",
-   "ask": [
-    "23. You mentioned new things for \"the crypt\": did you mean the graveyard (done here), or the crypt underground (no trees down there; tell me what you picture)?"
-   ]
-  },
-  {
-   "version": "v0.792",
-   "date": "2026-12-19",
-   "lane": "art2",
-   "tag": "Trees: crossroads pilot",
-   "file": "v0.792-tree1-set.gif",
-   "title": "DRAFT: the new tree set, every kind in three sizes",
-   "note": "The whole set as pixel pictures (drawn as pictures now, so they carry over to Godot as they are). Top: oak, birch, poplar. Bottom: fir, spruce, Scots pine, dead fir. Small, medium, large of each. Most are now 65 to 100 px tall; today's were about 40 to 50, barely taller than a rider. Crowns are bunches of leaf clumps lit from the upper left with darker undersides, trunks with root swells, bark and moss. Each size has 4 variants and the game still tints each tree a touch warmer or cooler, so no two neighbours match. 2x bigger.",
-   "ask": [
-    "13. Sizes: most trees now 2.5 to 4 times a rider's height. About right, taller, or a bit shorter? Recommendation: about right.",
-    "14. Any kind you don't like the look of (oak, birch, poplar, fir, spruce, pine, dead fir)? Recommendation: all keep; the small spruce is the weakest."
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.792",
-   "date": "2026-12-19",
-   "lane": "art2",
-   "tag": "Trees: crossroads pilot",
-   "file": "v0.792-tree1-ta.gif",
-   "title": "DRAFT: new trees, the wood east of the north road (on a horse)",
-   "note": "Riding past the wood beside the north road, flipping between today and the new trees. Taller oaks and birches with real clumps of leaves, so a rider no longer looks tree-height. The tree you ride behind still fades so you can see yourself, and trunks still block where they did (same spot, same hitbox). True game light, nothing brightened. Draft only, crossroads only. LIVE in the crossroads (owner, Dec 19 22:26: \"these all look fantastic\").",
-   "ask": [
-    "15. Put the new trees live in the crossroads as they are? Recommendation: yes.",
-    "16. The new crowns are a touch lighter than today's near-black trees, so the clumps read. Keep, or one step darker? Recommendation: keep."
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.792",
-   "date": "2026-12-19",
-   "lane": "art2",
-   "tag": "Trees: crossroads pilot",
-   "file": "v0.792-tree1-tb.gif",
-   "title": "DRAFT: new trees, the north road and the creek",
-   "note": "The north road over the creek, where the leafy trees turn into Wolfwood's firs, spruces and pines. Flips today and new. The firs droop in tiers, the spruces are narrow dark spires, the Scots pines have tall bare orange trunks with flat pads of needles at the top. True game light. Draft only.",
-   "ask": [
-    "17. The spruces are darker and bluer than the rest on purpose. Keep, or a step lighter? Recommendation: keep."
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.792",
-   "date": "2026-12-19",
-   "lane": "art2",
-   "tag": "Trees: crossroads pilot",
-   "file": "v0.792-tree1-tc.gif",
-   "title": "DRAFT: new trees, the west road by the wagon",
-   "note": "The west road toward the graveyard by the broken wagon: birch stands and oaks, today and new. The owl over the crossing now sits a little low inside its birch's crown; I'll lift it when this goes live. True game light. Draft only.",
-   "ask": [
-    "18. Next area: Wolfwood (with rusty needle clumps under the pines), then the graveyard? Recommendation: yes, Wolfwood next."
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.780",
-   "date": "2026-12-19",
-   "lane": "art2",
-   "tag": "Wolfwood forest floor, live",
-   "file": "v0.775-grd2-wolfroad.gif",
-   "title": "DRAFT: Wolfwood road, a few dark patches",
-   "note": "Your note: like the old Wolfwood road, a few dark patches, a tiny bit more lively. The dirt now has a few soft, darker damp patches in a couple of sizes, with plain dirt between. Flips between the last draft ('before') and this one ('new'). Only Wolfwood's road changed; the crossroads road you approved is the same. True game light. Owner, Dec 19 16:27: \"the road looks good\". Live with the floor, Dec 19 16:28.",
-   "ask": [
-    "10. The dark patches: about right? If you want a touch more, I'd add a few more rather than make them darker. Recommendation: about right",
-    "12. If 10 and 11 are yes, the new floor and road go live across all of Wolfwood. Recommendation: yes"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.780",
-   "date": "2026-12-19",
-   "lane": "art2",
-   "tag": "Wolfwood forest floor, live",
-   "file": "v0.775-grd2-wolf-bush.gif",
-   "title": "DRAFT: thick needles only under the pines",
-   "note": "Your note: needles under the pines, not the bushes. The thick dark carpet of needles now gathers only under the pine trees; the leafy trees and bushes don't get it. Flips 'before' and 'new' where pines stand next to leafy trees. The change is small here because the leafy treetops hide most of the ground under them. True game light. Owner, Dec 19 16:27: nothing seems to change and it reads as shadows. Going live as is; the needles under the pines get redone as visible rusty clumps in the tree pass (TREE1).",
-   "ask": [
-    "11. Do the leafy trees and bushes look clear of the pine carpet now? (The loose fallen needles across the whole floor stay.) Recommendation: yes"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.772",
-   "date": "2026-12-19",
-   "lane": "art2",
-   "tag": "Wolfwood forest floor, live",
-   "file": "v0.765-grd2-wolf-a.gif",
-   "title": "DRAFT: Wolfwood needles floor, the south road",
-   "note": "Walking up Wolfwood's road just north of the crossroads, flipping between today and the new floor. The road and paths are the same dirt as the crossroads' new road. Beside them the ground is packed earth with scuffs and a few pebbles, and the needles lie in soft patches: darker under the trees, rusty drifts in the open. Same dusk light, nothing brightened. Draft only, one spot. Owner, Dec 19 16:04: the road looks good; add a few more dark patches like the old Wolfwood road had, a tiny bit more lively (next draft).",
-   "ask": [
-    "1. The needles floor: right direction for Wolfwood? Recommendation: yes"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.772",
-   "date": "2026-12-19",
-   "lane": "art2",
-   "tag": "Wolfwood forest floor, live",
-   "file": "v0.765-grd2-wolf-b.gif",
-   "title": "DRAFT: Wolfwood needles floor, under the firs",
-   "note": "A close spot under the firs by a mossy patch, flipping between today and the new floor. Thick dark needles round the trunks, rusty drifts of fallen needles, moss in raised cushions with dark hollows between, the odd pine-cone group and a twig, with plain floor in between so it stays calm. At true dusk light the change is subtle on purpose. Draft only. Owner, Dec 19 16:11: reads as forest floor, not messy; moss good; needles only under the pines, not the bushes; live in all of Wolfwood once he's happy.",
-   "ask": [
-    "3. Under the firs: does it read as a forest floor, not noise? Recommendation: yes",
-    "4. The moss: the new cushions and hollows, or today's speckles? Recommendation: cushions",
-    "5. If yes, it goes live in all of Wolfwood (already built for the whole area), then the soft grey edge where the blight creeps in by the dead giant. Recommendation: yes, Wolfwood first"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.772",
-   "date": "2026-12-19",
-   "lane": "art2",
-   "tag": "Songbirds, live",
-   "file": "v0.765-bird1-songbirds.gif",
-   "title": "DRAFT: Songbirds in the crossroads",
-   "note": "The crossroads' crows are now small colourful songbirds (crows stay in the graveyard). They behave just like the crows: they sit and peck, take off when you walk up, fly right off the screen, then fly back in and land on their spot. True game light. They still use the crow's sound until Sound makes a chirp. Draft only. Owner, Dec 19 16:04: \"I really like the songbirds. All 3 of them look great.\" Now live.",
-   "ask": [
-    "6. Songbirds in the crossroads: keep them? Recommendation: yes",
-    "7. Do they show up enough at dusk, or colours a touch stronger (still nothing neon)? Recommendation: keep as they are"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.772",
-   "date": "2026-12-19",
-   "lane": "art2",
-   "tag": "Songbirds, live",
-   "file": "v0.765-bird1-close.gif",
-   "title": "DRAFT: The three songbirds up close",
-   "note": "A close look at the three birds on the crossroads road: a robin with a rusty breast, a soft yellow finch and a blue-grey one with a tan breast. They peck and turn, fly off when you come near, and land back one by one. True game light, 6x bigger. Owner, Dec 19 16:04: \"I really like the songbirds. All 3 of them look great.\" Now live.",
-   "ask": [
-    "8. Which colours: robin, finch, blue-grey, or all three mixed? Recommendation: all three, mixed",
-    "9. Size: about a crow's so they read on a phone, or smaller like real songbirds? Recommendation: keep this size"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.756",
-   "date": "2026-12-19",
-   "lane": "art2",
-   "tag": "Graveyard mood (darker ground), live",
-   "file": "v0.753-grd3-gymood-m.gif",
-   "title": "DRAFT: walking west from the crossroads toward the graveyard",
-   "note": "Your note: the graveyard's ground should be darker soil and darker grass, eased in as you walk toward it, not overdone. Here the crossroads' west road heads to the graveyard (left). From about ten tiles out, the ground slowly darkens and loses a little colour. The soil darkens a bit more than the grass. There's no line: the change drifts in with a soft wobble. Only the ground changes. Trees, props and the light stay as they are. The flip shows 'today' against 'new'. Draft only, true brightness. Owner, Dec 19 02:33: \"it all looks good\" (all 3 yes). Now live.",
-   "ask": [
-    "1. The lead-in from the crossroads: about right, too soft, or too strong? Recommendation: about right"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.756",
-   "date": "2026-12-19",
-   "lane": "art2",
-   "tag": "Graveyard mood (darker ground), live",
-   "file": "v0.753-grd3-gymood-n.gif",
-   "title": "DRAFT: the graveyard's gate, at full strength",
-   "note": "At the gate the graveyard's ground has reached its full mood: the road and the grass inside the fence are darker and greyer than out on the crossroads. The two maps share their border, so there's no jump where one area hands over to the other. Draft only, true brightness. Owner, Dec 19 02:33: \"it all looks good\" (all 3 yes). Now live.",
-   "answered": true
-  },
-  {
-   "version": "v0.756",
-   "date": "2026-12-19",
-   "lane": "art2",
-   "tag": "Graveyard mood (darker ground), live",
-   "file": "v0.753-grd3-gymood-y.gif",
-   "title": "DRAFT: inside, among the graves",
-   "note": "Inside, among the headstones: about 11% darker grass and 17% darker soil, a little less colour. The stones and the fog are unchanged. Draft only, true brightness. Owner, Dec 19 02:33: \"it all looks good\" (all 3 yes). Now live.",
-   "ask": [
-    "2. Inside the graveyard: is this dark enough, or go one step darker? Desk's rule is to carry the mood with several small things (ground, trees, birds, sound) rather than one big one, so I'd keep the ground at this level. Recommendation: keep",
-    "3. If yes, it goes live in the graveyard and the crossroads' west end, and I start the Wolfwood needles pilot. Same lead-in idea for Wolfwood's sick side later? Recommendation: yes"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.739",
-   "date": "2026-12-19",
-   "lane": "art2",
-   "tag": "Town stone (Town 1), live",
-   "file": "v0.739-cob4-t.gif",
-   "title": "LIVE: Town 1 stone, the square",
-   "note": "Live now. Round 3's stones with your last note: the whole missing stones are gone. Instead, a few stones have a small broken patch in part of them, filled with the same dirt as the town's paths so they blend in. The new grass and dirt surround the square. The flip shows 'today', the old slabs, against 'new'. True brightness."
-  },
-  {
-   "version": "v0.739",
-   "date": "2026-12-19",
-   "lane": "art2",
-   "tag": "Town stone (Town 1), live",
-   "file": "v0.739-cob4-k.gif",
-   "title": "LIVE: Town 1 stone, up to the bank",
-   "note": "Live now: the stone forecourt runs the bank's full width up to his steps. True brightness."
-  },
-  {
-   "version": "v0.736",
-   "date": "2026-12-19",
-   "lane": "art2",
-   "tag": "Draft: town stone pass (Town 1)",
-   "file": "v0.736-cob3-t.gif",
-   "title": "DRAFT: Town 1 stone round 3, the square",
-   "note": "Round 2's big calm stones, the direction you said was on track, now with some flair. About one stone in six has a story: some are cracked across, split in two, or chipped at a corner, and a few are a shade darker or lighter. Moss creeps along the joints at the edges and in a few damp patches, and the odd stone has sunk away, showing dirt and a blade of grass. The new grass and dirt surround the square. 'today' is the live town. Draft only, true brightness. Owner, Dec 19 01:10: \"this looks fantastic ... this is really coming together\"; keep it, but the whole missing stones didn't read: make them small broken patches in the same dirt as around it. Done and live.",
-   "ask": [
-    "1. Town stone round 3: is this the right amount of flair? If yes, it goes live in Town 1 with the new grass and the bank forecourt, then on the rest of the town's stone. Recommendation: yes",
-    "2. Moss and sunken stones: keep, fewer, or more? Recommendation: keep"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.736",
-   "date": "2026-12-19",
-   "lane": "art2",
-   "tag": "Draft: town stone pass (Town 1)",
-   "file": "v0.736-cob3-k.gif",
-   "title": "DRAFT: Town 1 stone round 3, up to the bank",
-   "note": "The bank's stone forecourt with the same flair. Draft only, true brightness. Owner, Dec 19 01:10: \"this looks fantastic ... this is really coming together\"; keep it, but the whole missing stones didn't read: make them small broken patches in the same dirt as around it. Done and live.",
-   "answered": true
-  },
-  {
-   "version": "v0.734",
-   "date": "2026-12-19",
-   "lane": "art2",
-   "tag": "Draft: town stone pass (Town 1)",
-   "file": "v0.734-cob2-square.gif",
-   "title": "DRAFT (round 2): Town 1 stone round 2, the square",
-   "note": "Round 2 after your note that round 1 was too hectic. Big worn paving stones now, about four times the size of round 1's. The joints are only a little darker than the stone, the tones sit close together, and the wear comes in big soft patches, so nothing is busy. The new grass and dirt from the crossroads are on around the square in this draft too, so you can see them next to the stone. 'today' is the live town. Draft only, at true brightness. Owner, Dec 19 00:57: \"absolutely on the right track\" (the forecourt too); wants it more dynamic, some broken stones, a bit of flair. Round 3 does that.",
-   "ask": [
-    "1. Town stone round 2: is this calm enough, with the right stone size? If yes, it goes live with the new grass, then the rest of the town's stone. Recommendation: yes"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.734",
-   "date": "2026-12-19",
-   "lane": "art2",
-   "tag": "Draft: town stone pass (Town 1)",
-   "file": "v0.734-cob2-bank.gif",
-   "title": "DRAFT (round 2): Town 1 stone round 2, up to the bank",
-   "note": "The stone now runs the bank's full width up to his steps, a forecourt joined to the square, so the entrance stands out. Before, there was only a one-tile walk to his door. The same big stones and the new grass. Draft only. True brightness. Owner, Dec 19 00:57: \"absolutely on the right track\" (the forecourt too); wants it more dynamic, some broken stones, a bit of flair. Round 3 does that.",
-   "ask": [
-    "2. The stone forecourt up to the bank: good? Recommendation: yes"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.732",
-   "date": "2026-12-19",
-   "lane": "art2",
-   "tag": "Draft: cobblestone pass (Town 1)",
-   "file": "v0.732-cob1-square.gif",
-   "title": "DRAFT (round 1): Town 1 cobblestones, the square",
-   "note": "The same love pass as the ground and road, now on Town 1's square. The tag at top left flips between 'today', meaning the big flat grey slabs on a grid, and 'new', meaning the cobbles. New: small, rounded stones in loose rows that never line up into a grid, each lit from the top-left with a lighter top edge. The stones vary a little in colour: grey, a few warmer, a few bluish. They're worn lighter and smoother in the middle where people walk most. At the square's edge they thin out, with a few stones missing and dirt and moss in the gaps, so the square sits in the grass instead of ending on a hard line. My first try had smaller stones and read as brick, so I made them bigger and rounder. Draft only, the live game is unchanged. True brightness. Owner, Dec 19 00:49: too hectic, too busy; make the stones bigger, and it needn't be cobbles. Round 2 does that.",
-   "ask": [
-    "1. Town cobbles: is this the direction? If yes, they go live in the square, then on the town's other stone ground. Recommendation: yes",
-    "2. Stone size: keep, bigger, or smaller? Recommendation: keep",
-    "3. The worn, lighter middle where people walk: keep, more, or less? Recommendation: keep"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.726",
-   "date": "2026-12-19",
-   "lane": "art2",
-   "tag": "Draft: road pass (crossroads)",
-   "file": "v0.726-road4-a.gif",
-   "title": "DRAFT: Road take 4, the crossing",
-   "note": "Take 4, after your note on take 3 ('too light, darker with lighter patches'). The dirt is back to a dark brown, close to today's road, and the lighter dusty patches show clearly on top of it, each with a soft rim. Take 3's fine grain stays: tiny pits and the odd pebble, now a little darker so they don't lift the road. The ragged grassy edges stay too. Same flip, 'today' against 'new', with your passed ground on in both. Draft only, at true brightness. Owner, Dec 19 00:32: \"this path looks much better. I like it\": live in the crossroads with the new ground.",
-   "ask": [
-    "1. Road take 4: is this the look (dark dirt, lighter patches, fine grain)? If yes, it goes live in the crossroads together with the ground, then on the other roads. Recommendation: yes",
-    "2. The light patches: more of them, fewer, or keep as is? Recommendation: keep"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.726",
-   "date": "2026-12-19",
-   "lane": "art2",
-   "tag": "Draft: road pass (crossroads)",
-   "file": "v0.726-road4-r.gif",
-   "title": "DRAFT: Road take 4, the north road",
-   "note": "The straight road north: dark dirt with lighter patches and the fine grain. True brightness.",
-   "answered": true
-  },
-  {
-   "version": "v0.726",
-   "date": "2026-12-19",
-   "lane": "art2",
-   "tag": "Draft: road pass (crossroads)",
-   "file": "v0.726-road4-g.gif",
-   "title": "DRAFT: Road take 4, the path up to Gnawbone",
-   "note": "The path to Gnawbone in the same dark dirt, tapering off the road. True brightness. Owner, Dec 19 00:32: \"this path looks much better. I like it\": live in the crossroads with the new ground.",
-   "ask": [
-    "3. The path to Gnawbone as the same dirt as the road: good? Recommendation: yes"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.721",
-   "date": "2026-12-18",
-   "lane": "art2",
-   "tag": "Draft: road pass (crossroads)",
-   "file": "v0.721-road3-a.gif",
-   "title": "DRAFT (take 3): Road take 3, the crossing",
-   "note": "Take 3 follows your reference, the 'Brown Pixel Art Dirt with Scattered Stones'. The checker is gone: take 2 picked each shade from a repeating grid, and now the shades come from soft random patches, toned down so they barely show. The grain does the work now: tiny pits all over, each a dark pixel with a lit pixel above it, plus the odd tiny pebble. Ragged grassy edges as before. Same flip, with your passed ground on in both. Draft only. True brightness. Owner, Dec 19 00:20: too light and thin; he wants it darker with lighter patches. Take 4 does that.",
-   "ask": [
-    "1. Road take 3: is this the look? If yes, it goes live in the crossroads together with the ground, then on the other roads. Recommendation: yes",
-    "2. Grain: right amount, more, or less? Recommendation: keep"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.721",
-   "date": "2026-12-18",
-   "lane": "art2",
-   "tag": "Draft: road pass (crossroads)",
-   "file": "v0.721-road3-r.gif",
-   "title": "DRAFT (take 3): Road take 3, the north road",
-   "note": "The straight road north with the same grain and soft patches. True brightness.",
-   "answered": true
-  },
-  {
-   "version": "v0.721",
-   "date": "2026-12-18",
-   "lane": "art2",
-   "tag": "Draft: road pass (crossroads)",
-   "file": "v0.721-road3-g.gif",
-   "title": "DRAFT (take 3): Road take 3, the path up to Gnawbone",
-   "note": "The path to Gnawbone is the same dirt and grain, tapering off the road. True brightness. Owner, Dec 19 00:20: too light and thin; he wants it darker with lighter patches. Take 4 does that.",
-   "ask": [
-    "3. The path to Gnawbone as the same dirt as the road: good? Recommendation: yes"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.717",
-   "date": "2026-12-18",
-   "lane": "art2",
-   "tag": "Draft: road pass (crossroads)",
-   "file": "v0.717-road2-a.gif",
-   "title": "DRAFT (take 2): Road take 2, the crossing",
-   "note": "Take 2 has the same flip, 'today' against 'new', with your passed ground on in both. The groove, the cobbles and the stones are gone. Now it's just a normal dirt road with some wear and tear: soft dusty and damp stretches instead of one flat brown, clumps of darker grit, the odd damp hollow and light scuffs, and ragged edges where the grass creeps in. Draft only, the live game is unchanged. Filmed at true brightness. Owner, Dec 18 22:22: better, but too checkery; take 3 follows his reference.",
-   "ask": [
-    "1. Road take 2: is this the look (plain dirt, a little wear and tear, ragged edges)? If yes, it goes live in the crossroads together with the ground, then on the other roads. Recommendation: yes",
-    "2. More or less wear: more dusty and damp patches, fewer, or keep as is? Recommendation: keep"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.717",
-   "date": "2026-12-18",
-   "lane": "art2",
-   "tag": "Draft: road pass (crossroads)",
-   "file": "v0.717-road2-r.gif",
-   "title": "DRAFT (take 2): Road take 2, the north road",
-   "note": "The straight road north. The old painted rut lines are gone; it's plain worn dirt with soft patches and ragged grassy edges. True brightness.",
-   "answered": true
-  },
-  {
-   "version": "v0.717",
-   "date": "2026-12-18",
-   "lane": "art2",
-   "tag": "Draft: road pass (crossroads)",
-   "file": "v0.717-road2-g.gif",
-   "title": "DRAFT (take 2): Road take 2, the path up to Gnawbone",
-   "note": "The dirt path from the road up to Gnawbone's pit is now the same dirt as the road, so it reads as the road tapering off into a narrower path rather than a different ground. Its edges are ragged too, but less so, so the narrow path never breaks up. True brightness. Owner, Dec 18 22:22: better, but too checkery; take 3 follows his reference.",
-   "ask": [
-    "3. The path to Gnawbone as the same dirt as the road: good? Recommendation: yes"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.715",
-   "date": "2026-12-18",
-   "lane": "art2",
-   "tag": "Draft: road pass (crossroads)",
-   "file": "v0.714-road1-a.gif",
-   "title": "DRAFT (take 1, not used): Road pilot, the crossing",
-   "note": "The new ground you passed is on in both halves. The tag at top left flips between 'today', meaning today's road, and 'new', meaning the road draft. New: one worn groove runs down the middle of each road, the way horses and feet would wear it, and it bends where the roads meet. The road is no longer one flat brown: it has dusty and damp stretches and clumps of darker grit. The edges are ragged, with grass creeping in here and there. A few broken, half-sunk cobbles sit at the crossing itself as a nod to Town 1, with plain dirt where the rest were lost. This is a draft only, and the live game is unchanged. Filmed at true brightness, not brightened. Owner, Dec 18 21:55: no on this take: the groove and the cobbles didn't read. Take 2 is a plain dirt road with a general love pass.",
-   "ask": [
-    "1. Road pilot: is this the direction (groove down the middle, ragged edges, darker grit)? If yes, it goes live in the crossroads with the ground, then on the other roads. Recommendation: yes",
-    "2. Cobbles at the crossing: right amount, more, or fewer? Recommendation: keep as is",
-    "3. The groove: keep it as wide as this, or make it thinner, like a single foot trail? Recommendation: a touch thinner"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.715",
-   "date": "2026-12-18",
-   "lane": "art2",
-   "tag": "Draft: road pass (crossroads)",
-   "file": "v0.714-road1-r.gif",
-   "title": "DRAFT (take 1, not used): Road pilot, the north road",
-   "note": "The same flip on the straight road north toward the bridge. The old ruts that looked painted on are gone. In their place, a worn groove wanders down the middle and breaks now and then, with ragged grassy edges and little groups of stones near the sides. Filmed at true brightness.",
-   "answered": true
-  },
-  {
-   "version": "v0.706",
-   "date": "2026-12-18",
-   "lane": "art2",
-   "tag": "Live: ashcaller, 8 directions",
-   "file": "v0.694-ash9-ingame.gif",
-   "title": "LIVE: The ashcaller in the game, 8 directions",
-   "note": "He's in. Filmed in the Ruined Chapel at the game's real brightness and speed. First he walks a loop so you see every direction, his whirl of ash still turning in his hand and trailing behind him as he moves. Then you step round him and he turns to face you and throws Ash Bolt from all 8 sides; the bolt now leaves from the fire in his hand instead of his chest. Last, his close-up fire swing from four sides. When he dies he still falls facing forward. His damage, cast time and range are unchanged.",
-   "ask": []
+   "tag": "live",
+   "file": "v0.888-bank-barrels.png",
+   "title": "IN GAME: Barrels up against the bank",
+   "note": "Moved one step in beside the bank, so the stone lantern no longer stands in front of them. Phone view, true light."
   }
  ],
  "sub": "Only new work you haven't passed yet. Each question sits right under its clip. Once you pass something, it leaves this page."

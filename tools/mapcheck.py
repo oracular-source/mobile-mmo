@@ -283,7 +283,7 @@ def check_joins(m):
             for x in range(W):
                 if lo <= (x if ns else y) <= hi and 0 <= y + dy < len(h) and 0 <= x + dx < len(h[0]):
                     if (y if ns else x) > last:
-                        if up is m and g[y][x] not in 'TFf': E.append(f'join {side}: tile {x},{y} is past the way out to {to}, so it must be closed woods')
+                        if up is m and g[y][x] not in 'TFf#': E.append(f'join {side}: tile {x},{y} is past the way out to {to}, so it must be closed woods')
                         continue
                     shared.append((x, y))
                     if g[y][x] != h[y + dy][x + dx]: E.append(f"join {side}: tile {x},{y} is {g[y][x]!r} here but {h[y + dy][x + dx]!r} in {to}")
