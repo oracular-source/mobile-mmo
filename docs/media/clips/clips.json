@@ -19353,6 +19353,7 @@
   "answered": true
  },
  {
+  "note": "The same fight as before with the new lurch on every swing: you walk round him and he turns and lunges at you from each side.",
   "version": "v0.693",
   "date": "2026-12-18",
   "lane": "art2",
@@ -22327,6 +22328,7 @@
   "passed": true
  },
  {
+  "note": "The same fight as before with the new lurch on every swing: you walk round him and he turns and lunges at you from each side.",
   "version": "v0.693",
   "date": "2026-12-18",
   "lane": "art2",
@@ -22590,6 +22592,7 @@
   "passed": true
  },
  {
+  "note": "The same fight as before with the new lurch on every swing: you walk round him and he turns and lunges at you from each side.",
   "version": "v0.693",
   "date": "2026-12-18",
   "lane": "art2",
@@ -26767,8 +26770,9 @@
    "1. Put the spread-out trees in the game for Wolfwood, the graveyard's outside and the crossroads' north side? My pick: yes.",
    "2. Is Wolfwood dense enough to still feel like a forest? My pick: yes; if it feels thin, I'd add about 30 more trees on the west side only.",
    "3. Close the corner where three areas meet with a short run of old graveyard fence? My pick: yes, it belongs there and it's plain you can't walk through."
-<<<<<<< HEAD
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.901",
@@ -26964,10 +26968,6 @@
   "file": "v0.901-old1-cart-today.gif",
   "title": "DRAFT: CART TODAY (for comparison)",
   "note": "True light, 6x."
-=======
-  ],
-  "passed": true,
-  "answered": true
  },
  {
   "version": "v0.900",
@@ -26977,6 +26977,5 @@
   "file": "v0.900-ironshell-glade.png",
   "title": "IN GAME: Ironshell's pond",
   "note": "A loose ring of trees round his pond, open where you walk in from the south-east. True light, twice the size."
->>>>>>> 896949b (Live: trees spread out in Wolfwood, round the graveyard and on the crossroads' north side; Ironshell's pond keeps a ring of trees (THIN1 done))
  }
 ]
