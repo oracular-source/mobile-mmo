@@ -148,6 +148,7 @@ function* buildAreaGen(id){
   if(A.instance)A.spawns.forEach(sp=>{sp.noRespawn=true});
   // Walk map for the game's blocked(): 0 open, 2 water, 3 scenery, 5 buildings.
   for(let y=0;y<h;y++){A.map[y]=[];for(let x=0;x<w;x++){const t=AREA_TILES[rows[y][x]];A.map[y][x]=t.walk?0:(t.tags.indexOf('water')>=0?2:3)}}
+  if(throneOn(A))A.objs=A.objs.filter(o=>!(o.kind==='weapon_rack'&&o.x===28&&o.y===7));
   A.objs.forEach(o=>{if(!o.blocks)return;const m=OBJECT_SOLID[o.kind]; // partly solid objects (the giant tree) only block their marked tiles
     for(let y=o.y;y<o.y+o.h;y++)for(let x=o.x;x<o.x+o.w;x++)if(!m||m[y-o.y][x-o.x]==='#')A.map[y][x]=5;});
   // Slow ground (v0.63): flood water slows everyone who wades it, you and the mobs (moveToward, fx.js). Floaters skim over.
@@ -778,6 +779,8 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
       else if(n==='bones')drawBones(R,bx,by,ah(tx,ty,11));
       else if(n==='stairs'){const W_=m=>m==='rock'||m==='bone_niche';drawCutStairs(R,bx,by,W_(name(tx-1,ty)),W_(name(tx+1,ty)),name(tx,ty-1)==='stairs')}
       else if(n==='stone_wall'){const isW=(x,y)=>{const m=name(x,y)||joinName(A,x,y);return m==='stone_wall'||m==='gate'||A.objs.some(o=>o.kind==='town_gate'&&x>=o.x&&x<o.x+o.w&&y>=o.y+o.h-1&&y<o.y+o.h)}; /* v0.172: runs on under the gatehouse's towers */ (GATE2_TAKE&&GATE2_AREAS[A.id]?gate2Wall:drawStoneWall)(R,g,bx,by,isW(tx,ty-1),isW(tx,ty+1),isW(tx+1,ty),isW(tx-1,ty),tx,ty)}
+      else if(n==='stone_wall'){const isW=(x,y)=>{const m=name(x,y)||joinName(A,x,y);return m==='stone_wall'||m==='gate'||A.objs.some(o=>o.kind==='town_gate'&&x>=o.x&&x<o.x+o.w&&y>=o.y+o.h-1&&y<o.y+o.h)}; /* v0.172: runs on under the gatehouse's towers */ drawStoneWall(R,g,bx,by,isW(tx,ty-1),isW(tx,ty+1),isW(tx+1,ty),isW(tx-1,ty),tx,ty)}
+      else if(n==='pillar'&&throneOn(A)){const r=ah(tx,ty,17);ctPic(R,bx,by,r<0.25&&ty>12?'pillar_c':(tx+ty)%2?'pillar_a':'pillar_b')} // none broken in the throne room itself (rows 2-12)
       else if(n==='pillar')drawColumn(R,g,bx,by,ah(tx,ty,17));
       else if(n==='palisade'){const isP=(x,y)=>name(x,y)==='palisade';drawPalisade(R,bx,by,isP(tx-1,ty),isP(tx+1,ty),tx,ty)}
       else if(n==='rail_fence'){const isJ=(x,y)=>{const m=name(x,y);return m==='rail_fence'||m==='rail_gate'||m==='palisade'||m==='stone_wall'},isR=(x,y)=>name(x,y)==='rail_fence';drawRailFence(R,g,bx,by,isJ(tx-1,ty),isJ(tx+1,ty),isR(tx,ty-1),isR(tx,ty+1),tx,ty)}
@@ -876,8 +879,21 @@ const BUSH_MIX={crossroads:[['W',0.4],['E',0.18],['D',0.16],['C',0.14],['A',0.12
 function opPic(R,k,X,Y,look){const r=ah(X/T,Y/T,151),t=look||(OP_TAKE[k]==='M'?(r<0.4?'A':r<0.75?'B':'C'):OP_TAKE[k]);if(!t||typeof OLDPROPS==='undefined')return false;const P=OLDPROPS.pal,O=OLDPROPS[k][t];O.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+O.ox+x,Y+O.oy+y,1,1,P[r[x]])});return true}
 // Crypt props love pass (Art 2, live Dec 20): new wood and stone coffins, braziers and wall torches as pictures (js/data/cryptprops.js,
 // tools/cryptprops/draw.py). Only in the crypt so far; the other coffin versions stay as they were for now.
-const cpKind=(A,o)=>!A||A.id!=='crypt'?'':o.kind==='brazier'||o.kind==='sconce'?o.kind:o.kind==='coffin'&&(o.opt==='wood'||!o.opt||o.opt==='stone')?'coffin_'+(o.opt||'stone'):'';
-function cpPic(R,X,Y,k){const P=CRYPTPROPS.pal,t=CRYPTPROPS.props[k];t.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+t.ox+x,Y+t.oy+y,1,1,P[r[x]])})}
+const cpKind=(A,o)=>!A||A.id!=='crypt'?'':TOMBS_ON&&tombKind(o)||(o.kind==='brazier'||o.kind==='sconce'?o.kind:o.kind==='coffin'&&(o.opt==='wood'||!o.opt||o.opt==='stone')?'coffin_'+(o.opt||'stone'):'');
+// The rest of the crypt's dead (Art 2 DRAFT, Dec 20; only with ?tombs=1): every coffin version, tombs, slabs and the robber from the same tool.
+// Wood and stone coffins come in two looks, picked from the spot so neighbours differ.
+const TOMBS_ON=typeof location!=='undefined'&&/[?&]tombs=1\b/.test(location.search);
+function tombKind(o){const k=o.kind,ab=((o.x>>1)+o.y)&1?'B':'A',v=o.opt||'';let n='';
+  if(k==='coffin')n='tc_'+(v||'stone')+(!v||v==='stone'||v==='wood'||v==='wood_ajar'?ab:'');
+  else if(k==='open_coffin')n='open_'+(o.x*7+o.y*3)%4;else if(k==='smashed_coffin')n='smashed';else if(k==='robber_remains')n='robber';
+  else if(k==='sarcophagus')n='sarc_'+(v||'plain');else if(k==='slab')n=(o.x+o.y)>>2&1?'slab_body':'slab_bare';
+  return CRYPTPROPS.props[n]?n:''}
+function cpPic(R,X,Y,k){const P=CRYPTPROPS.pal,t=CRYPTPROPS.props[k],put=t=>t.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+t.ox+x,Y+t.oy+y,1,1,P[r[x]])});
+  if(t.loose&&t.under)loose(()=>put(t.loose));put(t);if(t.loose&&!t.under)loose(()=>put(t.loose))} // loose: pieces on the floor, they never block
+// The Skeleton King's set, DRAFT (Art 2, Dec 20): ?throneset=1 draws a new throne, banners, pillars and weapon racks in the crypt
+// (js/data/cryptthrone.js, tools/cryptthrone/draw.py) and hides the lone rack in the throne room. Off without the switch.
+const THRONESET=typeof location!=='undefined'&&/[?&]throneset=1\b/.test(location.search)&&typeof CRYPTTHRONE!=='undefined',throneOn=A=>THRONESET&&!!A&&A.id==='crypt';
+function ctPic(R,X,Y,k){const P=CRYPTTHRONE.pal,t=CRYPTTHRONE.props[k];t.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+t.ox+x,Y+t.oy+y,1,1,P[r[x]])})}
 function log2Take(look){const L=LOGCANDLE2.logs;return L[LOG2_TAKE||look]||L.A}
 function candle2Take(look){const L=LOGCANDLE2.candles;return L[CANDLE2_TAKE||look]||L.A}
 function lcPic(R,X,Y,t){const P=LOGCANDLE2.pal;t.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+t.ox+x,Y+t.oy+y,1,1,P[r[x]])})}
@@ -1934,6 +1950,7 @@ function drawCryptProp(g,R,o,X,Y,W,H,shadow){const k=o.kind,r=ah(o.x,o.y,90);
     else{const px=Math.min(m(4),m(15));R(px,Y,12,4,AP.out);R(px+1,Y+1,10,2,'#8a8478');R(px+3,Y-2,6,4,AP.out);R(px+4,Y-1,4,2,AP.bone);R(px+4,Y-1,4,1,'#d8d0c0');R(px+5,Y,1,1,AP.out);R(px+8,Y,1,1,AP.bone); // platter, a boar's skull, a tusk
       const jx=Math.min(m(18),m(24));R(jx,Y,7,4,AP.out);R(jx+1,Y+1,5,2,AP.clay);R(jx+1,Y+1,5,1,AP.clayHi);R(jx-4,Y+3,4,1,'#3a1418')} // a jug on its side, its spill
     return true}
+  if(k==='weapon_rack'&&throneOn(PAINT_A)){ctPic(R,X,Y,'rack');return true}
   if(k==='weapon_rack'){
     // A guard's rack: two posts and a crossbar, three rusty spears standing in it, a dented round shield at the foot.
     shadow(X+1,Y+13,15,2);R(X+1,Y+2,3,12,AP.out);R(X+2,Y+3,1,10,AP.wood);R(X+12,Y+2,3,12,AP.out);R(X+13,Y+3,1,10,AP.wood);R(X+1,Y+5,14,2,AP.out);R(X+2,Y+5,12,1,AP.woodHi);
@@ -1942,6 +1959,7 @@ function drawCryptProp(g,R,o,X,Y,W,H,shadow){const k=o.kind,r=ah(o.x,o.y,90);
   if(k==='crown_shards'){
     // Broken pieces of the King's crown on the steps: three gold points, a lost red stone. The key you summon him with.
     [[3,9],[8,6],[11,11]].forEach(([dx,dy])=>{R(X+dx-1,Y+dy-1,5,4,AP.out);R(X+dx,Y+dy+1,3,1,AP.bell);R(X+dx+1,Y+dy,1,1,AP.bellHi);R(X+dx+1,Y+dy-1,1,1,AP.goldHi)});R(X+6,Y+12,2,2,AP.out);R(X+6,Y+12,1,1,AP.redHi);return true}
+  if(k==='king_banner'&&throneOn(PAINT_A)){ctPic(R,X,Y,'banner');return true}
   if(k==='king_banner'){
     // The King's banner on the wall: a pole, purple cloth with a gold crown, rotted to rags at the bottom.
     const x=X+4,y=Y+1;R(x-2,y-1,12,2,AP.out);R(x-1,y-1,10,1,AP.woodHi);
@@ -2545,6 +2563,7 @@ function drawObj(g,R,o){
     R(X,Y-8,6,8,AP.out);R(X+1,Y-7,4,6,AP.stoneHi);R(X+10,Y-5,5,5,AP.out);R(X+11,Y-4,3,3,AP.stone);
     R(X+8,Y-8,1,6,AP.stoneDk);R(X+9,Y-2,1,4,AP.stoneDk);R(X+7,Y+1,2,1,'#a8a48a');R(X+8,Y+4,1,1,'#a8a48a');
     R(X+1,Y-8,3,1,AP.moss);R(X+2,Y+9,4,1,AP.moss);R(X+3,Y+12,2,1,AP.moss);R(X+11,Y+8,3,2,AP.out);R(X+12,Y+8,1,1,AP.stoneHi);return}
+  if(k==='throne'&&throneOn(PAINT_A)){ctPic(R,X,Y,'throne');return}
   if(k==='throne'){
     // The Skeleton King's throne: a high-backed stone seat on a dais, a skull on the crest.
     shadow(X+2,Y+H-3,W-2,4);R(X,Y+H-8,W,8,AP.out);R(X+1,Y+H-7,W-2,6,AP.stoneDk);R(X+1,Y+H-7,W-2,1,AP.stone);
