@@ -259,7 +259,7 @@ function flameUnderPic(f,t){const c=t.tree.c;if(!c||!c.width||typeof furMask!=='
 function flameLines(A){
   const fit=(f,x0,y0,x1,y1,foot)=>{if(f.by==null||f.k==='hung_censer'||f.k==='censer')return;let own=null,d=9;
     for(const t of A.trees){const q=Math.abs(t.y-f.by);if(q<d&&(t.prop||t.obj||q<=1)&&t.b[0]<=x0+3&&t.b[2]>=x1-3&&t.b[1]<=y1&&t.b[3]>=y0){own=t;d=q}}
-    f.by=own?own.y-0.01:foot-2}; // -0.01: level with it counts as in front, as it does for the object
+    f.by=own?own.y+(D1PROPS_ON&&f.k==='altar'?0.01:-0.01):foot-2}; // -0.01: level with it counts as in front, as it does for the object
   A.flames.forEach(f=>fit(f,f.x-2,f.y-6,f.x+6,f.y+1,f.y+1));
   (A.caps||[]).forEach(f=>fit(f,f.x,f.y-4,f.x+14,f.y+12,f.y+12));(A.fox||[]).forEach(f=>fit(f,f.x,f.y,f.x+14,f.y+12,f.y+12))}
 // Light that follows the room (v0.95, owner picked B Nov 25, look of A Nov 27). Every fixed light in the area is worked out
@@ -914,6 +914,8 @@ function ctPic(R,X,Y,k){const P=CRYPTTHRONE.pal,t=CRYPTTHRONE.props[k];t.rows.fo
 // D1PASS props (Art 1 DRAFT, Dec 23): Dungeon 1's old props as pictures (js/data/d1p_*.js, tools/d1props/), only with ?d1props=1 until the owner's OK.
 const D1PROPS_ON=typeof location!=='undefined'&&/[?&]d1props=1/.test(location.search);
 function d1Prop(A,o){if(!D1PROPS_ON||!(IN_D1(A)||D1ALL.has(o.kind)))return null;const L=D1USE[o.kind+':'+(o.opt||'')]||D1USE[o.kind];return L?D1SET[L[(o.x*7+o.y*3)%L.length]]||null:null}
+// Has the finale's flood reached this carpet? Then it isn't drawn at all (owner, Dec 6; same tiles as the old carpet's check in drawCryptProp).
+function carpetSunk(A,o){if(A)for(let y=o.y;y<o.y+o.h;y++)for(let x=o.x;x<o.x+o.w;x++){const c=A.rows[y]&&A.rows[y][x];if(c&&AREA_TILES[c].tags.indexOf('flood')>=0)return true}return false}
 function d1PropPic(R,X,Y,t,shadow){(t.sh||[]).forEach(s=>shadow(X+s[0],Y+s[1],s[2],s[3]));const put=()=>t.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+t.ox+x,Y+t.oy+y,1,1,t.pal[r[x]])});
   if(!t.hit){put();return}loose(put);if(HB_CUR)t.hit.forEach(h=>HB_CUR.push(X+h[0],Y+h[1],h[2],h[3]))} // hit: the solid shape is given, not read off the picture (cover in the Bellringer's fight)
 function d1Embers(A){A.objs.forEach(o=>{const t=d1Prop(A,o);if(t&&t.ember)t.ember[[0,1,2,1,3,2][Math.floor(time*3.5)%6]].forEach(e=>{lx.fillStyle=e[2];lx.fillRect(o.x*T+e[0],o.y*T+e[1],1,1)})})} // the casting pit's coals breathe
@@ -2395,7 +2397,7 @@ function drawObj(g,R,o){
   const bricks=(x,y,w,h,base,hi)=>{R(x,y,w,h,base);for(let yy=0;yy<h;yy+=4){R(x,y+yy,w,1,AP.mortar);const off=(yy/4)%2?4:0;for(let xx=off;xx<w;xx+=8)R(x+xx,y+yy,1,4,AP.mortar);if(hi)for(let xx=off+1;xx<w;xx+=8)R(x+xx,y+yy+1,3,1,hi)}};
   if(k==='frog_rock'){drawFrogRock(R,X,Y);return}
   if(o.cp){cpPic(R,X,Y,o.cp);return}
-  const dp=d1Prop(PAINT_A,o);if(dp){d1PropPic(R,X,Y,dp,shadow);return}
+  const dp=!(k==='carpet'&&carpetSunk(PAINT_A,o))&&d1Prop(PAINT_A,o);if(dp){d1PropPic(R,X,Y,dp,shadow);return}
   if(drawTownProp(g,R,o,X,Y,W,H,shadow))return;
   if(drawChapelProp(g,R,o,X,Y,W,H,shadow))return;
   if(drawDungeonProp(g,R,o,X,Y,W,H,shadow))return;
