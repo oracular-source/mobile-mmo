@@ -31,6 +31,7 @@ func step(dt: float) -> void:
 		if not m.dead:
 			MonsterBehaviours.tick_mob(s, m, dt)
 	_run_timers()
+	AreaRooms.tick(s, dt)
 	s.time += dt
 	s.tick_n += 1
 	Travel.apply(s)
@@ -82,6 +83,8 @@ func _apply(p: PlayerModel, it: Intent) -> void:
 		Intent.Kind.RESPAWN:
 			if p.dead:
 				Combat.respawn(s, p)
+		Intent.Kind.LEAVE_RUN:
+			s.run.leave(s, p)
 		Intent.Kind.DEV:
 			if dev:
 				_dev(p, String(it.ability_id))

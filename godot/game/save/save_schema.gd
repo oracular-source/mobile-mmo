@@ -6,13 +6,13 @@ extends RefCounted
 ## To change what is saved: raise VERSION, write the new shape in pack/unpack, and add an upgrade step below that turns
 ## the version before it into the new one. Never edit an old step: someone's phone may still hold that version.
 ##
-##   { version, build, last: "warrior", settings: {zoom}, characters: { warrior: {level, xp, ...} } }
+##   { version, build, last: "warrior", settings: {zoom}, gates: {id: 1}, characters: { warrior: {level, xp, ...} } }
 
 const VERSION := 2
 
 
 static func fresh() -> Dictionary:
-	return {"version": VERSION, "build": BuildStamp.ID, "last": "", "settings": {}, "characters": {}}
+	return {"version": VERSION, "build": BuildStamp.ID, "last": "", "settings": {}, "gates": {}, "characters": {}}
 
 
 ## version -> the step that makes the next version out of it. Runs oldest first.
@@ -110,8 +110,9 @@ static func _stand(s: GameState, p: PlayerModel, d: Dictionary) -> void:
 	if not AreaStore.has(area) or not s.enter_area(area):
 		s.enter_area(START_AREA)
 		at = s.map.start
-	# A map can change between builds: if the old spot is inside something now, start at the area's own start.
-	Travel.place(s, p, s.map.start if s.map.blocked(at.x, at.y) or s.map.wet_at(at.x, at.y) else at)
+	# A map can change between builds: if the old spot is inside something now, start at the area's own start. A dungeon run
+	# isn't saved, so you're at the foot of its stairs with a fresh one.
+	Travel.place(s, p, s.map.start if s.map.instance or s.map.blocked(at.x, at.y) or s.map.wet_at(at.x, at.y) else at)
 	if bool(d.get("dead", false)):               # closing the game while dead is the same as pressing Respawn
 		Combat.respawn(s, p)
 	else:

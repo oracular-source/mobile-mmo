@@ -21,14 +21,19 @@ var travel: Dictionary = {}          # a trip asked for this tick {player, to, a
 var _areas: Dictionary = {}          # area id -> [GameMap, Pathing]: areas already loaded, for walking back in
 var world_reactions: Array[Callable] = []   # kill payout's last step: quest credit, seals, a finale (s, mob, player)
 var next_id: int = 1
+var run := DungeonRun.new()          # the dungeon trip, and what every area's rooms remember (rules/dungeon/)
+var rooms: AreaRooms                 # this area's doors, chests and water; null on a bare map (the sim's arena)
+var gates: Dictionary = {}           # gates unbarred for good, for every character (saved)
 
 
 func _init(t: RulesTuning) -> void:
 	tuning = t
+	world_reactions.append(AreaRooms.killed)
 
 
 func set_map(m: GameMap) -> void:
 	map = m
+	rooms = null
 	paths = Pathing.new(m, tuning.wade)
 	paths.warm()
 	mobs.clear()
@@ -36,7 +41,8 @@ func set_map(m: GameMap) -> void:
 	timers.clear()
 
 
-## Swaps in an area (loaded once, then kept) with all its monsters fresh, as walking in always did (world.js enterZone).
+## Swaps in an area (loaded once, then kept) with all its monsters fresh, as walking in always did (world.js enterZone),
+## except those already killed on this dungeon run (DungeonRun keeps that).
 ## Players are placed by Travel. False if the area isn't there.
 func enter_area(id: String) -> bool:
 	if not _areas.has(id):
@@ -44,14 +50,18 @@ func enter_area(id: String) -> bool:
 		if m == null:
 			return false
 		_areas[id] = [m, AreaStore.load_paths(m, tuning)]
+	if rooms:
+		run.leaving(self)
 	map = _areas[id][0]
 	paths = _areas[id][1]
 	mobs.clear()
 	spawns.clear()
 	timers.clear()
 	load_spawns()
+	run.enter(self)
 	for sp in spawns:
-		spawn(sp)
+		if sp.timer < INF:
+			spawn(sp)
 	return true
 
 

@@ -3,7 +3,7 @@ extends RefCounted
 ## What a player asks for. Touch, keys, a bot or a guest's network message all become these and go to the Authority,
 ## which checks and applies them inside the tick. Nothing else changes a player.
 
-enum Kind { MOVE_TO, STEER, STOP, SET_TARGET, CAST_SLOT, CAST_ABILITY, AUTO_ATTACK, SIT, RESPAWN, WEAR, UNWEAR, DEV }
+enum Kind { MOVE_TO, STEER, STOP, SET_TARGET, CAST_SLOT, CAST_ABILITY, AUTO_ATTACK, SIT, RESPAWN, WEAR, UNWEAR, DEV, LEAVE_RUN }
 
 var kind: Kind
 var at: Vector2 = Vector2.ZERO
@@ -102,6 +102,13 @@ static func unwear(gear_slot: StringName) -> Intent:
 	var i := Intent.new()
 	i.kind = Kind.UNWEAR
 	i.ability_id = gear_slot
+	return i
+
+
+## Yes to the way out of a cleared dungeon (DungeonRun's run_done asked).
+static func leave_run() -> Intent:
+	var i := Intent.new()
+	i.kind = Kind.LEAVE_RUN
 	return i
 
 
