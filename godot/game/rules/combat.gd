@@ -107,9 +107,12 @@ static func hit_mob(s: GameState, m: MobModel, dmg: float, kind: StringName, lab
 
 
 ## combat.js:234 hurtPlayerNow: a monster's melee hit on you, the Warrior's passives, armour, a chance to break a cast.
-static func hurt_player(s: GameState, m: MobModel, p: PlayerModel) -> void:
+## o: a special hit (the Boar Boss's charge): x times its swing, its own roll [low, high], no_dodge, what = its name.
+static func hurt_player(s: GameState, m: MobModel, p: PlayerModel, o: Dictionary = {}) -> void:
 	var t := s.tuning
-	var dmg := (m.def.damage + m.def.damage_per_level * m.lv) * s.rng.rr(0.7, 1.25)
+	var dmg := (m.def.damage + m.def.damage_per_level * m.lv) * float(o.get("x", 1.0))
+	var roll: Array = o.get("roll", [0.7, 1.25])
+	dmg *= s.rng.rr(roll[0], roll[1])
 	var ld := m.lv - p.lvl
 	dmg *= (1.0 + 0.15 * ld) if ld > 0 else maxf(0.7, 1.0 + 0.05 * ld)
 	if p.buff(&"stance") > 0.0:
@@ -122,7 +125,7 @@ static func hurt_player(s: GameState, m: MobModel, p: PlayerModel) -> void:
 	var n := maxi(1, Rules.js_round(dmg))
 	p.hp -= n
 	p.set_pose(&"hurt", s.time)
-	s.events.emit(&"hurt", {"player": p.id, "mob": m.id, "dmg": n})
+	s.events.emit(&"hurt", {"player": p.id, "mob": m.id, "dmg": n, "what": o.get("what", "")})
 	if p.casting() and s.rng.next() < t.cast_push:
 		p.cast = {}
 		s.events.emit(&"interrupted", {"player": p.id})

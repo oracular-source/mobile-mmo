@@ -25,7 +25,7 @@ func step(dt: float) -> void:
 	for sp in s.spawns:
 		if sp.mob == null and sp.timer < INF:
 			sp.timer -= dt
-			if sp.timer <= 0.0:
+			if sp.timer <= 0.0 and not Bosses.holds_respawn(s, sp):
 				s.spawn(sp)
 	for m: MobModel in s.mobs.duplicate():
 		if not m.dead:
