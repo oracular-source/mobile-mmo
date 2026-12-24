@@ -1281,14 +1281,15 @@ const DOG_BARK2=['...............k.........','..............kuk........','......
 const CRIT_PAL={v:'#6e7090',S:'#f4f8f8',s:'#c4d0d6',t:'#9aaab2',d:'#6a7a84',x:'#101418',O:'#e6b86a',o:'#c48a3c',u:'#7e5024',D:'#6e4e34',L:'#9a7452',k:'#0b0a0f',e:'#d8e070',E:'#e8503a',g:'#4d7034',G:'#7aa04a',b:'#2a2733',h:'#4a4560',y:'#8d8692',r:'#6a5848',R:'#9a8670',w:'#e8e2d4',c:'#6e4a2a',C:'#a8804e',m:'#d0b088',n:'#8a2a2a'};
 // The wizard's horses (mounts build, Nov 28): the approved 35 x 26 frames from js/data/horses.js, made into pictures once.
 const HORSE_COATS=['chestnut','bay','grey'],HORSE_IMG={};
-function horseImg(set,st,i){const S=HORSE_IMG[set]||(HORSE_IMG[set]={});if(!S[st])S[st]=HORSES[set][st].map(g=>mk(g,HORSE_PAL));const F=S[st];return F[i%F.length]}
+function horseImg(set,st,i){const S=HORSE_IMG[set]||(HORSE_IMG[set]={});if(!S[st])S[st]=HORSE_ART[set][st].map(g=>mk(g,HORSE_ARTP));const F=S[st];return F[i%F.length]}
 // Hooves on x,y (middle of the frame: column 17 of the 35-wide side frames, 10 of the 21-wide north/south ones); facing
 // left draws the mirrored side picture. North/south frames ('s_...', 'n_...') are never mirrored.
 function drawHorse(set,sf,x,y,dir){const im=horseImg(set,sf[0],sf[1]),ns=sf[0][1]==='_';lx.drawImage(dir<0&&!ns?im.f:im.c,Math.round(x)-(im.w>>1),Math.round(y)-im.h)}
 // Which view a moving horse shows: '' side-on, 's' coming toward you (down the screen), 'n' going away (up). Steeper than
 // 60 degrees from level switches to north/south; it only goes back to side-on below 50, so diagonals stay side-on and
 // the picture never flickers between the two.
-function nsView(cur,vx,vy){const a=Math.atan2(Math.abs(vy),Math.abs(vx))*180/Math.PI;
+function nsView(cur,vx,vy){if(HORSE2)return horse2View(cur,vx,vy); // js/horse2.js: the diagonals too
+  const a=Math.atan2(Math.abs(vy),Math.abs(vx))*180/Math.PI;
   if(cur?a<50:a<=60)return'';return vy>0?'s':'n'}
 // Which frame a paddock horse shows: amble (8-frame walk), graze (the tail flicks now and then), swish, look up at you
 // (ear flick), or stand. ph spreads them so two horses never move in step.

@@ -966,11 +966,12 @@ function rideCols(pim,I){if(pim._ride)return pim._ride;const off=pim.h-(pim.by||
     return best?'rgb('+best+')':'#3c322c'};
   const rows=[];for(let r=I.crotch+1;r<I.feet;r++)rows.push(r);
   return pim._ride={trou:pick(rows.length?rows:[I.crotch+1]),boot:pick([I.feet]),hem:pick([I.crotch,I.crotch-1])}}
-function rideBit(G){let b=null;for(let y=0;y<14;y++)for(let x=G[y].length-1;x>0;x--)if(G[y][x]==='E')b=[x,y];return b} // the bit (iron) on the bridle
+function rideBit(G){let b=null;for(let y=0;y<14;y++)for(let x=G[y].length-1;x>0;x--)if(G[y][x]===HORSE_IRON)b=[x,y];return b} // the bit (iron) on the bridle
 // e (M1): who is riding, you or another player (multiplayer: they show mounted too); cls their class.
 function drawMounted(pim,moving,e,cls){e=e||player;cls=cls||CLS;const ns=rideState(e).ns;
+  if(ns&&ns.length===2){drawMountedDiag(pim,moving,ns,e,cls);return} // js/horse2.js
   if(ns){drawMountedNS(pim,moving,ns,e,cls);return} // north/south view (rideView picks it)
-  const d=e.dir,i=moving?Math.floor(time*1000/HORSE_T.trot)%6:0,st=moving?'trot':'stand',G=HORSES.ridden[st][i];
+  const d=e.dir,i=moving?Math.floor(time*1000/HORSE_T.trot)%6:0,st=moving?'trot':'stand',G=HORSE_ART.ridden[st][i];
   const x0=Math.round(e.x)-17,yH=Math.round(e.y+1)-26,bob=moving?TROT_BY[(i+5)%6]:0;
   drawHorse('ridden',[st,i],e.x,e.y+1,d);
   const I=rideInfo(cls),C=rideCols(pim,I),seat=yH+9+bob,off=pim.h-(pim.by||0)-18,top=I.crotch+off;
@@ -1046,7 +1047,7 @@ function riderBack(pim,cls){cls=cls||CLS;if(pim._back)return pim._back;const w=p
 // The same in both views; the right leg mirrors the left.
 function rideLegs(x0,seat,I,C){const px=(c,y,col)=>{lx.fillStyle=col;lx.fillRect(x0+c,y,1,1)},P={},n=Math.max(2,I.n),sum=c=>{const v=rgbaOf(c)||[0,0,0];return v[0]+v[1]+v[2]};
   let boot=C.boot;if(sum(boot)>=sum(C.trou)-30){const v=rgbaOf(boot)||[60,50,44];boot='rgb('+v.slice(0,3).map(q=>Math.floor(q*0.7)).join(',')+')'} // the boot always reads darker than the trousers
-  [c=>c,c=>20-c].forEach(m=>{const put=(c,y,col)=>P[m(c)+','+y]=col;
+  (HORSE2?[c=>c+1,c=>19-c]:[c=>c,c=>20-c]).forEach(m=>{const put=(c,y,col)=>P[m(c)+','+y]=col;
     put(5,seat+1,I.robe?C.hem:C.trou);put(6,seat+1,I.robe?C.hem:C.trou); // thigh, out of the hips over the horse's back
     put(4,seat+2,C.trou);put(5,seat+2,C.trou); // knee, at the horse's side
     for(let y=seat+3;y<=seat+n+1;y++)put(4,y,C.trou); // shin straight down, n-1 rows (shorter characters, shorter legs)
@@ -1054,14 +1055,14 @@ function rideLegs(x0,seat,I,C){const px=(c,y,col)=>{lx.fillStyle=col;lx.fillRect
   Object.keys(P).forEach(k=>{const [c,y]=k.split(',').map(Number);[[1,0],[-1,0],[0,1],[0,-1]].forEach(o=>{const q=(c+o[0])+','+(y+o[1]);if(!P[q]&&y+o[1]>seat)px(c+o[0],y+o[1],'#0b0a0f')})});
   Object.keys(P).forEach(k=>{const [c,y]=k.split(',').map(Number);px(c,y,P[k])})}
 function drawMountedNS(pim,moving,ns,e,cls){e=e||player;cls=cls||CLS;
-  const i=moving?Math.floor(time*1000/HORSE_T.trot)%6:0,st=ns+(moving?'_trot':'_stand'),G=HORSES.ridden[st][i];
+  const i=moving?Math.floor(time*1000/HORSE_T.trot)%6:0,st=ns+(moving?'_trot':'_stand');
   const x0=Math.round(e.x)-10,yH=Math.round(e.y+1)-26,bob=moving?TROT_BY[(i+5)%6]:0;
   drawHorse('ridden',[st,i],e.x,e.y+1,1);
   const I=rideInfo(cls),C=rideCols(pim,I),off=pim.h-(pim.by||0)-18,top=I.crotch+off+1,rx=x0+10-(pim.w>>1); // rows down to the crotch sit in the saddle
   if(ns==='s'){const seat=yH+HORSE_NS.sSeat+bob; // facing you: body in the saddle, legs both sides, then the neck and head in front
     if(top>0)lx.drawImage(pim.c,0,0,pim.w,top,rx,seat-top+1,pim.w,top);
     rideLegs(x0,seat,I,C);
-    drawHorse('ridden',['s_front_'+(moving?'trot':'stand'),i],e.x,e.y+1,1)}
+    drawHorse('ridden',['s_front_'+(moving?'trot':'stand'),i],e.x,e.y+1,1);if(HORSE2)drawReinsS(moving?'_trot':'_stand',i,x0,yH,seat)}
   else{const seat=yH+HORSE_NS.nSeat+bob; // going away: legs down the sides, then your back over the horse's neck
     rideLegs(x0,seat,I,C);
     if(top>0)lx.drawImage(riderBack(pim,cls),0,0,pim.w,top,rx,seat-top+1,pim.w,top)}}
@@ -1626,7 +1627,7 @@ function renderFrame(){
       // Shadow under the feet: the feet column measured from the standing picture, mirrored when facing left.
       const sd=pp?player.dir:player.dir*WALK_FLIP; // standing/walking pictures are drawn mirrored (WALK_FLIP), poses aren't
       const i8=!pp&&!player.sit&&!(player.fd>0)&&!riding()&&p8Img(p8Face(player,moving)); // P8: the Warrior faces the way he walks
-      const fo=pp&&pp.p8?-(pp.st||0):i8?(sd<0?-i8.fo:i8.fo):pim&&pim.fo||0;if(riding()&&!player.sit)shadow(player.x,player.y,rideView(moving)?9:14); /* narrower from the front or back */else shadow(Math.round(player.x)+lo.dx+(sd<0?-fo:fo),player.y+lo.dy,5);
+      const fo=pp&&pp.p8?-(pp.st||0):i8?(sd<0?-i8.fo:i8.fo):pim&&pim.fo||0;if(riding()&&!player.sit)shadow(player.x,player.y,rideShadow(rideView(moving))); /* narrower from the front or back */else shadow(Math.round(player.x)+lo.dx+(sd<0?-fo:fo),player.y+lo.dy,5);
       buffBack(player,buffMask());
       if(hidden())lx.globalAlpha=hideFade(player); // hidden Rogue draws see-through
       if(riding()&&!player.sit&&!(player.fd>0)){drawMounted(pim,moving);lx.globalAlpha=1}
@@ -1668,7 +1669,7 @@ function renderFrame(){
     if(e.net&&e.dead){deathDraw(e,peerImg(e));return} // another player down: the same fall, lying until they respawn
     if(e.net){const im=peerImg(e),wf=walkFrame(im,e.walk,e.moving&&!e.sit),fo=im&&im.fo||0;
       // On their horse (M1): the same riding pictures as yours, their class and gear; their own front/back view.
-      if(e.mt&&!e.sit&&!e.fd){shadow(e.x,e.y,rideView(e.moving,e)?9:14);if(net.quiet||e.quiet)lx.globalAlpha=0.5;drawMounted(im,e.moving,e,e.cls);lx.globalAlpha=1;e.castTip=e.atkTip=null;e.boltTip={x:Math.round(e.x)+e.dir*6,y:Math.round(e.y)-16};return}
+      if(e.mt&&!e.sit&&!e.fd){shadow(e.x,e.y,rideShadow(rideView(e.moving,e)));if(net.quiet||e.quiet)lx.globalAlpha=0.5;drawMounted(im,e.moving,e,e.cls);lx.globalAlpha=1;e.castTip=e.atkTip=null;e.boltTip={x:Math.round(e.x)+e.dir*6,y:Math.round(e.y)-16};return}
       const i8=!e.sit&&!e.fd&&p8Img(p8Face(e,e.moving),e); // P8: a teammate's Warrior turns the same way yours does
       shadow(Math.round(e.x)+(i8?i8.fo:e.dir<0?-fo:fo)-e.dir*(e.p8st||0),e.y,5);if(e.hid&&!e.fd)lx.globalAlpha=hideFade(e);else if(net.quiet||e.quiet)lx.globalAlpha=0.5; /* a hidden Rogue is see-through to teammates too */
       const P0=im&&im.poses;if(e.fd)e.fdWas=1;else if(e.fdWas){e.fdWas=0;if(!e.dead)monkRise(e,P0,e.fdRise)} // a Monk's Feign Death: lying, then up (js/anim.js)

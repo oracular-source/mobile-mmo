@@ -664,6 +664,9 @@ for _k,_a,_x,_y,_w,_h in(('l2landing','crypt',22,39.5,260,150),('l2tunnel','cryp
 _w2="G.mobs.length=0;P.tx=null;W.god=1;WIND_AREA[curArea().id].every=[99,99];windReset(curArea());windS.next=time+2.6;windS.loose=time+99;"
 for _k,(_a,_x,_y,_fx,_fy,_cw,_ch,_n) in {'w2cross':('crossroads',22,23.5,345,352,230,170,250),'w2wolf':('wolfwood',24.5,35.5,380,500,230,180,250),'w2grave':('graveyard',24.2,28.5,372,425,230,170,250),'w2chapel':('chapel',28,33,448,508,230,170,250)}.items():
   SETUP[_k]=_w2+"P.x=%s*16;P.y=%s*16;P.dir=-1;W.focus={x:%s,y:%s};W.crop=[%d,%d];W.n=%d;"%(_x,_y,_fx,_fy,_cw,_ch,_n);AREA[_k]=_a;QS[_k]='&wind2=1'
+# WINDALL (Dec 24): every tree answers. Wide, trees all round, the player standing in the open.
+for _k,(_a,_x,_y,_fx,_fy,_cw,_ch,_n) in {'waWolf':('wolfwood',44,41,704,600,256,210,250),'waGrave':('graveyard',24.2,28.5,390,405,256,210,250),'waGrave2':('graveyard',13.4,10.4,214,106,240,190,250),'waChapel':('chapel',32,8,512,90,256,200,250),'waTown':('town1',20,26,322,400,240,200,250),'waCross':('crossroads',11,7,180,90,256,200,250)}.items():
+  SETUP[_k]=_w2+"P.x=%s*16;P.y=%s*16;P.dir=-1;W.focus={x:%s,y:%s};W.crop=[%d,%d];W.n=%d;"%(_x,_y,_fx,_fy,_cw,_ch,_n);AREA[_k]=_a;QS[_k]='&wind2=1'
 SETUP['w2bush']=("const m=G.mobs.find(m=>m.type==='beetle'&&!m.dead)||G.mobs[0];G.mobs.length=0;W.god=1;P.tx=null;windReset(curArea());windS.next=windS.loose=time+99;"
   "const e=curArea().trees.filter(e=>e.bush).sort((a,b)=>Math.hypot(a.px-45,a.py-334)-Math.hypot(b.px-45,b.py-334))[0],bx=(e.b[0]+e.b[2])/2,by=e.b[3];G.mobs.push(m);m.x=m.hx=bx+75;m.y=m.hy=by+4;m.state='idle';m.root=0;m.atk=99;"
   "P.x=bx-38;P.y=by+2;W.focus={x:bx,y:by-10};W.crop=[110,80];W.acts=[[12,()=>{P.tx=bx+40;P.ty=by+3}],[75,()=>{P.tx=bx+30;P.ty=by-14}],[92,()=>{P.tx=bx-28;P.ty=by-15}]];"
@@ -692,6 +695,40 @@ SETUP['crit2doe']=_c2%(3,'deer',0)+"P.x=fc.hx+130;P.y=fc.hy-10;W.crop=[130,110];
 for _k in ('crit2deer','crit2deer0','crit2pair','crit2rab','crit2doe'):
   VIEW[_k]=(1300,840,1);CLASS[_k]='druid';AREA[_k]='crossroads' if _k in ('crit2rab','crit2doe') else 'wolfwood'
   if _k!='crit2deer0': QS[_k]='&crit2=1'
+# His death in the throne room at the game's true light (SWORD1, Dec 24): head off first, and killed before he tore it off.
+SETUP['kingdeath']=("const m=G.mobs.find(o=>o.type==='boss1');G.mobs.forEach(o=>{if(o!==m)o.dead=true});P.x=m.x+46;P.y=m.y+22;P.tx=null;m.state='chase';m.threat={p:999,pet:0};m.dir=1;"
+  "m.kh={e:9,n:0,want:0,out:true,bats:[]};rollLoot=()=>[];W.clean=1;const H=()=>{if(!m.dead){m.root=99;m.atk=99;m.bolt=99}};H();W.god=1;W.focus={x:m.x+2,y:m.y-14};W.crop=[112,84];W.acts=[];for(let i=0;i<20;i++)W.acts.push([i,H]);W.acts.push([20,()=>killMob(m)]);W.n=230;")
+SETUP['kingdeath_on']=SETUP['kingdeath'].replace("m.kh={e:9,n:0,want:0,out:true,bats:[]};","m.added=true;")
+SETUP['kingdeath_wall']=SETUP['kingdeath'].replace("P.x=m.x+46","while(!blocked(m.x-26,m.y+5))m.x-=2;P.x=m.x+46",1)   # a wall on his left: the sword lands in front of him
+for _k in ('kingdeath','kingdeath_on','kingdeath_wall'): AREA[_k]='crypt'
+# HR1 built out (Art 2, Dec 24): the redrawn horse; FILM_QS='&horse2=1' (without: today's). h2ring: a rider going round in all 8
+# directions; h2stop: he stops after each one; h2paddock: the paddock horses graze, look, swish, toss and amble; h2coats: the three coats walking every way.
+_h2="G.mobs.length=0;W.god=1;simState.film=1;P.tx=null;W.acts=[];"
+SETUP['h2ring']=_h2+"P.x=26*16;P.y=31*16;dev.mount=true;const x0=P.x,y0=P.y,Q=[[1,0],[.72,.7],[0,1],[-.72,.7],[-1,0],[-.72,-.7],[0,-1],[.72,-.7]];W.focus={x:x0,y:y0-14};W.crop=[72,60];let fx=0,fy=0;for(let i=0;i<288;i++)W.acts.push([i,()=>{const q=Q[Math.floor(i/36)];joy.active=true;joy.dx=q[0];joy.dy=q[1];W.focus.x=P.x;W.focus.y=P.y-14}]);W.n=288;"
+SETUP['h2stop']=_h2+"P.x=26*16;P.y=31*16;dev.mount=true;const Q=[[1,0],[.72,.7],[0,1],[-.72,.7],[-1,0],[-.72,-.7],[0,-1],[.72,-.7]];W.focus={x:P.x,y:P.y-14};W.crop=[72,60];for(let i=0;i<256;i++)W.acts.push([i,()=>{const q=Q[Math.floor(i/32)];joy.active=i%32<16;joy.dx=q[0];joy.dy=q[1];W.focus.x=P.x;W.focus.y=P.y-14}]);W.n=256;"
+for _k in ('h2ring','h2stop'): AREA[_k]='crossroads';CLASS[_k]='warrior'
+for _k,_c,_w in (('h2wiz','wizard','oakstaff'),('h2arm','warrior','axe')): SETUP[_k]=SETUP['h2stop']+"W.weapon='%s';"%_w;AREA[_k]='crossroads';CLASS[_k]=_c
+SETUP['h2paddock']="W.god=1;P.tx=null;W.acts=[];const H=curArea().crit.filter(c=>c.kind==='horse'),hs0=horseState;P.x=H[1].x-10;P.y=H[1].y+90;W.focus={x:(H[0].x+H[1].x)/2,y:(H[0].y+H[1].y)/2-8};W.crop=[120,84];let ff=0;"
+SETUP['h2paddock']+="H.forEach((c,k)=>{c.x=c.hx;c.y=c.hy;c.coat=[0,2][k];c.ph=k*.3});const Q=[[['graze',75],['alert',45],['toss',23],['stand',22],['swish',19],['walk',45,-9,3],['stand',20],['walk',45,9,-3],['stand',6]],[['stand',10],['swish',19],['stand',16],['walk',36,8,4],['stand',12],['walk',36,-8,-4],['alert',35],['toss',23],['stand',13],['graze',100]]];"
+SETUP['h2paddock']+="const at=k=>{let f=ff;for(const q of Q[k]){if(f<q[1])return[q,f];f-=q[1]}return[['stand',1],0]};horseState=c=>{const k=H.indexOf(c);if(k<0)return hs0(c);const[q,f]=at(k),ms=f*1000/30;if(q[0]==='walk'){c.walk=1;const r=hs0(c);return r}if(q[0]==='toss')return['toss',tossFrame({toss:ms/1000})];return[q[0],q[0]==='graze'?Math.floor(ms/HORSE_T.graze):q[0]==='swish'?Math.floor(ms/HORSE_T.swish):q[0]==='alert'?Math.floor(ms/500)%3===1?1:0:0]};"
+SETUP['h2paddock']+="for(let i=0;i<300;i++)W.acts.push([i,()=>{ff=i;H.forEach((c,k)=>{const[q]=at(k);c.hop=9;c.snort=99;c.toss=null;c.swish=0;c.pose='stand';c.look=0;if(q[0]==='walk'){c.walk=1;c.vx=q[2];c.vy=q[3];c.dir=c.vx>0?1:-1}else{c.walk=0;c.ns=''}})}]);W.n=300;"
+AREA['h2paddock']='town';CLASS['h2paddock']='warrior'
+# DROWN8 (Art 2 helper, Dec 24): the cistern's drowned monk (?drown=A). mkturn: all 8 views, standing then walking; mkgrab: four of them grab
+# you from each side; mkfight: the real room, they rise, fight and die; mkdeath: his two deaths close up, stone and water.
+_mk=("const ms=G.mobs.filter(o=>o.sp&&o.sp.group==='g_cis'&&o.type==='dead');G.mobs.forEach(o=>{if(ms.indexOf(o)<0)o.dead=true});W.god=1;W.clean=1;P.tx=null;W.acts=[];"
+     "const more=n=>{while(ms.length<n){const q=ms[0],o=Object.assign({},q,{nid:9000+ms.length,dots:[],threat:{p:0,pet:0}});ms.push(o);G.mobs.push(o)}ms.forEach((o,i)=>{if(i>=n)o.dead=true;o.lying=0;o.getUp=0})};")
+SETUP['mkturn']=_mk+("more(8);const D=['nw','n','ne','w','e','sw','s','se'],P9=[[0,0],[1,0],[2,0],[0,1],[2,1],[0,2],[1,2],[2,2]],X=SPOTX,Y=SPOTY;P.x=X+30;P.y=Y+34;let go=0;"
+  "mobDirView=m=>D[ms.indexOf(m)]||'e';mobMoveTrack=m=>m._mv=!!go;for(let i=0;i<244;i++)W.acts.push([i,()=>{go=i>=66;ms.forEach((m,j)=>{m.state='idle';m.hx=m.x=X+P9[j][0]*30;m.hy=m.y=Y+P9[j][1]*32;m.stun=0;m.near=0;m.walk=go?(i-66)/30:0;m.spd=0});P.target=null}]);"
+  "W.focus={x:X+30,y:Y+24};W.crop=[92,100];W.n=238;")
+SETUP['mkgrab']=_mk+("more(4);const X=SPOTX+30,Y=SPOTY+34;P.x=X;P.y=Y;P.dir=1;const S4=[[1,0],[-1,0],[0,1],[0,-1]];ms.slice(0,4).forEach((m,j)=>{m.x=X-S4[j][0]*17;m.y=Y-S4[j][1]*17;m.hx=m.x;m.hy=m.y;m.state='chase';m.threat={p:999,pet:0};m.atk=0.6+j*0.5;m.hp=m.maxhp=9999});"
+  "for(let i=0;i<260;i++)W.acts.push([i,()=>{P.x=X;P.y=Y;P.tx=null;P.target=null}]);W.focus={x:X,y:Y-8};W.crop=[92,84];W.n=200;")
+SETUP['mkfight']=("P.lvl=15;P.hp=P.maxhp;P.x=16.5*16;P.y=51.6*16;P.dir=1;P.tx=16.5*16;P.ty=49.6*16;W.focus={x:16.6*16,y:47.6*16};W.crop=[206,112];W.god=1;W.clean=1;G.mobs.forEach(o=>{if(!(o.sp&&o.sp.group==='g_cis'&&o.type==='dead'))o.dead=true});"
+  "const c=G.mobs.filter(o=>!o.dead);W.acts=[];const kill=[190,250,300,340];for(let f=0;f<420;f++)W.acts.push([f,()=>{const q=c.filter(m=>!m.dead&&!m.lying).sort((a,b)=>Math.hypot(a.x-P.x,a.y-P.y)-Math.hypot(b.x-P.x,b.y-P.y))[0];if(q)P.target=q;const k=kill.indexOf(f);if(k>=0&&q)killMob(q)}]);"
+  "W.casts=[];for(let f=80;f<340;f+=40)W.casts.push([f,'strike']);W.n=420;")
+SETUP['mkdeath']=_mk+("more(2);const at=[[14.3*16,50*16,1],[17.4*16,48.3*16,-1]];P.x=19.6*16;P.y=50.4*16;P.dir=-1;for(let i=0;i<130;i++)W.acts.push([i,()=>{P.target=null;ms.slice(0,2).forEach((m,j)=>{if(m.dead)return;m.x=m.hx=at[j][0];m.y=m.hy=at[j][1];m.dir=at[j][2];m.state='idle'})}]);"
+  "W.acts.push([30,()=>killMob(ms[0])],[66,()=>killMob(ms[1])]);W.focus={x:16.4*16,y:48.7*16};W.crop=[112,68];W.n=165;")
+for _k in ('mkturn','mkgrab','mkfight','mkdeath'):
+    SETUP[_k]=SETUP[_k].replace('SPOTX','(SX*16)').replace('SPOTY','(SY*16)').replace('SX','9.6').replace('SY','20.6');AREA[_k]='dungeon1_f2';CLASS[_k]='warrior';QS[_k]='&drown=A';VIEW[_k]=(1000,900,1)
 async def main(scene):
   os.makedirs(OUT,exist_ok=True)
   async with async_playwright() as p:

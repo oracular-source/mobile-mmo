@@ -2224,4 +2224,7 @@ ORB1. ✅ **The Seeing Stone with the eye, live v0.620** (owner's pick B): the q
 ## Status: Last shipped lines moved Dec 24 (Art 2, NIGHT1)
 - Art 1 Dec 20: old bushes, boulders, brick stones and the hand cart redrawn: Wolfwood's bushes everywhere plus seven new ones by place, dead and dying ones in the graveyard, a cart load per place (OLD1)
 - Art 1 Dec 20: the town garden: a fenced plot with a scarecrow, a wicket gate and a worn path from the well (GARDEN1)
+
 - Godot Dec 20: first slice step 3: gear you can wear and see, the Warrior's real moves, sound and music (godot-web link); Gnawbone keeps his distance and has a full-body ring, in the web game too (GODOT2, RING1)
+- Art 1 Dec 20: the gem cutter's stall: striped awning, big crystals on a step, stones that sparkle, a flickering lamp; the street lantern hangs over him (STALL1)
+- Art 2 Dec 20: the crypt's new floor and walls: worn broken stones, bare earth where it gave way, real blocks in the walls (CRYPT3)

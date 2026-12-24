@@ -135,6 +135,9 @@ def slab(s, x0, y0, x1, y1, near):
 BELLY = dict(   # k 0: down on his belly, seen from the side
     body=[(8, 23), (11, 19), (17, 16), (23, 13), (28, 11), (32, 10), (36, 11), (39, 14), (41, 23), (38, 31), (28, 31), (17, 31), (11, 30), (8, 27)],
     head=[(35, 12), (40, 12), (46, 17), (52, 22), (55, 24), (55, 30), (51, 31), (45, 31), (38, 30)])
+SAG = dict(     # the weight lands: belly spread a pixel wider, back a row lower, chin on the floor
+    body=[(7, 24), (10, 20), (16, 17), (23, 14), (28, 12), (32, 11), (36, 12), (39, 15), (42, 24), (40, 31), (28, 32), (17, 32), (10, 31), (7, 28)],
+    head=[(35, 14), (40, 14), (46, 19), (52, 24), (55, 26), (55, 32), (51, 32), (45, 32), (38, 31)])
 ROLL = dict(    # half way: he tips toward you, the back coming over
     body=[(8, 21), (11, 17), (17, 14), (24, 13), (30, 13), (36, 14), (40, 17), (42, 24), (40, 30), (34, 32), (25, 32), (16, 31), (10, 29), (7, 25)],
     head=[(36, 15), (42, 15), (48, 18), (54, 21), (57, 23), (57, 30), (52, 32), (45, 32), (38, 31)])
@@ -177,13 +180,13 @@ def lying(shape, up='L', breath=0, shut=False, fx=()):
             for j in range(4): s.put(x0 + j // 2, top(x0) + y0 + j, 'S', 'body')
     else:
         for j in range(7): s.put(28 + j // 2, top(28) + 3 + j, 'S', 'body')
-    sx = 57 if shape is not BELLY else 55; sy = min(y for (x, y), r in s.reg.items() if r == 'head' and x == sx - 1)
+    sx = 57 if shape in (ROLL, FLAT) else 55; sy = min(y for (x, y), r in s.reg.items() if r == 'head' and x == sx - 1)
     for (x, y), r in list(s.reg.items()):
         if r == 'head' and x >= sx - 7: s.put(x, y, {'A': 'u', 'a': 'U', 'd': 'h', 'D': 'D'}.get(s.px[(x, y)], 'U'), 'head')
     for y in range(sy, sy + 6):
         s.put(sx - 1, y, 'P', 'snout'); s.put(sx, y, 'p', 'snout'); s.put(sx + 1, y, 'P' if y in (sy, sy + 5) else 'p', 'snout')
     s.put(sx + 1, sy + 2, 'D', 'snout'); s.put(sx + 1, sy + 3, 'D', 'snout')
-    ex, ey = (45, 26) if flat else (45, 22) if roll else (43, 18)   # on his side the brow is toward you, so the eye sits low
+    ex, ey = (45, 26) if flat else (45, 22) if roll else (43, 18) if shape is BELLY else (43, 20)   # on his side the brow is toward you, so the eye sits low
     for j in range(-1, 3): s.put(ex + j, ey + (1 if flat else -1), 'D', 'brow')
     for j in (0, 1): s.put(ex + j, ey, 'D' if shut else 'E', 'eye')
     if flat:
@@ -193,6 +196,14 @@ def lying(shape, up='L', breath=0, shut=False, fx=()):
         tx = 38 if not roll else 39; t0 = top(tx) + (3 if roll else 0)
         for q in ((tx, t0), (tx + 1, t0), (tx - 1, t0 - 1), (tx, t0 - 1), (tx - 2, t0 - 2), (tx - 1, t0 - 2), (tx - 3, t0 - 2)): s.put(q[0], q[1], 'a', 'ear')
         s.put(tx, t0 - 1, 'P', 'ear')
+    if not flat and not roll:      # his near legs folded under him: the thigh tucked against the flank, the hoof out in front of it
+        f0 = 31 if shape is BELLY else 32
+        for y0, x0, x1, c in ((f0 - 5, 13, 17, 'd'), (f0 - 4, 12, 19, 'A'), (f0 - 3, 12, 20, 'a'), (f0 - 2, 13, 21, 'a'), (f0 - 1, 14, 21, 'd')):
+            for x in range(x0, x1 + 1): s.put(x, y0, c if x not in (x0,) else 'd', 'leg')
+        for x in range(18, 25): s.put(x, f0, 'a' if x < 22 else 'h', 'leg'); s.put(x, f0 + 1, 'd' if x < 22 else 'h', 'leg')
+        for y0, x0, x1, c in ((f0 - 4, 32, 35, 'd'), (f0 - 3, 31, 37, 'A'), (f0 - 2, 31, 38, 'a'), (f0 - 1, 32, 39, 'd')):
+            for x in range(x0, x1 + 1): s.put(x, y0, c if x != x0 else 'd', 'leg')
+        for x in range(35, 45): s.put(x, f0, 'a' if x < 42 else 'h', 'leg'); s.put(x, f0 + 1, 'd' if x < 42 else 'h', 'leg')
     # crest + the five spikes: over the back (BELLY), coming at you (ROLL), along the floor toward you (FLAT)
     for x in range(20, 38):
         if flat:
@@ -255,16 +266,16 @@ def death(fl):
         S(hr=14, hdy=-2, sway=2, bob=3, tilt=-0.2, dim=1, ear=1, legs=L4((-7, 0), (-9, 0), (1, 0), Z),
           fx=cl(44, G - 1, 2, 21) + cl(50, G - 1, 1, 22) + cl(26, G - 1, 1, 23)),
         lying(BELLY, fl, fx=cl(4, G - 1, 2, 24) + cl(49, G + 1, 2, 25, G + 2) + cl(61, G - 1, 1, 26)),
-        lying(ROLL, fl, fx=cl(62, G - 3, 1, 27)),
-        lying(FLAT, ot, fx=cl(1, G - 2, 2, 28) + cl(14, G + 4, 2, 29, G + 6) + cl(63, G - 1, 2, 30) + cl(43, G + 5, 2, 31, G + 6) + cl(26, G + 7, 1, 33, G + 8)),
-        lying(FLAT, ot, fx=cl(-2, G - 4, 1, 32) + cl(66, G - 3, 1, 35) + cl(11, G + 3, 1, 36, G + 6)),
-        lying(FLAT, ot, breath=1),
-        lying(FLAT, ot, fx=[(62, 24, 'X'), (63, 24, 'Q'), (64, 23, 'q'), (65, 24, 'Q'), (66, 22, 'q')]),
-        lying(FLAT, ot, shut=True),
+        lying(SAG, fl, fx=cl(1, G - 2, 2, 28) + cl(14, G + 4, 2, 29, G + 6) + cl(61, G - 1, 2, 30) + cl(43, G + 5, 2, 31, G + 6)),
+        lying(BELLY, fl, fx=cl(-2, G - 4, 1, 32) + cl(64, G - 3, 1, 35) + cl(26, G + 6, 1, 33, G + 7)),
+        lying(SAG, fl),
+        lying(SAG, fl, breath=1),
+        lying(SAG, fl, fx=[(60, 28, 'X'), (61, 28, 'Q'), (62, 27, 'q'), (63, 28, 'Q'), (64, 26, 'q')]),
+        lying(SAG, fl, shut=True),
     ]
 
 
-DEATH_MS = [170, 140, 120, 110, 110, 120, 420, 480, 420, 500]   # then the game holds him and fades
+DEATH_MS = [170, 140, 120, 90, 130, 100, 420, 480, 420, 500]   # owner, Dec 24: "just drop to its belly. That shouldn't flip."   # then the game holds him and fades
 DEATH = {'e': death('R'), 'w': [f.mirror(C._AXL) for f in death('L')]}
 
 # ---- the other six ------------------------------------------------------------------------------------------------

@@ -63,3 +63,7 @@ Every asset in the game is listed here with its source and license.
 | Boar Boss swing and death, Curled Tusk and Wallowed Boots icons (`js/data/boarboss_gore8.js`, `js/data/item_icons.js`) | Made for this game (Claude, Dec 23) | Original |
 | Deer and rabbit calm frames (js/critters2.js) | Made for this game (Claude, Dec 23) | Original |
 | Clips `docs/media/clips/v0.944-*.gif` | Filmed from the game (Claude, Art 2 chat, Dec 24) | Original |
+| Horse, all views (`js/data/horses2.js`, `tools/horse2/build.py`) | Made for this game (Claude, Dec 24) | Original |
+| Drowned monk, 8 directions (js/data/drowned8.js, js/data/rise2.js) | Made for this game (Claude, Dec 24) | Original |
+| Wind: bend maps for firs, pines and dead trees (js/data/wind2.js, tools/wind2/) | Made for this game (Claude, Dec 24) | Original |
+| Skeleton King's falling sword (js/data/king8.js `dsword`, tools/king2/moves.py) | Made for this game (Claude, Dec 24) | Original |

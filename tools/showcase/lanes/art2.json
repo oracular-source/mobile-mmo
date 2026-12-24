@@ -1,6 +1,139 @@
 {
  "lane": "art2",
  "title": "Art 2 lane",
- "clips": [],
+ "clips": [
+  {
+   "version": "v0.947",
+   "date": "2026-12-24",
+   "lane": "art2",
+   "tag": "Riding horse",
+   "file": "v0.947-horse-riding.gif",
+   "title": "DRAFT: Riding in a circle: today's horse left, new horse right",
+   "note": "Real game, same path; the new horse also turns to the diagonals, which today's never does.",
+   "ask": [
+    "1. Put this horse in the game? My pick: yes."
+   ]
+  },
+  {
+   "version": "v0.947",
+   "date": "2026-12-24",
+   "lane": "art2",
+   "tag": "Riding horse",
+   "file": "v0.947-horse-turntable.gif",
+   "title": "DRAFT: The new horse trotting, all eight ways",
+   "note": "The side view you liked, now drawn from the front, back and every diagonal at the same sizes (plain background, not game light)."
+  },
+  {
+   "version": "v0.947",
+   "date": "2026-12-24",
+   "lane": "art2",
+   "tag": "Riding horse",
+   "file": "v0.947-horse-paddock.gif",
+   "title": "DRAFT: The paddock horses",
+   "note": "Grazing, looking up, the same snort and head toss, a tail swish and a few steps, staged back to back in Town 1's paddock."
+  },
+  {
+   "version": "v0.947",
+   "date": "2026-12-24",
+   "lane": "art2",
+   "tag": "Riding horse",
+   "file": "v0.947-horse-coats.gif",
+   "title": "DRAFT: The three coats walking",
+   "note": "Chestnut, bay and grey in the five drawn views; left-facing ones are mirrored (plain background, not game light)."
+  },
+  {
+   "version": "v0.947",
+   "date": "2026-12-24",
+   "lane": "art2",
+   "tag": "Drowned monk",
+   "file": "v0.947-monk-fight.gif",
+   "title": "DRAFT: The drowned monks in the cistern",
+   "note": "The real room: they rise, wade at you, grab and go down.",
+   "ask": [
+    "2. Put the drowned monk in the cistern? My pick: yes."
+   ]
+  },
+  {
+   "version": "v0.947",
+   "date": "2026-12-24",
+   "lane": "art2",
+   "tag": "Drowned monk",
+   "file": "v0.947-monk-turntable.gif",
+   "title": "DRAFT: All 8 directions",
+   "note": "Standing with his sway and drip first, then the wading walk."
+  },
+  {
+   "version": "v0.947",
+   "date": "2026-12-24",
+   "lane": "art2",
+   "tag": "Drowned monk",
+   "file": "v0.947-monk-grab.gif",
+   "title": "DRAFT: The grab from every side",
+   "note": "Same timing and reach as today's corpse: arms up, down on you, clutch."
+  },
+  {
+   "version": "v0.947",
+   "date": "2026-12-24",
+   "lane": "art2",
+   "tag": "Drowned monk",
+   "file": "v0.947-monk-deaths.gif",
+   "title": "DRAFT: His two deaths",
+   "note": "On stone he falls on his face and the water runs out of him; in the pool he goes back under."
+  },
+  {
+   "version": "v0.947",
+   "date": "2026-12-24",
+   "lane": "art2",
+   "tag": "Your notes",
+   "file": "v0.947-boar-belly.gif",
+   "title": "FIXED: the Boar Boss drops to his belly",
+   "note": "No roll any more: the forelegs fold, his chest lands, his chin comes down on the dirt, and he lies there before he fades. Both ways round."
+  },
+  {
+   "version": "v0.947",
+   "date": "2026-12-24",
+   "lane": "art2",
+   "tag": "Your notes",
+   "file": "v0.947-sword-death-before-after.gif",
+   "title": "FIXED: Skeleton King's death: before (left), after (right)",
+   "note": "His sword now stays standing as he drops, tips over, bounces and lies whole beside him; before, it was hidden under the cape."
+  },
+  {
+   "version": "v0.947",
+   "date": "2026-12-24",
+   "lane": "art2",
+   "tag": "Your notes",
+   "file": "v0.947-sword-death-sound.mp4",
+   "title": "FIXED: The new death with its sounds",
+   "note": "Only his own three sounds: the crumble, the clank as the sword hits, the crown last."
+  },
+  {
+   "version": "v0.947",
+   "date": "2026-12-24",
+   "lane": "art2",
+   "tag": "Your notes",
+   "file": "v0.947-windall-town.gif",
+   "title": "FIXED: Town: every tree and bush answers",
+   "note": "The same swing you saw at the crossroads, now on every tree, with none left out."
+  },
+  {
+   "version": "v0.947",
+   "date": "2026-12-24",
+   "lane": "art2",
+   "tag": "Your notes",
+   "file": "v0.947-windall-wolfwood.gif",
+   "title": "FIXED: Wolfwood: the firs and pines sway",
+   "note": "Whole trees bend as the gust passes, the top most and the foot never, one after another from the left."
+  },
+  {
+   "version": "v0.947",
+   "date": "2026-12-24",
+   "lane": "art2",
+   "tag": "Your notes",
+   "file": "v0.947-windall-graveyard.gif",
+   "title": "FIXED: Graveyard: the dead trees bend at their branches",
+   "note": "The thick trunks hardly give, the thin branches swing, and the pale dead bush on the ground moves too."
+  }
+ ],
  "sub": "Only new work you haven't passed yet. Each question sits right under its clip. Once you pass something, it leaves this page."
 }

@@ -72,6 +72,7 @@ def build():
         k = 7 if n == 'headoff' else 3
         for i, p in enumerate(_poses(n)[:k]): levels[i] = [pix(im, E8.CC, E8.CT) for im in E8.front(**p)]; assert levels[i][0] == big[i], (n, i)
         F[n] = levels
+    fr, ms['dsword'] = M.sword_fall(); F['dsword'] = [[pix(im, M.C + 4, M.TOP2)] * 4 for im in fr]   # the falling sword, laid over both deaths
     M.bats = keepb
     every = [f for d in V.values() for m in d.values() for fr in m for f in fr] + [f for m in F.values() for fr in m for f in fr]
     to, keep = snap(every); every = None
@@ -79,7 +80,7 @@ def build():
     V = {v: {n: [[fix(f) for f in fr] for fr in m] for n, m in d.items()} for v, d in V.items()}; F = {n: [[fix(f) for f in fr] for fr in m] for n, m in F.items()}
     chars = [chr(i) for i in range(33, 127) if chr(i) not in '."\'\\`<&'] + [chr(i) for i in range(0xa1, 0x17f) if i != 0xad]
     assert len(keep) <= len(chars), len(keep); L = dict(zip(keep, chars))
-    d = {'pal': {L[c]: '#%02x%02x%02x' % c[:3] if c[3] == 255 else 'rgba(%d,%d,%d,%.2f)' % (*c[:3], c[3] / 255) for c in keep}, 'ms': ms, 'hit': 4, 'wind': 3, 'aimUp': 8,
+    d = {'pal': {L[c]: '#%02x%02x%02x' % c[:3] if c[3] == 255 else 'rgba(%d,%d,%d,%.2f)' % (*c[:3], c[3] / 255) for c in keep}, 'ms': ms, 'hit': 4, 'swordHit': M.SWORD_HIT, 'wind': 3, 'aimUp': 8,
          'tip': {v: E8.tip_of(v) for v in E8.ORDER}, 'htip': {v: E8.tip_of(v, True) for v in E8.ORDER}, 'hand': {v: E8.hand_of(v) for v in E8.ORDER},
          'hhand': {v: E8.hand_of(v, True) for v in E8.ORDER}, 'neck': {}, 'v': {}, 'f': {}}
     want = []

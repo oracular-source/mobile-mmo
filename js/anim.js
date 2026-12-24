@@ -34,7 +34,7 @@ function deathLife(D){return D.t.reduce((a,b)=>a+b,0)+(D.hold||0)+(D.fade||0)}
 function animDeath(m){if(logMute)return;const img=IMG[m.def.img];if(!img)return;
   if(m.type==='boss1'){k8DeathStart(m);return} // the Skeleton King: bats home, then he falls apart (js/king8.js)
   if(m.def.death==='puff'){fxBits(m.x,m.y-KH_LIFT-3,['#9a6aff','#4a3660','#2a2034','#d8b8ff'],9,22,4,0.7);return} // one of the King's bats bursts into violet dust
-  if(BONEFALL2&&rise2Fall(m))return; // draft death (js/rise2.js, ?bonefall2=1)
+  if((BONEFALL2||DROWN2)&&rise2Fall(m))return; // draft death (js/rise2.js, ?bonefall2=1) and the drowned monk's
   if(m.def.death==='bones'){boneCollapse(m,img);return}
   if(m.def.bcharge&&bcDeath(m))return; // the Boar boss staggers and fades (js/boarboss.js)
   const sr=m.def.float?3:Math.max(4,Math.round(img.w/2.4)); // the same shadow it had standing

@@ -26,13 +26,11 @@ for v in ('se', 'sw'):
     f, ms = skel.rise(v); sk[v] = pack((f[1:], ms), DS.OX + 7, DS.OY + DS.GROUND); sk[v]['heap'] = cut(f[0], DS.OX + 7, DS.OY + DS.GROUND)
     sk[v]['fall'] = pack(skel.fall(v), DS.OX + 7, DS.OY + DS.GROUND)
 out['skel'] = {'pal': used(DS.PAL, [q for v in sk.values() for q in (v, v['fall'])]), **sk}
-for k, R in (('monk', drowned.MONK), ('vill', drowned.VILL)):
-    up = pack(drowned.rise(R, k), drowned.X0 + 8, 27); idl = pack(drowned.idle(R, k), drowned.X0 + 8, 27)
-    out[k] = {'pal': used(drowned.PAL, [up, idl]), 'up': up, 'idle': idl}
+up = pack(drowned.rise(drowned.MONK, 'monk'), drowned.X0 + 8, 27); out['monk'] = {'pal': used(drowned.PAL, [up]), 'up': up}
 for k in ('corpse', 'skel'):
     for v in ('se', 'sw'): assert abs(sum(out[k][v]['ms']) - 900) <= 6, (k, v, sum(out[k][v]['ms']))      # LIE.up, js/world.js
 p = os.path.join(ROOT, 'js/data/rise2.js')
 open(p, 'w').write('// Written by tools/rise2/draw.py (Art 2, Dec 23): the dead getting up. corpse = out of the open grave; skel = the cistern skeleton putting himself\n'
-                   '// back together (heap, frames; fall = a death made of the same pieces, draft); monk / vill = two drafts of the drowned (front view only).\n'
+                   '// back together (heap, frames; fall = a death made of the same pieces, draft); monk = the drowned monk out of the pool (the rest of him: js/data/drowned8.js).\n'
                    'const RISE2_DATA=' + json.dumps(out, separators=(',', ':')) + ';\n')
 print(os.path.getsize(p), 'bytes')

@@ -1,9 +1,7 @@
-"""Drowned victims, DRAFT, one view only (Art 2, Dec 23; card "Drowned victims"): two takes for the cistern's dead, front view, at
-true size next to the corpse (15 x 20). Each: a standing picture, a slow idle (the body hangs and sways, water drips off the
-sleeves), and a rise out of the water. Only the front view on purpose: his rule is one approved view first, then the 8.
-  monk: a brother of the monastery in his soaked habit: bald crown, a wet fringe hanging over his face, sleeves longer than his
-        hands, the belly swollen over the rope, pond weed over one shoulder, silt on the hem.
-  villager: a drowned woman: a curtain of black hair to the chest, one eye in it, a pale clinging shift, weed round one arm."""
+"""The drowned monk's approved front view and his rise out of the water (Art 2, Dec 23; owner picked him, take A, Dec 24). True size
+next to the corpse. The other seven directions, walk, grab and death are built from this picture in tools/drowned8/monk8.py.
+  A brother of the monastery in his soaked habit: bald crown, a wet fringe hanging over his face, sleeves longer than his hands,
+  the belly swollen over the rope, pond weed over one shoulder, silt on the hem."""
 PAL = {'k': '#0b0a0f', 'S': '#b3bfae', 's': '#8a9a8a', 'd': '#5f7068', 'H': '#15191c', 'h': '#28302f', 'j': '#4b5a56', 'C': '#5f6152', 'c': '#474a40',
        'q': '#32352f', 'W': '#5f8f48', 'w': '#3c6336', 'm': '#6e6046', 'r': '#94875e', 'e': '#d6ecc8', 'L': '#a3a797', 'l': '#7b8278', 'Q': '#565e58', 'a': '#9fd8c0', 'A': '#4f8078'}
 GW, GH = 27, 30                                  # work grid: the body's col 8 is his spine; row 27 = the ground
@@ -29,28 +27,6 @@ MONK = [".....kkkkk.......",
         "....kmcqmmqmmk...",
         ".....kSsk.ksdk...",
         "......kk...kk...."]
-VILL = ["......kkkkk......",
-        ".....kHhjhHk.....",
-        "....kHhjjhhHk....",
-        "....khjhhHhHk....",
-        "....khhHhHhHk....",
-        "....khHsHhdHk....",
-        "....khHhHeHHk....",
-        "...kkhHhHdHhkk...",
-        "..kSkhhHhHhHksk..",
-        ".kSskhHhLHhHksdk.",
-        ".kSskhHLLHhHlksk.",
-        ".kSkLhHLLLHLlkwk.",
-        ".kSkLLHLLLLLlkWk.",
-        ".kSkLLLLLLLllkwk.",
-        ".kSkLLLLLLLllkSk.",
-        ".kSk.kLLLLllk.kSk",
-        ".kssk.kLLlllk.kWk",
-        "..kdk.kLlLlQk.kwk",
-        "...k..kQLQlQk..k.",
-        "......ksk.kdk....",
-        ".....kSSk.kssk...",
-        "......kk...kk...."]
 
 
 def grid(): return [['.'] * GW for _ in range(GH)]
@@ -64,7 +40,7 @@ def put(g, rows, x, y, clip=GH):
 
 
 X0, Y0 = 4, 6                                    # where the body sits: 22 rows, its last one on row 27
-SPLIT = {'monk': (9, 14), 'vill': (7, 14)}       # rows: end of the head, the waist
+SPLIT = {'monk': (9, 14)}       # rows: end of the head, the waist
 
 
 def pose(rows, kind, lean=0, bow=0, sag=0, y=0, clip=GH, head=None):
@@ -82,7 +58,7 @@ def drip(g, pts):
     return g
 
 
-DR = {'monk': ((X0 + 2, 25), (X0 + 15, 24)), 'vill': ((X0 + 4, 24), (X0 + 15, 25))}
+DR = {'monk': ((X0 + 2, 25), (X0 + 15, 24))}
 
 
 def idle(rows, kind):
@@ -105,7 +81,7 @@ def ring(g, w, brk=0):
     return g
 
 
-FAN = {'monk': ["...hH.Hhj.Hh...", "..HhjHhhHhjHhH.", ".hHhHssSshHhHh.", "...HhH.hH.Hh..."], 'vill': [".h.Hhj.hH.Hh.h.", "hHhjHhhjhHhjhHh", ".HhHhjhhHhjhHhH", "h.Hh.HhH.hH.h.H"]}
+FAN = {'monk': ["...hH.Hhj.Hh...", "..HhjHhhHhjHhH.", ".hHhHssSshHhHh.", "...HhH.hH.Hh..."]}
 
 
 def stream(g, seed):

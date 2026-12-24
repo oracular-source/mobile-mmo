@@ -76,17 +76,22 @@ function k8NeckGlow(N,e){lx.globalAlpha=0.22+0.12*Math.sin(e*9);lx.fillStyle='#b
 // Killed before he tore his head off: the same death with his head still on (death_on).
 const K8_LIE=4; // seconds the cape, bones and crown lie there
 function k8DeathStart(m){const off=k8Off(m),n=off?'death':'death_on',M=K8.ms[n],back=(m.kh&&m.kh.back)||[],tb=back.length?KH_BACK+(back.length-1)*KH_STAGGER+0.1:0,f0=M.end[2]; // f0: the moment he collapses
-  fxo.push({k:'king8',n:n,kh:off,g:m.ribs||0,x:m.x,y:m.y,def:m.def,back:back.map((b,i)=>({x:b.x,y:b.y,i:i,in:0})),on0:tb,tc:tb+f0,crown:tb+M.end[9],t:0,life:tb+M.len-1.5+K8_LIE,z:zoneId})}
+  fxo.push({k:'king8',n:n,kh:off,g:m.ribs||0,x:m.x,y:m.y,def:m.def,back:back.map((b,i)=>({x:b.x,y:b.y,i:i,in:0})),on0:tb,tc:tb+f0,crown:tb+M.end[9],sw0:M.end[1],skid:blocked(m.x-34,m.y+5)||blocked(m.x-24,m.y+5)?16:0,t:0,life:tb+M.len-1.5+K8_LIE,z:zoneId})}
 const k8FNeck=f=>({x:Math.round(f.x)+K8.D.neck.s[0],y:Math.round(f.y)+K8.D.neck.s[1]});
 function k8Home(f,fn){const N=k8FNeck(f),C=K8_CYCLE;f.back.forEach(b=>{const s=f.t-b.i*KH_STAGGER,by=b.y-KH_LIFT-4,u=Math.max(0,Math.min(1,s/KH_BACK));if(u>=1)return;const k=u*u;
   fn(Math.round(b.x+(N.x-b.x)*k+Math.sin(u*Math.PI)*(b.i%2?6:-6)),Math.round(by+(N.y-by)*k-Math.sin(u*Math.PI)*8),C[Math.floor(time/K8_FLAP+b.i)%C.length])})}
 function k8DeathTick(f){f.back.forEach(b=>{if(!b.in&&f.t-b.i*KH_STAGGER>=KH_BACK){b.in=1;const N=k8FNeck(f);fxBits(N.x,N.y,['#9a6aff','#2a2034','#b48cff'],4,10,2,0.5)}});
   const M=K8.ms[f.n],e=f.t-f.on0,once=(k,t,fn)=>{if(!f[k]&&e>=t){f[k]=1;fn()}};
   once('fell',M.end[2],()=>{sfxMove('king_crumble',f);fxBits(f.x,f.y-8,['#ece4cc','#c8bfa6','#8c8272'],8,24,10,0.7);fxBits(f.x,f.y,['#5e5662','#8c8272','#3d2a63'],8,18,4,0.9)});
-  once('sw',M.end[3],()=>{sfxMove('king_sword',f);fxBits(f.x-12,f.y+1,['#9298ac','#d4d8e2'],4,14,5,0.5)});
+  once('sw',f.sw0+K8.ms.dsword.end[K8.D.swordHit-1],()=>{sfxMove('king_sword',f);fxBits(f.x-26+f.skid,f.y+6,['#9298ac','#d4d8e2'],4,14,5,0.5)}); // the clank, on the picture where the sword hits the floor
   [6,7,8].forEach(i=>once('d'+i,M.end[i],()=>fxBits(f.x+18,f.y-2,['#ece4cc','#c8bfa6','#8c8272','#4e4658'],5,11,4,0.6))); // the skull going to dust
   once('cr',M.end[9],()=>{sfxMove('king_crown',f);fxBits(f.x+18,f.y,['#e4cc74','#8c8272'],3,10,4,0.4)})} // the crown hits the floor
-function k8DeathDraw(f,floor){const M=K8.ms[f.n],e=f.t-f.on0,i=e<0?0:Math.min(M.end.length-1,b8At(M,e)),F=k8F(f.n,i,f.g),x=Math.round(f.x),y=Math.round(f.y+1)-1;if((i>=4)!==!!floor)return; // once the cape is down it lies with the floor, under everyone's feet
-  lx.globalAlpha=f.t>f.life-0.5?Math.max(0,(f.life-f.t)/0.5):1;if(i<3)shadow(f.x,f.y,10);lx.drawImage(F.im.c,x+F.box[0],y+F.box[1]);lx.globalAlpha=1;
+function k8DeathDraw(f,floor){const M=K8.ms[f.n],e=f.t-f.on0,i=e<0?0:Math.min(M.end.length-1,b8At(M,e)),F=k8F(f.n,i,f.g),x=Math.round(f.x),y=Math.round(f.y+1)-1;if((i>=4)!==!!floor){k8SwordDraw(f,floor,e,x,y);return} // once the cape is down it lies with the floor, under everyone's feet
+  lx.globalAlpha=f.t>f.life-0.5?Math.max(0,(f.life-f.t)/0.5):1;if(i<3)shadow(f.x,f.y,10);lx.drawImage(F.im.c,x+F.box[0],y+F.box[1]);lx.globalAlpha=1;k8SwordDraw(f,floor,e,x,y);
   if(e<0)k8Home(f,(X,Y,n)=>k8Bat(n,X,Y))}
+// His sword from the moment his hand opens, on its own clock over the body's pictures (owner, Dec 24: it has to show): it stands,
+// topples clear of the cape, hits, bounces. Standing or falling it's drawn with him; from the hit on it lies with the floor, over the heap.
+function k8SwordDraw(f,floor,e,x,y){const S=K8.ms.dsword,u=e-f.sw0;if(u<0)return;const j=Math.min(S.end.length-1,b8At(S,u));if((j>=K8.D.swordHit)!==!!floor)return;
+  const F=k8F('dsword',j,0);x+=Math.round(f.skid*Math.max(0,Math.min(1,(j-2)/3))); // a wall on his left: the point skids out instead and it lands in front of him
+  lx.globalAlpha=f.t>f.life-0.5?Math.max(0,(f.life-f.t)/0.5):1;lx.drawImage(F.im.c,x+F.box[0],y+F.box[1]);lx.globalAlpha=1}
 IMG.boss1=b8Portrait('boss1'); // portraits, target ring and name height go by his standing picture

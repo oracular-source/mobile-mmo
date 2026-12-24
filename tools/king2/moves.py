@@ -282,7 +282,7 @@ def death():
     out.append(king(head='off', skull=(6, 4), dy=-1, bx=-1, g=1, neck=.5, farm=[(8, 26), (12, 22), (11, 18)], sway=-1,
                     sarm=[(-9, 26), (-12, 29), (-14, 30)], fx=(held_hand((6, 4)),)))
     out.append(king(head='off', skull=(12, 20), dy=4, g=1, neck=.3, farm=[(8, 30), (11, 34), (10, 37)], sway=1,
-                    sarm=[(-8, 31), (-12, 32), (-14, 33)], blade=((-15, 33), 250, 15)))
+                    sarm=[(-8, 31), (-11, 35), (-11, 39)], blade=None))                  # his hand has let go: the sword is sword_fall's now
     SX = C + 12                                                   # where the skull comes to rest, right of the heap
     out.append(heap(0, skull=('fall', SX - 1, 26)))
     out.append(heap(1, skull=('whole', SX, GY - 12, 2)))
@@ -297,6 +297,26 @@ def death():
     return out, [300, 260, 200, 170, 200, 260, 240, 150, 150, 100, 90, 90, 1500]
 
 
+SWORD_HIT = 5                           # sword_fall's picture where it hits the floor (the clank)
+
+
+def sword_fall():
+    """His sword once he lets go (owner, Dec 24: "make sure that the sword shows more in the death animation"), its own pictures
+    laid over the body's: it stays standing on its point while he drops, rocks toward him, tips away to the left, hits, bounces
+    and lies flat in front of the cape with nothing over it. Same length, nicks and colours as in his hand. Runs from the
+    moment his hand opens (the end of the deaths' second picture)."""
+    # hand x (from his middle), hand y, angle hand -> tip, blade length, guard, shadow (left, right, row) once it leaves the upright
+    S = [(-15, 30, 270, 16, 11, None), (-14, 30, 264, 16, 11, None), (-18, 31, 286, 16, 11, None), (-24, 36, 312, 12, 9, (-30, -13, 49)),
+         (-30, 44, 340, 15, 9, (-35, -15, 52)), (-32, 53, 8, 16, 9, None), (-33, 49, 352, 16, 9, (-37, -17, 54)), (-33, 53, 8, 16, 9, None),
+         (-34, 52, 4, 16, 9, (-38, -18, 55)), (-34, 53, 8, 16, 9, None)]
+    out = []
+    for x, y, deg, n, guard, sh in S:
+        f = Fig(W2 + 8, H2 + 12, TOP2); blade(f, (C + 4 + x, y), deg, n, guard=guard, wide=4); f.outline(); gl = {}
+        if sh: gl = {(C + 4 + q, sh[2] + r): ('#000000', .4) for q in range(sh[0] + 1, sh[1]) for r in (0, 1) if (C + 4 + q, sh[2] + r) not in f.c}
+        out.append(f.img(gl))
+    return out, [200, 140, 130, 80, 60, 60, 90, 60, 60, 1500]
+
+
 def death_on():
     """Killed with his head still on: he staggers, his knees buckle and the head slips off his neck, whole; from there it's
     the same death (heap, crack, dust, then the crown)."""
@@ -304,7 +324,7 @@ def death_on():
     a = king(dy=-1, bx=-1, hdx=-1, hdy=-1, g=1, sway=-1, sarm=[(-9, 26), (-12, 29), (-14, 30)], farm=[(8, 26), (12, 28), (13, 23)], farm_late=True)
     b = king(dy=1, bx=1, hdx=1, hdy=1, g=2, sway=1, ribglow=.3, sarm=[(-7, 28), (-12, 30), (-14, 31)], farm=[(9, 28), (12, 31), (11, 35)])
     c = king(head='off', skull=(4, 14), dy=4, g=1, neck=.3, farm=[(8, 30), (11, 34), (10, 37)], sway=1,
-             sarm=[(-8, 31), (-12, 32), (-14, 33)], blade=((-15, 33), 250, 15))
+             sarm=[(-8, 31), (-11, 35), (-11, 39)], blade=None)
     return [a, b, c] + fr[3:], [220, 220, 200] + ms[3:]
 
 
@@ -314,8 +334,6 @@ def heap(k, skull=None):
        still half up round him. 1: the cape settling over the pile, a few bones sliding out. 2: settled: a flat pooled cape,
        loose bones lying flat and angled on it and poking out from under its edges, no figure left."""
     f = Fig(W2, H2, TOP2); gl = {}
-    if k == 0: blade(f, (C - 15, 39), 200, 15, guard=9, wide=3)
-    else: blade(f, (C - 6, GY), 183, 16, guard=7, wide=3)
     under = [((-15, 45), (-10, 44)), ((11, 45), (16, 46)), ((-4, 46), (0, 45))]          # bones the cape settles over: only their ends show
     if k >= 1:
         for a2, b2 in under: bonebit(f, (C + a2[0], a2[1]), (C + b2[0], b2[1]))
