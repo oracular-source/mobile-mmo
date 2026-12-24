@@ -562,7 +562,7 @@ for _r,_a,_x,_y,_w,_h in(('hall','dungeon1',23,24,300,240),('cata','dungeon1',23
 # The stream's bed for the pixel notes page: the pool's rim to the top of the stairs, nobody in it.
 SETUP['d1bed']=SETUP['d1stream'].replace("P.x=26*16;P.y=6*16;","P.x=453;P.y=120;").replace("W.focus={x:23*16,y:6*16};W.crop=[176,176];W.n=124;","W.focus={x:23*16,y:104};W.crop=[152,208];W.n=70;");AREA['d1bed']='dungeon1';VIEW['d1bed']=(1640,1200,1)
 # The old props he named (Dec 23 23:07), as they are today: the hall's pyre, cage and chest, the catacomb's skull pile.
-for _r,_x,_y in(('pyre',24,21),('cage',27,26),('chest',15,22),('skulls',12,40)):
+for _r,_x,_y in(('pyre',24,21),('cage',28,24),('chest',15,22),('skulls',12,40)):
   SETUP['d1old_'+_r]="G.mobs.forEach(o=>o.dead=true);P.x=%d*16;P.y=%d*16;P.tx=null;W.focus={x:%d*16+8,y:%d*16+4};W.crop=[80,72];W.n=24;W.god=1;"%(_x+3,_y+2,_x,_y);AREA['d1old_'+_r]='dungeon1';VIEW['d1old_'+_r]=(1640,1200,1)
 # The Prior's fires: walk in with them lit, the gate, the flood and the dark, a moment of the fight, he goes, they catch again.
 SETUP['d1lights']=_boss%'prior'+"P.x=23*16;P.y=16*16+12;P.dir=-1;P.tx=null;W.focus={x:23*16,y:9*16};W.crop=[368,272];W.acts=[[20,()=>{P.y=13*16}],[190,()=>{m.finale=1;m.hp=0;killMob(m)}]];W.n=380;"

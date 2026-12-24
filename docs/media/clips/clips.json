@@ -28246,6 +28246,15 @@
   ]
  },
  {
+  "file": "v0.940-d1-hall-pillars.gif",
+  "title": "FIXED: the hall's pillars stand clear of the walls (before on top, now below)",
+  "version": "v0.940",
+  "date": "2026-12-23",
+  "tag": "live",
+  "lane": "animation",
+  "note": "All four moved a tile out of the corners. The cage and one table moved to make room. True light, 3x."
+ },
+ {
   "file": "v0.934-d1-stream.gif",
   "title": "FIXED: the stream from the pool to the stairs, flowing",
   "version": "v0.937",

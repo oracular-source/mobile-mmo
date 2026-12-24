@@ -29,8 +29,8 @@ MAPS.dungeon1 = {
     'XXXXXXXXXXXXXX__________________XXXXXXXXXXXXXX',
     'XXXXXXXXXXXXXXXXXXXXXX__XXXXXXXXXXXXXXXXXXXXXX',
     'XXXXXXXXXXXXXXXXWWWWWWssWWWWWWWXXXXXXXXXXXXXXX',
-    'XXXXXXXXXXXXXXXXWPsssssssssssPWXXXXXXXXXXXXXXX',
     'XXXXXXXXXXXXXXXXWsssssssssssssWXXXXXXXXXXXXXXX',
+    'XXXXXXXXXXXXXXXXWsPsssssssssPsWXXXXXXXXXXXXXXX',
     'XXXXXXXXXXXXXXXXWsssssssssssssWXXXXXXXXXXXXXXX',
     'XXXXXXXXXXXXXXWWWsssssssssssssWXXXXXXXXXXXXXXX',
     'XXXXXXXXXXXXXXWsssssssssssssssWXXXXXXXXXXXXXXX',
@@ -38,8 +38,8 @@ MAPS.dungeon1 = {
     'XXXXXXXXXXXXXXWWWsssssssssssssWXXXXXXXXXXXXXXX',
     'XXXXXXXXXXXXXXXXWsssssssssssssWXXXXXXXXXXXXXXX',
     'XXXXXXXXXXXXXXXXWsssssssssssssWXXXXXXXXXXXXXXX',
+    'XXXXXXXXXXXXXXXXWsPsssssssssPsWXXXXXXXXXXXXXXX',
     'XXXXXXXXXXXXXXXXWsssssssssssssWXXXXXXXXXXXXXXX',
-    'XXXXXXXXXXXXXXXXWPsssssssssssPWXXXXXXXXXXXXXXX',
     'XXXXXXXXXXXXXXXXWWWWWWssWWWWWWWXXXXXXXXXXXXXXX',
     'XXXXXXXXXXXXXXXXXXXXXX__XXXXXXXXXXXXXXXXXXXXXX',
     'XXXXXXXXXXXXXXXXXXXXXX__XXXXXXXXXXXXXXXXXXXXXX',
@@ -89,7 +89,7 @@ spawn skeleton 14 27 39
 # (owner, Nov 21: a straight shot like floor 2). Healer first: the mender camp is back in the north-east corner. On
 # the west side a pack of two with a BIG WISP that hovers with it and joins the pull; its move is an area burn round
 # it: stay out of the ring or drag the fight away. 9+ tiles apart, no shouting; both set back from the south door.
-obj table 18 20
+obj table 19 21
 obj table 22 23
 obj table 23 26
 obj banner 21 17
@@ -100,17 +100,19 @@ obj torn_banner 20 27
 obj sconce 19 17
 obj sconce 26 17
 spawn cult_zealot 14 26 20
-spawn cult_ashcaller 14 28 19
+spawn cult_ashcaller 14 27 20
 spawn cult_mender 14 27 21
 spawn great_wisp 15 18 22
 spawn cult_zealot 14-15 18 24
 spawn cult_ashcaller 14-15 19 25
-# small story: a monk the cult kept alive, caged in the south-east corner
+# small story: a monk the cult kept alive, caged by the east wall
 # v0.140 love pass: the mender camp sits round a fire of the monks' books, and the cult sleeps on bedrolls by the south wall
 obj book_pyre 24 21
 obj bedroll 18 28
 obj bedroll 20 28
-obj cage 27 26
+# Dec 23 23:09 (owner: the pillars "on the walls, like on the bottom ... doesn't read very well"): the hall's four pillars stand
+# a tile clear of the walls now, so the cage moved up along the east wall to make room
+obj cage 28 24
 obj candle 26 28 look=B
 # the floor's chest, in a little alcove off the west wall, one candle left burning by it
 chest 15 22
