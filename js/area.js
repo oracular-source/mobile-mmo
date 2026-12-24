@@ -794,7 +794,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
       else if(n==='earth_wall'||n==='rat_hole'){} // drawn earlier as one shape (paintEarthWalls, v0.74)
       else if(n==='dirt_pile')drawDirtPile(R,bx,by,ah(tx,ty,14));
       else if(n==='bridge')drawBridge(R,bx,by,name(tx,ty-1)!=='bridge',name(tx,ty+1)!=='bridge',name(tx-1,ty)!=='bridge',name(tx+1,ty)!=='bridge');
-      else if(n==='coffin'){if(name(tx,ty-1)!=='coffin')drawCoffin(R,bx,by,ah(tx,ty,12))}
+      else if(n==='coffin'){if(name(tx,ty-1)!=='coffin'){const q=ah(tx,ty,12);if(D1PROPS_ON&&IN_D1(A))cpPic(R,bx,by,q<0.3?'tc_cracked':q<0.65?'tc_stoneA':'tc_stoneB');else drawCoffin(R,bx,by,q)}}
       else if(n==='pew')drawPew(R,g,bx,by,name(tx-1,ty)==='pew',name(tx+1,ty)==='pew',ah(tx,ty,18));
       else if(n==='bone_niche'){const wl=m=>m==='rock'||m==='bone_niche';drawNiche(R,bx,by,!wl(name(tx,ty+1)),ah(tx,ty,19),!wl(name(tx+1,ty))?'e':!wl(name(tx-1,ty))?'w':'',tx,ty,A.tint==='crypt')}
       else if(n==='ember_pit'){const K=(x,y)=>name(x,y)==='ember_pit';drawEmberPit(R,bx,by,K(tx,ty-1),K(tx,ty+1),K(tx-1,ty),K(tx+1,ty),tx,ty)}
@@ -894,7 +894,7 @@ function opPic(R,k,X,Y,look){const r=ah(X/T,Y/T,151),t=look||(OP_TAKE[k]==='M'?(
 // tools/cryptprops/draw.py). Only in the crypt so far; the other coffin versions stay as they were for now.
 // D1PASS (owner, Dec 23: "look at the pillars and light sources ... just reuse the ones from the crypt"): fire bowls and wall torches in Dungeon 1 too.
 const IN_D1=A=>!!A&&(A.id==='dungeon1'||A.id==='dungeon1_f2');
-const cpKind=(A,o)=>IN_D1(A)&&(o.kind==='brazier'||o.kind==='sconce')?o.kind:!A||A.id!=='crypt'?'':TOMBS_ON&&tombKind(o)||(o.kind==='brazier'||o.kind==='sconce'?o.kind:o.kind==='coffin'&&(o.opt==='wood'||!o.opt||o.opt==='stone')?'coffin_'+(o.opt||'stone'):'');
+const cpKind=(A,o)=>IN_D1(A)&&(o.kind==='brazier'||o.kind==='sconce')?o.kind:IN_D1(A)&&D1PROPS_ON&&/coffin|sarcoph/.test(o.kind)?(o.kind==='open_coffin'?'open_1':tombKind(o)):!A||A.id!=='crypt'?'':TOMBS_ON&&tombKind(o)||(o.kind==='brazier'||o.kind==='sconce'?o.kind:o.kind==='coffin'&&(o.opt==='wood'||!o.opt||o.opt==='stone')?'coffin_'+(o.opt||'stone'):'');
 // The rest of the crypt's dead (Art 2, live Dec 23): every coffin version, tombs, slabs and the robber from the same tool.
 // Wood and stone coffins come in two looks, picked from the spot so neighbours differ.
 const TOMBS_ON=true; // live (owner, Dec 23: "everything looks way better")
