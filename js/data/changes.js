@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 24',items:[
+    'Torches and candles no longer go dull when you walk up to them.',
     'Wind! Now and then a gust blows through: leaves tumble by, grass leans and the trees sway. Bushes rustle when anyone brushes past.',
     'The water moves now: the creek runs, the ponds lap at their banks, and the graveyard\'s water lies dark and heavy.',
     'The rat tunnel has a new look: real dirt, roots, puddles and rough earth walls, daylight falling in from the hole you climbed down, and the wrecked cart that fell in with the road.',

@@ -568,6 +568,8 @@ for _r,_x,_y in(('pyre',24,21),('cage',28,24),('chest',15,22),('skulls',12,40)):
 if os.environ.get('FILM_SPOT'):
   _a,*_v=os.environ['FILM_SPOT'].split(',');_v=[float(v) for v in _v]
   SETUP['spot']=("" if os.environ.get('FILM_MOBS') else "G.mobs.forEach(o=>o.dead=true);")+"P.x=%g*16;P.y=%g*16;P.tx=null;W.focus={x:%g*16,y:%g*16};W.crop=[%d,%d];W.n=%d;W.god=1;"%tuple(_v);AREA['spot']=_a;VIEW['spot']=(1640,1200,1)
+# LEFT4 (Art 1, Dec 24): Brother Iris's altar with its candles burning (he's gone). FILM_QS='&left4=1' = each candle its own light.
+SETUP['altarlit']="G.mobs.forEach(o=>o.dead=true);run.malStage=4;P.x=16.5*16;P.y=7.4*16;P.tx=null;W.focus={x:16.5*16+8,y:4*16+8};W.crop=[176,112];W.n=24;W.god=1;";AREA['altarlit']='dungeon1_f2';VIEW['altarlit']=(1640,1200,1)
 # The Prior's fires: walk in with them lit, the gate, the flood and the dark, a moment of the fight, he goes, they catch again.
 SETUP['d1lights']=_boss%'prior'+"P.x=23*16;P.y=16*16+12;P.dir=-1;P.tx=null;W.focus={x:23*16,y:9*16};W.crop=[368,272];W.acts=[[20,()=>{P.y=13*16}],[190,()=>{m.finale=1;m.hp=0;killMob(m)}]];W.n=380;"
 for _k in('d1lights','d1dry','d1gate','d1fight','d1gateup','d1stairs'):AREA[_k]='dungeon1';VIEW[_k]=(1640,1200,1)

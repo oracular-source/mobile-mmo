@@ -1298,10 +1298,14 @@ function offCopy(q){if(!(q instanceof HTMLCanvasElement)||q._offCard)return q;if
     for(const k of['width','height']){const d=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,k);Object.defineProperty(q,k,{get(){return d.get.call(this)},set(v){q._cpu=null;d.set.call(this,v)},configurable:true})}}
   return c}
 // Draw one sorted entry, and into the cover of every flame or ring it stands in front of.
+// Does this body really reach the flame? (Dec 24: the wide box above, kept for the target ring, counted anyone within 3 tiles, so
+// every wall torch went dull, drawn under the darkness, as soon as you walked up to it.) Bosses get a bigger body; Brother Iris keeps the wide box, his arms and threads reach that far.
+function flmNear(e,m,lo){if(e.fireT||e.def&&e.def.end)return true;const big=e.def&&(e.def.boss||e.def.named),im=e.def&&IMG[e.def.img],w=big?24:im?(im.w>>1)+3:13,u=big?56:im?im.h+4:23;
+  return m.x1>e.x-w+Math.min(0,lo.dx)&&m.x0<e.x+w+Math.max(0,lo.dx)&&m.y1>e.y-u+Math.min(0,lo.dy)&&m.y0<e.y+3+Math.max(0,lo.dy)}
 function flmDraw(e,draw){if(!FLM.length){draw();return}
   const tr=!!e.tree,y=e.prop?e.y-5:tr?e.y:sortY(e),/* a sorted prop (HB3) never hides the flame it carries */lo=e===player&&leapOff(e)||{dx:0,dy:0},/* a Monk's leap is drawn back toward its start */
     bx0=tr?e.b[0]:Math.floor(e.x)-48+Math.min(0,lo.dx),by0=tr?e.b[1]:Math.floor(e.y)-96+Math.min(0,lo.dy),bx1=tr?e.b[2]+1:Math.floor(e.x)+48+Math.max(0,lo.dx),by1=tr?e.b[3]+1:Math.floor(e.y)+16+Math.max(0,lo.dy);
-  flmHits.length=0;for(let i=0;i<FLM.length;i++){const m=FLM[i];if(y>m.by&&m.x1>bx0&&m.x0<bx1&&m.y1>by0&&m.y0<by1)flmHits.push(m)}
+  flmHits.length=0;for(let i=0;i<FLM.length;i++){const m=FLM[i];if(y>m.by&&m.x1>bx0&&m.x0<bx1&&m.y1>by0&&m.y0<by1&&(tr||m.ring||flmNear(e,m,lo)))flmHits.push(m)}
   // FPS9: a flame somebody stands in front of is drawn right here, in its place in the sort, just before the first one in front of
   // it (so everyone in front covers it and everyone behind stays behind). Only the target ring still gets a cover.
   let rings=0;for(let i=0;i<flmHits.length;i++){const m=flmHits[i];if(m.ring){flmHits[rings++]=m;continue}if(!m.hit){m.hit=1;m.draw(m.f)}}flmHits.length=rings;

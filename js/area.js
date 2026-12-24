@@ -38,6 +38,10 @@ function spillAt(F,dx,dy){const t=dx*F.ux+dy*F.uy,s=Math.abs(dy*F.ux-dx*F.uy),q=
   const b=t<0&&F.back?1+t/F.back:1; // back: the light has no visible opening there, so it also fades the way it came
  
   const so=F.soft+q*0.1,e=Math.max(0,Math.min(1,(F.hw+F.sp*q+so-s)/(2*so)));return F.k*b*e*e*(3-2*e)*Math.pow(1-q/F.len,1.25)}
+// LEFT4 (Art 1 DRAFT, Dec 24): the small Dungeon 1 leftovers, only with ?left4=1: the altar lit by its own two candles, a torch either
+// side of the foundry gate, the new bedrolls in the chapel camp, a cracked urn by the catacomb's graves and the new urns in the crypt.
+const LEFT4=typeof location!=='undefined'&&/[?&]left4=1\b/.test(location.search);
+if(LEFT4){MAPS.dungeon1_f2.things+='obj sconce 14 30\nobj sconce 19 30\n';MAPS.dungeon1.things+='obj urn 12 37\n';MAPS.chapel.things=MAPS.chapel.things.replace('obj bedroll 14 30','obj bedroll 14 30 open');D1USE['bedroll:open']=['bed_open'];D1ALL.add('bedroll').add('urn')}
 function light2Init(A){if(A.id==='rat_tunnel')A.fogs.forEach(z=>{z.k=0.4}); // pale mist on dark earth read as pools of light with no source
   (LIGHT2_SPILLS[A.id]||[]).forEach(f=>{const l=Math.hypot(f.to[0],f.to[1]),F=Object.assign({},f,{ux:f.to[0]/l,uy:f.to[1]/l,x:f.x*T,y:f.y*T});
   A.lights.push({x:F.x,y:F.y,r:F.len,w:0,c:F.c,fan:F});if(F.dust)(A.spills=A.spills||[]).push(F)})}
@@ -246,7 +250,7 @@ function* buildAreaGen(id){
     // Dungeon 1 (v0.63): coloured light through the stained glass, the altar's own candles.
     if(o.kind==='bell_mold'){A.lights.push({x:o.x*T+16,y:o.y*T+26,r:26,w:30})}
     if(o.kind==='window'){A.lights.push({x:cx,y:o.y*T+22,r:40,w:16,c:22})}
-    if(o.kind==='altar'){A.lights.push({x:cx,y:o.y*T+4,r:34,w:26});A.flames.push({x:o.x*T+6,y:o.y*T-3,big:0,tiny:1},{x:o.x*T+o.w*T-6,y:o.y*T-3,big:0,tiny:1})}
+    if(o.kind==='altar'){if(LEFT4)[6,58].forEach((x,i)=>{A.lights.push({x:o.x*T+x+(i?-3:3),y:o.y*T+5,r:42,w:24});A.flames.push({x:o.x*T+x,y:o.y*T-3,big:0,tiny:1,c2:1+i})});else{A.lights.push({x:cx,y:o.y*T+4,r:34,w:26});A.flames.push({x:o.x*T+6,y:o.y*T-3,big:0,tiny:1},{x:o.x*T+o.w*T-6,y:o.y*T-3,big:0,tiny:1})}}
     if(o.kind==='mourner_shrine'){const sx=o.x*T+(o.ox||0);A.lights.push({x:sx+8,y:o.y*T+2,r:30,w:22});A.flames.push({x:sx+4,y:o.y*T,big:0,tiny:1},{x:sx+8,y:o.y*T+1,big:0,tiny:1},{x:sx+11,y:o.y*T,big:0,tiny:1})} // someone still lights these (crypt, v0.89)
     // The King's feast (love pass v0.103): candles from the table's outer end inward, burning lower as they go, the inner one out.
     if(o.kind==='feast_table'){const C=feastCandles(o);C.forEach(c=>{if(c.lit)A.flames.push({x:c.x,y:c.top-2,big:0,tiny:1})});
