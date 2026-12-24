@@ -1,5 +1,6 @@
-# D1PASS props, LIGHT2, TUN1: live v0.946 (Art 1, Dec 24)
+# D1PASS props, LIGHT2: live v0.946 (Art 1, Dec 24)
 Recipes: docs/area-rules.md, "Dungeon 1's props, indoor daylight and dug earth". Film any spot: `FILM_SPOT="area,px,py,cx,cy,w,h,frames" python3 tools/showcase/film.py spot` (`FILM_MOBS=1` keeps the monsters).
 **Checked before shipping:** the real hitboxes flood-filled in dungeon1, dungeon1_f2, rat_tunnel, crypt and chapel, new against old: same ground reachable, no monster or chest cut off or stuck.
+**TUN1:** the game has Art 2's take C (his Dec 24 01:09 words, read as C); on our page he said yes to all picks, B among them. Final pick asked: Art showcase question 2. If C: delete the `tun1` code; if B: make `TUN2` off by default.
 **Left:** (0) the hall reads "a little cramped" to him (01:18, "that's okay"): loosen it if he asks; (1) his phone: does the tunnel load as fast (about 0.5 s more building on a PC); (2) small ideas not asked yet: the altar's light from its two candles, a torch by the foundry gate, the new bedrolls in the chapel camp, a third urn on the map (the cracked one shows nowhere); (3) old drawings of these kinds are the `=0` fallbacks: delete at the Godot move; (4) the four dead `light_shaft` lines (crypt 39,3 and 21,42; rat_tunnel 8,4 and 6,5) draw nothing now.
 **Godot:** re-export dungeon1, dungeon1_f2, rat_tunnel, crypt, chapel, and every area with a chest. Live bits to port: `pyreFlame`, `d1Embers`, `d1PitGlow`, the beams (`light2Beam`), the spills' dust.

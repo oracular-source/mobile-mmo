@@ -3,6 +3,39 @@
  "title": "Art lane",
  "clips": [
   {
+   "file": "v0.946-d1-stream-banks.gif",
+   "title": "FIXED: the stream in the shape you drew, flowing slow",
+   "version": "v0.946",
+   "date": "2026-12-24",
+   "tag": "live",
+   "lane": "animation",
+   "note": "A wide still mouth at the pool, drawing together to the stairs, on your two banks. True light, 4x.",
+   "ask": [
+    "Is this the shape and flow you meant? My pick: yes."
+   ]
+  },
+  {
+   "file": "v0.946-tunnel-pick.gif",
+   "title": "IN GAME on top, other take below: the rat tunnel's way in",
+   "version": "v0.946",
+   "date": "2026-12-24",
+   "tag": "live",
+   "lane": "animation",
+   "note": "Top: the one in the game now, from your Art 2 answers. Below: B, from this page. True light, 3x.",
+   "ask": [
+    "Rat tunnel: keep the one in the game (top) or switch to B (below)? My pick: keep the top one, its walls and light are warmer."
+   ]
+  },
+  {
+   "file": "v0.946-tunnel-pick-den.gif",
+   "title": "IN GAME on top, other take below: Gnawbone's den",
+   "version": "v0.946",
+   "date": "2026-12-24",
+   "tag": "live",
+   "lane": "animation",
+   "note": "Same two floors in his den. True light, 3x."
+  },
+  {
    "file": "v0.922-hb4-logs.gif",
    "title": "IN GAME: walk behind the fallen logs (before left, now right)",
    "version": "v0.922",

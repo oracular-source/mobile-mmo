@@ -3513,7 +3513,7 @@ function crypt3Wall(R,bx,by){
    Two halves: tun1PxGen paints every floor pixel (in paintGroundGen), tun1Foot lays what leans on the walls (in
    paintEarthWallsGen, under the holes and mushrooms). Only looks: walking, wading and hitboxes read the tiles as before.
    Stable: the painter's own hash and noise only (ah/noiseGrid), never rng() or rnd(). */
-const TUN1=(m=>m?(m[1]==='0'?'':m[1]):'B')(typeof location!=='undefined'&&/[?&]tun1=([AB0])\b/.exec(location.search)); // live B (owner, Dec 24 01:16); ?tun1=0 = the old floor, A = the quieter one
+const TUN1=(m=>m?(m[1]==='0'?'':m[1]):'B')(typeof location!=='undefined'&&/[?&]tun1=([AB0])\b/.exec(location.search)); // only seen with ?tun1=A|B: the game shows Art 2's take C (js/tunnel2.js)
 const tun1On=A=>!!TUN1&&A.id==='rat_tunnel'&&!tun2On(A); // Art 2's take C draws its own
 // where people and rats walk, in tiles (middle of a tile = .5): sinkhole, the west crawl, the warren, side burrow, round the pool, the squeeze, the den
 const TUN1_WALK=[[[8,2],[8.2,5],[9,7.5],[13,8.2],[17,9.6],[21,9.4],[24.5,7.8],[29,6.4],[32,4.6]],[[8.6,7],[7.6,9.5],[7,12],[7,15],[8.2,17.6],[9.6,19.6],[12.5,20.4],[17,20.2],[19.6,18]],
@@ -3630,8 +3630,11 @@ const d1On=A=>D1LOOK&&IN_D1(A); // both floors (owner, Dec 23 22:26: "all of Dun
 // The stream (owner, Dec 23 22:08: "connect the leaking water stream on the stairs to the pool in the middle ... to make it make sense"):
 // a shallow worn channel from the pool, through a gap in its rim, to the head of the stairs; it's always there. Once the flood has
 // drained it's what still runs, out of the last deep puddle. d1Stream(y) = its middle and half width at that height.
-const D1ST={x:368,top:48,rim:88,end:156};
-function d1Stream(y){const u=y-D1ST.top,k=Math.min(1,u/22);return [D1ST.x+Math.sin(u/17)*7*k+Math.sin(u/41+1)*9*k*Math.min(1,u/60),6.5-2.2*Math.sin(Math.min(1,u/50)*Math.PI)+(ah(y>>2,3,980)-0.5)*1.6]}
+// Its banks are the owner's own marks (pixel notes, Dec 24: "make it like that shape and flowing slow"): a wide mouth at the pool,
+// drawing together to the stairs. [y, left bank, right bank] in the room's pixels, top step first.
+const D1ST={x:368,top:48,rim:88,end:114};
+const D1BANK=[[10,364,376],[16,366,376],[22,368,376],[27,362,376],[31,355,376],[40,355,379],[48,356,381],[54,356,383],[60,357,388],[66,358,393],[72,359,398],[78,356,402],[84,351,406],[90,347,409],[100,342,413],[116,338,416]];
+function d1Stream(y){let i=0;while(i<D1BANK.length-2&&D1BANK[i+1][0]<=y)i++;const a=D1BANK[i],b=D1BANK[i+1],t=Math.max(0,Math.min(1,(y-a[0])/(b[0]-a[0]))),l=a[1]+(b[1]-a[1])*t,r=a[2]+(b[2]-a[2])*t;return [(l+r)/2,(r-l)/2]}
 const d1InStream=(x,y)=>{if(y<D1ST.top-8||y>D1ST.end)return false;const [c,h]=d1Stream(Math.max(D1ST.top,y));return Math.abs(x+0.5-c)<h};
 function d1Px(A,types,at,d32,W,H){
   if(!d1On(A))return;const fi=types.indexOf('floor'),zi=types.indexOf('flood'),di=types.indexOf('drained'),vi=types.indexOf('steps'),gi=types.indexOf('flagstone'),prior=A.id==='dungeon1';
@@ -3723,20 +3726,22 @@ function d1Lap(A,W,H,pool,wall,N,pack){
    stone, thinning out to nothing at an uneven edge instead of an outline. Its light is long soft streaks that follow the bend and
    slide downstream without a break, from the last puddle, over the floor, over every step (a lip only catches a little more light,
    a drop is a little darker). 32 pictures, 1 px of travel each, a second faster streak on top; both come round exactly, so no jump. */
-const FLOW={n:32,step:0.15,x:320,y:16,w:112,h:164};
+const FLOW={n:32,step:0.15,x:328,y:8,w:98,h:114};
 function d1Flow(N){const P=32,cell=(a,b,k)=>ah(((a%64)+64)%64,((b%k)+k)%k,985+k),sm=v=>v*v*(3-2*v);
   const wave=(u,v,cu,cv)=>{const k=P/cv,a=u/cu,b=v/cv,i=Math.floor(a),j=Math.floor(b),fa=sm(a-i),fb=sm(b-j);return (cell(i,j,k)*(1-fa)+cell(i+1,j,k)*fa)*(1-fb)+(cell(i,j+1,k)*(1-fa)+cell(i+1,j+1,k)*fa)*fb}; // soft noise that repeats every P px along the flow
-  const F=[],foot=D1ST.top;
+  const F=[],foot=D1ST.top,V=[];{let v=0;for(let y=FLOW.y;y<FLOW.y+FLOW.h;y++){V[y]=v;v+=Math.sqrt(Math.max(8,d1Stream(y)[1])/10)}} // where it's wide it runs slower: the streaks bunch up in the mouth and stretch as it narrows
   for(let f=0;f<FLOW.n;f++){const c=document.createElement('canvas');c.width=FLOW.w;c.height=FLOW.h;const g=c.getContext('2d'),im=g.createImageData(FLOW.w,FLOW.h),D=im.data;
     for(let y=0;y<FLOW.h;y++){const gy=y+FLOW.y,on=gy<foot,d=foot-1-gy;let n=0,k=0,t=null;if(on){while(D1TREAD[n+1]&&D1TREAD[n+1][0]<=d)n++;t=D1TREAD[n];k=d-t[0]}
-      const st=d1Stream(foot),[sc,sh]=on?[st[0]+Math.sin(d/9)*0.8,6.4-d*0.09]:d1Stream(gy),q=on?1-n*0.1:1;
+      const [sc,sh]=d1Stream(gy),q=on?1-n*0.1:1,sp=Math.sqrt(sh*10)/sh;
       for(let x=0;x<FLOW.w;x++){const gx=x+FLOW.x,u=gx+0.5-sc,rag=(N.sml(gx,gy)-0.5)*0.5+(N.mid(gx,gy)-0.5)*0.5;
-        let e=gy<D1ST.end+4?1-Math.abs(u)/(sh+1.8)+rag*1.1:-1;const px=gx-D1ST.x-8,py=(gy-D1ST.end)*2.1,pud=(1-Math.hypot(px,py)/25)*1.3+rag*0.7,still=pud>e;if(still)e=pud; // the puddle it comes out of
-        if(e<=0)continue;let a=e<0.14?0.16:e<0.3?0.32:e<0.5?0.48:0.6;
-        let l=wave(u+40,gy+f,2.6,16)*0.65+wave(u+90,gy+f*2,1.7,8)*0.35;l=still?0.25+0.2*l:Math.max(0,l-0.34)*1.5;l*=Math.min(1,e*2.2); // streaks fade toward the edge
+        let e=(sh+1.5-Math.abs(u))/7+rag*0.9;const mouth=(D1ST.end-10-gy)/12+rag*2.2;if(mouth<e)e=mouth;if(gy<15)e=0; // (the frame over the stairs stays dry)  // it gathers out of the wet floor: no hard start
+        const us=u*sp;
+        if(e<=0)continue;let a=e<0.16?0.28:e<0.34?0.44:0.58; // one flat sheet with a thin soft edge (many soft bands read as smoke)
+        let l=wave(us+40,V[gy]+f,1.5,16)*0.65+wave(us+90,V[gy]+f*2,1.1,8)*0.35;l=Math.max(0,l-0.34)*1.5*(gy>66?Math.max(0,1-(gy-66)/22):1); // streaks only where it runs; the mouth lies almost still
+        if(gy>68&&(gy+Math.floor(gx/23))%5===2&&wave(gx/4.5+gy*7,f+gy*5,2,16)>0.66)l=0.7; // there: short level ripples that open and closel*=Math.min(1,e*2.2); // streaks fade toward the edge
         if(on){if(k===0){l+=0.2;a+=0.08}else if(k===t[1]-1){l*=0.55;a+=0.12}}
-        const gl=!still&&e>0.35&&wave(u+20,gy+f*2,1,8)>0.86; // a glint riding the fast streaks
-        const o=(y*FLOW.w+x)*4,m=gl?1.35:l<0.1?0:l<0.24?0.18:l<0.42?0.36:l<0.62?0.56:0.78; // a few flat tones, so it stays pixels and not smoke
+        const gl=e>0.35&&gy<80&&wave(us+20,V[gy]+f*2,1,8)>0.86; // a glint riding the fast streaks
+        const o=(y*FLOW.w+x)*4,m=gl?1.3:l<0.34?0:l<0.52?0.24:l<0.66?0.5:0.8; // a few flat tones, so it stays pixels and not smoke
         D[o]=(34+92*m)*q;D[o+1]=(66+104*m)*q;D[o+2]=(78+94*m)*q;D[o+3]=Math.min(255,(a+0.22*m)*255)}}
     g.putImageData(im,0,0);F.push(c)}
   return F}
@@ -3775,7 +3780,7 @@ function d1Steps(R,A,tx,ty,bx,by){
   let b=ty;while((A.rows[b+1]||'')[tx]==='V')b++;const hex=(r,g,bl,k)=>'rgb('+Math.round(r*k)+','+Math.round(g*k)+','+Math.round(bl*k)+')';
   let x0=tx,x1=tx;while((A.rows[ty]||'')[x0-1]==='V')x0--;while((A.rows[ty]||'')[x1+1]==='V')x1++;const lx0=x0*16,rx0=(x1+1)*16-1,mx=(lx0+rx0+1)/2;
   for(let y=by;y<by+16;y++){const d=(b+1)*16-1-y;let n=0;while(D1TREAD[n+1]&&D1TREAD[n+1][0]<=d)n++;const t=D1TREAD[n],k=d-t[0],top=k===t[1]-1,q=1-n*0.105,in_=2+Math.round(n*1.7);
-    const water=D1STAIR!=='A',wl=mx-7-ah(n,1,973)*3+n*0.5,wr=mx+6+ah(n,2,973)*3-n*0.5;
+    const water=D1STAIR!=='A',wl=mx-12-ah(n,1,973)*3+n*1.1,wr=mx+13+ah(n,2,973)*3-n*0.9;
     for(let x=bx;x<bx+16;x++){const e=Math.min(x-lx0,rx0-x);let c;
       if(e<in_)c=e===in_-1?hex(20,22,30,1):hex(52,57,68,Math.max(0.45,q-0.12)*(x-lx0<rx0-x?1:0.8)); // the side walls, closing in
       else{const w=Math.abs(x+0.5-mx),worn=w<11+ah(n,3,971)*5-n;

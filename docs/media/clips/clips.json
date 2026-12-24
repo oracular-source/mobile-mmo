@@ -28527,6 +28527,39 @@
   "note": "Before, it faded and drew over you when you stood in front, and you could walk inside the frame. Now you go round it. True light, 5x."
  },
  {
+  "file": "v0.946-d1-stream-banks.gif",
+  "title": "FIXED: the stream in the shape you drew, flowing slow",
+  "version": "v0.946",
+  "date": "2026-12-24",
+  "tag": "live",
+  "lane": "animation",
+  "note": "A wide still mouth at the pool, drawing together to the stairs, on your two banks. True light, 4x.",
+  "ask": [
+   "Is this the shape and flow you meant? My pick: yes."
+  ]
+ },
+ {
+  "file": "v0.946-tunnel-pick.gif",
+  "title": "IN GAME on top, other take below: the rat tunnel's way in",
+  "version": "v0.946",
+  "date": "2026-12-24",
+  "tag": "live",
+  "lane": "animation",
+  "note": "Top: the one in the game now, from your Art 2 answers. Below: B, from this page. True light, 3x.",
+  "ask": [
+   "Rat tunnel: keep the one in the game (top) or switch to B (below)? My pick: keep the top one, its walls and light are warmer."
+  ]
+ },
+ {
+  "file": "v0.946-tunnel-pick-den.gif",
+  "title": "IN GAME on top, other take below: Gnawbone's den",
+  "version": "v0.946",
+  "date": "2026-12-24",
+  "tag": "live",
+  "lane": "animation",
+  "note": "Same two floors in his den. True light, 3x."
+ },
+ {
   "file": "v0.943-d1p-hall.gif",
   "title": "LIVE: the hall (before on top, new below)",
   "version": "v0.945",
@@ -28620,7 +28653,7 @@
  },
  {
   "file": "v0.943-tunnel-a.gif",
-  "title": "NOT PICKED: rat tunnel floor A, quieter (before on top, new below)",
+  "title": "DRAFT: rat tunnel floor A, quieter (before on top, new below)",
   "version": "v0.945",
   "date": "2026-12-24",
   "tag": "live",
@@ -28634,7 +28667,7 @@
  },
  {
   "file": "v0.943-tunnel-b.gif",
-  "title": "LIVE: rat tunnel floor B, richer (before on top, new below)",
+  "title": "DRAFT: rat tunnel floor B, richer (before on top, new below)",
   "version": "v0.945",
   "date": "2026-12-24",
   "tag": "live",
@@ -28644,7 +28677,7 @@
  },
  {
   "file": "v0.943-tunnel-den.gif",
-  "title": "LIVE: Gnawbone's den on floor B",
+  "title": "DRAFT: Gnawbone's den on floor B",
   "version": "v0.945",
   "date": "2026-12-24",
   "tag": "live",
