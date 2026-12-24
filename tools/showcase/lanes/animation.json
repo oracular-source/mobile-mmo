@@ -3,6 +3,15 @@
  "title": "Art lane",
  "clips": [
   {
+   "version": "v0.914",
+   "date": "2026-12-23",
+   "lane": "animation",
+   "tag": "live",
+   "file": "v0.914-gate1-live.gif",
+   "title": "IN GAME: the town gate and walls, and the trees",
+   "note": "Your pick C with the new wall all round the town, walking in at true light, 6x."
+  },
+  {
    "version": "v0.905",
    "date": "2026-12-20",
    "lane": "animation",
