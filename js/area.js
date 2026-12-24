@@ -850,6 +850,11 @@ function shiftCol(hex,d){const n=parseInt(hex.slice(1),16),c=[n>>16,(n>>8)&255,n
 function pickByWeight(list,r){for(const [k,w] of list){if(r<w)return k;r-=w}return list[list.length-1][0]}
 // OLD1 lanterns (Art 1, Dec 20, owner: "too cute and basic", then his set): three lantern posts as pictures (js/data/lantern2.js,
 // tools/lantern2/draw.py); each lantern picks one with look=A|B|C on its map line (A if none); ?lamp=X shows that one everywhere.
+// LINES1 review (Art 1, Dec 23): the town pieces redrawn without black, only with ?lines2=1 (forge look: &forge=B) until the owner passes them.
+const LINES2=typeof location!=='undefined'&&/[?&]lines2=1/.test(location.search),FORGE2=(typeof location!=='undefined'&&(location.search.match(/[?&]forge=([AB])/)||[])[1])||'A';
+if(LINES2&&typeof LANTERN3!=='undefined')Object.assign(LANTERN2,LANTERN3);if(LINES2&&typeof STABLE3!=='undefined')Object.assign(STABLE2,STABLE3); // same takes, black swapped for each material's own dark
+function lines2Pic(R,set,key,X,Y){if(!LINES2||typeof set==='undefined'||!set[key])return false;const t=set[key].rows?set[key]:set[key][key==='forge'?FORGE2:'A'],P=set.pal;
+  t.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+t.ox+x,Y+t.oy+y,1,1,P[r[x]])});return true}
 // GATE1 (Art 1): the crossroads gate and the town wall as pictures (tools/gate2/draw.py); other areas keep the old wall for now.
 // GATE1 live (owner, Dec 23: take C, the old gate with the timber lookout); ?gate=A|B still previews the others.
 const GATE2_TAKE=typeof GATE2==='undefined'?null:((typeof location!=='undefined'&&(location.search.match(/[?&]gate=([ABC])/)||[])[1])||'C'),GATE2_AREAS={crossroads:1,town1:1};
@@ -2011,6 +2016,7 @@ function drawTownProp(g,R,o,X,Y,W,H,shadow){const k=o.kind,B=Y+H;
     townRoof(R,X-4,X+W+4,Y-12,wt,'#6a3a28','#8a5038','#4e2a1c');R(X+W-14,Y-22,7,12,AP.out);R(X+W-13,Y-21,5,10,AP.stoneDk);R(X+W-13,Y-21,5,1,AP.stone); // roof, chimney
     R(X+2,wt-3,6,2,AP.moss);return true}
   if(k==='forge'){
+    if(LINES2){shadow(X-1,B-2,W+4,4);if(lines2Pic(R,typeof TOWNBLD2!=='undefined'?TOWNBLD2:undefined,'forge',X,Y))return true}
     shadow(X-1,B-2,W+4,4);
     [X+1,X+W-4].forEach(px=>{R(px,Y,4,H,AP.out);R(px+1,Y,2,H-1,'#4a3424');R(px+1,Y,1,H-1,'#6a4c36')}); // posts
     const hx=X+5,hy=B-18;R(hx-1,hy-1,20,19,AP.out);for(let y=0;y<17;y+=3)for(let x=(y/3)%2?0:2;x<18;x+=5)R(hx+x,hy+y,4,2,ah(x,y,93)<0.5?AP.stone:AP.stoneDk);
@@ -2027,6 +2033,7 @@ function drawTownProp(g,R,o,X,Y,W,H,shadow){const k=o.kind,B=Y+H;
     // (v0.163) the anvil moved off the forge: the smith works his own anvil in front of him (owner: natural, not two anvils)
     R(X+W-6,B-12,7,11,AP.out);R(X+W-5,B-11,5,9,'#3e2c1e');R(X+W-5,B-11,5,2,'#2a4a5a');return true} // quench barrel
   if(k==='bank'){
+    if(LINES2){shadow(X-1,B-2,W+4,4);if(lines2Pic(R,typeof TOWNBLD2!=='undefined'?TOWNBLD2:undefined,'bank',X,Y))return true}
     // Bank take A "Temple front" (TB1): a classical bank on a stepped plinth. Four pale columns hold a carved cornice and a
     // triangular pediment with a big gold coin in it; bronze double doors with gold studs in the middle bay, barred windows in
     // the outer bays, a dark slate roof running back from the pediment with a thin gold ridge and gold finials.
@@ -2069,6 +2076,7 @@ function drawTownProp(g,R,o,X,Y,W,H,shadow){const k=o.kind,B=Y+H;
     [[X+5,st,W-10],[X+2,st+3,W-4],[X,st+6,W]].forEach(([x,y,w])=>{R(x,y,w,3,AP.out);R(x+1,y,w-2,2,'#9a96a8');R(x+1,y,w-2,1,'#bcb8c8');R(x+1,y+2,w-2,1,'#5e5a6c')});
     R(X,B-1,W,1,AP.out);return true}
   if(k==='wizard_tower'){
+    if(LINES2&&typeof TOWNPROPS2!=='undefined'){shadow(X,B-2,W+2,4);lines2Pic(R,TOWNPROPS2,'wizard_tower',X,Y);return true} // LINES1 review
     shadow(X,B-2,W+2,4);const tx=X+6,tw=W-12,wt=B-74;
     R(tx,wt,tw,74,AP.out);for(let y=wt+1,r=0;y<B-1;y+=4,r++)for(let x=tx+1+(r%2?0:3);x<tx+tw-1;x+=6)R(x,y,Math.min(5,tx+tw-1-x),3,ah(x,y,95)<0.5?'#6e6a7a':'#5e5a6a');
     R(tx+1,wt+1,4,72,'rgba(255,255,255,0.08)');R(tx+tw-6,wt+1,5,72,'rgba(0,0,0,0.3)'); // round: lit left, shaded right
@@ -2101,6 +2109,7 @@ function drawTownProp(g,R,o,X,Y,W,H,shadow){const k=o.kind,B=Y+H;
     shadow(X+1,B-2,W-1,3);R(X+2,B-11,W-4,8,AP.out);R(X+3,B-10,W-6,6,AP.plank);R(X+3,B-10,W-6,1,AP.plankHi);R(X+3,B-7,W-6,1,AP.plankDk);
     R(X+4,B-12,W-8,3,AP.out);R(X+5,B-11,W-10,1,AP.waterHi);R(X+9,B-11,3,1,AP.glint);[X+5,X+W-8].forEach(lx=>R(lx,B-4,3,4,AP.out));return true}
   if(k==='barrels'){
+    if(LINES2&&typeof TOWNPROPS2!=='undefined'){shadow(X,B-2,16,3);lines2Pic(R,TOWNPROPS2,'barrels',X,Y);return true} // LINES1 review
     // Two barrels and a crate by the smith's: staves, iron hoops, a lid.
     const bar=(x,y)=>{R(x,y,9,12,AP.out);R(x+1,y+1,7,10,'#6a4a2a');R(x+1,y+1,2,10,'#8a6440');R(x+1,y+3,7,1,AP.iron);R(x+1,y+8,7,1,AP.iron);R(x+1,y,7,2,'#4a3220')};
     shadow(X,B-2,16,3);R(X+8,B-9,8,8,AP.out);R(X+9,B-8,6,6,AP.plank);R(X+9,B-8,6,1,AP.plankHi);R(X+9,B-5,6,1,AP.plankDk); // crate behind
@@ -2112,6 +2121,7 @@ function drawTownProp(g,R,o,X,Y,W,H,shadow){const k=o.kind,B=Y+H;
     R(X+3,B-14,W-6,4,AP.out);R(X+4,B-13,W-8,2,AP.plank);R(X+4,B-13,W-8,1,AP.plankHi);
     [X+14,X+W-17].forEach(rx=>{R(rx,B-14,3,3,'#a89060');R(rx+1,B-11,1,7,'#a89060')});return true}
   if(k==='bench'){
+    if(LINES2&&typeof TOWNPROPS2!=='undefined'){shadow(X+2,B-3,W-3,3);lines2Pic(R,TOWNPROPS2,'bench',X,Y);return true} // LINES1 review
     // A plank bench by the hearth, backless, two thick legs.
     shadow(X+2,B-3,W-3,3);R(X+2,B-10,W-4,4,AP.out);R(X+3,B-9,W-6,2,AP.plank);R(X+3,B-9,W-6,1,AP.plankHi);
     [X+5,X+W-8].forEach(lx=>{R(lx,B-7,4,6,AP.out);R(lx+1,B-7,2,5,AP.plankDk)});return true}
@@ -2210,6 +2220,7 @@ function drawChapelProp(g,R,o,X,Y,W,H,shadow){
     // sits on the rim, wet, the rope running to it. A damp patch of ground round the foot.
     const cx=X+16,cy=Y+19,RX=13,RY=7,IX=7.5,IY=3,FACE=6,ST=[AP.cst,'#64646e',AP.cst,'#52525c'];
     ell(cx+1,cy+FACE+3,16,4,'rgba(0,0,0,0.35)');ell(cx-1,cy+FACE+2,15,3,'rgba(18,24,16,0.35)'); // shadow and damp ground
+    if(LINES2&&typeof TOWNPROPS2!=='undefined'){lines2Pic(R,TOWNPROPS2,'well',X,Y);return true} // LINES1 review
     const rim=(dx,dy)=>(dx*dx)/(RX*RX)+(dy*dy)/(RY*RY)<=1,hole=(dx,dy)=>(dx*dx)/(IX*IX)+((dy+1)*(dy+1))/(IY*IY)<=1;
     // the near face: two courses of staggered blocks under the rim's front edge, darker to the right, outlined
     for(let dx=-RX;dx<=RX;dx++){const yb=Math.round(RY*Math.sqrt(Math.max(0,1-(dx*dx)/(RX*RX))));
@@ -2829,6 +2840,7 @@ function drawObj(g,R,o){
     R(x-3,y,7,1,AP.bell);R(x-2,y-1,4,1,AP.bellHi);R(x,y-12,1,12,AP.bell);R(x-1,y-7,3,2,AP.bellHi);R(x-2,y-13,5,1,AP.bellHi);R(x,y-19,1,6,'#e8e0c8');R(x+1,y-17,1,3,'#b8ad94');return true}
   if(k==='candle'){lcPic(R,X,Y,candle2Take(o.look));return}
   if(k==='wagon'){
+    if(LINES2&&typeof TOWNPROPS2!=='undefined'){shadow(X+4,Y+H-6,W-6,4);lines2Pic(R,TOWNPROPS2,'wagon',X,Y);return} // LINES1 review
     // Small story (crossroads heart pass, v0.59): a trader's covered wagon that lost a wheel and was pushed off the road.
     // What makes it read as a wagon: a spoked wheel, a planked box and the canvas hoops. Here the front wheel has come
     // off and lies flat in the grass, so the front corner sits on the ground (the box tilts), the canvas is torn,

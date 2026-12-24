@@ -3,13 +3,98 @@
  "title": "Art lane",
  "clips": [
   {
-   "version": "v0.914",
+   "version": "v0.917",
    "date": "2026-12-23",
    "lane": "animation",
-   "tag": "live",
-   "file": "v0.914-gate1-live.gif",
-   "title": "IN GAME: the town gate and walls, and the trees",
-   "note": "Your pick C with the new wall all round the town, walking in at true light, 6x."
+   "tag": "Draft: town without black",
+   "title": "DRAFT: Town 1 without black lines",
+   "note": "",
+   "ask": [
+    "The smith's roof: A slate or B wooden shakes? My pick: B, it matches the stable and the stall's warm wood next door.",
+    "Put everything else in as shown (bank, wizard's tower, well, wagon, barrels, bench, lanterns, stable)? My pick: yes."
+   ],
+   "for": [
+    "v0.917-lines1-town.gif",
+    "v0.917-lines1-smith.gif",
+    "v0.917-lines1-bank.gif",
+    "v0.917-lines1-tower.gif",
+    "v0.917-lines1-wagon.gif",
+    "v0.917-lines1-well.gif",
+    "v0.917-lines1-stable.gif",
+    "v0.917-lines1-lamp.gif"
+   ]
+  },
+  {
+   "version": "v0.917",
+   "date": "2026-12-23",
+   "lane": "animation",
+   "tag": "Draft: town without black",
+   "file": "v0.917-lines1-town.gif",
+   "title": "DRAFT: the whole square, today vs no black",
+   "note": "Today on the left, the new pictures on the right. Same layout, nothing moved; people and monsters keep their black outline. True light."
+  },
+  {
+   "version": "v0.917",
+   "date": "2026-12-23",
+   "lane": "animation",
+   "tag": "Draft: town without black",
+   "file": "v0.917-lines1-smith.gif",
+   "title": "DRAFT: the smith: today, A slate, B wooden shakes",
+   "note": "An uneven roof narrowing to a lit ridge, rough stone chimney, stone hearth with its fire where it was, tools hanging from the beam, a hooped water barrel. You still walk in under it. True light, 5x."
+  },
+  {
+   "version": "v0.917",
+   "date": "2026-12-23",
+   "lane": "animation",
+   "tag": "Draft: town without black",
+   "file": "v0.917-lines1-bank.gif",
+   "title": "DRAFT: the bank, door and windows even",
+   "note": "Your note: the right columns sat one pixel off, so the right window was not centred; now both windows sit dead centre between their columns and the door in the middle. No black frame, columns shading the wall behind. True light, 5x."
+  },
+  {
+   "version": "v0.917",
+   "date": "2026-12-23",
+   "lane": "animation",
+   "tag": "Draft: town without black",
+   "file": "v0.917-lines1-tower.gif",
+   "title": "DRAFT: the wizard's tower",
+   "note": "Same tower and door, round stone with the light rolling round it. True light, 6x."
+  },
+  {
+   "version": "v0.917",
+   "date": "2026-12-23",
+   "lane": "animation",
+   "tag": "Draft: town without black",
+   "file": "v0.917-lines1-wagon.gif",
+   "title": "DRAFT: Marrow's wagon",
+   "note": "Same wagon (also the broken one at the crossroads). True light, 6x."
+  },
+  {
+   "version": "v0.917",
+   "date": "2026-12-23",
+   "lane": "animation",
+   "tag": "Draft: town without black",
+   "file": "v0.917-lines1-well.gif",
+   "title": "DRAFT: the well",
+   "note": "Same ring, roof and crank (also the chapel well). True light, 6x."
+  },
+  {
+   "version": "v0.917",
+   "date": "2026-12-23",
+   "lane": "animation",
+   "tag": "Draft: town without black",
+   "file": "v0.917-lines1-stable.gif",
+   "title": "DRAFT: the stable, black edges gone",
+   "note": "Your approved stable B; only the black became dark brown and dark stone. True light, 5x."
+  },
+  {
+   "version": "v0.917",
+   "date": "2026-12-23",
+   "lane": "animation",
+   "tag": "Draft: town without black",
+   "file": "v0.917-lines1-lamp.gif",
+   "title": "DRAFT: the lanterns, black edges gone",
+   "note": "The three lantern posts; iron stays a touch darker so the thin bars still read. True light, 6x."
   },
   {
    "version": "v0.905",

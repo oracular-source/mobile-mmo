@@ -502,6 +502,11 @@ SETUP['gembehind']="G.mobs.forEach(o=>o.dead=true);P.x=15*16;P.y=9*16+10;P.dir=1
 SETUP['gatefront']="G.mobs.forEach(o=>o.dead=true);P.x=26.6*16;P.y=36.3*16;P.dir=1;P.tx=null;W.god=1;W.pre=30;W.focus={x:26*16,y:39*16};W.crop=[200,136];W.n=90;";AREA['gatefront']='crossroads'
 SETUP['gatewalk']="G.mobs.forEach(o=>o.dead=true);P.x=26*16;P.y=35.6*16;P.dir=1;P.tx=26*16;P.ty=40*16;W.god=1;W.pre=2;W.focus={x:26*16,y:39*16};W.crop=[200,136];W.n=130;";AREA['gatewalk']='crossroads'
 SETUP['gatetown']="G.mobs.forEach(o=>o.dead=true);P.x=21*16;P.y=3*16;P.dir=1;P.tx=null;W.god=1;W.focus={x:21*16,y:3*16};W.crop=[224,144];W.n=2;";AREA['gatetown']='town'
+# LINES1 review (Art 1, Dec 23): Town 1 pieces at true light. FILM_QS='&lines2=1' for the no-black pictures.
+SETUP['lineN']="G.mobs.forEach(o=>o.dead=true);P.x=21*16;P.y=11*16;P.tx=null;W.god=1;W.focus={x:21*16,y:6.5*16};W.crop=[320,176];W.n=2;";AREA['lineN']='town'
+SETUP['lineS']="G.mobs.forEach(o=>o.dead=true);P.x=21*16;P.y=16*16;P.tx=null;W.god=1;W.focus={x:21*16,y:15*16};W.crop=[320,176];W.n=2;";AREA['lineS']='town'
+SETUP['linebank']="G.mobs.forEach(o=>o.dead=true);P.x=21*16;P.y=11*16;P.tx=null;W.god=1;W.focus={x:24.5*16,y:5*16};W.crop=[110,100];W.n=2;";AREA['linebank']='town'
+VIEW['lineN']=VIEW['lineS']=VIEW['linebank']=(1500,1000,1)
 # LINES1 tree pilot (Art 1, Dec 20): one tree of each kind in a row, with rats walking in front and you beside them, true light.
 # FILM_QS='&treeline=A' (B); without it, today's trees. treerow: the crossroads; treewolf: real Wolfwood trees with a wolf in front.
 SETUP['treerow']="const A=curArea();A.trees=A.trees.filter(t=>t.y<27*16||t.y>40*16);['oak','birch','poplar','pine','fir','spruce','deadoak'].forEach((k,i)=>A.trees.push(treeAt(tree2Img(k,1,0,0),(4+i*3)*16,33*16,34*16-2)));A.trees.sort((a,b)=>a.y-b.y);"\
