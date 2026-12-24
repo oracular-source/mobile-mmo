@@ -28,6 +28,7 @@ godot --headless --path godot res://screen/tests/input_check.tscn       # real t
 | `view_zoom.gd` | How close the view is: pinch, wheel, glide, whole steps (render.js zoomSteps). |
 | `soul_view.gd` | Your souls on the ground and the soul rushing back into you. |
 | `bag_window.gd`, `loot_card.gd`, `death_panel.gd` | Bags, the card for a good drop, the death panel; the HUD owns them. |
+| `summon_panel.gd` | "Summon Old Gnawbone?" at a named's spot, and the words the log says there. |
 | `hero_set.gd`, `hero_body.gdshader` | The player's pictures: every move in 8 directions, painted by palette, weapons and shields as their own sheets. |
 | `../sound/` | Sound, a listener (its README has the map): effects, ambience, music. |
 | `ui_theme.gd` | One home for UI colours and sizes (the Grave-iron UI later changes it here). |
@@ -44,6 +45,7 @@ godot --headless --path godot res://screen/tests/input_check.tscn       # real t
 | `hud.gd`, `hud_bar.gd`, `action_slot.gd` | The portrait HUD: FPS and build id, your health, target frame (con colour), XP bar and level, 8-button action bar with cooldown sweep, log lines (XP, coin, loot, level up, death), respawn button. |
 | `../version.gd` | The one build stamp (`BuildStamp.ID`), written by `tools/godot_export_web.py`. |
 | `tests/step2_shots.tscn` | Plays step 2 with real touches (hole, pinch, fight, bag, Gnawbone, death, soul, reopen) and saves pictures. Run it after any screen change. |
+| `tests/summon_shots.tscn` | Calls Gnawbone with real touches and shows Ironshell pulling into his shell. |
 | `tests/ui_shots.tscn` | The bag, card and death panel on their own, with fake data. |
 | `tests/shots.gd` | Screenshot driver (not exported): plays the slice through the router and saves pictures. |
 | `tests/input_check.gd` | Headless check (not exported): ground tap walks, drag steers, monster tap targets + auto-attack. |

@@ -15,6 +15,7 @@ var gone := false                 # the rules removed it (a body): it plays its 
 var hole := {}                    # the wall hole it is climbing out of (world_view.hole_near)
 var _d := "se"                    # the 8-way view showing now
 var _dead_t := -1.0               # real seconds since it fell (bodies outlive the model by a moment)
+var _tuck_at := -INF               # game time he last pulled into his shell
 var _phase := 0.0                 # idle loop phase (from the spawn spot, so a camp doesn't breathe in step)
 var _shadow := Sprite2D.new()
 var _body := Sprite2D.new()
@@ -57,6 +58,8 @@ func setup(m: Actor, s: GameState, o: Vector2, sprites: SpriteSet) -> void:
 		add_child(_gear)
 		s.events.listen(_heard)
 	if m is MobModel:
+		if pics and pics.moves.has("tuck"):
+			s.events.listen(_glanced)
 		_phase = fmod(absf((m as MobModel).hx * 0.37 + (m as MobModel).hy * 0.61), 3.0)
 	update_view(0.0)
 
@@ -151,8 +154,9 @@ func _show_player(p: PlayerModel) -> void:
 # ---------- A player, from hero.json (render.js drawEnt, p8Img, p8Pose, p8Cast; anim.js animPlayer, deathDraw) ----------
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_PREDELETE and _hero and state:
+	if what == NOTIFICATION_PREDELETE and state:
 		state.events.listeners.erase(_heard)
+		state.events.listeners.erase(_glanced)
 
 
 ## A move starts: the rules landed one of his abilities. It plays to its end whatever his pose does meanwhile (a hit on
@@ -328,6 +332,19 @@ func _draw_climb(m: MobModel) -> void:
 			draw_texture_rect_region(tex, Rect2(r.position - position, r.size), Rect2(r.position - at, r.size))
 
 
+## Ironshell pulls into his shell as a hit glances off (combat.js:142 castPlay 'tuck'). Another hit while he's in there
+## doesn't start it over.
+func _glanced(kind: StringName, d: Dictionary) -> void:
+	if kind == &"glances" and d.mob == model.id and state.time - _tuck_at >= float(pics.moves.tuck.total_s):
+		_tuck_at = state.time
+
+
+## One of its own moves: from the side it faces, or the view he's turned to where the move has a picture for it.
+func _show_move(mv: Dictionary, view: String, side: String, since: float, e: Dictionary) -> void:
+	var fr: Array = mv.views.get(view, mv.views[side])
+	_show(fr[mini(SpriteSet.frame_at(mv.frame_s, since, false), fr.size() - 1)], mv.anchor, e.shadow, e.shadow_off)
+
+
 func _show_mob(m: MobModel) -> void:
 	if _climbing(m):
 		return
@@ -342,7 +359,12 @@ func _show_mob(m: MobModel) -> void:
 		modulate.a = clampf(1.0 - (_dead_t - total - pics.dead_hold_s) / maxf(0.01, pics.dead_fade_s), 0.0, 1.0)
 		return
 	var e := pics.dir(_d)
-	if (m.stun > 0.0 or m.mez > 0.0) and not pics.stun.is_empty():
+	var held := m.stun > 0.0 or m.mez > 0.0
+	# Before the stun and the bite, as in the web (poseFrame asks castFrame first); held, only his side pose.
+	if state.time - _tuck_at < float(pics.moves.get("tuck", {}).get("total_s", 0.0)):
+		_show_move(pics.moves.tuck, side if held else _d, side, state.time - _tuck_at, e)
+		return
+	if held and not pics.stun.is_empty():
 		_show(pics.stun[side], e.anchor, e.shadow, e.shadow_off)
 		return
 	var bt: Dictionary = pics.bite_t
@@ -354,9 +376,7 @@ func _show_mob(m: MobModel) -> void:
 		_show(e.bite[k], e.anchor, pics.bite_shadow.get(e.bite_view, e.shadow), e.shadow_off, nudge)
 		return
 	if pics.moves.has(String(m.pose)):
-		var mv: Dictionary = pics.moves[String(m.pose)]
-		var fr2: Array = mv[side]
-		_show(fr2[mini(SpriteSet.frame_at(mv.frame_s, since, false), fr2.size() - 1)], mv.anchor, e.shadow, e.shadow_off)
+		_show_move(pics.moves[String(m.pose)], _d, side, since, e)
 		return
 	if m.state == &"chase" and not m.moved and m.atk < float(bt.wind) and e.bite.size() >= 4:
 		_show(e.bite[0], e.anchor, pics.bite_shadow.get(e.bite_view, e.shadow), e.shadow_off)

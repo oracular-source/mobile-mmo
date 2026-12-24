@@ -432,7 +432,7 @@
   "hit_s": 0.08,
   "rec_s": 0.12,
   "note": "Wind-up shows for the last wind_s before the bite lands (m.atk < t0); the damage tick starts the swing: smear, hit, rec. Lunge: the bite frames slide toward the target def.lunge px (x0.5 smear, x1 hit, x0.35 rec; y x0.7) - NOT baked into the PNGs.",
-  "lunge_px": 2,
+  "lunge_px": 8,
   "shadow_by_view": {
    "e": "shadow_r18.png",
    "s": "shadow_r14.png",
@@ -443,7 +443,7 @@
  "speed_px_per_s": 31,
  "speed_note": "def.spd (js/data/mobs.js); going home after a leash runs at 1.6x.",
  "attack": {
-  "range_px": 26,
+  "range_px": 32,
   "swing_interval_s": 2,
   "damage_at_level_10": 22.6,
   "damage_note": "(dmg + dmgl*lv) x random 0.7..1.25, before armour. Interval MOBX.atk = 2 s (slows stretch it)."
@@ -498,5 +498,5 @@
    ]
   }
  },
- "moves_note": "One-shot moves (castPlay): played once over the stand, left/right only (m.dir), each with its own frame_size and anchor."
+ "moves_note": "One-shot moves (castPlay): played once over the stand, by m.dir (e, w) unless it has its own picture for the view, each with its own frame_size and anchor."
 }

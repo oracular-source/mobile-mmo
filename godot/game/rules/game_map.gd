@@ -27,6 +27,7 @@ var holes: Array[Vector2] = []       # rat holes in the walls: the open floor ju
 var exits: Array = []                # the ways out (area.json exits: to, at, trigger_tiles or pit_px, arrive_px)
 var exit_tiles: Dictionary = {}      # Vector2i tile -> index in exits
 var spawns: Array = []               # the area's spawn lines (area.json), read by GameState.load_spawns
+var summons: Array[Dictionary] = []  # where a key calls a named back (summon.gd): {type, spawn, key, object, tiles: Rect2i}
 var version: int = 0                 # bumps when collision changes, so path grids rebuild
 
 
@@ -63,6 +64,14 @@ static func from_area(area: RefCounted, zone_id: String) -> GameMap:
 			var tags: Array = lg.get("tags", [])
 			m.wall_tile[ty * m.w + tx] = 1 if tags.has("wall") else 0
 	m.spawns = area.spawns
+	for n: Dictionary in area.named:
+		if n.summon == "" or n.key == "":
+			continue
+		for o: Dictionary in area.objects:           # the first object of that kind (js/area.js:187)
+			if o.kind == n.summon:
+				m.summons.append({"type": StringName(n.type), "spawn": int(n.spawn), "key": StringName(n.key), "object": StringName(n.summon),
+					"tiles": Rect2i(int(o.tile[0]), int(o.tile[1]), int(o.size[0]), int(o.size[1]))})
+				break
 	m.display_name = area.name
 	var enter: Variant = area.info.get("enter")
 	m.enter_text = enter if enter is String else ""

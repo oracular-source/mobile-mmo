@@ -32,6 +32,7 @@ var climb: float = 0.0               # still climbing out of a wall hole: can be
 var waves_done: int = 0              # how many of its calls for adds it has made
 var called: bool = false             # the Pale Rat has called its friends
 var friend_id: int = -1              # who it runs to
+var glanced: Dictionary = {}         # player id -> true: told that hits glance off this one's shell
 var crack: float = 0.0
 var lost: float = 0.0
 var fled: bool = false

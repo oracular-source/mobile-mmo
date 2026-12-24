@@ -53,6 +53,28 @@ static func drain(s: GameState, p: PlayerModel) -> void:
 		s.events.emit(&"bags_changed", {"player": p.id})
 
 
+## How many you carry in your squares; a pile still waiting for room isn't in your hands yet (world.js:308 keyCount).
+static func in_squares(p: PlayerModel, id: StringName) -> int:
+	var n := 0
+	for b in p.bags:
+		if b.get("id", &"") == id:
+			n += int(b.n)
+	return n
+
+
+## Uses one up (world.js:309 useKey). False if none is in your squares.
+static func take_one(s: GameState, p: PlayerModel, id: StringName) -> bool:
+	for i in p.bags.size():
+		if p.bags[i].get("id", &"") == id:
+			p.bags[i].n -= 1
+			if p.bags[i].n <= 0:
+				p.bags[i] = {}
+			s.events.emit(&"bags_changed", {"player": p.id})
+			drain(s, p)
+			return true
+	return false
+
+
 static func count(p: PlayerModel, id: StringName) -> int:
 	var n := 0
 	for b in p.bags + p.over:
