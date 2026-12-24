@@ -3,16 +3,94 @@
  "title": "Art 2 lane",
  "clips": [
   {
-   "version": "v0.931",
+   "version": "v0.934",
    "date": "2026-12-23",
    "lane": "art2",
    "tag": "draft",
-   "file": "v0.931-king-death.gif",
-   "title": "DRAFT: King A death, natural collapse",
-   "note": "Knees buckle, hips drop, the ribcage folds forward and breaks apart, arms fall, the cape settles flat over loose bones. Skull crumbles, then the crown hits the floor last.",
+   "file": "v0.934-king-swing8.gif",
+   "title": "DRAFT: King, two-handed chop, all 8 sides",
+   "note": "In his throne room at true light. You step round him; the blade lands on you from every side.",
    "ask": [
-    "1. Does the collapse look natural, just a cape and bones at the end? My pick: yes."
+    "1. Put the new King in the game as he is here: walk, chop, throw, headless moves and bats? My pick: yes."
    ]
+  },
+  {
+   "version": "v0.934",
+   "date": "2026-12-23",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.934-king-walk.gif",
+   "title": "DRAFT: King, following you round",
+   "note": "He turns through all 8 directions as he walks."
+  },
+  {
+   "version": "v0.934",
+   "date": "2026-12-23",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.934-king-plain-chop.gif",
+   "title": "DRAFT: King, the chop up close, all 8 views",
+   "note": "Plain background so you can check the pixels. From behind, the sword comes down past his head."
+  },
+  {
+   "version": "v0.934",
+   "date": "2026-12-23",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.934-king-throw.gif",
+   "title": "DRAFT: King, Bone Throw from four sides",
+   "note": "He cracks out his own rib, holds it up, and throws that same rib.",
+   "ask": [
+    "2. Each throw takes one more rib, up to three, and the gaps stay until he heals. Keep that? My pick: yes."
+   ]
+  },
+  {
+   "version": "v0.934",
+   "date": "2026-12-23",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.934-king-half-health.gif",
+   "title": "DRAFT: King, half health to death",
+   "note": "Head off, bats, the headless chop and throw. The bats fly home when he dies.",
+   "ask": [
+    "3. Does his death look natural in the room, ending as a cape, bones and his crown? My pick: yes."
+   ]
+  },
+  {
+   "version": "v0.934",
+   "date": "2026-12-23",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.934-king-death.gif",
+   "title": "DRAFT: King, killed with his head still on",
+   "note": "The same ending if you kill him before he tears it off."
+  },
+  {
+   "version": "v0.934",
+   "date": "2026-12-23",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.934-king-headless-swing8.gif",
+   "title": "DRAFT: King headless, chop, all 8 sides",
+   "note": "One-handed; the skull looks where he faces."
+  },
+  {
+   "version": "v0.934",
+   "date": "2026-12-23",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.934-king-plain-headless-chop.gif",
+   "title": "DRAFT: King headless, the chop up close, all 8 views",
+   "note": "Plain background so you can check the pixels."
+  },
+  {
+   "version": "v0.934",
+   "date": "2026-12-23",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.934-king-headless-throw.gif",
+   "title": "DRAFT: King headless, Bone Throw from four sides",
+   "note": "He leaves the sword standing in the floor and throws with that hand, so the skull never leaves the other."
   }
  ],
  "sub": "Only new work you haven't passed yet. Each question sits right under its clip. Once you pass something, it leaves this page."
