@@ -1150,3 +1150,124 @@ Clumps of trees used as walls read as a crammed mass ("they're so crammed ... I 
 - **Tree outlines, LINES1 (owner, Dec 23: "draft A is kind of the move ... just having the darker colors is the move").** Every tree's black outline becomes its own darkest colour: leaves the mid-dark of its greens, bark its darkest bark. Dead trees too; faint is fine ("it's fine that they look faint"). Black lines are for people, monsters and small details. Today done when the pictures load (`TREELINE`, `treeLinePic` in js/area.js; `?treeline=0` shows the old line); bake it into tools/trees2 before the Godot export.
 - **Town 1 without black lines, LINES1 (owner, Dec 23 20:36: "everything looks great, let's put it in, slate is my pick").** The smith (slate roof, take A), the bank, the wizard's tower, well, wagon, barrels, bench as pictures (`tools/townbld2`, `tools/townprops2` -> js/data/townbld2.js, townprops2.js); the lanterns and the stable keep their designs with black swapped for each material's darkest shade (`tools/lines1/recolor.py` -> lantern3.js, stable3.js; re-run it when lantern2 or stable2 change). *How it's drawn:* the same rules as the stall and the gate: no black, edges in the material's own dark, uneven stones and shingles with lit tops, light top left. Thin iron keeps a step darker than its body so bars still read. **Symmetric buildings are mirrored round their middle** (his note: "make the doors and the windows on the bank even"). Black outlines stay on people and monsters only.
 
+## The Skeleton King, second look (KING2, take A picked Dec 23; drafts in tools/king2/, not in the game yet)
+
+Draft art, approved look. Scripts: `tools/king2/draw.py` (kit + front), `dirs.py` (model sheet, 8 standing views), `moves.py` (front-view moves), `sword.py` (battered greatsword), `bats.py` (bone bats); filmed with `film_dirs.py`, `film_moves.py`, `film_bats.py`.
+
+## Look
+- **Light and shading:** drawn pixel by pixel at true size, lit from the top left in every view. Each material has 3 shades and a highlight; shadows lean purple. A 1 px black outline goes round him and round every piece in front of another.
+- **Size:** about 1.8x a player (player 15 x 18).
+- **Colours:**
+
+  | Material | Shades |
+  |---|---|
+  | Bone | `#4e4658 #8c8272 #c8bfa6 #ece4cc` |
+  | Gold | `#4e3c1c #806630 #b4943e #e4cc74` |
+  | Rust | `#3c2218 #6e3c22 #a05e30 #c8844c` |
+  | Steel | `#34364a #5e6278 #9298ac #d4d8e2` |
+  | Rotted crimson mantle | `#2a1222 #4c1c30 #74303e #9a4a50` |
+  | Mantle lining | `#160d1c #21142a #2e1c38 #3c2648` |
+  | Ermine | `#7c7478 #b0a8a2 #dcd4c6 #f4eee2`, black tail spots |
+  | Soul purple | `#2a1d45 #3d2a63 #6a4aa8 #b48cff` |
+  | Eye flicker steps | `#b48cff #d8c4ff #f2eaff #8a64d0` |
+
+- **Parts:**
+  - A rusted crown fused to his skull, with three points and a purple gem on the front point.
+  - A crimson mantle with gold-trimmed front edges and a dark lining.
+  - A big lumpy ermine collar.
+  - A bare ribcage, spine, pelvis and legs.
+  - His right hand rests on the greatsword planted point-down.
+
+## Model sheet (rows from the crown tip = r0)
+- **Rows:**
+  - crown r0–5, skull r6–12 (13 wide with outline)
+  - collar r9–14, ribs r11–20, pelvis r19–23
+  - legs r22–31, knee r26, feet r32
+- **Visible widths:**
+
+  | View | Collar | Ribs | Mantle |
+  |---|---|---|---|
+  | Front | 26 | 12 | 34 |
+  | Back | 27 | – | 31 |
+  | 3/4 front | 23 | 11 | 27 |
+  | 3/4 back | 24 | – | 29 |
+  | Side | 13 | 5 | 19 (trails behind) |
+
+- Heights never change between views; only the widths turn.
+
+## 8 directions
+- **No mirrors:** all 8 views are drawn separately (the game's boss1 format; he's right-handed). The left-facing heads are the right-facing grids mirrored, then relit so the light stays top left.
+- **Sword hand, his right in every view:**
+
+  | View | Where the sword is |
+  |---|---|
+  | s, se, sw | viewer's left (sw: behind his ribs, his far hand) |
+  | e | in front of him |
+  | w | behind the cape's front edge |
+  | n, ne, nw | viewer's right, mostly hidden behind the cape: pommel, guard tip and a sliver show |
+
+- **Eye glow:** only where the face shows (s, se, sw, e, w).
+- **From behind:**
+  - The ermine cape hangs lower and has ermine tails.
+  - The cape has two moth-eaten holes, a torn notch in the hem, and its hem is lifted 1 row so the feet peek out.
+  - The crown's back points have lit tips, and there's no gem.
+
+## The battered greatsword (`sword.py`)
+- **Size, the same everywhere:** 21 tall (pommel r12 to tip on the floor), guard 11, blade 4 wide, grip 4. Always shown flat to the camera.
+- **Worn on the sword itself,** by step along the blade, so it's identical standing, walking, swinging, falling and in all 8 views:
+  - six nicks cut out of both edges
+  - five dark pits down the middle
+  - a rust spot just below the guard, and a rust dent on the guard
+- **Tilted blades** add their own stair-step jaggies, which are kept.
+
+## Moves (front view pilot)
+- **Idle (8 frames):** a 1 px breath sink, eye flicker through the 4 glow steps, the cape hem stirring.
+- **Walk (4 frames):**
+  - Each foot lifts 3 px, with a 1 px bob down on contact.
+  - The cape swings ±2.
+  - He carries the sword tilted down at his side.
+- **Sword attack, two-handed (8 frames):**
+  - Frames: rest 420 ms, pull-up 130, over the shoulder 150, held telegraph 560 (sword straight up, leaning back, glint on the tip), smear 60, impact 320 (diagonal chop into the floor on our right, squash 2 px, dust), rebound 90, recover 170.
+  - His left hand sits on the grip 2 px below the right. Both arms are drawn over the collar so they read whole.
+  - Overhead, both arms frame the head and the hands sit above the crown.
+- **Headless attack:** the same chop, one-handed; the other arm holds his skull up the whole time.
+- **Bone Throw (7 frames):**
+  1. His left hand reaches across his chest.
+  2. He rips out his top lit rib: row 29, left of the spine, copied pixel for pixel.
+  3. He holds it overhead.
+  4. He hurls it.
+  - From the rip on, that rib is missing, with purple soul-light in the gap (every later frame).
+- **Head-off (7 frames):**
+  1. The sword stays planted; he grips his skull.
+  2. He shudders twice, with light leaking between his ribs.
+  3. He lifts the skull off: purple light bursts from the neck.
+  4. He raises it overhead as bone bats pour out.
+  5. He lowers it into the held pose (skull in his left hand, eyes on the player).
+- **Headless idle (4 frames):** the held skull bobs, the neck glow flickers, the eyes glow.
+- **Death (13 frames), in this order:**
+  1. He holds his skull up, then staggers back.
+  2. His knees buckle and the skull slips from his hand, whole.
+  3. He collapses under gravity: the pelvis drops, the ribcage folds forward and breaks, the arms fall with the shoulders.
+  4. The cape settles over the pile in 2 steps and ends flat on the floor.
+     - Loose bones lie flat and angled on it and poke out from under its edges: ribs, an arm bone, a thigh bone, the pelvis, vertebrae.
+     - No figure shape is left, and the sword lies flat in front.
+  5. The skull lands whole, cracks, and crumbles into bone dust in 2 steps as its eye light goes out.
+  6. Only then does the crown drop, hit the floor tilted (dust), bounce 2 px, settle and glint.
+  - The crown never overlaps or cuts the skull.
+
+## Bone bats (`bats.py`)
+- **Size:** 15 wide (a player's width), about 12 tall plus a soul wisp.
+- **Look:**
+  - A horned bat skull with fangs and the King's purple eyes, over a small ribcage.
+  - Wings of bare bone: an arm bone and three finger bones over near-black membrane, with torn scallops between the fingertips and a hole in each wing.
+  - A purple wisp trailing below.
+- **Frames:** the game's 4 flap frames (up, mid, flat, down; cycle up-mid-flat-down-flat-mid at 60 ms), plus a new dive frame (wings swept back) for the bite.
+- **Death puff:** unchanged; it's code-drawn violet dust.
+
+## Frame slots to settle before the game gets these
+- **Attack:** boss1 / boss1h attack is 4 frames (wind, smear, hit, rec). The new chop is 8: use the Prior/Bellringer (boss8) format or cut it to 4.
+- **Bone Throw:** boss1 has no cast slot; it needs one.
+- **Headless idle:** the slot is 2 frames; the new one is 4.
+- **Head-off and death:** both need their timings or sequence changed in code.
+- **Flying bone:** still the code-drawn dog-bone; it should become the rib.
+- **Bat dive:** has no slot yet.

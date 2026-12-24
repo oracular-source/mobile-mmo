@@ -283,44 +283,55 @@ def death():
                     sarm=[(-9, 26), (-12, 29), (-14, 30)], fx=(held_hand((6, 4)),)))
     out.append(king(head='off', skull=(12, 20), dy=4, g=1, neck=.3, farm=[(8, 30), (11, 34), (10, 37)], sway=1,
                     sarm=[(-8, 31), (-12, 32), (-14, 33)], blade=((-15, 33), 250, 15)))
-    SX = C + 11                                                   # where the skull comes to rest, right of the heap
+    SX = C + 12                                                   # where the skull comes to rest, right of the heap
     out.append(heap(0, skull=('fall', SX - 1, 26)))
     out.append(heap(1, skull=('whole', SX, GY - 12, 2)))
-    out.append(heap(1, skull=('crack', SX, GY - 12, 0)))
-    out.append(heap(1, skull=('crumble', SX, 1)))
-    out.append(heap(1, skull=('crumble', SX, 3)))
-    out.append(heap(1, skull=('crumble', SX, 6, -4, 'fall')))    # dust; the crown falling
-    out.append(heap(1, skull=('crumble', SX, 6, 0, 'hit')))
-    out.append(heap(1, skull=('crumble', SX, 6, -2)))            # the bounce
-    out.append(heap(1, skull=('crumble', SX, 6, 0, 'glint')))
-    return out, [300, 260, 200, 150, 260, 240, 150, 150, 100, 90, 90, 1500]
+    out.append(heap(2, skull=('whole', SX, GY - 12, 2)))
+    out.append(heap(2, skull=('crack', SX, GY - 12, 0)))
+    out.append(heap(2, skull=('crumble', SX, 1)))
+    out.append(heap(2, skull=('crumble', SX, 3)))
+    out.append(heap(2, skull=('crumble', SX, 6, -4, 'fall')))    # dust; the crown falling
+    out.append(heap(2, skull=('crumble', SX, 6, 0, 'hit')))
+    out.append(heap(2, skull=('crumble', SX, 6, -2)))            # the bounce
+    out.append(heap(2, skull=('crumble', SX, 6, 0, 'glint')))
+    return out, [300, 260, 200, 170, 200, 260, 240, 150, 150, 100, 90, 90, 1500]
 
 
 def heap(k, skull=None):
-    """His heap: 0 falling in, 1 settled. Cape pooled, legs folded, the ribcage tipped over in front, a little ermine behind."""
+    """He falls apart under gravity (owner, Dec 23: "just a cape and bones ... make it look natural").
+    0: knees gone, the pelvis drops, the ribcage folds forward onto it and breaks, the arms fall with the shoulders; the cape
+       still half up round him. 1: the cape settling over the pile, a few bones sliding out. 2: settled: a flat pooled cape,
+       loose bones lying flat and angled on it and poking out from under its edges, no figure left."""
     f = Fig(W2, H2, TOP2); gl = {}
-    if k == 0: blade(f, (C - 14, 38), 205, 15, notch={(5, 1), (6, 1)}, guard=9, wide=3)
-    else: blade(f, (C - 5, GY), 180, 16, notch={(5, 1), (6, 1)}, guard=7, wide=3)
-    top = 34 if k == 0 else 37
-    pool = hem(poly([(C - 9, top), (C + 9, top), (C + 14, 41), (C + 16, GY + 1), (C - 17, GY + 1), (C - 13, 41)]), GY, 5)
-    f.draw(folds(pool, CRIM, 4, 1), 'pool')
-    f.draw(shade(poly([(C - 5, top + 3), (C + 5, top + 3), (C + 8, GY + 1), (C - 7, GY + 1)]) & pool, LINE, mode='v'), 'lin')
-    cy = 37 if k == 0 else 40
-    col = ell(C - 2, cy - 3, 7, 1.8) | ell(C - 8, cy - 2, 3, 1.6)
-    cp = shade(col, FUR)
-    for sx in (-7, -3, 1):
-        q = (C + sx, cy - 3)
-        if q in col: cp[q] = K
-    f.draw(cp, 'collar', edge=True)
-    for a, b in (((-11, 44), (-5, 42)), ((6, 44), (11, 45)), ((-14, 45), (-9, 45)), ((7, 41), (10, 39))):
-        bonebit(f, (C + a[0], a[1]), (C + b[0], b[1]))
-    cage = ell(C, cy, 6.5, 3.4); rp = shade(cage, BONE)       # the ribcage on its side: rib bars across, the spine down the middle
-    for (x, y) in cage:
-        if (y - cy) % 2 == 1: rp[(x, y)] = K if abs(x - C) > 1 else BONE[1]
-    for y in range(cy - 3, cy + 4):
-        if (C, y) in cage: rp[(C, y)] = BONE[2] if y % 2 else BONE[1]
-    f.draw(rp, 'ribs', edge=True)
-    pel = poly([(C - 4, cy + 3), (C + 4, cy + 3), (C + 3, cy + 5), (C - 3, cy + 5)]); f.draw(shade(pel, BONE), 'pelvis', edge=True)
+    if k == 0: blade(f, (C - 15, 39), 200, 15, guard=9, wide=3)
+    else: blade(f, (C - 6, GY), 183, 16, guard=7, wide=3)
+    under = [((-15, 45), (-10, 44)), ((11, 45), (16, 46)), ((-4, 46), (0, 45))]          # bones the cape settles over: only their ends show
+    if k >= 1:
+        for a2, b2 in under: bonebit(f, (C + a2[0], a2[1]), (C + b2[0], b2[1]))
+    top = (34, 38, 41)[k]; wide = (14, 16, 18)[k]
+    pool = poly([(C - 9 + k, top), (C + 8 - k, top), (C + wide - 3, top + 3), (C + wide, GY + 1), (C - wide - 1, GY + 1), (C - wide + 2, top + 3)])
+    pool = hem(pool, GY, 5 + k)
+    f.draw(folds(pool, CRIM, 4, 1 + k), 'pool', edge=k >= 1)
+    if k == 0:
+        f.draw(shade(poly([(C - 4, 37), (C + 4, 37), (C + 7, GY + 1), (C - 6, GY + 1)]) & pool, LINE, mode='v'), 'lin')
+        # the cage folded forward onto the pelvis and splitting: rib bars at angles, the spine bent
+        pel = poly([(C - 4, 38), (C + 4, 38), (C + 3, 40), (C - 3, 40)]); f.draw(shade(pel, BONE), 'pelvis', edge=True)
+        for a2, b2 in (((-5, 36), (-1, 35)), ((1, 35), (5, 36)), ((-6, 34), (-2, 33)), ((2, 33), (6, 35)), ((-4, 38), (-1, 39))):
+            bonebit(f, (C + a2[0], a2[1]), (C + b2[0], b2[1]), 'rib')
+        f.draw({(C, 34): BONE[1], (C + 1, 36): BONE[1], (C, 32): BONE[2]}, 'spine', edge=True)
+        cp = shade(ell(C, 32, 6, 1.5), FUR); cp[(C - 3, 32)] = K; f.draw(cp, 'collar', edge=True)              # the ermine sliding down with the shoulders
+        bonebit(f, (C - 9, 33), (C - 11, 39)); bonebit(f, (C + 8, 33), (C + 11, 38))                         # the arms dropping with the shoulders
+        bonebit(f, (C - 3, 41), (C - 8, 44)); bonebit(f, (C + 3, 41), (C + 8, 44))                           # thighs folded under
+    else:
+        on = [((-7, 42), (-3, 41)), ((2, 43), (5, 42)), ((-2, 44), (1, 45)), ((6, 41), (9, 43)), ((-10, 43), (-8, 45))]   # ribs, every one at its own angle
+        if k == 2: on += [((-13, 44), (-9, 42))]
+        for a2, b2 in on[:4 if k == 1 else 6]: bonebit(f, (C + a2[0], a2[1]), (C + b2[0], b2[1]), 'rib')
+        bonebit(f, (C + 4, 45), (C + 11, 43))                                                                # a long arm bone, flat and angled
+        if k == 2: bonebit(f, (C - 7, 46), (C - 1, 46))                                                       # a thigh bone out from under the hem
+        pel = poly([(C - 3, 40 + k), (C + 3, 40 + k), (C + 2, 42 + k), (C - 2, 42 + k)]); pp = shade(pel, BONE); pp[(C, 41 + k)] = BONE[0]
+        f.draw(pp, 'pelvis', edge=True)
+        f.draw(shade(ell(C - 6, 40.5 + k * .5, 3, 1), FUR), 'ermine', edge=True)                              # a scrap of ermine
+        f.draw({(C - 1, 46): BONE[1], (C + 9, 46): BONE[0]}, 'bits')                                         # loose vertebrae on the floor
     if skull: _skull(f, gl, *skull)
     f.outline()
     return f.img(gl)

@@ -28481,7 +28481,8 @@
   "file": "v0.928-king-death.gif",
   "title": "DRAFT: King A death, redone",
   "note": "The skull slips out of his hand whole, lands beside the heap, cracks, its eyes go dark, it crumbles to dust. Only then the crown hits the floor, bounces and settles with a glint. His ribs and spine show in the pile.",
-  "passed": true
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.928",
@@ -28491,7 +28492,8 @@
   "file": "v0.928-king-headoff.gif",
   "title": "DRAFT: King A taking his head off, new bats",
   "note": "Light bursts from his neck as the skull lifts; the new bats pour out and fan away.",
-  "passed": true
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.928",
@@ -28500,7 +28502,9 @@
   "tag": "draft",
   "file": "v0.928-king-bats_fly.gif",
   "title": "DRAFT: New bone bat, flying",
-  "note": "Horned fanged skull with his purple eyes, bare bone wings with torn dark skin and holes, a purple wisp under it. As wide as a player."
+  "note": "Horned fanged skull with his purple eyes, bare bone wings with torn dark skin and holes, a purple wisp under it. As wide as a player.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.928",
@@ -28509,7 +28513,9 @@
   "tag": "draft",
   "file": "v0.928-king-bats_swoop.gif",
   "title": "DRAFT: New bone bat, diving to bite",
-  "note": "Circles a Warrior at true size, sweeps its wings back and dives."
+  "note": "Circles a Warrior at true size, sweeps its wings back and dives.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.928",
@@ -28518,7 +28524,9 @@
   "tag": "draft",
   "file": "v0.928-king-bats_today.gif",
   "title": "DRAFT: Bone bat today",
-  "note": "For comparison, same scale."
+  "note": "For comparison, same scale.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.928",
@@ -28527,7 +28535,9 @@
   "tag": "draft",
   "file": "v0.928-king-bats_room.gif",
   "title": "DRAFT: New bats in the throne room",
-  "note": "Real game light, not brightened."
+  "note": "Real game light, not brightened.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.928",
@@ -28559,7 +28569,9 @@
   "tag": "draft",
   "file": "v0.929-king-turn.gif",
   "title": "DRAFT: King A all the way round, battered sword",
-  "note": "The sword is notched, pitted and rusty in every direction now (your \"crinkly\" look, kept on purpose)."
+  "note": "The sword is notched, pitted and rusty in every direction now (your \"crinkly\" look, kept on purpose).",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.929",
@@ -28568,7 +28580,9 @@
   "tag": "draft",
   "file": "v0.929-king-dirs-room.png",
   "title": "DRAFT: King A in the throne room, each way",
-  "note": "Real game light, not brightened."
+  "note": "Real game light, not brightened.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.929",
@@ -28577,7 +28591,9 @@
   "tag": "draft",
   "file": "v0.929-king-idle.gif",
   "title": "DRAFT: King A, Standing",
-  "note": "Battered sword."
+  "note": "Battered sword.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.929",
@@ -28586,7 +28602,9 @@
   "tag": "draft",
   "file": "v0.929-king-walk.gif",
   "title": "DRAFT: King A, Walk",
-  "note": "The battered blade carried low."
+  "note": "The battered blade carried low.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.929",
@@ -28595,7 +28613,9 @@
   "tag": "draft",
   "file": "v0.929-king-attack.gif",
   "title": "DRAFT: King A, Sword attack, two-handed",
-  "note": "Both arms show whole the whole swing; hands pass above the crown at the top."
+  "note": "Both arms show whole the whole swing; hands pass above the crown at the top.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.929",
@@ -28604,7 +28624,9 @@
   "tag": "draft",
   "file": "v0.929-king-attack_room.gif",
   "title": "DRAFT: King A, Sword attack in the throne room",
-  "note": "Real game light, not brightened."
+  "note": "Real game light, not brightened.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.929",
@@ -28613,7 +28635,9 @@
   "tag": "draft",
   "file": "v0.929-king-throw.gif",
   "title": "DRAFT: King A, Bone Throw",
-  "note": "He tears out one of his own ribs, the same pixels as on his chest; the gap stays empty with the purple glow."
+  "note": "He tears out one of his own ribs, the same pixels as on his chest; the gap stays empty with the purple glow.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.929",
@@ -28622,7 +28646,9 @@
   "tag": "draft",
   "file": "v0.929-king-headoff.gif",
   "title": "DRAFT: King A, Taking his head off",
-  "note": "With the new bats."
+  "note": "With the new bats.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.929",
@@ -28631,7 +28657,9 @@
   "tag": "draft",
   "file": "v0.929-king-headless_idle.gif",
   "title": "DRAFT: King A, Headless, standing",
-  "note": "Battered sword."
+  "note": "Battered sword.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.929",
@@ -28640,7 +28668,9 @@
   "tag": "draft",
   "file": "v0.929-king-headless_attack.gif",
   "title": "DRAFT: King A, Headless sword attack",
-  "note": "One-handed; the skull arm shows whole."
+  "note": "One-handed; the skull arm shows whole.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.929",
@@ -28649,7 +28679,9 @@
   "tag": "draft",
   "file": "v0.929-king-death.gif",
   "title": "DRAFT: King A, Death",
-  "note": "The skull crumbles first, then the crown hits the floor."
+  "note": "The skull crumbles first, then the crown hits the floor.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.929",
@@ -28679,6 +28711,20 @@
    "v0.928-king-bats_swoop.gif",
    "v0.928-king-bats_today.gif",
    "v0.928-king-bats_room.gif"
+  ],
+  "passed": true,
+  "answered": true
+ },
+ {
+  "version": "v0.931",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.931-king-death.gif",
+  "title": "DRAFT: King A death, natural collapse",
+  "note": "Knees buckle, hips drop, the ribcage folds forward and breaks apart, arms fall, the cape settles flat over loose bones. Skull crumbles, then the crown hits the floor last.",
+  "ask": [
+   "1. Does the collapse look natural, just a cape and bones at the end? My pick: yes."
   ]
  }
 ]
