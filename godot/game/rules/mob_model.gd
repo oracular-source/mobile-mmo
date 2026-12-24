@@ -40,6 +40,8 @@ var flee_to: Vector2 = Vector2.INF
 var arr_calm: bool = false
 var arr_d: float = 0.0
 var at_pull: bool = false
+var boss: BossScript                # its special fight (bosses/), null for ordinary monsters
+var was_held: bool = false           # stunned or asleep last tick (tells the boss script once)
 var gn: int = 1                      # group size it was made for
 
 
