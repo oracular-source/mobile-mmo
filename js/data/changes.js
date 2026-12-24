@@ -3,6 +3,10 @@
 // Full history: the start screen shows the newest 4 days, changelog.html (linked from there) shows every day.
 // Never delete old days; add new ones at the top.
 const CHANGES=[
+  {date:'Dec 23',items:[
+    'Town 1 and the crossroads: a new town gate, an old one with a timber lookout where a tower top fell, and new stone walls round the town.',
+    'Trees everywhere: their black outline is now their own dark green or brown, so people and monsters stand out more.',
+  ]},
   {date:'Dec 20',items:[
     'Wolfwood: the way out of the crypt is now a worn stone doorway in a torn-open bank, with an iron gate hanging open and stairs going down.',
     'Crypt: new fire bowls, wall torches and coffins, and a finer stone floor in the Skeleton King\'s rooms.',

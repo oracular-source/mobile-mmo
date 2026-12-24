@@ -851,8 +851,9 @@ function shiftCol(hex,d){const n=parseInt(hex.slice(1),16),c=[n>>16,(n>>8)&255,n
 function pickByWeight(list,r){for(const [k,w] of list){if(r<w)return k;r-=w}return list[list.length-1][0]}
 // OLD1 lanterns (Art 1, Dec 20, owner: "too cute and basic", then his set): three lantern posts as pictures (js/data/lantern2.js,
 // tools/lantern2/draw.py); each lantern picks one with look=A|B|C on its map line (A if none); ?lamp=X shows that one everywhere.
-// GATE1 pilot (Art 1, Dec 20): the crossroads gate and the town wall as pictures, only with ?gate=A|B|C until the owner picks.
-const GATE2_TAKE=(typeof location!=='undefined'&&typeof GATE2!=='undefined'&&(location.search.match(/[?&]gate=([ABC])/)||[])[1])||null,GATE2_AREAS={crossroads:1,town1:1};
+// GATE1 (Art 1): the crossroads gate and the town wall as pictures (tools/gate2/draw.py); other areas keep the old wall for now.
+// GATE1 live (owner, Dec 23: take C, the old gate with the timber lookout); ?gate=A|B still previews the others.
+const GATE2_TAKE=typeof GATE2==='undefined'?null:((typeof location!=='undefined'&&(location.search.match(/[?&]gate=([ABC])/)||[])[1])||'C'),GATE2_AREAS={crossroads:1,town1:1};
 function gate2Pic(R,t,X,Y){const P=GATE2.pal;t.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+t.ox+x,Y+t.oy+y,1,1,P[r[x]])})}
 function gate2Wall(R,g,bx,by,n,s,e,w,tx,ty){g.fillStyle='rgba(8,7,14,0.35)';if(!s||e||w)g.fillRect(w?bx:bx+3,by+16,(e?16:13)-(w?0:3),3);
   gate2Pic(R,GATE2.walls[((n?1:0)|(s?2:0)|(e?4:0)|(w?8:0)).toString(16)+Math.floor(ah(tx,ty,181)*4)],bx,by)}
@@ -908,9 +909,9 @@ const t2On=A=>TREES2_ON; // every area (owner, Dec 19 23:37: "make sure all the 
 // Scots pines and firs in stands, spruces darker between, more old giants, the leafy trees only at the far south edge.
 const WOOD2_MIX=[['pine',0.42],['fir',0.34],['spruce',0.24]];
 let T2_NOW=false; // set by pickTree for the area being built, read by treeImg
-// LINES1 tree pilot (Art 1, Dec 20): the black line round every tree, only with ?treeline=A|B until the owner picks.
+// LINES1 trees (Art 1; owner Dec 23: "draft A is kind of the move"): the black line round every tree becomes its own darkest colour.
 // A: the line turns to the tree's own dark green or brown. B: no line at all (the outer row of pixels goes, the rest as A).
-const TREELINE=(typeof location!=='undefined'&&(location.search.match(/[?&]treeline=([AB])/)||[])[1])||null;
+const TREELINE=(()=>{const m=typeof location!=='undefined'&&location.search.match(/[?&]treeline=([AB0])/);return m?(m[1]==='0'?null:m[1]):'A'})(); // live A on every tree (owner, Dec 23); ?treeline=0 shows the old black line
 function treeLinePic(D,pal){
   const G=D.rows.map(r=>{let o='';r.replace(/(\d*)(.)/g,(m,n,ch)=>{o+=ch.repeat(n?+n:1);return ''});return o.padEnd(D.w,'.')}),at=(x,y)=>(G[y]||'')[x]||'.';
   const mix=(a,b)=>'#'+[1,3,5].map(i=>Math.round((parseInt(a.substr(i,2),16)+parseInt(b.substr(i,2),16))/2).toString(16).padStart(2,'0')).join('');
@@ -2860,52 +2861,7 @@ function drawObj(g,R,o){
     treeLine(R,X+12,Y+3,X+30,Y-6,1,AP.woodHi);R(X+30,Y-6,1,1,AP.out);
     R(X+30,Y-5,1,15,'rgba(220,220,210,0.45)');R(X+29,Y+10,3,1,'#c0302a'); // the line and a red float
     R(X+3,Y+8,7,7,AP.out);R(X+4,Y+9,5,5,AP.wood);R(X+4,Y+9,5,1,AP.woodHi);R(X+4,Y+11,5,1,AP.ironHi);R(X+5,Y+9,3,1,AP.water);return}
-  if(k==='town_gate'){
-    if(GATE2_TAKE){shadow(X+2,Y+H-3,W-4,5);gate2Pic(R,GATE2.takes[GATE2_TAKE],X,Y);return} // GATE1 pilot
-    // The way south to Town 1. v0.168 (owner: match Town 1's stone wall; the town is open now): a stone gatehouse in the
-    // same grey ashlar as the town wall. What makes it read (refs: pixel castle gate, video game town gate): two square
-    // towers with merlons taller than everything round them, a crenellated wall between them over a round arch with a
-    // keystone, the portcullis pulled up (its spikes just showing), the plank doors swung open against the passage sides,
-    // and warm town light on the flagstones through the arch. Stone wall (tile W) runs off into the woods either side.
-    const B=Y+H,mid=X+W/2;shadow(X+2,B-3,W-4,5);
-    const ashlar=(x0,y0,ww,hh,sd)=>{R(x0,y0,ww,hh,AP.cst);for(let yy=0;yy<hh;yy+=5){R(x0,y0+yy+4,ww,1,AP.cstMor);
-      const off=((yy/5)%2)?5:0;for(let xx=x0+off+Math.floor(ah(sd,yy,170)*2);xx<x0+ww;xx+=10)R(xx,y0+yy,1,4,AP.cstMor)}};
-    const merlons=(x0,ww,top,n)=>{const step=ww/n;for(let i=0;i<n;i++){const mx=Math.round(x0+i*step+1),mw=Math.round(step)-3;
-      R(mx-1,top-7,mw+2,8,AP.out);R(mx,top-6,mw,7,AP.cst);R(mx,top-6,mw,1,'#9a9aa4');R(mx,top-6,1,7,AP.cstHi);R(mx+mw-1,top-5,1,6,AP.cstDk)}};
-    const tower=(tx,sd)=>{const top=B-58; // a square stone tower, 24 wide, 58 tall to the walkway
-      R(tx,top,24,58,AP.out);ashlar(tx+1,top+1,22,56,sd);R(tx+1,top+1,2,56,AP.cstHi);R(tx+21,top+1,2,56,AP.cstDk);
-      R(tx-1,top-1,26,4,AP.out);R(tx,top,24,2,AP.cstHi);R(tx,top+2,24,1,AP.cstDk);merlons(tx,24,top,3); // the parapet
-      R(tx+11,top+9,2,9,AP.out);R(tx+10,top+12,4,2,AP.out); // an arrow slit (cross shaped)
-      R(tx+8,top+27,8,12,AP.out);R(tx+9,top+29,6,9,'#ffb860');R(tx+10,top+28,4,1,'#ffb860');R(tx+9,top+29,6,2,'#ffe0a0');R(tx+11,top+28,2,10,AP.out);R(tx+9,top+33,6,1,AP.out); // a lit window, round topped
-      R(tx+1,B-6,22,6,AP.cstDk);R(tx+1,B-6,22,1,AP.cst);[4,11,18].forEach(x=>R(tx+x,B-5,1,5,AP.cstMor)); // plinth
-      R(tx+1,B-7,4,2,AP.moss);R(tx+16,B-8,5,2,AP.moss);if(sd)R(tx+3,top+3,3,2,AP.moss)};
-    // the wall between the towers, crenellated on top
-    const wl=X+20,wr=X+W-20,wt=B-46;
-    R(wl,wt,wr-wl,46,AP.out);ashlar(wl,wt+1,wr-wl,45,3);R(wl,wt+1,wr-wl,1,AP.cstHi);
-    R(wl,wt-1,wr-wl,3,AP.out);R(wl,wt,wr-wl,1,AP.cstHi);merlons(wl+1,wr-wl-2,wt,5);
-    // the arch: 30 wide, 34 tall, a ring of lighter voussoirs and a keystone
-    const aw=15,ah0=B-34,archHalf=y=>{const r=aw,dy=Math.max(0,r-(y-ah0));return y-ah0>=r?r:Math.round(Math.sqrt(Math.max(0,r*r-dy*dy)))};
-    for(let y=ah0-3;y<B;y++){const hw=y<ah0?0:archHalf(y);if(y>=ah0-3){const ring=y<ah0?Math.round(Math.sqrt(Math.max(0,(aw+3)*(aw+3)-(aw+3-(y-ah0+3))**2))):Math.min(aw+3,archHalf(y)+3);
-      R(mid-ring,y,ring*2,1,AP.out);if(ring>1)R(mid-ring+1,y,ring*2-2,1,y%4===0?AP.cstMor:AP.cstHi)}}
-    for(let y=ah0;y<B;y++){const hw=archHalf(y);if(hw<=0)continue;
-      // the passage: dark under the vault, warm light on the flagstones from the town side
-      const k=(y-ah0)/34,c=k<0.45?'#14100e':k<0.6?'#2a1e16':k<0.75?'#5a4632':'#7a6044';R(mid-hw,y,hw*2,1,c);
-      if(k>=0.75&&y%3===0)R(mid-hw,y,hw*2,1,'#4a3a2a');if(k>=0.75)for(let x=mid-hw+((y>>2)%2?3:0);x<mid+hw;x+=7)R(x,y,1,1,'#4a3a2a')}
-    R(mid-8,B-11,16,3,'#a07e52');R(mid-5,B-10,10,1,'#c8a070'); // the brightest patch: light pouring in from the square
-    // the portcullis, pulled up into its slot: just the bottom bar and its spikes showing under the arch's crown
-    R(mid-12,ah0+4,24,2,AP.out);R(mid-11,ah0+4,22,1,AP.iron);for(let x=mid-11;x<mid+11;x+=4){R(x,ah0+6,2,2,AP.out);R(x,ah0+6,1,1,AP.ironHi)}
-    // the doors, swung open flat against the sides of the passage (seen edge on, in shadow): a strip of planks with iron bands
-    [-1,1].forEach(sd=>{const dx=sd<0?mid-aw:mid+aw-5;R(dx,ah0+12,5,B-ah0-13,AP.out);R(dx+1,ah0+13,3,B-ah0-15,AP.plankDk);R(dx+(sd<0?1:3),ah0+13,1,B-ah0-15,AP.plank);
-      [ah0+16,ah0+24].forEach(y=>{R(dx+1,y,3,1,AP.iron)});R(dx+(sd<0?3:1),ah0+20,1,2,AP.bell)});
-    R(mid-2,ah0-4,4,5,AP.out);R(mid-1,ah0-3,2,3,'#9a9aa4'); // keystone
-    R(mid-6,wt+3,12,11,AP.out);R(mid-5,wt+4,10,9,'#3a4a6a');R(mid-1,wt+5,2,7,'#c9a227');R(mid-4,wt+7,8,2,'#c9a227'); // the town crest
-    R(wl+2,B-4,3,2,AP.moss);R(wr-7,B-5,4,2,AP.moss);
-    // ivy down the wall face beside the arch, and a little at a tower's foot
-    for(let k=0;k<5;k++){const h=6+((k*7)%5)*2;R(wl+4+k,wt+3,1,h,k%2?AP.ivy:AP.ivyHi);R(wl+4+k,wt+3+h,1,1,AP.out)}R(wl+3,wt+2,7,2,AP.ivy);
-    tower(X-2,0);tower(X+W-22,1);
-    // lanterns on iron brackets either side of the arch (their light is in buildArea)
-    [mid-24,mid+21].forEach(lx=>{R(lx,B-30,4,1,AP.out);R(lx+(lx<mid?0:3),B-30,1,3,AP.out);R(lx-1,B-28,5,7,AP.out);R(lx,B-27,3,5,'#ffb860');R(lx,B-27,3,1,'#ffe0a0')});
-    return}
+  if(k==='town_gate'){shadow(X+2,Y+H-3,W-4,5);gate2Pic(R,GATE2.takes[GATE2_TAKE||'C'],X,Y);return} // GATE1, take C
   if(k==='cart'){shadow(X+1,Y+13,W-2,3);opPic(R,'cart',X,Y,OP_TAKE.cart||o.look||'A');return}
   if(k==='herb_garden'){opPic(R,'garden',X,Y,o.look||'B');return} // B the fenced plot (town); A raised beds, kept for another area (owner, Dec 20)
 }

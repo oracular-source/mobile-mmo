@@ -2250,3 +2250,4 @@ ORB1. ✅ **The Seeing Stone with the eye, live v0.620** (owner's pick B): the q
 - Code Dec 20: classes much closer in kill speed, in tiers (pure damage fastest, hybrids, then tanks and the Cleric): one damage dial per class, Ranger +55%, Shadow Knight +32%, Warrior -12%, Bard and Shaman -15%; Wizard mana bar +25% (BAL3 step 1)
 - Art 2 Dec 20: a boar cave in Wolfwood where Greyfang's den was, and the Boar Boss: step out of his charge so he skids or crashes into rock; Curled Tusk calls him, Wallowed Boots drop (BOAR1)
 - Code Dec 20: the first horse a little slower (1.4x walking, was 1.6x) (MOUNT3); Ironshell's Bracers are a pink like the other named drops
+- Godot Dec 20: first slice step 1: the crossroads in Godot, portrait, the Warrior fighting the real rats and beetles on the new rules engine (godot-web link) (GODOT2)
