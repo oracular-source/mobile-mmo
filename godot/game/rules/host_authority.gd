@@ -101,6 +101,7 @@ func _dev(p: PlayerModel, what: String) -> void:
 	elif what == "gear":
 		for id: StringName in [&"rsword", &"ishield", &"gwblade", &"kite", &"gravemail", &"gwhelm", &"barrowgreaves"]:
 			Bags.give(s, p, id, 1, 5)
+		Bags.give(s, p, &"severed_paw", 2, 1)          # to try calling Gnawbone
 	elif what == "die":
 		Combat.player_die(s, p, null)
 	elif what.begins_with("goto:"):
