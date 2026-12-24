@@ -56,3 +56,8 @@ func reach() -> float:
 ## fx.js pad(m): how much farther than a standard 11 px monster this one stands; melee reaches add it.
 func pad() -> float:
 	return reach() - 11.0
+
+
+## fx.js:69: floating things (wisps) skim over the water.
+func wading(x: float) -> float:
+	return 1.0 if def.params.get("float", 0) else x
