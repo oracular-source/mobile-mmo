@@ -7,6 +7,8 @@ const SCRIPTS := {
 	&"malrec": "res://game/rules/bosses/iris.gd",
 	&"iris": "res://game/rules/bosses/iris.gd",      # the converter gives him his new name (ID_RENAME)
 	&"cwisp": "res://game/rules/bosses/candle_wisp.gd",
+	&"prior": "res://game/rules/bosses/prior.gd",
+	&"bellringer": "res://game/rules/bosses/bellringer.gd",
 }
 
 

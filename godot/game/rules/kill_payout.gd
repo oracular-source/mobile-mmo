@@ -47,7 +47,7 @@ static func _payout(s: GameState, m: MobModel, p: PlayerModel) -> Dictionary:
 	var out := {"xp": xp, "coin": 0, "items": [], "levels": []}
 	if xp > 0 and not p.xp_frozen:
 		p.xp += xp
-	if credit and m.def.gives_xp:
+	if credit and m.def.gives_xp and not (m.sp and m.sp.no_loot):
 		var coin := Rules.kill_coin(t, s.rng, m.lv)
 		p.copper += coin
 		out.coin = coin
