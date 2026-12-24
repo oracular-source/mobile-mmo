@@ -96,6 +96,9 @@ static func hit_mob(s: GameState, m: MobModel, dmg: float, kind: StringName, lab
 	engage(s, m, p)
 	if m.mez > 0.0:
 		m.mez = 0.0
+	if kind == &"direct" and m.def.params.has("shell"):   # combat.js:142: Ironshell pulls in; you're told why once
+		s.events.emit(&"glances", {"mob": m.id, "player": p.id, "first": not m.glanced.has(p.id)})
+		m.glanced[p.id] = true
 	if kind == &"direct":
 		m.lost = 0.0
 		if m.root > 0.0 and s.rng.next() < ROOT_BREAK:

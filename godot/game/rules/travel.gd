@@ -110,6 +110,7 @@ static func go(s: GameState, p: PlayerModel, to: String, by := "") -> bool:
 	place(s, p, at)
 	p.at_exit = ex
 	p.exit_guard = ex
+	p.at_summon = -1
 	p.exit_guard_t = s.time
 	Combat.arrive_safe(s, p)
 	s.events.emit(&"area_changed", {"player": p.id, "area": to, "from": from, "chased": chased})

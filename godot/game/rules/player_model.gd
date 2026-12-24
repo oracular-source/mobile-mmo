@@ -36,6 +36,7 @@ var slow_x: float = 1.0
 var arriving: bool = false
 var arrive_t: float = 0.0
 var at_exit: int = -1                # the way out you stand on (travel.gd), so it asks once per step onto it
+var at_summon: int = -1              # the summon spot you stand at (summon.gd), so it offers once per approach
 var exit_guard: int = -1             # the way out you just came by, asleep for a moment
 var exit_guard_t: float = 0.0
 var exit_tap: int = -1               # a hole you tapped: you step in when you get there

@@ -67,7 +67,8 @@ func _textures(s: SpriteSet) -> Array:
 	out.append_array(s.stun.values())
 	out.append_array(s.climb)
 	for mv: Dictionary in s.moves.values():
-		out.append_array(mv.e + mv.w)
+		for a: Array in mv.views.values():
+			out.append_array(a)
 	out.append_array(s.bite_shadow.values())
 	if s.dead_shadow:
 		out.append(s.dead_shadow)

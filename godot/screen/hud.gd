@@ -5,6 +5,7 @@ extends Control
 
 signal slot_pressed(slot: int)
 signal respawn_pressed
+signal summon_pressed
 signal dev_pressed(what: String)     # the developer menu asks the rules for something
 signal start_over
 signal mute_pressed
@@ -14,6 +15,8 @@ const SlotScript := preload("res://screen/action_slot.gd")
 const BarScript := preload("res://screen/hud_bar.gd")
 const LOG_LINES := 4
 const LOG_LIFE := 7.0
+const LOG_ROWS := 5                # rows of text that fit; long lines wrap
+const LOG_ROW_H := 31.0
 
 var state: GameState
 var me := -1
@@ -37,6 +40,7 @@ var _lines: Array = []            # [text, game time]
 var bag := BagWindow.new()
 var loot_card := LootCard.new()
 var death := DeathPanel.new()
+var summon := SummonPanel.new()
 var _dev: DevMenu
 var _place: Label                 # the area's name, shown for a moment as you arrive
 var perf: PerfReport
@@ -79,10 +83,11 @@ func setup(s: GameState, player_id: int) -> void:
 	_place.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_place.add_theme_constant_override("outline_size", 10)
 	_place.modulate.a = 0.0
-	for c: Control in [bag, loot_card, death]:       # death last: it sits on top
+	for c: Control in [summon, bag, loot_card, death]:       # death last: it sits on top
 		add_child(c)
 		c.call(&"setup", s, player_id)
 	death.respawn_pressed.connect(func() -> void: respawn_pressed.emit())
+	summon.summon_pressed.connect(func() -> void: summon_pressed.emit())
 	s.events.listen(_on_event)
 
 
@@ -92,7 +97,7 @@ func covers(screen_pos: Vector2) -> bool:
 	for b in _slots:
 		if Rect2(b.position, b.size).has_point(p):
 			return true
-	return bag.covers(p) or death.covers(p) or _dev.covers(p)
+	return bag.covers(p) or death.covers(p) or summon.covers(p) or _dev.covers(p)
 
 
 func layout(view: Vector2) -> void:
@@ -104,9 +109,9 @@ func layout(view: Vector2) -> void:
 	for i in 8:
 		_slots[i].position = Vector2(11 + i * 88, y)
 	_xp.position = Vector2(11, y - 28)
-	_log.position = Vector2(14, y - 40 - 5 * 26)
-	_log.size = Vector2(590, 5 * 26)                 # the bag button stands to its right
-	for c: Control in [bag, loot_card, death]:
+	_log.position = Vector2(14, y - 40 - LOG_ROWS * LOG_ROW_H)
+	_log.size = Vector2(590, LOG_ROWS * LOG_ROW_H)                 # the bag button stands to its right
+	for c: Control in [summon, bag, loot_card, death]:
 		c.call(&"layout", size)
 
 
@@ -136,12 +141,14 @@ func refresh() -> void:
 	var text := "\n".join(_lines.map(func(l: Array) -> String: return l[0]))
 	if text != _log.text:
 		_log.text = text
+		_log.lines_skipped = 0
+		_log.lines_skipped = maxi(0, _log.get_line_count() - LOG_ROWS)   # the newest line is always there
 
 
-## Draws the bag, the loot card and the death panel once, nearly invisible, so their first real showing costs nothing
+## Draws the bag, the loot card, the death and summon panels once, nearly invisible, so their first real showing costs nothing
 ## (his report, Dec 20 18:48: one 65 ms frame as he died). Called behind the black veil, after the first layout.
 func warm() -> void:
-	for c: Control in [bag, loot_card, death]:
+	for c: Control in [summon, bag, loot_card, death]:
 		c.call(&"warm")
 
 
@@ -180,9 +187,24 @@ func _on_event(kind: StringName, d: Dictionary) -> void:
 		var m := state.mob(d.mob)
 		_say(("%s squeals, and rats pour out of the walls!" if kind == &"calls_adds" else "%s turns tail and runs, squeaking for help!") % (m.def.display_name.left(1).to_upper() + m.def.display_name.substr(1)))
 		return
+	if kind == &"summoned":                      # everyone here sees him come; whoever laid the key reads that first
+		if d.player == me:
+			_say(SummonPanel.act_line(d))
+		_say("%s appears!" % state.monster_def(d.type).display_name)
+		return
 	if d.get("player", -1) != me:
 		return
 	match kind:
+		&"summon_spot":
+			var line := SummonPanel.spot_line(state, d)
+			if line != "":
+				_say(line)
+		&"summon_refused":
+			if d.why == &"up":
+				_say("%s is already here." % state.monster_def(d.type).display_name)
+		&"glances":
+			if d.first:
+				_say("Your hit glances off %s's shell. Damage over time gets through." % state.mob(d.mob).def.display_name)
 		&"mob_killed":
 			var bits: Array = []
 			if int(d.xp) > 0:

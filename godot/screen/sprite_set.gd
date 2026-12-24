@@ -17,7 +17,7 @@ var dead_shadow_off := Vector2.ZERO
 var idle := {}                  # "e"/"w" -> [Texture2D] (beetle, Ironshell)
 var idle_frame_s: Array = []
 var stun := {}                  # "e"/"w" -> Texture2D
-var moves := {}                 # "squeal", "call" -> {e, w: [Texture2D], frame_s, anchor}
+var moves := {}                 # "squeal", "call", "tuck" -> {views: {e, w, maybe more: [Texture2D]}, frame_s, anchor, total_s}
 var climb: Array = []           # head-on, coming out of a wall hole (tunnel rats)
 var climb_frame_s := 0.09
 var walk_frame_s := 1.0 / 6.0
@@ -74,7 +74,12 @@ func _read(path: String) -> void:
 		idle_frame_s = t.get("idle_frame_s", d.idle.get("frame_s", []))
 	for k: String in d.get("moves", {}):
 		var mv: Dictionary = d.moves[k]
-		moves[k] = {"e": list.call(mv.e), "w": list.call(mv.w), "frame_s": mv.frame_s, "anchor": Vector2(mv.anchor[0], mv.anchor[1])}
+		var views := {}
+		for v: String in ORDER:
+			if mv.has(v):
+				views[v] = list.call(mv[v])
+		moves[k] = {"views": views, "frame_s": mv.frame_s, "anchor": Vector2(mv.anchor[0], mv.anchor[1]),
+			"total_s": (mv.frame_s as Array).reduce(func(a: float, x: float) -> float: return a + x, 0.0)}
 	if d.get("climb") is Dictionary:
 		climb = list.call(d.climb.frames)
 		climb_frame_s = float(d.climb.frame_s)

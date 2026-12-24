@@ -3,7 +3,7 @@ extends RefCounted
 ## What a player asks for. Touch, keys, a bot or a guest's network message all become these and go to the Authority,
 ## which checks and applies them inside the tick. Nothing else changes a player.
 
-enum Kind { MOVE_TO, STEER, STOP, SET_TARGET, CAST_SLOT, CAST_ABILITY, AUTO_ATTACK, SIT, RESPAWN, WEAR, UNWEAR, DEV, LEAVE_RUN }
+enum Kind { MOVE_TO, STEER, STOP, SET_TARGET, CAST_SLOT, CAST_ABILITY, AUTO_ATTACK, SIT, RESPAWN, WEAR, UNWEAR, DEV, LEAVE_RUN, SUMMON }
 
 var kind: Kind
 var at: Vector2 = Vector2.ZERO
@@ -109,6 +109,13 @@ static func unwear(gear_slot: StringName) -> Intent:
 static func leave_run() -> Intent:
 	var i := Intent.new()
 	i.kind = Kind.LEAVE_RUN
+	return i
+
+
+## Lay the key on the named's spot you stand at (summon.gd): the panel's Summon button.
+static func summon() -> Intent:
+	var i := Intent.new()
+	i.kind = Kind.SUMMON
 	return i
 
 

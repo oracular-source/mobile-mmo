@@ -46,6 +46,7 @@ var finale: Dictionary = {}          # {x0, y0, x1, y1, ring} in tiles; empty = 
 var out_stairs: Dictionary = {}      # {tx, ty}; empty = none
 var _under: Dictionary = {}          # shut tile -> its pixels as built, put back when it opens
 var _slow0 := PackedByteArray()      # wading ground as built
+var summons: Array[Dictionary] = []  # where a key calls a named back (summon.gd): {type, spawn, key, object, tiles: Rect2i}
 
 
 ## A Zone 1 area from its imported data. `area` is world/area_loader.gd's object.
@@ -89,6 +90,14 @@ static func from_area(area: RefCounted, zone_id: String) -> GameMap:
 		if HEAVY.has(o.kind):                        # its box, a little inside its tiles (world.js:822)
 			m.covers.append({"name": HEAVY[o.kind], "rect": Rect2(o.tile[0] * T + 3, o.tile[1] * T + 4, o.size[0] * T - 6, o.size[1] * T - 4)})
 	m.spawns = area.spawns
+	for n: Dictionary in area.named:
+		if n.summon == "" or n.key == "":
+			continue
+		for o: Dictionary in area.objects:           # the first object of that kind (js/area.js:187)
+			if o.kind == n.summon:
+				m.summons.append({"type": StringName(n.type), "spawn": int(n.spawn), "key": StringName(n.key), "object": StringName(n.summon),
+					"tiles": Rect2i(int(o.tile[0]), int(o.tile[1]), int(o.size[0]), int(o.size[1]))})
+				break
 	m.display_name = area.name
 	var enter: Variant = area.info.get("enter")
 	m.enter_text = enter if enter is String else ""

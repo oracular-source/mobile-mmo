@@ -3,7 +3,7 @@
 Plain GDScript classes (RefCounted), no nodes, no drawing, no sound, no saving. Runs under `godot --headless` with no
 scene. Scope so far: the Warrior in the crossroads and the rat tunnel, solo.
 
-Checks: `godot --headless --path godot -s res://game/tests/step2_test.gd` (travel, bosses, bags, souls, saving; 1 s).
+Checks: `godot --headless --path godot -s res://game/tests/step2_test.gd` (travel, bosses, bags, souls, saving; 1 s), `boss_summon_test.gd` (keys and Ironshell's shell; 1 s).
 Dungeon 1's rooms: `... -s res://game/tests/dungeon_rooms_test.gd` (doors, flood, seals, chests, the run; 8 s; needs both floors imported).
 
 ```
@@ -46,6 +46,7 @@ godot --headless --path godot -s res://game/tests/sim_warrior.gd        # ~75 s;
 | `dungeon/` | What rooms do. `dungeon_run.gd`: one trip through an instance (its dead, clock, last chest, stairs out), and the only place that keeps or resets what areas remember. `area_rooms.gd`: one area's doors, chests, water. `seal.gd`, `locked_room.gd`, `barred_gate.gd`, `room_chest.gd`, `flood.gd`: one job each. |
 | `../world/area_store.gd` | The one door to an area's map and its walk grid (worked out beforehand: `tools/godot_bake_areas.sh`). |
 | `../save/` | Saving, a listener: `save_schema.gd` owns every key and upgrade step, `save_file.gd` the file and its backup, `save_keeper.gd` when to write. |
+| `summon.gd` | Calling a named back with its key (`GameMap.summons`, from the map's `named` lines). |
 | `progress.gd` | Level-ups, a new character, souls coming back. |
 
 ## Two clocks (the fix for js/combat.js:698)
@@ -74,4 +75,4 @@ grid (the web tap grid also keeps you off exit tiles); joined borders, NPCs, gua
 aren't in; the corpse's Grave Rag and summon keys are rolled but untested; tuning is JSON, not a Resource.
 **Step 2 (Dec 20):** area travel, Gnawbone's calls (`summon_adds`), the Pale Rat (`call_for_help`), the rare's own loot, bags, souls per area, saving, the class damage dial (`tierX`).
 **One GameState = one area's live world.** Solo it swaps area with you; with friends in different areas the host keeps one per area and `Travel` hands the player over.
-**To do:** enchants, summoning Gnawbone with a paw; tap walks still may cross an exit tile; the other 13 classes' kinds and passives, pets, bosses' behaviours, joined borders, net as a listener, GUT/gdUnit4 tests for loot odds and souls.
+**To do:** enchants, tap walks still may cross an exit tile; the other 13 classes' kinds and passives, pets, bosses' behaviours, joined borders, net as a listener, GUT/gdUnit4 tests for loot odds and souls.

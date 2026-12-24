@@ -51,6 +51,7 @@ static func tick(s: GameState, p: PlayerModel, dt: float) -> void:
 	for k: StringName in p.buffs:
 		p.buffs[k] = maxf(0.0, p.buffs[k] - dt)
 	Progress.soul_tick(s, p)
+	Summon.tick(s, p)
 	Travel.tick(s, p, dt)
 	if not p.casting():
 		p.settle_pose(s.time, MonsterBehaviours.POSE_HOLD)

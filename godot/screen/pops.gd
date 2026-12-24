@@ -49,6 +49,8 @@ func _on_event(kind: StringName, d: Dictionary) -> void:
 				_add(0.0, me, "+%d" % int(round(d.amount)), Color("#7ee081"), 24)
 		&"calls_adds":
 			_add(0.0, d.mob, "SQUEAL!", Color("#ffb37a"), 30)
+		&"summoned":
+			_add(0.0, d.mob, state.mob(d.mob).def.display_name, Color("#ff9de2"), 30)
 		&"flees":
 			_add(0.0, d.mob, "flees!", Color("#ffb37a"), 20)
 		&"stunned":

@@ -59,7 +59,10 @@ CAPTURE = r"""(arg)=>{
   // Moves of its own (castPlay in js/anim.js, drawn by drawPose like the death): Gnawbone's squeal, the Pale Rat's call.
   const K=MOB_CAST_IMG[k]||{};out.casts={};Object.keys(K).forEach(n=>{const Q=(L,fl)=>L.map(p=>fl?
       {png:png(p.im.f),ax:p.im.w-1-p.ax-(iw-1-2*(iw>>1)),ay:p.im.h-1-(p.by||0)-(p.im.by||0)}:{png:png(p.im.c),ax:p.ax,ay:p.im.h-1-(p.by||0)-(p.im.by||0)});
-    const C=K[n];if(!C.r.length)return;if(C.h.length)out.errors.push('cast '+n+' has hold frames, only its release is exported');out.casts[n]={t:C.rt,e:Q(C.r,0),w:Q(C.r,1)}});
+    const C=K[n];if(!C.r.length)return;if(C.h.length)out.errors.push('cast '+n+' has hold frames, only its release is exported');out.casts[n]={t:C.rt,e:Q(C.r,0),w:Q(C.r,1)};
+    // The same move seen from other sides, where it has them (DIR_IMG.c, js/render.js dirCast): Ironshell's pull-in.
+    arg.dirs.forEach(d=>{const q=DV.c&&DV.c[d]&&DV.c[d][n],L=q&&q.r;if(!L||!L.length)return;const p=dirPick(DV,d);
+      out.casts[n][d]=C.r.map((_,j)=>{const F=L[Math.min(L.length-1,Math.floor(j*L.length/C.r.length))];return dfr(F.im,p.v.stand.w,F.ox,F.by,p.flip)})})});
   // Head-on, climbing out of a wall hole (js/anim.js emergeDraw): x = hole middle - width/2, y = the bottom of the picture.
   const TF=IMG[k+'front'];if(TF&&TF.steps)out.climb=[TF,TF.steps[0]].map(im=>png(im.c));
   out.dsr=Math.max(4,Math.round(iw/2.4));
@@ -145,14 +148,14 @@ def write(t, res, label=None):
     # Moves and the climb keep their own canvas and anchor, so a tall move never changes the body's anchor (SpriteSet's height).
     moves = {}
     for n, C in sorted(res['casts'].items()):
-        fr = {'%s_%d' % (s, i): (img(q['png']), q['ax'], q['ay']) for s in ('e', 'w') for i, q in enumerate(C[s])}
+        fr = {'%s_%d' % (s, i): (img(q['png']), q['ax'], q['ay']) for s in DIRS if s in C for i, q in enumerate(C[s])}
         l = max(a for _, a, _ in fr.values()); r = max(im.width - 1 - a for im, a, _ in fr.values())
         u = max(a for _, _, a in fr.values()); dn = max(im.height - 1 - a for im, _, a in fr.values())
         for kf, (im, ax, ay) in fr.items():
             c = Image.new('RGBA', (l + r + 1, u + dn + 1), (0, 0, 0, 0))
             c.paste(im, (l - ax, u - ay))
             c.save(os.path.join(OUT, 'move_%s_%s.png' % (n, kf)))
-        moves[n] = {'e': ['move_%s_e_%d.png' % (n, i) for i in range(len(C['e']))], 'w': ['move_%s_w_%d.png' % (n, i) for i in range(len(C['w']))],
+        moves[n] = {**{s: ['move_%s_%s_%d.png' % (n, s, i) for i in range(len(C[s]))] for s in ('e', 'w', 'se', 's', 'sw', 'nw', 'n', 'ne') if s in C},
                     'frame_s': C['t'], 'frame_size': [l + r + 1, u + dn + 1], 'anchor': [l, u]}
     climb = None
     if res.get('climb'):
@@ -260,7 +263,7 @@ def write(t, res, label=None):
     })
     if moves:
         js['moves'] = moves
-        js['moves_note'] = 'One-shot moves (castPlay): played once over the stand, left/right only (m.dir), each with its own frame_size and anchor.'
+        js['moves_note'] = 'One-shot moves (castPlay): played once over the stand, by m.dir (e, w) unless it has its own picture for the view, each with its own frame_size and anchor.'
     if climb:
         js['climb'] = climb
     with open(os.path.join(OUT, label + '.json'), 'w') as f:
