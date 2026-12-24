@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 24',items:[
+    'Dungeon 1\'s cistern: the dead in the pool are drowned monks now, dripping and hung with weed.',
     'The Skeleton King\'s sword topples clear when he dies and lies on the floor where you can see it.',
     'Torches and candles no longer go dull when you walk up to them.',
     'The Boar Boss, the Drowned Prior, the Bellringer and Brother Iris now stop a stride off you, like Gnawbone, instead of standing on top of you. Their swings still reach you, and the ring under each of them now goes round their whole body.',

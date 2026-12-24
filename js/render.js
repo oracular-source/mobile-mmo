@@ -1047,7 +1047,7 @@ function riderBack(pim,cls){cls=cls||CLS;if(pim._back)return pim._back;const w=p
 // The same in both views; the right leg mirrors the left.
 function rideLegs(x0,seat,I,C){const px=(c,y,col)=>{lx.fillStyle=col;lx.fillRect(x0+c,y,1,1)},P={},n=Math.max(2,I.n),sum=c=>{const v=rgbaOf(c)||[0,0,0];return v[0]+v[1]+v[2]};
   let boot=C.boot;if(sum(boot)>=sum(C.trou)-30){const v=rgbaOf(boot)||[60,50,44];boot='rgb('+v.slice(0,3).map(q=>Math.floor(q*0.7)).join(',')+')'} // the boot always reads darker than the trousers
-  (HORSE2?[c=>c+1,c=>19-c]:[c=>c,c=>20-c]).forEach(m=>{const put=(c,y,col)=>P[m(c)+','+y]=col;
+  [c=>c,c=>20-c].forEach(m=>{const put=(c,y,col)=>P[m(c)+','+y]=col;
     put(5,seat+1,I.robe?C.hem:C.trou);put(6,seat+1,I.robe?C.hem:C.trou); // thigh, out of the hips over the horse's back
     put(4,seat+2,C.trou);put(5,seat+2,C.trou); // knee, at the horse's side
     for(let y=seat+3;y<=seat+n+1;y++)put(4,y,C.trou); // shin straight down, n-1 rows (shorter characters, shorter legs)

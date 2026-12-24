@@ -2,8 +2,8 @@
 // Looks only: who wakes, when, and the 0.9 s it takes (LIE.up, js/world.js lieUp) stay as they are. Off unless switched on:
 //   (live)       the corpse climbs out of the open grave; the skeletons put themselves back together out of a clear heap
 //   ?bonefall2=1 DRAFT: a crypt skeleton's death made of the same pieces
-//   ?drown=A     the cistern's corpses (Dungeon 1, floor 2) are drowned monks: 8 directions, rise, grab, death (js/data/drowned8.js)
-const RISE2=true,BONEFALL2=/[?&]bonefall2=1/.test(location.search),DROWN2=(/[?&]drown=(A)/.exec(location.search)||[])[1];
+//   (live)       the cistern's corpses (Dungeon 1, floor 2) are drowned monks: 8 directions, rise, grab, death (js/data/drowned8.js)
+const RISE2=true,BONEFALL2=/[?&]bonefall2=1/.test(location.search),DROWN2='A';
 const RISE2_IMG={};
 // One set of frames, made into pictures the first time it's needed: {f:[{im,ax,gy}], ms:[...]}.
 function rise2Set(k,v,part){const id=k+v+(part||'');if(RISE2_IMG[id])return RISE2_IMG[id];const D=RISE2_DATA[k],S=part?D[v][part]:D[v],one=q=>({im:mk(q.rows,D.pal),ax:q.ax,gy:q.gy});
