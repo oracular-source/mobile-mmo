@@ -120,7 +120,7 @@ def mantle(f, v):
         outer = poly([o(-5, 23), o(3, 23), o(4, 31), o(5, GY + 1), o(-14, GY + 1), o(-10, 32)])
         outer = hem(outer, GY, 3)
         lin = poly([o(1, 28), o(3, 28), o(5, GY + 1), o(2, GY + 1)]) & outer
-        f.draw(folds(outer, CRIM, 4, 1), 'mantle'); f.draw(shade(lin, LINE, mode='v'), 'lining')
+        f.draw(folds(outer, CRIM, 4, 1), 'mantle', edge=True); f.draw(shade(lin, LINE, mode='v'), 'lining')
         tr = set(line(o(1, 28), o(2, GY)))
         f.draw({q: GOLD[1] if fx < 0 else GOLD[0] for q in tr if q in outer}, 'trim')
         return
@@ -237,7 +237,7 @@ NOTCH = {(5, 1), (6, 1), (10, -1)}
 # sword arm (shoulder, elbow, hand) per view; the blade's grip sits 1 px left of the hand on the viewer's left, 2 px right on the right
 SARM = {'s': ((-8, 27), (-12, 29), (-14, 30)), 'se': ((-7, 27), (-10, 29), (-12, 30)), 'sw': ((-7, 27), (-10, 29), (-12, 30)),
         'e': ((0, 27), (3, 31), (6, 30)), 'w': ((0, 27), (-2, 30), (-5, 30)),
-        'n': ((8, 27), (12, 29), (13, 30)), 'ne': ((7, 27), (10, 29), (11, 30)), 'nw': ((7, 27), (10, 29), (11, 30))}
+        'n': ((7, 27), (10, 29), (11, 30)), 'ne': ((7, 27), (10, 29), (12, 30)), 'nw': ((7, 27), (10, 29), (11, 30))}
 FAR_SWORD = ('sw', 'w', 'nw')                                # his right hand is on his far side: the sword goes behind him
 FREE = {'s': ((8, 27), (10, 31), (8, 34)), 'se': ((7, 27), (8, 31), (7, 34)), 'sw': ((7, 27), (9, 31), (7, 34)),
         'w': ((0, 26), (-1, 30), (0, 34)), 'nw': ((-8, 27), (-10, 31), (-9, 34))}
@@ -254,11 +254,12 @@ def king(v, g=0, fig=False):
     f = Fig(W, H, TOP); gl = {}; fx, back, wx = V[v]
     if back:
         legs(f, v)
-        if v in FAR_SWORD: sword(f, v)
+        sword(f, v)                                           # from behind the cape hides the sword (owner, Dec 23): pommel, guard and a sliver peek out
         mantle(f, v)
     else:
+        if v == 'w': sword(f, v)                              # facing left the far-hand sword sits behind the cape's front edge
         mantle(f, v)
-        if v in FAR_SWORD: sword(f, v)
+        if v in FAR_SWORD and v != 'w': sword(f, v)
         if v in FAR_FREE: arm(f, [(CX + x, y) for x, y in FREE[v]], 'larm')
         legs(f, v)
     torso(f, v)
@@ -267,7 +268,7 @@ def king(v, g=0, fig=False):
     rows = HEADS[v]; x0 = CX + HX[v]
     f.stamp(rows, x0, 14, HP, 'head', edge=True)
     gl.update(glow_eyes(f, eyes_of(rows, x0, 14), g))
-    if v not in FAR_SWORD: sword(f, v)
+    if v not in FAR_SWORD and not back: sword(f, v)
     if fig: return f
     f.outline()
     return f.img(gl)

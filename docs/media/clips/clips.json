@@ -28061,7 +28061,9 @@
   "tag": "draft",
   "file": "v0.922-king-turn.gif",
   "title": "DRAFT: Skeleton King A, all the way round",
-  "note": "Standing, the 8 directions in turn. The front is exactly the one you picked."
+  "note": "Standing, the 8 directions in turn. The front is exactly the one you picked.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.922",
@@ -28070,7 +28072,9 @@
   "tag": "draft",
   "file": "v0.922-king-dirs.png",
   "title": "DRAFT: King A, 8 directions side by side",
-  "note": "S, SE, E, NE, N, NW, W, SW."
+  "note": "S, SE, E, NE, N, NW, W, SW.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.922",
@@ -28079,7 +28083,9 @@
   "tag": "draft",
   "file": "v0.922-king-sheet.png",
   "title": "DRAFT: King A model sheet",
-  "note": "The measured sheet every direction is built from: same crown, skull, collar and sword in every view."
+  "note": "The measured sheet every direction is built from: same crown, skull, collar and sword in every view.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.922",
@@ -28088,7 +28094,9 @@
   "tag": "draft",
   "file": "v0.922-king-dirs-room.png",
   "title": "DRAFT: King A in the throne room, each way",
-  "note": "Real game light, not brightened."
+  "note": "Real game light, not brightened.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.922",
@@ -28097,7 +28105,9 @@
   "tag": "draft",
   "file": "v0.922-rug-today.png",
   "title": "DRAFT: Rug today, close",
-  "note": "For comparison."
+  "note": "For comparison.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.922",
@@ -28106,7 +28116,9 @@
   "tag": "draft",
   "file": "v0.922-rug-today-room.png",
   "title": "DRAFT: Rug today in the room",
-  "note": "Real game light, not brightened."
+  "note": "Real game light, not brightened.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.922",
@@ -28115,7 +28127,9 @@
   "tag": "draft",
   "file": "v0.922-rug-a.png",
   "title": "DRAFT: Rug a, close",
-  "note": "Fewer, bigger holes and tears so the floor shows through; a wider worn path."
+  "note": "Fewer, bigger holes and tears so the floor shows through; a wider worn path.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.922",
@@ -28124,7 +28138,9 @@
   "tag": "draft",
   "file": "v0.922-rug-a-room.png",
   "title": "DRAFT: Rug a in the room",
-  "note": "Real game light, not brightened."
+  "note": "Real game light, not brightened.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.922",
@@ -28133,7 +28149,9 @@
   "tag": "draft",
   "file": "v0.922-rug-b.png",
   "title": "DRAFT: Rug b, close",
-  "note": "a plus the door-end corner flipped over."
+  "note": "a plus the door-end corner flipped over.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.922",
@@ -28142,7 +28160,9 @@
   "tag": "draft",
   "file": "v0.922-rug-b-room.png",
   "title": "DRAFT: Rug b in the room",
-  "note": "Real game light, not brightened."
+  "note": "Real game light, not brightened.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.922",
@@ -28151,7 +28171,9 @@
   "tag": "draft",
   "file": "v0.922-rug-c.png",
   "title": "DRAFT: Rug c, close",
-  "note": "b plus a fold across it, the rug slid a little sideways below it."
+  "note": "b plus a fold across it, the rug slid a little sideways below it.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.922",
@@ -28160,7 +28182,9 @@
   "tag": "draft",
   "file": "v0.922-rug-c-room.png",
   "title": "DRAFT: Rug c in the room",
-  "note": "Real game light, not brightened."
+  "note": "Real game light, not brightened.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.922",
@@ -28187,7 +28211,9 @@
    "v0.922-rug-b-room.png",
    "v0.922-rug-c.png",
    "v0.922-rug-c-room.png"
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "file": "v0.922-hb4-logs.gif",
@@ -28206,5 +28232,49 @@
   "tag": "live",
   "lane": "animation",
   "note": "Before, it faded and drew over you when you stood in front, and you could walk inside the frame. Now you go round it. True light, 5x."
+ },
+ {
+  "version": "v0.924",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.924-king-turn.gif",
+  "title": "DRAFT: Skeleton King A, all the way round",
+  "note": "From behind, his sword now sits behind the cape (your note). Facing right it stays in front: it is in his near hand there."
+ },
+ {
+  "version": "v0.924",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.924-king-dirs.png",
+  "title": "DRAFT: King A, 8 directions side by side",
+  "note": "S, SE, E, NE, N, NW, W, SW."
+ },
+ {
+  "version": "v0.924",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.924-king-dirs-room.png",
+  "title": "DRAFT: King A in the throne room, each way",
+  "note": "Real game light, not brightened. The small purple bar over some crowns is the game's own marker, not the drawing."
+ },
+ {
+  "version": "v0.924",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "",
+  "title": "DRAFT: King turntable, questions",
+  "ask": [
+   "1. Does he read as the same king all the way round, sword behind the cape from behind? My pick: yes.",
+   "2. His back views are mostly cape: add a little detail (a torn hole in the cape, the crown's back points)? My pick: yes, small."
+  ],
+  "for": [
+   "v0.924-king-turn.gif",
+   "v0.924-king-dirs.png",
+   "v0.924-king-dirs-room.png"
+  ]
  }
 ]
