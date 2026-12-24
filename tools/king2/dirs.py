@@ -52,8 +52,8 @@ H_E = [
     "..kkkwwwwek..",
 ]
 H_NE = [
-    ".....k.......",
-    ".k..kYk....k.",
+    ".k...k.....k.",
+    ".Y..kYk....y.",
     "kyk.kYyGk.kGk",
     "kyyGkyyGkGGgk",
     "kYyyGyyGGGUgk",
@@ -67,8 +67,8 @@ H_NE = [
     "...kkeeedkwk.",
 ]
 H_N = [
-    "......k......",
-    ".k...kYk...k.",
+    ".k....k....k.",
+    ".Y...kYk...y.",
     "kyk.kYyGk.kGk",
     "kyyGkyyGkGGgk",
     "kYyyGyyGGGUgk",
@@ -120,7 +120,10 @@ def mantle(f, v):
         outer = poly([o(-5, 23), o(3, 23), o(4, 31), o(5, GY + 1), o(-14, GY + 1), o(-10, 32)])
         outer = hem(outer, GY, 3)
         lin = poly([o(1, 28), o(3, 28), o(5, GY + 1), o(2, GY + 1)]) & outer
-        f.draw(folds(outer, CRIM, 4, 1), 'mantle', edge=True); f.draw(shade(lin, LINE, mode='v'), 'lining')
+        mp = folds(outer, CRIM, 4, 1); hc = o(-8, 40)
+        for q in ell(hc[0], hc[1], 1.2, 1.6):
+            if q in mp: mp[q] = '#120e16'
+        f.draw(mp, 'mantle', edge=True); f.draw(shade(lin, LINE, mode='v'), 'lining')
         tr = set(line(o(1, 28), o(2, GY)))
         f.draw({q: GOLD[1] if fx < 0 else GOLD[0] for q in tr if q in outer}, 'trim')
         return
@@ -138,7 +141,15 @@ def mantle(f, v):
         b += 1
         outer = poly([(CX - t + 2 - fx, 23), (CX + t - 2 - fx, 23), (CX + t + 1 - fx, 26), (CX + m - fx, 31), (CX + b - fx, GY + 1), (CX - b - fx, GY + 1), (CX - m - fx, 31), (CX - t - 1 - fx, 26)])
         outer = hem(outer, GY - 1, 3)
+        nx = CX + 4 - fx; outer -= {(x, y) for y in range(GY - 6, GY + 2) for x in range(nx - 3, nx + 4) if abs(x - nx) <= (y - (GY - 6)) // 2}   # a ragged notch torn up from the hem
         px = folds(outer, CRIM, 4, 1)
+        for c in ((CX - 7 - fx, 37), (CX + 9 - fx, 41)):            # two moth-eaten holes: the dark floor shows through
+            hole = ell(c[0], c[1], 1.2, 1.6) | {(c[0] + 1, c[1] + 2)}
+            for q in hole:
+                if q in px: px[q] = '#120e16'
+            for q in hole:
+                for n in ((q[0] + 1, q[1]), (q[0] - 1, q[1]), (q[0], q[1] - 1), (q[0], q[1] + 1)):
+                    if n in px and n not in hole: px[n] = CRIM[0] if n[1] < q[1] or n[0] < q[0] else CRIM[1]
         for y in range(30, GY):
             q = (CX - fx, y)
             if q in px: px[q] = CRIM[0]
@@ -231,6 +242,11 @@ def collar(f, v):
             for y in range(20, 32):
                 if (x, y) in col and (x, y + 1) not in col: cp[(x, y + 1)] = FUR[1]; break
     f.draw(cp, 'collar', edge=True)
+    if back:                                                  # ermine tails hang off the cape's back edge, black tips
+        for tx in (-8, -2, 5, 10):
+            x = base + round(tx * wx); ys = [y for (a, y) in col if a == x]
+            if not ys: continue
+            y = max(ys) + 1; f.draw({(x, y): FUR[1], (x, y + 1): FUR[0], (x, y + 2): K}, 'tail', edge=True)
 
 
 NOTCH = {(5, 1), (6, 1), (10, -1)}

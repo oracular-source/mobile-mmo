@@ -1,0 +1,345 @@
+"""KING2 take A, his moves, FRONT VIEW ONLY (pilot, Dec 23; the 8 directions follow once the owner OKs these). DRAFT,
+pictures only: nothing in the game changes.
+  python3 tools/king2/moves.py   -> /tmp/king2/moves/{idle,walk,attack,throw,headoff,headless_idle,headless_attack,death}.gif
+                                    + moves.png (contact sheet, frame numbers), 6x whole-number nearest, true colours.
+Same kit, sizes and colours as the approved front (draw.take_a / dirs.king('s')): every pose moves the same measured parts
+(skull 13, collar 27, ribs 13, legs, feet, the 21-tall greatsword). Timing follows heavy-weapon practice: a long held
+wind-up (the telegraph), 50-60 ms smear, the impact held, a small rebound, a quick recovery."""
+import math, os, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+from PIL import Image, ImageDraw
+from eng import Fig, ell, rect, poly, line, thick, shift, shade, K
+from draw import BONE, GOLD, CRIM, LINE, FUR, STEEL, HP, GY, blade, arm, hem, folds, glow_eyes, HEAD_A, EYES_A, GLOW
+from common import BG, shadow
+OUT = '/tmp/king2/moves'
+W2, H2, TOP2, C = 76, 50, 16, 38
+CROWN, SKULL = HEAD_A[:6], HEAD_A[6:]
+S0 = [(-8, 27), (-12, 29), (-14, 30)]; F0 = [(8, 27), (10, 31), (8, 34)]
+DEF = dict(dy=0, bx=0, g=0, beat=0, sway=0, hdx=0, hdy=0, head='on', skull=None, sarm=S0, blade=((-15, 30), 270, 16),
+           farm=F0, legs={}, rib_out=False, ribglow=0, neck=0, fx=(), mantle=True, sback=False, body=True)
+
+
+def R(pts, bx=0, dy=0): return [(C + x + bx, y + dy) for x, y in pts]
+
+
+def stamp_skull(f, x0, y0, g, gl, crown=True, part='held'):
+    rows = HEAD_A if crown else SKULL; oy = 0 if crown else 6
+    f.stamp(rows, x0, y0, HP, part, edge=True)
+    gl.update(glow_eyes(f, [(x0 + a, y0 + b - oy) for a, b in EYES_A], g) if g is not None else {})
+
+
+def bonebit(f, a, b, part='bits'):
+    """A loose bone: a 1 px shaft with a knob at each end, outlined."""
+    px = {q: BONE[2] for q in line(a, b)}
+    for e in (a, b): px[e] = BONE[3]; px[(e[0], e[1] + 1)] = BONE[1]
+    f.draw(px, part, edge=True)
+
+
+def smear(gl, cx, cy, r0, r1, a0, a1):
+    """The sword's path: a solid pale crescent, thickest at a1 (where the blade is now); drawn over him, no outline."""
+    lo, hi = min(a0, a1), max(a0, a1)
+    for y in range(cy - r1 - 1, cy + r1 + 2):
+        for x in range(cx - r1 - 1, cx + r1 + 2):
+            d = math.hypot(x - cx, y - cy); a = math.degrees(math.atan2(cy - y, x - cx))
+            if not lo <= a <= hi: continue
+            t = (a - a0) / (a1 - a0); w = (r1 - r0) * (.2 + .8 * t)
+            if r1 - w <= d <= r1: gl[(x, y)] = STEEL[3] if d > r1 - w * .45 else ('#9298ac', .55)
+
+
+def king(**P):
+    P = dict(DEF, **P); f = Fig(W2, H2, TOP2); gl = {}
+    bx, dy, sw = P['bx'], P['dy'], P['sway']; U = lambda s: shift(s, bx, dy)
+    if P['sback']: _sword(f, P)
+    for fn in [q for q in P['fx'] if getattr(q, 'behind', 0)]: fn(f, gl)
+    if P['mantle']:
+        outer = poly([(C - 11 + bx, 24 + dy), (C + 11 + bx, 24 + dy), (C + 14 + bx + sw // 2, 31 + dy // 2), (C + 17 + sw, GY + 1),
+                      (C - 17 + sw, GY + 1), (C - 14 + bx + sw // 2, 31 + dy // 2)])
+        outer = hem(outer, GY, 3 + P['beat'])
+        lining = poly([(C - 6 + bx, 28 + dy), (C + 6 + bx, 28 + dy), (C + 9 + sw, GY + 1), (C - 9 + sw, GY + 1)]) & outer
+        f.draw(folds(outer, CRIM, 4, 1 + P['beat'] % 2), 'mantle'); f.draw(shade(lining, LINE, mode='v'), 'lining')
+        trim = set(line((C - 6 + bx, 28 + dy), (C - 9 + sw, GY))) | set(line((C + 6 + bx, 28 + dy), (C + 9 + sw, GY)))
+        f.draw({q: GOLD[1] if q[0] < C + bx else GOLD[0] for q in trim if q in outer}, 'trim')
+    if P['body']:
+        for sx in (-1, 1):
+            L = P['legs'].get(sx, {}); lift = L.get('lift', 0)
+            hip = (C + 3 * sx + bx, 36 + dy); foot = (C + 4 * sx + L.get('fx', 0), GY - 1 - lift)
+            knee = (C + 4 * sx + round(bx / 2) + sx * max(0, dy - 1) + L.get('kx', 0), (hip[1] + foot[1]) // 2 - (1 if lift else 0))
+            s = thick(hip, knee, 2) | thick(knee, foot, 2)
+            f.draw(shade(s, BONE), 'leg', edge=True); f.draw({knee: BONE[0], (knee[0] + 1, knee[1]): BONE[1]}, 'leg')
+            ft = rect(min(foot[0], foot[0] + 3 * sx), GY - lift, 4, 1) | {(foot[0], GY - 1 - lift), (foot[0] + sx, GY - 1 - lift)}
+            f.draw(shade(ft, BONE, mode='v', bias=.4), 'foot', edge=True)
+        pel = U(poly([(C - 5, 33), (C + 5, 33), (C + 4, 36), (C + 1, 37), (C - 1, 37), (C - 4, 36)]))
+        pp = shade(pel, BONE)
+        for q in ((C - 2, 35), (C + 2, 35), (C, 36)): pp[(q[0] + bx, q[1] + dy)] = BONE[0]
+        f.draw(pp, 'pelvis', edge=True)
+        cage = U(ell(C, 29.5, 6.2, 4.6)); rp = shade(cage, BONE)
+        for (x, y) in cage:
+            if (y - dy) % 2 == 0: rp[(x, y)] = K if x != C + bx else BONE[1]
+        for y in range(25, 34): rp[(C + bx, y + dy)] = BONE[2] if y % 2 else BONE[1]
+        if P['rib_out']:                                          # the torn-out rib: a gap of soul-light in his right ribs (our right)
+            for x in range(C + 2 + bx, C + 7 + bx):
+                if (x, 31 + dy) in rp: rp[(x, 31 + dy)] = '#2a1d45'; gl[(x, 31 + dy)] = ('#b48cff', .85 if x < C + 5 + bx else .5)
+        f.draw(rp, 'ribs', edge=True)
+        f.fill(U({(C, 32), (C, 33)}), BONE[1], 'spine')
+        if P['ribglow']:                                          # light leaks between the ribs
+            for (x, y) in cage:
+                if (y - dy) % 2 == 0 and x != C + bx and abs(x - C - bx) < 5: gl[(x, y)] = ('#b48cff', P['ribglow'])
+    if P['farm'] and not P.get('farm_late'): arm(f, R(P['farm']), 'larm')
+    col = U(ell(C, 25, 12.5, 2.6) | ell(C - 9, 26, 4, 2.6) | ell(C + 9, 26, 4, 2.6) | ell(C, 26.5, 5, 1.6))
+    if P['body']:
+        cp = shade(col, FUR)
+        for sx, sy in ((-10, 24), (-8, 27), (-12, 26), (9, 24), (11, 26), (7, 27), (-3, 27), (3, 27), (-6, 25), (5, 25)):
+            q = (C + sx + bx, sy + dy)
+            if q in col and (q[0], q[1] + 1) in col:
+                cp[q] = K; cp[(q[0], q[1] + 1)] = '#2a2228'
+                for n in ((q[0] - 1, q[1]), (q[0] + 1, q[1]), (q[0], q[1] - 1)):
+                    if n in col: cp[n] = FUR[3]
+        for x in range(C - 16 + bx, C + 17 + bx):
+            if (x - bx + C - 26) % 3 == 0:
+                for y in range(20, 34):
+                    if (x, y) in col and (x, y + 1) not in col: cp[(x, y + 1)] = FUR[1]; break
+        f.draw(cp, 'collar', edge=True)
+    if P['farm'] and P.get('farm_late'): arm(f, R(P['farm']), 'larm')
+    if P['head'] == 'on':
+        x0 = C - 6 + bx + P['hdx']; y0 = 14 + dy + P['hdy']
+        f.stamp(HEAD_A, x0, y0, HP, 'head', edge=True); gl.update(glow_eyes(f, [(x0 + a, y0 + b) for a, b in EYES_A], P['g']))
+    else:
+        nk = U({(C - 1, 23), (C, 23), (C + 1, 23), (C, 22)}); f.draw(shade(nk, BONE), 'neck', edge=True)
+        n = P['neck'] or .9
+        gl.update({(C + bx, 21 + dy): ('#b48cff', n), (C - 1 + bx, 22 + dy): ('#8a64d0', n * .7), (C + 1 + bx, 22 + dy): ('#8a64d0', n * .7),
+                   (C + bx, 20 + dy): ('#6a4aa8', n * .55), (C + 1 + bx, 19 + dy): ('#6a4aa8', n * .35)})
+        if P['skull']: stamp_skull(f, C + P['skull'][0], P['skull'][1], P['g'], gl)
+    if not P['sback']: _sword(f, P)
+    for fn in [q for q in P['fx'] if not getattr(q, 'behind', 0)]: fn(f, gl)
+    f.outline()
+    return f.img(gl)
+
+
+def _sword(f, P):
+    if P['sarm']: arm(f, R(P['sarm']), 'rarm')
+    if P['blade']:
+        (hx, hy), deg, n = P['blade']
+        blade(f, (C + hx, hy), deg, n, notch={(5, 1), (6, 1), (10, -1)}, guard=11, wide=4)
+
+
+def held_hand(sk):
+    """Fingers round the held skull's jaw (the palm under it)."""
+    x, y = C + sk[0], sk[1] + 13
+    def fn(f, gl): f.draw({(x + 5, y): BONE[3], (x + 7, y): BONE[2], (x + 8, y - 1): BONE[1]}, 'hand', edge=True)
+    return fn
+
+
+def dust(pts, a=.0):
+    def fn(f, gl):
+        for i, (x, y) in enumerate(pts): gl[(C + x, y)] = ('#8c8272', .55) if i % 3 else '#5e5662'
+    return fn
+
+
+def spark(pts, col='#f2eaff'):
+    def fn(f, gl):
+        for x, y in pts: gl[(C + x, y)] = col
+    return fn
+
+
+def rib_in_hand(hx, hy, up=False):
+    """The rib he tore out: a long curved bone, 2 px thick, a knob where it broke off the spine, in his left hand."""
+    def fn(f, gl):
+        pts = [(hx + 1, hy), (hx + 3, hy - 2), (hx + 6, hy - 3), (hx + 9, hy - 2), (hx + 10, hy)] if not up else \
+              [(hx - 4, hy - 1), (hx - 2, hy - 3), (hx + 1, hy - 4), (hx + 4, hy - 3), (hx + 6, hy - 1)]
+        sh = set()
+        for q, r in zip(pts, pts[1:]): sh |= thick((C + q[0], q[1]), (C + r[0], r[1]), 2)
+        px = shade(sh, BONE); e = pts[-1]; px[(C + e[0] + 1, e[1])] = BONE[3]; px[(C + e[0] + 1, e[1] + 1)] = BONE[1]
+        f.draw(px, 'rib', edge=True)
+    return fn
+
+
+def bats(pts):
+    """Little bats bursting out of his neck (the game flies the real ones; these are just the first wingbeat)."""
+    def fn(f, gl):
+        for x, y in pts:
+            f.draw({(C + x - 1, y): '#1c1418', (C + x + 1, y): '#1c1418', (C + x, y + 1): '#2a1d45', (C + x - 2, y - 1): '#1c1418', (C + x + 2, y - 1): '#1c1418'}, 'bat')
+            gl[(C + x, y)] = '#e8d8ff'
+    return fn
+
+
+# ============================================================ the moves
+IDLE_B = [(0, 0, 0), (0, 1, 0), (1, 2, 1), (1, 1, 1), (1, 0, 2), (0, 0, 2), (0, 3, 3), (0, 0, 3)]   # (sink, eye glow, cape beat)
+
+
+def idle():
+    fr = []
+    for i, (d, g, b) in enumerate(IDLE_B):
+        fr.append(king(dy=d, g=g, beat=b, sway=(0, 0, 0, 1, 1, 0, 0, -1)[i] // 1, sarm=[(-8, 27 + d), (-12, 29 + d), (-14, 30)],
+                       farm=[(8, 27 + d), (10, 31 + d), (8, 34 + d)]))
+    return fr, [520, 260, 300, 420, 320, 260, 140, 300]
+
+
+def walk():
+    fr = []; P = [(dict(legs={-1: {'lift': 3, 'kx': -1, 'fx': 1}}), 0, 2), (dict(), 1, 0), (dict(legs={1: {'lift': 3, 'kx': 1, 'fx': -1}}), 0, -2), (dict(), 1, 0)]
+    for i, (L, d, s) in enumerate(P):
+        fr.append(king(dy=d, sway=s, beat=i, g=i % 2, **L, sarm=[(-8, 27 + d), (-11, 30 + d), (-13, 31 + d)], blade=((-14, 31 + d), 258, 15),
+                       farm=[(8, 27 + d), (10 - s, 31 + d), (8 - s, 34 + d)]))
+    return fr, [210, 190, 210, 190]
+
+
+def attack(headless=False):
+    """rest, pull up, over the shoulder, the held telegraph, smear, impact (held), rebound, recover."""
+    H = (lambda sk, **k: dict(head='off', skull=sk, farm=[(9, 26 + k.get('dy', 0)), (13, 20 + k.get('dy', 0)), (11, 14 + k.get('dy', 0))], fx=(held_hand(sk),) + k.get('fx', ()))) if headless else None
+    poses = [
+        dict(),
+        dict(sarm=[(-8, 27), (-12, 26), (-13, 22)], blade=((-14, 22), 135, 16), g=1),
+        dict(dy=-1, bx=1, hdy=-1, sarm=[(-7, 26), (-11, 20), (-8, 15)], blade=((-9, 15), 118, 16), g=1, farm=[(9, 26), (12, 28), (13, 27)], sway=-1),
+        dict(dy=-2, bx=1, hdy=-1, sarm=[(-7, 25), (-9, 17), (-5, 11)], blade=((-6, 11), 100, 16), g=2, farm=[(9, 25), (13, 26), (15, 24)], sway=-1,
+             fx=(spark([(-6, -5), (-7, -4), (-5, -4)]),)),
+        dict(dy=1, sarm=[(-7, 28), (0, 27), (7, 26)], blade=((8, 26), 15, 16), g=1, sway=1, farm=[(8, 28), (11, 31), (10, 35)],
+             fx=(lambda f, gl: smear(gl, C - 4, 28, 12, 22, 20, 115),)),
+        dict(dy=2, bx=1, hdy=1, sarm=[(-7, 29), (1, 32), (6, 35)], blade=((7, 35), 322, 13), g=2, sway=2, farm=[(9, 29), (13, 27), (16, 28)],
+             fx=(dust([(19, 45), (20, 44), (22, 45), (17, 44), (23, 44), (21, 43), (16, 45)]), spark([(18, 43), (22, 42)], '#d4d8e2'))),
+        dict(dy=1, bx=1, sarm=[(-7, 28), (1, 31), (6, 33)], blade=((7, 33), 330, 14), g=1, sway=1, farm=[(9, 28), (12, 29), (14, 30)],
+             fx=(dust([(21, 44), (23, 43), (18, 44)]),)),
+        dict(sarm=[(-8, 27), (-11, 30), (-11, 32)], blade=((-12, 32), 282, 14), sway=0),
+    ]
+    out = []
+    for p in poses:
+        if headless:
+            sk = (5 + p.get('bx', 0), 1 + p.get('dy', 0)); p = dict(p); fx = p.pop('fx', ()); p.pop('farm', None); p.pop('hdy', None)
+            p.update(H(sk, dy=p.get('dy', 0), fx=fx)); p['g'] = max(p.get('g', 0), 1)
+        out.append(king(**p))
+    return out, [420, 130, 150, 560, 60, 320, 90, 170]
+
+
+def throw():
+    poses = [
+        dict(),
+        dict(farm=[(8, 27), (10, 31), (5, 30)], ribglow=.25, g=1),
+        dict(farm=[(8, 27), (11, 30), (11, 28)], rib_out=True, g=2, fx=(rib_in_hand(11, 29), spark([(6, 30), (8, 29), (7, 32)]))),
+        dict(dy=-1, rib_out=True, g=2, farm=[(8, 26), (11, 19), (9, 13)], sway=-1, fx=(rib_in_hand(9, 13, True),)),
+        dict(dy=-1, rib_out=True, g=3, farm=[(8, 26), (11, 19), (9, 13)], sway=-1, fx=(rib_in_hand(9, 13, True),)),
+        dict(dy=1, rib_out=True, g=1, farm=[(8, 28), (11, 31), (8, 36)], sway=1, fx=(lambda f, gl: smear(gl, C + 9, 26, 8, 13, -70, 80),)),
+        dict(rib_out=True, ribglow=.3, g=0),
+    ]
+    return [king(**p) for p in poses], [400, 260, 180, 380, 380, 70, 420]
+
+
+def headoff():
+    sk0 = None; out = []
+    poses = [
+        dict(),
+        dict(farm=[(8, 27), (12, 24), (7, 19)], farm_late=True, g=1),
+        dict(bx=-1, farm=[(7, 27), (11, 24), (6, 19)], farm_late=True, ribglow=.35, g=2, sarm=[(-9, 27), (-12, 29), (-14, 30)]),
+        dict(bx=1, farm=[(9, 27), (13, 24), (8, 19)], farm_late=True, ribglow=.55, g=1, sarm=[(-7, 27), (-12, 29), (-14, 30)]),
+        dict(head='off', skull=(-5, 11), farm=[(8, 26), (12, 22), (8, 16)], farm_late=True, neck=1., g=2, fx=(bats([(1, 18)]),)),
+        dict(head='off', skull=(3, -4), farm=[(8, 26), (11, 18), (9, 9)], farm_late=True, neck=1., g=3, dy=-1,
+             fx=(bats([(-3, 15), (3, 12), (0, 9)]),)),
+        dict(head='off', skull=(5, 1), farm=[(9, 26), (13, 20), (11, 14)], neck=.9, g=1, fx=(held_hand((5, 1)), bats([(-6, 10), (7, -2)]))),
+    ]
+    for p in poses: out.append(king(**p))
+    return out, [300, 220, 110, 110, 140, 260, 340]
+
+
+def headless_idle():
+    out = []
+    for i, (d, g, n) in enumerate(((0, 1, .8), (0, 2, 1.), (1, 1, .7), (1, 3, .9))):
+        sk = (5, 1 + d)
+        out.append(king(head='off', skull=sk, dy=d, g=g, neck=n, beat=i, farm=[(9, 26 + d), (13, 20 + d), (11, 14 + d)],
+                        sarm=[(-8, 27 + d), (-12, 29 + d), (-14, 30)], fx=(held_hand(sk),)))
+    return out, [320, 260, 320, 260]
+
+
+def death():
+    out = []
+    sk = (5, 1)
+    out.append(king(head='off', skull=sk, g=1, farm=[(9, 26), (13, 20), (11, 14)], fx=(held_hand(sk),)))
+    out.append(king(head='off', skull=(6, 4), dy=-1, bx=-1, g=0, neck=.5, farm=[(8, 26), (12, 22), (11, 18)], sway=-1,
+                    sarm=[(-9, 26), (-12, 29), (-14, 30)], fx=(held_hand((6, 4)),)))
+    # knees go, the skull slips out of his hand, the sword tips over
+    out.append(king(head='off', skull=(12, 20), dy=4, bx=0, g=0, neck=.3, farm=[(8, 30), (11, 34), (10, 37)], sway=1,
+                    sarm=[(-8, 31), (-12, 32), (-14, 33)], blade=((-15, 33), 250, 15)))
+    out.append(slump(0)); out.append(slump(1)); out.append(slump(2)); out.append(slump(3))
+    return out, [300, 260, 200, 150, 160, 220, 1400]
+
+
+def slump(k):
+    """The collapse: 0 falling in, 1 a heap with the crown knocked up off the skull, 2 the crown in the air, 3 crown on top."""
+    f = Fig(W2, H2, TOP2); gl = {}
+    # the sword: falling flat, then lying on the floor in front of the heap
+    if k == 0: blade(f, (C - 14, 38), 205, 15, notch={(5, 1), (6, 1)}, guard=9, wide=3)
+    else: blade(f, (C - 5, GY), 180, 16, notch={(5, 1), (6, 1)}, guard=7, wide=3)
+    # the cape pools on the floor
+    top = 34 if k == 0 else 37
+    pool = hem(poly([(C - 9, top), (C + 9, top), (C + 15, 41), (C + 18, GY + 1), (C - 17, GY + 1), (C - 13, 41)]), GY, 5)
+    f.draw(folds(pool, CRIM, 4, 1), 'pool')
+    f.draw(shade(poly([(C - 5, top + 3), (C + 5, top + 3), (C + 8, GY + 1), (C - 7, GY + 1)]) & pool, LINE, mode='v'), 'lin')
+    # bones heaped on it: legs folded, pelvis, the ribcage tipped over, the ermine collar slumped on top
+    for a, b in (((-9, 43), (-3, 41)), ((-2, 44), (5, 42)), ((6, 43), (12, 44)), ((-12, 45), (-7, 44)), ((9, 41), (13, 39))):
+        bonebit(f, (C + a[0], a[1]), (C + b[0], b[1]))
+    cy = 37 if k == 0 else 39
+    cage = ell(C + 1, cy, 5.5, 3); rp = shade(cage, BONE)
+    for (x, y) in cage:
+        if (x + y) % 2 == 0 and abs(x - C - 1) < 5: rp[(x, y)] = K
+    f.draw(rp, 'ribs', edge=True)
+    col = ell(C, cy - 3, 9, 2.2) | ell(C - 7, cy - 2, 3.5, 2) | ell(C + 7, cy - 2, 3.5, 2)
+    cp = shade(col, FUR)
+    for sx in (-7, -2, 4, 8):
+        q = (C + sx, cy - 3)
+        if q in col: cp[q] = K; cp[(q[0], q[1] + 1)] = '#2a2228'
+    f.draw(cp, 'collar', edge=True)
+    # the skull: falling, landed by the heap; the crown knocked up off it, then down on top of the heap
+    if k == 0: stamp_skull(f, C + 9, 24, None, gl, crown=True)
+    else:
+        f.stamp(SKULL, C + 6, cy - 10 + 3, HP, 'skull', edge=True)
+        ex = [(C + 6 + a, cy - 10 + 3 + b - 6) for a, b in EYES_A]
+        if k < 3: gl.update(glow_eyes(f, ex, 3 if k == 1 else 0, halo=k == 1))
+        else: gl.update({q: '#3d2a63' for q in ex})
+        cx, cyy = {1: (C + 9, cy - 17), 2: (C + 1, cy - 19), 3: (C - 7, cy - 9)}[k]
+        rows = CROWN if k != 2 else [r for r in CROWN]
+        if k == 3: rows = tilt(CROWN)
+        f.stamp(rows, cx, cyy, HP, 'crown', edge=True)
+        if k == 1: gl.update({(C + 12, cy - 14): '#f4ecff', (C + 4, cy - 12): '#e4cc74'})
+    f.outline()
+    return f.img(gl)
+
+
+def tilt(rows):
+    """The crown lying tipped on the heap: each column dropped a little toward the right."""
+    w = len(rows[0]); out = [['.'] * w for _ in range(len(rows) + 2)]
+    for y, r in enumerate(rows):
+        for x, c in enumerate(r):
+            if c != '.': out[y + x * 2 // w][x] = c
+    return [''.join(r) for r in out]
+
+
+MOVES = {'idle': idle, 'walk': walk, 'attack': attack, 'throw': throw, 'headoff': headoff, 'headless_idle': headless_idle,
+         'headless_attack': lambda: attack(True), 'death': death}
+
+
+# ============================================================ output
+def framed(frames, k=6):
+    bb = [f.getbbox() for f in frames]; x0 = min(b[0] for b in bb) - 2; y0 = min(b[1] for b in bb) - 2; x1 = max(b[2] for b in bb) + 2
+    y1 = GY + TOP2 + 3; out = []
+    for f in frames:
+        b = Image.new('RGBA', f.size, BG + (255,)); shadow(b, C, GY + TOP2, 11); b.alpha_composite(f)
+        out.append(b.crop((x0, y0, x1, y1)).convert('RGB').resize(((x1 - x0) * k, (y1 - y0) * k), Image.NEAREST))
+    return out
+
+
+def save_gif(path, frames, ms):
+    strip = Image.new('RGB', (frames[0].width, frames[0].height * len(frames)))
+    for i, o in enumerate(frames): strip.paste(o, (0, i * o.height))
+    P = strip.quantize(255, dither=Image.Dither.NONE); q = [o.quantize(palette=P, dither=Image.Dither.NONE) for o in frames]
+    q[0].save(path, save_all=True, append_images=q[1:], duration=ms, loop=0, disposal=1)
+
+
+if __name__ == '__main__':
+    os.makedirs(OUT, exist_ok=True); rows = []
+    for name in (sys.argv[1:] or MOVES):
+        fr, ms = MOVES[name](); assert len(fr) == len(ms), name
+        big = framed(fr); save_gif('%s/%s.gif' % (OUT, name), big, ms); rows.append((name, big, ms)); print(name, len(fr), 'frames', sum(ms), 'ms')
+    if not sys.argv[1:]:
+        k = 6; Wd = sum(max(b.width for b in r[1]) for r in rows[:1]); cw = max(b.width for r in rows for b in r[1]); ch = max(b.height for r in rows for b in r[1])
+        n = max(len(r[1]) for r in rows); sheet = Image.new('RGB', (n * (cw + 12) + 12, len(rows) * (ch + 40) + 10), BG); d = ImageDraw.Draw(sheet)
+        for j, (name, big, ms) in enumerate(rows):
+            y = j * (ch + 40) + 24; d.text((12, y - 18), name, fill=(220, 220, 230))
+            for i, (b, t) in enumerate(zip(big, ms)):
+                x = 12 + i * (cw + 12); sheet.paste(b, (x, y)); d.text((x + 4, y + 4), '%d  %dms' % (i + 1, t), fill=(200, 200, 210))
+        sheet.save(OUT + '/moves.png')

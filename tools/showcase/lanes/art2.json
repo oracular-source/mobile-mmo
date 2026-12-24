@@ -3,47 +3,118 @@
  "title": "Art 2 lane",
  "clips": [
   {
-   "version": "v0.924",
+   "version": "v0.926",
    "date": "2026-12-23",
    "lane": "art2",
    "tag": "draft",
-   "file": "v0.924-king-turn.gif",
-   "title": "DRAFT: Skeleton King A, all the way round",
-   "note": "From behind, his sword now sits behind the cape (your note). Facing right it stays in front: it is in his near hand there."
+   "file": "v0.926-king-turn.gif",
+   "title": "DRAFT: King A all the way round, back details",
+   "note": "Two moth holes in the cape, a torn notch in the hem, four fur tails off the collar, the crown's back points lit."
   },
   {
-   "version": "v0.924",
+   "version": "v0.926",
    "date": "2026-12-23",
    "lane": "art2",
    "tag": "draft",
-   "file": "v0.924-king-dirs.png",
-   "title": "DRAFT: King A, 8 directions side by side",
-   "note": "S, SE, E, NE, N, NW, W, SW."
+   "file": "v0.926-king-idle.gif",
+   "title": "DRAFT: King A, Standing",
+   "note": "A slow breath, eyes flicker, the cape hem stirs."
   },
   {
-   "version": "v0.924",
+   "version": "v0.926",
    "date": "2026-12-23",
    "lane": "art2",
    "tag": "draft",
-   "file": "v0.924-king-dirs-room.png",
-   "title": "DRAFT: King A in the throne room, each way",
-   "note": "Real game light, not brightened. The small purple bar over some crowns is the game's own marker, not the drawing."
+   "file": "v0.926-king-walk.gif",
+   "title": "DRAFT: King A, Walk",
+   "note": "Heavy steps, a bob down on each, the cape swinging, the sword carried low."
   },
   {
-   "version": "v0.924",
+   "version": "v0.926",
+   "date": "2026-12-23",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.926-king-attack.gif",
+   "title": "DRAFT: King A, Sword attack",
+   "note": "He pulls the sword over his shoulder and leans back, holds it high with a glint (your warning), then a fast chop to the floor, held with dust, a small bounce, back to rest."
+  },
+  {
+   "version": "v0.926",
+   "date": "2026-12-23",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.926-king-attack_room.gif",
+   "title": "DRAFT: King A, Sword attack in the throne room",
+   "note": "Real game light, not brightened."
+  },
+  {
+   "version": "v0.926",
+   "date": "2026-12-23",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.926-king-throw.gif",
+   "title": "DRAFT: King A, Bone Throw",
+   "note": "He rips out a long rib (the gap glows purple), holds it up, hurls it."
+  },
+  {
+   "version": "v0.926",
+   "date": "2026-12-23",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.926-king-headoff.gif",
+   "title": "DRAFT: King A, Taking his head off",
+   "note": "Grips his skull, shudders with light leaking from his ribs, lifts it off with bats bursting out of his neck, holds it up."
+  },
+  {
+   "version": "v0.926",
+   "date": "2026-12-23",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.926-king-headless_idle.gif",
+   "title": "DRAFT: King A, Headless, standing",
+   "note": "The skull held up, its eyes on you, light flickering at the neck."
+  },
+  {
+   "version": "v0.926",
+   "date": "2026-12-23",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.926-king-headless_attack.gif",
+   "title": "DRAFT: King A, Headless sword attack",
+   "note": "The same chop one-handed, the skull held up the whole time."
+  },
+  {
+   "version": "v0.926",
+   "date": "2026-12-23",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.926-king-death.gif",
+   "title": "DRAFT: King A, Death",
+   "note": "Staggers, the skull slips from his hand, he collapses into bones on his cape, the crown pops off and lands on the heap."
+  },
+  {
+   "version": "v0.926",
    "date": "2026-12-23",
    "lane": "art2",
    "tag": "draft",
    "file": "",
-   "title": "DRAFT: King turntable, questions",
+   "title": "DRAFT: King moves, questions",
    "ask": [
-    "1. Does he read as the same king all the way round, sword behind the cape from behind? My pick: yes.",
-    "2. His back views are mostly cape: add a little detail (a torn hole in the cape, the crown's back points)? My pick: yes, small."
+    "1. Do the back details and the moves read (standing, walk, sword chop, Bone Throw, head off, headless, death)? My pick: yes.",
+    "2. Death: the heap is mostly fur collar; make his ribs and skull show more in the pile? My pick: yes.",
+    "3. Keep every frame? The King's old slots fit only 4 frames for the chop and none for Bone Throw; moving him to the newer boss setup (like the Prior) keeps them all. My pick: yes."
    ],
    "for": [
-    "v0.924-king-turn.gif",
-    "v0.924-king-dirs.png",
-    "v0.924-king-dirs-room.png"
+    "v0.926-king-turn.gif",
+    "v0.926-king-idle.gif",
+    "v0.926-king-walk.gif",
+    "v0.926-king-attack.gif",
+    "v0.926-king-attack_room.gif",
+    "v0.926-king-throw.gif",
+    "v0.926-king-headoff.gif",
+    "v0.926-king-headless_idle.gif",
+    "v0.926-king-headless_attack.gif",
+    "v0.926-king-death.gif"
    ]
   }
  ],
