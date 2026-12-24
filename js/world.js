@@ -766,7 +766,7 @@ function floodTick(A){const fx=(A.flx||[]).find(o=>!o.F);if(fx)floodPaint(fx)} /
 // Water still rising when the drain starts (he died fast): what has risen stays drawn, nothing more comes in.
 function floodFreeze(A){(A.flx||[]).forEach(o=>{if(o.kind==='rise')o.frozen=true})}
 // The water's done: its end picture becomes the floor (finished at once if it isn't yet), and the overlays go.
-function floodSwap(A,fx){A.world=floodPaint(fx,true);A.trees=fx.B.trees;A.wetV=fx.B.wetV;if(curArea()===A)world=A.world;
+function floodSwap(A,fx){A.world=floodPaint(fx,true);A.trees=fx.B.trees;A.wetV=fx.B.wetV;if(fx.B.lap3)A.lap3=fx.B.lap3;if(curArea()===A)world=A.world;
   A.flx=(A.flx||[]).filter(o=>o!==fx&&!o.frozen)}
 function setDoor(A,L,v){for(let y=L.y0;y<=L.y1;y++)for(let x=L.x0;x<=L.x1;x++)A.map[y][x]=v;pathReset()} // 5 = shut, 0 = open
 function checkLocks(A){if(!A.locks)return;A.locks.forEach(L=>{if(L.done)return;

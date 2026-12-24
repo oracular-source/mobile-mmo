@@ -966,10 +966,12 @@ const THRONESET=typeof CRYPTTHRONE!=='undefined',throneOn=A=>THRONESET&&!!A&&A.i
 function ctPic(R,X,Y,k){const P=CRYPTTHRONE.pal,t=CRYPTTHRONE.props[k];t.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+t.ox+x,Y+t.oy+y,1,1,P[r[x]])})}
 // D1PASS props (Art 1 DRAFT, Dec 23): Dungeon 1's old props as pictures (js/data/d1p_*.js, tools/d1props/), live (owner, Dec 24 01:16: "yes to everything ... I love the new altar"); ?d1props=0 = the old ones.
 const D1PROPS_ON=!(typeof location!=='undefined'&&/[?&]d1props=0/.test(location.search));
-function d1Prop(A,o){if(!D1PROPS_ON||!(IN_D1(A)||D1ALL.has(o.kind)))return null;const L=D1USE[o.kind+':'+(o.opt||(o.cornerR?'r':''))]||D1USE[o.kind];return L?D1SET[L[(o.x*7+o.y*3)%L.length]]||null:null}
+function o3Prop(A,o){if(!OLD3||!A)return null;const k=o.kind,q=k+(o.opt?':'+o.opt:''),a=A.id+'/',L=O3USE[a+q]||O3USE[a+k]||O3USE[q]||O3USE[k];return L?D1SET[L[(o.x*7+o.y*3)%L.length]]||null:null}
+function d1Prop(A,o){const o3=o3Prop(A,o);if(o3)return o3;if(!D1PROPS_ON||!(IN_D1(A)||D1ALL.has(o.kind)))return null;const L=D1USE[o.kind+':'+(o.opt||(o.cornerR?'r':''))]||D1USE[o.kind];return L?D1SET[L[(o.x*7+o.y*3)%L.length]]||null:null}
 // Has the finale's flood reached this carpet? Then it isn't drawn at all (owner, Dec 6; same tiles as the old carpet's check in drawCryptProp).
 function carpetSunk(A,o){if(A)for(let y=o.y;y<o.y+o.h;y++)for(let x=o.x;x<o.x+o.w;x++){const c=A.rows[y]&&A.rows[y][x];if(c&&AREA_TILES[c].tags.indexOf('flood')>=0)return true}return false}
-function d1PropPic(R,X,Y,t,shadow){(t.sh||[]).forEach(s=>shadow(X+s[0],Y+s[1],s[2],s[3]));const put=()=>t.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+t.ox+x,Y+t.oy+y,1,1,t.pal[r[x]])});
+function d1PropPic(R,X,Y,t,shadow){(t.sh||[]).forEach(s=>shadow(X+s[0],Y+s[1],s[2],s[3]));if(t.floor)loose(()=>t.floor.forEach(f=>{for(let i=0;i<f[2].length;i++)if(f[2][i]!=='.')R(X+f[0]+i,Y+f[1],1,1,t.pal[f[2][i]])})); // floor: bits lying about, [x, y, letters]; never solid
+  const put=()=>t.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+t.ox+x,Y+t.oy+y,1,1,t.pal[r[x]])});
   if(!t.hit){put();return}loose(put);if(HB_CUR)t.hit.forEach(h=>HB_CUR.push(X+h[0],Y+h[1],h[2],h[3]))} // hit: the solid shape is given, not read off the picture (cover in the Bellringer's fight)
 // Built into the place (js/data/d1p_walls.js): a grave slab let into the catacomb's own new wall (only a wall facing the room shows
 // one; the rock above it counts it as rock, so the wall's top runs straight), and the ember pit, one picture over its twelve tiles.
@@ -3633,7 +3635,8 @@ const d1On=A=>D1LOOK&&IN_D1(A); // both floors (owner, Dec 23 22:26: "all of Dun
 const D1ST={x:368,top:48,rim:88,end:114};
 const D1BANK=[[10,364,376],[16,366,376],[22,368,376],[27,362,376],[31,355,376],[40,355,379],[48,356,381],[54,356,383],[60,357,388],[66,358,393],[72,359,398],[78,356,402],[84,351,406],[90,347,409],[100,342,413],[116,338,416]];
 function d1Stream(y){let i=0;while(i<D1BANK.length-2&&D1BANK[i+1][0]<=y)i++;const a=D1BANK[i],b=D1BANK[i+1],t=Math.max(0,Math.min(1,(y-a[0])/(b[0]-a[0]))),l=a[1]+(b[1]-a[1])*t,r=a[2]+(b[2]-a[2])*t;return [(l+r)/2,(r-l)/2]}
-const d1InStream=(x,y)=>{if(y<D1ST.top-8||y>D1ST.end)return false;const [c,h]=d1Stream(Math.max(D1ST.top,y));return Math.abs(x+0.5-c)<h};
+const D1STREAM=false; // off (owner, Dec 24 03:15: "do a puddle in the middle ... the water going down, it's just not working"); the flowing water (d1Flow) is kept for the river
+const d1InStream=(x,y)=>{if(!D1STREAM||y<D1ST.top-8||y>D1ST.end)return false;const [c,h]=d1Stream(Math.max(D1ST.top,y));return Math.abs(x+0.5-c)<h};
 function d1Px(A,types,at,d32,W,H){
   if(!d1On(A))return;const fi=types.indexOf('floor'),zi=types.indexOf('flood'),di=types.indexOf('drained'),vi=types.indexOf('steps'),gi=types.indexOf('flagstone'),prior=A.id==='dungeon1';
   const pack=h=>(255<<24)|(parseInt(h.slice(5,7),16)<<16)|(parseInt(h.slice(3,5),16)<<8)|parseInt(h.slice(1,3),16);
@@ -3644,15 +3647,18 @@ function d1Px(A,types,at,d32,W,H){
   const JOINT=pack('#1b1d26'),CRK=pack('#191b23'),FACE=['#2b2f39','#242832','#2f343e'].map(pack);
   const SEA=['#2c4850','#21383f','#192c35','#13222b'].map(pack),RIP=pack('#42646b'),EDGE=pack('#557a7e'),SILT=pack('#45443f'),SILT2=pack('#37383a'),WARM=pack('#6b645f');
   const r0=A.rows0||A.rows,cell=(R,x,y)=>(R[y]||'')[x]||'X';
-  const poolT=(x,y)=>{const c=cell(r0,x,y);return c==='z'||c==='P'&&(cell(r0,x-1,y)==='z'||cell(r0,x+1,y)==='z')?1:0};
+  // PUDDLE1: once the flood has drained, one puddle is left in the middle of the old pool, its edge breathing like the pool's did
+  const PUD={x:368,y:150,rx:62,ry:26};const poolT=(x,y)=>{const c=cell(r0,x,y);return c==='z'||c==='P'&&(cell(r0,x-1,y)==='z'||cell(r0,x+1,y)==='z')?1:0};
   const drained=A.rows.some(r=>r.indexOf('Z')>=0),risen=A.rows.some((r,y)=>{for(let x=0;x<A.w;x++)if(r[x]==='z'&&r0[y][x]!=='z')return true;return false});
   const open=(tx,ty)=>{const t=AREA_TILES[cell(A.rows,tx,ty)];return !!t&&(t.walk||t.name==='bones'||t.name==='coffin'||t.name==='pillar'||t.name==='ember_pit'&&d1Built(A))};
-  const N=W*H,wall=new Uint8Array(N),pool=new Uint8Array(N),dry=new Uint8Array(N);
+  const N=W*H,wall=new Uint8Array(N),pool=new Uint8Array(N),dry=new Uint8Array(N),pud=prior&&drained?new Uint8Array(N):null;
   const big=noiseGrid(W+64,H+64,44,941),mid=noiseGrid(W+64,H+64,13,942),sml=noiseGrid(W+64,H+64,5,943);
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(!open(x>>4,y>>4))wall[i]=1;
     const u=x/T-0.47,v=y/T-0.47,a=Math.floor(u),b=Math.floor(v),fx=u-a,fy=v-b;
     const f=(poolT(a,b)*(1-fx)+poolT(a+1,b)*fx)*(1-fy)+(poolT(a,b+1)*(1-fx)+poolT(a+1,b+1)*fx)*fy;
-    if(f>0.02&&f+(mid(x,y)-0.5)*0.3+(sml(x,y)-0.5)*0.2>0.5&&!wall[i]||prior&&y<D1ST.rim&&d1InStream(x,y))pool[i]=1;else dry[i]=1}
+    if(f>0.02&&f+(mid(x,y)-0.5)*0.3+(sml(x,y)-0.5)*0.2>0.5&&!wall[i]||prior&&y<D1ST.rim&&d1InStream(x,y))pool[i]=1;else dry[i]=1;
+    if(pud&&!wall[i]&&Math.hypot((x-PUD.x)/PUD.rx,(y-PUD.y)/PUD.ry)+(mid(x,y)-0.5)*0.7+(sml(x,y)-0.5)*0.18<0.9)pud[i]=1}
+  const dP=pud?g2Dist(pud.map(v=>1-v),W,H,20):null;
   const dS=g2Dist(dry,W,H,34),dO=g2Dist(pool,W,H,14),dE=g2Dist(wall,W,H,20);
   // Even courses, 14 px; slabs 22-33 px long, joints never lining up with the course above
   const RH=14,cuts=[];for(let r=0;r*RH<H+RH;r++){const c=[];let x=-Math.floor(ah(r,7,944)*24);while(x<W+40){c.push(x);x+=22+Math.floor(ah(r,x,945)*12)}cuts.push(c)}
@@ -3686,23 +3692,25 @@ function d1Px(A,types,at,d32,W,H){
     // the pool: how far down from the far rim (its stone face shows), then the water by depth
     let k=0;const fh=drained?5:3;while(k<fh&&y-k-1>=0&&pool[(y-k-1)*W+x])k++;
     if(k<fh&&!run){c=k===0?CRK:FACE[Math.floor(ah(x>>3,y>>2,953)*3)];if(risen)c=mix(shade(c,0.8),SEA[2],0.65);else if(!drained&&k===fh-1&&ah(x>>2,y,954)<0.7)c=shade(EDGE,0.75);d32[i]=c;continue}
+    if(pud&&pud[i]){const e=dP[i],q=slab(x+Math.round((sml(x>>1,y)-0.5)*2),y);c=mix(e<3?SEA[0]:e<9?SEA[1]:SEA[2],q[0],e<2?0.34:e<8?0.2:0.08);if(joint)c=shade(c,0.85);d32[i]=c;continue}
     const dep=dS[i]+(mid(x+13,y*1.3)-0.5)*11;
     if(drained){c=joint?SILT2:mix(shade(c,0.66),SEA[3],0.3);if(joint&&mid(x+30,y)>0.62)c=mix(SILT,SILT2,0.5);
       if(dS[i]<4+mid(x,y)*5)c=mix(c,SILT2,0.3);                                             // a soft band of silt the water left round the edge
-      const p=mid(x+40,y*1.6);if(dep>9&&p>0.68){c=p<0.7?mix(c,SEA[2],0.5):mix(SEA[1],c,0.2);if(p>0.72&&ah(Math.floor((x+y*3)/9),y,956)<0.12)c=RIP}
+      const p=mid(x+40,y*1.6);if(!pud&&dep>9&&p>0.68){c=p<0.7?mix(c,SEA[2],0.5):mix(SEA[1],c,0.2);if(p>0.72&&ah(Math.floor((x+y*3)/9),y,956)<0.12)c=RIP}
       d32[i]=c;continue}
     const L=dep<5?0:dep<12?1:dep<21?2:3;c=SEA[L];
     if(L<2){const q=slab(x+Math.round((sml(x>>1,y)-0.5)*3),y);c=q[1]?shade(c,0.78):mix(c,q[0],L?0.14:0.3)}
     d32[i]=c}
-  if(!risen&&!drained&&!A.lap)A.lap=d1Lap(A,W,H,pool,wall,{mid,big,sml},pack);}
+  if(!risen&&!drained&&!A.lap)A.lap=d1Lap(A,W,H,pool,wall,{mid,big,sml},pack);
+  if(pud&&!A.lap3)A.lap3=d1Lap(A,W,H,pud,wall,{mid,big,sml},pack,true);}
 /* The water moves (owner, Dec 23 22:01: the edge "going out and then in ... give a little bit of life to it"; wants the river to move too
    one day, so this is the recipe): a slow loop of pictures (they carry to Godot), 16 of them, 0.3 s each. The shoreline creeps up to
    2 px over the stone and slips back, each stretch in its own time (its phase drifts along the shore, so it never pumps as one ring),
    with a thin broken pale line on its moving edge. Ripples open, stretch and close where they are; they never slide.
    dry = the pool alone (shore + its ripples); wet = the whole room flooded (ripples everywhere, no shore). */
 const LAP={n:16,step:0.3,reach:1.3};
-function d1Lap(A,W,H,pool,wall,N,pack){
-  const L=(A.locks||[]).find(l=>l.room);let X0,Y0,w,h;
+function d1Lap(A,W,H,pool,wall,N,pack,small){ // small: just this water, not the whole locked room (PUDDLE1)
+  const L=small?null:(A.locks||[]).find(l=>l.room);let X0,Y0,w,h;
   if(L){X0=L.room.x0*T;Y0=L.room.y0*T;w=(L.room.x1-L.room.x0+1)*T;h=(L.room.y1-L.room.y0+1)*T}
   else{let a=W,b=H,c=-1,d=-1;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(pool[y*W+x]){if(x<a)a=x;if(x>c)c=x;if(y<b)b=y;if(y>d)d=y}if(c<0)return {dry:[]};X0=a-4;Y0=b-4;w=c-a+9;h=d-b+9} // a pool in a plain room (the cistern)
   const wat=new Uint8Array(W*H),land=new Uint8Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(pool[i]&&y>2&&pool[i-W]&&pool[i-2*W]&&pool[i-3*W])wat[i]=1;else land[i]=1} // not the stone face under the far rim
@@ -3719,7 +3727,7 @@ function d1Lap(A,W,H,pool,wall,N,pack){
       if(Math.abs(s-e)<0.62){if(ah(gx>>1,gy>>1,957)<0.72)pd[j]=ah(gx>>2,gy>>1,960)<0.4?LINE:LINE2;else if(s>0)pd[j]=FILM}
       else if(s<e&&s>0)pd[j]=FILM}                                                                       // the thin film over the stone
     gd.putImageData(id,0,0);gw.putImageData(iw,0,0);out.dry.push(cd);out.wet.push(cw)}
-  if(L)out.flow=d1Flow(N);return out}
+  if(L&&D1STREAM)out.flow=d1Flow(N);return out}
 /* The stream (his note, Dec 23 22:16: "more natural, more seamless, not as like hard cut on the lines"): see-through water laid over the
    stone, thinning out to nothing at an uneven edge instead of an outline. Its light is long soft streaks that follow the bend and
    slide downstream without a break, from the last puddle, over the floor, over every step (a lip only catches a little more light,
@@ -3747,7 +3755,8 @@ function d1FlowDraw(A){const P=A.lap;if(!P||!P.flow||!A.drained)return;if(!P.t0)
   if(FLOW.x>camX+VW||FLOW.y>camY+VH||FLOW.x+FLOW.w<camX||FLOW.y+FLOW.h<camY)return;
   lx.globalAlpha=Math.min(1,(time-P.t0)/1.5);lx.drawImage(P.flow[Math.floor(time/FLOW.step)%FLOW.n],FLOW.x,FLOW.y);lx.globalAlpha=1}
 // render.js, on the ground, under everyone: whichever loop fits the room right now.
-function d1LapDraw(A){d1FlowDraw(A);const P=A.lap;if(!P||!P.dry.length||A.drained||A.drain)return;const L=(A.locks||[])[0],full=!!L&&L.shut&&!L.rise,im=P[full?'wet':'dry'][Math.floor(time/LAP.step)%LAP.n];
+function d1LapDraw(A){d1FlowDraw(A);const Q=A.drained&&A.lap3;if(Q&&Q.dry.length){const im=Q.dry[Math.floor(time/LAP.step)%LAP.n];if(!Q.t0)Q.t0=time;lx.globalAlpha=Math.min(1,(time-Q.t0)/1.5);lx.drawImage(im,Q.x,Q.y);lx.globalAlpha=1;return}
+  const P=A.lap;if(!P||!P.dry.length||A.drained||A.drain)return;const L=(A.locks||[])[0],full=!!L&&L.shut&&!L.rise,im=P[full?'wet':'dry'][Math.floor(time/LAP.step)%LAP.n];
   if(P.x>camX+VW||P.y>camY+VH||P.x+im.width<camX||P.y+im.height<camY)return;lx.drawImage(im,P.x,P.y)}
 // The wall over it: two courses of dressed blocks, cold grey, a worn lip, and the tide line the flood has left along its foot.
 function d1Wall(R,bx,by){
@@ -3778,7 +3787,7 @@ function d1Steps(R,A,tx,ty,bx,by){
   let b=ty;while((A.rows[b+1]||'')[tx]==='V')b++;const hex=(r,g,bl,k)=>'rgb('+Math.round(r*k)+','+Math.round(g*k)+','+Math.round(bl*k)+')';
   let x0=tx,x1=tx;while((A.rows[ty]||'')[x0-1]==='V')x0--;while((A.rows[ty]||'')[x1+1]==='V')x1++;const lx0=x0*16,rx0=(x1+1)*16-1,mx=(lx0+rx0+1)/2;
   for(let y=by;y<by+16;y++){const d=(b+1)*16-1-y;let n=0;while(D1TREAD[n+1]&&D1TREAD[n+1][0]<=d)n++;const t=D1TREAD[n],k=d-t[0],top=k===t[1]-1,q=1-n*0.105,in_=2+Math.round(n*1.7);
-    const water=D1STAIR!=='A',wl=mx-12-ah(n,1,973)*3+n*1.1,wr=mx+13+ah(n,2,973)*3-n*0.9;
+    const water=D1STREAM&&D1STAIR!=='A',wl=mx-12-ah(n,1,973)*3+n*1.1,wr=mx+13+ah(n,2,973)*3-n*0.9;
     for(let x=bx;x<bx+16;x++){const e=Math.min(x-lx0,rx0-x);let c;
       if(e<in_)c=e===in_-1?hex(20,22,30,1):hex(52,57,68,Math.max(0.45,q-0.12)*(x-lx0<rx0-x?1:0.8)); // the side walls, closing in
       else{const w=Math.abs(x+0.5-mx),worn=w<11+ah(n,3,971)*5-n;

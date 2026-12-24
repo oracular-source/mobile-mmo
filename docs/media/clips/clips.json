@@ -1,5 +1,14 @@
 [
  {
+  "file": "v0.953-d1-puddle.gif",
+  "title": "IN GAME: the Prior's room after he falls: one puddle, no stream",
+  "version": "v0.953",
+  "date": "2026-12-24",
+  "tag": "live",
+  "lane": "animation",
+  "note": "The flowing water is saved for the river. True light, 3x."
+ },
+ {
   "file": "v0.950-altar-eye.gif",
   "title": "IN GAME: the altar, only the eye and the candles glow (before left, now right)",
   "version": "v0.951",
@@ -28865,7 +28874,9 @@
   "note": "A wide still mouth at the pool, drawing together to the stairs, on your two banks. True light, 4x.",
   "ask": [
    "Is this the shape and flow you meant? My pick: yes."
-  ]
+  ],
+  "answered": true,
+  "passed": true
  },
  {
   "file": "v0.946-tunnel-pick.gif",

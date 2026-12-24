@@ -3,6 +3,15 @@
  "title": "Art lane",
  "clips": [
   {
+   "file": "v0.953-d1-puddle.gif",
+   "title": "IN GAME: the Prior's room after he falls: one puddle, no stream",
+   "version": "v0.953",
+   "date": "2026-12-24",
+   "tag": "live",
+   "lane": "animation",
+   "note": "The flowing water is saved for the river. True light, 3x."
+  },
+  {
    "file": "v0.950-altar-eye.gif",
    "title": "IN GAME: the altar, only the eye and the candles glow (before left, now right)",
    "version": "v0.951",
@@ -37,18 +46,6 @@
    "tag": "live",
    "lane": "animation",
    "note": "The narrow one down the middle is two steps wide, and the bump on the way from the pool to his den is gone. True light."
-  },
-  {
-   "file": "v0.946-d1-stream-banks.gif",
-   "title": "FIXED: the stream in the shape you drew, flowing slow",
-   "version": "v0.946",
-   "date": "2026-12-24",
-   "tag": "live",
-   "lane": "animation",
-   "note": "A wide still mouth at the pool, drawing together to the stairs, on your two banks. True light, 4x.",
-   "ask": [
-    "Is this the shape and flow you meant? My pick: yes."
-   ]
   },
   {
    "file": "v0.922-hb4-logs.gif",
