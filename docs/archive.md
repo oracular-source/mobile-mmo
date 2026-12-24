@@ -31,6 +31,7 @@ Moved out of `docs/board.md` on Nov 24 to keep the board short (every chat reads
 | ~~**Settings cleanup**~~ (built v0.35, owner picked A: one Menu window with Spells and Settings tabs; Settings in four groups: Controls, Combat, Display, Game) | H | S | done |
 
 ## Older changelog
+- Art 2 Dec 20: the crypt's new floor and walls: worn broken stones, bare earth where it gave way, real blocks in the walls (CRYPT3)
 - Godot Dec 20: first slice step 3: gear you can wear and see, the Warrior's real moves, sound and music (godot-web link); Gnawbone keeps his distance and has a full-body ring, in the web game too (GODOT2, RING1)
 - Art 1 Dec 20: the way up to the Ruined Chapel opened: fewer pines, dead oaks, a cult camp below the wall, 11 packs on the way from easy to hard, Brother Tallow at the Ring of Ash (CHAPEL1)
 - Art 1 Dec 20: delete a character from the start screen to start that class over (two taps; bank and settings stay) (DEL1)
