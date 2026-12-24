@@ -28418,7 +28418,8 @@
    "v0.926-king-headless_attack.gif",
    "v0.926-king-death.gif"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.928",
@@ -28496,7 +28497,8 @@
    "v0.928-king-bats_today.gif",
    "v0.928-king-bats_room.gif"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.929",

@@ -166,54 +166,6 @@
    "file": "v0.928-king-bats_room.gif",
    "title": "DRAFT: New bats in the throne room",
    "note": "Real game light, not brightened."
-  },
-  {
-   "version": "v0.928",
-   "date": "2026-12-23",
-   "lane": "art2",
-   "tag": "draft",
-   "file": "",
-   "title": "DRAFT: King death and bats, questions",
-   "ask": [
-    "1. Death: does the skull crumbling and then the crown hitting the floor read? My pick: yes.",
-    "2. Bats: menacing enough now, at a player's width? My pick: yes.",
-    "3. Still open from last round: keep every frame by moving the King to the Prior's newer boss setup (the old one fits 4 frames of the chop, none for Bone Throw)? My pick: yes."
-   ],
-   "for": [
-    "v0.928-king-death.gif",
-    "v0.928-king-headoff.gif",
-    "v0.928-king-bats_fly.gif",
-    "v0.928-king-bats_swoop.gif",
-    "v0.928-king-bats_today.gif",
-    "v0.928-king-bats_room.gif"
-   ],
-   "answered": true
-  },
-  {
-   "version": "v0.926",
-   "date": "2026-12-23",
-   "lane": "art2",
-   "tag": "draft",
-   "file": "",
-   "title": "DRAFT: King moves, questions",
-   "ask": [
-    "1. Do the back details and the moves read (standing, walk, sword chop, Bone Throw, head off, headless, death)? My pick: yes.",
-    "2. Death: the heap is mostly fur collar; make his ribs and skull show more in the pile? My pick: yes.",
-    "3. Keep every frame? The King's old slots fit only 4 frames for the chop and none for Bone Throw; moving him to the newer boss setup (like the Prior) keeps them all. My pick: yes."
-   ],
-   "for": [
-    "v0.926-king-turn.gif",
-    "v0.926-king-idle.gif",
-    "v0.926-king-walk.gif",
-    "v0.926-king-attack.gif",
-    "v0.926-king-attack_room.gif",
-    "v0.926-king-throw.gif",
-    "v0.926-king-headoff.gif",
-    "v0.926-king-headless_idle.gif",
-    "v0.926-king-headless_attack.gif",
-    "v0.926-king-death.gif"
-   ],
-   "answered": true
   }
  ],
  "sub": "Only new work you haven't passed yet. Each question sits right under its clip. Once you pass something, it leaves this page."
