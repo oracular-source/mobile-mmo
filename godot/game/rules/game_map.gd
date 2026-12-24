@@ -180,6 +180,22 @@ func open_tiles(r: Rect2i) -> void:
 	_changed(r)
 
 
+## Something solid comes to stand here (px): the Bellringer's fallen bell. Hands back what was there, for take_away.
+func stand_here(r: Rect2i) -> PackedByteArray:
+	var was := PackedByteArray()
+	for y in range(r.position.y, r.end.y):
+		was.append_array(solid.slice(y * w_px + r.position.x, y * w_px + r.end.x))
+	set_solid_rect(r.position.x, r.position.y, r.size.x, r.size.y, 1)
+	return was
+
+
+func take_away(r: Rect2i, was: PackedByteArray) -> void:
+	for y in r.size.y:
+		for x in r.size.x:
+			solid[(r.position.y + y) * w_px + r.position.x + x] = was[y * r.size.x + x]
+	_changed(Rect2i(r.position / T, r.size / T + Vector2i(2, 2)))
+
+
 func is_shut(tx: int, ty: int) -> bool:
 	return _under.has(Vector2i(tx, ty))
 

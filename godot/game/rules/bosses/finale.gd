@@ -11,8 +11,9 @@ extends RefCounted
 ## What the screen reads: state ("on" / "armed" = waiting for you to walk back in / "done"), at (where he stood: the chest
 ##   and stairs), body (where he fell: the souls leave from there), bell and prior (mob ids; while MobModel.climb > 0 they
 ##   are still taking shape: RISING seconds, hide them), turn ("toll"/"grasp") and turn_cd (seconds until it may begin),
+##   bell_foot (px: the Bellringer's fallen bell, solid from bell_lands on),
 ##   water (true while the sanctum is flooded or flooding), flood (rules/dungeon/flood.gd: which tiles, how far along).
-## Events: finale_starts {x, y, body_x, body_y, bell, prior}, finale_drains, finale_aborted, finale_won, the flood's own, then the kill's
+## Events: finale_starts {x, y, body_x, body_y, bell, prior}, finale_drains, finale_aborted, finale_won, bell_lands {foot}, the flood's own, then the kill's
 ##   own mob_killed, then dungeon_cleared {x, y}.
 ## Looks left to the screen (js/malrec_finale.js): the two souls, the watching eye, its glances and its flight.
 
@@ -27,6 +28,8 @@ const WADE := 0.5
 const SIDE := Vector2(44, 14)        # where they come back: either side of where he stood
 const RISING := {&"bellringer": 3.0, &"prior": 3.12}        # malrec_finale_fx.js soul.solid + lag
 const GROUP := "finale"
+const BELL_FALLS := 0.71             # boss8.js death: his bell is down this long after he is
+const BELL_FOOT := Rect2i(-16, -7, 34, 8)                   # anim.js bellSolid: the foot of its last picture, round where he fell
 
 var state: StringName = &"on"
 var at := Vector2.ZERO
@@ -38,6 +41,9 @@ var turn: StringName = &"toll"
 var turn_cd: float = FIRST
 var water: bool = false
 var flood: Flood                     # the sanctum's own
+var bell_foot := Rect2i()            # px: his fallen bell, solid now; no size = not down
+var _bell_was := PackedByteArray()
+var _bell_t: float = 0.0
 var _iris: MobModel                  # paid out at the end
 var _killer: int = -1
 var _area: GameMap
@@ -66,6 +72,7 @@ static func start_after(s: GameState, m: MobModel, p: PlayerModel) -> bool:
 
 
 func _begin(s: GameState) -> void:
+	_bell_away()
 	state = &"on"
 	turn = &"toll"
 	turn_cd = FIRST
@@ -112,6 +119,9 @@ var _other_gone := false             # one of the two is down, so the last one n
 func tick(s: GameState, dt: float) -> void:
 	if s.map == _area:
 		flood.tick(s, dt)
+		_bell_tick(s, dt)
+	else:
+		_bell_away()
 	if state == &"done":
 		return
 	if state == &"armed":
@@ -136,6 +146,33 @@ func tick(s: GameState, dt: float) -> void:
 		s.events.emit(&"finale_drains", {"x": at.x, "y": at.y})
 	if pr == null and be == null:
 		_won(s)
+
+
+## The Bellringer's bell stays where it fell, and you walk round it, until you leave or he stands again.
+func _bell_tick(s: GameState, dt: float) -> void:
+	if _bell_t <= 0.0:
+		var b := s.mob(bell)
+		if state != &"armed" and b and b.dead and not bell_foot.has_area():
+			_bell_t = BELL_FALLS
+			bell_foot = Rect2i(Vector2i(floori(b.x), floori(b.y)) + BELL_FOOT.position, BELL_FOOT.size)\
+				.intersection(Rect2i(0, 0, _area.w_px, _area.h_px))
+		return
+	_bell_t -= dt
+	if _bell_t > 0.0:
+		return
+	_bell_was = _area.stand_here(bell_foot)
+	s.events.emit(&"bell_lands", {"foot": bell_foot})
+	for e: Actor in s.players.values() + s.mobs:         # nobody is left standing inside it
+		if bell_foot.has_point(Vector2i(floori(e.x), floori(e.y))):
+			e.y = bell_foot.end.y + 1.0 if not _area.blocked(e.x, bell_foot.end.y + 1.0) else bell_foot.position.y - 2.0
+
+
+func _bell_away() -> void:
+	if not _bell_was.is_empty():
+		_area.take_away(bell_foot, _bell_was)
+	_bell_was = PackedByteArray()
+	bell_foot = Rect2i()
+	_bell_t = 0.0
 
 
 ## finishFinale: now Brother Iris's death counts. The water, if it is still in, stays.

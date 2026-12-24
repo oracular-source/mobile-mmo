@@ -355,6 +355,7 @@ func _ring_think(s: GameState, m: MobModel, dt: float) -> bool:
 
 ## world.js:594 healThink: the most hurt of his deacons, never himself.
 func _heal_think(s: GameState, m: MobModel, dt: float) -> bool:
+	dt = _cast_dt(m, dt)
 	if not cast.is_empty():
 		if cast.kind != &"heal":
 			return false
@@ -385,6 +386,7 @@ func _heal_think(s: GameState, m: MobModel, dt: float) -> bool:
 
 ## world.js:528 mobCast: the Ash Bolt, only at someone out of his reach. A plain cast that ends in a thrown fireball.
 func _bolt_think(s: GameState, m: MobModel, v: PlayerModel, dt: float) -> bool:
+	dt = _cast_dt(m, dt)
 	if not cast.is_empty():
 		cast.t += dt
 		if cast.t < cast.dur:
@@ -410,6 +412,11 @@ func _bolt_think(s: GameState, m: MobModel, v: PlayerModel, dt: float) -> bool:
 		return false
 	_begin_cast(s, m, {"name": BOLT.name, "t": 0.0, "dur": BOLT.dur, "boss": true, "kind": &"bolt", "foe": v.id})
 	return true
+
+
+## An attack slow that slows casting too (not Hamstring's): longer casts, longer gaps.
+static func _cast_dt(m: MobModel, dt: float) -> float:
+	return dt / (m.aslow_x if m.aslow_x > 0.0 else 1.6) if m.aslow > 0.0 and m.slow_cast else dt
 
 
 func _begin_cast(s: GameState, m: MobModel, c: Dictionary) -> void:

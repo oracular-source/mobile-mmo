@@ -395,6 +395,19 @@ func finale() -> void:
 	Combat.hit_mob(s, s.mob(s.finale.bell), 99999.0, &"direct", "test", p)
 	run(2)
 	ok(s.map.slow_at(272, 170), "the Bellringer first: the water stays")
+	var foot := s.finale.bell_foot
+	ok(heard(&"bell_lands").size() == 1 and s.map.blocked(foot.get_center().x, foot.get_center().y) and not s.map.blocked(p.x, p.y), "his bell lies solid where it fell, nobody inside it")
+	var free := s.map.solid.count(1)
+	Combat.player_die(s, p, s.mob(s.finale.prior))
+	run(0.1)
+	p.dead = false
+	p.hp = 1e6
+	stand(Vector2(272, 150))
+	run(0.1)
+	ok(s.finale.state == &"on" and s.map.solid.count(1) == free - foot.get_area(), "another try takes it away")
+	run(4)
+	Combat.hit_mob(s, s.mob(s.finale.bell), 99999.0, &"direct", "test", p)
+	run(2)
 	Combat.hit_mob(s, s.mob(s.finale.prior), 99999.0, &"direct", "test", p)
 	run(1)
 	ok(s.finale.state == &"done" and s.map.slow_at(272, 170) and s.paths.slow_x == t.wade, "won: it stays for good, only the ordinary wading")
