@@ -19,6 +19,43 @@ const AREA_TINT={moonlit:{amb:0.44,col:'3,12,14',text:'#9fd8c0'},crypt:{amb:0.22
   // The boar cave (BOAR1, owner Dec 20: "dark ... light seeps in from the entrance only, so the back is darker"): the rat
   // tunnel's earth darkness much deeper; its only light is the daylight object at the way in (cave_daylight).
   burrow:{amb:0.13,col:'6,8,8',text:'#c8b89a',spill:0.35,reach:2.6}};
+// LIGHT2 (owner: "lights coming down from areas should make sense ... light coming from direction of entrance"), a draft behind
+// ?light2=1: daylight indoors comes in by the way in and runs out along the floor, instead of beams from mid-air. One line a
+// spill: x,y = the middle of the opening (tiles), to = the way it runs, hw = half the opening (px), sp = how fast it widens,
+// len = how far it reaches (px), k = how strong, c = how much cold daylight colour, soft = how blurred its sides are (px).
+const LIGHT2=typeof location!=='undefined'&&/[?&]light2=1\b/.test(location.search);
+const LIGHT2_SPILLS={
+  rat_tunnel:[{x:8,y:3,to:[0.12,1],hw:15,sp:0.32,len:150,k:1,c:62,soft:5,dust:12},   // down the sinkhole
+    {x:7.5,y:13,to:[0.1,1],hw:20,sp:0.2,len:150,k:0.3,c:14,soft:14,back:40},          // what's left of it down the burrow
+    {x:9.5,y:18.5,to:[0.8,0.62],hw:20,sp:0.3,len:210,k:0.16,c:10,soft:16,back:40},    // out across the pool cavern
+    {x:25.5,y:28.3,to:[1,0.06],hw:15,sp:0.2,len:200,k:0.4,c:60,soft:8,back:30,dust:10}],     // into Gnawbone's den by the way you walk in
+  crypt:[{x:22,y:43,to:[0,-1],hw:15,sp:0.24,len:125,k:0.95,c:46,soft:5,dust:10},      // the stairs up to the graveyard
+    {x:41,y:4,to:[0,-1],hw:15,sp:0.5,len:62,k:0.95,c:46,soft:5,dust:6},               // the back stairs up to Wolfwood
+    {x:41,y:3.2,to:[-1,0.12],hw:14,sp:0.12,len:140,k:0.6,c:24,soft:12}],              // and round the corner along the tunnel
+  dungeon1:[{x:23,y:43,to:[0,-1],hw:15,sp:0.24,len:120,k:0.62,c:34,soft:5,dust:10}]};  // the stairs up to the chapel
+// How bright a spill is at a spot, 0 to 1: full on the steps, fading along the floor, soft at its sides.
+function spillAt(F,dx,dy){const t=dx*F.ux+dy*F.uy,s=Math.abs(dy*F.ux-dx*F.uy),q=Math.max(0,t);if(q>=F.len||F.back&&t<-F.back)return 0;
+  const b=t<0&&F.back?1+t/F.back:1; // back: the light has no visible opening there, so it also fades the way it came
+ 
+  const so=F.soft+q*0.1,e=Math.max(0,Math.min(1,(F.hw+F.sp*q+so-s)/(2*so)));return F.k*b*e*e*(3-2*e)*Math.pow(1-q/F.len,1.25)}
+function light2Init(A){if(A.id==='rat_tunnel')A.fogs.forEach(z=>{z.k=0.4}); // pale mist on dark earth read as pools of light with no source
+  (LIGHT2_SPILLS[A.id]||[]).forEach(f=>{const l=Math.hypot(f.to[0],f.to[1]),F=Object.assign({},f,{ux:f.to[0]/l,uy:f.to[1]/l,x:f.x*T,y:f.y*T});
+  A.lights.push({x:F.x,y:F.y,r:F.len,w:0,c:F.c,fan:F});if(F.dust)(A.spills=A.spills||[]).push(F)})}
+// The beam through a cracked vault, painted once: a wide ray and a thin one beside it, both on the room's one slant, each in
+// four flat steps that fade out upward (no roof is drawn, so nothing may look cut off), and the bright patch on the stones.
+const L2B={H:112,sl:0.42,ax:70,w:104,h:124}; // height, slant (px across a px up), where it lands in the picture
+let l2Beam=[];
+function light2Beam(v){if(l2Beam[v])return l2Beam[v];const c=document.createElement('canvas');c.width=L2B.w;c.height=L2B.h;const g=c.getContext('2d'),B=L2B,by=B.H;
+  const step=(x,y,w,a)=>{if(w<1)return;g.fillStyle='rgba(196,214,232,'+a+')';g.fillRect(Math.round(x),y,w,1)};
+  // [offset at the floor, offset at the top, width at the floor, at the top, strength, where the steps change]
+  const rays=v?[[-7,-1,11,2,1,[0.2,0.45,0.72]],[7,2,4,1,0.7,[0.38,0.6,0.84]]]:[[-3,1,12,2,1,[0.24,0.5,0.76]],[-10,-2,4,1,0.7,[0.34,0.58,0.8]]];
+  for(let y=0;y<by;y++){const t=y/by,cx=B.ax-(by-y)*B.sl;
+    rays.forEach(([o1,o0,w1,w0,k,cut])=>{const w=Math.round(w0+(w1-w0)*t),x=Math.round(cx+o0+(o1-o0)*t),n=t<cut[0]?0:t<cut[1]?1:t<cut[2]?2:3,a=[0.035,0.075,0.12,0.17][n]*k;
+      step(x,y,w,t<0.1?0.016:a);if(w>4)step(x+2,y,w-4,a*0.55)})}
+  // where it lands: a ragged patch, three steps, longer the way the light leans
+  for(let y=-6;y<=7;y++)for(let x=-19;x<=19;x++){const n=(ah(x>>1,y>>1,701+v)-0.5)*0.34+(ah(x,y,703+v)-0.5)*0.12,d=Math.sqrt((x-y*0.6)*(x-y*0.6)/300+y*y/40)+n;
+    const a=d<0.42?0.3:d<0.7?0.19:d<0.95?0.09:0;if(a){g.fillStyle='rgba(206,222,236,'+a+')';g.fillRect(B.ax+x,by+y,1,1)}}
+  return l2Beam[v]=c}
 function curArea(){const k=AREA_OF[zoneId];return k?buildArea(k):null}
 // Small integer hash so every tile gets the same "random" details each time (no effect on the game's seeded rolls).
 function ah(x,y,s){let n=(x*374761393+y*668265263+(s||0)*1442695041)|0;n=(n^(n>>>13))*1274126177|0;return((n^(n>>>16))>>>0)/4294967296}
@@ -217,15 +254,17 @@ function* buildAreaGen(id){
     // A robber's candle stuck on a coffin lid (love pass v0.103: candles off the floor).
     if(o.kind==='coffin'&&o.opt==='candle'){A.lights.push({x:o.x*T+5,y:o.y*T+16,r:28,w:20});A.flames.push({x:o.x*T+5,y:o.y*T+11,big:0,tiny:1})} // flame on the standing stub's wick (PT4)
     // Rat tunnel love pass (Nov 27): pale glow caps on damp ground give the pool cavern and Gnawbone's den a faint cold light with a reason.
-    if(o.kind==='glow_caps'){A.lights.push({x:cx,y:o.y*T+10,r:26,w:0,c:24});(A.caps=A.caps||[]).push({x:o.x*T,y:o.y*T,spots:glowCapSpots(o),ph:ah(o.x,o.y,65)*6.3,by:o.y*T+14})}
+    if(o.kind==='glow_caps'){A.lights.push({x:cx,y:o.y*T+10,r:26,w:0,c:24,teal:LIGHT2});(A.caps=A.caps||[]).push({x:o.x*T,y:o.y*T,spots:glowCapSpots(o),ph:ah(o.x,o.y,65)*6.3,by:o.y*T+14})}
     // BOAR1 (Dec 20): daylight seeping in at the boar cave's way in, its only light (no flame, nothing drawn)
     if(o.kind==='cave_daylight')A.lights.push({x:cx,y:o.y*T+8,r:o.opt==='far'?78:44,w:o.opt==='far'?6:10,c:o.opt==='far'?6:10});
-    if(o.kind==='light_shaft'){A.lights.push({x:cx,y:o.y*T+8,r:54,w:0,c:30});A.motes=(A.motes||[]).concat([{x:cx,y:o.y*T+12}]);(A.shafts=A.shafts||[]).push({x:cx,y:o.y*T+12,ph:ah(o.x,o.y,66)*6.3})} // cold daylight from a crack above (its beam: world.js drawGlows)
+    if(LIGHT2&&o.kind==='light_shaft'){if(d1On(A)){A.lights.push({x:cx,y:o.y*T+10,r:50,w:0,c:30});(A.shafts2=A.shafts2||[]).push({x:cx,y:o.y*T+10,v:o.x&1,ph:ah(o.x,o.y,66)*6.3})}} // elsewhere the way in lights it (LIGHT2_SPILLS)
+    else if(o.kind==='light_shaft'){A.lights.push({x:cx,y:o.y*T+8,r:54,w:0,c:30});A.motes=(A.motes||[]).concat([{x:cx,y:o.y*T+12}]);(A.shafts=A.shafts||[]).push({x:cx,y:o.y*T+12,ph:ah(o.x,o.y,66)*6.3})} // cold daylight from a crack above (its beam: world.js drawGlows)
     // FL1 (Dec 14): each flame's sort line (by) for the depth sort with characters (render.js flmMarkers): by default the
     // foot of its object, so anyone standing south of that hides the flame and anyone north of it is behind it. Floor
     // candles and hanging censers set their own above (the candle's base, the tile the censer hangs over).
     for(let i=nf;i<A.flames.length;i++){const f=A.flames[i];f.k=o.kind;if(f.by==null)f.by=(o.y+o.h)*T-1}
   });
+  if(LIGHT2)light2Init(A);
   // Ember pits glow from below (every other tile is enough light).
   for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(rows[y][x]==='K'&&(x+y)%2===0)A.lights.push({x:x*T+8,y:y*T+8,r:30,w:34});
   const st=A.exits.find(e=>e.name===M.start)||A.exits[0];
@@ -273,10 +312,10 @@ function* bakeLightGen(A,only,out){ // pauses after each light; only: bake just 
   const w=A.w,h=A.h,AT=AREA_TINT[A.tint]||{amb:0.38},amb=AT.amb,S=AT.spill||0,RE=AT.reach||1,K=1.15; // K: the 3/4 view squashes light up and down, as the old pools did
   const wall=new Uint8Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++)wall[y*w+x]=AREA_TILES[A.rows[y][x]].tags.indexOf('wall')>=0?1:0;
   const isW=(x,y)=>x<0||y<0||x>=w||y>=h||wall[y*w+x]===1;
-  const CW=Math.ceil(w*T/LM),CH=Math.ceil(h*T/LM),keep=new Float32Array(CW*CH).fill(1),warm=new Float32Array(CW*CH),cool=new Float32Array(CW*CH);
+  const CW=Math.ceil(w*T/LM),CH=Math.ceil(h*T/LM),keep=new Float32Array(CW*CH).fill(1),warm=new Float32Array(CW*CH),cool=new Float32Array(CW*CH),teal=A.lights.some(l=>l.teal)?new Float32Array(CW*CH):null;
   const RIM=10; // a wall tile only catches light on the face within 10 px of the open floor it borders
   for(const L of A.lights){if(L.ent||only&&!only(L))continue; // Malrec's sanctum candles: drawn live once lit
-    const R=L.r*Math.max(1,S>0?RE:1),tr=Math.ceil(R/T)+2,ltx=Math.floor(L.x/T),lty=Math.floor(L.y/T);
+    const F=L.fan,R=F?F.len*K+24:L.r*Math.max(1,S>0?RE:1),tr=Math.ceil(R/T)+2,ltx=Math.floor(L.x/T),lty=Math.floor(L.y/T);
     const x0=Math.max(0,ltx-tr),y0=Math.max(0,lty-tr),x1=Math.min(w-1,ltx+tr),y1=Math.min(h-1,lty+tr),bw=x1-x0+1,bh=y1-y0+1;
     const geo=new Float32Array(bw*bh).fill(1e9),dir=(tx,ty)=>Math.hypot(tx*T+8-L.x,(ty*T+8-L.y)*K);
     // Where the light starts: its own tile, or (a lamp hung on a wall) the open tile just in front of it, else any open neighbour.
@@ -293,30 +332,31 @@ function* bakeLightGen(A,only,out){ // pauses after each light; only: bake just 
     const c0x=Math.max(0,Math.floor((L.x-R)/LM)),c1x=Math.min(CW-1,Math.ceil((L.x+R)/LM)),c0y=Math.max(0,Math.floor((L.y-R/K)/LM)),c1y=Math.min(CH-1,Math.ceil((L.y+R/K)/LM));
     for(let cy=c0y;cy<=c1y;cy++)for(let cxl=c0x;cxl<=c1x;cxl++){
       const px=cxl*LM+LM/2,py=cy*LM+LM/2,tx=Math.floor(px/T),ty=Math.floor(py/T);if(tx<x0||tx>x1||ty<y0||ty>y1)continue;
-      const direct=Math.hypot(px-L.x,(py-L.y)*K);let d=1e9;
+      const direct=Math.hypot(px-L.x,(py-L.y)*K);let d=1e9,rim=1; // rim: a spill dies away over a wall's edge instead of glowing on the rock
       const own=!isW(tx,ty);
       if(own&&seen(tx,ty))d=direct;
       else for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const nx=tx+dx,ny=ty+dy;if(nx<x0||nx>x1||ny<y0||ny>y1||isW(nx,ny))continue;
         if(own){if(dx&&dy&&isW(tx+dx,ty)&&isW(tx,ty+dy))continue}
         else{if(dx&&dy)continue; // a wall face lights from the floor straight in front of it, and only near that edge
-          const edge=dx>0?(tx+1)*T-px:dx<0?px-tx*T:dy>0?(ty+1)*T-py:py-ty*T;if(edge>RIM)continue}
+          const edge=dx>0?(tx+1)*T-px:dx<0?px-tx*T:dy>0?(ty+1)*T-py:py-ty*T;if(edge>RIM)continue;rim=Math.max(0,Math.min(rim,1-edge/5))}
         const g=geo[(ny-y0)*bw+nx-x0];if(g>=1e9)continue;
         const v=seen(nx,ny)?direct:g+Math.hypot(px-(nx*T+8),(py-(ny*T+8))*K);if(v<d)d=v}
       if(d>=R)continue;
-      const v=Math.max(0,1-d/L.r),core=v*v,tail=S>0?S*Math.pow(1-d/R,1.6):0;
+      const v=Math.max(0,1-d/L.r),core=F?spillAt(F,px-L.x,py-L.y)*rim:v*v,tail=F?S*0.5*F.k*Math.pow(1-d/R,2):S>0?S*Math.pow(1-d/R,1.6):0;
       const o=cy*CW+cxl;keep[o]*=1-Math.min(1,(core*0.9+tail)/(1-amb));
-      if(L.w>0)warm[o]+=(core+tail*0.8)*L.w/255;if(L.c>0)cool[o]+=(core+tail*0.8)*L.c/255;
+      if(L.w>0)warm[o]+=(core+tail*0.8)*L.w/255;if(L.c>0)(L.teal?teal:cool)[o]+=(core+tail*0.8)*L.c/255;
     }
     yield}
   // Soften by a few pixels so the light's edge follows curved cave walls instead of showing the square tiles it was worked out on.
   const cut=new Float32Array(CW*CH);for(let o=0;o<CW*CH;o++)cut[o]=1-keep[o];
-  for(const a of [cut,warm,cool]){blurCells(a,CW,CH,3);yield}
+  for(const a of teal?[cut,warm,cool,teal]:[cut,warm,cool]){blurCells(a,CW,CH,3);yield}
   for(let o=0;o<CW*CH;o++)keep[o]=1-cut[o];
   const mk=()=>{const c=document.createElement('canvas');c.width=CW;c.height=CH;return c};
   const cutC=mk(),gloC=mk(),ci=cutC.getContext('2d').createImageData(CW,CH),gi=gloC.getContext('2d').createImageData(CW,CH);
   for(let cy=0;cy<CH;cy++){for(let o=cy*CW;o<(cy+1)*CW;o++){const p=o*4;ci.data[p+3]=Math.round((1-keep[o])*255);
-    const aw=warm[o],ac=cool[o],a=Math.min(1,aw+ac);if(a<=0)continue;const s=aw+ac;
-    gi.data[p]=(255*aw+170*ac)/s;gi.data[p+1]=(150*aw+200*ac)/s;gi.data[p+2]=(60*aw+215*ac)/s;gi.data[p+3]=Math.round(a*255)}
+    const aw=warm[o],ac=cool[o],at=teal?teal[o]:0,s=aw+ac+at,a=Math.min(1,s);if(a<=0)continue;
+    gi.data[p]=(255*aw+170*ac+60*at)/s;gi.data[p+1]=(150*aw+200*ac+215*at)/s;gi.data[p+2]=(60*aw+215*ac+190*at)/s; // teal: the glow caps' own colour (LIGHT2)
+    gi.data[p+3]=Math.round(a*255)}
     if(cy%32===31)yield}
   putPx(cutC.getContext("2d"),ci);putPx(gloC.getContext("2d"),gi);
   out=out||A;out.lmCut=cutC;out.lmGlow=gloC;
@@ -2665,7 +2705,7 @@ function drawObj(g,R,o){
     R(cx+3,foot-3,1,1,'#2e241a');return}
   if(k==='light_shaft'&&tun1On(PAINT_A))return; // TUN1: no pale specks, the floor there is its own (B: moss)
   if(k==='light_shaft'&&d1On(PAINT_A)){d1Rubble(R,X,Y);return true}
-  if(k==='light_shaft'){
+  if(k==='light_shaft'){if(LIGHT2)return;
     // A crack of daylight from above: paler dirt and a few pale specks (the beam and dust are lit live).
     for(let y=-6;y<=6;y++)for(let x=-9;x<=9;x++){if(x*x/81+y*y/36>1)continue;if(ah(X+x,Y+y,7)<0.35)R(X+8+x,Y+8+y,1,1,'#4a3e30')}
     R(X+6,Y+7,2,1,'#6a5a46');R(X+10,Y+10,1,1,'#6a5a46');return}
@@ -2915,7 +2955,7 @@ function drawAreaFog(A,sx,sy){sx=sx||0;sy=sy||0;
     // at the canvas's top and bottom rows and every patch of mist had hard straight edges (audit: a square of mist on the rock)
     gr.addColorStop(0,'rgba(190,210,205,0.55)');gr.addColorStop(1,'rgba(190,210,205,0)');f.fillStyle=gr;f.save();f.scale(1,0.5);f.fillRect(0,0,64,64);f.restore()}
   lx.globalAlpha=0.22;
-  A.fogs.forEach((z,i)=>{const n=Math.round(z.w*z.h/2600)+2;for(let k=0;k<n;k++){
+  A.fogs.forEach((z,i)=>{lx.globalAlpha=0.22*(z.k||1);const n=Math.round(z.w*z.h/2600)+2;for(let k=0;k<n;k++){
     const bx=z.x+ah(i,k,70)*z.w,by=z.y+ah(i,k,71)*z.h,sp=4+ah(i,k,72)*5,dx=Math.sin(time/sp+k)*18;
     const X=Math.round(bx+dx-48),Y=Math.round(by-24);if(X-sx>camX+VW||X-sx+96<camX||Y-sy>camY+VH||Y-sy+48<camY)continue; // off screen
     lx.drawImage(fogBlob,X,Y,96,48)}});

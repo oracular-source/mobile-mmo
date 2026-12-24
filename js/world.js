@@ -168,6 +168,18 @@ function drawGlows(){
         lx.globalAlpha=0.85*Math.sin(ph*Math.PI)*(0.55+0.45*Math.sin(time*2.3+i*1.7));lx.fillStyle='#f4f8ff';
         lx.fillRect(Math.round(bx(k)-(w>>1)+((i*3)%w)+Math.sin(time*0.8+i)*1.2),s.y-H+k,1,1)}
       lx.globalCompositeOperation='source-over';lx.globalAlpha=1});
+    // LIGHT2 (js/area.js): the vault's beams are one ready picture each, and a few specks of dust; the light that spills in by
+    // a way in is in the light map already, so only its dust is drawn here.
+    (A.shafts2||[]).forEach(s=>{const B=L2B,x0=s.x-B.ax,y0=s.y-B.H;if(x0+B.w<camX||x0>camX+VW||y0+B.h<camY||y0>camY+VH)return;
+      lx.globalCompositeOperation='screen';lx.globalAlpha=0.93+0.07*Math.sin(time*0.7+s.ph);lx.drawImage(light2Beam(s.v),x0,y0);lx.fillStyle='#e6eef6';
+      for(let i=0;i<8;i++){const ph=(time*0.035+i/8+s.ph)%1,h=(1-ph)*B.H*0.8;lx.globalAlpha=0.7*Math.sin(ph*Math.PI)*(0.6+0.4*Math.sin(time*1.6+i*1.7));
+        lx.fillRect(Math.round(s.x-h*B.sl+((i*5)%11)-6+Math.sin(time*0.5+i*2)*2),Math.round(s.y-h),1,1)}
+      lx.globalCompositeOperation='source-over';lx.globalAlpha=1});
+    (A.spills||[]).forEach(F=>{const r=F.len;if(F.x+r<camX||F.x-r>camX+VW||F.y+r<camY||F.y-r>camY+VH)return;lx.fillStyle='#dfe6ea';
+      for(let i=0;i<F.dust;i++){const ph=(time*0.03+ah(i,1,711))%1,q=ph*r*0.8,s=(ah(i,2,712)*2-1)*(F.hw+F.sp*q)*0.9+Math.sin(time*0.5+i*2.1)*3,dx=F.ux*q-F.uy*s,dy=F.uy*q+F.ux*s-6;
+        const row=A.map[Math.floor((F.y+dy)/T)];if(!row||row[Math.floor((F.x+dx)/T)]!==0)continue; // never over a wall
+        lx.globalAlpha=0.75*Math.sin(ph*Math.PI)*(1-q/r)*(0.6+0.4*Math.sin(time*1.4+i*1.9));lx.fillRect(Math.round(F.x+dx),Math.round(F.y+dy),1,1)}
+      lx.globalAlpha=1});
     // Wolfwood sunbeams (v0.82, owner: the v0.81 smear didn't read). What makes canopy light read: (1) sun flecks, a
     // dapple of bright leaf-shaped spots on the ground that shimmer as the leaves above move; (2) a few crisp, parallel
     // shafts slanting down from the upper left (the game's light direction), brightest where they land and fading out
