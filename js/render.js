@@ -1507,11 +1507,14 @@ function renderFrame(){
   hazards.forEach(h=>{const p=h.t/h.dur;for(let a=0;a<56;a++){if((a+Math.floor(time*10))%6===0)continue;const an=a/56*6.283;lx.fillStyle=a%2?'#ff8a3c':'#ffe9a8';lx.fillRect(Math.round(h.x+Math.cos(an)*h.r),Math.round(h.y+Math.sin(an)*h.r*0.6)-1,2,2)}
     lx.globalAlpha=0.18+0.32*p;lx.fillStyle=p>0.8&&Math.floor(time*12)%2?'#ffb060':'#c4471f';lx.beginPath();lx.ellipse(Math.round(h.x),Math.round(h.y),h.r*p,h.r*0.6*p,0,0,7);lx.fill();lx.globalAlpha=1});
     const CHA=curArea();if(CHA&&!HB3_AREAS.has(CHA.id))CHA.chests.forEach(drawChest); // HB3 areas sort them with characters instead (below)
+  if(CHA&&D1PROPS_ON)d1Embers(CHA);
   // Dungeon 1 (v0.63): the slab over the stairs until you touch the altar; Grasp of the Deep's hands; the Toll's ring of sound.
   if(CHA)CHA.seals.forEach(sl=>{const x=sl.x0*T,y=sl.y0*T,w=(sl.x1-sl.x0+1)*T,f=(X,Y,ww,h,c)=>{lx.fillStyle=c;lx.fillRect(X,Y,ww,h)};
     // v0.79: a seal held by a named that isn't the Prior (the Bellringer's foundry) is an iron gate: rusty bars, two crossbars
     // with rivets, spiked feet in the floor; it rises slowly into the arch when he's driven off.
     if(sl.named&&sl.by!=='drowned_prior'){const p=sl.open?1-Math.min(1,(time-(sl.openT||0))/1.4):1;if(p<=0)return;
+      if(D1PROPS_ON&&d1On(CHA)){const im=d1GateImg('foundry'),t2=sl.y1*T-9,hh=Math.round(im.height*p); // D1PASS: dry sooty iron, slides up into its stone slot like the Prior's
+        lx.drawImage(im,0,im.height-hh,im.width,hh,x,t2,im.width,hh);f(x-3,t2-3,w+6,4,'#2a2f39');f(x-3,t2-3,w+6,1,'#626775');f(x-3,t2+1,w+6,1,'#14161d');return}
       const H=22,top=sl.y1*T-6,h=Math.round(H*p);f(x-1,top-2,w+2,3,'#0b0a0f');f(x,top-1,w,1,'#4a4652');
       for(let bx=x+1;bx<x+w-1;bx+=4){f(bx,top,3,h,'#0b0a0f');f(bx+1,top,1,h,'#6a5a4e');if(h>=H-1)f(bx+1,top+h,1,2,'#0b0a0f')}
       [5,14].forEach(cy=>{if(cy<h){f(x,top+cy,w,3,'#0b0a0f');f(x,top+cy+1,w,1,'#7a6458');for(let bx=x+2;bx<x+w-1;bx+=4)f(bx,top+cy+1,1,1,'#a08870')}});return}

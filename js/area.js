@@ -914,7 +914,9 @@ function ctPic(R,X,Y,k){const P=CRYPTTHRONE.pal,t=CRYPTTHRONE.props[k];t.rows.fo
 // D1PASS props (Art 1 DRAFT, Dec 23): Dungeon 1's old props as pictures (js/data/d1p_*.js, tools/d1props/), only with ?d1props=1 until the owner's OK.
 const D1PROPS_ON=typeof location!=='undefined'&&/[?&]d1props=1/.test(location.search);
 function d1Prop(A,o){if(!D1PROPS_ON||!(IN_D1(A)||D1ALL.has(o.kind)))return null;const L=D1USE[o.kind+':'+(o.opt||'')]||D1USE[o.kind];return L?D1SET[L[(o.x*7+o.y*3)%L.length]]||null:null}
-function d1PropPic(R,X,Y,t,shadow){(t.sh||[]).forEach(s=>shadow(X+s[0],Y+s[1],s[2],s[3]));t.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+t.ox+x,Y+t.oy+y,1,1,t.pal[r[x]])})}
+function d1PropPic(R,X,Y,t,shadow){(t.sh||[]).forEach(s=>shadow(X+s[0],Y+s[1],s[2],s[3]));const put=()=>t.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+t.ox+x,Y+t.oy+y,1,1,t.pal[r[x]])});
+  if(!t.hit){put();return}loose(put);if(HB_CUR)t.hit.forEach(h=>HB_CUR.push(X+h[0],Y+h[1],h[2],h[3]))} // hit: the solid shape is given, not read off the picture (cover in the Bellringer's fight)
+function d1Embers(A){A.objs.forEach(o=>{const t=d1Prop(A,o);if(t&&t.ember)t.ember[[0,1,2,1,3,2][Math.floor(time*3.5)%6]].forEach(e=>{lx.fillStyle=e[2];lx.fillRect(o.x*T+e[0],o.y*T+e[1],1,1)})})} // the casting pit's coals breathe
 function log2Take(look){const L=LOGCANDLE2.logs;return L[LOG2_TAKE||look]||L.A}
 function candle2Take(look){const L=LOGCANDLE2.candles;return L[CANDLE2_TAKE||look]||L.A}
 function lcPic(R,X,Y,t){const P=LOGCANDLE2.pal;t.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+t.ox+x,Y+t.oy+y,1,1,P[r[x]])})}
@@ -3601,8 +3603,8 @@ function d1Monk(R,bx,by,right){D1MONK.forEach((r,y)=>{for(let x=0;x<r.length;x++
 const D1RUB={a:'#1a1c25',b:'#363b47',c:'#4b515e',d:'#666c79',e:'#7f8591'},D1RUBR=['......dee.......','.....dcccb..de..','..de.bccbba.cbb.','.dccbabbaa..aa..','.bccba.de..dd...','..aaa.dccb.ccb..','......abba..a...'];
 function d1Rubble(R,X,Y){loose(()=>D1RUBR.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+x,Y+7+y,1,1,D1RUB[r[x]])}))}
 // Gates as pictures (js/data/d1gates.js): one small canvas each, made the first time it's drawn.
-const D1GIM={};function d1GateImg(k){if(D1GIM[k])return D1GIM[k];const G=D1GATES.gates[k],c=document.createElement('canvas');c.width=G.w;c.height=G.h;const g=c.getContext('2d');
-  G.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.'){g.fillStyle=D1GATES.pal[r[x]];g.fillRect(x,y,1,1)}});return D1GIM[k]=c}
+const D1GIM={};function d1GateImg(k){if(D1GIM[k])return D1GIM[k];const G=k==='foundry'?D1FOUNDRY_GATE:D1GATES.gates[k],c=document.createElement('canvas');c.width=G.w;c.height=G.h;const g=c.getContext('2d');
+  G.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.'){g.fillStyle=(G.pal||D1GATES.pal)[r[x]];g.fillRect(x,y,1,1)}});return D1GIM[k]=c}
 /* ---------- GRD3 graveyard mood (Art 2, Dec 19; live, ?gymood=0 turns it off) ----------
    Owner, Dec 19 01:25 (via Desk): the graveyard's ground carries its mood, darker soil and darker grass, and the ground eases
    into it as you walk toward it: a few tiles where the colours drift, not a hard line. Don't overdo it (a strong shift reads
