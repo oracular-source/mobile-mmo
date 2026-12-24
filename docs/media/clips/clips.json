@@ -1,5 +1,248 @@
 [
  {
+  "file": "v0.956-old3-graveb-belltower.gif",
+  "title": "DRAFT: Graveyard: the bell tower (old left, new right)",
+  "version": "v0.956",
+  "date": "2026-12-24",
+  "tag": "animation",
+  "lane": "animation",
+  "note": "Moss on every ledge, a broken shoulder, the door boarded up. The bell still swings. True light.",
+  "ask": [
+   "Put all of these redrawn props in (graveyard, Wolfwood, chapel, crypt, crossroads, paddock)? My pick: yes; name any you do not like."
+  ]
+ },
+ {
+  "file": "v0.956-old3-graveb-cryptmouth.gif",
+  "title": "DRAFT: Graveyard: the way into the crypt (old left, new right)",
+  "version": "v0.956",
+  "date": "2026-12-24",
+  "tag": "animation",
+  "lane": "animation",
+  "note": "Steps going down into the dark, the King's crown on the peak. True light."
+ },
+ {
+  "file": "v0.956-old3-graveb-shack.gif",
+  "title": "DRAFT: Graveyard: the gravedigger's shack (old left, new right)",
+  "version": "v0.956",
+  "date": "2026-12-24",
+  "tag": "animation",
+  "lane": "animation",
+  "note": "Patched roof, a mug on the sill, a blank cross waiting for a name. True light."
+ },
+ {
+  "file": "v0.956-old3-graveb-mausoleum-open.gif",
+  "title": "DRAFT: Graveyard: the tomb that did not stay shut (old left, new right)",
+  "version": "v0.956",
+  "date": "2026-12-24",
+  "tag": "animation",
+  "lane": "animation",
+  "note": "A gate leaf torn off, a coffin inside. The other tomb is chained up. True light."
+ },
+ {
+  "file": "v0.956-old3-graves-dig.gif",
+  "title": "DRAFT: Graveyard: the gravedigger's half-finished job (old left, new right)",
+  "version": "v0.956",
+  "date": "2026-12-24",
+  "tag": "animation",
+  "lane": "animation",
+  "note": "Half the grave dug, turf stacked, the cross waiting for its name. True light."
+ },
+ {
+  "file": "v0.956-old3-graves-angel.gif",
+  "title": "DRAFT: Graveyard: the statue is a broken-winged angel now (old left, new right)",
+  "version": "v0.956",
+  "date": "2026-12-24",
+  "tag": "animation",
+  "lane": "animation",
+  "note": "The crow still lands on its head. True light."
+ },
+ {
+  "file": "v0.956-old3-graves-eastgate.gif",
+  "title": "DRAFT: Graveyard: fence, gate and torches (old left, new right)",
+  "version": "v0.956",
+  "date": "2026-12-24",
+  "tag": "animation",
+  "lane": "animation",
+  "note": "True light."
+ },
+ {
+  "file": "v0.956-old3-graves-flowers.gif",
+  "title": "DRAFT: Graveyard: fresh flowers and headstones without black lines (old left, new right)",
+  "version": "v0.956",
+  "date": "2026-12-24",
+  "tag": "animation",
+  "lane": "animation",
+  "note": "The headstones keep their approved shapes; only the edges changed. True light."
+ },
+ {
+  "file": "v0.956-old3-crypt-gnawbone-nest.gif",
+  "title": "DRAFT: Gnawbone's nest (old left, new right)",
+  "version": "v0.956",
+  "date": "2026-12-24",
+  "tag": "animation",
+  "lane": "animation",
+  "note": "A horned skull, a gnawed cart wheel, a hollow he sleeps in, a stolen helmet. True light.",
+  "ask": [
+   "Gnawbone's nest: you just said his cave looks really good, so swap to this new nest or keep today's? My pick: the new one."
+  ]
+ },
+ {
+  "file": "v0.956-old3-camp-hunter.gif",
+  "title": "DRAFT: Wolfwood: the hunter who didn't come back (old left, new right)",
+  "version": "v0.956",
+  "date": "2026-12-24",
+  "tag": "animation",
+  "lane": "animation",
+  "note": "A skull in his hood and a hand just short of his horn. Part of him is under the trees, as before. True light.",
+  "ask": [
+   "The hunter is now a skeleton in a torn cloak: right, or too grim? My pick: keep it."
+  ]
+ },
+ {
+  "file": "v0.956-old3-camp-camp.gif",
+  "title": "DRAFT: Wolfwood: the hunter's camp (old left, new right)",
+  "version": "v0.956",
+  "date": "2026-12-24",
+  "tag": "animation",
+  "lane": "animation",
+  "note": "Blanket thrown back, a half-scraped wolf pelt, a rabbit bitten in half. True light."
+ },
+ {
+  "file": "v0.956-old3-camp-traps.gif",
+  "title": "DRAFT: Wolfwood: the traps (old left, new right)",
+  "version": "v0.956",
+  "date": "2026-12-24",
+  "tag": "animation",
+  "lane": "animation",
+  "note": "One shut on a chewed-off paw, one still open. True light."
+ },
+ {
+  "file": "v0.956-old3-camp-woodcutters.gif",
+  "title": "DRAFT: Wolfwood: the woodcutters' spot (old left, new right)",
+  "version": "v0.956",
+  "date": "2026-12-24",
+  "tag": "animation",
+  "lane": "animation",
+  "note": "The saw sits at a slant in its cut now instead of flat on the log. True light."
+ },
+ {
+  "file": "v0.956-old3-camp-deer-road.gif",
+  "title": "DRAFT: Wolfwood: the deer by the road (old left, new right)",
+  "version": "v0.956",
+  "date": "2026-12-24",
+  "tag": "animation",
+  "lane": "animation",
+  "note": "An arrow still in its ribs. True light."
+ },
+ {
+  "file": "v0.956-old3-chapel-shrine.gif",
+  "title": "DRAFT: Chapel: the roadside shrine (old left, new right)",
+  "version": "v0.956",
+  "date": "2026-12-24",
+  "tag": "animation",
+  "lane": "animation",
+  "note": "Still lit, though the cult daubed it. True light."
+ },
+ {
+  "file": "v0.956-old3-chapel-ring.gif",
+  "title": "DRAFT: Chapel: the Ring of Ash is the cult's eye (old left, new right)",
+  "version": "v0.956",
+  "date": "2026-12-24",
+  "tag": "animation",
+  "lane": "animation",
+  "note": "The embers are its pupil and they breathe. True light."
+ },
+ {
+  "file": "v0.956-old3-chapel-well.gif",
+  "title": "DRAFT: Chapel: the abandoned well (old left, new right)",
+  "version": "v0.956",
+  "date": "2026-12-24",
+  "tag": "animation",
+  "lane": "animation",
+  "note": "True light."
+ },
+ {
+  "file": "v0.956-old3-chapel-banners.gif",
+  "title": "DRAFT: Chapel: cult banners thrown over the wall (old left, new right)",
+  "version": "v0.956",
+  "date": "2026-12-24",
+  "tag": "animation",
+  "lane": "animation",
+  "note": "The monks' banner lies trampled below. True light."
+ },
+ {
+  "file": "v0.956-old3-chapel-graves.gif",
+  "title": "DRAFT: Chapel: the monks' dug-up graves (old left, new right)",
+  "version": "v0.956",
+  "date": "2026-12-24",
+  "tag": "animation",
+  "lane": "animation",
+  "note": "True light."
+ },
+ {
+  "file": "v0.956-old3-crypt-shrine.gif",
+  "title": "DRAFT: Crypt: the mourner's shrine (old left, new right)",
+  "version": "v0.956",
+  "date": "2026-12-24",
+  "tag": "animation",
+  "lane": "animation",
+  "note": "True light."
+ },
+ {
+  "file": "v0.956-old3-crypt-low-walls.gif",
+  "title": "DRAFT: Crypt: the low walls (old left, new right)",
+  "version": "v0.956",
+  "date": "2026-12-24",
+  "tag": "animation",
+  "lane": "animation",
+  "note": "Real stonework, one cap stone slid off. It is a very dark room. True light."
+ },
+ {
+  "file": "v0.956-old3-crypt-loot-sack.gif",
+  "title": "DRAFT: Crypt: the robbers' dropped sack (old left, new right)",
+  "version": "v0.956",
+  "date": "2026-12-24",
+  "tag": "animation",
+  "lane": "animation",
+  "note": "True light."
+ },
+ {
+  "file": "v0.956-old3-cross-bridge.gif",
+  "title": "DRAFT: Crossroads: the bridge (old left, new right)",
+  "version": "v0.956",
+  "date": "2026-12-24",
+  "tag": "animation",
+  "lane": "animation",
+  "note": "Worn down the middle, one rail tied up with cord. True light."
+ },
+ {
+  "file": "v0.956-old3-cross-fishing.gif",
+  "title": "DRAFT: Crossroads: the fishing spot (old left, new right)",
+  "version": "v0.956",
+  "date": "2026-12-24",
+  "tag": "animation",
+  "lane": "animation",
+  "note": "True light."
+ },
+ {
+  "file": "v0.956-old3-cross-paddock.gif",
+  "title": "DRAFT: Town 1: the paddock (old left, new right)",
+  "version": "v0.956",
+  "date": "2026-12-24",
+  "tag": "animation",
+  "lane": "animation",
+  "note": "Chewed rail, broken-open hay, a horseshoe on the gate. True light."
+ },
+ {
+  "file": "v0.956-old3-cross-orb.gif",
+  "title": "DRAFT: Town 1: the wizard's orb stand (old left, new right)",
+  "version": "v0.956",
+  "date": "2026-12-24",
+  "tag": "animation",
+  "lane": "animation",
+  "note": "True light."
+ },
+ {
   "file": "v0.953-d1-puddle.gif",
   "title": "IN GAME: the Prior's room after he falls: one puddle, no stream",
   "version": "v0.953",
@@ -27777,7 +28020,8 @@
   "tag": "live",
   "file": "v0.917-lines1-town.gif",
   "title": "IN GAME: Town 1 without black lines (today left, now right)",
-  "note": "Today on the left, the new pictures on the right. Same layout, nothing moved; people and monsters keep their black outline. True light."
+  "note": "Today on the left, the new pictures on the right. Same layout, nothing moved; people and monsters keep their black outline. True light.",
+  "passed": true
  },
  {
   "version": "v0.917",
@@ -28853,7 +29097,8 @@
   "date": "2026-12-23",
   "tag": "live",
   "lane": "animation",
-  "note": "The log blocks only its lower half now, so you can stand behind it with your legs hidden. Same for every fallen log. True light, 5x."
+  "note": "The log blocks only its lower half now, so you can stand behind it with your legs hidden. Same for every fallen log. True light, 5x.",
+  "passed": true
  },
  {
   "file": "v0.922-hb4-rack.gif",
@@ -28862,7 +29107,8 @@
   "date": "2026-12-23",
   "tag": "live",
   "lane": "animation",
-  "note": "Before, it faded and drew over you when you stood in front, and you could walk inside the frame. Now you go round it. True light, 5x."
+  "note": "Before, it faded and drew over you when you stood in front, and you could walk inside the frame. Now you go round it. True light, 5x.",
+  "passed": true
  },
  {
   "file": "v0.946-d1-stream-banks.gif",

@@ -775,8 +775,8 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
       const lean=ah(tx,ty,96)<0.5?-1:1,X=bx+4,Y=by+3,cross=ah(tx,ty,97)<0.3;
       if(hbOn){HB_CUR=A.hbRec['s'+tx+','+ty]=[];sorter.tile('sunk',tx,ty)} // GY1: you can wade here now, so they stand up out of the water and block at their foot
       const S=(x,y,w,h,col)=>{for(let j=0;j<h;j++)R(X+x+(y+j<3?lean:0),Y+y+j,w,1,col)};
-      if(cross){S(3,0,4,9,AP.out);S(1,2,8,3,AP.out);S(4,1,2,7,AP.stoneDk);S(2,3,6,1,AP.stoneDk);S(4,1,1,7,AP.stone)}
-      else{S(1,1,8,8,AP.out);S(2,0,6,1,AP.out);S(2,1,6,7,AP.stoneDk);S(2,1,2,7,AP.stone);if(ah(tx,ty,98)<0.6)S(3,1,3,1,AP.moss)}
+      const SE=OLD3?'#25212f':AP.out;if(cross){S(3,0,4,9,SE);S(1,2,8,3,SE);S(4,1,2,7,AP.stoneDk);S(2,3,6,1,AP.stoneDk);S(4,1,1,7,AP.stone)}
+      else{S(1,1,8,8,SE);S(2,0,6,1,SE);S(2,1,6,7,AP.stoneDk);S(2,1,2,7,AP.stone);if(ah(tx,ty,98)<0.6)S(3,1,3,1,AP.moss)}
       R(bx+2,Y+8,12,1,AP.waterHi);if(hbOn){HB_CUR=null;sorter.done()}R(bx+4,Y+9,8,1,'#0d1a22');R(bx+3,Y+10,4,1,'#1b3442')}
   }
 
@@ -824,6 +824,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
       if(n==='boulder')drawBoulder(R,bx,by,name(tx,ty-1)!=='boulder',ah(tx,ty,16));
       else if(n==='bush'||n==='dead_bush')drawBush(R,bx,by,n==='dead_bush',ah(tx,ty,5),A.id);
       else if(n==='grave')drawGrave(R,bx,by,ah(tx,ty,6),tx,ty);
+      else if(n==='dug_grave'&&OLD3&&A.id==='chapel')d1PropPic(R,bx,by,D1SET['o3_ch_dug_'+'abc'[((tx>>1)+(ty>>1))%3]],(x,y,w,h)=>{g.fillStyle='rgba(0,0,0,0.35)';g.fillRect(x,y,w,h)});
       else if(n==='dug_grave')drawDug(R,bx,by,ah(tx,ty,7));
       else if(n==='rubble')drawRubble(R,bx,by,ah(tx,ty,8),A.id);
       // ED1b: a bone niche in a side wall draws as plain rock (drawNiche), so the rock above it counts it as rock too; else it
@@ -833,7 +834,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
         drawRock(R,bx,by,!rk(tx,ty+1)&&ty+1<A.h,!rk(tx,ty-1)&&ty>0,ah(tx,ty,9));if(crypt3On(A)&&!rk(tx,ty+1)&&ty+1<A.h)crypt3Wall(R,bx,by);if(d1On(A)&&!rk(tx,ty+1)&&ty+1<A.h){d1Wall(R,bx,by);if(ty<10){const l=name(tx+1,ty)==='steps',q=name(tx-1,ty)==='steps';if((l||q)&&!rk(tx,ty+1)){if(D1STAIR==='C')d1Monk(R,bx,by,q);else cpPic(R,bx,by,'sconce')}}}}
       else if(n==='bones'){if(D1PROPS_ON&&IN_D1(A)&&D1USE.bones)d1PropPic(R,bx,by,D1SET[D1USE.bones[(tx+ty)%2]],(x,y,w,h)=>{g.fillStyle='rgba(0,0,0,0.35)';g.fillRect(x,y,w,h)});else drawBones(R,bx,by,ah(tx,ty,11))}
       else if(n==='stairs'){const W_=m=>m==='rock'||m==='bone_niche';drawCutStairs(R,bx,by,W_(name(tx-1,ty)),W_(name(tx+1,ty)),name(tx,ty-1)==='stairs')}
-      else if(n==='stone_wall'){const isW=(x,y)=>{const m=name(x,y)||joinName(A,x,y);return m==='stone_wall'||m==='gate'||A.objs.some(o=>o.kind==='town_gate'&&x>=o.x&&x<o.x+o.w&&y>=o.y+o.h-1&&y<o.y+o.h)}; /* v0.172: runs on under the gatehouse's towers */ (IN_D1(A)&&D1LOOK&&GATE2_TAKE?d1StoneWall:GATE2_TAKE&&GATE2_AREAS[A.id]?gate2Wall:drawStoneWall)(R,g,bx,by,isW(tx,ty-1),isW(tx,ty+1),isW(tx+1,ty),isW(tx-1,ty),tx,ty,A)}
+      else if(n==='stone_wall'){const isW=(x,y)=>{const m=name(x,y)||joinName(A,x,y);return m==='stone_wall'||m==='gate'||A.objs.some(o=>o.kind==='town_gate'&&x>=o.x&&x<o.x+o.w&&y>=o.y+o.h-1&&y<o.y+o.h)}; /* v0.172: runs on under the gatehouse's towers */ (OLD3&&A.id==='chapel'?o3Wall:IN_D1(A)&&D1LOOK&&GATE2_TAKE?d1StoneWall:GATE2_TAKE&&GATE2_AREAS[A.id]?gate2Wall:drawStoneWall)(R,g,bx,by,isW(tx,ty-1),isW(tx,ty+1),isW(tx+1,ty),isW(tx-1,ty),tx,ty,A)}
       else if(n==='pillar'&&throneOn(A)){const r=ah(tx,ty,17);ctPic(R,bx,by,r<0.25&&ty>12?'pillar_c':'pillar_a')} // one style, fluted (owner, Dec 23: "the pillars aren't consistent ... keep it ... vertical"); none broken in the throne room itself (rows 2-12)
       else if(n==='pillar'&&IN_D1(A)&&THRONESET)ctPic(R,bx,by,ah(tx,ty,17)<0.25?'pillar_c':'pillar_a'); // the crypt's fluted pillars; broken ones where they always were
       else if(n==='pillar')drawColumn(R,g,bx,by,ah(tx,ty,17));
@@ -856,9 +857,9 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
         if(n==='fence_grate'&&name(tx+1,ty)==='water')drawSunkPanel(R,bx+16,by)}
       else if(n==='gate'){const pillarUp=name(tx,ty-1)==='iron_fence',pillarDn=name(tx,ty+1)==='iron_fence',pL=name(tx-1,ty)==='iron_fence',pR=name(tx+1,ty)==='iron_fence';
         if(pillarUp)drawPillar(R,bx+4,by-10);if(pL)drawPillar(R,bx-3,by-6);if(pR)drawPillar(R,bx+11,by-6);
-        if(pillarDn){drawPillar(R,bx+4,by+4);R(bx+3,by+14,1,1,AP.out)}
+        if(pillarDn){drawPillar(R,bx+4,by+4);if(!OLD3)R(bx+3,by+14,1,1,AP.out)}
         // An open gate leaf swung back against the fence.
-        if(pillarUp){R(bx+7,by-2,1,10,AP.ironHi);R(bx+9,by-2,1,10,AP.ironHi);R(bx+7,by-2,3,1,AP.ironTip)}}
+        if(pillarUp&&OLD3)o3Pic(R,bx,by,'gleaf');else if(pillarUp){R(bx+7,by-2,1,10,AP.ironHi);R(bx+9,by-2,1,10,AP.ironHi);R(bx+7,by-2,3,1,AP.ironTip)}}
       else if(n==='broken_fence'){const isF=(x,y)=>{const m=name(x,y);return m==='iron_fence'||m==='fence_grate'||m==='broken_fence'};
         const isI=(x,y)=>{const m=name(x,y);return m==='iron_fence'||m==='fence_grate'},isB=(x,y)=>name(x,y)==='broken_fence';
         // Panel goes on one tile of the gap: a gap one tile long always has it; in a longer gap the seed of its first tile picks.
@@ -920,6 +921,8 @@ function lines2Pic(R,set,key,X,Y){if(!LINES2||typeof set==='undefined'||!set[key
 // GATE1 live (owner, Dec 23: take C, the old gate with the timber lookout); ?gate=A|B still previews the others.
 const GATE2_TAKE=typeof GATE2==='undefined'?null:((typeof location!=='undefined'&&(location.search.match(/[?&]gate=([ABC])/)||[])[1])||'C'),GATE2_AREAS={crossroads:1,town1:1};
 function gate2Pic(R,t,X,Y){const P=GATE2.pal;t.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+t.ox+x,Y+t.oy+y,1,1,P[r[x]])})}
+function o3Wall(R,g,bx,by,n,s,e,w,tx,ty){g.fillStyle='rgba(8,7,14,0.35)';if(!s||e||w)g.fillRect(w?bx:bx+3,by+15,(e?16:13)-(w?0:3),3);
+  const t=O3WALL.walls[((n?1:0)|(s?2:0)|(e?4:0)|(w?8:0)).toString(16)+Math.floor(ah(tx,ty,181)*4)];t.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(bx+t.ox+x,by+t.oy+y,1,1,O3WALL.pal[r[x]])})}
 function gate2Wall(R,g,bx,by,n,s,e,w,tx,ty){g.fillStyle='rgba(8,7,14,0.35)';if(!s||e||w)g.fillRect(w?bx:bx+3,by+16,(e?16:13)-(w?0:3),3);
   gate2Pic(R,GATE2.walls[((n?1:0)|(s?2:0)|(e?4:0)|(w?8:0)).toString(16)+Math.floor(ah(tx,ty,181)*4)],bx,by)}
 const STABLE2_TAKE=(typeof location!=='undefined'&&(location.search.match(/[?&]stable=([ABC])/)||[])[1])||'B'; // BLD1: take B (owner, Dec 20 17:18); ?stable=A|C still previews the others
@@ -966,7 +969,7 @@ const THRONESET=typeof CRYPTTHRONE!=='undefined',throneOn=A=>THRONESET&&!!A&&A.i
 function ctPic(R,X,Y,k){const P=CRYPTTHRONE.pal,t=CRYPTTHRONE.props[k];t.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+t.ox+x,Y+t.oy+y,1,1,P[r[x]])})}
 // D1PASS props (Art 1 DRAFT, Dec 23): Dungeon 1's old props as pictures (js/data/d1p_*.js, tools/d1props/), live (owner, Dec 24 01:16: "yes to everything ... I love the new altar"); ?d1props=0 = the old ones.
 const D1PROPS_ON=!(typeof location!=='undefined'&&/[?&]d1props=0/.test(location.search));
-function o3Prop(A,o){if(!OLD3||!A)return null;const k=o.kind,q=k+(o.opt?':'+o.opt:''),a=A.id+'/',L=O3USE[a+q]||O3USE[a+k]||O3USE[q]||O3USE[k];return L?D1SET[L[(o.x*7+o.y*3)%L.length]]||null:null}
+function o3Prop(A,o){if(!OLD3||!A)return null;const k=o.kind,q=k+(o.opt?':'+o.opt:o.cornerR?':r':''),a=A.id+'/',L=O3USE[a+q]||O3USE[a+k]||O3USE[q]||O3USE[k];return L?D1SET[L[(o.x*7+o.y*3)%L.length]]||null:null}
 function d1Prop(A,o){const o3=o3Prop(A,o);if(o3)return o3;if(!D1PROPS_ON||!(IN_D1(A)||D1ALL.has(o.kind)))return null;const L=D1USE[o.kind+':'+(o.opt||(o.cornerR?'r':''))]||D1USE[o.kind];return L?D1SET[L[(o.x*7+o.y*3)%L.length]]||null:null}
 // Has the finale's flood reached this carpet? Then it isn't drawn at all (owner, Dec 6; same tiles as the old carpet's check in drawCryptProp).
 function carpetSunk(A,o){if(A)for(let y=o.y;y<o.y+o.h;y++)for(let x=o.x;x<o.x+o.w;x++){const c=A.rows[y]&&A.rows[y][x];if(c&&AREA_TILES[c].tags.indexOf('flood')>=0)return true}return false}
@@ -1398,7 +1401,7 @@ const HS_GRIDS=[
   '..kgeeeeeeeegk..',
   '...kkkkkkkkkk...']];
 const HS_COL={k:'#0b0a0f',h:'#9a93a0',s:'#6b6470',d:'#4d4752',D:'#3a3343',m:'#4d6640',M:'#6a8a50',l:'#a8a48a',g:'#3e5434',e:'#3b3128',E:'#4e4132'};
-function drawGrave(R,bx,by,r,tx,ty){
+function drawGrave(R,bx,by,r,tx,ty){if(OLD3){o3Grave(R,bx,by,r,tx,ty);return}
   const a=ah(tx,ty,70),b=ah(tx,ty,71),c=ah(tx,ty,72),k=r<0.3?0:r<0.55?1:r<0.8?2:3,G=HS_GRIDS[k];
   const lean=k===2?(a<0.5?-1:1):(a<0.15?-1:a>0.88?1:0); // the tall slab always leans; now and then another does too
   const jit=c<0.2?-1:c>0.8?1:0; // a pixel off the line now and then: set by hand, not by a ruler
@@ -1418,7 +1421,7 @@ function drawGrave(R,bx,by,r,tx,ty){
 // the head, so it sits in the row like every other grave and says "grave", not "hole"; (2) a near-black pit with the lit far
 // wall showing (3/4 view: a pale cut rim on top, raw earth with a stony band, then black), framed by a dark outline so it
 // holds in the night; (3) a tall rounded heap of the dug-out earth beside it, lit top left, spilling onto the grass.
-function drawDug(R,bx,by,r){
+function drawDug(R,bx,by,r){if(OLD3){o3Pic(R,bx,by,'dug_grave');return}
   const FD='#5e4a34',FH='#7c6442',FL='#9a805a',FK='#2e241a',FE='#3e3124',PIT='#070606';
   const lean=r<0.5?1:0; // some headstones have tipped back, away from the hole
   [[0,15],[13,0],[15,5],[0,4]].forEach(([x,y],i)=>R(bx+x,by+y,i%2?1:2,1,i%2?FD:FE)); // dirt kicked about on the grass
@@ -1630,7 +1633,7 @@ function drawBridge(R,bx,by,topEnd,botEnd,lEdge=true,rEdge=true){
 function drawRubble(R,bx,by,r,area){
   opPic(R,'stones',bx,by,OP_TAKE.stones==='M'?stoneLook(area,r):'');
 }
-function drawFence(R,bx,by,l,rt,up,dn,grate,tx,ty){
+function drawFence(R,bx,by,l,rt,up,dn,grate,tx,ty){if(OLD3){o3Fence(R,bx,by,l,rt,up,dn,grate,tx,ty);return}
   // Iron fence: spear-topped bars joined by two rails; runs up and down the screen show as a post column.
   // Fences join (owner, Nov 20): bars only stand where the rails are, so a run never sticks out past a turn or an end,
   // and every corner or end gets one thick post with a cap that both runs meet. Old fences sag: here and there a bar is
@@ -1678,7 +1681,7 @@ function drawFence(R,bx,by,l,rt,up,dn,grate,tx,ty){
     R(bx+4,by+13,8,3,AP.out);R(bx+5,by+13,6,2,AP.stoneDk);R(bx+5,by+13,6,1,AP.stone);
     if(ah(tx,ty,99)<0.5)R(bx+5,by+14,2,1,AP.moss)}
 }
-function drawBrokenFence(R,bx,by,l,rt,up,dn,inHoriz,panel){
+function drawBrokenFence(R,bx,by,l,rt,up,dn,inHoriz,panel){if(OLD3){o3Gap(R,bx,by,l,rt,up,dn,inHoriz,panel);return}
   // A gap where the fence came down (owner, Nov 20: fallen fences make the world feel lived in). Whatever was standing
   // next to it ends in a snapped stub, and the panel lies flat on the ground outside the line where it fell, one bar bent
   // up off it. In a gap two tiles long only one tile holds the panel; the other gets a loose bar, so it never repeats.
@@ -1705,7 +1708,7 @@ function drawBrokenFence(R,bx,by,l,rt,up,dn,inHoriz,panel){
       bar(bx-7,by+y,12,1,AP.out);bar(bx-6,by+y,10,1,AP.ironHi);bar(bx-8,by+y,1,1,AP.ironTip)})}
   else{bar(bx-4,by+8,10,1,AP.out);bar(bx-3,by+7,9,1,AP.ironHi);bar(bx-5,by+8,1,1,AP.ironTip);bar(bx-4,by+9,10,1,dk)}
 }
-function drawSunkPanel(R,x,y){
+function drawSunkPanel(R,x,y){if(OLD3){o3Pic(R,x,y,'fsunk');return}
   // A fence panel that fell into the creek: it lies askew, one rail and the tops of its bars above the water, the rest
   // gone under; the current laps across it.
   const S=(a,b,w,h,c)=>R(x+a,y+b,w,h,c);
@@ -2074,7 +2077,7 @@ function drawCryptProp(g,R,o,X,Y,W,H,shadow){const k=o.kind,r=ah(o.x,o.y,90);
     if(r<0.34){const px=cx+sx*7,py=cy+sy*6;R(px-1,py-1,3,3,AP.out);R(px,py,1,1,'#5a3a2a');R(px-2,py-2,1,1,AP.out);R(px+2,py-2,1,1,AP.out);R(px-2,py+2,1,1,AP.out);R(px+2,py+2,1,1,AP.out)}
     return true}
   return false}
-function drawPillar(R,x,y){R(x,y,8,14,AP.out);R(x+1,y+2,6,11,AP.brick);R(x+1,y+2,2,11,AP.brickHi);R(x,y,8,3,AP.stoneDk2);R(x+1,y,6,1,AP.stone);R(x+1,y+6,6,1,AP.mortar);R(x+1,y+10,6,1,AP.mortar)}
+function drawPillar(R,x,y){if(OLD3){o3Pic(R,x,y,'gpost');return}R(x,y,8,14,AP.out);R(x+1,y+2,6,11,AP.brick);R(x+1,y+2,2,11,AP.brickHi);R(x,y,8,3,AP.stoneDk2);R(x+1,y,6,1,AP.stone);R(x+1,y+6,6,1,AP.mortar);R(x+1,y+10,6,1,AP.mortar)}
 
 /* ---------- Ruined Chapel props (v0.62, Vesper embers; shapes from tools/chapel_takes.py take A, references first) ----------
    What makes each one read: the bell's flared mouth and crown loop; the shrine's little roof over a lit niche on a post; the
@@ -2467,7 +2470,7 @@ function drawObj(g,R,o){
   const X=o.x*T+(o.ox||0),Y=o.y*T,W=o.w*T,H=o.h*T,k=o.kind;
   const shadow=(x,y,w,h)=>{g.fillStyle='rgba(0,0,0,0.35)';g.fillRect(x,y,w,h)};
   const bricks=(x,y,w,h,base,hi)=>{R(x,y,w,h,base);for(let yy=0;yy<h;yy+=4){R(x,y+yy,w,1,AP.mortar);const off=(yy/4)%2?4:0;for(let xx=off;xx<w;xx+=8)R(x+xx,y+yy,1,4,AP.mortar);if(hi)for(let xx=off+1;xx<w;xx+=8)R(x+xx,y+yy+1,3,1,hi)}};
-  if(tun2On(PAINT_A)&&tun2Obj(R,o,X,Y))return; // TUN1/PROP1 draft
+  if(tun2On(PAINT_A)&&!(OLD3&&/^(gnaw_pile|gnawed_bones|stalagmite)$/.test(o.kind)&&o3Prop(PAINT_A,o))&&tun2Obj(R,o,X,Y))return; // TUN1/PROP1 draft
   if(k==='frog_rock'){drawFrogRock(R,X,Y);return}
   if(chap3Obj(R,o,X,Y))return; // CHAP3 draft
   if(o.cp){cpPic(R,X,Y,o.cp);return}
@@ -3863,4 +3866,5 @@ function g2Road(A,types,at,d32,W,H){
     const r=ah(x,y,840);
     if(r<0.03&&dE[i]>1.5){d32[i]=C.pit;if(y>0&&!notR[i-W])d32[i-W]=C.lit}
     else if(r<0.036&&dE[i]>2&&x+1<W&&!notR[i+1]){d32[i]=C.peb;d32[i+1]=C.peb2;if(y+1<H&&!notR[i+W])d32[i+W]=C.pit}}}}
-
+// OLD3 (draft, ?old3=1): the crossroads bridge, the paddock's fence and gate and the frog's rock as pictures (js/data/o3_cross.js).
+if(OLD3){drawBridge=o3Bridge;drawRailFence=o3Rail;drawRailGate=o3Gate;drawFrogRock=o3Frog}

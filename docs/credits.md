@@ -68,3 +68,4 @@ Every asset in the game is listed here with its source and license.
 | Wind: bend maps for firs, pines and dead trees (js/data/wind2.js, tools/wind2/) | Made for this game (Claude, Dec 24) | Original |
 | Skeleton King's falling sword (js/data/king8.js `dsword`, tools/king2/moves.py) | Made for this game (Claude, Dec 24) | Original |
 | Hand lantern (js/data/handlantern.js, tools/handlantern/draw.py) | Made for this game (Claude, Dec 24) | Original |
+| OLD3 props: graveyard, hunter camp, chapel, crypt, rat tunnel, crossroads (js/data/o3_*.js, tools/old3/) | Made for this game (Claude, Dec 24) | Original |
