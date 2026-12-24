@@ -124,7 +124,7 @@ func world(area: String) -> Array:
 	return [s, a, p, log]
 
 
-## The bosses' own scripts have their own tests.
+## The bosses' own scripts have their own tests; here they stand still unless a check gives one back.
 func tame(s: GameState) -> void:
 	for m in s.mobs:
 		m.boss = null
@@ -201,17 +201,18 @@ func prior_room() -> void:
 	put(p, 22, 12)
 	run(a, 3.5)
 	# He vanishes: chest where he stood, the kill lands when his animation is over.
-	s.events.emit(&"boss_vanished", {"mob": prior.id, "x": prior.x, "y": prior.y, "hx": prior.hx, "hy": prior.hy, "secs": 1.0})
+	prior.boss = Bosses.make(&"prior")
+	Combat.hit_mob(s, prior, 9999.0, &"direct", "test", p)
 	run(a, 0.1)
 	var c: RoomChest = s.rooms.chests[-1]
 	ok(s.rooms.chests.size() == 2 and c.pop_at > s.time, "a chest will drop in where he vanished (the hall's own stays)")
 	put(p, c.x / 16 - 0.5, c.y / 16 - 0.5)
 	var copper := p.copper
-	run(a, 0.5)
-	ok(c.opened.is_empty(), "not there yet")
-	KillPayout.kill(s, prior, p)
+	run(a, 2.0)
+	ok(c.opened.is_empty() and lock.shut and f.state == Flood.State.FULL, "not there yet, and the water waits for his wail to end")
+	run(a, 0.4)
 	ok(lock.done and f.state == Flood.State.DRAINING and not s.map.blocked(22 * 16, 2 * 16) and not s.map.blocked(22 * 16 + 8, 16 * 16 + 8), "his end opens the door and the way down, and the water drains")
-	run(a, 0.8)
+	run(a, 0.3)
 	var got := heard(log, &"chest_opened")
 	ok(got.size() == 1 and got[0][1].coin >= 34 and got[0][1].coin < 68 and p.copper >= copper + 34 and got[0][1].items.size() >= 1, "the chest opens once it has landed: copper and gear")
 	run(a, 3.5)
@@ -234,6 +235,7 @@ func run_of_two_floors() -> void:
 			KillPayout.kill(s, m, p)
 			killed += 1
 	run(a, 1.0)
+	ok(s.spawns.all(func(sp: SpawnPoint) -> bool: return sp.no_respawn), "nothing comes back while you're inside")
 	ok(s.run.tally[p.id].kills == killed and s.run.tally[p.id].xp > 0, "the run counts kills and XP")
 	put(p, 22, 3)
 	p.x = 23 * 16
@@ -243,12 +245,17 @@ func run_of_two_floors() -> void:
 	tame(s)
 	ok(s.map.blocked(16 * 16 + 8, 29 * 16 + 8), "the Bellringer's gate is shut")
 	var pool := s.map.slow_tile.count(1)
-	KillPayout.kill(s, one(s, &"bellringer"), p)
-	ok(not s.map.blocked(16 * 16 + 8, 29 * 16 + 8) and s.map.slow_tile.count(1) == pool, "his end opens it; the cistern keeps its water")
+	var bell := one(s, &"bellringer")
+	var xp: int = s.run.tally[p.id].xp
+	bell.boss = Bosses.make(&"bellringer")
+	Combat.hit_mob(s, bell, 9999.0, &"direct", "test", p)
 	Travel.go(s, p, F1, "down")
+	ok(s.run.tally[p.id].kills == killed + 1 and s.run.tally[p.id].xp > xp, "leaving while the Bellringer is still vanishing: the kill counts")
 	ok(s.mobs.size() == up - killed and one(s, &"prior") == null and not s.map.blocked(22 * 16, 2 * 16), "back up: the dead stay dead, the way stays open")
+	run(a, 1.0)
 	Travel.go(s, p, F2, "up")
 	tame(s)
+	ok(one(s, &"bellringer") == null and not s.map.blocked(16 * 16 + 8, 29 * 16 + 8) and s.map.slow_tile.count(1) == pool, "his gate is open; the cistern keeps its water")
 	# The end: the last chest, the stairs out, the way back.
 	s.rooms.flood.start_rise(s, [{"x": 10, "y": 6, "at": 0.0}] as Array[Dictionary])
 	put(p, 12, 8)

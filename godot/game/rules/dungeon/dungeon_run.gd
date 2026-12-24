@@ -27,8 +27,13 @@ var _asked: Dictionary = {}          # player id -> where they stood when the wa
 var _heard: Array = []               # events since the last tick
 
 
-## Walking out of an area, while its monsters are still there.
+## Walking out of an area, while its monsters are still there. Timers die with the area, but a boss who has already
+## vanished is a kill you made: timers marked "settle" (monk.gd) are carried out now (the web's still land after you left).
 func leaving(s: GameState) -> void:
+	var owed := s.timers.filter(func(q: Dictionary) -> bool: return q.data.get("settle", false))
+	for q: Dictionary in owed:
+		s.timers.erase(q)
+		q.data.fn.call(s)
 	_digest(s)
 	s.rooms.left(s)
 
