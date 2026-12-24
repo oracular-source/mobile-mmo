@@ -567,7 +567,7 @@ for _r,_x,_y in(('pyre',24,21),('cage',27,26),('chest',15,22),('skulls',12,40)):
 # The Prior's fires: walk in with them lit, the gate, the flood and the dark, a moment of the fight, he goes, they catch again.
 SETUP['d1lights']=_boss%'prior'+"P.x=23*16;P.y=16*16+12;P.dir=-1;P.tx=null;W.focus={x:23*16,y:9*16};W.crop=[368,272];W.acts=[[20,()=>{P.y=13*16}],[190,()=>{m.finale=1;m.hp=0;killMob(m)}]];W.n=380;"
 for _k in('d1lights','d1dry','d1gate','d1fight','d1gateup','d1stairs'):AREA[_k]='dungeon1';VIEW[_k]=(1640,1200,1)
-# KING2 (Art 2, Dec 23): the Skeleton King's second look in his own throne room, true light (?king2=1). k2swing / k2hswing: his chop to all 8
+# KING2 (Art 2, Dec 23): the Skeleton King's second look in his own throne room, true light. k2swing / k2hswing: his chop to all 8
 # sides, head on / headless; k2walk: he follows you round; k2throw: his own rib from four sides; k2half: half health, head off, bats, headless
 # fight, death; k2dead: killed with his head still on.
 _k2=("const m=G.mobs.find(m=>m.def.boss);G.mobs.forEach(o=>{if(o!==m)o.dead=true});const x0=m.x,y0=m.y+34;m.x=x0;m.y=y0;m.state='chase';m.threat={p:999,pet:0};m.added=true;m.bolt=999;m.hp=m.maxhp*0.9;W.god=1;"
@@ -580,7 +580,7 @@ SETUP['k2throw']=_k2+"m.spd=0;[[60,30],[-60,20],[0,60],[10,-40]].forEach((q,i)=>
 SETUP['k2hthrow']=SETUP['k2throw']+_off
 SETUP['k2half']=_k2+"m.added=false;P.x=x0-22;P.y=y0+10;m.atk=0.9;W.acts=[[50,()=>{m.hp=m.maxhp*0.49}],[250,()=>{m.bolt=0.01}],[340,()=>{killMob(m)}]];W.crop=[160,130];W.n=500;"
 SETUP['k2dead']=_k2+"P.x=x0-26;P.y=y0+12;W.acts=[[14,()=>{killMob(m)}]];W.n=130;"
-for _k in ('k2swing','k2hswing','k2walk','k2throw','k2hthrow','k2half','k2dead'): AREA[_k]='crypt';QS[_k]='&king2=1';CLASS[_k]='warrior'
+for _k in ('k2swing','k2hswing','k2walk','k2throw','k2hthrow','k2half','k2dead'): AREA[_k]='crypt';CLASS[_k]='warrior'
 async def main(scene):
   os.makedirs(OUT,exist_ok=True)
   async with async_playwright() as p:

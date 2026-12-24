@@ -2216,3 +2216,5 @@ ORB1. ✅ **The Seeing Stone with the eye, live v0.620** (owner's pick B): the q
 - Art 2 Dec 20: the Ruined Chapel redrawn with a door that opens on stairs down; Gnawbone's hole is a mudslide; new crossroads sign; chapel and Town 1 trees spread out, a west camp, a fence beside the town wall (CHDOOR1, SINK2, THIN1)
 - Art 1 Dec 20: fallen logs and candles got a love pass: mossy, hollow and blown-over logs, melted candles, iron holders and skull candles, each where it fits (OLD1)
 - Godot Dec 20: first slice step 2: down the sinkhole into the rat tunnel, Gnawbone and his rats, the Pale Rat, bags, souls, saving, pinch zoom (godot-web link) (GODOT2)
+- Art 2 Dec 20: trees spread out in Wolfwood, round the graveyard and on the crossroads' north side; walk across the borders almost anywhere; a ring of trees round Ironshell's pond (THIN1)
+- Sound Dec 20: the game starts on the owner's sound mix (own sounds much softer, monsters softer, music and ambience fuller), every slider with room both ways; sliders reset once (SNDMIX1)

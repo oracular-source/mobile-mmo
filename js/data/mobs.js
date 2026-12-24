@@ -88,7 +88,7 @@ const TYPES={
   // The Skeleton King's bats (owner, Nov 29, v0.278): at half health he rips off his head and they pour out of his neck.
   // One hit kills one (owner, Nov 29 23:56: hp 1, any hit or area hit), low damage, they swoop round whoever he's fighting (swoop:1, js/world.js
   // batSwoop). Part of the boss: no XP, no loot (noxp). death:'puff' = bursts into violet dust.
-  kbat:{name:'a bone bat',img:'kbat',reach:12,death:'puff',lv:[7,7],hp:1,hpl:0,dmg:0.6,dmgl:0.25,spd:40,aggro:90,undead:1,armor:0,swoop:1,noxp:1},
+  kbat:{name:'a crypt bat',img:'kbat',reach:12,death:'puff',lv:[7,7],hp:1,hpl:0,dmg:0.6,dmgl:0.25,spd:40,aggro:90,undead:1,armor:0,swoop:1,noxp:1},
   boss1:{name:'the Skeleton King',img:'boss1',reach:19,death:'bones',deathHead:[5,0,13,10,24],lv:[7,7],hp:247,hpl:44,dmg:6.5,dmgl:2.4,spd:27,aggro:70,undead:1,armor:0.1,named:1,boss:1,zone:'Dungeon 1'}
 };
 // XP has three knobs (v0.34.1, owner Nov 19); tune these, never single mobs' XP or the XP-needed numbers:

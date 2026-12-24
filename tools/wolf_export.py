@@ -35,7 +35,7 @@ sys.path.insert(0, HERE)
 import ns_wolves as W  # noqa: E402
 import dir_wolf3 as DW  # noqa: E402
 import dir_greyfang3 as DG  # noqa: E402
-import dir_skel as DSk, dir_corpse as DCo, dir_king as DKi, dir_bride as DBd, dir_cult as DCu, dir_ashcaller as DAs  # noqa: E402
+import dir_skel as DSk, dir_corpse as DCo, dir_bride as DBd, dir_cult as DCu, dir_ashcaller as DAs  # noqa: E402
 import dir_chanter as DCh, dir_mender as DMe, dir_summoner as DSu, dir_deacon as DDe, dir_tallow as DTa  # noqa: E402
 import dir_boar as DBo, dir_smallrats as DSr, dir_bigrats as DBr, dir_beetles as DBe, dir_rend as DR  # noqa: E402
 
@@ -95,17 +95,7 @@ def undead(M):
     D = DCo.export(); L, R, g = DCo.OX - 6, DCo.OX + 22, DCo.OY + DCo.GROUND
     for d, v in D['v'].items(): v['idle'] = [patch(v['stand'], DCo.crop(c, L, R, g)) for c in DCo.idle(d)]
     D['ims'] = DCo.IDLE_MS; D['sh'] = 7; two_legged(M, 'dead', D, 'corpse ')
-    # the Skeleton King with his head on: the head pop standing, and the same pop over each walking beat
-    D = DKi.export(); g = DKi.OY + DKi.GROUND; a = DKi.OX + 12 - 15
-    lifts = sorted({max(0.5, l) for l in DKi.LIFT[1:]})
-    def cut(c):
-        top = min(y for y, q in enumerate(c) if set(q) != {'.'}); return [''.join(q[a:a + 31]) for q in c[top:g + 1]]
-    for d, v in D['v'].items():
-        v['idle'] = [patch(v['stand'], f) for f in v['idle']]
-        v['pop'] = [[patch(v['walk'][i], cut(DKi.hold(DKi.body(d, False, i, dy, pop=l), d, dy, DKi.CARRY))) for i, dy in enumerate((1, 0, 1, 0))] for l in lifts]
-    D.update(ims=DKi.POP_MS, lifts=[-1] + [lifts.index(max(0.5, l)) for l in DKi.LIFT[1:]], sh=10, keep=1); two_legged(M, 'boss1', D, 'king ')
-    D = DKi.export(True); D.update(sh=10, keep=1); two_legged(M, 'boss1h', D, 'headless king ')
-
+    # (the Skeleton King left here Dec 23: his second look is js/data/king8.js, tools/king2_export.py)
     # the Weeping Bride (owner OK'd Dec 15): her sway in every direction; her wail has no view of its own, so it stays front on
     D = DBd.export(); L, R, g = DBd.OX, DBd.OX + DBd.BW, DBd.OY + DBd.GROUND
     for d, v in D['v'].items(): v['idle'] = [patch(v['stand'], DBd.crop(f, L, R, g)) for f in DBd.VIEWS[d]['idle']]

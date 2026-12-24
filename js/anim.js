@@ -32,11 +32,9 @@ function petOff(e){if(!(e.swT>0))return{dx:0,dy:0};const p=1-e.swT/(e.swDur||SWI
 // (D.fade), and facing left it lines up with the standing picture (iw) instead of jumping a pixel.
 function deathLife(D){return D.t.reduce((a,b)=>a+b,0)+(D.hold||0)+(D.fade||0)}
 function animDeath(m){if(logMute)return;const img=IMG[m.def.img];if(!img)return;
-  if(m.type==='boss1'&&DIR_IMG.boss1)m.dir=-1; // the King falls facing you, sword in his right hand (M8)
-  if(KING2&&m.type==='boss1'){k8DeathStart(m);return} // his second look (js/king8.js)
-  if(m.kh){kingEndStart(m);return} // the headless Skeleton King: bats home, sword raised, then he crumbles into his cape (sword and crown left in front) (js/kinghead.js)
-  if(m.def.death==='puff'){fxBits(m.x,m.y-KH_LIFT-3,['#9a6aff','#4a3660','#2a2034','#d8b8ff'],9,22,4,0.7);return} // a bone bat bursts into violet dust
-  if(m.def.death==='bones'){if(m.type==='boss1')sfxMove('king_crumble',m);boneCollapse(m,img);return}
+  if(m.type==='boss1'){k8DeathStart(m);return} // the Skeleton King: bats home, then he falls apart (js/king8.js)
+  if(m.def.death==='puff'){fxBits(m.x,m.y-KH_LIFT-3,['#9a6aff','#4a3660','#2a2034','#d8b8ff'],9,22,4,0.7);return} // one of the King's bats bursts into violet dust
+  if(m.def.death==='bones'){boneCollapse(m,img);return}
   if(m.def.bcharge&&bcDeath(m))return; // the Boar boss staggers and fades (js/boarboss.js)
   const sr=m.def.float?3:Math.max(4,Math.round(img.w/2.4)); // the same shadow it had standing
   if(m.def.death==='flip'&&MOB_DEATH_IMG[m.def.img]){const k=m.def.img,vs=[k,k+'_2',k+'_3'].filter(v=>MOB_DEATH_IMG[v]),D=MOB_DEATH_IMG[vs[Math.floor(Math.random()*vs.length)]]; // a monster may have 2 more deaths, picked at random (looks only, so Math.random, not the game's dice)
@@ -179,7 +177,7 @@ function castFrame(m){const C=MOB_CAST_IMG[m.def.img];if(!C)return null;
 // on the same tick, so damage, timing and the sim are untouched. Your hurt number waits for the strike frame (the smear's
 // length, mobHurtWait). The Weeping Bride is the one exception (owner, Dec 16): claws out and swipe in one fast motion. ?eatkt=0 shows the old timing.
 const EATKT=!/[?&]eatkt=0\b/.test(location.search);
-const EATK_T={boss1:[0.81,0.05,0.08,0.16],malrec:[0.63,0.2,0.08,0.22],prior:[0.47,0.11,0.12,0.34],bellringer:[0.52,0.05,0.1,0.38],
+const EATK_T={boss1:[0.84,0.06,0.32,0.26],malrec:[0.63,0.2,0.08,0.22],prior:[0.47,0.11,0.12,0.34],bellringer:[0.52,0.05,0.1,0.38],
   gnaw:[0.54,0.05,0.08,0.12],greyfang:[0.62,0.06,0.16,0.16],oldscar:[0.33,0.05,0.08,0.11],skel:[0.48,0.05,0.08,0.11],boar:[0.37,0.05,0.08,0.12],ironshell:[0.58,0.05,0.08,0.14],bride:[0.16,0.08,0.08,0.12],dead:[0.54,0.05,0.08,0.14], // heavy
   wolf:[0.31,0.05,0.07,0.11],zealot:[0.39,0.05,0.07,0.13],ashcaller:[0.33,0.05,0.07,0.12],chanter:[0.39,0.05,0.07,0.13],deacon:[0.42,0.05,0.1,0.07],mender:[0.35,0.05,0.07,0.12],
   summoner:[0.33,0.05,0.07,0.12],acolyte:[0.39,0.05,0.07,0.13],brat:[0.51,0.05,0.07,0.12],palerat:[0.51,0.05,0.07,0.12], // mid
@@ -214,7 +212,7 @@ function mobAnim(m){let dx=0,dy=0;if(MOB_POSES[m.def.img])return{dx:0,dy:0}; // 
 function boneLaunch(m){m.casting.thrown=1;if(logMute)return;sfxMove('bone_fly',m);const img=IMG[m.def.img],h=(img&&img.h)||30;
   const P=m.casting.foe||player,slow=m.aslow>0&&m.slowCast?(m.aslowX||1.6):1,far=dist(m,P)>BOLT.range; // foe: thrown at another player (multiplayer)
   let tx=P.x,ty=P.y-8;if(far){const d=dist(m,P)||1;tx=m.x+(P.x-m.x)/d*BOLT.range;ty=m.y+(P.y-m.y)/d*BOLT.range} // out of range: it drops short
-  const H=KING2&&m.def.img==='boss1'?k8Hand(m,(m._b8&&m._b8.d)||'s',k8Off(m)?'h':''):null; // his own rib, from the hand that holds it
+  const H=m.def.img==='boss1'?k8Hand(m,(m._b8&&m._b8.d)||'s',k8Off(m)?'h':''):null; // his own rib, from the hand that holds it
   fxo.push({k:'bone',rib:!!H,m:m,x0:H?H.x:m.x+mobFaceX(m)*4,y0:H?H.y:m.y-h-4,tx:tx,ty:ty,home:!far,t:0,life:BONE_FLIGHT*slow,spin:m.dir,out:null})}
 // The hit lands (world.js tells us how it went): 'hit', 'dodge' or 'miss'.
 function boneLand(m,out){const b=fxo.find(f=>f.k==='bone'&&f.m===m&&!f.out);if(b)b.out=out}
@@ -279,10 +277,9 @@ function fxTick(dt){
   if(moveHeld.length)moveFree();
   for(let i=fxo.length-1;i>=0;i--){const f=fxo[i];f.t+=dt;
     if(f.k==='bone'){if(f.home){f.tx=player.x;f.ty=player.y-8}const p=Math.min(1,f.t/f.life),bx=f.x0+(f.tx-f.x0)*p,by=f.y0+(f.ty-f.y0)*p-Math.sin(Math.PI*p)*14;
-      if(Math.random()<0.8*fk)parts.push({x:bx+fr(-1,1),y:by+fr(-1,1),vx:fr(-4,4),vy:fr(-6,2),t:0,life:fr(0.25,0.5),col:Math.random()<0.35?'#9a7cc8':'#cfc6ae'}); // bone dust and a thread of grave-light
+      if(Math.random()<0.8*fk)parts.push({x:bx+fr(-1,1),y:by+fr(-1,1),vx:fr(-4,4),vy:fr(-6,2),t:0,life:fr(0.25,0.5),col:Math.random()<0.35?'#9a7cc8':'#8c8272'}); // bone dust and a thread of grave-light
       if(f.t>=f.life){fxo.splice(i,1);boneEnd(f,bx,by);continue}}
     else if(f.k==='bones')bonesTick(f,dt);
-    else if(f.k==='kingend')kingEndTick(f);
     else if(f.k==='king8')k8DeathTick(f);
     else if(f.k==='hands')handsTick(f);
     else if(f.k==='howl')howlTick(f,dt);
@@ -308,8 +305,8 @@ function bellSolid(f,on){const H=map.hit;if(!H)return;
 // clatters to the ground and lies there a moment.
 function boneEnd(f,x,y){sfxMove('bone_hit',{x:x,y:y}); // sound: it cracks and splinters where it lands
   const frag=(n,sp,up)=>{for(let k=0;k<n;k++)fxo.push({k:'frag',x:x,y:y,vx:fr(-1,1)*sp,vy:-fr(up*0.5,up),gy:(f.out==='hit'?player.y:y+8)+fr(-2,3),ang:fr(0,6.3),va:fr(-14,14),len:k?3:5,t:0,life:fr(0.9,1.4)})};
-  if(f.out==='hit'){fxBits(x,y,['#f6f0dc','#e8e0c8','#bdb49c','#9a7cc8'],14,34,10);frag(3,40,50)}
-  else if(f.out==='dodge'){fxo.push({k:'frag',rib:f.rib,x:x,y:y,vx:(x-f.x0>0?1:-1)*50,vy:-60,gy:y+10,ang:0,va:18,len:12,t:0,life:1.2});fxBits(x,y,['#cfc6ae'],5,18,4)}
+  if(f.out==='hit'){fxBits(x,y,['#c8bfa6','#8c8272','#8c8272','#5a4486'],12,34,10);frag(3,40,50)}
+  else if(f.out==='dodge'){fxo.push({k:'frag',rib:f.rib,x:x,y:y,vx:(x-f.x0>0?1:-1)*50,vy:-60,gy:y+10,ang:0,va:18,len:12,t:0,life:1.2});fxBits(x,y,['#8c8272'],5,18,4)}
   else{fxo.push({k:'frag',rib:f.rib,x:x,y:y,vx:f.spin*14,vy:-30,gy:y+6,ang:0,va:12,len:12,t:0,life:1.3});fxBits(x,y+6,['#6e6458','#8a7f70'],6,14,4)}}
 
 // A death drawn as frames ('flip'). Bodies that end lying on the floor (f.lie 'floor': every walking monster's death,
@@ -356,7 +353,7 @@ function fxDraw(){
     else if(f.k==='hands')handsDraw(f)
     else if(f.k==='dim'){const p=f.t/f.life;lx.globalAlpha=0.4*(p<0.25?p/0.25:p>0.75?(1-p)/0.25:1);lx.fillStyle='#000';lx.fillRect(Math.round(f.x)-400,Math.round(f.y)-300,800,600);lx.globalAlpha=1}
     else if(f.k==='bones')bonesDraw(f)
-    else if(f.k==='kingend')kingEndDraw(f);else if(f.k==='king8')k8DeathDraw(f)
+    else if(f.k==='king8')k8DeathDraw(f);else if(f.k==='frag')k8Rib(f.x,f.y,f.ang,f.t>f.life-0.3?Math.max(0,(f.life-f.t)/0.3):1,Math.min(6,f.len)) /* before the lighting, so the pieces match his own bones (owner, Dec 23: they were too bright) */
     else if(f.k==='flip')flipDraw(f,false)
     else if(f.k==='parc'||f.k==='pthrust')playerFxDraw(f)
 });finFxDraw()} // the finale bosses' dark shapes (js/malrec_finale.js)
@@ -367,7 +364,7 @@ function fxDrawLit(){
   drainDraw(); // v0.198: the Prior's flood swirling down (render.js)
   // The bone raised over his head while the cast bar fills, rising and trembling as it comes to the throw, grave-light
   // gathering into it.
-  for(let i=0;i<mobs.length;i++){const m=mobs[i];if(m.dead||!m.casting||!m.casting.bone||m.casting.thrown)continue;if(KING2&&m.def.img==='boss1'){k8CastGlow(m);continue}
+  for(let i=0;i<mobs.length;i++){const m=mobs[i];if(m.dead||!m.casting||!m.casting.bone||m.casting.thrown)continue;if(m.def.img==='boss1'){k8CastGlow(m);continue}
     const img=IMG[m.def.img],h=(img&&img.h)||30,p=Math.min(1,m.casting.t/m.casting.dur),sh=p>0.7?Math.round(fr(-1,1)*(p-0.7)*4):0;
     const bx=Math.round(m.x+mobFaceX(m)*(4+p*3))+sh,by=Math.round(m.y-h-2-p*6);
     boneGlow(bx,by,5+p*5,0.12+p*0.18);
@@ -380,8 +377,7 @@ function fxDrawLit(){
       lx.globalAlpha=0.35;lx.fillStyle='#000';lx.fillRect(Math.round(f.x0+(f.tx-f.x0)*p)-3,Math.round(f.y0+(f.ty-f.y0)*p)+9,7,2);lx.globalAlpha=1; // its shadow on the ground
       boneGlow(bx,by,8,0.22);
       for(let k=2;k>=1;k--){const q=f.t-k*0.022,[gx,gy]=pos(q);(f.rib?k8Rib:drawBone)(gx,gy,q*22*f.spin,f.rib?0.15*(3-k):12,f.rib?0:0.15*(3-k))} // a fading blur behind it as it spins
-      if(f.rib)k8Rib(bx,by,f.t*22*f.spin);else drawBone(bx,by,f.t*22*f.spin,12)}
-    else if(f.k==='frag'){const fade=f.t>f.life-0.3?(f.life-f.t)/0.3:1;if(f.rib)k8Rib(f.x,f.y,f.ang,fade);else drawBone(f.x,f.y,f.ang,f.len,fade)}})}
+      if(f.rib)k8Rib(bx,by,f.t*22*f.spin);else drawBone(bx,by,f.t*22*f.spin,12)}})}
 
 // ---------- Player attack poses (character lane, Nov 27; owner OK'd the draft 2 bodies and poses for all 14 classes) ----------
 // Looks only, same timing: when an attack or spell goes off (applyAbility), the body shows its pose for a moment, a

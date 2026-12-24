@@ -267,7 +267,7 @@ const SOUNDS={
     {wave:'triangle',f0:900,f1:1650,drop:0.16,dur:0.25,att:0.03,vol:0.5,vib:[24,70]},{wave:'triangle',f0:1650,f1:820,drop:0.5,dur:0.5,att:0.04,vol:0.5,at:0.14,vib:[19,90]},
     {wave:'sawtooth',f0:1650,f1:820,drop:0.5,dur:0.45,att:0.04,vol:0.14,at:0.14,bp:1400,q:2,vib:[19,90]},{wave:'noise',bp:1800,q:2,dur:0.4,att:0.06,vol:0.12,at:0.1,trem:[30,0.7]}]},
   // The Skeleton King's death (owner, Dec 14 22:17): a crumbling sound as he caves in and a clank as the sword lands.
-  // No crown sound (22:37): it never hits the floor, the skull crunches under it. Each is played by kingEndTick (js/kinghead.js) on the frame you see it.
+  // Each is played by k8DeathTick (js/king8.js) on the frame you see it.
   king_crumble:{vol:1.629,rev:0.08,max:1,gap:0.5,jit:0.03,layers:[
     {wave:'noise',bp:620,bp1:380,fdur:0.9,q:1,dur:0.95,att:0.03,vol:0.3,trem:[19,0.9]},
     {wave:'noise',bp:1500,bp1:900,fdur:1,q:1.6,dur:1.05,att:0.06,vol:0.16,trem:[31,1]},
@@ -282,6 +282,13 @@ const SOUNDS={
     {wave:'noise',bp:700,q:0.8,dur:0.04,vol:0.5,drive:2},
     {wave:'impulse',fix:0.41,hit:0.003,ring:0.35,modes:[[540,24,0.22,0.3],[1130,34,0.34,0.3],[1710,36,0.26,0.2],[2480,36,0.16,0.1]]},
     {wave:'impulse',fix:0.41,hit:0.002,ring:0.3,at:0.15,modes:[[560,24,0.1,0.12],[1170,34,0.16,0.14],[1760,36,0.12,0.09]]}]},
+  // the crown, the last thing to fall: smaller, lighter and higher than the sword, with a little rattle as it settles (back Dec 23: in
+  // his new death it does hit the floor, after the skull is dust)
+  king_crown:{vol:0.799,rev:0.14,max:1,gap:0.3,jit:0.02,layers:[
+    {wave:'impulse',fix:0.41,hit:0.002,ring:0.35,modes:[[1480,30,0.16,0.28],[2230,36,0.2,0.22],[3150,36,0.1,0.08]]},
+    {wave:'impulse',fix:0.41,hit:0.002,ring:0.3,at:0.11,modes:[[1540,30,0.1,0.16],[2310,36,0.12,0.13]]},
+    {wave:'impulse',fix:0.41,hit:0.002,ring:0.3,at:0.18,modes:[[1500,30,0.08,0.1],[2260,36,0.09,0.08]]},
+    {wave:'impulse',fix:0.41,hit:0.002,ring:0.3,at:0.23,modes:[[1520,30,0.06,0.06],[2280,36,0.07,0.05]]}]},
   // The Skeleton King's and the Weeping Bride's moves (owner's picks, Dec 14 22:37): the bone tumbles and splinters (B), the
   // gruesome head rip (A), bats with shrieks (B), her scream (B) with the ground breaking open under it.
   bone_fly:{max:2,gap:0.2,jit:0.03,vol:2.030,rev:0.04,layers:[{wave:'noise',bp:480,q:2.2,dur:0.045,att:0.02,vol:0.4},{wave:'noise',bp:560,q:2.2,dur:0.045,att:0.02,vol:0.5,at:0.1},{wave:'noise',bp:640,q:2.2,dur:0.045,att:0.02,vol:0.6,at:0.2}]},

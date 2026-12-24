@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 23',items:[
+    'The Skeleton King is redrawn from crown to cape: a bigger battered sword he swings with both hands, a bone throw where he tears out his own rib, crypt bats, and a new death. He turns to face you from every side.',
     'Dungeon 1: the stream running down the stairs in the Drowned Prior\'s room flows at half the speed.',
     'Dungeon 1: new stone everywhere, both floors: worn wet slabs, cold walls with moss and hanging weed, and a pool in the cistern that laps at its edge.',
     'The Drowned Prior\'s room is redrawn: wet cut stone, deep water that laps at its edge, a rusty gate, and stairs down watched by two stone monks. When the flood drains, a stream still runs from the pool down the stairs.',

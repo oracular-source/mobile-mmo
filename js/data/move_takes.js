@@ -92,13 +92,6 @@ const MOVE_TAKES={
     {wave:'sawtooth',f0:1180,f1:1120,drop:0.5,dur:0.5,att:0.08,vol:0.16,at:0.14,bp:1300,q:1.6,trem:[33,0.7]},{wave:'triangle',f0:1120,f1:470,drop:0.55,dur:0.55,att:0.06,vol:0.32,at:0.68,vib:[9,120]}]},
   // Optional, under the wail: the ground breaking open as the two dead come up
   dead_rise:{vol:0.321,rev:0.06,layers:[{wave:'noise',lp:700,lp1:350,fdur:0.5,dur:0.55,att:0.05,vol:0.6,drive:2,trem:[13,0.9]},{wave:'noise',bp:900,q:1.2,dur:0.4,att:0.04,vol:0.2,at:0.08,trem:[23,1]},{wave:'sine',f0:150,f1:85,drop:0.2,dur:0.3,att:0.02,vol:0.4}]},
-  // Retired 22:37: the King's crown landing (the skull crunches under it, so it never hits the floor)
-  // the crown: smaller, lighter and higher than the sword, with a quick little rattle as it settles
-  king_crown:{vol:0.799,rev:0.14,max:1,gap:0.3,jit:0.02,layers:[
-    {wave:'impulse',fix:0.41,hit:0.002,ring:0.35,modes:[[1480,30,0.16,0.28],[2230,36,0.2,0.22],[3150,36,0.1,0.08]]},
-    {wave:'impulse',fix:0.41,hit:0.002,ring:0.3,at:0.11,modes:[[1540,30,0.1,0.16],[2310,36,0.12,0.13]]},
-    {wave:'impulse',fix:0.41,hit:0.002,ring:0.3,at:0.18,modes:[[1500,30,0.08,0.1],[2260,36,0.09,0.08]]},
-    {wave:'impulse',fix:0.41,hit:0.002,ring:0.3,at:0.23,modes:[[1520,30,0.06,0.06],[2280,36,0.07,0.05]]}]},
   // Picked Dec 14 23:14: grasp B, wake B, ash A, shade B, now in SOUNDS (prior_grasp, candle_wake, ash_bolt, shadow_bolt).
   // ---- Round 4 (Dec 14 22:52): the Drowned Prior's hands, Malrec's Candle Wake, the cult's Ash Bolt and the Acolyte's Shadow Bolt.
   // Grasp of the Deep, as the hands come up. A · the water bursts open in three places, then sucks back down

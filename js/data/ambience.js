@@ -566,7 +566,7 @@ const AMBIENCE={
     // AMB_CRITTER drip_earth / dirt_*); claws skitter from a real rat near you.
     {s:'amb_rt_scurry',at:'mob:trat,brat,palerat,gnaw',nearest:1,range:9,every:[12,28],pitch:[0.9,1.1]},
     {s:'amb_rt_squeak',at:'far',every:[25,50],pitch:[0.9,1.15]}]},
-  // Crypt (owner liked it): drips; bones rattle from the skeleton nearest you (mob:); bone bats chitter as they flit;
+  // Crypt (owner liked it): drips; bones rattle from the skeleton nearest you (mob:); bats chitter as they flit;
   // stone grinding on the sarcophagi; the braziers crackle.
   crypt:{bed:'bed_ug_crypt',loops:[{bed:'bed_brazier',at:'obj:brazier',range:4}],spots:[
     // drips cut (owner, Dec 14: there's no water in the crypt)
@@ -730,9 +730,8 @@ Object.assign(AMB_SOUNDS,{
 });
 Object.assign(AMB_LABEL,{crit_hoof:'deer hoof',crit_clop:'horse hoof',spark_pop:'campfire spark',splash_in:'stepping into water',
   crit_plop:'frog splash',crit_bubble:'marsh bubble pop',fish_swirl:'cave fish',fish_out:'fish leaping out',tree_rustle:'leaves rustling',orb_twinkle:"wizard's orb",king_pop:'King lifts his head',king_seat:'King sets it back'});
-// Monster idle moments (by picture, s into the idle loop; js/data/mob_idle.js ms): the King's skull leaves his neck at
-// 2.53 s (after the 2.4 s rest and the 0.13 s grip) and is back on at 3.39 s.
-const AMB_IDLE={boss1:[{at:2.53,s:'king_pop',range:12},{at:3.39,s:'king_seat',range:12}]};
+// Monster idle moments with a sound: {picture: [{at: seconds into its idle loop, s, range}]}. None now (the King's head pop went with his old look, Dec 23).
+const AMB_IDLE={};
 
 // Takes (owner, Dec 14 14:52; soundboard, not in the game until he picks). Water research: water's sound is mostly tiny air
 // bubbles ringing as they form (Minnaert), each a short tone whose pitch RISES as it nears the surface; a splash is a soft

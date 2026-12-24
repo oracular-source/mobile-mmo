@@ -227,10 +227,6 @@ function mobDirView(m){const V=m._nsv;
   return V.d8}
 // How far ahead of him, left or right, the way he's turned (the King's thrown bone): 1 = right, 0 = toward or away from you.
 function mobFaceX(m){const D=DIR_IMG[m.def.img],d=D&&D.keep&&m._nsv&&m._nsv.d8;return d?({e:1,w:-1,n:0,s:0}[d]!==undefined?{e:1,w:-1,n:0,s:0}[d]:d[1]==='e'?0.5:-0.5):m.dir}
-// The headless King's held-up skull, drawn last (owner, Dec 15): it looks the way he walks or stands, but at you when he attacks.
-function kingSkull(m,D,d,b,x,y,mmv){const A=b?D.at.b[b.view][b.beat]:(q=>mmv?q.walk[Math.floor(m.walk*6)%4]:Math.floor(time*6)%3?q.stand:q.stand2)(D.at.v[d]);let f=d;
-  if(b)f=mobDir8(null,m.swT>0&&m.swx!==undefined?m.swx:(m.aimX||m.x)-m.x,m.swT>0&&m.swy!==undefined?m.swy:(m.aimY||m.y)-m.y);
-  const im=D.skull[f];lx.drawImage(im.c,Math.round(x)+A[0]-6,Math.round(y)+A[1]-im.h)}
 // A view's picture: the view itself, or the right-facing one mirrored. Returns {im, flip}.
 function dirPick(D,d){if(D.v[d])return{v:D.v[d],flip:false};return{v:D.v[d.replace('w','e')],flip:true}}
 // Draw a frame of a view with its left edge where the stand's would be (+ ox), feet on the ground row; mirrored by the stand.
@@ -1689,7 +1685,7 @@ function renderFrame(){
     if((m.lying||m.getUp>0)&&lieDraw(m))return; // face down in the cistern, or getting up out of the water (js/world.js lieUp)
     const img=IMG[m.def.img];
     // Ash wisps (v0.62) hover: a small shadow, a slow bob, the flame flickering between two frames, a thread of smoke.
-    if(m.def.swoop){kbatDraw(m);return} // the Skeleton King's bats fly, flapping, over their shadows (js/kinghead.js)
+    if(m.def.swoop){k8BatDraw(m);return} // the Skeleton King's bats fly, flapping, over their shadows (js/king8.js)
     if(m.def.float){const bob=Math.round(Math.sin(time*3+m.hx)*1.5),fpf=poseFrame(m);shadow(m.x,m.y,3);if(fpf){const lg=poseLunge(m);drawPose(fpf,m.x+lg.dx,m.y-5+bob+lg.dy,m.dir,img.w)}else drawSprite(Math.floor(time*8+m.hx)%2?(IMG[m.def.img+'2']||IMG.wisp2):img,m.x,m.y-5+bob,m.dir,0,false);
       if(Math.random()<0.2*fk)parts.push({x:m.x+(Math.random()-0.5)*2,y:m.y-6+bob,vx:(Math.random()-0.5)*4,vy:-9,t:0,life:0.9,col:'#6a6670'});return}
     const mmv=mobMoveTrack(m)&&!(m.root>0); // legs move when it really moves (was: by state, so a mob still in reach slid with frozen legs)
@@ -1697,21 +1693,19 @@ function renderFrame(){
     const an=mobAnim(m),fim=img.steps?(mmv?(!an.dx&&!an.dy&&idleWalkFrame(m,img))||walkFrame(img,m.walk,mmv).im:(!an.dx&&!an.dy&&!(m.stun>0)&&mobIdleFrame(m))||img):(!mmv&&!an.dx&&!an.dy&&!(m.stun>0)&&mobIdleFrame(m))||img,fb=img.steps?0:(mmv?(Math.floor(m.walk*6)%2):0);
     const BB=bcFrame(m,mmv),B8=BB||b8Frame(m,mmv); // BB: the Boar boss (js/boarboss.js) // the Drowned Prior in 8 directions, every pose a picture (js/boss8.js, PB8); the paths below are skipped for him
     const hp=B8?null:howlFrame(m); // Greyfang's howl pose while he howls, running legs and all (js/anim.js)
-    const khd=!!m.kh&&!!DIR_IMG.boss1h&&khE(m)>=khT().out; // the King once his head is off
-    const pf=hp||B8?null:khd?poseFrame(m):kingHeadFrame(m)||malrecFrame(m,mmv)||poseFrame(m); // malrecFrame: Brother Malrec, every pose (js/malrec_fight.js); kingHeadFrame: the Skeleton King tearing his head off, then headless (js/kinghead.js); an attack frame: the skeleton's swing, the wolf's bite (js/anim.js)
+    const pf=hp||B8?null:malrecFrame(m,mmv)||poseFrame(m); // malrecFrame: Brother Malrec, every pose (js/malrec_fight.js); an attack frame: the skeleton's swing, the wolf's bite (js/anim.js)
     // 8 directions (DIR_IMG): a bite (or Old Scar's rend) toward the target, or the walk / stand view; stuns, sleep, casts
     // and howls keep the side pictures below.
-    const DV=B8?null:khd?DIR_IMG.boss1h:DIR_IMG[m.def.img],dsd=DV&&(hp||!DV.keep&&(m.casting||m.stun>0||m.mez>0)),db=DV&&!dsd?dirRend(m,DV)||dirBite(m,DV,pf)||dirCast(m,DV,pf)||(!pf&&!mmv&&riteCast(m,DV)):null; // dirBite: null for a cast or rend frame
-    let dwf=null;if(DV&&!dsd&&!db&&!pf){const d=mobDirView(m),p=dirPick(DV,d),di=khd?(!mmv&&!(m.stun>0)&&Math.floor(time*6)%3===0?p.v.stand2:null):!an.dx&&!an.dy&&!(m.stun>0)&&!(DV.keep&&(m.casting||m.mez>0))?dirIdle(m,d,p,mmv):null; // di: its idle loop side-on (ID1)
+    const DV=B8?null:DIR_IMG[m.def.img],dsd=DV&&(hp||!DV.keep&&(m.casting||m.stun>0||m.mez>0)),db=DV&&!dsd?dirRend(m,DV)||dirBite(m,DV,pf)||dirCast(m,DV,pf)||(!pf&&!mmv&&riteCast(m,DV)):null; // dirBite: null for a cast or rend frame
+    let dwf=null;if(DV&&!dsd&&!db&&!pf){const d=mobDirView(m),p=dirPick(DV,d),di=!an.dx&&!an.dy&&!(m.stun>0)&&!(DV.keep&&(m.casting||m.mez>0))?dirIdle(m,d,p,mmv):null; // di: its idle loop side-on (ID1)
       dwf={im:di||(mmv?dirWalk(DV,p.v,m):p.v.stand),sw:p.v.stand.w,flip:p.flip,d:d}}
-    if(m.kh&&!khd&&DV)m._nsv.d8='s'; // he tears his head off facing you (M8)
     const NV=DV||B8?null:NS_IMG[m.def.img],nv=NV?mobNsView(m,!!(hp||pf||m.casting||m.stun>0||m.mez>0||an.dx||an.dy||(m.wuEnd&&m.wuEnd>time))):'';
-    const nim=nv?(mmv?NV[nv].walk[Math.floor(m.walk*6)%4]:NV[nv].stand):null;m._nsh=nim?nim.h:dwf?dwf.im.h+(khd?3:0):db?db.f.im.h:0; // _nsh: the name over its head sits on the taller front/back picture
+    const nim=nv?(mmv?NV[nv].walk[Math.floor(m.walk*6)%4]:NV[nv].stand):null;m._nsh=nim?nim.h:dwf?dwf.im.h:db?db.f.im.h:0; // _nsh: the name over its head sits on the taller front/back picture
     if(!B8)shadow(m.x,m.y,nim?Math.max(3,Math.round(nim.w/2.6)):(dwf||db)&&DV.sh?DV.sh:dwf||db?Math.max(3,Math.round((dwf?dwf.sw:db.sw)/2.6)):m.def.shadow||Math.max(4,Math.round(img.w/2.4))); // shadow field: sized to the body when a staff widens the picture (Malrec); narrower from the front or back, like the horse
     if(m.def.rare){ // RS1 (owner, Dec 14): a rare stands in its own soft light (see the lights list below), with no glowing ellipse over its shadow
       if(Math.random()<0.12*fk)parts.push({x:m.x+(Math.random()-0.5)*img.w,y:m.y-Math.random()*img.h,vx:0,vy:-8,t:0,life:0.7,col:'#e6dcff'})} // the faint glow that says "rare" (visual only, no game rolls)
     if(m.mf)malFloor(m); // Brother Malrec: the shadows of his fires (js/malrec_fight.js)
-    if(BB)bcPaint(m,BB);else if(B8)b8Paint(m,B8);else if(dwf){const aw=DV.wh&&ashWhirlAt(m,DV,dwf,mmv);if(aw)ashPaint(aw[0],m,DV.pal);drawDirFrame(dwf.im,dwf.sw,0,0,m.x,m.y+1,dwf.flip);if(aw)ashPaint(aw[1],m,DV.pal);if(khd)kingSkull(m,DV,dwf.d,null,m.x,m.y+1,mmv)}else if(db){const lg=poseLunge(m);drawDirFrame(db.f.im,db.sw,db.f.ox,db.f.by,m.x+lg.dx,m.y+1+lg.dy,db.flip);if(khd)kingSkull(m,DV,db.view,db,m.x+lg.dx,m.y+1+lg.dy)}else if(nim)drawSprite(nim,m.x,m.y+1,1,0,false);else if(hp)drawSprite(walkFrame(hp,m.walk,mmv).im,m.x+an.dx,m.y+1+an.dy,m.dir,0,false);else if(pf){const lg=poseLunge(m);drawPose(pf,m.x+lg.dx,m.y+1+lg.dy,m.kh&&DV?-1:m.dir,img.w)}else drawSprite(fim,m.x+an.dx,m.y+1+an.dy,m.dir,fb,false);
+    if(BB)bcPaint(m,BB);else if(B8)b8Paint(m,B8);else if(dwf){const aw=DV.wh&&ashWhirlAt(m,DV,dwf,mmv);if(aw)ashPaint(aw[0],m,DV.pal);drawDirFrame(dwf.im,dwf.sw,0,0,m.x,m.y+1,dwf.flip);if(aw)ashPaint(aw[1],m,DV.pal);}else if(db){const lg=poseLunge(m);drawDirFrame(db.f.im,db.sw,db.f.ox,db.f.by,m.x+lg.dx,m.y+1+lg.dy,db.flip);}else if(nim)drawSprite(nim,m.x,m.y+1,1,0,false);else if(hp)drawSprite(walkFrame(hp,m.walk,mmv).im,m.x+an.dx,m.y+1+an.dy,m.dir,0,false);else if(pf){const lg=poseLunge(m);drawPose(pf,m.x+lg.dx,m.y+1+lg.dy,m.dir,img.w)}else drawSprite(fim,m.x+an.dx,m.y+1+an.dy,m.dir,fb,false);
     if(m.root>0){lx.fillStyle='#5e3e24';for(let i=-5;i<=5;i+=2)lx.fillRect(Math.round(m.x)+i,Math.round(m.y)-((i+Math.floor(time*3))%3===0?2:1),1,2);lx.fillStyle='#3f6b3a';lx.fillRect(Math.round(m.x)-4,Math.round(m.y)-3,1,1);lx.fillRect(Math.round(m.x)+4,Math.round(m.y)-2,1,1)}
     if(m.snare>0&&Math.floor(time*3)%2===0){
       lx.fillStyle='#5f9ea0';lx.fillRect(Math.round(m.x)-3,Math.round(m.y),1,1);lx.fillRect(Math.round(m.x)+3,Math.round(m.y),1,1);lx.fillRect(Math.round(m.x),Math.round(m.y)+1,1,1)}
@@ -1829,7 +1823,7 @@ function renderFrame(){
   wx.setTransform(1,0,0,1,0,0);wx.globalAlpha=1;wx.globalCompositeOperation='source-over';wx.drawImage(ocv,0,0);wx.drawImage(dark,0,0);wx.globalCompositeOperation='lighter';wx.drawImage(glo,0,0);wx.globalCompositeOperation='source-over';
   layRuns(wcv,runsOff);cx.setTransform(S,0,0,S,0,0);perfSub(3);
   flmCover();drawGlows();flmUncover();perfSub(4); // FL1: the glows, then the flames somebody stands in front of
-  lx.save();lx.translate(-camX,-camY);fxDrawLit();kingHeadDraw(1);soulDraw();passMarks();perfSub(5);castGlowDraw();auraDraw();perfSub(6);peersHere().forEach(p=>{castGlowDraw(p);auraDraw(p)});if(run.stairs&&curArea()&&curArea().instance)drawStairsShaft(run.stairs);lx.restore(); // the Bone Throw, over the dark (js/anim.js)
+  lx.save();lx.translate(-camX,-camY);fxDrawLit();k8Lit();soulDraw();passMarks();perfSub(5);castGlowDraw();auraDraw();perfSub(6);peersHere().forEach(p=>{castGlowDraw(p);auraDraw(p)});if(run.stairs&&curArea()&&curArea().instance)drawStairsShaft(run.stairs);lx.restore(); // the Bone Throw, over the dark (js/anim.js)
   perfSub(7);pastHide();perfPart(3);
   cx.setTransform(1,0,0,1,0,0); // back to screen pixels for the crisp text layer
   // Crisp text layer

@@ -3,94 +3,46 @@
  "title": "Art 2 lane",
  "clips": [
   {
-   "version": "v0.934",
+   "version": "v0.939",
    "date": "2026-12-23",
    "lane": "art2",
-   "tag": "draft",
-   "file": "v0.934-king-swing8.gif",
-   "title": "DRAFT: King, two-handed chop, all 8 sides",
-   "note": "In his throne room at true light. You step round him; the blade lands on you from every side.",
+   "tag": "fight",
+   "file": "v0.939-snd-kdeath-solo.mp4",
+   "title": "IN GAME: King, his death with only its own sounds (turn the sound on)",
+   "note": "The bones crumble, the sword clanks as it lands flat, and the crown rings as it hits the floor last.",
    "ask": [
-    "1. Put the new King in the game as he is here: walk, chop, throw, headless moves and bats? My pick: yes."
+    "1. Do the sword and the crown sound right as they land? My pick: yes."
    ]
   },
   {
-   "version": "v0.934",
+   "version": "v0.939",
    "date": "2026-12-23",
    "lane": "art2",
-   "tag": "draft",
-   "file": "v0.934-king-walk.gif",
-   "title": "DRAFT: King, following you round",
-   "note": "He turns through all 8 directions as he walks."
+   "tag": "fight",
+   "file": "v0.939-snd-kdeath.mp4",
+   "title": "IN GAME: King, his death with the room around it (turn the sound on)",
+   "note": "The same moment with the crypt's own sounds."
   },
   {
-   "version": "v0.934",
+   "version": "v0.939",
    "date": "2026-12-23",
    "lane": "art2",
-   "tag": "draft",
-   "file": "v0.934-king-plain-chop.gif",
-   "title": "DRAFT: King, the chop up close, all 8 views",
-   "note": "Plain background so you can check the pixels. From behind, the sword comes down past his head."
-  },
-  {
-   "version": "v0.934",
-   "date": "2026-12-23",
-   "lane": "art2",
-   "tag": "draft",
-   "file": "v0.934-king-throw.gif",
-   "title": "DRAFT: King, Bone Throw from four sides",
-   "note": "He cracks out his own rib, holds it up, and throws that same rib.",
+   "tag": "fight",
+   "file": "v0.939-king-bats.gif",
+   "title": "IN GAME: King, plain crypt bats",
+   "note": "Fur, ears and leather wings, a bit bigger than the little ones in the crypt, with small purple eyes.",
    "ask": [
-    "2. Each throw takes one more rib, up to three, and the gaps stay until he heals. Keep that? My pick: yes."
+    "2. Are these the regular bats you meant? My pick: yes."
    ]
   },
   {
-   "version": "v0.934",
+   "version": "v0.939",
    "date": "2026-12-23",
    "lane": "art2",
-   "tag": "draft",
-   "file": "v0.934-king-half-health.gif",
-   "title": "DRAFT: King, half health to death",
-   "note": "Head off, bats, the headless chop and throw. The bats fly home when he dies.",
-   "ask": [
-    "3. Does his death look natural in the room, ending as a cape, bones and his crown? My pick: yes."
-   ]
-  },
-  {
-   "version": "v0.934",
-   "date": "2026-12-23",
-   "lane": "art2",
-   "tag": "draft",
-   "file": "v0.934-king-death.gif",
-   "title": "DRAFT: King, killed with his head still on",
-   "note": "The same ending if you kill him before he tears it off."
-  },
-  {
-   "version": "v0.934",
-   "date": "2026-12-23",
-   "lane": "art2",
-   "tag": "draft",
-   "file": "v0.934-king-headless-swing8.gif",
-   "title": "DRAFT: King headless, chop, all 8 sides",
-   "note": "One-handed; the skull looks where he faces."
-  },
-  {
-   "version": "v0.934",
-   "date": "2026-12-23",
-   "lane": "art2",
-   "tag": "draft",
-   "file": "v0.934-king-plain-headless-chop.gif",
-   "title": "DRAFT: King headless, the chop up close, all 8 views",
-   "note": "Plain background so you can check the pixels."
-  },
-  {
-   "version": "v0.934",
-   "date": "2026-12-23",
-   "lane": "art2",
-   "tag": "draft",
-   "file": "v0.934-king-headless-throw.gif",
-   "title": "DRAFT: King headless, Bone Throw from four sides",
-   "note": "He leaves the sword standing in the floor and throws with that hand, so the skull never leaves the other."
+   "tag": "fight",
+   "file": "v0.939-king-bones.gif",
+   "title": "IN GAME: King, the broken rib",
+   "note": "The pieces now match his own bones and sit in the room's light."
   }
  ],
  "sub": "Only new work you haven't passed yet. Each question sits right under its clip. Once you pass something, it leaves this page."

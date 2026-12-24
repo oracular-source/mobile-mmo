@@ -367,7 +367,7 @@ function bossThink(m,dt){
   // v0.278: his head and bats (kingHeadStart below). He starts it at half health once any Bone Throw is out of his hand,
   // and stands still tearing his head off until the tell and the rip are done (kingHeadTick runs the clock).
   if(m.kh&&!m.kh.out)return true;
-  if(!m.added&&!m.casting&&m.hp<m.maxhp/2&&!KINGHEAD_OLD){m.added=true;kingHeadStart(m);return true}
+  if(!m.added&&!m.casting&&m.hp<m.maxhp/2){m.added=true;kingHeadStart(m);return true}
   if(m.casting){m.casting.t+=dt;
     if(m.casting.bone&&!m.casting.thrown&&m.casting.t>=m.casting.dur-BONE_FLIGHT)boneLaunch(m); // thrown a moment early so it lands with the hit (looks only)
     if(m.casting.t<m.casting.dur)return true;
@@ -385,15 +385,13 @@ function bossThink(m,dt){
   const bf=net.state==='on'?castFoe(m):player; // multiplayer: he throws at whoever he's fighting
   if(m.bolt<=0&&dist(m,bf)<BOLT.range&&sightClear(m,bf)){m.casting={name:'Bone Throw',t:0,dur:BOLT.cast,bone:1};if(bf!==player)m.casting.foe=bf;
     log('The Skeleton King raises a bone to throw! Stun or fear him, or get out of range.','#c8a0ff');return true}
-  if(!m.added&&m.hp<m.maxhp/2){m.added=true;log('The Skeleton King calls the dead to its side!','#ffb37a'); // ?kinghead=0: the old skeleton call, to compare
-    [[-18,6],[18,6],[0,16],[-24,-6],[24,-6],[-12,18],[12,18],[0,-14]].slice(0,bossAdds(2)).forEach(o=>{const sp={type:'cskel',x:m.x+o[0],y:m.y+o[1],timer:0,mob:null,group:null,lv:[5,5],noRespawn:true};if(blocked(sp.x,sp.y)){sp.x=m.x;sp.y=m.y}const a=spawn(sp);a.state='chase';addAggro(a,m);burst(a.x,a.y-6,'#b48cff',8)})}
   return false;
 }
 
 // The Skeleton King's head and bats (owner, Nov 29, v0.278; replaces his half-health skeleton call). At half health he
 // grips his skull (the tell, about 1.3 s, standing still), rips it off, and bats pour out of his open neck: KING_BATS.solo,
 // the same count in a group (bossAdds, js/spawns.js; perPlayer 0 since v0.335). The bats are real mobs (kbat in js/data/mobs.js): fragile, low damage,
-// swooping round whoever he's fighting. He fights on headless, holding his head up high (looks: js/kinghead.js). When he
+// swooping round whoever he's fighting. He fights on headless, holding his head up high (looks: js/king8.js). When he
 // dies, the living bats are gone at once (they fly back into him, looks only) and he dies as normal: XP, loot, quest.
 // m.kh: e = seconds into the move (the rules' own clock, so it runs the same in the sim), n = bats out so far, want = how
 // many, out = the tell is over, bats = the bat mobs.
@@ -405,7 +403,7 @@ function kingHeadTick(m,dt){const K=m.kh,T=khT();K.e+=dt;
   if(m.mirror)return;
   if(!K.out&&K.e>=T.out){K.out=true;log('The Skeleton King tears off his head, and bats pour out of his neck!','#ffb37a')}
   while(K.n<K.want&&K.e>=T.born+K.n*KH_STAGGER)kingBatOut(m,K.n++)}
-function kingBatOut(m,i){const n=m.kh.want,N=khNeck(m);
+function kingBatOut(m,i){const n=m.kh.want,N={x:Math.round(m.x)+(m.dir<0?0:-1)};
   const sp={type:'kbat',x:N.x,y:m.y+2,timer:0,mob:null,group:null,lv:[m.lv,m.lv],noRespawn:true};if(blocked(sp.x,sp.y)){sp.x=m.x;sp.y=m.y}
   const b=spawn(sp);b.lord=m;b.state='chase';b.atPull=1;
   b.threat={p:m.threat.p,pet:m.threat.pet};if(m.threat.a){b.threat.a=Object.assign({},m.threat.a);b.allyHad=m.allyHad}addAggro(b,m); // they go for whoever he's fighting (addAggro: or the nearest living player, multiplayer)
@@ -424,7 +422,7 @@ function batSwoop(m,v,d,dt,spd){
 // Gone without a kill: no XP, no loot, no log line, off the guest's list too.
 function batGone(o){o.dead=true;o.hp=0;if(o.sp){o.sp.timer=Infinity;o.sp.mob=null}if(player.target===o)player.target=null;
   if(o.mirror&&typeof mirrors!=='undefined')mirrors.delete(o.nid);setTimeout(()=>{const i=mobs.indexOf(o);if(i>=0)mobs.splice(i,1)},0)} // later, not mid-loop
-// He dies (killMob, before his death plays): note where each living bat is (they fly home into his neck, js/kinghead.js)
+// He dies (killMob, before his death plays): note where each living bat is (they fly home into his neck, js/king8.js)
 // and take them out of the fight. A guest's copy does the same with its copies of the host's bats.
 function kingDeathBats(m){const live=(m.mirror?mobs.filter(o=>o.mirror&&o.def.swoop):m.kh.bats).filter(o=>!o.dead);
   m.kh.back=live.map(o=>({x:o.x,y:o.y}));live.forEach(batGone)}

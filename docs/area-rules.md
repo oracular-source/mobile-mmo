@@ -1155,9 +1155,9 @@ Clumps of trees used as walls read as a crammed mass ("they're so crammed ... I 
 - **Tree outlines, LINES1 (owner, Dec 23: "draft A is kind of the move ... just having the darker colors is the move").** Every tree's black outline becomes its own darkest colour: leaves the mid-dark of its greens, bark its darkest bark. Dead trees too; faint is fine ("it's fine that they look faint"). Black lines are for people, monsters and small details. Today done when the pictures load (`TREELINE`, `treeLinePic` in js/area.js; `?treeline=0` shows the old line); bake it into tools/trees2 before the Godot export.
 - **Town 1 without black lines, LINES1 (owner, Dec 23 20:36: "everything looks great, let's put it in, slate is my pick").** The smith (slate roof, take A), the bank, the wizard's tower, well, wagon, barrels, bench as pictures (`tools/townbld2`, `tools/townprops2` -> js/data/townbld2.js, townprops2.js); the lanterns and the stable keep their designs with black swapped for each material's darkest shade (`tools/lines1/recolor.py` -> lantern3.js, stable3.js; re-run it when lantern2 or stable2 change). *How it's drawn:* the same rules as the stall and the gate: no black, edges in the material's own dark, uneven stones and shingles with lit tops, light top left. Thin iron keeps a step darker than its body so bars still read. **Symmetric buildings are mirrored round their middle** (his note: "make the doors and the windows on the bank even"). Black outlines stay on people and monsters only.
 
-## The Skeleton King, second look (KING2, take A picked Dec 23; drafts in tools/king2/, not in the game yet)
+## The Skeleton King, second look (KING2, take A picked Dec 23, live v0.939)
 
-Draft art, approved look. Scripts: `tools/king2/draw.py` (kit + front), `dirs.py` (model sheet, 8 standing views), `moves.py` (front-view moves), `sword.py` (battered greatsword), `bats.py` (bone bats); filmed with `film_dirs.py`, `film_moves.py`, `film_bats.py`.
+Replaces every older Skeleton King note above. Scripts: `tools/king2/draw.py` (kit + front), `dirs.py` (model sheet, 8 standing views), `moves.py` (front-view moves), `sword.py` (battered greatsword), `bats.py` (bone bats); filmed with `film_dirs.py`, `film_moves.py`, `film_bats.py`.
 
 ## Look
 - **Light and shading:** drawn pixel by pixel at true size, lit from the top left in every view. Each material has 3 shades and a highlight; shadows lean purple. A 1 px black outline goes round him and round every piece in front of another.
@@ -1260,20 +1260,18 @@ Draft art, approved look. Scripts: `tools/king2/draw.py` (kit + front), `dirs.py
   6. Only then does the crown drop, hit the floor tilted (dust), bounce 2 px, settle and glint.
   - The crown never overlaps or cuts the skull.
 
-## Bone bats (`bats.py`)
-- **Size:** 15 wide (a player's width), about 12 tall plus a soul wisp.
-- **Look:**
-  - A horned bat skull with fangs and the King's purple eyes, over a small ribcage.
-  - Wings of bare bone: an arm bone and three finger bones over near-black membrane, with torn scallops between the fingertips and a hole in each wing.
-  - A purple wisp trailing below.
-- **Frames:** the game's 4 flap frames (up, mid, flat, down; cycle up-mid-flat-down-flat-mid at 60 ms), plus a new dive frame (wings swept back) for the bite.
-- **Death puff:** unchanged; it's code-drawn violet dust.
+## His bats: plain crypt bats (`cryptbats.py`; owner, Dec 23: "I don't want to do bone bats ... just like regular bats, like crypt bats")
+- **Size:** 15 wide, a bit bigger than the little ones flying round the crypt (7).
+- **Look:** a small furry body, two ear points, leather wings with a scalloped edge and a lit leading edge, small purple eyes to match him. No bones, no wisp.
+- **Colours:** fur `#77636c #a08a90`, leather `#5e4a56 #46363f`, wing edge `#a28c92`; the right wing drops a shade. Kept fairly light on purpose: at the crypt's true light a darker bat is only a pair of eyes.
+- **Frames:** up, mid, flat, down (up-mid-flat-down-flat-mid, 60 ms) and the dive on the bite.
 
-## In the fight (v0.934, preview `?king2=1`)
+## In the fight (live v0.939)
 - **Data:** `tools/king2/moves8.py` draws every move in 8 views, `tools/king2_export.py` writes `js/data/king8.js`, `js/king8.js` picks the frame. Front views are the approved ones, pixel for pixel.
 - **Chop:** wind-up 0.84 s, smear 0.06, hit 0.32, recover 0.26. From behind the sword comes down past his head; the body stays in front.
 - **Bone Throw:** reach, crack the rib out, hold it up (shaking harder near the end), hurl. The flying bone is that rib's own pixels, slightly bowed. Each throw takes another rib from his lit side, up to three; the gaps glow purple and stay until he heals.
 - **Headless throw:** the skull never leaves his left hand, so the sword stays standing in the floor and his right hand throws.
 - **Head-off and deaths face you.** Living bats fly home into his neck first. Killed early, his head slips off as his knees go, then the same ending. Once the cape is down it lies under everyone's feet.
-- **Bats:** same flap; the dive frame shows on the bite.
+- **Broken bones:** the pieces are drawn before the lighting in his own bone colours, so they match him (they glowed white when drawn after it).
+- **Sounds land with the thing:** crumble as he caves in, the sword's clank on the frame it lies flat, the crown's lighter ring on the frame it hits the floor, last.
 - **No idle head pop** (and its two sounds): this look keeps his head on until half health.
