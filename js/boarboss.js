@@ -54,18 +54,20 @@ function bcFrame(m,mmv){if(!m.def.bcharge)return null;const d=bcView(m,mmv),v=bb
   if(S.ph==='run')return F(cyc(v.run,BC.runMs));
   if(S.ph==='wind')return F(cyc(v.wind,bbMs('wind')));
   if(S.ph==='back')return F(v.walk[3-Math.floor(t*1000/bbMs('walk'))%4]); // backing up: the trot played backwards
-  if(m.swT>0||(m.near>0&&m.atk>0&&m.atk<0.3)){const a=mobAnim(m),o=F(v.wind[1]);o.dx=a.dx;o.dy=a.dy;return o} // his swing: head down, a lunge at you (looks only)
+  if(BOAR2){const g=bgFrame(m,d,v);if(g)return g} // his own tusk gore (js/boar2.js, ?boar2=1)
+  if(!BOAR2&&(m.swT>0||(m.near>0&&m.atk>0&&m.atk<0.3))){const a=mobAnim(m),o=F(v.wind[1]);o.dx=a.dx;o.dy=a.dy;return o} // his swing: head down, a lunge at you (looks only)
   if(mmv)return F(v.walk[Math.floor(time*1000/bbMs('walk'))%4]);
   if(v.idle){const I=bbMs('idle'),len=I.reduce((a,b)=>a+b,0),ph=((m.hx||0)*0.37+(m.hy||0)*0.61)*1000;let e=(time*1000+ph)%len,i=0;while(i<I.length-1&&e>=I[i]){e-=I[i];i++}return F(v.idle[i])}
   return F(v.stand)}
 function bcPaint(m,F){const x=Math.round(m.x),y=Math.round(m.y+1)-1;shadow(m.x+(F.dx||0),m.y+(F.dy||0),15);
-  lx.drawImage(F.im.c,x+F.box[0]+(F.dx||0),y+F.box[1]+(F.dy||0));m._nsh=-F.box[1]-2}
+  lx.drawImage(F.im.c,x+F.box[0]+(F.dx||0),y+F.box[1]+(F.dy||0));m._nsh=F.nsh||-F.box[1]-2}
 // The faint streak along his locked lane, on the floor under everyone (js/render.js, with the ground rings).
 function bcFloor(){mobs.forEach(m=>{const S=m.bc;if(m.dead||!S||S.ph!=='wind'||!S.lock)return;const L=S.L,k=Math.min(1,(S.t-BC.follow)/0.15);
   for(let s=10;s<L;s+=3){const a=0.22*k*(1-s/L*0.7);lx.globalAlpha=a;lx.fillStyle='#c8b89a';lx.fillRect(Math.round(m.x+S.ax*s),Math.round(m.y+S.ay*s),2,1)}
   lx.globalAlpha=1})}
 // He dies dazed: the stun stagger in the way he faced, then he fades where he fell (not a reviewed death yet: looks only).
-function bcDeath(m){const v=bbDir((m._b8&&m._b8.d)||'e');if(!v)return false;const f=[v.stunhit[0]].concat(v.stun),ax=-v.box[0],
+function bcDeath(m){if(BOAR2)return bgDeath(m); // his own death (js/boar2.js)
+  const v=bbDir((m._b8&&m._b8.d)||'e');if(!v)return false;const f=[v.stunhit[0]].concat(v.stun),ax=-v.box[0],
     D={t:[0.16,0.3,0.3,0.3,0.3],hold:1.2,fade:1,f:f.map(im=>({im:im,ax:ax,by:v.box[1]+im.h-1}))};
   fxo.push({k:'flip',D:D,x:m.x,y:m.y+1,dir:1,iw:v.stand.w,sr:15,sy:m.y,fl:true,lie:'floor',t:0,life:deathLife(D),type:m.type,z:zoneId});return true}
 if(typeof BOARBOSS8!=='undefined'){const v=bbDir('e');if(v){const R=BOARBOSS8.v.e.stand,top=R.findIndex(r=>/[^.]/.test(r));IMG.boarboss=mk(R.slice(top),Object.assign({},PAL,BOARBOSS8.pal))}} // side-on: portraits, the target ring and name height

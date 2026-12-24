@@ -69,7 +69,7 @@ function joinGroundOf(A,j,x0,y0,x1,y1,cX,cY,deep){
   else{y0=Math.max(y0,j.a);y1=Math.min(y1,j.b);if(j.near)x0=Math.max(x0,j.line);else x1=Math.min(x1,j.line)}
   if(x1<=x0||y1<=y0)return;
   lx.save();lx.beginPath();lx.rect(x0,y0,x1-x0,y1-y0);lx.clip();lx.translate(-j.dx*T,-j.dy*T);
-  const B=AREAS[j.to],dx=j.dx*T,dy=j.dy*T;drawGround(B.world,cX+dx,cY+dy);
+  const B=AREAS[j.to],dx=j.dx*T,dy=j.dy*T;drawGround(B.world,cX+dx,cY+dy);if(WATER2)w2Draw(B,x0+dx,y0+dy,x1+dx,y1+dy);
   if(deep)joinPast(A,B).forEach(k=>joinGroundOf(B,k,x0+dx,y0+dy,x1+dx,y1+dy,cX+dx,cY+dy,0));lx.restore()}
 // Mist lying past the line, or reaching over it.
 function joinFog(A){(A.joins||[]).forEach(j=>{if(!j.on)return;const c=j.ns?camY:camX,v=j.ns?VH:VW;if(c>j.line+6*T||c+v<j.line-6*T)return;

@@ -48,3 +48,17 @@ Every asset in the game is listed here with its source and license.
 | Boulders, bushes, little stones and hand carts (`js/data/oldprops.js`, drawn by `tools/oldprops/draw.py`) and clips `docs/media/clips/v0.901-old1-*.gif` (OLD1 draft, Dec 20) | Made for this game (Claude, Art 1 chat, Dec 20) | Original |
 
 - Dungeon 1 gate picture (`tools/d1gates/draw.py` -> `js/data/d1gates.js`): original, drawn for the game (Dec 23).
+
+| NIGHT1 drafts (Dec 24) | Source | License |
+| --- | --- | --- |
+| Moving water and creek stones (`js/water2.js`) | Made for this game (Claude, Dec 23) | Original |
+| Wind: tree movement maps, blowing leaves, leaning grass (js/data/wind2.js, js/wind.js, tools/wind2/) | Made for this game (Claude, Dec 23) | Original |
+| Rat tunnel pictures: mudslide, wrecked cart, lost wheel, sack, bone heap, earth mounds, roots, puddles, stones (js/data/tunnel2.js, tools/tunnel2/draw.py), floor and walls (js/tunnel2.js) | Made for this game (Claude, Dec 23) | Original |
+| Chapel yard floor and cult props (js/chap3.js, js/data/chap3props.js, tools/chap3/draw.py) | Made for this game (Claude, Dec 23) | Original |
+| Crypt bats: asleep, waking, side and back views, hit, death, bat wing bag picture (`tools/cryptbats/draw.py`, `js/data/cryptbats.js`) | Made for this game (Claude, Dec 23) | Original |
+| The dead getting up: grave climb, skeleton rebuild and heap, drowned drafts (tools/rise2, js/data/rise2.js) | Made for this game (Claude, Dec 23) | Original |
+| Town garden pieces, swinging gate, stable horse heads (tools/town3/draw.py, js/data/town3.js) | Made for this game (Claude, Dec 23) | Original |
+| Ironshell's hide from every side (js/data/ironhide.js, tools/ironhide/), riding horse drafts (tools/horse2/) | Made for this game (Claude, Dec 23) | Original |
+| Boar Boss swing and death, Curled Tusk and Wallowed Boots icons (`js/data/boarboss_gore8.js`, `js/data/item_icons.js`) | Made for this game (Claude, Dec 23) | Original |
+| Deer and rabbit calm frames (js/critters2.js) | Made for this game (Claude, Dec 23) | Original |
+| Clips `docs/media/clips/v0.944-*.gif` | Filmed from the game (Claude, Art 2 chat, Dec 24) | Original |

@@ -146,6 +146,11 @@ critter rabbit 9.5 22.5
 critter rabbit 33.5 34.5
 critter rabbit 14 36.5
 critter rabbit 39.1 18.4
+# CRIT2 (draft, ?crit2=1): a rabbit pair by the flowers at the east edge, a doe on the deer trail, an owl on the bare oak beside it
+critter rabbit 41.6 36.1 crit2
+critter rabbit 42.6 36.6 crit2
+critter deer 3.4 36.6 crit2
+critter owl 5.4 34.3 crit2
 # secret: a chest at the end of a deer trail in the south-west woods
 chest 5 38
 # Ironshell (v0.132, owner, Nov 27): the big mossy beetle, always home (a named, not a rare).

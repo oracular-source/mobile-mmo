@@ -155,6 +155,7 @@ function drawGlows(){
     A.objs.forEach(o=>{if(o.kind!=='crypt_mouth')return;const cx=o.x*T+o.w*T/2,cy=(o.y+o.h)*T-8;for(let i=0;i<4;i++){const ph=(time*0.6+i/4)%1;lx.fillStyle=i%2?'#6f8fe0':'#b9cbbf';lx.fillRect(Math.round(cx-8+i*5+Math.sin(time+i)*2),Math.round(cy-ph*22),1,1)}});
     // Dust turning in the daylight shafts (rat tunnel) and rising out of the sinkhole (crossroads).
     (A.motes||[]).forEach((m,j)=>{for(let i=0;i<5;i++){const ph=(time*0.25+i/5+j*0.13)%1;lx.fillStyle=i%2?'#c8c0a8':'#8f8a76';lx.fillRect(Math.round(m.x-6+i*3+Math.sin(time*0.7+i+j)*3),Math.round(m.y-ph*26),1,1)}});
+    if(A.tunDay)tun2Day(A); // TUN1 draft: the rat tunnel's one daylight
     // Daylight shafts (FL1, Dec 14; the audit found Dungeon 1's two shafts were only a lit patch with no source): a pale, cold
     // beam slanting down from the crack above (from the upper left, the game's light direction), narrow at the top, widest
     // and brightest where it lands, breathing slowly, with dust drifting down through it. 'screen' lightens what's under it.
@@ -431,9 +432,11 @@ function batSwoop(m,v,d,dt,spd){
   if(m.burst>0){m.burst-=dt;if(spd>0)moveToward(m,m.x+m.fan*40,m.y+8,spd,dt);return}
   m.orb+=m.ow*dt;const R=m.orr*(0.75+0.25*Math.cos(m.orb*1.3)),gx=v.x+Math.cos(m.orb)*R*1.3,gy=v.y+Math.sin(m.orb)*R*0.6;
   if(spd>0){const ox=m.x;moveToward(m,gx,gy,spd,dt);m.walk+=dt;if(Math.abs(m.x-ox)>0.01)m.dir=m.x>ox?1:-1}
-  m.atk-=dt;if(m.atk<=0&&d<=reachOf(m)+10){m.atk=MOBX.atk*KING_BATS.atkX*(m.aslow>0?(m.aslowX||MOBX.aslow):1)*(m.discord>0?MOBX.discord:1);
+  m.atk-=dt;if(m.atk<=0&&d<=reachOf(m)+10)batBite(m,v,KING_BATS.atkX)}
+// The bite itself (his bats, and the crypt's own: js/cryptbats.js); x: how many times slower than a normal swing the next one comes.
+function batBite(m,v,x){m.atk=MOBX.atk*x*(m.aslow>0?(m.aslowX||MOBX.aslow):1)*(m.discord>0?MOBX.discord:1);
     m.aimX=v.x;m.aimY=v.y;animSwing(m,v);if(net.state==='on')netSwing(m,v);
-    if(v===decoy||(v&&v.pdec)){floatText(v.x,v.y-20,'miss','#c8a0ff')}else if(v&&(v.net||v.rpet)){}else if(v===pet||v===pet2)hurtPet(m,v);else hurtPlayer(m)}}
+    if(v===decoy||(v&&v.pdec)){floatText(v.x,v.y-20,'miss','#c8a0ff')}else if(v&&(v.net||v.rpet)){}else if(v===pet||v===pet2)hurtPet(m,v);else hurtPlayer(m)}
 // Gone without a kill: no XP, no loot, no log line, off the guest's list too.
 function batGone(o){o.dead=true;o.hp=0;if(o.sp){o.sp.timer=Infinity;o.sp.mob=null}if(player.target===o)player.target=null;
   if(o.mirror&&typeof mirrors!=='undefined')mirrors.delete(o.nid);setTimeout(()=>{const i=mobs.indexOf(o);if(i>=0)mobs.splice(i,1)},0)} // later, not mid-loop
@@ -668,7 +671,7 @@ const LIE={r:56,up:0.9}; // owner Dec 14 15:25: waiting dead rise out of what we
 const graveAt=m=>{if(m._gr===undefined){const A=curArea(),tx=Math.floor(m.hx/T),ty=Math.floor(m.hy/T)-1;m._gr=!!A&&A.objs.some(o=>o.kind==='fresh_dig'&&o.y===ty&&tx>=o.x&&tx<o.x+o.w)}return m._gr};
 // Not there to be picked yet: a corpse still under the water, the floor or in its grave. Next, Tab, taps
 // and auto-target skip them, so Auto never swings at empty ground and gives the scare away. Bone heaps show, so they count.
-const unseen=m=>!!(m.lying&&m.def.img!=='skel'&&m.def.death!=='bones');
+const unseen=m=>!!(m.lying&&!m.def.flit&&m.def.img!=='skel'&&m.def.death!=='bones');
 function lieUp(m){if(!m.lying)return;m.lying=0;m.getUp=LIE.up;lieRiseFx(m)}
 // The rite at the Ring of Ash (CHAPEL1 question 46, owner Dec 20): Brother Tallow, the fen chanters and the zealot whose home is beside an
 // ash_circle stand still facing it (the zealot just stands with them) and chant (render.js riteCast: the chanters raise their censers on a counted beat, a third
@@ -695,7 +698,8 @@ function riteEmbers(A,dt){A.objs.forEach(o=>{if(o.kind!=='ash_circle')return;con
   const ember=n=>{for(let i=0;i<n;i++)A.sparks.push({x:x+vr(-5,5),y:y+vr(-2,2),vx:vr(-5,5),vy:-vr(16,30),t:0,life:vr(0.7,1.2)})};
   o.riT=(o.riT==null?vr(0,RITE.trickle):o.riT)-dt;if(o.riT<=0){o.riT=vr(RITE.trickle*0.6,RITE.trickle*1.6);ember(1)}
   const L=who.find(m=>m.def.img==='acolyte');if(L){const p=ritePhase(L),k=p>=RITE.kindle[0]&&p<RITE.kindle[1];if(k&&!o.riK){ember(5);ambCrit('spark',{x:x,y:y})}o.riK=k}})}
-function lieRiseFx(m){m.getUp0=time;m.getUp=LIE.up;const skel=m.def.img==='skel'||m.def.death==='bones';
+function lieRiseFx(m){if(m.def.flit){cbWake(m);return} // a sleeping bat drops off the wall (js/cryptbats.js)
+  m.getUp0=time;m.getUp=LIE.up;const skel=m.def.img==='skel'||m.def.death==='bones';
   const tx=Math.floor(m.x/T),ty=Math.floor(m.y/T),A=curArea(),wet=!!(A&&A.slow&&A.slow[ty*A.w+tx]);burst(m.x,m.y-4,skel?'#cfc6ae':wet?'#9fd8c0':'#6e6458',12,true);floatText(m.x,m.y-20,'rises','#9fd8c0');
   log(skel?'The bones rattle and fly together: '+m.def.name+' pulls itself back up!':(wet?'The water churns, and '+m.def.name+' claws its way up out of it!':m.def.name.replace(/^a /,'A ')+(graveAt(m)?' climbs out of the open grave!':' claws its way up out of the floor!')),'#9fd8c0')}
 // A seal that opens when a named dies (v0.66, Dungeon 1: the Drowned Prior's death drains the flood and uncovers the stairs down).
@@ -1042,6 +1046,7 @@ function areaCritters(A){
   A.waterSpots=[];for(let y=1;y<A.h-1;y++)for(let x=1;x<A.w-1;x++){const w=(a,b)=>A.rows[b][a]===wch;if(w(x,y)&&w(x-1,y)&&w(x+1,y)&&w(x,y-1)&&w(x,y+1))A.waterSpots.push({x:x*T+8,y:y*T+8})}
   // Owner (Dec 14 17:22): in a bubbling pond the only rings are bubble pops (each with its sound), so no silent random ripples there.
   (A.critDefs||[]).filter(d=>d.kind==='bubbles').forEach(d=>{A.waterSpots=A.waterSpots.filter(w=>Math.abs(w.x-d.x)>64||Math.abs(w.y-d.y)>36)});
+  A.waterSpots=w2Spots(A,A.waterSpots); // WATER1
   A.chimneys=A.objs.filter(o=>o.kind==='shack').map(o=>({x:o.x*T+o.w*T-4,y:o.y*T-11}))
     .concat(A.objs.filter(o=>o.kind==='townhouse').map(o=>({x:o.x*T+o.w*T-10,y:o.y*T-23})),A.objs.filter(o=>o.kind==='forge').map(o=>({x:o.x*T+15,y:o.y*T-23}))) // Town 1 (draft 2): the houses and the smith's chimney smoke
     .concat(A.objs.filter(o=>o.kind==='censer').map(o=>({x:o.x*T+13,y:o.y*T-9})),A.objs.filter(o=>o.kind==='book_pyre').map(o=>({x:o.x*T+8,y:o.y*T+4}))); // chapel censers and the smouldering books (v0.62)
@@ -1087,7 +1092,8 @@ function frogTick(A,c,dt,d,home){
     const k=Math.min(1,Math.floor(c.t/0.28)/c.n);c.x=c.fx+(c.hx-c.fx)*k;c.y=c.fy+(c.hy-c.fy)*k;c.up=(c.rock?FROG_UP:0)*k; // in heaves (more of them the farther its seat is from the water), not a glide
     if(k>=1){c.st='sit';c.t=0;c.drip=4;c.croak=vr(2,4)}}}
 function updateAreaCritters(A,dt){
-  if(A.stalls)A.stalls.forEach(s=>horseToss(s,dt,Math.hypot(s.x-player.x,s.y-player.y)<150&&player.dead<=0)); // the stable's horses (HS1)
+  if(A.gate3)gate3Tick(A,dt); // GARDEN2 (js/town3.js)
+  if(A.stalls&&STALL3)stall3Tick(A,dt);else if(A.stalls)A.stalls.forEach(s=>horseToss(s,dt,Math.hypot(s.x-player.x,s.y-player.y)<150&&player.dead<=0)); // the stable's horses (HS1)
   const wet=A.tint==='earth'||A.tint==='vault'; // underground: rings on the water come from drops off the roof
   const cr=areaCritters(A),inView=(x,y)=>x>camX-16&&x<camX+VW+16&&y>camY-16&&y<camY+VH+16;
   cr.forEach(c=>{const d=Math.hypot(c.x-player.x,c.y-player.y),home=Math.hypot(c.hx-player.x,c.hy-player.y);c.t+=dt;

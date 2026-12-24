@@ -197,7 +197,7 @@ function dirCast(m,D,pf){if(!D.c||!pf)return null;const C=MOB_CAST_IMG[m.def.img
   if(m.casting){k=castKind(m.casting);const A=k&&C[k];if(!A)return null;const j=A.h.indexOf(pf);if(j>=0)f=['h',j,A.h.length]}
   else if(m.cpK&&C[m.cpK]){k=m.cpK;const j=C[k].r.indexOf(pf);if(j>=0)f=['r',j,C[k].r.length]}
   if(!f)return null;const d=mobDirView(m),q=D.c[d]&&D.c[d][k],L=q&&q[f[0]];if(!L||!L.length)return null; // a cast with no view of its own keeps its side picture
-  return{f:L[Math.min(L.length-1,Math.floor(f[1]*L.length/f[2]))],sw:D.v[d].stand.w,flip:false,view:d}}
+  const p=dirPick(D,d);return{f:L[Math.min(L.length-1,Math.floor(f[1]*L.length/f[2]))],sw:p.v.stand.w,flip:p.flip,view:d}}
 // The rite at the Ring of Ash (js/world.js RITE): a chanter's counted beat (censer down a while, then raised on its chain
 // through his chant pictures, held, and lowered back), or Tallow kindling a spark between his raised hands (his bolt's first
 // two pictures, there and back, in RITE.kindle). Null between beats, so his own idle plays. Facing: mobDirView.
@@ -1414,7 +1414,7 @@ let STILL_CACHE=!/[?&]still=0/.test(location.search);const SC_M=64,[scv,sg]=smal
 // Does this picture have half see-through pixels (asked once per picture)? Those can't be drawn twice, so they stay live. Trees and
 // shrubs (pictures with .sh) are drawn cell by cell, always solid, so they're not read back (a read stalls a phone's graphics card).
 function scHalf(t){const c=t.c;if(c._half!=null)return c._half;c._half=false;if(t.sh==null&&readsPixels()){const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;for(let i=3;i<d.length;i+=4)if(d[i]&&d[i]<255){c._half=true;break}}return c._half}
-const scCan=e=>!!e.tree&&!e.eye&&!(e.obj&&(e.obj.swing||e.obj.up||e.obj.kind==='stable'))&&(e.prop&&e.still||e.a===1)&&!scHalf(e.tree);
+const scCan=e=>!!e.tree&&!e.eye&&!e.live&&!(e.obj&&(e.obj.swing||e.obj.up||e.obj.kind==='stable'))&&(e.prop&&e.still||e.a===1)&&!scHalf(e.tree);
 function scBoxOf(e){ // where it can paint, generously (the overlap test must never miss)
   if(e.tree){const m=e.obj&&(e.obj.swing||e.obj.kind==='stable')?10:0,w=e.prop?e.w:e.tree.c.width,h=e.prop?e.h:e.tree.c.height;
     eb[0]=Math.min(e.px,e.b[0])-m;eb[1]=Math.min(e.py,e.b[1])-m;eb[2]=Math.max(e.px+w,e.b[2]+1)+m;eb[3]=Math.max(e.py+h,e.b[3]+1)+m;return}
@@ -1501,10 +1501,12 @@ function renderFrame(){
   worldIn(wx);lx.fillStyle='#050507';lx.fillRect(0,0,VW,VH);
   lx.save();lx.translate(-camX,-camY);
   drawGround(world,camX,camY);
+  if(WATER2)w2Draw(curArea(),camX,camY,camX+VW,camY+VH); // WATER1: the current and the lapping edges (js/water2.js)
   if(curArea())joinGround(curArea()); // ED1: past a joined border, the neighbour's own ground (js/join.js)
   if(curArea()&&curArea().lap)d1LapDraw(curArea()); // the Prior's pool laps at its edge (D1PASS)
   if(curArea())floodDraw(curArea()); // water rising or draining, drawn in smoothly between floor paints
   if(curArea()){drawAreaCritters(curArea(),0);joinCritters(curArea(),0)} // frogs, ripples, crows on the ground (v0.49)
+  if(WIND2&&curArea())windDraw(curArea(),0); // gusts, leaning grass, leaves on the ground (js/wind.js)
   if(curArea()){drawAreaFog(curArea());joinFog(curArea())}
   if(zoneId==='over'){drawCamp();drawCritters();}
   if(zoneId==='dun'&&run.portal){const p=run.portal;lx.fillStyle='#7dffa6';for(let a=0;a<24;a++){if((a+Math.floor(time*8))%3===0)continue;const an=a/24*Math.PI*2;lx.fillRect(Math.round(p.x+Math.cos(an)*7),Math.round(p.y+Math.sin(an)*4),1,1)}lx.fillRect(Math.round(p.x)-1,Math.round(p.y)-1,2,2)}
@@ -1696,7 +1698,8 @@ function renderFrame(){
     if(e.kind){shadow(e.x,e.y,5);const mv=e.target||Math.hypot(e.x-e.hx,e.y-e.hy)>2;drawSprite(IMG[e.kind],e.x,e.y+1,e.dir,mv?(Math.floor(e.walk*6)%2):0,false);return}
     const m=e;if(m.dead||m.rising>0)return; // rising: still coming up out of the water or the dark (its animation draws it)
     if(m.ent&&malrecEntDraw(m))return; // Brother Malrec kneeling in prayer or rising (js/malrec_entrance.js)
-    if((m.lying||m.getUp>0)&&lieDraw(m))return; // face down in the cistern, or getting up out of the water (js/world.js lieUp)
+    if((RISE2||DROWN2)&&rise2Draw(m))return; // real frames for the rise (js/rise2.js, ?rise2=1)
+    if((m.lying||m.getUp>0)&&(m.def.flit?cbHang(m):lieDraw(m)))return; // face down in the cistern, or getting up out of the water (js/world.js lieUp)
     const img=IMG[m.def.img];
     // Ash wisps (v0.62) hover: a small shadow, a slow bob, the flame flickering between two frames, a thread of smoke.
     if(m.def.swoop){k8BatDraw(m);return} // the Skeleton King's bats fly, flapping, over their shadows (js/king8.js)
@@ -1719,7 +1722,7 @@ function renderFrame(){
     if(m.def.rare){ // RS1 (owner, Dec 14): a rare stands in its own soft light (see the lights list below), with no glowing ellipse over its shadow
       if(Math.random()<0.12*fk)parts.push({x:m.x+(Math.random()-0.5)*img.w,y:m.y-Math.random()*img.h,vx:0,vy:-8,t:0,life:0.7,col:'#e6dcff'})} // the faint glow that says "rare" (visual only, no game rolls)
     if(m.mf)malFloor(m); // Brother Malrec: the shadows of his fires (js/malrec_fight.js)
-    if(BB)bcPaint(m,BB);else if(B8)b8Paint(m,B8);else if(dwf){const aw=DV.wh&&ashWhirlAt(m,DV,dwf,mmv);if(aw)ashPaint(aw[0],m,DV.pal);drawDirFrame(dwf.im,dwf.sw,0,0,m.x,m.y+1,dwf.flip);if(aw)ashPaint(aw[1],m,DV.pal);}else if(db){const lg=poseLunge(m);drawDirFrame(db.f.im,db.sw,db.f.ox,db.f.by,m.x+lg.dx,m.y+1+lg.dy,db.flip);}else if(nim)drawSprite(nim,m.x,m.y+1,1,0,false);else if(hp)drawSprite(walkFrame(hp,m.walk,mmv).im,m.x+an.dx,m.y+1+an.dy,m.dir,0,false);else if(pf){const lg=poseLunge(m);drawPose(pf,m.x+lg.dx,m.y+1+lg.dy,m.dir,img.w)}else drawSprite(fim,m.x+an.dx,m.y+1+an.dy,m.dir,fb,false);
+    if(m.def.flit)cbDraw(m);else if(BB)bcPaint(m,BB);else if(B8)b8Paint(m,B8);else if(dwf){const aw=DV.wh&&ashWhirlAt(m,DV,dwf,mmv);if(aw)ashPaint(aw[0],m,DV.pal);drawDirFrame(dwf.im,dwf.sw,0,0,m.x,m.y+1,dwf.flip);if(aw)ashPaint(aw[1],m,DV.pal);}else if(db){const lg=poseLunge(m);drawDirFrame(db.f.im,db.sw,db.f.ox,db.f.by,m.x+lg.dx,m.y+1+lg.dy,db.flip);}else if(nim)drawSprite(nim,m.x,m.y+1,1,0,false);else if(hp)drawSprite(walkFrame(hp,m.walk,mmv).im,m.x+an.dx,m.y+1+an.dy,m.dir,0,false);else if(pf){const lg=poseLunge(m);drawPose(pf,m.x+lg.dx,m.y+1+lg.dy,m.dir,img.w)}else drawSprite(fim,m.x+an.dx,m.y+1+an.dy,m.dir,fb,false);
     if(m.root>0){lx.fillStyle='#5e3e24';for(let i=-5;i<=5;i+=2)lx.fillRect(Math.round(m.x)+i,Math.round(m.y)-((i+Math.floor(time*3))%3===0?2:1),1,2);lx.fillStyle='#3f6b3a';lx.fillRect(Math.round(m.x)-4,Math.round(m.y)-3,1,1);lx.fillRect(Math.round(m.x)+4,Math.round(m.y)-2,1,1)}
     if(m.snare>0&&Math.floor(time*3)%2===0){
       lx.fillStyle='#5f9ea0';lx.fillRect(Math.round(m.x)-3,Math.round(m.y),1,1);lx.fillRect(Math.round(m.x)+3,Math.round(m.y),1,1);lx.fillRect(Math.round(m.x),Math.round(m.y)+1,1,1)}
@@ -1747,7 +1750,7 @@ function renderFrame(){
     const em=e.emerge?emergeDraw(e):0;if(em===2){drawEnt(e);lx.restore()}else if(em!==1)drawEnt(e); // a rat climbing out of its hole (js/anim.js)
     // Wading (v0.64): in slow water (Dungeon 1's flood, the crossroads creek) the water covers your feet and shins, with a
     // ripple ring that moves, so you can see why you're slow. Floating things (wisps, the sword) skim over.
-    if(slowArea&&!e.dead&&!e.lying&&!(e.def&&(e.def.float||e.def.swoop||typeof BOSS8!=='undefined'&&BOSS8[e.def.img]))&&e.img!=='blade'&&e!==decoy&&!(e===player&&player.dead>0)){const SA=slowArea,tx=Math.floor(e.x/T),ty=Math.floor(e.y/T);
+    if(slowArea&&!e.dead&&!e.lying&&!(e.def&&(e.def.float||e.def.swoop||e.def.flit||typeof BOSS8!=='undefined'&&BOSS8[e.def.img]))&&e.img!=='blade'&&e!==decoy&&!(e===player&&player.dead>0)){const SA=slowArea,tx=Math.floor(e.x/T),ty=Math.floor(e.y/T);
       const dep=tx>=0&&ty>=0&&tx<SA.w&&ty<SA.h&&SA.slow[ty*SA.w+tx]?wadeDepth(e.x,e.y):0;
       // v0.123 (owner): the wading look starts only once you're really in the water and gets deeper as you go in; a splash
       // when you step in, and a ring of ripples spreading from your legs while you're in it.
@@ -1787,7 +1790,7 @@ function renderFrame(){
   perfPart(2);perfSub(-1);
   // Effects over everyone sit on whole game pixels: painted small once, for both halves.
   worldIn(wo);wo.clearRect(0,0,VW,VH);lx.save();lx.translate(-camX,-camY);
-  if(A0){drawAreaCritters(A0,1);joinCritters(A0,1)} // perched crows, owl, bats, chimney smoke (v0.49)
+  if(A0){drawAreaCritters(A0,1);joinCritters(A0,1);if(WIND2)windDraw(A0,1)} // perched crows, owl, bats, chimney smoke (v0.49)
   beams.forEach(b=>line(b.x1,b.y1,b.x2,b.y2,b.col));
   // Loot pillars (v0.97): a soft column of light rising from a good drop, bright core, wider faint edge, fading out.
   pillars.forEach(p=>{const f=Math.min(1,p.t*4)*Math.max(0,1-p.t/p.life),x=Math.round(p.x),y=Math.round(p.y),h=44+Math.round(6*Math.sin(p.t*3));
@@ -1837,7 +1840,7 @@ function renderFrame(){
   wx.setTransform(1,0,0,1,0,0);wx.globalAlpha=1;wx.globalCompositeOperation='source-over';wx.drawImage(ocv,0,0);wx.drawImage(dark,0,0);wx.globalCompositeOperation='lighter';wx.drawImage(glo,0,0);wx.globalCompositeOperation='source-over';
   layRuns(wcv,runsOff);cx.setTransform(S,0,0,S,0,0);perfSub(3);
   flmCover();drawGlows();flmUncover();perfSub(4); // FL1: the glows, then the flames somebody stands in front of
-  lx.save();lx.translate(-camX,-camY);fxDrawLit();k8Lit();soulDraw();passMarks();perfSub(5);castGlowDraw();auraDraw();perfSub(6);peersHere().forEach(p=>{castGlowDraw(p);auraDraw(p)});if(run.stairs&&curArea()&&curArea().instance)drawStairsShaft(run.stairs);lx.restore(); // the Bone Throw, over the dark (js/anim.js)
+  lx.save();lx.translate(-camX,-camY);fxDrawLit();k8Lit();cbLit();soulDraw();passMarks();perfSub(5);castGlowDraw();auraDraw();perfSub(6);peersHere().forEach(p=>{castGlowDraw(p);auraDraw(p)});if(run.stairs&&curArea()&&curArea().instance)drawStairsShaft(run.stairs);lx.restore(); // the Bone Throw, over the dark (js/anim.js)
   perfSub(7);pastHide();perfPart(3);
   cx.setTransform(1,0,0,1,0,0); // back to screen pixels for the crisp text layer
   // Crisp text layer

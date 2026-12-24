@@ -763,6 +763,20 @@ S['bog_boots'] = [       # tall boots, mud and moss caked at the foot
  '..yyyyy.yyyyy...',
  '..yyyyy.yyyyy...',
 ]
+S['wallow_boots'] = [    # BOAR1: the Boar boss's pink: a pair of little ivory tusks curling off each cuff, dried mud splashed up the shaft
+ '................',
+ '................',
+ '..b...b.b...b...',
+ '..bb.bb.bb.bb...',
+ '...lll...lll....',
+ '...ddd...ddd....',
+ '...lll...lll....',
+ '...lyy...yly....',
+ '...yyll..yyll...',
+ '...yyyyl.lyyyy..',
+ '...yyyyy.yyyyy..',
+ '...yyyyy.yyyyy..',
+]
 S['fur_boots'] = [       # runner's boots with a pale fur cuff
  '................',
  '................',
@@ -902,6 +916,8 @@ def build(G):
     item('boots', 'bog_boots', {'y': ('#7a6a50', '#54483a', '#3a3028')})
     item('tunnelboots', 'fur_boots', {'f': ('#ece6e0', '#cfc6be', '#958a82'), 'l': ('#6e5a4a', '#4e4036', '#302824'),
                                       'g': ('#f0a8a8', '#c88a8a', '#8a5a5a')})
+    item('wallowboots', 'wallow_boots', {'l': ('#6b4a34', '#4e3526', '#33221a'), 'y': ('#a58560', '#7d6145', '#54402e'),
+                                         'b': ('#efe6cc', '#d2c6a6', '#93866a')})
     return T
 
 

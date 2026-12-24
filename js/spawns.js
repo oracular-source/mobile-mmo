@@ -39,10 +39,11 @@ function groupExtras(list){if(list._gx||!list.length)return;list._gx=1;const A=c
   list.forEach(sp=>{if(sp.extra||sp.aloof||sp.follow||named.has(sp)||!TYPES[sp.type]||TYPES[sp.type].named)return;
     if(!sp.group||list.filter(o=>o.group===sp.group).length<2)return; // lone monsters: no extras
     if(seen.has(sp.group))return;seen.add(sp.group);roots.push(sp)});
-  const offs=[[14,4],[-14,4],[4,14],[-4,-14],[18,-8],[-18,-8],[10,16],[-10,16]];
-  roots.forEach((r,ri)=>{let o=0;for(let i=0;i<GX_MAX;i++){let x=r.x,y=r.y;
+  const offs0=[[14,4],[-14,4],[4,14],[-4,-14],[18,-8],[-18,-8],[10,16],[-10,16]];
+  roots.forEach((r,ri)=>{let o=0;const offs=TYPES[r.type].flit?CB_EXTRA:offs0;for(let i=0;i<GX_MAX;i++){let x=r.x,y=r.y;
       for(;o<offs.length;o++){const q=[r.x+offs[o][0],r.y+offs[o][1]];if(!blocked(q[0],q[1])){x=q[0];y=q[1];o++;break}}
       const e={type:r.type,x:x,y:y,timer:0,mob:null,lv:r.lv,extra:1,need:GROUP_SCALE.extraFrom+i*GROUP_SCALE.extraEvery,group:r.group||('gx'+ri),noRespawn:r.noRespawn};
+      if(TYPES[r.type].flit)e.lying=r.lying; // more bats hang beside the others
       if(r.route){e.follow=r;e.fo={x:x-r.x,y:y-r.y}} // a wanderer's extras walk with it
       else if(r.group&&list.some(o=>o.follow&&o.group===r.group)){const lead=list.find(o=>o.group===r.group&&!o.follow);if(lead){e.follow=lead;e.fo={x:x-lead.x,y:y-lead.y}}}
       list.push(e)}})}

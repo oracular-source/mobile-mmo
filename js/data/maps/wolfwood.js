@@ -129,6 +129,9 @@ critter firefly 60 24.5 3
 critter firefly 15.5 24.5 2
 critter deer 58.5 22.8
 critter deer 60.2 26.6
+# CRIT2 (draft, ?crit2=1): a doe with a second deer in the quiet pocket among the west firs, away from every wolf's post
+critter deer 18.0 33.4 crit2
+critter deer 20.0 34.3 crit2
 # ways in and out
 # ED1 entrance pass (Dec 14): by the lantern, what's left of a deer.
 obj deer_bones 59 42

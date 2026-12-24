@@ -3,6 +3,9 @@
 // Full history: the start screen shows the newest 4 days, changelog.html (linked from there) shows every day.
 // Never delete old days; add new ones at the top.
 const CHANGES=[
+  {date:'Dec 24',items:[
+    'The Curled Tusk and the Wallowed Boots have their own pictures in your bags.',
+  ]},
   {date:'Dec 23',items:[
     'The Skeleton King is redrawn from crown to cape: a bigger battered sword he swings with both hands, a bone throw where he tears out his own rib, crypt bats, and a new death. He turns to face you from every side.',
     'Dungeon 1: the hall\'s four pillars stand clear of the walls, and the cage moved up along the east wall.',

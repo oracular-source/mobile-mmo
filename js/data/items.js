@@ -7,6 +7,7 @@ const ITEMS={
   whisker:{name:'Rat Whisker',rar:'junk',value:1,stack:true},
   shell:{name:'Beetle Shell',rar:'junk',value:8,stack:true}, // tough mobs pay better (beetles take half damage): was 3, less than a Brittle Bone
   bone:{name:'Brittle Bone',rar:'junk',value:4,stack:true},
+  batwing:{name:'Torn Bat Wing',rar:'junk',value:1,stack:true}, // the crypt bats (CBATS)
   rag:{name:'Grave Rag',rar:'junk',value:2,stack:true},
   pelt:{name:'Mangy Wolf Pelt',rar:'junk',value:6,stack:true},
   tusk:{name:'Boar Tusk',rar:'junk',value:7,stack:true},

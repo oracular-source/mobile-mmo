@@ -11,6 +11,7 @@
 const FUR_T={
   rabbit:{near:40,look:0,calm:84,hold:56,wait:[10,14],run:78,top:130,beat:0.224,high:4,snd:'rabbit',step:'rabbit_hop',cov:null},
   deer:{near:56,look:96,calm:116,hold:80,wait:[14,19],run:92,top:140,beat:0.349,high:6,snd:null,step:'deer_hoof',cov:'deer_cover'}};
+const CRIT2=/[?&]crit2=1/.test(location.search); // CRIT2 (draft, Dec 23): round the trunk, never through it; pairs; calmer, more varied (js/critters2.js)
 const FUR_C=4,FUR_R=56; // grid: 4 px cells, searched up to 56 cells (14 tiles) each way
 const furUnseen=(x,y,m)=>!crowSeen(x,y-5,m+8);
 // Which 4 px cells it can stand on: not solid, not water (deep or wadeable). Worked out as needed and kept per area.
@@ -28,7 +29,7 @@ function* furReachGen(A,x,y,avoid){let np=0;const n=FUR_R*2+1,ci=Math.floor(x/FU
   for(let d=0;d<B.length;d++){const L=B[d];if(!L)continue;for(let q=0;q<L.length;q++){const k=L[q];if(D[k]!==d)continue;
     const a=k%n,b=(k/n)|0;out.push(k);if(++np%1500===0)yield;
     for(let m=0;m<8;m++){const dx=PATH_DIRS[m][0],dy=PATH_DIRS[m][1],a2=a+dx,b2=b+dy;if(a2<0||b2<0||a2>=n||b2>=n)continue;
-      const i=ci+a-FUR_R,j=cj+b-FUR_R,k2=b2*n+a2,nd=d+(dx&&dy?7:5);if(nd>=D[k2]||!furOpen(A,i+dx,j+dy))continue;
+      const i=ci+a-FUR_R,j=cj+b-FUR_R,k2=b2*n+a2,nd=d+(dx&&dy?7:5)+(CRIT2?fur2Cost(A,i+dx,j+dy):0);if(nd>=D[k2]||!furOpen(A,i+dx,j+dy))continue;
       if(dx&&dy&&!(furOpen(A,i+dx,j)&&furOpen(A,i,j+dy)))continue;
       if(avoid&&Math.hypot((i+dx)*FUR_C+2-player.x,(j+dy)*FUR_C+2-player.y)<avoid)continue;
       D[k2]=nd;V[k2]=k;(B[nd]=B[nd]||[]).push(k2)}}B[d]=null}
@@ -60,7 +61,7 @@ function* furScout(A,c){const r=FUR_R*FUR_C+24;
   c.near=A.trees.filter(t=>t.tree&&t.tree.c&&t.b[0]<c.hx+r&&t.b[2]>c.hx-r&&t.b[1]<c.hy+r&&t.b[3]>c.hy-r);c.spots=[];yield;
   // NEW1 (owner, Dec 18): look at the ground round it a row at a time first (furOpen keeps each answer), so the search below
   // doesn't test ~13,000 cells in one frame.
-  {const ci=Math.floor(c.hx/FUR_C),cj=Math.floor(c.hy/FUR_C);for(let j=cj-FUR_R-1;j<=cj+FUR_R+1;j++){for(let i=ci-FUR_R-1;i<=ci+FUR_R+1;i++)furOpen(A,i,j);if(j%8===0)yield}}
+  {const ci=Math.floor(c.hx/FUR_C),cj=Math.floor(c.hy/FUR_C);for(let j=cj-FUR_R-1;j<=cj+FUR_R+1;j++){for(let i=ci-FUR_R-1;i<=ci+FUR_R+1;i++)furOpen(A,i,j);if(j%(CRIT2?2:8)===0)yield}}
   const R=yield* furReachGen(A,c.hx,c.hy,0);if(!R)return;yield;
   let t0=performance.now();for(let i=0;i<R.out.length;i++){const x=R.x(R.out[i]),y=R.y(R.out[i]);if(furHidden(c.kind,x,y,c.near,false))c.spots.push({x,y});if(performance.now()-t0>1){yield;t0=performance.now()}}} // NEW1: about 1 ms a step, however slow the phone
 let furStepT=-1; // NEW1 (owner, Dec 18): the tick a critter last scouted its cover
@@ -70,13 +71,14 @@ function furReady(A,c,all){if(c.scouted)return;const g=c.scout||(c.scout=furScou
 function furBolt(A,c,again){const K=FUR_T[c.kind];furReady(A,c,true);const d=Math.hypot(c.x-player.x,c.y-player.y);
   for(const av of [Math.min(d*0.8,K.near*0.8),Math.min(d*0.5,16)]){const R=furReach(A,c.x,c.y,av);if(!R)continue;
     const S=[];c.spots.forEach(s=>{const k=R.at(s.x,s.y);if(k<0||R.D[k]===65535)return;const p=furPx(R.D[k]),dp=Math.hypot(s.x-player.x,s.y-player.y);
-      if(p<26||p>230||dp<K.near+16)return;S.push({k,v:p+Math.max(0,K.near+60-dp)*1.5})});
+      if(p<26||p>230||dp<K.near+16||CRIT2&&fur2Taken(c,s))return;S.push({k,v:p+Math.max(0,K.near+60-dp)*1.5})});
     S.sort((a,b)=>a.v-b.v);let k=-1,hid=false;
     for(const s of S)if(furHidden(c.kind,R.x(s.k),R.y(s.k),c.near,true)){k=s.k;hid=true;break}
     if(k<0)for(const q of R.out)if(furUnseen(R.x(q),R.y(q),30)){k=q;break}
+    if(k<0&&CRIT2)k=fur2Far(R,c); // a wide screen: keep going away from you until it's off it
     if(k<0)continue;
     c.pth=furPath(A,R,k,false,av);c.hid=hid;c.local=0;c.gait=null;c.rest=0;c.nib=0;
-    if(c.st!=='run'){c.st='run';c.t=0;c.bt=0;if(K.snd&&!again)ambCrit(K.snd,c)}return true}
+    if(c.st!=='run'){c.st='run';c.t=0;c.bt=0;if(CRIT2)fur2Herd(c);if(K.snd&&!again)ambCrit(K.snd,c)}return true}
   return false}
 // Move it q px along its way; true at the end.
 function furAlong(c,q){while(c.pth&&c.pth.length){const p=c.pth[0],dx=p.x-c.x,dy=p.y-c.y,d=Math.hypot(dx,dy);if(Math.abs(dx)>2&&Math.abs(dx)>Math.abs(dy)*0.25)c.dir=dx>0?1:-1;
@@ -122,6 +124,7 @@ function furTick(A,c,dt,d,home){const K=FUR_T[c.kind];
   if(c.nib>0)c.nib-=dt;if(c.up>0)c.up-=dt;
   c.alert=K.look>0&&d<K.look;
   if(c.st==='sit'){if(c.alert){c.dir=player.x>c.x?1:-1;return}
+    if(CRIT2){fur2Calm(A,c,dt);return}
     c.hop-=dt;if(c.hop<=0){c.hop=c.kind==='rabbit'?vr(1.5,5):vr(2,6);const step=Math.random()<(c.kind==='rabbit'?0.4:0.3);
       if(step){const x=c.hx+vr(-10,10),y=c.hy+vr(-5,5);if(Math.hypot(x-c.x,y-c.y)>4&&furSight(A,c.x,c.y,x,y,0)){c.pth=[{x,y}];c.st='back';c.local=1;c.gait=null;c.rest=0}}
       else if(c.kind==='rabbit'){c.nib=0.6;c.sniff=Math.random()<0.25}else c.up=Math.random()<0.4?vr(1,2.5):0}
@@ -129,7 +132,7 @@ function furTick(A,c,dt,d,home){const K=FUR_T[c.kind];
   if(!c.local&&furUnseen(c.x,c.y,24)&&furUnseen(c.hx,c.hy,24)){furHome(c);return}
   if(!c.local&&home<K.hold||c.alert&&c.saw<2.5){if(c.alert){c.saw+=dt;c.dir=player.x>c.x?1:-1}c.gait=null;c.jump=0;c.rest=Math.max(c.rest||0,0.5);c.nib=0;return} // waits for you to go; the deer stares first
   if(!c.alert)c.saw=0;
-  if(furWander(c,dt)){const far=Math.hypot(c.x-c.hx,c.y-c.hy)>14;c.local=0;if(far){c.st='hide';c.t=0;c.look0=0;c.wait=1;return} // it was cornered out here: head home when you've left
+  if(furWander(c,CRIT2&&c.local&&c.gz?dt*0.55:dt)){const far=Math.hypot(c.x-c.hx,c.y-c.hy)>14;c.local=0;if(far){c.st='hide';c.t=0;c.look0=0;c.wait=1;return} // it was cornered out here: head home when you've left
     c.st='sit';c.t=0;c.hop=vr(1.5,4);c.up=c.kind==='deer'?vr(0.6,1.4):0}}
 /* ---------- Pictures (bottom-middle on x,y, facing right; same coats as RABBIT and DEER in js/world.js) ---------- */
 // The rabbit's bound: hind legs kick (body tipped up), the long stretch with ears laid back, then bunched up as it lands. Up on
@@ -145,7 +148,7 @@ DEER_FLY=['.............kk.','............kLLk','.kk........kLLkk','.kwk......kL
 DEER_LAND=['............kk.','.kk........kLLk','.kwkk.....kLLkk','..kLLkkkkkLLk..','..kLLLLLLLLLk..','...kDDDDDLLDk..','...kkDDDDDDDk..','..kDkkkkkDkDk..','..kk....kk.k...','........k..k...'];
 const DEER_WALK=[['..kkk...k.kk..','.k..k..k....k.'],['..kkk...kkk...','...kk...k.k...'],['..kk.k..kkk...','..k...k.k..k..'],['..kkk...k.kk..','..k.k....kk...']]
   .map(l=>['..............','...........kk.','..........kLLk','..k......kLLkk','.kwkkkkkkLLLk.','.kLLLLLLLLLk..','.kDDDDDDDDDk..','..kDDDDDDDk...'].concat(l));
-function furFrame(c){const b=c.bt%1;
+function furFrame(c){const b=c.bt%1;if(CRIT2){const G=fur2Frame(c);if(G)return G}
   if(c.kind==='rabbit'){if(c.st==='run')return b<0.17||b>0.86?RAB_LAND:b<0.36?RAB_KICK:RAB_STRETCH;
     if(c.gait&&c.st==='back'){const t=c.gait.t;return t>0.05&&t<0.13?RAB_KICK:t>=0.13&&t<0.24?RAB_STRETCH:t>=0.24&&t<0.32?RAB_LAND:RABBIT}
     return c.nib>0&&c.st!=='hide'?(c.sniff?RAB_UP:Math.floor(time*8)%2?RABBIT_NIB:RABBIT):RABBIT}

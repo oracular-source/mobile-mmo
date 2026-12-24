@@ -669,7 +669,7 @@ function mirrorApply(e){if(!netGuestMirror()||charmIds.has(e[0]))return;let m=mi
   const cs=e[20];m.casting=Array.isArray(cs)?{name:String(cs[0]),t:+cs[1]||0,dur:+cs[2]||1,shown:1}:null; // the host's cast bar (display only here)
   if(m.casting&&m._gspots&&m.casting.name==='Grasp of the Deep'){m.casting.spots=m._gspots;m.casting.grasp=1}
   const kh=+e[21]||0;if(kh>0){if(!m.kh)m.kh={e:kh,bats:[]};else if(Math.abs(m.kh.e-kh)>0.5)m.kh.e=kh}else if(m.kh)m.kh=null;
-  if(e[22]===1){if(!m.lying&&!m._lyS)m.lying=1}else if(m.lying){m.lying=0;lieRiseFx(m)} // face down until the host says it got up: your copy rises the same way
+  if(e[22]===1){if(!m.lying&&(!m._lyS||m.def.flit))m.lying=1}else if(m.lying){m.lying=0;lieRiseFx(m)} // face down until the host says it got up: your copy rises the same way
   m._lyS=1} // the Skeleton King's head: the host's clock (your copy runs it between updates) // the ripples on the ground
 // Every guest frame (update.js): the mirror slides to where the host says, your own DoTs on it tick, timers run down.
 function mirrorTick(m,dt){

@@ -19,7 +19,7 @@ function animSwing(m,v){if(logMute)return;
   if(P){const T=mobT(m.def.img);m.swDur=T[1]+T[2]+T[3];m.swT=m.swDur;m.swAt=time;m.swWait=EATKT?T[1]:0; // swWait: your hurt number waits for the strike frame (mobHurtWait)
     const R=MOB_REND_IMG[m.def.img];m.rendAt=null;if(R&&(m.bites=(m.bites||0)+1)%3===0){m.rendAt=time;m.swDur=R.life;m.swT=R.life;m.swWait=0} // Old Scar: every third bite he clamps on and shakes (looks only)
     return}
-  m.swDur=SWING;m.swT=SWING;
+  m.swDur=SWING;m.swT=SWING;if(m.def.bcharge&&BOAR2)bgSwing(m); // the Boar boss's own gore (js/boar2.js)
   if(m.def.bite)return; // a biter without its own frames yet: the lunge only, never floating fangs (physical attacks)
   fxo.push({k:'slash',x:v.x,y:v.y-8,ax:-dx/d,ay:-dy/d,t:0,life:0.16,col:m.def.slash||'#f2eee0'})}
 // A pet hits (v0.200, multiplayer lane): the same quick lunge toward its target, so a pet's attack reads (yours, and other
@@ -34,6 +34,7 @@ function deathLife(D){return D.t.reduce((a,b)=>a+b,0)+(D.hold||0)+(D.fade||0)}
 function animDeath(m){if(logMute)return;const img=IMG[m.def.img];if(!img)return;
   if(m.type==='boss1'){k8DeathStart(m);return} // the Skeleton King: bats home, then he falls apart (js/king8.js)
   if(m.def.death==='puff'){fxBits(m.x,m.y-KH_LIFT-3,['#9a6aff','#4a3660','#2a2034','#d8b8ff'],9,22,4,0.7);return} // one of the King's bats bursts into violet dust
+  if(BONEFALL2&&rise2Fall(m))return; // draft death (js/rise2.js, ?bonefall2=1)
   if(m.def.death==='bones'){boneCollapse(m,img);return}
   if(m.def.bcharge&&bcDeath(m))return; // the Boar boss staggers and fades (js/boarboss.js)
   const sr=m.def.float?3:Math.max(4,Math.round(img.w/2.4)); // the same shadow it had standing

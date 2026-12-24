@@ -585,6 +585,111 @@ SETUP['k2hthrow']=SETUP['k2throw']+_off
 SETUP['k2half']=_k2+"m.added=false;P.x=x0-22;P.y=y0+10;m.atk=0.9;W.acts=[[50,()=>{m.hp=m.maxhp*0.49}],[250,()=>{m.bolt=0.01}],[340,()=>{killMob(m)}]];W.crop=[160,130];W.n=500;"
 SETUP['k2dead']=_k2+"P.x=x0-26;P.y=y0+12;W.acts=[[14,()=>{killMob(m)}]];W.n=130;"
 for _k in ('k2swing','k2hswing','k2walk','k2throw','k2hthrow','k2half','k2dead'): AREA[_k]='crypt';CLASS[_k]='warrior'
+# GARDEN2 + STALL2 (Art 2, Dec 23): Town 1's garden gate from both sides, and the stable's horses (waits shortened here only).
+# FILM_QS='&gate3=1&stall3=1' turns the new looks on.
+SETUP['t3gate']=("G.mobs.forEach(o=>o.dead=true);P.x=18.6*16;P.y=20.7*16;P.dir=-1;P.tx=null;W.god=1;W.focus={x:16*16,y:18.2*16};W.crop=[104,112];"
+  "const go=(f,x,y)=>W.acts.push([f,()=>{const g=walkGoal(P,x*16,y*16);P.tx=g.x;P.ty=g.y;P.tapGoal=g;P.stuckT=0}]);W.acts=[];go(8,16.5,17.7);go(75,14.6,19.4);go(130,18.6,20.7);W.n=215;")
+SETUP['t3stable']=("G.mobs.forEach(o=>o.dead=true);P.x=21*16+4;P.y=17*16+12;P.dir=1;P.tx=null;W.god=1;W.focus={x:22*16+58,y:14*16+27};W.crop=[132,60];"
+  "const S3=curArea().stalls;update(0.001);S3[0].ear=0.5;S3[0].snort=2.6;S3[2].ear=1.5;S3[2].snort=6.2;S3[1].move=0.8;S3[1].next=2;"
+  "W.acts=[[150,()=>{S3[1].move=0.1;S3[1].next=0}],[215,()=>{S3[0].ear=0;S3[1].move=0.6;S3[1].next=1}],[255,()=>{S3[1].f='stand';S3[1].move=9}]];W.n=270;")
+AREA['t3gate']=AREA['t3stable']='town'
+# CBATS (helper for Art 2, Dec 23): the crypt bats as a monster family (?cryptbats=1), true light. cbwake: a trio asleep in the
+# coffin hall, you walk in, they drop and come. cbfight: a Warrior beats them. cbdeath: one dies, close up. cbviews: one circles you. cbroost: the other two roosts.
+_cb=("const near=(x,y,n)=>G.mobs.filter(m=>m.type==='cbat').sort((a,b)=>Math.hypot(a.hx-x,a.hy-y)-Math.hypot(b.hx-x,b.hy-y)).slice(0,n);const ms=near(%d,%d,%d);G.mobs.forEach(o=>{if(ms.indexOf(o)<0)o.dead=true});"
+     "P.lvl=7;P.hp=P.maxhp;P.mp=999;arriveEnd();P.tx=null;W.god=1;W.clean=1;")
+SETUP['cbwake']=_cb%(420,362,3)+"P.x=26*16+4;P.y=29*16;P.dir=1;W.pre=40;W.focus={x:26*16,y:24.4*16};W.crop=[150,120];W.acts=[[66,()=>{P.tx=26*16+4;P.ty=25.1*16}]];W.n=330;"
+SETUP['cbfight']=_cb%(420,362,3)+"P.x=26*16+4;P.y=26.6*16;W.pre=30;W.focus={x:26*16,y:24.8*16};W.crop=[150,120];ms.forEach(m=>{m.state='chase';m.threat={p:99,pet:0}});P.target=ms[0];W.casts=[];for(let f=70;f<420;f+=46)W.casts.push([f,'strike']);W.acts=[];for(let f=0;f<420;f++)W.acts.push([f,()=>{const q=ms.filter(m=>!m.dead).sort((a,b)=>Math.hypot(a.x-P.x,a.y-P.y)-Math.hypot(b.x-P.x,b.y-P.y))[0];W.focus.x=26*16;if(q)P.target=q}]);W.n=420;"
+SETUP['cbdeath']=_cb%(420,362,3)+"W.pre=2;P.x=23*16-14;P.y=26.7*16;P.dir=1;ms.forEach((m,i)=>{m.lying=0;m.sp={};m.root=99;m.x=m.hx=23*16+12+i*26;m.y=m.hy=26.5*16+(i%2)*9;m.state='chase';m.threat={p:9,pet:0};m.atk=99;m.dir=i%2?1:-1});W.focus={x:24*16+10,y:26*16};W.crop=[104,72];W.acts=[[20,()=>hitMob(ms[0],14,'dot','x')],[45,()=>killMob(ms[0])],[70,()=>killMob(ms[1])],[95,()=>killMob(ms[2])]];W.n=215;"
+SETUP['cbviews']=_cb%(420,362,1)+"P.x=26*16+4;P.y=26*16+4;W.pre=2;const m=ms[0];m.state='chase';m.threat={p:99,pet:0};W.focus={x:P.x,y:P.y-10};W.crop=[104,88];W.n=300;"
+SETUP['cbroostA']=_cb%(480,618,2)+"P.x=27*16;P.y=39*16;W.focus={x:30*16,y:38*16+2};W.crop=[130,80];W.n=60;"
+SETUP['cbroostB']=_cb%(136,362,2)+"P.x=7.5*16;P.y=27*16;W.focus={x:7*16,y:24*16};W.crop=[130,110];W.n=60;"
+for _k in ('cbwake','cbfight','cbdeath','cbviews','cbroostA','cbroostB'): AREA[_k]='crypt';CLASS[_k]='warrior';QS[_k]='&cryptbats=1';VIEW[_k]=(1000,900,1)
+# RISE2 (Art 2 helper, Dec 23): the dead getting up. u2grave: the corpse out of the old open grave, then he shambles off;
+# u2heap: one cistern skeleton from heap to standing, then he walks; u2amb: the cistern ambush. FILM_QS='&rise2=1' for the new frames.
+SETUP['u2grave']=("const m=G.mobs.find(o=>o.lying&&!o.dead);G.mobs.forEach(o=>{if(o!==m)o.dead=true});P.x=m.x+W_SIDE*30;P.y=m.y+34;P.dir=-W_SIDE;P.lvl=6;P.tx=null;m.root=0;"
+  "W.focus={x:m.x+8,y:m.y-6};W.crop=[104,84];W.at=18;W.act=()=>{lieUp(m);m.state='chase';m.threat={p:999,pet:0}};W.n=92;W.god=1;").replace('W_SIDE','(1)')
+SETUP['u2graveL']=SETUP['u2grave'].replace('(1)','(-1)')
+SETUP['u2heap']=("const m=G.mobs.find(o=>o.lying&&o.def.img==='skel'&&!o.dead);G.mobs.forEach(o=>{if(o!==m)o.dead=true});P.x=m.x+46;P.y=m.y+30;P.dir=-1;P.tx=null;"
+  "W.focus={x:m.x+14,y:m.y+2};W.crop=[104,84];W.at=24;W.act=()=>{lieUp(m);m.state='chase';m.threat={p:999,pet:0}};W.n=100;W.god=1;")
+SETUP['u2amb']="P.x=16.5*16;P.y=51.6*16;P.dir=1;P.tx=16.5*16;P.ty=50.2*16;W.focus={x:16.5*16,y:47.5*16};W.crop=[220,130];W.n=120;W.god=1;"
+# u2drown: a drowned draft in the pool (FILM_QS='&drown=A' or B): rises, then stands and sways. u2fall: a crypt skeleton's death (FILM_QS='&bonefall2=1').
+SETUP['u2drown']=("const m=G.mobs.find(o=>o.lying&&o.x===216);G.mobs.forEach(o=>{if(o!==m)o.dead=true});P.x=m.x-36;P.y=m.y+26;P.dir=1;P.tx=null;m.spd=0;"
+  "W.focus={x:m.x-8,y:m.y+2};W.crop=[104,84];W.at=20;W.act=()=>{m.def=Object.assign({},m.def,{spd:0});lieUp(m);m.state='idle';m.root=0};W.acts=[];for(let i=21;i<220;i++)W.acts.push([i,()=>{m.state='idle';m.x=m.hx;m.y=m.hy;m.hp=m.maxhp}]);W.n=180;W.god=1;")
+SETUP['u2dry']="const m=G.mobs.find(o=>o.lying&&o.x===216);G.mobs.forEach(o=>{if(o!==m)o.dead=true});m.lying=0;m.def=Object.assign({},m.def,{spd:0});m.x=m.hx=192;m.y=m.hy=792;P.x=m.x-24;P.y=m.y+4;P.dir=1;P.tx=null;W.focus={x:m.x-8,y:m.y-8};W.crop=[72,48];W.acts=[];for(let i=0;i<132;i++)W.acts.push([i,()=>{m.state='idle';m.x=m.hx;m.y=m.hy;m.hp=m.maxhp}]);W.n=130;W.god=1;"
+AREA['u2dry']='dungeon1_f2';VIEW['u2dry']=(900,700,1)
+SETUP['u2fall']="const m=G.mobs.find(m=>m.type==='cskel'&&!m.dead);G.mobs.forEach(o=>{if(o!==m)o.dead=true});m.x+=22;m.y+=26;m.hx=m.x;m.hy=m.y;P.x=m.x-30;P.y=m.y+10;m.state='idle';m.spd=0;W.focus={x:m.x-6,y:m.y-4};W.crop=[90,74];W.at=14;W.act=()=>killMob(m);W.n=112;"
+AREA['u2fall']='crypt';AREA['u2drown']='dungeon1_f2';VIEW['u2fall']=VIEW['u2drown']=(900,700,1)
+AREA['u2grave']=AREA['u2graveL']='graveyard';AREA['u2heap']=AREA['u2amb']='dungeon1_f2'
+VIEW['u2grave']=VIEW['u2graveL']=VIEW['u2heap']=VIEW['u2amb']=(900,700,1)
+# HIDE8 (Art 2, Dec 23): Ironshell pulling into his shell in his own glade, hit from every side in turn; hide8walk: hit as he chases you round.
+_h8=("const m=G.mobs.find(m=>m.type==='ironshell')||arenaMob('ironshell',7,P.x,P.y);m.dead=false;G.mobs.forEach(o=>{if(o!==m)o.dead=true});const x0=m.x-14,y0=m.y-26;m.x=x0;m.y=y0;m.state='chase';m.threat={p:999,pet:0};m.hp=m.maxhp=9999;m.lvl=1;W.god=1;"
+  "W.acts=[];W.focus={x:x0,y:y0-8};const D8=[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];")
+SETUP['hide8']=_h8+("m.spd=0;P.lvl=1;for(let i=0;i<336;i++)W.acts.push([i,()=>{const q=D8[Math.floor(i/42)];m.x=x0;m.y=y0;m.atk=9;P.x=x0+q[0]*26;P.y=y0+q[1]*24;P.tx=null;P.dir=q[0]>0?-1:1;"
+  "const v=(q[1]>0?'s':q[1]<0?'n':'')+(q[0]>0?'e':q[0]<0?'w':'');mobDirView=()=>v;m.near=0;m.dir=q[0]<0?-1:1;if(i%42===8){m.cpK=null;hitMob(m,3,'direct','Slash')}}]);W.crop=[104,88];W.n=336;")
+SETUP['hide8walk']=_h8+"for(let i=0;i<300;i++)W.acts.push([i,()=>{m.atk=9;const a=i/300*6.2832;P.x=x0+Math.sin(a)*42;P.y=y0+Math.cos(a)*32;P.tx=null;if(i%46===20){m.cpK=null;hitMob(m,3,'direct','Arrow')}}]);W.crop=[150,130];W.n=300;"
+for _k in ('hide8','hide8walk'): AREA[_k]='crossroads';CLASS[_k]='warrior'
+# HR1 drafts (Art 2, Dec 23): the riding horse today / take A / take B (tools/horse2/frames.json put in the game's place for the film only).
+def _hr(t):
+    if not t: return ''
+    import json;f=json.load(open(os.path.join(ROOT,'tools','horse2','frames.json')))[t]
+    return "const F2="+json.dumps({k:f[k] for k in ('stand','trot')},separators=(',',':'))+";const kk={};Object.keys(HORSE_PAL).forEach(k=>kk[HORSE_PAL[k]]=k);let nn=0;const lt=v=>{if(!v)return'.';if(!kk[v]){const c=String.fromCharCode(200+nn++);HORSE_PAL[c]=v;kk[v]=c}return kk[v]};['stand','trot'].forEach(s=>{HORSES.ridden[s]=F2[s].map(g=>g.map(r=>r.map(lt).join('')));if(HORSE_IMG.ridden)delete HORSE_IMG.ridden[s]});"
+for _k,_t in {'hr1now':None,'hr1a':'a','hr1b':'b'}.items():
+    SETUP[_k]=_hr(_t)+"G.mobs.forEach(o=>o.dead=true);W.god=1;P.x=11.6*16;P.y=31*16;simState.film=1;dev.mount=true;P.tx=null;P.dir=1;W.focus={x:P.x,y:P.y-14};W.crop=[72,56];W.acts=[];const px0=P.x;for(let i=0;i<124;i++)W.acts.push([i,()=>{W.focus.x=P.x;W.focus.y=P.y-14;if(i===48){P.tx=px0+500;P.ty=P.y}}]);W.n=124;"
+    AREA[_k]='crossroads';CLASS[_k]='warrior'
+# WATER1 (Art 2, Dec 23): the creek, the Marsh pond, the graveyard's pond, and wading over the border. Film with FILM_QS='&water2=1' (without: the old water).
+_w2="G.mobs.forEach(o=>o.dead=true);W.god=1;W.clean=1;P.tx=null;W.acts=[];"
+SETUP['w2creek']=_w2+"P.x=498;P.y=196;W.focus={x:503,y:166};W.crop=[210,120];W.n=216;"
+SETUP['w2marsh']=_w2+"P.x=70;P.y=140;W.focus={x:116,y:88};W.crop=[190,130];W.n=240;"
+SETUP['w2grave']=_w2+"P.x=600;P.y=262;W.focus={x:566,y:196};W.crop=[230,140];W.n=360;"
+SETUP['w2border']=_w2+"buildArea('graveyard');P.x=34;P.y=274;W.focus={get x(){return curArea().id==='graveyard'?712:-8},get y(){return curArea().id==='graveyard'?338:258}};W.crop=[170,130];W.n=216;for(let f=0;f<216;f++)W.acts.push([f,()=>{G.mobs.forEach(o=>o.dead=true);joy.active=f>30&&f<140;joy.dx=-1;joy.dy=f>75?-0.7:0}]);" # you wade over the border, the picture stays put
+for _k in ('w2creek','w2marsh','w2border'): AREA[_k]='crossroads'
+AREA['w2grave']='graveyard'
+# BOAR2 (Art 2, Dec 23): the Boar boss's own swing and death; FILM_QS='&boar2=1' for the new ones, without it today's. boargore: his
+# swing to all 8 sides on the crossroads (lighter, to see it); boargorecave: a fight's worth of swings in his cave, then he dies; boardie: his
+# death both ways.
+_bb=("const m=arenaMob('boarboss',13,%s*16,%s*16);m.noLoot=1;m.state='chase';m.threat={p:9999,pet:0};addAggro(m,P);m.bc={ph:'',t:0,cd:999};m.spd=0;W.god=1;P.lvl=13;const x0=m.x,y0=m.y;"
+     "const Q=[0,1,2,3,4,5,6,7].map(i=>[Math.sin(i*0.7854),Math.cos(i*0.7854)]);W.acts=[];")
+SETUP['boargore']="G.mobs.forEach(o=>o.dead=true);"+_bb%(26.5,33)+"W.focus={x:x0,y:y0-10};W.crop=[120,100];Q.forEach((q,i)=>W.acts.push([i*45,()=>{m.x=x0;m.y=y0;P.x=x0+q[0]*32;P.y=y0+q[1]*27;P.tx=null;m.atk=0.7;m.swT=0;m.near=1}]));W.n=360;"
+SETUP['boardie']="G.mobs.forEach(o=>o.dead=true);"+_bb%(26.5,33)+"W.focus={x:x0,y:y0-4};W.crop=[130,90];P.x=x0+38;P.y=y0+6;m.atk=9;W.acts=[[16,()=>killMob(m)],[170,()=>{const b=arenaMob('boarboss',13,x0,y0);b.noLoot=1;b.state='chase';b.bc={ph:'',t:0,cd:999};b.spd=0;b.atk=9;P.x=x0-38;P.y=y0+6;W.b=b}],[190,()=>killMob(W.b)]];W.n=340;"
+SETUP['boargorecave']="G.mobs.forEach(o=>o.dead=true);"+_bb%(9.5,9)+"W.focus={x:x0,y:y0-6};W.crop=[150,112];P.x=x0+32;P.y=y0+4;P.dir=-1;m.atk=0.8;W.acts=[[62,()=>{P.x=x0-22;P.y=y0+17;m.atk=0.7}],[118,()=>{P.x=x0-32;P.y=y0-1;m.atk=0.7}],[165,()=>killMob(m)]];W.n=330;"
+AREA['boargore']=AREA['boardie']='crossroads';AREA['boargorecave']='boar_cave'
+for _k in('boargore','boardie','boargorecave'):VIEW[_k]=(1170,800,1);CLASS[_k]='warrior'
+# LIGHT2 (Art 2, Dec 23): every light in the crypt and the boar cave, before / after with FILM_QS='&light2=1'.
+for _k,_a,_x,_y,_w,_h in(('l2landing','crypt',22,39.5,260,150),('l2tunnel','crypt',38,3.5,230,120),('l2oss','crypt',6,28,200,260),('l2embalm','crypt',38,27,190,240),('l2hall','crypt',22,27,390,200),('l2ante','crypt',22,17,220,130),('l2throne','crypt',22,7,340,210),('l2cave','boar_cave',9.5,8,288,256)):
+  SETUP[_k]="G.mobs.forEach(o=>o.dead=true);P.x=%s*16;P.y=%s*16;P.tx=null;W.god=1;W.focus={x:%s*16,y:%s*16};W.crop=[%d,%d];W.n=W.still||%d;"%({'l2tunnel':39.5,'l2landing':20.5}.get(_k,_x),{'l2tunnel':3.8,'l2landing':41,'l2hall':28.5,'l2cave':10}.get(_k,_y),_x,_y,_w,_h,90 if _k in('l2landing','l2tunnel') else 2)
+  AREA[_k]=_a;VIEW[_k]=(1640,1100,1);CLASS[_k]='warrior'
+# WIND2 (Art 2 DRAFT, Dec 23): a gust crossing the crossroads, Wolfwood, the graveyard's dead trees and Town 1; bushes brushed past (?wind2=1).
+_w2="G.mobs.length=0;P.tx=null;W.god=1;WIND_AREA[curArea().id].every=[99,99];windReset(curArea());windS.next=time+2.6;windS.loose=time+99;"
+for _k,(_a,_x,_y,_fx,_fy,_cw,_ch,_n) in {'w2cross':('crossroads',22,23.5,345,352,230,170,250),'w2wolf':('wolfwood',24.5,35.5,380,500,230,180,250),'w2grave':('graveyard',24.2,28.5,372,425,230,170,250),'w2chapel':('chapel',28,33,448,508,230,170,250)}.items():
+  SETUP[_k]=_w2+"P.x=%s*16;P.y=%s*16;P.dir=-1;W.focus={x:%s,y:%s};W.crop=[%d,%d];W.n=%d;"%(_x,_y,_fx,_fy,_cw,_ch,_n);AREA[_k]=_a;QS[_k]='&wind2=1'
+SETUP['w2bush']=("const m=G.mobs.find(m=>m.type==='beetle'&&!m.dead)||G.mobs[0];G.mobs.length=0;W.god=1;P.tx=null;windReset(curArea());windS.next=windS.loose=time+99;"
+  "const e=curArea().trees.filter(e=>e.bush).sort((a,b)=>Math.hypot(a.px-45,a.py-334)-Math.hypot(b.px-45,b.py-334))[0],bx=(e.b[0]+e.b[2])/2,by=e.b[3];G.mobs.push(m);m.x=m.hx=bx+75;m.y=m.hy=by+4;m.state='idle';m.root=0;m.atk=99;"
+  "P.x=bx-38;P.y=by+2;W.focus={x:bx,y:by-10};W.crop=[110,80];W.acts=[[12,()=>{P.tx=bx+40;P.ty=by+3}],[75,()=>{P.tx=bx+30;P.ty=by-14}],[92,()=>{P.tx=bx-28;P.ty=by-15}]];"
+  "for(let f=125;f<230;f++)W.acts.push([f,()=>{m.x=bx+52-(f-125)*0.9;m.y=by+4;m.dir=-1;m.state='idle'}]);W.n=240;");AREA['w2bush']='crossroads';QS['w2bush']='&wind2=1'
+# TUN2 (Art 2, Dec 23): the rat tunnel love pass, true light; FILM_QS='&tun2=1' for the new look, nothing for today's. Same camera both ways.
+for _k,_x,_y,_fx,_fy,_w,_h,_n in(('in',7.5,7.6,8.5,4.6,176,160,60),('mid',10.5,19.6,13,19.5,176,144,60),('den',30.5,29.5,31.8,29.4,224,152,60),('pool',19,22.5,13.5,23.5,176,120,60),('warren',20,10,20,10,208,152,2),('side',30,6.5,30.5,5.5,160,112,2),('hall',7.5,14,7.5,14,144,176,2)):
+  SETUP['tun2'+_k]="G.mobs.forEach(o=>o.dead=true);P.x=%d;P.y=%d;P.dir=1;P.tx=null;W.focus={x:%d,y:%d};W.crop=[%d,%d];W.n=%d;W.god=1;"%(_x*16,_y*16,_fx*16,_fy*16,_w,_h,_n);AREA['tun2'+_k]='rat_tunnel';VIEW['tun2'+_k]=(1200,1100,1)
+# CHAP3 (Dec 23): the chapel yard's floor and props, no monsters about. Old look: as is; new look: FILM_QS='&chap3=1'
+_c3=("W.god=1;const go=(x,y)=>()=>{P.tx=x*16;P.ty=y*16;P.tapGoal=null},set=(x,y)=>{P.x=x*16;P.y=y*16;P.tx=null};W.acts=[];"
+     "for(let i=0;i<400;i++)W.acts.push([i,()=>{G.mobs.length=0}]);G.mobs.length=0;W.pre=20;")
+SETUP['c3door']=_c3+"set(18.4,22.8);W.focus={x:23.6*16,y:21*16};W.crop=[250,170];W.acts.push([10,go(27.4,24.8)],[150,go(18.4,22.8)]);W.n=290;"
+SETUP['c3sleep']=_c3+"set(24.4,7.4);W.focus={x:28*16,y:5*16};W.crop=[220,130];W.acts.push([10,go(26,5.2)],[56,go(29.2,7)],[104,go(29.4,4.9)],[160,go(29.8,7.2)],[198,go(24.4,7.4)]);W.n=280;"
+SETUP['c3ring']=_c3+"set(17,21.6);W.focus={x:20.6*16,y:18.9*16};W.crop=[220,140];W.acts.push([10,go(19.6,19)],[80,go(22.4,20.4)],[124,go(17,21.6)]);W.n=216;"
+SETUP['c3robes']=_c3+"set(37,15.6);W.focus={x:40.2*16,y:13.6*16};W.crop=[190,130];W.acts.push([10,go(43,15.8)],[104,go(43.4,13.6)],[140,go(37.4,13.4)],[232,go(37,15.6)]);W.n=272;"
+SETUP['c3road']=_c3+"set(27.8,36.6);W.focus={x:22.6*16,y:32.4*16};W.crop=[250,170];W.acts.push([8,go(27.4,33.9)],[56,go(18.6,33.4)],[196,go(18.4,32.4)]);W.n=226;"
+for _k in ('c3door','c3sleep','c3ring','c3robes','c3road'): AREA[_k]='chapel';CLASS[_k]='warrior';VIEW[_k]=(1700,1100,1)
+# CRIT2 (Art 2, Dec 23): ?crit2=1. crit2deer: the two does in the glade bolt round the trees and come back (crit2deer0: the same walk without
+# the switch); crit2pair / crit2rab / crit2doe: nobody near, the new placements at home. Math.random is seeded so before and after match.
+_seed="let _s=%d;Math.random=()=>{_s=(_s*16807)%%2147483647;return _s/2147483647};"
+_c2=(_seed+"G.mobs.length=0;P.tx=null;W.god=1;FUR_T.deer.wait=[1.5,2];const fa=areaCritters(curArea()).filter(c=>c.kind==='%s'),fc=fa[%d];fa.forEach(c=>furReady(curArea(),c,true));")
+SETUP['crit2deer']=_c2%(7,'deer',0)+"FUR_T.deer.calm=88;FUR_T.deer.hold=60;P.x=fc.hx-62;P.y=fc.hy+34;P.dir=1;W.crop=[210,186];W.focus={x:fc.hx+14,y:fc.hy-14};W.acts=[[40,()=>{P.tx=fc.hx-14;P.ty=fc.hy+32}],[140,()=>{P.tx=fc.hx-90;P.ty=fc.hy+24}]];W.n=600;"   # only the wait is shortened
+SETUP['crit2deer0']=SETUP['crit2deer']
+SETUP['crit2pair']=_c2%(11,'deer',2)+"P.x=fc.hx+130;P.y=fc.hy-60;W.crop=[130,96];W.focus={x:fc.hx+16,y:fc.hy-10};W.pre=60;W.n=360;"
+SETUP['crit2rab']=_c2%(5,'rabbit',4)+"P.x=fc.hx-120;P.y=fc.hy+50;W.crop=[120,90];W.focus={x:fc.hx+6,y:fc.hy-10};W.pre=60;W.n=360;"
+SETUP['crit2doe']=_c2%(3,'deer',0)+"P.x=fc.hx+130;P.y=fc.hy-10;W.crop=[130,110];W.focus={x:fc.hx+20,y:fc.hy-18};W.pre=60;W.n=360;"
+for _k in ('crit2deer','crit2deer0','crit2pair','crit2rab','crit2doe'):
+  VIEW[_k]=(1300,840,1);CLASS[_k]='druid';AREA[_k]='crossroads' if _k in ('crit2rab','crit2doe') else 'wolfwood'
+  if _k!='crit2deer0': QS[_k]='&crit2=1'
 async def main(scene):
   os.makedirs(OUT,exist_ok=True)
   async with async_playwright() as p:

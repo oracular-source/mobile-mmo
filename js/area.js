@@ -126,7 +126,7 @@ function walkStep(){const J=walkJob,cur=curArea();
 function* buildAreaGen(id){
   const M=MAPS[id],rows=cobRows(id,M.tiles),w=rows[0].length,h=rows.length;
   const A={id:id,name:M.name,w:w,h:h,rows:rows.slice(),rows0:rows.slice(),map:[],objs:[],spawns:[],exits:[],fogs:[],lights:[],flames:[],chests:[],holes:[],named:[],start:null,tint:M.tint,enter:M.enter||'',wake:M.wake||'',instance:!!M.instance,seals:[],blend:M.blend||null};
-  M.things.split('\n').forEach(line=>{const p=line.split('#')[0].trim().split(/\s+/);if(!p[0])return;
+  chap3Things(id,M.things+(id==='crypt'?cbThings():'')).split('\n').forEach(line=>{const p=line.split('#')[0].trim().split(/\s+/);if(!p[0])return;
     const k=p[0],px=x=>x*T+8,py=y=>y*T+10;
     if(k==='obj'){const o=Object.assign({kind:p[1],x:+p[2],y:+p[3],opt:p[4]||''},AREA_OBJS[p[1]]); // opt: an optional word after x y (e.g. campfire ... pot)
       // 'half' (love pass, v0.103): drawn half a tile to the right, to sit on a room's middle line when its width doesn't
@@ -156,7 +156,7 @@ function* buildAreaGen(id){
           sp.group=mate?(mate.group=mate.group||'cp'+A.spawns.indexOf(mate)):null}}
     else if(k==='exit')A.exits.push({name:p[1],tx:+p[2],ty:+p[3],to:(p.find(s=>s.indexOf('to=')===0)||'to=?').slice(3),at:(p.find(s=>s.indexOf('at=')===0)||'at=').slice(3),land:(p.find(s=>s.indexOf('land=')===0)||'').slice(5).split(',').filter(Boolean).map(Number),rim:p.indexOf('rim')>3}); // land=x,y (tiles, v0.172): exactly where you step out on the other side when you leave by this exit (a gate's far side) // at = the exit you arrive by on the other side
     else if(k==='npc'&&TOWNSFOLK[p[1]])(A.folk=A.folk||[]).push({folk:p[1],name:TOWNSFOLK[p[1]].name,x:+p[2]*T,y:+p[3]*T,ph:(A.folk||[]).length*0.37}); // townsfolk (v0.158, Town 1): stand at their station, tap for their service
-    else if(k==='critter')(A.critDefs=A.critDefs||[]).push({kind:p[1],x:+p[2]*T,y:+p[3]*T,n:+p[4]||1,high:p.indexOf('high')>0,tied:p.indexOf('tied')>0,rock:p.indexOf('rock')>0}); // small living things (v0.49, world.js)
+    else if(k==='critter'&&(p.indexOf('crit2')<0||typeof CRIT2!=='undefined'&&CRIT2))(A.critDefs=A.critDefs||[]).push({kind:p[1],x:+p[2]*T,y:+p[3]*T,n:+p[4]||1,high:p.indexOf('high')>0,tied:p.indexOf('tied')>0,rock:p.indexOf('rock')>0}); // small living things (v0.49, world.js)
     // A barred gate (v0.62, the chapel's east gate): closed until you lift the bar from the inside (the side named, W = west).
     // Once opened it stays open for every character (saved under ashfen-gates).
     else if(k==='bar')(A.bars=A.bars||[]).push({tx:+p[1],ty:+p[2],id:p[3],from:p[4]||'W'});
@@ -264,7 +264,8 @@ function* buildAreaGen(id){
     // candles and hanging censers set their own above (the candle's base, the tile the censer hangs over).
     for(let i=nf;i<A.flames.length;i++){const f=A.flames[i];f.k=o.kind;if(f.by==null)f.by=(o.y+o.h)*T-1}
   });
-  if(LIGHT2)light2Init(A);
+  if(tun2On(A))tun2Lights(A); // TUN1 draft, ?tun2=1 only (js/tunnel2.js)
+  if(LIGHT2&&!tun2On(A))light2Init(A);
   // Ember pits glow from below (every other tile is enough light).
   for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(rows[y][x]==='K'&&(x+y)%2===0)A.lights.push({x:x*T+8,y:y*T+8,r:30,w:34});
   const st=A.exits.find(e=>e.name===M.start)||A.exits[0];
@@ -273,7 +274,7 @@ function* buildAreaGen(id){
   if(!A.start)A.start={x:st.tx*T+8,y:st.ty*T+8};
   if(M.startAt)A.start={x:M.startAt[0]*T+8,y:M.startAt[1]*T+8}; // v0.64: where you start and wake when the way in is a closed gate
   yield; // after reading the map file
-  A.trees=[];A.world=yield* paintAreaGen(A);yield* edgeWoodsGen(A);yield* hb2RefineGen(A);
+  A.trees=[];A.world=yield* paintAreaGen(A);yield* w2Gen(A);yield* edgeWoodsGen(A);yield* hb2RefineGen(A);
   // A flame behind a tree crown (v0.64, owner: a lantern flickering through a tree at the crossroads): flames draw after the
   // lighting, over everything, so one under a crown in front showed through the leaves. Those stay unlit-looking now.
   for(const f of A.flames){f.hid=flameHid(f,A.trees);yield} // flameHide, a flame a step (NEW1)
@@ -556,7 +557,7 @@ function* paintWaterGen(A,g,groundOf){ // pauses after each water-edge tile
       const bankW=0.07+0.13*NB(px,py); // the wet strip changes width along the bank
       if(v<0){if(tun1On(A))continue; // TUN1 painted its own wet bank
         if(v>-bankW)put(px,py,cave?(ah(px,py,5)<0.5?'#2a231b':'#241e17'):(ah(px,py,5)<0.6?AP.mud:(ah(px,py,6)<0.5?'#2c2820':AP.mudDk))); // wet mud
-        else if(isW)put(px,py,groundPatch(bankOf(tx,ty,ox,oy),px,py,A.patch)); // land biting into a water tile
+        else if(isW&&!tun2On(A))put(px,py,groundPatch(bankOf(tx,ty,ox,oy),px,py,A.patch)); // land biting into a water tile
         continue}
       let c;
       if(v<0.03)c='#0d1a22';                                               // dark wet rim right at the edge
@@ -576,7 +577,7 @@ function* paintWaterGen(A,g,groundOf){ // pauses after each water-edge tile
       for(let k=0;k<n;k++){const rx=x+k*2-n,h=3+Math.floor(ah(x+k,y,10)*3);R(rx,y-h+1,1,h,dead?'#5e5638':AP.reed);R(rx,y-h+1,1,1,dead?'#8a7d52':AP.reedHi)}
       if(dead&&r<0.18)R(x,y-6,1,2,'#3b2a1e')}
     else if(!cave&&!dead&&v>0.14&&v<0.32&&r>0.9){R(x,y,4,2,'#2a4228');R(x+1,y,2,1,'#3d5a32');R(x+2,y+1,1,1,'#0f1e28')}   // a lily pad with its notch
-    else if(v>0.2&&r>0.5&&r<0.75){R(x,y,3,1,AP.waterHi);if(r<0.53)R(x+1,y,1,1,AP.glint)}}});
+    else if(!(WATER2&&!d1On(A))&&v>0.2&&r>0.5&&r<0.75){R(x,y,3,1,AP.waterHi);if(r<0.53)R(x+1,y,1,1,AP.glint)}}});
 }
 /* ---------- Ground with natural edges (v0.54, owner Nov 20: give the ground the same treatment as the water) ----------
    Same idea as the water: each tile's ground counts fully at its centre and fades toward its neighbours; a little wobble
@@ -634,6 +635,8 @@ function* paintGroundGen(A,g,groundOf){ // pauses after each row of tiles (see B
   g2Cob(A,types,at,d32,W,H); // COB1 draft, ?cob2 only (Town 1)
   crypt3Px(A,types,at,d32,W,H); // CRYPT3: the crypt's broken slabs
   d1Px(A,types,at,d32,W,H); // D1PASS: Dungeon 1's stone and water
+  if(tun2On(A))tun2Px(A,types,at,d32,W,H); // TUN1 draft, ?tun2=1 only: the rat tunnel's packed earth
+  chap3Px(A,types,at,d32,W,H); // CHAP3 draft, ?chap3=1 only (js/chap3.js)
   yield* tun1PxGen(A,types,at,d32,W,H); // TUN1 draft, ?tun1=A|B only
   gyMood(A,d32,W,H); // GRD3 (live): the graveyard's darker ground with a lead-in from the crossroads
   putPx(g,img);
@@ -679,7 +682,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
     const gname=groundOf(tx,ty),bx=tx*T,by=ty*T;
     const R0=R;{const R=(x,y,w,h,col)=>{if(w>2||h>4||egAt(x,y)===gname)R0(x,y,w,h,col)}; // a tuft only where its own ground shows
     for(let i=0;i<6;i++){const r1=ah(tx,ty,10+i),r2=ah(tx,ty,30+i),x=bx+Math.floor(r1*15),y=by+Math.floor(r2*15);
-      if(gname==='dead_grass'){if(ground2Skip(A,x,y)){}else if(i<3){R(x,y,1,2,AP.dgTuft);if(i===0)R(x+1,y+1,1,1,AP.dgTuft)}else if(i===3&&r1<0.4)R(x,y,1,1,AP.dgDot)
+      if(chap3Skip(A,gname)){}else if(gname==='dead_grass'){if(ground2Skip(A,x,y)){}else if(i<3){R(x,y,1,2,AP.dgTuft);if(i===0)R(x+1,y+1,1,1,AP.dgTuft)}else if(i===3&&r1<0.4)R(x,y,1,1,AP.dgDot)
         // Heart pass (v0.49): fallen leaves, a dry twig now and then, a pale pebble
         else if(i===4&&r1<0.2){R(x,y,2,1,'#4a3424');R(x+1,y-1,1,1,'#5a3e28')}else if(i===5&&r1<0.06){R(x,y,3,1,AP.trunkHi);R(x+2,y-1,1,1,AP.trunkHi)}else if(i===5&&r1<0.1)R(x,y,1,1,AP.stone)}
       else if(gname==='grass'){if(i<4&&!ground2Skip(A,x,y)){R(x,y,1,2,i%2?AP.ggTuft:AP.ggTuft2);if(i===1)R(x+1,y,1,1,AP.ggTuft)}}
@@ -696,11 +699,12 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
             const n=Math.min(len,16-p);if(along==='h')R(bx+p,by+o+w,n,1,AP.rut);else R(bx+o+w,by+p,1,n,AP.rut);p+=n+gap}})}}
       else if(gname==='mud'){if(i<2)R(x,y,3,1,AP.mudDk);if(i===2&&r1<0.3)R(x,y,1,1,'#3a4a50')}
       else if(gname==='marsh'){const dead=A.tint==='moonlit'; // reeds inside the graveyard are dead and tan, with a few seed heads (v0.49)
-        if(i<3){R(x,y-2,1,3,dead?'#5e5638':AP.reed);R(x,y-2,1,1,dead?'#8a7d52':AP.reedHi);if(dead&&i===0&&r1<0.5)R(x,y-4,1,2,'#3b2a1e')}else if(i===3)R(x,y,3,1,AP.water)}
-      else if(gname==='water'){if(i<2)R(x,y,3,1,AP.waterHi);if(i===2&&r1<0.15)R(x,y,1,1,AP.glint)}
+        if(i<3){R(x,y-2,1,3,dead?'#5e5638':AP.reed);R(x,y-2,1,1,dead?'#8a7d52':AP.reedHi);if(dead&&i===0&&r1<0.5)R(x,y-4,1,2,'#3b2a1e');if(WINDY)windTuft(A,dead?i===0&&r1<0.5?'r2':'r1':'r0',x,y,(a,b)=>egAt(a,b)==='marsh')}else if(i===3)R(x,y,3,1,AP.water)}
+      else if(gname==='water'){if(WATER2&&!d1On(A)){}else{if(i<2)R(x,y,3,1,AP.waterHi);if(i===2&&r1<0.15)R(x,y,1,1,AP.glint)}}
       else if(gname==='floor'&&(crypt3On(A)||d1On(A))||(gname==='flood'||gname==='drained')&&d1On(A)){}
       else if(gname==='steps'&&d1On(A)){if(i===0)(ty<10?d1Steps:d1StepsUp)(R,A,tx,ty,bx,by)}
       else if(gname==='floor'){if(i===0){R(bx,by+15,16,1,AP.flrLine);R(bx+((ty%2)?7:15),by,1,16,AP.flrLine)}else if(i===1&&r1<0.3)R(x,y,3,1,AP.flrLine);else if(i===2&&r1<0.2)R(x,y,1,1,AP.boneDk)}
+      else if((gname==='cave_dirt'||gname==='dirt_slope')&&tun2On(A)){}
       else if(gname==='cave_dirt'&&tun1On(A)){}
       else if(gname==='cave_dirt'){
         if(i<2)R(x,y,1,1,AP.caveHi);else if(i===2)R(x,y,2,1,AP.caveDk);
@@ -719,7 +723,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
       else if(gname==='needles'){if(i<4){R(x,y,2,1,i%2?AP.needleHi:AP.needleDk)}else if(i===4&&r1<0.25)R(x,y,1,1,AP.cone)}
       else if(gname==='moss'){if(i<2)R(x,y,3,2,AP.mossHi);else if(i===2)R(x,y,2,1,AP.mossDk);else if(i===3&&r1<0.3)R(x,y,1,1,'#7a8a4a')}
       else if(gname==='blight'){if(i<2)R(x,y,1,1,AP.ash);else if(i===2&&r1<0.5){R(x,y,3,1,AP.crack);R(x+2,y+1,2,1,AP.crack)}else if(i===3&&r1<0.2)R(x,y,2,1,AP.boneDk)}
-      else if(gname==='fern'){if(i<3){const fx=x,fy=y;R(fx,fy,1,4,AP.fernDk);R(fx-2,fy+1,2,1,AP.fern);R(fx+1,fy+1,2,1,AP.fern);R(fx-1,fy+2,1,1,AP.fern);R(fx+1,fy+2,1,1,AP.fern);R(fx,fy-1,1,1,AP.fernHi)}}
+      else if(gname==='fern'){if(i<3){const fx=x,fy=y;R(fx,fy,1,4,AP.fernDk);R(fx-2,fy+1,2,1,AP.fern);R(fx+1,fy+1,2,1,AP.fern);R(fx-1,fy+2,1,1,AP.fern);R(fx+1,fy+2,1,1,AP.fern);R(fx,fy-1,1,1,AP.fernHi);if(WINDY)windTuft(A,'f',x,y,(a,b)=>egAt(a,b)==='fern')}}
       // Ruined Chapel ground (v0.62, Vesper embers): trampled ash with grey specks and charred bits (now and then a dying ember),
       // gravel paths with pebbles, broken flagstone slabs before the door (seams, cracks, the odd missing corner), herb rows.
       else if(gname==='ash'){if(i<2)R(x,y,1,1,AP.ashHi);else if(i===2)R(x,y,2,1,AP.ashDk);else if(i===3&&r1<0.25){R(x,y,3,1,'#1a1a1b');R(x+1,y-1,1,1,'#1a1a1b')}else if(i===4&&r1<0.07)R(x,y,1,1,'#a8502a')}
@@ -738,7 +742,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
     }
     }
     // Where a neighbour's ground spills into this tile, give it that ground's own little details too.
-    if(!tun1On(A))for(let i=0;i<4;i++){const x=bx+Math.floor(ah(tx,ty,60+i)*16),y=by+Math.floor(ah(tx,ty,70+i)*16),e=egAt(x,y);if(e!==gname)groundDetail(R,e,x,y,ah(tx,ty,80+i))}
+    if(!tun1On(A))for(let i=0;i<4;i++){const x=bx+Math.floor(ah(tx,ty,60+i)*16),y=by+Math.floor(ah(tx,ty,70+i)*16),e=egAt(x,y);if(e!==gname&&!chap3Skip(A,e))groundDetail(R,e,x,y,ah(tx,ty,80+i))}
     // Tree variety (v0.50): seedlings, small ferns and fallen twigs on open ground beside trees, so a wood has something growing between the trunks.
     // Ground only: you walk over them, and the trees still draw over them.
     {const nb=m=>[[0,1],[0,-1],[1,0],[-1,0]].some(([dx,dy])=>name(tx+dx,ty+dy)===m);const here=name(tx,ty);
@@ -753,11 +757,12 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
        if(near&&r<0.08){for(let k=0;k<2+(r<0.04?1:0);k++){const mx=x+k*3-(k>1?5:0),my=y+(k===1?-1:k>1?2:0);R(mx,my,1,2,'#c9c2a8');R(mx-1,my-1,3,1,AP.out);R(mx-1,my-2,3,1,'#7a4a2c');R(mx-1,my-2,1,1,'#a8703e')}} // toadstools
        else if(near&&r<0.105){R(x,y-3,4,1,AP.out);R(x-1,y-2,6,3,AP.out);R(x,y,4,1,AP.out);R(x,y-2,4,2,AP.bould);R(x,y-2,2,1,AP.bouldHi);R(x+3,y-1,1,1,AP.bouldDk);R(x+1,y-2,2,1,AP.moss)} // small mossy stone, rounded
        else if(near&&r<0.19){for(let i=0;i<7;i++){R(x+i,y,1,1,AP.out);R(x+i,y-1,1,1,i<2?AP.trunkHi:AP.trunk);if(i%2&&i>1){R(x+i,y-2,1,1,AP.firHi);R(x+i,y+1,1,1,AP.fir)}}} // fallen fir branch, needles still on
-       else if(here==='moss'&&r<0.3){R(x,y,1,3,AP.ggTuft);R(x+1,y+1,1,2,AP.ggTuft2);R(x-1,y+1,1,2,AP.ggTuft2)}}} // grass tuft
+       else if(here==='moss'&&r<0.3){R(x,y,1,3,AP.ggTuft);R(x+1,y+1,1,2,AP.ggTuft2);R(x-1,y+1,1,2,AP.ggTuft2);if(WINDY)windTuft(A,'m',x,y,(a,b)=>egAt(a,b)==='moss')}}} // grass tuft
     // Heart pass (v0.49): leaves drift under the dead trees.
     if(gname==='dead_grass'&&[[0,1],[0,-1],[1,0],[-1,0],[0,0]].some(([dx,dy])=>name(tx+dx,ty+dy)==='dead_tree'))for(let i=0;i<4;i++){const x=bx+Math.floor(ah(tx,ty,100+i)*15),y=by+Math.floor(ah(tx,ty,110+i)*15);R(x,y,2,1,i%2?'#4a3424':'#5e4026')}
   }yield}
   ground2Detail(A,R); // GRD1 draft, ?ground2 only
+  chap3Detail(A,R); // CHAP3 draft, ?chap3=1 only
   needles2Detail(A,R); // GRD2 Wolfwood needles draft, ?needles2 only
 
   // 1b) Water with natural edges (v0.52): drawn over the square tiles as one smooth shape, then the bank details.
@@ -827,7 +832,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
         drawRock(R,bx,by,!rk(tx,ty+1)&&ty+1<A.h,!rk(tx,ty-1)&&ty>0,ah(tx,ty,9));if(crypt3On(A)&&!rk(tx,ty+1)&&ty+1<A.h)crypt3Wall(R,bx,by);if(d1On(A)&&!rk(tx,ty+1)&&ty+1<A.h){d1Wall(R,bx,by);if(ty<10){const l=name(tx+1,ty)==='steps',q=name(tx-1,ty)==='steps';if((l||q)&&!rk(tx,ty+1)){if(D1STAIR==='C')d1Monk(R,bx,by,q);else cpPic(R,bx,by,'sconce')}}}}
       else if(n==='bones'){if(D1PROPS_ON&&IN_D1(A)&&D1USE.bones)d1PropPic(R,bx,by,D1SET[D1USE.bones[(tx+ty)%2]],(x,y,w,h)=>{g.fillStyle='rgba(0,0,0,0.35)';g.fillRect(x,y,w,h)});else drawBones(R,bx,by,ah(tx,ty,11))}
       else if(n==='stairs'){const W_=m=>m==='rock'||m==='bone_niche';drawCutStairs(R,bx,by,W_(name(tx-1,ty)),W_(name(tx+1,ty)),name(tx,ty-1)==='stairs')}
-      else if(n==='stone_wall'){const isW=(x,y)=>{const m=name(x,y)||joinName(A,x,y);return m==='stone_wall'||m==='gate'||A.objs.some(o=>o.kind==='town_gate'&&x>=o.x&&x<o.x+o.w&&y>=o.y+o.h-1&&y<o.y+o.h)}; /* v0.172: runs on under the gatehouse's towers */ (IN_D1(A)&&D1LOOK&&GATE2_TAKE?d1StoneWall:GATE2_TAKE&&GATE2_AREAS[A.id]?gate2Wall:drawStoneWall)(R,g,bx,by,isW(tx,ty-1),isW(tx,ty+1),isW(tx+1,ty),isW(tx-1,ty),tx,ty)}
+      else if(n==='stone_wall'){const isW=(x,y)=>{const m=name(x,y)||joinName(A,x,y);return m==='stone_wall'||m==='gate'||A.objs.some(o=>o.kind==='town_gate'&&x>=o.x&&x<o.x+o.w&&y>=o.y+o.h-1&&y<o.y+o.h)}; /* v0.172: runs on under the gatehouse's towers */ (IN_D1(A)&&D1LOOK&&GATE2_TAKE?d1StoneWall:GATE2_TAKE&&GATE2_AREAS[A.id]?gate2Wall:drawStoneWall)(R,g,bx,by,isW(tx,ty-1),isW(tx,ty+1),isW(tx+1,ty),isW(tx-1,ty),tx,ty,A)}
       else if(n==='pillar'&&throneOn(A)){const r=ah(tx,ty,17);ctPic(R,bx,by,r<0.25&&ty>12?'pillar_c':'pillar_a')} // one style, fluted (owner, Dec 23: "the pillars aren't consistent ... keep it ... vertical"); none broken in the throne room itself (rows 2-12)
       else if(n==='pillar'&&IN_D1(A)&&THRONESET)ctPic(R,bx,by,ah(tx,ty,17)<0.25?'pillar_c':'pillar_a'); // the crypt's fluted pillars; broken ones where they always were
       else if(n==='pillar')drawColumn(R,g,bx,by,ah(tx,ty,17));
@@ -835,6 +840,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
       else if(n==='rail_fence'){const isJ=(x,y)=>{const m=name(x,y);return m==='rail_fence'||m==='rail_gate'||m==='palisade'||m==='stone_wall'},isR=(x,y)=>name(x,y)==='rail_fence';drawRailFence(R,g,bx,by,isJ(tx-1,ty),isJ(tx+1,ty),isR(tx,ty-1),isR(tx,ty+1),tx,ty)}
       else if(n==='rail_gate'){const isG=(x,y)=>name(x,y)==='rail_gate';drawRailGate(R,g,bx,by,isG(tx-1,ty),isG(tx+1,ty),tx,ty)}
       else if(n==='earth_wall'||n==='rat_hole'){} // drawn earlier as one shape (paintEarthWalls, v0.74)
+      else if(n==='dirt_pile'&&tun2On(A))tun2Mound(R,bx,by,tx,ty);
       else if(n==='dirt_pile')drawDirtPile(R,bx,by,ah(tx,ty,14));
       else if(n==='bridge')drawBridge(R,bx,by,name(tx,ty-1)!=='bridge',name(tx,ty+1)!=='bridge',name(tx-1,ty)!=='bridge',name(tx+1,ty)!=='bridge');
       else if(n==='coffin'){if(name(tx,ty-1)!=='coffin'){const q=ah(tx,ty,12);if(D1PROPS_ON&&IN_D1(A))cpPic(R,bx,by,q<0.3?'tc_cracked':q<0.65?'tc_stoneA':'tc_stoneB');else drawCoffin(R,bx,by,q)}}
@@ -888,6 +894,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
 // in three sizes, each crown a touch warmer or cooler than its neighbours. Everything is picked from the tile's position,
 // so the map files don't change and a tree always looks the same.
 const TREE_IMGS={};
+const WINDY=typeof WIND2!=='undefined'&&WIND2; // WIND2 draft (js/wind.js): write down the tufts and bushes while painting; tools that run this file alone don't have it
 const TREE_BOX={live:[92,104,38,80],dead:[92,104,38,80],oak:[96,112,40,80],giant:[150,176,43,156]}; // picture width, height, ox, oy
 // Which living trees grow in each area's light, and how common each is.
 const TREE_MIX={dusk:[['oak',0.5],['birch',0.25],['poplar',0.25]],moonlit:[['oak',0.55],['poplar',0.3],['birch',0.15]],wood:[['oak',0.6],['birch',0.4]]};
@@ -1009,7 +1016,7 @@ function tree2Img(kind,size,shade,v){
   const key=kind+'|'+size+'|'+v,D=TREES2.pics[key];if(!D)return null;
   const ck='t2|'+key+'|'+shade;if(TREE_IMGS[ck])return TREE_IMGS[ck];
   const pal={},P=TREES2.pal[kind];for(const k in P)pal[k]='abcdefg'.indexOf(k)>=0?shiftCol(P[k],SHADE[shade]):P[k]; // the shade shifts touch only the leaves
-  if(TREELINE)return TREE_IMGS[ck]={c:treeLinePic(D,pal),ox:D.ox,oy:D.oy,box:[0,0,D.w-1,D.h-1],sh:D.sh,shx:0};
+  if(TREELINE)return TREE_IMGS[ck]={c:treeLinePic(D,pal),ox:D.ox,oy:D.oy,box:[0,0,D.w-1,D.h-1],sh:D.sh,shx:0,t2:key,t2s:shade}; // t2: which picture (js/wind.js)
   const c=document.createElement('canvas');c.width=D.w;c.height=D.h;const g=c.getContext('2d');
   D.rows.forEach((r,y)=>{let x=0;r.replace(/(\d*)(.)/g,(m,n,ch)=>{const k=n?+n:1;if(ch!=='.'){g.fillStyle=pal[ch];g.fillRect(x,y,k,1)}x+=k;return ''})});
   return TREE_IMGS[ck]={c:c,ox:D.ox,oy:D.oy,box:[0,0,D.w-1,D.h-1],sh:D.sh,shx:0}}
@@ -1562,7 +1569,7 @@ function* paintEarthWallsGen(A,g,name){ // pauses after each row of pixels
     else if(py>1&&!wall(px,py-2))put(px,py,AP.out);
     else if(!wall(px-1,py)||!wall(px+1,py))put(px,py,'#1f1913'); // a thin rim on the sides
     else put(px,py,ah(px,py,44)<0.02?'#211b15':AP.earth)}yield}
-  yield* putOverGen(g,img);
+  yield* putOverGen(g,img);const t2=tun2On(A);if(t2)yield* tun2Walls(A,g,M,W,H); // TUN1 draft: broken earth-and-rock walls over the old ones
   const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};if(tun1On(A)){tun1Foot(A,R,wall,W,H,name);A.tunG=A.tunM=null}
   // Where a face column ends: the last wall pixel above the floor, searched down from y0. -1 if there's no full face there.
   const footAt=(x,y0,y1)=>{for(let y=y0;y<y1&&y<H-1;y++)if(wall(x,y)&&!wall(x,y+1)){for(let s=1;s<EARTH_FACE;s++)if(!wall(x,y-s))return -1;return y}return -1};
@@ -1579,6 +1586,7 @@ function* paintEarthWallsGen(A,g,name){ // pauses after each row of pixels
       HW.forEach((w,r)=>{if(r<4){R(cx-w-2,hy+8+r,1,1,r<2?AP.earthFace:'#4a3b2b');R(cx+w+1,hy+8+r,1,1,AP.earthFace2)}});R(cx-2,hy+6,4,1,AP.earthFace); // the lip
       R(cx-1,hy+13,2,1,AP.boneDk);R(cx+1,hy+13,1,1,AP.bone); // a gnawed bone just inside
       R(bx+2,f+1,12,1,AP.caveHi);R(bx+3,f+2,10,1,AP.cave[2]);R(bx+5,f+3,6,1,AP.caveHi);R(bx+3,f+1,2,1,'#5a4a38');R(bx+10,f+2,1,1,AP.pebble||AP.caveDk);continue} // loose dirt kicked out onto the floor
+    if(t2)continue;
     // a stone stuck in the soil
     if(ah(tx,ty,13)<0.5){const x=bx+2+Math.floor(ah(tx,ty,14)*11),f=footAt(x,by,by+22);if(f>=0&&footAt(x+2,f-1,f+3)===f){R(x,f-6,3,2,AP.out);R(x,f-6,2,1,AP.stoneDk);R(x+1,f-5,1,1,AP.stoneDk2)}}
     // roots: one or two hanging out of the face, a few with a pale tip, the odd one reaching the floor
@@ -1586,6 +1594,7 @@ function* paintEarthWallsGen(A,g,name){ // pauses after each row of pixels
       const len=3+Math.floor(ah(tx,ty,18+i)*8),top=f-EARTH_FACE+2;for(let s=0;s<len;s++)R(x+(s>len/2&&i%2?1:0),top+s,1,1,s<len-1?AP.root:AP.rootHi)}
     // pale mushrooms in the damp at the foot
     if(ah(tx,ty,20)<0.4){const x=bx+1+Math.floor(ah(tx,ty,21)*11),f=footAt(x,by,by+22);if(f>=0&&!wall(x+3,f+2)){R(x,f+2,2,1,AP.fungus);R(x,f+3,1,1,AP.fungusDk);R(x+3,f+3,1,1,AP.fungus)}}}
+  if(t2)tun2Dress(A,R,wall);
 }
 // A heap of dug-out dirt, kicked out of a burrow.
 function drawDirtPile(R,bx,by,r){
@@ -1628,7 +1637,7 @@ function drawFence(R,bx,by,l,rt,up,dn,grate,tx,ty){
     // its bars go down into the stream, and the water ripples where it flows past them (v0.30; the old flat grate looked knocked over).
     if(up||dn){R(bx+6,by,4,16,AP.out);R(bx+7,by,1,16,AP.ironHi);R(bx+8,by,1,16,AP.iron);
       [1,9].forEach(y=>{R(bx+5,by+y,6,5,AP.out);R(bx+6,by+y+1,1,3,AP.ironHi);R(bx+6,by+y,1,1,AP.ironTip)});
-      [2,7,12].forEach(y=>{R(bx+1,y+by,4,1,AP.waterHi);R(bx+4,y+by+1,2,1,AP.glint);R(bx+10,y+by+1,2,1,AP.glint);R(bx+11,y+by+2,4,1,AP.waterHi)})}
+      [2,7,12].forEach(y=>{R(bx+1,y+by,4,1,AP.waterHi);if(!WATER2){R(bx+4,y+by+1,2,1,AP.glint);R(bx+10,y+by+1,2,1,AP.glint)}R(bx+11,y+by+2,4,1,AP.waterHi)})}
     else{R(bx,by+5,16,1,AP.out);R(bx,by+6,16,1,AP.ironHi);[2,7,12].forEach(x=>{R(bx+x,by+2,2,11,AP.out);R(bx+x,by+3,1,9,AP.ironHi);R(bx+x,by+1,2,1,AP.ironTip);R(bx+x-1,by+12,4,1,AP.waterHi)})}
     return}
   const h=ah(tx,ty,90),h2=ah(tx,ty,91),horiz=l||rt||!(up||dn),vert=up||dn,mid=l&&rt&&!vert;
@@ -1741,7 +1750,7 @@ function drawRailGate(R,g,bx,by,l,rt,tx,ty){
   if(!rt&&l||rt&&!l){} // two-leaf gate: the latch sits where they meet
   if(l){R(bx,by+5,2,3,AP.out);R(bx,by+6,1,1,AP.ironHi)} // latch on the meeting edge
 }
-function drawStoneWall(R,g,bx,by,n,s,e,w,tx,ty){
+function drawStoneWall(R,g,bx,by,n,s,e,w,tx,ty,A){
   const hz=e||w||!(n||s),L=w?bx:bx+3,Rx=e?bx+16:bx+13,brick=(x0,y0,ww,hh)=>{R(x0,y0,ww,hh,AP.cst);for(let yy=0;yy<hh;yy+=4){R(x0,y0+yy+3,ww,1,AP.cstMor);const off=((ty*4+yy)/4)%2?4:0;for(let xx=x0+((x0+off)%8?8-((x0+off)%8):0);xx<x0+ww;xx+=8)R(xx,y0+yy,1,3,AP.cstMor)}};
   const top=(x0,y0,ww,hh)=>{R(x0-1,y0-1,ww+2,hh+1,AP.out);R(x0,y0,ww,hh,AP.cstHi);R(x0,y0,ww,1,'#9a9aa4');for(let xx=x0+5+Math.floor(ah(tx,ty,61)*3);xx<x0+ww-1;xx+=6+Math.floor(ah(xx,ty,62)*3))R(xx,y0+1,1,hh-1,AP.cstMor);
     if(ah(tx,ty,63)<0.35)R(x0+2+Math.floor(ah(tx,ty,64)*(ww-6)),y0+1,3,2,AP.moss)};
@@ -1751,7 +1760,7 @@ function drawStoneWall(R,g,bx,by,n,s,e,w,tx,ty){
     if(ah(tx,ty,66)<0.3)R(bx+5,by+4,3,3,AP.moss)}
   if(hz)top(L,by-1,Rx-L,7);
   // Ivy hanging off the top over the face, in clumps.
-  if(hz&&ah(tx,ty,67)<0.4){const ix=L+2+Math.floor(ah(tx,ty,68)*(Rx-L-6));for(let k=0;k<4;k++){const h=3+Math.floor(ah(tx+k,ty,69)*6);R(ix+k,by+4,1,h,k%2?AP.ivy:AP.ivyHi);R(ix+k,by+4+h,1,1,AP.out)}R(ix-1,by+3,6,2,AP.ivy)}
+  if(hz&&ah(tx,ty,67)<0.4&&!chap3Bare(A,tx,ty)){const ix=L+2+Math.floor(ah(tx,ty,68)*(Rx-L-6));for(let k=0;k<4;k++){const h=3+Math.floor(ah(tx+k,ty,69)*6);R(ix+k,by+4,1,h,k%2?AP.ivy:AP.ivyHi);R(ix+k,by+4+h,1,1,AP.out)}R(ix-1,by+3,6,2,AP.ivy)}
 }
 // A cloister column: base, shaft lit from the left, capital. About one in four has broken off partway, its top jagged.
 function drawColumn(R,g,bx,by,r){
@@ -2393,7 +2402,7 @@ function stallHeadS(R,sx,wt,coat,mv,dir){const dx=mv?mv[0]:0,dy=mv?mv[1]:0;const
 // Called from the depth sort in render.js right after the stable picture, at the picture's fade.
 function stableStallsInit(A,o){const X=o.x*T+(o.ox||0),W=o.w*T,wt=(o.y+o.h)*T-30;
   STABLE_STALLS.forEach(s=>{const sx=s.o<0?X+W+s.o:X+s.o;(A.stalls=A.stalls||[]).push({obj:o,sx:sx,wt:wt,coat:s.coat,dir:s.dir,x:sx+9,y:wt+12})})}
-function drawStallHeads(A,e){if(!A.stalls)return;const R=(x,y,w,h,c)=>{lx.fillStyle=c;lx.fillRect(x,y,w,h)};lx.globalAlpha=e.a;
+function drawStallHeads(A,e){if(!A.stalls)return;if(STALL3)return drawStalls3(A,e);const R=(x,y,w,h,c)=>{lx.fillStyle=c;lx.fillRect(x,y,w,h)};lx.globalAlpha=e.a;
   A.stalls.forEach(s=>{if(s.obj!==e.obj)return;stallHeadS(R,s.sx,s.wt,s.coat,s.toss==null?null:STALL_SNORT[tossFrame(s)],s.dir)});
   lx.globalAlpha=1}
 // The bell tower's bell swings when it tolls (CR1, Dec 15). The tower is one picture (objImg); while the bell moves, the same
@@ -2455,7 +2464,9 @@ function drawObj(g,R,o){
   const X=o.x*T+(o.ox||0),Y=o.y*T,W=o.w*T,H=o.h*T,k=o.kind;
   const shadow=(x,y,w,h)=>{g.fillStyle='rgba(0,0,0,0.35)';g.fillRect(x,y,w,h)};
   const bricks=(x,y,w,h,base,hi)=>{R(x,y,w,h,base);for(let yy=0;yy<h;yy+=4){R(x,y+yy,w,1,AP.mortar);const off=(yy/4)%2?4:0;for(let xx=off;xx<w;xx+=8)R(x+xx,y+yy,1,4,AP.mortar);if(hi)for(let xx=off+1;xx<w;xx+=8)R(x+xx,y+yy+1,3,1,hi)}};
+  if(tun2On(PAINT_A)&&tun2Obj(R,o,X,Y))return; // TUN1/PROP1 draft
   if(k==='frog_rock'){drawFrogRock(R,X,Y);return}
+  if(chap3Obj(R,o,X,Y))return; // CHAP3 draft
   if(o.cp){cpPic(R,X,Y,o.cp);return}
   const dp=!(k==='carpet'&&carpetSunk(PAINT_A,o))&&d1Prop(PAINT_A,o);if(dp){d1PropPic(R,X,Y,dp,shadow);return}
   if(drawTownProp(g,R,o,X,Y,W,H,shadow))return;
@@ -2959,6 +2970,7 @@ function drawObj(g,R,o){
     R(X+3,Y+8,7,7,AP.out);R(X+4,Y+9,5,5,AP.wood);R(X+4,Y+9,5,1,AP.woodHi);R(X+4,Y+11,5,1,AP.ironHi);R(X+5,Y+9,3,1,AP.water);return}
   if(k==='town_gate'){shadow(X+2,Y+H-3,W-4,5);gate2Pic(R,GATE2.takes[GATE2_TAKE||'C'],X,Y);return} // GATE1, take C
   if(k==='cart'){shadow(X+1,Y+13,W-2,3);opPic(R,'cart',X,Y,OP_TAKE.cart||o.look||'A');return}
+  if(k==='herb_garden'&&GATE3){garden3(PAINT_A,R,o);return} // GARDEN2: the garden you can walk into (js/town3.js)
   if(k==='herb_garden'){opPic(R,'garden',X,Y,o.look||'B');return} // B the fenced plot (town); A raised beds, kept for another area (owner, Dec 20)
 }
 
@@ -3096,7 +3108,7 @@ function propSorter(A,g0,use){
       if(n==='gate'||n==='sunk')return begin(tx*T,ty*T,T,T,{stand:1}); // gate posts; headstones in the flooded graveyard
       const th=TILE_HIT[A.rows[ty][tx]];if(AREA_TILES[A.rows[ty][tx]].walk||th==='none')return false;
       const wall=HB_WALLS.has(n)||th==='rail';if(wall&&!openAt(tx,ty-1))return false; // only a wall's north side can be walked behind
-      return begin(tx*T,ty*T,T,T,{wall:wall?ty*T+(th==='rail'?4:0):null,flat:HB_FLAT.has(n),half:n==='bush',edge:wall})},
+      return begin(tx*T,ty*T,T,T,{wall:wall?ty*T+(th==='rail'?4:0):null,flat:HB_FLAT.has(n),half:n==='bush',edge:wall,bush:n==='bush'?1:n==='dead_bush'?2:0})},
     obj(o){if(!HB3_AREAS.has(A.id))return false;if(o.kind==='sinkhole')return false; /* SINK2: a hole is flat, it stays in the ground under your feet */const st=HB_STAND.has(o.kind)?1:HB_OVER.has(o.kind)?2:0;if(!o.blocks&&!st)return false;
       if(st===1){const r=A.rows[o.y+o.h],t=r&&AREA_TILES[r[o.x]];if(t&&HB_WALLS.has(t.name))return false} // right behind a wall: the wall's top covers its foot, so it stays in the groundif(o.kind==='sconce'||o.kind==='banner'||o.kind==='bone_wall'||o.kind==='sinkhole')return false;
       return begin(o.x*T+(o.ox||0),o.y*T,o.w*T,o.h*T,{big:1,still:o.kind==='open_coffin'||HB_POST.has(o.kind),stand:st,flat:HB_FLAT.has(o.kind)&&!(o.kind==='open_coffin'&&(o.x*7+o.y*3)%4===3),half:HB_HALF.has(o.kind),wall:HB_KEEP.has(o.kind)?o.y*T:null,eye:o.kind==='orb_stand'})},
@@ -3111,7 +3123,7 @@ function propSorter(A,g0,use){
       for(let y=0;y<ph;y++)for(let x=0;x<pw;x++){const s=((y+y0)*w+x+x0)*4,t=(y*pw+x)*4;if(d[s+3]<200)continue;e[t]=d[s];e[t+1]=d[s+1];e[t+2]=d[s+2];e[t+3]=255;d[s+3]=0}
       pg.putImageData(pd,0,0);q.setTransform(1,0,0,1,0,0);q.putImageData(im,0,0);flat(); // what's left (its shadow) goes in the ground
       const px=k.x+x0,foot=k.stand===2?Y1+T*2:k.edge?k.wall+8:Math.max(top+1,Y1-3);
-      const r={tree:pic,prop:1,x:px,y:foot,px:px,py:Y0,w:pw,h:ph,sx:0,sy:0,b:[px,Y0,px+pw-1,Y1],a:1,still:k.still||k.stand===2||pw<HB_FADE[0]||rise<HB_FADE[1]};if(k.eye)r.eye=1; // the wizard's orb: its eye moves (drawOrbEye)
+      const r={tree:pic,prop:1,x:px,y:foot,px:px,py:Y0,w:pw,h:ph,sx:0,sy:0,b:[px,Y0,px+pw-1,Y1],a:1,still:k.still||k.stand===2||pw<HB_FADE[0]||rise<HB_FADE[1]};if(k.bush&&WINDY)r.bush={d:e.slice(),w:pw,h:ph,dead:k.bush===2}; /* js/wind.js */if(k.eye)r.eye=1; // the wizard's orb: its eye moves (drawOrbEye)
       list.push(r);A.trees.push(r)},
     // One sheet for all of them, so an area with hundreds of gravestones and fence posts doesn't keep hundreds of canvases.
     pack(){if(!list.length)return;const W=512;let x=0,y=0,rh=0;const at=[];
@@ -3165,6 +3177,7 @@ function* hb2RefineGen(A){
   (A.critDefs||[]).forEach(d=>{if(d.kind!=='dog')return;let G=null;try{G=dogFrame({kind:'dog',st:'sleep',t:0,dir:1,rise:0,bark:0})}catch(e){}
     if(!G||!G.length)G=Array.from({length:12},()=>'#'.repeat(25));const w=G[0].length,x0=Math.round(d.x)-(w>>1),y0=Math.round(d.y)-G.length;
     for(let j=G.length>>1;j<G.length;j++)for(let i=0;i<w;i++){const x=x0+i,y=y0+j;if(G[j][i]!=='.'&&x>=0&&y>=0&&x<W&&y<H)hit[y*W+x]=1}});
+  if(GATE3)garden3Hits(A,hit,W); // GARDEN2 (js/town3.js)
   M.hit=hit;M.wet=wet;M.hitW=W;M.hitCell=1}
 /* ---------- GRD1 ground love pass (Art 2 DRAFT, Dec 18; only with ?ground2, only the crossroads for now) ----------
    Owner: "not enough patches of this and that". Techniques taken from pixel tile guides (technique only, our palette):
@@ -3255,7 +3268,7 @@ function ground2Detail(A,R){
   for(let y=2;y<H-2;y+=3)for(let x=2;x<W-2;x+=3){const r=rg(x,y);if(r<1||r>5)continue;
     let edge=0;for(let k=1;k<=3&&!edge;k++)if(rg(x+k,y)>=6||rg(x-k,y)>=6||rg(x,y+k)>=6||rg(x,y-k)>=6)edge=1;
     if(!edge||ah(x>>2,y>>2,770)>0.42)continue;const h=ah(x,y,771)<0.5,D=dd(x,y);
-    R(x,y-1,1,2+(h?1:0),D?'#3a3727':'#33402c');R(x+1,y,1,2,D?'#34311f':'#2c3a27');R(x-1,y,1,2,D?'#34311f':'#2c3a27');R(x,y-1-(h?1:0),1,1,D?'#4c4632':'#46583a')}
+    R(x,y-1,1,2+(h?1:0),D?'#3a3727':'#33402c');R(x+1,y,1,2,D?'#34311f':'#2c3a27');R(x-1,y,1,2,D?'#34311f':'#2c3a27');R(x,y-1-(h?1:0),1,1,D?'#4c4632':'#46583a');if(WINDY)windTuft(A,'g'+(D?1:0)+(h?1:0),x,y,(a,b)=>{const q=rg(a,b);return q&&q<6&&(q===r||q===4||r===4)})}
   A.g2reg=null;A.g2dead=null} // done with it: free the memory
 // Turn the usual even sprinkle of grass tufts down where the new pass has its own (worn, bare and moss ground).
 function ground2Skip(A,x,y){const g=A.g2reg;if(!g)return false;const r=g[y*A.g2W+x];return r===6||r===7||r===3}
@@ -3271,9 +3284,9 @@ function ground2Skip(A,x,y){const g=A.g2reg;if(!g)return false;const r=g[y*A.g2W
    where the blight bleeds into the needles, the odd pine-cone cluster and a few twigs. No flowers, nothing brighter.
    Stable: the painter's own hash and noise only (ah/noiseGrid), never rng() or rnd(). Baked once into the ground picture. */
 const NEEDLES2=GROUND2&&!(typeof location!=='undefined'&&/[?&]needles2=0\b/.test(location.search)); // live in Wolfwood since GRD2 (owner, Dec 19 16:28: "go live now"); ?needles2=0 = the old floor
-const n2On=A=>NEEDLES2&&A.id==='wolfwood';
+const n2On=A=>NEEDLES2&&(A.id==='wolfwood'||chap3On(A)); // CHAP3 draft: the wood's floor carries on into the chapel's (js/chap3.js)
 // TREE1 (owner, Dec 19 16:27): with the new trees the dark carpet under the pines (it read as shadow) becomes rusty needle clumps you can see.
-const n2Rust=A=>typeof t2On==='function'&&A.id==='wolfwood'&&t2On(A);
+const n2Rust=A=>typeof t2On==='function'&&(A.id==='wolfwood'||chap3On(A))&&t2On(A);
 // Four tones per look, standing in for the four needle (AP.needles) or moss (AP.mossG) tones, so the soft 8 x 8 patches show through.
 const N2P={litter:['#211e17','#231f17','#252118','#201d16'],rust:['#3a3020','#3d3221','#403422','#382f1f'],damp:['#262a1e','#282c1f','#2a2e20','#26291d'],
   cush:['#2a3b21','#2c3e22','#2f4024','#29391f'],rustbed:['#33291c','#362b1d','#392e1f','#30271b'],worn:['#342f24','#363025','#383226','#342e23'],bare:['#3e3529','#40362a','#42382b','#3e3428'],

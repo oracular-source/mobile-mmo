@@ -154,7 +154,7 @@ function xpEven(lv){return Math.round(XP_KILL.base*Math.pow(XP_KILL.grow,lv-1))}
 function toughness(def,lv){
   def=def.base||def; // a group-scaled mob pays like its normal self (how group XP splits is decided in multiplayer step 2)
   if(def.named||def.rare||def.boss||def.end)return 1;
-  const ehp=(def.hp+def.hpl*lv)/(1-(def.armor||0))/(STD_MOB.hp+STD_MOB.hpl*lv),hit=(def.dmg+def.dmgl*lv)/(STD_MOB.dmg+STD_MOB.dmgl*lv);
+  const ehp=(def.hp+def.hpl*lv)/(1-(def.armor||0))/(STD_MOB.hp+STD_MOB.hpl*lv),hit=(def.dmg+def.dmgl*lv)/(STD_MOB.dmg+STD_MOB.dmgl*lv)/(def.atkX||1); // atkX: a slow biter (the crypt bats)
   return Math.max(TOUGH_RANGE[0],Math.min(TOUGH_RANGE[1],Math.sqrt(ehp*hit)));
 }
 function xpFor(lv,def,L){const mult=Math.max(0.1,Math.min(1.6,1+0.2*(lv-L)));

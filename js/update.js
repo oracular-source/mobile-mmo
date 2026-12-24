@@ -159,6 +159,7 @@ function update(dt){
     if(m.state==='idle'){
       if(m.lying){} // face down in the water: doesn't stir until someone comes within LIE.r (noticeRange) or it's pulled
       else if(riteOn(m))riteTick(m,dt); // chanting at the Ring of Ash: stands at its spot (js/world.js)
+      else if(m.def.flit)cbIdle(m,dt); // a crypt bat flies home and hangs up again (js/cryptbats.js)
       else mobStroll(m,dt);
       // Notice range scales gently with level (noticeRange, js/combat.js; B2 Dec 6): each player at their own level, pets 0.8x of yours.
       // Noticing needs line of sight (v0.339, owner Dec 1: mobs noticed you through walls and round corners); same wall
@@ -196,6 +197,7 @@ function update(dt){
       if(m.def.flee&&wolfFlee(m,dt,spd))return; // a wolf running off at low health
       if(m.def.bcharge&&bcThink(m,dt,spd))return; // the Boar boss trotting back, winding up, running, skidding or open (js/boarboss.js)
       if(m.def.charge&&boarCharge(m,v,d,dt,spd))return; // the boar lowering its head or rushing in
+      if(m.def.flit){batFlit(m,v,d,dt,spd);return} // the crypt's own bats: in, bite, flit off (js/cryptbats.js)
       if(m.def.swoop){batSwoop(m,v,d,dt,spd);return} // the Skeleton King's bats circle you instead (js/world.js)
       if(d>reachOf(m)){if(spd>0)pathTo(m,v.x,v.y,spd,dt)} // around trees and walls, not into them (js/path.js). reach: every enemy stops a few pixels off you, its attack frames lunge in (Art, v0.225)
       else{m.dir=v.x>m.x?1:-1;m.aimX=v.x;m.aimY=v.y;m.near=0.2;const a0=m.atk;m.atk-=dt;if(net.state==='on')netWindup(m,a0,v);if(m.atk<=0){m.atk=MOBX.atk*(m.aslow>0?(m.aslowX||MOBX.aslow):1)*(m.discord>0?MOBX.discord:1); // Slow Mind 60% slower, Drowsy 40%, Bard's Discord 25%

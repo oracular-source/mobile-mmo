@@ -4,5 +4,5 @@ _s = importlib.util.spec_from_file_location('loot1', os.path.join(os.path.dirnam
 _m = importlib.util.module_from_spec(_s); _s.loader.exec_module(_m)
 MAP = {'whisker': 'whisker', 'shell': 'beetle_shell', 'bone': 'bone', 'rag': 'grave_rag', 'pelt': 'wolf_pelt', 'tusk': 'boar_tusk',
        'cultrag': 'cowl', 'ember': 'cold_ember', 'dcultjunk': 'psalter', 'severed_paw': 'severed_paw', 'crown_shard': 'crown_shard',
-       'orb1': 'orb', 'dust': 'dust'}
+       'curled_tusk': 'curled_tusk', 'orb1': 'orb', 'dust': 'dust'}
 def item_icons(G): return {k: (_m.ICONS[v][1], {}) for k, v in MAP.items() if k in G['ITEMS']}
