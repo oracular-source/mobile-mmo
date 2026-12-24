@@ -30,7 +30,6 @@ var holes: Array[Vector2] = []       # rat holes in the walls: the open floor ju
 var exits: Array = []                # the ways out (area.json exits: to, at, trigger_tiles or pit_px, arrive_px)
 var exit_tiles: Dictionary = {}      # Vector2i tile -> index in exits
 var spawns: Array = []               # the area's spawn lines (area.json), read by GameState.load_spawns
-var marks: Dictionary = {}           # what has happened here this run (Brother Iris woke); restore() forgets it
 var version: int = 0                 # bumps when collision changes, so path grids follow
 var changes: Array[Rect2i] = []      # the tiles of the last changes, one per version step: pathing redoes only those
 var open_tile := PackedByteArray()   # w * h, 1 = open floor as built (walk code 0): what a flood can cover
@@ -221,7 +220,6 @@ func restore() -> void:
 	for t: Vector2i in _under.keys():
 		open_tiles(Rect2i(t, Vector2i.ONE))
 	slow_tile = _slow0.duplicate()
-	marks.clear()
 
 
 func _changed(r: Rect2i) -> void:

@@ -121,7 +121,7 @@ func hurt_to(s: GameState, m: MobModel, p: PlayerModel) -> bool:
 	s.events.emit(&"boss_vanished", {"mob": m.id, "type": m.type, "x": m.x, "y": m.y, "hx": m.hx, "hy": m.hy, "secs": vanish_secs})
 	_leaving(s, m)
 	s.add_timer(0.0, &"remove_mob", {"mob": m.id})
-	s.add_timer(vanish_secs, &"call", {"fn": _counts.bind(m, p)})   # bound to m, so he outlives the monster list
+	s.add_timer(vanish_secs, &"call", {"fn": _counts.bind(m, p), "settle": true})   # bound to m, so he outlives the monster list
 	return true
 
 

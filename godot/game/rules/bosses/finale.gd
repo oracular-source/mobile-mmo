@@ -6,7 +6,7 @@ extends RefCounted
 ## Brother Iris pays out and the dungeon is cleared. Die (everyone) or leave, and the water sinks and the two go; walking
 ## back into the sanctum starts it again.
 ##
-## One object per run, GameState.finale; HostAuthority ticks it after the monsters. It has its own ground rule: wading is
+## One object per run, DungeonRun.finale; HostAuthority ticks it after the monsters. It has its own ground rule: wading is
 ## slower while it is on.
 ## What the screen reads: state ("on" / "armed" = waiting for you to walk back in / "done"), at (where he stood: the chest
 ##   and stairs), body (where he fell: the souls leave from there), bell and prior (mob ids; while MobModel.climb > 0 they
@@ -14,7 +14,7 @@ extends RefCounted
 ##   bell_foot (px: the Bellringer's fallen bell, solid from bell_lands on),
 ##   water (true while the sanctum is flooded or flooding), flood (rules/dungeon/flood.gd: which tiles, how far along).
 ## Events: finale_starts {x, y, body_x, body_y, bell, prior}, finale_drains, finale_aborted, finale_won, bell_lands {foot}, the flood's own, then the kill's
-##   own mob_killed, then dungeon_cleared {x, y}.
+##   own mob_killed, then dungeon_cleared (DungeonRun.cleared).
 ## Looks left to the screen (js/malrec_finale.js): the two souls, the watching eye, its glances and its flight.
 
 const HP_X := 0.75                   # FINALE.hp; their softer hits (FINALE.dmg) are monk.gd's
@@ -40,7 +40,7 @@ var prior: int = -1
 var turn: StringName = &"toll"
 var turn_cd: float = FIRST
 var water: bool = false
-var flood: Flood                     # the sanctum's own
+var flood: Flood                     # the room's (AreaRooms ticks it); its own on a bare map
 var bell_foot := Rect2i()            # px: his fallen bell, solid now; no size = not down
 var _bell_was := PackedByteArray()
 var _bell_t: float = 0.0
@@ -59,14 +59,14 @@ static func start_after(s: GameState, m: MobModel, p: PlayerModel) -> bool:
 	f._killer = p.id if p else -1
 	f._area = s.map
 	f._paths = s.paths
-	f.flood = Flood.new(s.map)
+	f.flood = s.rooms.flood if s.rooms else Flood.new(s.map)
 	f.at = Vector2(m.hx, m.hy)
 	f.body = m.pos()
 	f.lv = m.lv
 	for pid: int in s.players:
 		if s.players[pid].target_id == m.id:
 			s.players[pid].target_id = -1
-	s.finale = f
+	s.run.finale = f
 	f._begin(s)
 	return true
 
@@ -117,18 +117,18 @@ var _other_gone := false             # one of the two is down, so the last one n
 # ------------------------------------------------------------------------------------------------------------ each tick
 
 func tick(s: GameState, dt: float) -> void:
-	if s.map == _area:
+	if s.map != _area:                               # waiting on another floor
+		return
+	if s.rooms == null:
 		flood.tick(s, dt)
-		_bell_tick(s, dt)
-	else:
-		_bell_away()
+	_bell_tick(s, dt)
 	if state == &"done":
 		return
 	if state == &"armed":
-		if s.map == _area and _someone_inside(s):
+		if _someone_inside(s):
 			_begin(s)
 		return
-	if s.map != _area or not _anyone_alive(s):
+	if not _anyone_alive(s):
 		_abort(s)
 		return
 	turn_cd -= dt
@@ -186,7 +186,16 @@ func _won(s: GameState) -> void:
 	if p == null:
 		p = s.players.values()[0]
 	KillPayout.pay_later(s, _iris, p)
-	s.events.emit(&"dungeon_cleared", {"x": at.x, "y": at.y})
+	s.run.cleared(s, at)                             # the chest and the stairs out; it says dungeon_cleared
+
+
+## Walking out, before the monsters are cleared (DungeonRun.leaving).
+func leaving(s: GameState) -> void:
+	if s.map != _area:
+		return
+	if state == &"on":
+		_abort(s)
+	_bell_away()
 
 
 ## finaleAbort: the two go, the water sinks back at once, and it waits for you in the sanctum.

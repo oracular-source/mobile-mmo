@@ -155,7 +155,7 @@ func fires() -> void:
 func ring() -> void:
 	room(true)
 	iris.entrance = &""
-	s.map.marks[&"iris_woke"] = true
+	s.run.keep[&"iris_woke"] = true
 	Combat.engage(s, m, p)
 	ok(run(15, func() -> bool: return not iris.move.is_empty()), "Ring of Fire starts")
 	ok(iris.sweep_cd == 22.0 and s.time > 13.0, "from the first breath home after eight seconds, then every 22")
@@ -215,7 +215,7 @@ func casts() -> void:
 func wisps() -> void:
 	room(true)
 	iris.entrance = &""
-	s.map.marks[&"iris_woke"] = true
+	s.run.keep[&"iris_woke"] = true
 	Combat.engage(s, m, p)
 	iris.sweep_cd = 999.0
 	m.hp = m.maxhp * 0.8
@@ -251,14 +251,14 @@ func wisps() -> void:
 	run(1.5)
 	Combat.hit_mob(s, m, 99999.0, &"direct", "test", p)
 	run(1.2)
-	ok(s.mobs.is_empty() and s.finale == null, "he dies: his wisps go out with him")
+	ok(s.mobs.is_empty() and s.run.finale == null, "he dies: his wisps go out with him")
 	ok(heard(&"mob_killed").size() == 1 and heard(&"mob_killed")[0][1].xp > 0, "outside the sanctum it is a plain kill")
 
 
 func opens() -> void:
 	room(true)
 	iris.entrance = &""
-	s.map.marks[&"iris_woke"] = true
+	s.run.keep[&"iris_woke"] = true
 	Combat.engage(s, m, p)
 	m.hp = m.maxhp * 0.5
 	run(0.1)
@@ -323,12 +323,12 @@ func _down() -> void:
 
 func finale() -> void:
 	room(true, Vector2(272, 170))
-	s.map.marks[&"iris_woke"] = true
+	s.run.keep[&"iris_woke"] = true
 	Combat.engage(s, m, p)
 	run(0.2)
 	_down()
 	ok(heard(&"finale_starts").size() == 1 and heard(&"mob_killed").is_empty() and p.target_id == -1, "he falls: the finale, and his payout waits")
-	var f := s.finale
+	var f := s.run.finale
 	var be := s.mob(f.bell)
 	var pr := s.mob(f.prior)
 	ok(be.maxhp == Rules.js_round((210 + 54 * 15) * 0.75) and be.pos() == Vector2(228, 88) and pr.pos() == Vector2(316, 88), "the Bellringer and the Prior stand either side, at three quarters health")
@@ -385,40 +385,39 @@ func finale() -> void:
 	run(0.1)
 	var last: Array = heard(&"mob_killed")[-1]
 	ok(f.state == &"done" and pays == 1 and last[1].type == &"malrec" and last[1].xp > 0, "both down: now his death counts")
-	ok(heard(&"dungeon_cleared").size() == 1 and heard(&"dungeon_cleared")[0][1] == {"x": 272.0, "y": 74.0}, "and the dungeon is cleared where he stood")
+	ok(heard(&"dungeon_cleared").size() == 1 and heard(&"dungeon_cleared")[0][1].x == 272.0 and s.run.chest.y == 88.0, "and the dungeon is cleared where he stood")
 	# The Bellringer first: wading to the end.
 	room(true, Vector2(272, 150))
-	s.map.marks[&"iris_woke"] = true
+	s.run.keep[&"iris_woke"] = true
 	run(0.1)
 	_down()
 	run(4)
-	Combat.hit_mob(s, s.mob(s.finale.bell), 99999.0, &"direct", "test", p)
+	Combat.hit_mob(s, s.mob(s.run.finale.bell), 99999.0, &"direct", "test", p)
 	run(2)
 	ok(s.map.slow_at(272, 170), "the Bellringer first: the water stays")
-	var foot := s.finale.bell_foot
+	var foot := s.run.finale.bell_foot
 	ok(heard(&"bell_lands").size() == 1 and s.map.blocked(foot.get_center().x, foot.get_center().y) and not s.map.blocked(p.x, p.y), "his bell lies solid where it fell, nobody inside it")
 	var free := s.map.solid.count(1)
-	Combat.player_die(s, p, s.mob(s.finale.prior))
+	Combat.player_die(s, p, s.mob(s.run.finale.prior))
 	run(0.1)
 	p.dead = false
 	p.hp = 1e6
 	stand(Vector2(272, 150))
 	run(0.1)
-	ok(s.finale.state == &"on" and s.map.solid.count(1) == free - foot.get_area(), "another try takes it away")
+	ok(s.run.finale.state == &"on" and s.map.solid.count(1) == free - foot.get_area(), "another try takes it away")
 	run(4)
-	Combat.hit_mob(s, s.mob(s.finale.bell), 99999.0, &"direct", "test", p)
+	Combat.hit_mob(s, s.mob(s.run.finale.bell), 99999.0, &"direct", "test", p)
 	run(2)
-	Combat.hit_mob(s, s.mob(s.finale.prior), 99999.0, &"direct", "test", p)
+	Combat.hit_mob(s, s.mob(s.run.finale.prior), 99999.0, &"direct", "test", p)
 	run(1)
-	ok(s.finale.state == &"done" and s.map.slow_at(272, 170) and s.paths.slow_x == t.wade, "won: it stays for good, only the ordinary wading")
+	ok(s.run.finale.state == &"done" and s.map.slow_at(272, 170) and s.paths.slow_x == t.wade, "won: it stays for good, only the ordinary wading")
 	# Leaving mid-finale puts it back to wait.
 	room(true)
-	s.map.marks[&"iris_woke"] = true
+	s.run.keep[&"iris_woke"] = true
 	run(0.1)
 	_down()
 	run(1)
+	run(3)
 	var home := s.map
-	s.map = GameMap.arena()
-	s.mobs.clear()
-	a.step(GameState.TICK)
-	ok(s.finale.state == &"armed" and not home.slow_at(272, 170), "walking out mid-finale: it waits, dry")
+	s.run.finale.leaving(s)                      # DungeonRun.leaving calls it before the next floor comes in
+	ok(s.run.finale.state == &"armed" and not home.slow_at(272, 170), "walking out mid-finale: it waits, dry")

@@ -506,7 +506,7 @@ func _meet(s: GameState, m: MobModel) -> void:
 			candles.append(at)
 		if (o.kind == "candlestand" or o.kind == "candle") and (at + Vector2(8, 8)).distance_to(Vector2(m.hx, m.hy)) < WAKE_REACH:
 			wake_candles.append(at)
-	if s.map.id == ROOM and not s.map.marks.has(&"iris_woke"):
+	if s.map.id == ROOM and not s.run.keep.has(&"iris_woke"):
 		entrance = &"pray"
 		candle_stage = 0
 		fires_lit = 0.0
@@ -538,7 +538,7 @@ func _entrance_tick(s: GameState, m: MobModel, dt: float) -> void:
 		if entrance_t >= RISE:
 			entrance = &""
 			entrance_t = 0.0
-			s.map.marks[&"iris_woke"] = true
+			s.run.keep[&"iris_woke"] = true
 			for o: MobModel in deacons:
 				o.climb = 0.0
 			s.events.emit(&"iris_risen", {"mob": m.id})
