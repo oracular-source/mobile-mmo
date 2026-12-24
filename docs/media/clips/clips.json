@@ -27542,8 +27542,9 @@
   "lane": "art2",
   "tag": "live",
   "file": "v0.911-cryptexit-iron.png",
-  "title": "IN GAME: Crypt exit with the iron gate",
-  "note": "Cold grey iron now, to match the stone. The pine that hid the path has moved."
+  "title": "LIVE: Crypt exit with the iron gate",
+  "note": "Cold grey iron now, to match the stone. The pine that hid the path has moved.",
+  "passed": true
  },
  {
   "version": "v0.913",
@@ -27551,7 +27552,103 @@
   "lane": "art2",
   "tag": "live",
   "file": "v0.913-kings-floor.png",
-  "title": "IN GAME: Skeleton King's floor, a little beat up",
-  "note": "Some cracks and chips, the odd sunk stone, two small dirt spots in the throne room and one before it. The rest of the crypt has about a third of the bare earth it had, spread out."
+  "title": "LIVE: Skeleton King's floor, a little beat up",
+  "note": "Some cracks and chips, the odd sunk stone, two small dirt spots in the throne room and one before it. The rest of the crypt has about a third of the bare earth it had, spread out.",
+  "passed": true
+ },
+ {
+  "version": "v0.915",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.915-tombs-today.png",
+  "title": "DRAFT: Coffin hall, today",
+  "note": "For comparison: the old coffins and tombs still mixed in."
+ },
+ {
+  "version": "v0.915",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.915-tombs-new.png",
+  "title": "DRAFT: Coffin hall, every coffin new",
+  "note": "Every coffin redrawn in the new style, two looks each for wood and stone; the open ones hold torn linen (no bones); the big stone tombs (sarcophagi) have arched fronts: a knight, a lady, a plain cross; the robber now reaches for the coffin he was prying open."
+ },
+ {
+  "version": "v0.915",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.915-embalm-today.png",
+  "title": "DRAFT: Embalming room, today",
+  "note": "For comparison."
+ },
+ {
+  "version": "v0.915",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.915-embalm-new.png",
+  "title": "DRAFT: Embalming room, new",
+  "note": "One slab with a shrouded body tied down, one with a basin and an old stain."
+ },
+ {
+  "version": "v0.915",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.915-throne-today.png",
+  "title": "DRAFT: Throne room, today",
+  "note": "For comparison."
+ },
+ {
+  "version": "v0.915",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.915-throne-new.png",
+  "title": "DRAFT: Throne room, new",
+  "note": "A tall carved stone throne with a crown on its back and a worn purple cushion; purple banners with a gold crown; real pillars with base and top. The odd brown rack by the wall is gone."
+ },
+ {
+  "version": "v0.915",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.915-ante-today.png",
+  "title": "DRAFT: Room before the throne, today",
+  "note": "For comparison."
+ },
+ {
+  "version": "v0.915",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.915-ante-new.png",
+  "title": "DRAFT: Room before the throne, new",
+  "note": "The weapon racks redrawn: two swords, a spear and a round shield; a fluted pillar and the broken stump."
+ },
+ {
+  "version": "v0.915",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "",
+  "title": "DRAFT: Crypt round 3, questions",
+  "for": [
+   "v0.915-tombs-today.png",
+   "v0.915-tombs-new.png",
+   "v0.915-embalm-today.png",
+   "v0.915-embalm-new.png",
+   "v0.915-throne-today.png",
+   "v0.915-throne-new.png",
+   "v0.915-ante-today.png",
+   "v0.915-ante-new.png"
+  ],
+  "ask": [
+   "1. Coffins and tombs: put the whole new set in, so no old ones are left? My pick: yes.",
+   "2. Open coffins: do these read (torn linen inside, no bones), or want a different idea? My pick: they read; one more pass only if you want something in them.",
+   "3. Throne room: put in the new throne, banners, pillars and racks, with the lone rack by the wall gone? My pick: yes."
+  ]
  }
 ]
