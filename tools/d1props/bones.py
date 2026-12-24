@@ -24,6 +24,9 @@ class G:
         for j,r in enumerate(rows):
             for i,c in enumerate(r):
                 if c not in ' .' and (x+i,y+j) not in s.g: s.g[(x+i,y+j)]=c
+    def clip(s):
+        """Heaps that stand against a wall keep to their own tile, dust and weed too."""
+        s.g={(x,y):c for (x,y),c in s.g.items() if 0<=x<16 and y<16}; return s
     def out(s,pal,sh):
         xs=[x for x,_ in s.g];ys=[y for _,y in s.g];x0,y0=min(xs),min(ys)
         rows=[''.join(s.get(x,y) for x in range(x0,max(xs)+1)) for y in range(y0,max(ys)+1)]
@@ -147,19 +150,19 @@ def skulls_a():
     edged(g,10,5,DOME,DN1); edged(g,0,4,SIDE,DN1)
     edged(g,5,0,THREE)
     edged(g,5,8,UPSI,DN1)
-    edged(g,10,9,FRONT); edged(g,-1,9,TILT)
+    edged(g,10,9,FRONT); edged(g,0,9,TILT)
     g.under(-3,13,['..uv..............uu.','.uvuuuuuuuuuuuuuuuvu.','..uu.uuuvu.uuuu.uu...'])
-    for x,y in((6,16),(17,13)): g.px(x,y,'m')                 # teeth knocked loose
-    return g.out(BONE,[[0,14,17,2]])
+    for x,y in((6,15),(15,8)): g.px(x,y,'m')                 # teeth knocked loose
+    return g.clip().out(BONE,[[0,14,16,2]])
 def skulls_b():
     g=G()
     g.pic(2,7,['...XXXXXXXX..','.XXXXXXXXXXX.','XXXXXXXXXXXXX','XXXXXXXXXXXXX','XXXXXXXXXXXXX','XXXXXXXXXXXXX'])
-    edged(g,-1,3,DIAG,DN1); edged(g,4,2,TILT); edged(g,10,5,SIDE,DN1)
+    edged(g,0,3,DIAG,DN1); edged(g,4,2,TILT); edged(g,10,5,SIDE,DN1)
     edged(g,0,8,DOME,DN1)
     edged(g,9,9,flip(THREE)); edged(g,3,9,FRONT)
     g.under(-3,12,['.uu................u.','uvuuuuuuuuuuuuuuuuuvu','.uuvvuuuuuuuuuuvvuuu.','...uuu..uuuuu..uu....'])
-    for x,y,c in((11,8,'w'),(12,8,'g'),(12,9,'g'),(13,9,'G'),(11,9,'g'),(11,10,'G'),(5,3,'w'),(4,4,'g'),(4,5,'g'),(4,6,'G'),(0,12,'g'),(0,13,'G'),(-1,14,'g'),(15,15,'g'),(16,14,'w'),(16,15,'G'),(17,15,'g')): g.px(x,y,c)
-    return g.out(WET,[[0,14,17,2]])
+    for x,y,c in((11,8,'w'),(12,8,'g'),(12,9,'g'),(13,9,'G'),(11,9,'g'),(11,10,'G'),(5,3,'w'),(4,4,'g'),(4,5,'g'),(4,6,'G'),(0,12,'g'),(0,13,'G'),(0,14,'g'),(14,15,'g'),(15,14,'w'),(15,15,'G'),(15,13,'g')): g.px(x,y,c)
+    return g.clip().out(WET,[[0,14,16,2]])
 def heap_a():
     """The bones tile: one skull and a few crossed long bones, low on the slabs."""
     g=G()
