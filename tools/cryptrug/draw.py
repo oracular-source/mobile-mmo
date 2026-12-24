@@ -100,6 +100,8 @@ def hole(g,cx,cy,rows):
             elif c=='|': g.px(*p,'8')
             elif c==':': g.px(*p,'7')
             elif c=='+': g.px(*p,'7' if h(*p,5)>0.4 else '8')
+            elif c=='8': g.px(*p,'8')
+            elif c=='~': g.g.pop(p,None); g.px(*p,'~')        # the floor, in the shadow of the pile's cut edge
 def stain(g,cx,cy,rows):
     """'x' = the blot, 'o' = its darker dried rim."""
     for j,row in enumerate(rows):
@@ -226,8 +228,76 @@ def take_c():
     fray_sides(g,3,7)
     shadowrow(g,H+4,F,W-1)
     o=g.out(); o['ox']+=3; o['oy']+=1; return o
-TAKES=dict(a=take_a(),b=take_b(),c=take_c())
 
+# ---- RUG2 round 2 (owner, Dec 23: take A, "give me like 2 or 3 drafts"): the royal runner, three states of wear.
+def tear(g,pts,wide=()):
+    """A slit through the rug: the floor shows, a lifted lip catches the light on its left, threads cross the gap."""
+    for i in range(len(pts)-1):
+        (x1,y1),(x2,y2)=pts[i],pts[i+1]
+        for y in range(y1,y2):
+            wid=2 if i in wide else 1
+            for k in range(wid): g.g.pop((x1+k,y),None)
+            g.px(x1,y,'~')
+            g.px(x1-1,y,'8' if g.g.get((x1-1,y),'3') in '67W' else '5')
+            g.px(x1+wid,y,'7' if y%3 else '8')
+            if y%4==1 and wid==2: g.px(x1+1,y,'8')
+def flip_corner(g,F=11):
+    """The door corner flipped over: its underside shows, the floor where it lay, a shadow off the flap."""
+    flap={}
+    for y in range(H-F,H+4):
+        for x in range(F):
+            if x+(H-1-y)<F and (x,y) in g.g: flap[(x,y)]=g.g.pop((x,y))
+    UND={'1':'w','2':'w','W':'w','3':'u','R':'u','4':'u','5':'u','6':'u','7':'v','8':'v','n':'v','o':'v','m':'u','p':'v','9':'w','0':'w','s':'w','r':'w'}
+    for (x,y),c in flap.items():
+        if y>=H or c in '~-': continue
+        a=H-1-y; g.px(F-1-a,H-1-(F-1-x),UND.get(c,'u'))
+    for i in range(F): g.px(i,H-F+i,'8' if i%3 else '7')       # the crease catches the light
+    for i in range(F): g.under(F,H-F+i+1,'~'); g.under(i,H,'-')
+    for j in range(3): g.px(F+j,H-F+1-j,'7' if j else '8')       # a tassel on the flap, pointing back up the rug
+def rumple(g,y):
+    """A ridge kicked up across the width: a lit crest, a dark trough under it."""
+    for x in range(W):
+        yy=y+(1 if 6<x<18 else 0)
+        if (x,yy) not in g.g: continue
+        c=g.g.get((x,yy-1),'3'); g.px(x,yy-1,'5' if c in '3R4' else '8' if c in '67' else 'p' if c in 'no' else c)
+        c=g.g.get((x,yy),'3'); g.px(x,yy,'4' if c in '3R2' else c)
+        g.px(x,yy+1,'1' if g.g.get((x,yy+1),'3') in '3R42s' else 'W')
+        c=g.g.get((x,yy+2),'3'); g.px(x,yy+2,'2' if c in '3R4' else 'W' if c in '67' else c)
+        c=g.g.get((x,yy-2),'3'); g.px(x,yy-2,'4' if c in '3R' else c)
+        g.under(x,yy+2,'-')
+def skew(g,y0,d):
+    """Dragged askew: everything below y0 slides right, up to d px at the door end."""
+    n={}
+    for (x,y),c in g.g.items(): n[(x+(round((y-y0)*d/(H+4-y0)) if y>y0 else 0),y)]=c
+    g.g=n
+def royal(stage):
+    g,kind=base('diamond','s')
+    lozenge(g,kind,13,15,8,'2','n'); lozenge(g,kind,13,15,6,'2','m'); crown(g,kind,9,13)
+    for x0,y0,sx,sy in((6,6,1,1),(19,6,-1,1),(6,84,1,-1),(19,84,-1,-1)):
+        for j in range(3):
+            for i in range(3-j): g.px(x0+sx*i,y0+sy*j,'n' if i+j<2 else 'm')
+    for cy in range(31,82,10): lozenge(g,kind,13,cy,3,'4','n','o')
+    for cy in range(36,80,10): g.px(12,cy,'m');g.px(13,cy,'m')
+    wear(g,kind,walkline(24,88,4.8,0.9,1.0,0.5))
+    wear(g,kind,lambda x,y:1 if 6<=y<=8 and 8<=x<=17 and h(x,y,4)>0.3 else 0)
+    # two big holes and one tear, each with the floor plainly through it and pale frayed threads round it
+    hole(g,7,54,['..++8++..','.+~~~~~+.','+~##|##~+','+##|###:+','+######++','.+#|##+..','..++8+...'])
+    hole(g,15,76,['.+8++.','+~~~~+','+#|##+','+###:+','.++8+.'])
+    hole(g,0,40,['~+.','#~+','##+','#~+','~+.'])                  # a bite out of the left edge
+    tear(g,[(18,20),(18,23),(17,26),(17,29),(16,32)],wide=(1,2))
+    stain(g,16,42,['.oo.','oxxo','oxxxo','.oxo.'])
+    fray_sides(g,1)
+    tassels(g,H,1,lost=(10,),short=(19,),splay=(4,))
+    shadowrow(g,H+4,1,W-1)
+    if stage>='b':
+        for x in range(0,11):
+            for y in range(H,H+5): g.g.pop((x,y),None)
+        flip_corner(g)
+    if stage>='c': rumple(g,47); skew(g,48,3)
+    o=g.out(); o['ox']+=3; o['oy']+=1; return o
+TAKES=dict(a=royal('a'),b=royal('b'),c=royal('c'))  # round 1's takes A/B/C stay above as take_a/b/c
+
+OUT='/tmp/rug2'
 BOX=(298,6,108,212); CLOSE=(336,108,38,104); HERO=(440,150)
 async def film():
     from playwright.async_api import async_playwright
@@ -243,7 +313,7 @@ async def film():
             await pg.evaluate('([x,y])=>{const P=__game.player;P.x=x;P.y=y;P.tx=null;__game.mobs.length=0;document.querySelectorAll("body *").forEach(e=>e.style.visibility="hidden");document.getElementById("c").style.visibility="visible"}',list(HERO))
             await pg.wait_for_timeout(1800)
             q=await pg.evaluate('()=>{const c=document.getElementById("c"),r=c.getBoundingClientRect();return {camX,camY,S,l:r.left,t:r.top,cw:c.width,rw:r.width}}')
-            k=q['rw']/q['cw']*q['S']; tmp='/tmp/rug/full.png'; await pg.screenshot(path=tmp); im=Image.open(tmp).convert('RGB')
+            k=q['rw']/q['cw']*q['S']; tmp=OUT+'/full.png'; await pg.screenshot(path=tmp); im=Image.open(tmp).convert('RGB')
             for box,z,suf in((BOX,4,''),(CLOSE,6,'_close')):
                 out=Image.new('RGB',box[2:]); lost=0
                 for y in range(box[3]):
@@ -251,14 +321,14 @@ async def film():
                         a,c=int(q['l']+(box[0]-q['camX']+x+.5)*k),int(q['t']+(box[1]-q['camY']+y+.5)*k)
                         if 0<=a<im.width and 0<=c<im.height: out.putpixel((x,y),im.getpixel((a,c)))
                         else: lost+=1
-                out.resize((box[2]*z,box[3]*z),0).save('/tmp/rug/%s%s.png'%(name,suf))
+                out.resize((box[2]*z,box[3]*z),0).save(OUT+'/%s%s.png'%(name,suf))
             print(name,'zoom',round(k,2),'off-screen',lost,errs)
             await pg.close()
         await b.close()
 
 if __name__=='__main__':
     with open(os.path.join(ROOT,'js/data/cryptrug.js'),'w') as f:
-        f.write("// RUG2 (Art 2 DRAFT, Dec 23): the Skeleton King's worn runner, three takes as pixel pictures (written by tools/cryptrug/draw.py).\n// Drawn in the crypt only with ?rug2=a|b|c (js/area.js, carpet); without it the old rug.\n'use strict';\nconst CRYPTRUG={\"pal\":%s,\n\"takes\":{\n%s\n}};\n"%(json.dumps(PAL,separators=(',',':')),',\n'.join(json.dumps(k)+':'+json.dumps(v,separators=(',',':')) for k,v in TAKES.items())))
+        f.write("// RUG2 (Art 2 DRAFT, Dec 23, round 2): the Skeleton King\'s worn royal runner, three drafts (a holes, b + flipped corner, c + dragged askew) as pixel pictures (written by tools/cryptrug/draw.py).\n// Drawn in the crypt only with ?rug2=a|b|c (js/area.js, carpet); without it the old rug.\n'use strict';\nconst CRYPTRUG={\"pal\":%s,\n\"takes\":{\n%s\n}};\n"%(json.dumps(PAL,separators=(',',':')),',\n'.join(json.dumps(k)+':'+json.dumps(v,separators=(',',':')) for k,v in TAKES.items())))
     from PIL import Image
     im=Image.new('RGB',(3*34+4,104),(44,40,52)); X=4
     for k,p in TAKES.items():
@@ -268,4 +338,4 @@ if __name__=='__main__':
                 im.putpixel((X+x-3+p['ox'],4+p['oy']-1+y+2),tuple(int(PAL[c][i:i+2],16) for i in(1,3,5)))
         print(k,len(p['rows'][0]),'x',len(p['rows']),'at',p['ox'],p['oy']); X+=34
     os.makedirs(os.path.join(ROOT,'out'),exist_ok=True); im.resize((im.width*6,im.height*6),0).save(os.path.join(ROOT,'out/cryptrug-sheet.png'))
-    if '--film' in sys.argv: os.makedirs('/tmp/rug',exist_ok=True); asyncio.run(film())
+    if '--film' in sys.argv: os.makedirs(OUT,exist_ok=True); asyncio.run(film())

@@ -27804,7 +27804,9 @@
   "tag": "draft",
   "file": "v0.919-king-today.gif",
   "title": "DRAFT: Skeleton King, today",
-  "note": "Standing loop, for comparison."
+  "note": "Standing loop, for comparison.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.919",
@@ -27813,7 +27815,9 @@
   "tag": "draft",
   "file": "v0.919-king-a.gif",
   "title": "DRAFT: Skeleton King A, fallen king",
-  "note": "Rusted crown fused to the skull, white fur collar, rotted red cape, a notched greatsword he leans on. Standing loop."
+  "note": "Rusted crown fused to the skull, white fur collar, rotted red cape, a notched greatsword he leans on. Standing loop.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.919",
@@ -27822,7 +27826,9 @@
   "tag": "draft",
   "file": "v0.919-king-a-board.png",
   "title": "DRAFT: King A, fallen king, poses",
-  "note": "Standing, the 3 frames of his sword wind-up, and holding his own skull up; a player beside him for size."
+  "note": "Standing, the 3 frames of his sword wind-up, and holding his own skull up; a player beside him for size.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.919",
@@ -27831,7 +27837,9 @@
   "tag": "draft",
   "file": "v0.919-king-b.gif",
   "title": "DRAFT: Skeleton King B, armoured lord",
-  "note": "Black plate on one side, bare bones on the other, a crowned great helm he lifts off; sword on his shoulder. Standing loop."
+  "note": "Black plate on one side, bare bones on the other, a crowned great helm he lifts off; sword on his shoulder. Standing loop.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.919",
@@ -27840,7 +27848,9 @@
   "tag": "draft",
   "file": "v0.919-king-b-board.png",
   "title": "DRAFT: King B, armoured lord, poses",
-  "note": "Standing, the 3 frames of his sword wind-up, and holding his own skull up; a player beside him for size."
+  "note": "Standing, the 3 frames of his sword wind-up, and holding his own skull up; a player beside him for size.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.919",
@@ -27849,7 +27859,9 @@
   "tag": "draft",
   "file": "v0.919-king-c.gif",
   "title": "DRAFT: Skeleton King C, bone king",
-  "note": "Tall and thin, a crown of bone spikes, purple soul-light in his ribs, a gold mace and a ragged purple cloak. Standing loop."
+  "note": "Tall and thin, a crown of bone spikes, purple soul-light in his ribs, a gold mace and a ragged purple cloak. Standing loop.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.919",
@@ -27858,7 +27870,9 @@
   "tag": "draft",
   "file": "v0.919-king-c-board.png",
   "title": "DRAFT: King C, bone king, poses",
-  "note": "Standing, the 3 frames of his sword wind-up, and holding his own skull up; a player beside him for size."
+  "note": "Standing, the 3 frames of his sword wind-up, and holding his own skull up; a player beside him for size.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.919",
@@ -27867,7 +27881,9 @@
   "tag": "draft",
   "file": "v0.919-king-today-board.png",
   "title": "DRAFT: Skeleton King today, poses",
-  "note": "For comparison."
+  "note": "For comparison.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.919",
@@ -27876,7 +27892,9 @@
   "tag": "draft",
   "file": "v0.919-king-today-room.png",
   "title": "DRAFT: King today in the throne room",
-  "note": "Real game light, not brightened."
+  "note": "Real game light, not brightened.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.919",
@@ -27885,7 +27903,9 @@
   "tag": "draft",
   "file": "v0.919-king-a-room.png",
   "title": "DRAFT: King A in the throne room",
-  "note": "Real game light, not brightened."
+  "note": "Real game light, not brightened.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.919",
@@ -27894,7 +27914,9 @@
   "tag": "draft",
   "file": "v0.919-king-b-room.png",
   "title": "DRAFT: King B in the throne room",
-  "note": "Real game light, not brightened."
+  "note": "Real game light, not brightened.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.919",
@@ -27903,7 +27925,9 @@
   "tag": "draft",
   "file": "v0.919-king-c-room.png",
   "title": "DRAFT: King C in the throne room",
-  "note": "Real game light, not brightened."
+  "note": "Real game light, not brightened.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.919",
@@ -27912,7 +27936,9 @@
   "tag": "draft",
   "file": "v0.919-rug-today.png",
   "title": "DRAFT: Throne room rug today, close",
-  "note": "For comparison."
+  "note": "For comparison.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.919",
@@ -27921,7 +27947,9 @@
   "tag": "draft",
   "file": "v0.919-rug-today-room.png",
   "title": "DRAFT: Rug today in the room",
-  "note": "Real game light, not brightened."
+  "note": "Real game light, not brightened.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.919",
@@ -27930,7 +27958,9 @@
   "tag": "draft",
   "file": "v0.919-rug-a.png",
   "title": "DRAFT: Throne room rug A, royal runner, close",
-  "note": "Gold diamond border, a crown medallion by the throne, a chain of diamonds, worn pale down the walking line, holes, tassels."
+  "note": "Gold diamond border, a crown medallion by the throne, a chain of diamonds, worn pale down the walking line, holes, tassels.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.919",
@@ -27939,7 +27969,9 @@
   "tag": "draft",
   "file": "v0.919-rug-a-room.png",
   "title": "DRAFT: Rug A, royal runner in the room",
-  "note": "Real game light, not brightened."
+  "note": "Real game light, not brightened.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.919",
@@ -27948,7 +27980,9 @@
   "tag": "draft",
   "file": "v0.919-rug-b.png",
   "title": "DRAFT: Throne room rug B, banquet runner, close",
-  "note": "Zigzag border, gold bands across, worn threadbare down the middle, a wine stain, tassels at both ends."
+  "note": "Zigzag border, gold bands across, worn threadbare down the middle, a wine stain, tassels at both ends.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.919",
@@ -27957,7 +27991,9 @@
   "tag": "draft",
   "file": "v0.919-rug-b-room.png",
   "title": "DRAFT: Rug B, banquet runner in the room",
-  "note": "Real game light, not brightened."
+  "note": "Real game light, not brightened.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.919",
@@ -27966,7 +28002,9 @@
   "tag": "draft",
   "file": "v0.919-rug-c.png",
   "title": "DRAFT: Throne room rug C, torn and dragged, close",
-  "note": "Cord border, a band of diamonds, a rumpled fold, a long tear, the door-end corner flipped over."
+  "note": "Cord border, a band of diamonds, a rumpled fold, a long tear, the door-end corner flipped over.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.919",
@@ -27975,7 +28013,9 @@
   "tag": "draft",
   "file": "v0.919-rug-c-room.png",
   "title": "DRAFT: Rug C, torn and dragged in the room",
-  "note": "Real game light, not brightened."
+  "note": "Real game light, not brightened.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.919",
@@ -28010,6 +28050,143 @@
    "1. Skeleton King: which look, A fallen king, B armoured lord or C bone king? My pick: A, with more body in his sword wind-up so you see the swing coming.",
    "2. Rug: which take, A royal runner, B banquet runner or C torn and dragged? My pick: A, maybe with C's flipped corner.",
    "3. Make the rug's holes and tears bigger so they show at game size (they're faint in the dark)? My pick: yes."
+  ],
+  "passed": true,
+  "answered": true
+ },
+ {
+  "version": "v0.922",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.922-king-turn.gif",
+  "title": "DRAFT: Skeleton King A, all the way round",
+  "note": "Standing, the 8 directions in turn. The front is exactly the one you picked."
+ },
+ {
+  "version": "v0.922",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.922-king-dirs.png",
+  "title": "DRAFT: King A, 8 directions side by side",
+  "note": "S, SE, E, NE, N, NW, W, SW."
+ },
+ {
+  "version": "v0.922",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.922-king-sheet.png",
+  "title": "DRAFT: King A model sheet",
+  "note": "The measured sheet every direction is built from: same crown, skull, collar and sword in every view."
+ },
+ {
+  "version": "v0.922",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.922-king-dirs-room.png",
+  "title": "DRAFT: King A in the throne room, each way",
+  "note": "Real game light, not brightened."
+ },
+ {
+  "version": "v0.922",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.922-rug-today.png",
+  "title": "DRAFT: Rug today, close",
+  "note": "For comparison."
+ },
+ {
+  "version": "v0.922",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.922-rug-today-room.png",
+  "title": "DRAFT: Rug today in the room",
+  "note": "Real game light, not brightened."
+ },
+ {
+  "version": "v0.922",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.922-rug-a.png",
+  "title": "DRAFT: Rug a, close",
+  "note": "Fewer, bigger holes and tears so the floor shows through; a wider worn path."
+ },
+ {
+  "version": "v0.922",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.922-rug-a-room.png",
+  "title": "DRAFT: Rug a in the room",
+  "note": "Real game light, not brightened."
+ },
+ {
+  "version": "v0.922",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.922-rug-b.png",
+  "title": "DRAFT: Rug b, close",
+  "note": "a plus the door-end corner flipped over."
+ },
+ {
+  "version": "v0.922",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.922-rug-b-room.png",
+  "title": "DRAFT: Rug b in the room",
+  "note": "Real game light, not brightened."
+ },
+ {
+  "version": "v0.922",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.922-rug-c.png",
+  "title": "DRAFT: Rug c, close",
+  "note": "b plus a fold across it, the rug slid a little sideways below it."
+ },
+ {
+  "version": "v0.922",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.922-rug-c-room.png",
+  "title": "DRAFT: Rug c in the room",
+  "note": "Real game light, not brightened."
+ },
+ {
+  "version": "v0.922",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "",
+  "title": "DRAFT: King round 2 and rug round 2, questions",
+  "ask": [
+   "1. Skeleton King: does he read as the same king all the way round? My pick: yes.",
+   "2. His back views are mostly cape: add a little detail there (a torn hole in the cape, the crown's back points)? My pick: yes, small.",
+   "3. Rug: a, b or c? My pick: b, the flipped corner."
+  ],
+  "for": [
+   "v0.922-king-turn.gif",
+   "v0.922-king-dirs.png",
+   "v0.922-king-sheet.png",
+   "v0.922-king-dirs-room.png",
+   "v0.922-rug-today.png",
+   "v0.922-rug-today-room.png",
+   "v0.922-rug-a.png",
+   "v0.922-rug-a-room.png",
+   "v0.922-rug-b.png",
+   "v0.922-rug-b-room.png",
+   "v0.922-rug-c.png",
+   "v0.922-rug-c-room.png"
   ]
  },
  {
