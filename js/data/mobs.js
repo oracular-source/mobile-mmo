@@ -44,8 +44,8 @@ const TYPES={
   // its whole pack comes from much farther off. Never flees. No summon key: it comes back on its own timer.
   // The Boar boss (BOAR1, owner Dec 20 14:32, option B of docs/specs/BOAR1-fight-math.md): the boar cave's summoned named at
   // 13. 950 health at 13 (hp 222 + hpl 56), a 36 swing, walks 30; his charge every 9 s (bcharge: js/boarboss.js). Placeholder name.
-  boarboss:{name:'Boar Boss',img:'boarboss',reach:30,lunge:4,lv:[13,13],hp:222,hpl:56,dmg:6,dmgl:2.3,spd:30,bite:1,aggro:60,armor:0.15,named:1,bcharge:1,zone:'Wolfwood'},
-  greyfang:{name:'Greyfang',img:'greyfang',reach:29,death:'flip',lv:[11,11],hp:207,hpl:51,dmg:5.88,dmgl:2.34,spd:34,bite:1,aggro:60,armor:0.1,named:1,howl:1,zone:'Wolfwood'},
+  boarboss:{name:'Boar Boss',img:'boarboss',reach:37,lunge:6,ring:30,lv:[13,13],hp:222,hpl:56,dmg:6,dmgl:2.3,spd:30,bite:1,aggro:60,armor:0.15,named:1,bcharge:1,zone:'Wolfwood'},
+  greyfang:{name:'Greyfang',img:'greyfang',reach:29,ring:22,death:'flip',lv:[11,11],hp:207,hpl:51,dmg:5.88,dmgl:2.34,spd:34,bite:1,aggro:60,armor:0.1,named:1,howl:1,zone:'Wolfwood'},
   // Old Scar (rare, 11): an old one-eyed wolf, alone, hits hard.
   oldscar:{name:'Old Scar',img:'oldscar',reach:22,lunge:2,death:'flip',lv:[11,11],hp:168,hpl:48,dmg:6.72,dmgl:2.52,spd:36,bite:1,aggro:56,armor:0.05,rare:1,zone:'Wolfwood'},
   // Ruined Chapel grounds (v0.62, levels 10-14). camp = fen cultists standing within 3 tiles of one another fight as one camp, and
@@ -61,7 +61,7 @@ const TYPES={
   // Brother Tallow, the named summoner (rare, 14, herb garden; took the Ashen Acolyte's place Dec 16, id 'acolyte' kept for saves and
   // quests): a telegraphed Ember Bolt (orange, owner Dec 16; was a purple Shadow Bolt), Ember Brand: a ring of embers flares under you (1.5 s to step out, then a
   // big burn), and birth: he grows ash wisps between his hands (BIRTH, js/world.js; 48 -> 43 health a level pays for them). No flee-to-heal (owner, Nov 20: unfair to classes without a snare).
-  acolyte:{name:'Brother Tallow',img:'acolyte',reach:20,death:'flip',shadow:10,lv:[14,14],hp:180,hpl:43,dmg:5.52,dmgl:2.28,spd:28,aggro:56,armor:0.05,rare:1,brand:1,birth:1,zone:'Ruined Chapel',
+  acolyte:{name:'Brother Tallow',img:'acolyte',reach:22,death:'flip',shadow:10,lv:[14,14],hp:180,hpl:43,dmg:5.52,dmgl:2.28,spd:28,aggro:56,armor:0.05,rare:1,brand:1,birth:1,zone:'Ruined Chapel',
     cast:{name:'Ember Bolt',first:3,every:6,dur:2,range:110,boss:1,col:'#ff8a3c'}},
   // Dungeon 1, Brother Malrec's chapel (v0.63, levels 14-15, instanced). heal = a cast with a bar over its head that heals the
   // most hurt of its group (not itself) by x of their health; stun, fear or sleep it to stop it. grasp = Grasp of the Deep:
@@ -70,12 +70,12 @@ const TYPES={
   // wisp drifts toward it; one that reaches it heals it (kill or snare them). end = the dungeon's last boss: 6x XP, a chest
   // and the way out with the run summary. vanish = at half health it wails and vanishes instead of dying (v0.79); it comes
   // back with the other one when Malrec dies (the finale, world.js). drift = a candle wisp: doesn't fight, just drifts to its master. noxp = no XP or loot.
-  mender:{name:'a fen mender',img:'mender',reach:20,death:'flip',shadow:7,lv:[14,15],hp:44,hpl:18,dmg:2.6,dmgl:1.2,spd:27,aggro:50,armor:0,camp:1,
+  mender:{name:'a fen mender',img:'mender',reach:23,death:'flip',shadow:7,lv:[14,15],hp:44,hpl:18,dmg:2.6,dmgl:1.2,spd:27,aggro:50,armor:0,camp:1,
     heal:{name:'Mend',first:2.5,every:6,dur:1.5,x:0.3,below:0.75,col:'#9be37a'}},
   deacon:{name:'a cult deacon',img:'deacon',reach:17,numUp:10,death:'flip',shadow:8,lv:[15,15],hp:55,hpl:22,dmg:3.2,dmgl:1.45,spd:27,aggro:56,armor:0.15},
-  prior:{name:'the Drowned Prior',img:'prior',reach:21,lv:[15,15],hp:230,hpl:58,dmg:5,dmgl:2,spd:23,aggro:60,undead:1,armor:0.1,named:1,grasp:1,vanish:1,glow:38,zone:'Dungeon 1'},
-  bellringer:{name:'the Bellringer',img:'bellringer',reach:20,lunge:2,lv:[15,15],hp:210,hpl:54,dmg:5.6,dmgl:2.2,spd:25,aggro:58,armor:0.15,named:1,toll:1,vanish:1,zone:'Dungeon 1'},
-  malrec:{name:'Brother Iris',img:'malrec',reach:26,death:'flip',shadow:17,lv:[15,15],hp:240,hpl:60,dmg:4.2,dmgl:1.6,spd:26,aggro:70,armor:0.1,named:1,end:1,wake:1,zone:'Dungeon 1',
+  prior:{name:'the Drowned Prior',img:'prior',reach:26,ring:19,lv:[15,15],hp:230,hpl:58,dmg:5,dmgl:2,spd:23,aggro:60,undead:1,armor:0.1,named:1,grasp:1,vanish:1,glow:38,zone:'Dungeon 1'},
+  bellringer:{name:'the Bellringer',img:'bellringer',reach:25,lunge:7,ring:18,lv:[15,15],hp:210,hpl:54,dmg:5.6,dmgl:2.2,spd:25,aggro:58,armor:0.15,named:1,toll:1,vanish:1,zone:'Dungeon 1'},
+  malrec:{name:'Brother Iris',img:'malrec',reach:38,ring:31,death:'flip',shadow:17,lv:[15,15],hp:240,hpl:60,dmg:4.2,dmgl:1.6,spd:26,aggro:70,armor:0.1,named:1,end:1,wake:1,zone:'Dungeon 1',
     heal:{name:'Rite of Mending',first:5,every:10,dur:2,x:0.25,below:0.5,col:'#ffd27a',boss:1},
     cast:{name:'Ash Bolt',first:4,every:6,dur:1.6,range:140,far:14,fling:1,boss:1,col:'#ff9a4a'}}, // MALREC10: a thrown fireball at anyone out of his reach (far), more often and from further (was first 6, every 9, cast 2, range 110, cast up close too)
   // Dungeon 1 rebuild (v0.66). gwisp = a great ash wisp: hovers with its pack (camp) and joins the pull; burn = every so often

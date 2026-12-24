@@ -46,7 +46,7 @@ function b8Frame(m,mmv){if(typeof BOSS8==='undefined'||!BOSS8[m.def.img])return 
 // (the maul's head) land on the near side of whoever he swings at (B8_EDGE px short of their middle, aimUp px up from their
 // feet), so he never slides over them, and settles back as he recovers. Drawn only: he never moves (rules, reach and the hit
 // tick are unchanged). Capped at B8_LUNGE px; only a quarter as far at someone above him (behind his body), or he'd cover them.
-const B8_LUNGE=12,B8_EDGE=6;
+const B8_LUNGE=17,B8_EDGE=6; // 12 before RING1: they stop 5 px further off now, so the strike surges 5 px further in
 function b8Env(I,i,n){if(i<I.wind)return -0.15*i/Math.max(1,I.wind-1);if(i<=I.hit)return Math.min(1,(i-I.wind+1)/Math.max(1,I.hit-I.wind));return Math.max(0,1-(i-I.hit)/(n-I.hit))} // a little lean back, all the way in on the hit, back out
 function b8Lunge(m,I,d,i,F){const t=I.tip[d];if(!t||m.aimX===undefined)return F;const ax=m.aimX-m.x,ay=m.aimY-m.y,u=Math.hypot(ax,ay)||1;let dx=ax-ax/u*B8_EDGE-t[0],dy=ay-I.aimUp-ay/u*B8_EDGE-t[1];const n=Math.hypot(dx,dy);
   if(n>B8_LUNGE){dx*=B8_LUNGE/n;dy*=B8_LUNGE/n}const k=b8Env(I,i,I.v[d].slam.length)*(ay<0?0.25:1);F.dx=Math.round(dx*k);F.dy=Math.round(dy*k);return F}

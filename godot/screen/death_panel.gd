@@ -2,11 +2,14 @@ class_name DeathPanel
 extends Control
 ## "You have died": who killed you, what it cost (the web game's words, combat.js soulDrop) and the one big Respawn
 ## button. It shows on the died event, and also from the state at setup, so a player who loads in dead still gets it.
+## It waits for his fall to finish and sits above him, so you see him go down (owner, Dec 20).
 
 signal respawn_pressed
 
 const PANEL_W := 480.0
 const SIDE := 26.0
+const FALL_S := 1.6                      # his fall, then a moment lying there, before the panel covers anything
+const CLEAR := 110.0                     # page px kept clear above the middle of the screen, where he lies
 const TIP := "You lost your soul. Go back to where you fell to reclaim it."
 
 var state: GameState
@@ -18,6 +21,7 @@ var _tip: Label
 var _button: UiTheme.TouchButton
 var _title: Label
 var _warming := false
+var _waiting := false
 
 
 func setup(s: GameState, player_id: int) -> void:
@@ -50,8 +54,8 @@ func setup(s: GameState, player_id: int) -> void:
 
 func layout(page_size: Vector2) -> void:
 	size = page_size
-	# Above the bag window's place, below the bars.
-	_panel.position = Vector2(roundf((page_size.x - PANEL_W) / 2.0), maxf(250.0, roundf(page_size.y * 0.42 - _panel.size.y / 2.0)))
+	# Under the bars, over his head: he lies in the middle of the screen.
+	_panel.position = Vector2(roundf((page_size.x - PANEL_W) / 2.0), maxf(190.0, roundf(page_size.y / 2.0 - CLEAR - _panel.size.y)))
 
 
 func covers(page_pos: Vector2) -> bool:
@@ -84,6 +88,7 @@ func _end_warm() -> void:
 
 ## Fills the panel from a died event's data (or PlayerModel.death, the same thing).
 func show_death(d: Dictionary) -> void:
+	_waiting = false
 	if _warming:
 		_end_warm()
 	var by: String = d.get("by_name", "")
@@ -110,9 +115,14 @@ func _on_event(kind: StringName, d: Dictionary) -> void:
 	if d.get("player", -1) != me:
 		return
 	if kind == &"died":
-		show_death(d)
-	elif kind == &"respawned" and not _warming:
-		_panel.visible = false
+		_waiting = true
+		await get_tree().create_timer(FALL_S).timeout
+		if _waiting:                         # not already up again (the Dev button, another way back)
+			show_death(d)
+	elif kind == &"respawned":
+		_waiting = false
+		if not _warming:
+			_panel.visible = false
 
 
 func _line(font_size: int, color: Color) -> Label:

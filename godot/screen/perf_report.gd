@@ -6,6 +6,7 @@ extends RefCounted
 ## Reads the game; never changes it.
 
 const KEEP_S := 120                   # seconds of samples kept
+const AWAY_MS := 3000.0               # a gap this long is the tab put away, not a slow frame: start the second again
 
 var state: GameState
 var me := -1
@@ -21,6 +22,9 @@ func frame(rules_ms: float, screen_ms: float) -> void:
 	var now := Time.get_ticks_usec()
 	var dt_ms := (now - _last_us) / 1000.0 if _last_us > 0 else 0.0
 	_last_us = now
+	if dt_ms > AWAY_MS:
+		_cur = {}
+		return
 	var p := state.player(me)
 	if p == null:
 		return
