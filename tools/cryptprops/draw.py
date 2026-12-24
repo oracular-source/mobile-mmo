@@ -246,7 +246,7 @@ PROPS={'coffin_wood':coffin_wood(),'coffin_stone':coffin_stone(),'brazier':brazi
 PROPS['brazier'].update(flame=BRAZ,fox=4,foy=-4)
 PROPS['sconce'].update(flame=SCON,fox=5,foy=-4)
 
-# ---- The rest of the crypt's dead (Art 2 DRAFT, Dec 20; only with ?tombs=1, js/area.js tombKind) ----
+# ---- The rest of the crypt's dead (Art 2, live Dec 23; js/area.js tombKind) ----
 # RECIPE. Same box-pushed-down build as above. Each lid is its own layer with its own dark edge, so a shifted or broken lid
 # parts cleanly from the box under it. The head and upper-left edge of every lid carries the lightest shade (l wood, m stone):
 # that rim is what you see in the dark half of the hall. An open box = a pale rim, two rows of the far inner wall, then black.

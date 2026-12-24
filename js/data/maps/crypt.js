@@ -175,7 +175,6 @@ obj feast_table 17 9 L
 obj feast_table 24 9 R
 obj king_banner 16 1
 obj king_banner 27 1
-obj weapon_rack 28 7
 obj crown_shards 23 6
 obj cobweb 31 2
 spawn skeleton 7 18 7

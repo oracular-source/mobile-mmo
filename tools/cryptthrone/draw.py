@@ -1,5 +1,5 @@
-"""The Skeleton King's set (Art 2 DRAFT, Dec 20): throne, wall banner, two pillars + a broken one, and a guard's weapon rack, as pixel
-pictures at true size. The game draws them in the crypt with ?throneset=1 only.
+"""The Skeleton King's set (Art 2, live Dec 23): throne, wall banner, two pillars + a broken one, and a guard's weapon rack, as pixel
+pictures at true size. The game draws them in the crypt (pillars: pillar_a only).
   python3 tools/cryptthrone/draw.py          -> js/data/cryptthrone.js and out/cryptthrone-sheet.png (8x)
   python3 tools/cryptthrone/draw.py --film   -> /tmp/throne/{today,new}.png (throne room) and {today2,new2}.png (antechamber), 4x, true light
 
@@ -198,7 +198,7 @@ async def film():
 
 if __name__=='__main__':
     with open(os.path.join(ROOT,'js/data/cryptthrone.js'),'w') as f:
-        f.write("// The Skeleton King's set (Art 2 draft, Dec 20): throne, banner, pillars, weapon rack as pixel pictures (written by tools/cryptthrone/draw.py).\n// Drawn in the crypt with ?throneset=1 (js/area.js ctPic).\n'use strict';\nconst CRYPTTHRONE={\"pal\":%s,\n\"props\":{\n%s\n}};\n"%(json.dumps(PAL,separators=(',',':')),',\n'.join(json.dumps(k)+':'+json.dumps(v,separators=(',',':')) for k,v in PROPS.items())))
+        f.write("// The Skeleton King's set (Art 2, live Dec 23): throne, banner, pillars, weapon rack as pixel pictures (written by tools/cryptthrone/draw.py).\n// Drawn in the crypt with ?throneset=1 (js/area.js ctPic).\n'use strict';\nconst CRYPTTHRONE={\"pal\":%s,\n\"props\":{\n%s\n}};\n"%(json.dumps(PAL,separators=(',',':')),',\n'.join(json.dumps(k)+':'+json.dumps(v,separators=(',',':')) for k,v in PROPS.items())))
     from PIL import Image
     im=Image.new('RGB',(200,70),(44,40,52)); X=4
     for k,p in PROPS.items():

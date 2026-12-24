@@ -1,5 +1,5 @@
-// The Skeleton King's set (Art 2 draft, Dec 20): throne, banner, pillars, weapon rack as pixel pictures (written by tools/cryptthrone/draw.py).
-// Drawn in the crypt with ?throneset=1 (js/area.js ctPic).
+// The Skeleton King's set (Art 2, live Dec 23): throne, banner, pillars, weapon rack as pixel pictures (written by tools/cryptthrone/draw.py).
+// Drawn in the crypt (js/area.js ctPic); pillars are all pillar_a, fluted (owner, Dec 23).
 'use strict';
 const CRYPTTHRONE={"pal":{"a":"#0f0e18","b":"#1b1b2a","c":"#282a3d","d":"#383b51","e":"#4d5168","f":"#676b80","g":"#1c1824","h":"#322d3b","i":"#48434f","j":"#5e5965","k":"#77717c","l":"#918b92","m":"#4a3820","n":"#7a5e30","o":"#a88644","p":"#cdb070","q":"#1d1330","r":"#2e1f4c","s":"#432e69","t":"#5b4186","u":"#775ca0","A":"#15131c","B":"#2a2732","C":"#454250","D":"#6b6872","E":"#98969e","F":"#c4c4c8","v":"#1d1419","w":"#3a2a27","x":"#543c2e","y":"#725440","z":"#8f6e52","~":"rgba(8,5,16,0.5)","-":"rgba(8,5,16,0.28)"},
 "props":{

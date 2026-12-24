@@ -6,6 +6,7 @@ const CHANGES=[
   {date:'Dec 23',items:[
     'Town 1 and the crossroads: a new town gate, an old one with a timber lookout where a tower top fell, and new stone walls round the town.',
     'Trees everywhere: their black outline is now their own dark green or brown, so people and monsters stand out more.',
+    'The crypt: every coffin redrawn, new open coffins and big stone tombs with carved knights and ladies, and a new throne room with a carved stone throne, purple banners and matching pillars.',
   ]},
   {date:'Dec 20',items:[
     'Wolfwood: the way out of the crypt is now a worn stone doorway in a torn-open bank, with an iron gate hanging open and stairs going down.',
