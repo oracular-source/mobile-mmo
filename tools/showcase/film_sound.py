@@ -98,22 +98,37 @@ SC={
   W.step=i=>{m.root=99;m.atk=99;m.riseCd=99;m.graspCd=99;if(i===15){vanishMob(m)}};'''),
 'bgone':('d2',130,(130,96),'''LOGMOVES();const m=G.mobs.find(o=>o.type==='bellringer');G.mobs.forEach(o=>{if(o!==m)o.dead=true});AMB_SOUNDS.boss_toll=SOUNDS.boss_toll;const st=sfxToll;sfxToll=r=>sfxMove('boss_toll',r);W.undo=()=>{sfxToll=st};P.x=m.x+64;P.y=m.y+12;m.dir=1;m.state='chase';m.threat={p:999,pet:0};m.root=99;m.atk=99;m.tollCd=99;W.focus={x:m.x+16,y:m.y-14};
   W.step=i=>{m.root=99;m.atk=99;m.tollCd=99;if(i===15){vanishMob(m)}};'''),
+# The boar cave (Sound lane, Dec 24): walking in from the mouth past a resting boar onto its straw, a pillar dropping earth.
+'bcamb':('boarcave',390,(150,100),'''G.mobs.forEach(o=>{if(o.type!=='boar')o.dead=true});const B=G.mobs.filter(o=>o.type==='boar'&&!o.dead);P.x=9.5*T;P.y=13.6*T;P.dir=0;W.focus={x:P.x,y:P.y-30};
+  const path=[[9.5,9.2],[6.6,8.7],[4.5,8.6]];let k=0;
+  W.step=i=>{B.forEach(o=>{o.state='idle';o.threat=null;o.atk=99});if(k<path.length&&i>=12){const [tx,ty]=path[k],dx=tx*T-P.x,dy=ty*T-P.y,d=Math.hypot(dx,dy);if(d<1.2){k++}else{P.x+=dx/d*1.15;P.y+=dy/d*1.15;P.dir=dx<-0.5?-1:dx>0.5?1:P.dir;P.moving=1}}else P.moving=0;
+    W.focus={x:W.focus.x+(P.x-W.focus.x)*0.08,y:W.focus.y+(P.y-20-W.focus.y)*0.08};
+    const S=ambNow&&ambNow.A0&&ambNow.A0.spots;if(S){const at=n=>S.findIndex(q=>q.s===n&&q.at==='mob:boar');if(i===8)ambNow.next[S.findIndex(q=>q.s==='amb_bc_bird')]=actx.currentTime+0.6;if(i===2)ambNow.next[at('amb_bc_snuffle')]=actx.currentTime+99;if(i===250||i===360)ambNow.next[at('amb_bc_snuffle')]=actx.currentTime+0.1}
+    A.dirtT=99;if(i===95||i===200){const o=A.objs.find(o=>o.kind==='earth_pillar'&&o.x===6);A.dirt.push({x:o.x*T+(i>100?10:20),y:(o.y+o.h)*T-11,t:-0.45,big:i>100})}};'''), # earth off the nearest pillar as you pass it (the game drops it every 14-30 s from a pillar in view)
+# The Boar boss (Sound lane, Dec 24): wind-up (scrapes, the snort as it locks), the run (hooves), you step aside, he skids.
+'bcmiss':('boarcave',260,(170,96),'''let m=G.mobs.find(o=>o.type==='boarboss'&&!o.dead);if(!m)m=spawn({type:'boarboss',x:3.6*T,y:8.1*T,timer:0,mob:null,group:null,lv:[13,13],noRespawn:true});G.mobs.forEach(o=>{if(o!==m)o.dead=true});LOGMOVES();
+  m.x=3.6*T;m.y=8.1*T;P.x=8.4*T;P.y=8.1*T;P.dir=-1;m.state='chase';m.threat={p:999,pet:0};m.atk=99;m.bc={ph:'',t:0,cd:0.6};W.focus={x:8*T,y:7.6*T};let dodge=0;
+  W.step=i=>{m.atk=99;const S=m.bc;if(S.ph==='wind'&&S.lock&&dodge<14){P.y+=1.3;P.moving=1;dodge++}else P.moving=0;if(S.ph===''&&i>30)S.cd=99;P.target=null};'''),
+# ...and charging into the middle pillar: the crash, then dazed.
+'bccrash':('boarcave',250,(170,96),'''let m=G.mobs.find(o=>o.type==='boarboss'&&!o.dead);if(!m)m=spawn({type:'boarboss',x:3*T,y:6.75*T,timer:0,mob:null,group:null,lv:[13,13],noRespawn:true});G.mobs.forEach(o=>{if(o!==m)o.dead=true});LOGMOVES();
+  m.x=3*T;m.y=6.75*T;P.x=7.7*T;P.y=6.75*T;P.dir=-1;m.state='chase';m.threat={p:999,pet:0};m.atk=99;m.bc={ph:'',t:0,cd:0.6};W.focus={x:6.8*T,y:6.4*T};let dodge=0;
+  W.step=i=>{m.atk=99;const S=m.bc;if(S.ph==='wind'&&S.lock&&dodge<14){P.y+=1.4;P.moving=1;dodge++}else P.moving=0;if(S.ph===''&&i>30)S.cd=99;P.target=null};'''),
 'orb':('town',75,(64,52),'''const e=A.folk.find(e=>e.folk==='wizard');AMB_FOLK.wizard[0].p=1;P.x=e.x+26;P.y=e.y+6;W.focus={x:e.x,y:e.y-14};'''),
 }
 # Owner (Dec 14 14:52): with every sound in the area mixed in he couldn't tell which one to judge. So each clip is also
 # rendered with ONLY its own sound(s) ("solo"), and the takes swap one sound for another on the same pictures.
 KEEP={'croak':['crit_frog'],'belltoll':['amb_gy_bell'],'dendrip':['amb_rt_drip'],'dirt':['amb_rt_trickle','amb_rt_clod'],'flood':['amb_d1_drip'],'sparks':['spark_pop'],'deer':['crit_hoof','crit_brush','amb_ww_twig'],
-  'horses':['crit_clop','amb_tw_horse'],'king':['king_pop','king_seat'],'splash':['splash_in'],'orb':['orb_twinkle'],'eye':['chant_a'],'marsh':['crit_bubble'],'marshwalk':['crit_bubble'],'creek':['brook_d'],'fish':['fish_out','amb_ch_plop'],'toll':['boss_toll'],'howl':['gf_howl'],'boar':['boar_hoof','boar_ram'],'gnaw':['gnaw_squeal'],'kbone':['bone_fly','bone_hit'],'krip':['king_rip','king_bats'],'kdeath':['king_crumble','king_sword','king_crown'],'wail':['bride_wail','dead_rise'],'kvoice':['notice_king','attack_king','hurt'],'grasp':['prior_grasp'],'wake':['candle_wake'],'ash':['ash_bolt'],'shade':['shadow_bolt'],'mend':['mob_mend'],'brand':['brand_lit','brand_burst'],'ring':['brand_lit','ring_burst'],'pgone':['prior_gone'],'bgone':['bell_gone','boss_toll']}  # takes swap chant_a for the round's takes
+  'horses':['crit_clop','amb_tw_horse'],'king':['king_pop','king_seat'],'splash':['splash_in'],'orb':['orb_twinkle'],'eye':['chant_a'],'marsh':['crit_bubble'],'marshwalk':['crit_bubble'],'creek':['brook_d'],'fish':['fish_out','amb_ch_plop'],'toll':['boss_toll'],'howl':['gf_howl'],'boar':['boar_hoof','boar_ram'],'gnaw':['gnaw_squeal'],'kbone':['bone_fly','bone_hit'],'krip':['king_rip','king_bats'],'kdeath':['king_crumble','king_sword','king_crown'],'wail':['bride_wail','dead_rise'],'kvoice':['notice_king','attack_king','hurt'],'grasp':['prior_grasp'],'wake':['candle_wake'],'ash':['ash_bolt'],'shade':['shadow_bolt'],'mend':['mob_mend'],'brand':['brand_lit','brand_burst'],'ring':['brand_lit','ring_burst'],'pgone':['prior_gone'],'bgone':['bell_gone','boss_toll'],'bcmiss':['bb_scrape','bb_snort','boar_hoof','bb_skid'],'bccrash':['bb_scrape','bb_snort','boar_hoof','bb_crash','bb_huff']}  # takes swap chant_a for the round's takes
 # a list instead of a swap = keep only these sounds
 TAKES={'flood':{'a':{'amb_d1_drip':'d1drip_a'},'b':{'amb_d1_drip':'d1drip_b'},'c':{'amb_d1_drip':'d1drip_c'}},
   'splash':{'a':{'splash_in':'splash_a'},'b':{'splash_in':'splash_b'},'c':{'splash_in':'splash_c'}},
   'eye':{'lead':{'chant_a':'chant_ac1l'}}}
 # the most open ground near the middle of the area: fewest blocked spots and tall things around a strip x-60..x+170
-CLEAR='''const LOGMOVES=()=>{['gf_howl','boar_hoof','boar_ram','gnaw_squeal','king_crumble','king_sword','king_crown','bone_fly','bone_hit','king_rip','king_bats','bride_wail','dead_rise','prior_grasp','candle_wake','ash_bolt','shadow_bolt','mob_mend','brand_lit','brand_burst','ring_burst','prior_gone','bell_gone'].forEach(n=>AMB_SOUNDS[n]=SOUNDS[n]);sfxMove=(n,m,p)=>{const D=sndSpace(m.x,m.y,MOB_SFX_FAR*2,3,0.4);ambPlay(actx,anoise,arev,ambBus(),n,actx.currentTime,SFX_BASE*0.8/0.7*D.k,D.pan||0,0,p||1)}};
+CLEAR='''const LOGMOVES=()=>{['gf_howl','boar_hoof','boar_ram','gnaw_squeal','king_crumble','king_sword','king_crown','bone_fly','bone_hit','king_rip','king_bats','bride_wail','dead_rise','prior_grasp','candle_wake','ash_bolt','shadow_bolt','mob_mend','brand_lit','brand_burst','ring_burst','prior_gone','bell_gone','bb_scrape','bb_snort','bb_skid','bb_crash','bb_huff'].forEach(n=>AMB_SOUNDS[n]=SOUNDS[n]);sfxMove=(n,m,p)=>{const D=sndSpace(m.x,m.y,MOB_SFX_FAR*2,3,0.4);ambPlay(actx,anoise,arev,ambBus(),n,actx.currentTime,SFX_BASE*0.8/0.7*D.k,D.pan||0,0,p||1)}};
 const clearSpot=(A)=>{let b=null;for(let ty=6;ty<A.h-8;ty++)for(let tx=6;tx<A.w-12;tx++){const x=tx*T,y=ty*T;if(blocked(x,y))continue;let n=0;for(let k=-56;k<=150;k+=8)for(let q=-36;q<=72;q+=8)if(blocked(x+k,y+q))n+=q>-14&&q<14&&k>-10&&k<116?20:1;
   for(const o of A.objs||[])if(o.x*T<x+150&&(o.x+(o.w||1))*T>x-56&&o.y*T<y+60&&(o.y+(o.h||1))*T>y-50)n+=3;if(!b||n<b.n)b={n,x,y}}return b};'''
 async def film(pg,scene):
-  await pg.set_viewport_size({'width':640 if scene in('howl','boar','gnaw','kbone','krip','kdeath','wail','kvoice','grasp','wake','ash','shade','mend','brand','ring','pgone','bgone') else 390,'height':844})
+  await pg.set_viewport_size({'width':640 if scene in('howl','boar','gnaw','kbone','krip','kdeath','wail','kvoice','grasp','wake','ash','shade','mend','brand','ring','pgone','bgone','bcmiss','bccrash') else 390,'height':844})
   zone,n,box,setup=SC[scene]
   await pg.evaluate("z=>{__game.enterZone(z)}",zone);await pg.wait_for_timeout(1200)
   js='''async()=>{const G=__game,P=G.player,A=curArea(),W={};areaCritters(A);simState.busy=true;sfxOn=()=>true;audioWake();

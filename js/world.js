@@ -1201,6 +1201,11 @@ function updateAreaCritters(A,dt){
       for(let ty=r0+1;ty<=r0+Math.ceil(VH/T);ty++)for(let tx=c0;tx<=c0+Math.ceil(VW/T);tx++){const x=tx*T+8,y=ty*T+4,up=A.rows[ty-1]&&A.rows[ty-1][tx];if(!blocked(x,y)&&(up==='E'||up==='h'))opts.push({x:x+vr(-5,5),y:y})}
       if(opts.length){const o=opts[Math.floor(Math.random()*opts.length)];A.dirt.push({x:o.x,y:o.y,t:-0.45,big:Math.random()<0.3})}}
     A.dirt.forEach(q=>{const was=q.t;q.t+=dt;if(was<0&&q.t>=0)ambCrit(q.big?'dirt_clod':'dirt_trickle',q)});A.dirt=A.dirt.filter(q=>q.t<0.5)}
+  // The boar cave (Dec 24): now and then a little loose earth trickles down the face of an earth pillar in view (rarely a
+  // clod), landing at its foot with the tunnel's trickle or clod sound as it lands (drawn and heard by the dirt code above).
+  if(A.tint==='burrow'){A.dirtT-=dt;if(A.dirtT<=0){A.dirtT=vr(14,30);const P=(A.objs||[]).filter(o=>o.kind==='earth_pillar'&&inView((o.x+o.w/2)*T,(o.y+o.h)*T));
+      if(P.length){const o=P[Math.floor(Math.random()*P.length)];A.dirt.push({x:o.x*T+4+vr(0,o.w*T-8),y:(o.y+o.h)*T-11,t:-0.45,big:Math.random()<0.2})}}
+    A.dirt.forEach(q=>{const was=q.t;q.t+=dt;if(was<0&&q.t>=0)ambCrit(q.big?'dirt_clod':'dirt_trickle',q)});A.dirt=A.dirt.filter(q=>q.t<0.5)}
   // Campfire sparks (owner, Dec 14): every few seconds the fire throws a few sparks up, and the big pop is heard with them.
   A.flames.forEach(f=>{if(!f.camp||f.hid||!inView(f.x,f.y))return;f.spT=(f.spT==null?vr(1,3):f.spT)-dt;if(f.spT>0)return;f.spT=vr(2,5);
     const n=1+Math.floor(Math.random()*3);for(let i=0;i<n;i++)A.sparks.push({x:f.x+vr(-2,2),y:f.y-4,vx:vr(-10,10),vy:-vr(26,44),t:0,life:vr(0.5,0.95)});ambCrit('spark',f)});

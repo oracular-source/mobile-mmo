@@ -4,11 +4,11 @@ The player wanders on the game's own tap-to-walk between spots the tool picks; m
 import base64, os, shutil, subprocess, sys
 from playwright.sync_api import sync_playwright
 from film_town import ROOT, BW, BH
-AREAS = {'town': 'town', 'crossroads': 'cross', 'tunnel': 'tunnel', 'graveyard': 'gy', 'wolfwood': 'wolf', 'chapel': 'chapel', 'dungeon': 'd1', 'crypt': 'crypt'}; SECS = 60
+AREAS = {'town': 'town', 'crossroads': 'cross', 'tunnel': 'tunnel', 'graveyard': 'gy', 'wolfwood': 'wolf', 'chapel': 'chapel', 'dungeon': 'd1', 'crypt': 'crypt', 'boarcave': 'boarcave'}; SECS = 60
 SETUP = '''z=>{AGGRO.zone[z]=0;simState.busy=true;const A=curArea(),P=__game.player;areaCritters(A);P.x=P.x;const R=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(77);
- window.__W={x:P.x,y:P.y-8,P,t:0,wait:.8,seen:[[P.x,P.y]],R,n:0,miss:0};return [z,A.w,A.h,Math.round(P.x),Math.round(P.y)]}'''
+ window.__W={sx:P.x,sy:P.y,x:P.x,y:P.y-8,P,t:0,wait:.8,seen:[[P.x,P.y]],R,n:0,miss:0};return [z,A.w,A.h,Math.round(P.x),Math.round(P.y)]}'''
 JS = '''async n=>{const W=window.__W,P=W.P,A=curArea(),out=[],cv=document.querySelector('canvas'),c=document.createElement('canvas'),bw=%d,bh=%d;
- const pick=()=>{let best=null,bs=-1e9;for(let i=0;i<60;i++){const x=(1.5+W.R()*(A.w-3))*T,y=(1.5+W.R()*(A.h-3))*T,d=Math.hypot(x-P.x,y-P.y);if(blocked(x,y)||d<5*T||d>15*T)continue;
+ const pick=()=>{let best=null,bs=-1e9;for(let i=0;i<60;i++){const x=(1.5+W.R()*(A.w-3))*T,y=(1.5+W.R()*(A.h-3))*T,d=Math.hypot(x-P.x,y-P.y);if(blocked(x,y)||d<5*T||d>15*T||Math.hypot(x-W.sx,y-W.sy)<4*T)continue; // never walk back to where you came in (small rooms: the way out)
    const near=Math.min(...W.seen.map(s=>Math.hypot(s[0]-x,s[1]-y)));const s=Math.min(near,12*T)-Math.abs(d-10*T)*.3;if(s>bs){bs=s;best=[x,y]}}return best};
  for(let i=0;i<n;i++){time+=1/30;W.t+=1/30;
   if(W.wait>0){W.wait-=1/30;if(W.wait<=0){const s=pick();if(!s){W.wait=.1}else{W.g=walkGoal(P,s[0],s[1]);P.tx=W.g.x;P.ty=W.g.y;P.tapGoal=W.g;P.stuckT=0;P.sit=false;W.leg=0;W.from=[P.x,P.y]}}}

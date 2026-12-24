@@ -887,3 +887,38 @@ Object.assign(AMB_SOUNDS,{
     {wave:'sine',f0:590,f1:725,drop:0.02,dur:0.02,att:0.004,vol:0.54,at:0.688}]}
 });
 Object.assign(AMB_LABEL,{brook_d:'creek rolling'});
+
+// The boar cave (BOAR1, Sound lane, Dec 24). One dark dirt room off Wolfwood: wet earth, straw, boars. RuneScape-like:
+// almost silent, a few small sounds from things you can see. The bed (the Rat Tunnel's damp earth, half as loud) only
+// plays in the soundboard takes: the game keeps beds off everywhere (owner, Dec 13). No daylight air at the mouth (zones
+// are off too, and a hiss there would be the "whoosh out of nowhere" he cut).
+//  - a resting boar snuffles and grunts now and then, from the nearest one that isn't fighting you (rest:1);
+//  - the Boar boss asleep on his straw breathes out in a slow, deep snuffle (the same sound, much lower);
+//  - straw rustles under whoever walks across a straw bed or nest (AMBIENCE.boar_cave.steps, js/ambience.js ambSteps);
+//  - loose earth trickles down an earth pillar now and then, as you see it fall (js/world.js, the same dirt as the tunnel);
+//  - the one sound from out of view: a faint bird in the forest outside, heard only near the mouth.
+Object.assign(AMB_SOUNDS,{
+  // a boar snuffling in its sleep: three quick wet nose sniffs (narrow nasal noise, each a bit lower), then a soft low
+  // grunt. Softer and slower than its notice (two hard snorts and a loud grunt).
+  amb_bc_snuffle:{vol:0.23,rev:0.06,layers:[
+    {wave:'noise',bp:1150,bp1:900,fdur:0.05,q:2.2,dur:0.05,att:0.012,vol:0.45},
+    {wave:'noise',bp:1050,bp1:820,fdur:0.05,q:2.2,dur:0.05,att:0.012,vol:0.4,at:0.1},
+    {wave:'noise',bp:950,bp1:700,fdur:0.06,q:2,dur:0.06,att:0.014,vol:0.42,at:0.19},
+    {wave:'sawtooth',f0:118,f1:102,drop:0.24,dur:0.24,att:0.05,vol:0.4,at:0.36,bp:520,q:1.4,drive:2.5,trem:[19,0.7]},
+    {wave:'noise',bp:600,q:1.2,dur:0.18,att:0.04,vol:0.16,at:0.38}]},
+  // straw under a foot: a short dry crackle (bright, crisp ticks over a little papery hiss), drier and lighter than leaves
+  amb_bc_straw:{vol:0.3,rev:0.02,layers:[
+    {wave:'noise',bp:2300,bp1:1600,fdur:0.16,q:1,lp:3200,dur:0.16,att:0.015,vol:0.4,trem:[44,0.8]},
+    {wave:'impulse',fix:0.31,hit:0.001,at:0.02,modes:[[2400,10,0.015,0.3]]},
+    {wave:'impulse',fix:0.31,hit:0.001,at:0.07,p:0.85,modes:[[2400,10,0.015,0.25]]},
+    {wave:'impulse',fix:0.31,hit:0.001,at:0.12,p:1.1,modes:[[2400,10,0.012,0.2]]}]},
+});
+AMBIENCE.boar_cave={bed:'bed_ug_damp',bedVol:0.5,spots:[
+  {s:'amb_bc_snuffle',at:'mob:boar',rest:1,nearest:1,range:7,every:[9,18],pitch:[0.9,1.08],vol:[0.7,1]},
+  {s:'amb_bc_snuffle',at:'mob:boarboss',rest:1,nearest:1,range:8,every:[7,11],pitch:[0.62,0.68],vol:[0.9,1.1]}, // asleep: slow deep breaths
+  {s:'amb_bc_bird',at:'obj:cave_daylight',skip:[[8,9,10,12]],offscreen:1,range:6,every:[18,35],pitch:[0.85,1],vol:[0.25,0.45],burst:[1,2],burstGap:[0.3,0.6]}], // the forest outside, only by the mouth (the inner glow at 9,11 is skipped)
+  // straw rustling under a foot: anyone moving on a straw bed or nest, one rustle per step (every s), heard ~2 tiles
+  steps:{s:'amb_bc_straw',at:'obj:straw_bed,straw_nest',every:0.34,range:2.5,ref:0.5,roll:1.5,pad:0.4,pitch:[0.9,1.15],vol:[0.7,1]}};
+AMB_SOUNDS.amb_bc_bird=AMB_SOUNDS.amb_chirp; // the songbird under its own name: no reach level, so its short range (6 tiles) holds
+// earth off the pillars: the tunnel's trickle and clod (AMB_CRITTER dirt_trickle / dirt_clod), played as the dirt you saw lands
+Object.assign(AMB_LABEL,{amb_bc_snuffle:'boar snuffling',amb_bc_straw:'straw underfoot',amb_bc_bird:'forest bird outside'});

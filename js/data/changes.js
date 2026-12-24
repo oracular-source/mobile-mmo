@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 24',items:[
+    'The boar cave has its own sound: a slow, heavy song on drums and log knocks, boars snuffling in their straw, earth trickling off the pillars, and the Boar boss scrapes, snorts, skids and crashes as he charges.',
     'New horses! Redrawn from every side, in four colours: chestnut, bay, grey and black. Pick yours at the stable master in Town 1, and change it whenever you like.',
     'The horses in the paddock wander about now instead of standing still.',
     'You slide along cave walls and slanted walls now instead of catching on them.',

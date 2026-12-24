@@ -94,7 +94,7 @@ function bcRun(m,S,dt,host){let left=BC.spd*dt;
     if(!S.hit&&bcIn(m,S,player)&&bcHitMe(m,S)){if(host){m.atk=MOBX.atk;bcGo(m,'')}else S.ph='done';return} // he stops on you
     if(host&&net.state==='on'&&peersHere().some(p=>bcIn(m,S,p))){m.atk=MOBX.atk;bcGo(m,'');return} // ...or on whoever else he ran into (their phone takes the hit)
     if(S.ran>=S.L){if(host)bcGo(m,'skid');else S.ph='done';return}}}
-function bcCrash(m,S){bcGo(m,'stun');if(logMute)return;const F=bcFront(S.ax,S.ay);sfxMove('boar_ram',m,0.7);shake(4,0.35);
+function bcCrash(m,S){bcGo(m,'stun');if(logMute)return;const F=bcFront(S.ax,S.ay);shake(4,0.35); // the crash sound: bcSounds
   burst(m.x+S.ax*F,m.y+S.ay*F-6,'#8a7f70',16,true);floatText(m.x,m.y-40,'STUNNED','#ffd27a',true);log(cap(m.def.name)+' smashes headlong into the rock and staggers, stunned!','#ffd27a')}
 // Every tick on every phone, before anything can stop him (js/update.js): his clock, the dust, his hooves; on a guest's copy the
 // run itself (from the host's 'bc'), and on the host the held rule (b).
@@ -103,9 +103,26 @@ function bcClock(m,dt){const S=m.bc;if(!S)return;S.t+=dt;
   const held=m.stun>0||m.mez>0||m.fear>0||m.root>0;
   if(!m.mirror&&held&&(S.ph==='back'||S.ph==='wind'||S.ph==='run')){bcGo(m,'');S.cd=BC.retry;if(!logMute)floatText(m.x,m.y-40,'charge broken','#c8b89a')} // rule b
   if(m.mirror&&S.ph==='run')bcRun(m,S,dt,false);
-  m.rush=S.ph==='run';if(typeof boarHooves==='function')boarHooves(m,dt);
+  m.rush=S.ph==='run';bcSounds(m,S);
   if(!logMute&&S.ph==='run'&&Math.random()<0.8)parts.push({x:m.x-S.ax*14+(Math.random()-0.5)*16,y:m.y-1-S.ay*6+(Math.random()-0.5)*4,vx:-S.ax*10+(Math.random()-0.5)*8,vy:-6-Math.random()*6,t:0,life:0.5+Math.random()*0.3,col:Math.random()<0.5?'#8a7f70':'#6e6458'}); // the dust trail
   if(!logMute&&S.ph==='skid'&&S.t<0.3&&Math.random()<0.6)parts.push({x:m.x+S.ax*10+(Math.random()-0.5)*14,y:m.y-1,vx:S.ax*14,vy:-8,t:0,life:0.5,col:'#8a7f70'})}
+// His sounds (Sound lane, Dec 24), on every phone from what this phone shows: the phase and the picture's frame, so each
+// sound lands on the frame you see. Wind-up: a scrape each time the wind-up shows his hoof dragged back (frame 1, twice in
+// 1.2 s); the snort as the lane locks; run: a heavy hoofbeat on run frames 0 and 2 (each stride's two footfalls), the
+// boar's hoof pitched down; skid: dirt sliding as he pulls up; crash: the thud and falling stones on the frame he hits;
+// stunned: a dazed huff on the sway's first two swings. A hit on you is the ram (bcHitMe), as before.
+const BB_HOOF=0.8; // his hooves: the thornback's hoof, this much lower (bigger, heavier)
+function bcSounds(m,S){const ph=S.ph,was=S._sp,lk=S.lock&&ph==='wind';S._sp=ph;
+  const fr=(ms,n)=>Math.floor(S.t*1000/ms)%n,last=S._sf;let f=-1;
+  if(ph==='wind')f=fr(bbMs('wind'),2);else if(ph==='run')f=fr(BC.runMs,4);else if(ph==='stun'){const h=bbMs('stunHit')/1000;f=S.t<h?-2:Math.floor((S.t-h)*1000/bbMs('stun'))%4}
+  S._sf=f;const on=k=>f===k&&(last!==k||ph!==was);
+  if(lk&&!S._lk)sfxMove('bb_snort',m);S._lk=lk?1:0;
+  if(logMute||m.dead)return;
+  if(ph==='wind'&&on(1))sfxMove('bb_scrape',m,0.94+Math.random()*0.12);
+  if(ph==='run'&&(on(0)||on(2)))sfxMove('boar_hoof',m,BB_HOOF*(f?1.06:0.96));
+  if(ph==='skid'&&was!=='skid')sfxMove('bb_skid',m);
+  if(ph==='stun'&&was!=='stun')sfxMove('bb_crash',m);
+  if(ph==='stun'&&on(1)&&S.t<2.4)sfxMove('bb_huff',m,0.96+Math.random()*0.08)}
 // His think in a fight (the host, or solo). true = he's busy with his charge: nothing else happens this tick.
 function bcThink(m,dt,spd){const S=bcS(m),P=bcFoe(m);S.cd-=dt; // the 9 s clock runs from one charge's start to the next (owner: "a charge every 9 s")
   if(S.ph===''){if(S.cd>0||spd<=0||!P)return false;S.cd=BC.every;S.ax=0;S.ay=0;bcGo(m,dist(m,P)<BC.back-4?'back':'wind');return true}
@@ -113,7 +130,7 @@ function bcThink(m,dt,spd){const S=bcS(m),P=bcFoe(m);S.cd-=dt; // the 9 s clock 
     moveToward(m,P.x+dx/d*(BC.back+4),P.y+dy/d*(BC.back+4),BC.backSpd,dt);S.stuck=Math.hypot(m.x-ox,m.y-oy)<BC.backSpd*dt*0.3?(S.stuck||0)+dt:0;
     if(d>=BC.back||S.t>=BC.backMax||S.stuck>0.25)bcGo(m,'wind');return true}
   if(S.ph==='wind'){if(!S.lock){if(P){const dx=P.x-m.x,dy=P.y-m.y,d=Math.hypot(dx,dy)||1;S.ax=dx/d;S.ay=dy/d;S.L=d+BC.over}m.dir=S.ax<0?-1:1;
-      if(S.t>=BC.follow){S.lock=1;bcTell(m,S);if(!logMute){burst(m.x-S.ax*8,m.y-2,'#8a7f70',10,true);sfxMove('boar_hoof',m,0.8)}
+      if(S.t>=BC.follow){S.lock=1;bcTell(m,S);if(!logMute)burst(m.x-S.ax*8,m.y-2,'#8a7f70',10,true)
         log(cap(m.def.name)+' paws the ground and lowers his tusks. Get out of his path!','#ffb37a')}}
     if(S.t>=BC.wind)bcGo(m,'run');return true}
   if(S.ph==='run'){bcRun(m,S,dt,true);return S.ph!==''}
@@ -123,7 +140,8 @@ function bcThink(m,dt,spd){const S=bcS(m),P=bcFoe(m);S.cd-=dt; // the 9 s clock 
   if(S.ph==='stun')return true;
   S.ph='';return false}
 // A guest: the host says what he's doing; this phone plays it (and runs the run for its own player).
-function bcMsg(m,d){const S=bcS(m),k=String(d.k||'');S.t=k==='wind'&&d.lk?BC.follow:0; // the lock comes mid wind-upS.ax=+d.ax||0;S.ay=+d.ay||0;S.L=+d.L||0;S.lock=d.lk?1:0;
+function bcMsg(m,d){const S=bcS(m),k=String(d.k||'');S.t=k==='wind'&&d.lk?BC.follow:0; // the lock comes mid wind-up
+  S.ax=+d.ax||0;S.ay=+d.ay||0;S.L=+d.L||0;S.lock=d.lk?1:0;
   if(k==='run'){S.ran=0;S.hit=0;m.x=m.tx=+d.x||m.x;m.y=m.ty=+d.y||m.y}
   if(k==='stun'){m.stun=BC.stun;if(!logMute){burst(m.x+S.ax*12,m.y-6,'#8a7f70',16,true);floatText(m.x,m.y-40,'STUNNED','#ffd27a',true)}}
   S.ph=k==='done'?'':k}

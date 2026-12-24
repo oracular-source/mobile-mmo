@@ -107,7 +107,7 @@ function ambRR(a,d){return a?a[0]+(a[1]-a[0])*Math.random():d}
 function ambFire(S,A,lx,ly,t,vol){const ctx=actx,bus=ambBus(),RC=ambReach(S.s,S),R=RC.range*ambT();let x,y,far=false,from=null;
   if(S.at==='far'){far=true;x=lx+(Math.random()*2-1)*R;y=ly}
   else{const src=ambSources(A,S.at,S.skip);
-    const live=A&&S.at.indexOf('mob:')===0?ambMobs(S.at):A&&S.at.indexOf('crit:')===0?ambCrits(S.at):null;
+    const live=A&&S.at.indexOf('mob:')===0?ambMobs(S.at).filter(m=>!S.rest||(m.state!=='chase'&&!(m.bc&&m.bc.ph))):A&&S.at.indexOf('crit:')===0?ambCrits(S.at):null;
     if(live||src){const near=(live||src).filter(p=>Math.abs(p.x-lx)<R&&Math.abs(p.y-ly)<R&&Math.hypot(p.x-lx,p.y-ly)<R&&(S.offscreen||ambOnScreen(p)));if(!near.length)return;
       const p=S.nearest?near.reduce((b,q)=>Math.hypot(q.x-lx,q.y-ly)<Math.hypot(b.x-lx,b.y-ly)?q:b):near[Math.floor(Math.random()*near.length)];x=p.x;y=p.y;from=p.o}
     else{const a=Math.random()*6.283,r=(S.at==='room'?ambRR([2,6]):ambRR([1,R/T*0.8]))*ambT();x=lx+Math.cos(a)*r;y=ly+Math.sin(a)*r}}
@@ -146,7 +146,19 @@ function ambStep(lx,ly){const N=ambNow;if(!N||N.wait||!actx)return;const ctx=act
 function ambTick(dt){if(!sfxOn()||ambVolume()<=0){if(ambNow&&!ambNow.take)ambStop();return}
   const key=typeof AREA_OF!=='undefined'?AREA_OF[zoneId]:null;
   if(!ambNow||ambNow.take||ambNow.key!==key||(ambNow.wait&&actx&&actx.state==='running')){if(ambNow&&ambNow.take)return;if(key&&AMBIENCE[key])ambStart(key);else ambStop()}
-  ambFolk();ambClock+=dt;if(ambClock<0.25)return;ambClock=0;if(typeof player!=='undefined')ambStep(player.x,player.y)}
+  ambFolk();ambSteps(dt);ambClock+=dt;if(ambClock<0.25)return;ambClock=0;if(typeof player!=='undefined')ambStep(player.x,player.y)}
+// Footsteps on something that sounds (AMBIENCE[area].steps; the boar cave's straw, Dec 24): anyone moving across one of
+// its objects (you, other players, monsters) makes its sound under their feet, one per step (`every` s while moving),
+// heard only up close (range tiles). Its own sound, from where they stand, so every rustle is a foot you see.
+const ambStepW=new WeakMap();
+function ambSteps(dt){const N=ambNow,St=N&&!N.take&&N.A0&&N.A0.steps;if(!St||!N.map||!actx||actx.state!=='running'||typeof player==='undefined')return;
+  const B=N.stepBox||(N.stepBox=(ambSources(N.map,St.at)||[]).map(p=>{const o=p.o,t=ambT(),k=(St.pad||0)*t;return [o.x*t-k,o.y*t-k,(o.x+(o.w||1))*t+k,(o.y+(o.h||1))*t+k]}));if(!B.length)return;
+  const who=[player].concat(typeof mobs!=='undefined'?mobs.filter(m=>m&&!m.dead):[],typeof peersHere==='function'&&typeof net!=='undefined'&&net.state==='on'?peersHere():[]);
+  // a step = really walking: `stride` px from where the last one sounded (a shove or a sway in place never counts)
+  who.forEach(w=>{let L=ambStepW.get(w);if(!L){L={x:w.x,y:w.y,t:0};ambStepW.set(w,L)}L.t-=dt;if(Math.hypot(w.x-L.x,w.y-L.y)<(St.stride||5)){return}
+    const on=B.some(b=>w.x>=b[0]&&w.x<=b[2]&&w.y>=b[1]&&w.y<=b[3]);if(!on||L.t>0){if(!on){L.x=w.x;L.y=w.y}return}L.x=w.x;L.y=w.y;L.t=St.every;
+    const R=St.range*ambT(),d=Math.hypot(w.x-player.x,w.y-player.y),k=ambFall(d,R,St.ref,St.roll);if(k<0.01)return;
+    ambPlay(actx,anoise,arev,ambBus(),St.s,actx.currentTime+0.01,SFX_BASE*AMB_LEVEL*k*ambRR(St.vol,1),ambPan(w.x-player.x,d),d/R,ambRR(St.pitch,1))})}
 // Townsfolk sounds on the frame they happen (AMB_FOLK): each tick, see which event times their idle loop passed since the
 // last tick (the same clock drawFolk uses), and play those from where they stand.
 function ambFolk(){if(typeof AMB_FOLK==='undefined'||typeof curArea!=='function'||!actx||actx.state!=='running')return;const A=curArea();if(!A||!A.folk)return;

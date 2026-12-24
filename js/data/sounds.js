@@ -262,6 +262,39 @@ const SOUNDS={
   // The boar's charge (take A): one light hoofbeat per stride while it really runs, then the thump as it hits
   boar_hoof:{vol:0.294,max:4,gap:0.04,jit:0.08,rev:0.04,layers:[{wave:'sine',f0:330,f1:150,drop:0.05,dur:0.08,att:0.003,vol:0.5},{wave:'noise',bp:600,q:1,dur:0.035,att:0.002,vol:0.35}]},
   boar_ram:{vol:0.489,max:2,gap:0.2,jit:0.04,rev:0.06,layers:[{wave:'noise',bp:560,q:0.8,dur:0.09,vol:0.8,drive:2},{wave:'sine',f0:330,f1:130,drop:0.1,dur:0.14,vol:0.5},{wave:'impulse',fix:0.31,hit:0.004,modes:[[420,8,0.08,0.5],[900,10,0.05,0.3]]}]},
+  // The Boar boss's charge (Sound lane, Dec 24), each on the frame you see it (bcSounds, js/boarboss.js). Levels sit under his
+  // cries and the ram: scrape quietest, then huff, skid, snort, crash (about as big as the ram, the loudest moment of his fight).
+  // wind-up scrape: a hoof dragged back through dirt, a short gritty rasp with a dull knock as it digs in
+  bb_scrape:{vol:0.9,max:2,gap:0.1,jit:0.05,rev:0.04,layers:[
+    {wave:'impulse',fix:0.31,hit:0.003,modes:[[420,5,0.05,0.4],[760,6,0.03,0.2]]},
+    {wave:'noise',bp:1100,bp1:520,fdur:0.24,q:1.1,dur:0.24,att:0.03,vol:0.5,trem:[38,0.7]},
+    {wave:'noise',bp:2200,q:1.5,dur:0.12,att:0.02,vol:0.12,at:0.04,trem:[52,0.8]}]},
+  // the lock: a deep snort out through the snout, then a short low bellow (rougher and lower than his notice)
+  bb_snort:{vol:0.72,max:1,gap:0.5,jit:0.03,rev:0.08,layers:[
+    {wave:'noise',bp:900,bp1:480,fdur:0.14,q:1.3,dur:0.14,att:0.012,vol:0.55},
+    {wave:'noise',bp:800,bp1:450,fdur:0.12,q:1.3,dur:0.12,att:0.01,vol:0.45,at:0.16},
+    {wave:'sawtooth',f0:96,f1:78,drop:0.42,dur:0.42,att:0.05,vol:0.55,at:0.28,bp:560,q:1.3,drive:3.5,trem:[15,0.75]},
+    {wave:'sawtooth',f0:192,f1:160,drop:0.38,dur:0.36,att:0.06,vol:0.18,at:0.3,bp:900,q:2,drive:2}]},
+  // skid: dirt sliding under four hooves, a falling scrape that thins out, a few clods kicked up at the end
+  bb_skid:{vol:1.0,max:1,gap:0.3,jit:0.04,rev:0.05,layers:[
+    {wave:'noise',bp:850,bp1:420,fdur:0.42,q:0.9,dur:0.42,att:0.02,vol:0.55,trem:[26,0.55]},
+    {wave:'noise',bp:1800,bp1:1100,fdur:0.3,q:1.2,dur:0.3,att:0.02,vol:0.14,trem:[41,0.7]},
+    {wave:'impulse',fix:0.31,hit:0.002,at:0.33,modes:[[700,5,0.03,0.25]]},
+    {wave:'impulse',fix:0.31,hit:0.002,at:0.41,p:1.2,modes:[[700,5,0.025,0.2]]}]},
+  // the crash: a heavy, dull body-into-rock thud (no ring: earth and stone), then loose stones knocking down around him
+  bb_crash:{vol:0.58,max:1,gap:0.4,jit:0.03,rev:0.1,layers:[
+    {wave:'noise',bp:540,q:0.9,dur:0.12,att:0.003,vol:0.6,drive:2.5},
+    {wave:'sine',f0:380,f1:140,drop:0.14,dur:0.18,att:0.003,vol:0.3},
+    {wave:'impulse',fix:0.31,hit:0.005,modes:[[380,6,0.14,0.55],[640,7,0.09,0.35],[1050,9,0.05,0.2]]},
+    {wave:'noise',bp:700,bp1:400,fdur:0.4,q:1,dur:0.4,att:0.03,vol:0.18,at:0.06,trem:[22,0.6]},
+    {wave:'impulse',fix:0.31,hit:0.002,at:0.17,modes:[[1250,12,0.04,0.35],[1900,14,0.03,0.15]]},
+    {wave:'impulse',fix:0.31,hit:0.002,at:0.29,p:1.1,modes:[[1250,12,0.035,0.28]]},
+    {wave:'impulse',fix:0.31,hit:0.002,at:0.38,p:0.9,modes:[[1250,12,0.035,0.24],[1900,14,0.02,0.1]]},
+    {wave:'impulse',fix:0.31,hit:0.002,at:0.52,p:1.05,modes:[[1250,12,0.03,0.16]]}]},
+  // stunned: a dazed huff, breath pushed out through the nose and a weak sinking groan
+  bb_huff:{vol:0.8,max:1,gap:0.5,jit:0.04,rev:0.06,layers:[
+    {wave:'noise',bp:850,bp1:520,fdur:0.26,q:1.4,dur:0.26,att:0.04,vol:0.5},
+    {wave:'sawtooth',f0:120,f1:92,drop:0.3,dur:0.3,att:0.06,vol:0.32,at:0.08,bp:520,q:1.4,drive:2,trem:[12,0.6]}]},
   // Old Gnawbone's squeal (take A): one long shriek. His rats climbing out stay silent (owner: not needed)
   gnaw_squeal:{vol:0.166,max:1,gap:0.5,jit:0.03,rev:0.14,layers:[
     {wave:'triangle',f0:900,f1:1650,drop:0.16,dur:0.25,att:0.03,vol:0.5,vib:[24,70]},{wave:'triangle',f0:1650,f1:820,drop:0.5,dur:0.5,att:0.04,vol:0.5,at:0.14,vib:[19,90]},

@@ -29751,5 +29751,203 @@
   "title": "IN GAME: King, the broken rib",
   "note": "The pieces now match his own bones and sit in the room's light.",
   "passed": true
+ },
+ {
+  "version": "v0.951",
+  "date": "2026-12-24",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "v0.950-stroll-boarcave.mp4",
+  "title": "A stroll: the boar cave",
+  "note": "silent, for its music"
+ },
+ {
+  "version": "v0.951",
+  "date": "2026-12-24",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "mus15-box-solo-old.mp3",
+  "title": "DRAFT: music box old in solo",
+  "note": "MUS15"
+ },
+ {
+  "version": "v0.951",
+  "date": "2026-12-24",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "mus15-box-solo-a.mp3",
+  "title": "DRAFT: music box a in solo",
+  "note": "MUS15"
+ },
+ {
+  "version": "v0.951",
+  "date": "2026-12-24",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "mus15-box-solo-b.mp3",
+  "title": "DRAFT: music box b in solo",
+  "note": "MUS15"
+ },
+ {
+  "version": "v0.951",
+  "date": "2026-12-24",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "mus15-box-solo-c.mp3",
+  "title": "DRAFT: music box c in solo",
+  "note": "MUS15"
+ },
+ {
+  "version": "v0.951",
+  "date": "2026-12-24",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "mus15-box-crypt-old.mp3",
+  "title": "DRAFT: music box old in crypt",
+  "note": "MUS15"
+ },
+ {
+  "version": "v0.951",
+  "date": "2026-12-24",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "mus15-box-crypt-a.mp3",
+  "title": "DRAFT: music box a in crypt",
+  "note": "MUS15"
+ },
+ {
+  "version": "v0.951",
+  "date": "2026-12-24",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "mus15-box-crypt-b.mp3",
+  "title": "DRAFT: music box b in crypt",
+  "note": "MUS15"
+ },
+ {
+  "version": "v0.951",
+  "date": "2026-12-24",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "mus15-box-crypt-c.mp3",
+  "title": "DRAFT: music box c in crypt",
+  "note": "MUS15"
+ },
+ {
+  "version": "v0.951",
+  "date": "2026-12-24",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "mus15-box-graveyard-old.mp3",
+  "title": "DRAFT: music box old in graveyard",
+  "note": "MUS15"
+ },
+ {
+  "version": "v0.951",
+  "date": "2026-12-24",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "mus15-box-graveyard-a.mp3",
+  "title": "DRAFT: music box a in graveyard",
+  "note": "MUS15"
+ },
+ {
+  "version": "v0.951",
+  "date": "2026-12-24",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "mus15-box-graveyard-b.mp3",
+  "title": "DRAFT: music box b in graveyard",
+  "note": "MUS15"
+ },
+ {
+  "version": "v0.951",
+  "date": "2026-12-24",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "mus15-box-graveyard-c.mp3",
+  "title": "DRAFT: music box c in graveyard",
+  "note": "MUS15"
+ },
+ {
+  "version": "v0.951",
+  "date": "2026-12-24",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "mus15-boarcave-den.mp3",
+  "title": "IN GAME: boar cave, Den",
+  "note": "MUS15"
+ },
+ {
+  "version": "v0.951",
+  "date": "2026-12-24",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "mus15-boarcave-stampede.mp3",
+  "title": "DRAFT: boar cave, Stampede",
+  "note": "MUS15"
+ },
+ {
+  "version": "v0.951",
+  "date": "2026-12-24",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "sfx-boarcave-amb.mp4",
+  "title": "IN GAME: boar cave ambience",
+  "note": "MUS15"
+ },
+ {
+  "version": "v0.951",
+  "date": "2026-12-24",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "sfx-boarboss-miss.mp4",
+  "title": "IN GAME: Boar boss misses",
+  "note": "MUS15"
+ },
+ {
+  "version": "v0.951",
+  "date": "2026-12-24",
+  "lane": "sound",
+  "answered": null,
+  "tag": "Sound: Zone 1 music",
+  "ask": null,
+  "file": "sfx-boarboss-crash.mp4",
+  "title": "IN GAME: Boar boss crashes",
+  "note": "MUS15"
  }
 ]
