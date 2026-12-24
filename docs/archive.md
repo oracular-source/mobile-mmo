@@ -2221,3 +2221,4 @@ ORB1. ✅ **The Seeing Stone with the eye, live v0.620** (owner's pick B): the q
 
 ## Status: Last shipped lines moved Dec 24 (Art 2, NIGHT1)
 - Art 1 Dec 20: old bushes, boulders, brick stones and the hand cart redrawn: Wolfwood's bushes everywhere plus seven new ones by place, dead and dying ones in the graveyard, a cart load per place (OLD1)
+- Art 1 Dec 20: the town garden: a fenced plot with a scarecrow, a wicket gate and a worn path from the well (GARDEN1)

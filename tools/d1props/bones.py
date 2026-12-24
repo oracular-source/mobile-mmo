@@ -1,4 +1,4 @@
-"""D1PASS props (Art 1 DRAFT, Dec 23): the cult's book pyre, the skull heaps and the gnawed bones, as pixel pictures at true size.
+"""D1PASS props (Art 1, live Dec 24): the cult's book pyre, the skull heaps and the gnawed bones, as pixel pictures at true size.
 Run from the repo root: python3 tools/d1props/bones.py [sheet.png] -> writes js/data/d1p_bones.js (and an enlarged sheet to look at).
 (x, y) = pixels from the object's tile corner (tile = 16 px). In the game only with ?d1props=1.
 
@@ -193,7 +193,7 @@ def gnaw_b():
     return g.out(WET,[])
 SET={'pyre':pyre(),'skulls_a':skulls_a(),'skulls_b':skulls_b(),'bones_a':heap_a(),'bones_b':heap_b(),'gnawed_a':gnaw_a(),'gnawed_b':gnaw_b()}
 USE={'book_pyre':['pyre'],'skull_pile':['skulls_a','skulls_b'],'bones':['bones_a','bones_b'],'gnawed_bones':['gnawed_a','gnawed_b']}
-HEAD='''// D1PASS props (Art 1 DRAFT, Dec 23): the book pyre, skull piles and gnawed bones, as pixel pictures (numbers only; written by tools/d1props/bones.py).
+HEAD='''// D1PASS props (Art 1, live Dec 24): the book pyre, skull piles and gnawed bones, as pixel pictures (numbers only; written by tools/d1props/bones.py).
 // D1SET[name] = {pal, rows, ox, oy, sh:[[x,y,w,h]...] soft shadows}; D1USE[kind or 'kind:opt'] = the names it picks from; D1ALL = kinds that change in every area.
 '''
 def write():

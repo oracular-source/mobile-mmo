@@ -1,4 +1,4 @@
-// D1PASS props (Art 1 DRAFT, Dec 23): Dungeon 1's grave slabs, ember pit, candlesticks and corner webs (written by tools/d1props/walls.py).
+// D1PASS props (Art 1, live Dec 24): Dungeon 1's grave slabs, ember pit, candlesticks and corner webs (written by tools/d1props/walls.py).
 // Shelves as in the other d1p_ files; emberpit.fire = 6 pictures, each the cracks that differ from the still one: [x, y, step on ramp].
 'use strict';
 D1SET.grave_a={"pal":{"1":"#171a22","2":"#262a34","3":"#373c48","4":"#4a505d","5":"#5d6471","6":"#717886","o":"#2a3f34","p":"#3a5643","q":"#4d6f53"},"rows":["....66654444....","..661111111244..",".61166666666223.",".31655532555423.",".31655536555323.",".51653222235423.",".31655632655423.",".51655536555423.",".51645536555423.",".o1555526555423.",".po555555555423.",".qpo44444444p23.","35qpo555544qop42","1111111111111111"],"ox":0,"oy":2,"sh":[]};

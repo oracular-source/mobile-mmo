@@ -28528,114 +28528,129 @@
  },
  {
   "file": "v0.943-d1p-hall.gif",
-  "title": "DRAFT: the hall (before on top, new below)",
-  "version": "v0.943",
+  "title": "LIVE: the hall (before on top, new below)",
+  "version": "v0.945",
   "date": "2026-12-24",
-  "tag": "draft",
+  "tag": "live",
   "lane": "animation",
   "note": "Three tables that each tell a story (the meal the monks never finished, the reading table, the one the cult hacked up and painted), the books burning, the monk in his cage, the chest, bedrolls, banners, the monks' flag thrown down. True light, 3x.",
   "ask": [
    "Put all the new Dungeon 1 pieces in the game (this clip and the next four)? My pick: yes, all of it."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "file": "v0.943-d1p-cata.gif",
-  "title": "DRAFT: the catacomb (before on top, new below)",
-  "version": "v0.943",
+  "title": "LIVE: the catacomb (before on top, new below)",
+  "version": "v0.945",
   "date": "2026-12-24",
-  "tag": "draft",
+  "tag": "live",
   "lane": "animation",
-  "note": "The crypt's coffins and tomb, new grave slabs in the wall, bones, webs, and daylight coming down the stairs. True light, 3x."
+  "note": "The crypt's coffins and tomb, new grave slabs in the wall, bones, webs, and daylight coming down the stairs. True light, 3x.",
+  "passed": true
  },
  {
   "file": "v0.943-d1p-foundry.gif",
-  "title": "DRAFT: the bell foundry (before on top, new below)",
-  "version": "v0.943",
+  "title": "LIVE: the bell foundry (before on top, new below)",
+  "version": "v0.945",
   "date": "2026-12-24",
-  "tag": "draft",
+  "tag": "live",
   "lane": "animation",
-  "note": "The clay mould over hot coals, the big cracked bell, the sooty gate with a bell on it, firewood, the slag shovel. True light, 3x."
+  "note": "The clay mould over hot coals, the big cracked bell, the sooty gate with a bell on it, firewood, the slag shovel. True light, 3x.",
+  "passed": true
  },
  {
   "file": "v0.943-d1p-pit.gif",
-  "title": "DRAFT: the ember pit (before on top, new below)",
-  "version": "v0.943",
+  "title": "LIVE: the ember pit (before on top, new below)",
+  "version": "v0.945",
   "date": "2026-12-24",
-  "tag": "draft",
+  "tag": "live",
   "lane": "animation",
-  "note": "One deep pit; the cracks between the coals breathe slowly. True light, 3x."
+  "note": "One deep pit; the cracks between the coals breathe slowly. True light, 3x.",
+  "passed": true
  },
  {
   "file": "v0.943-d1p-altar.gif",
-  "title": "DRAFT: Brother Iris's altar (before on top, new below)",
-  "version": "v0.943",
+  "title": "LIVE: Brother Iris's altar (before on top, new below)",
+  "version": "v0.945",
   "date": "2026-12-24",
-  "tag": "draft",
+  "tag": "live",
   "lane": "animation",
-  "note": "The cult's cloth over the monks' altar, wax running off the lip, brass candlesticks, their red carpet laid over the monks' blue one. True light, 4x."
+  "note": "The cult's cloth over the monks' altar, wax running off the lip, brass candlesticks, their red carpet laid over the monks' blue one. True light, 4x.",
+  "passed": true
  },
  {
   "file": "v0.943-d1p-chests.gif",
-  "title": "DRAFT: the new chest, A on top, B below (shut, then open)",
-  "version": "v0.943",
+  "title": "LIVE: the new chest, A on top, B below (shut, then open)",
+  "version": "v0.945",
   "date": "2026-12-24",
-  "tag": "draft",
+  "tag": "live",
   "lane": "animation",
   "note": "A: oak with iron straps. B: a brass strongbox from the monastery. True light, 6x.",
   "ask": [
    "Which chest for the whole game, A (oak, on top) or B (brass, below)? My pick: A."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "file": "v0.943-light-prior.gif",
-  "title": "DRAFT: light in the Prior's room (before on top, new below)",
-  "version": "v0.943",
+  "title": "LIVE: light in the Prior's room (before on top, new below)",
+  "version": "v0.945",
   "date": "2026-12-24",
-  "tag": "draft",
+  "tag": "live",
   "lane": "animation",
   "note": "Two real sunbeams from cracks in the roof, both at the same slant, landing on the fallen stones. True light, 3x.",
   "ask": [
    "Put the new daylight in the rat tunnel, the crypt and Dungeon 1 (this clip and the next)? My pick: yes."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "file": "v0.943-light-crypt.gif",
-  "title": "DRAFT: light at the crypt's way in (before on top, new below)",
-  "version": "v0.943",
+  "title": "LIVE: light at the crypt's way in (before on top, new below)",
+  "version": "v0.945",
   "date": "2026-12-24",
-  "tag": "draft",
+  "tag": "live",
   "lane": "animation",
-  "note": "Daylight comes in from the stairs, not out of thin air. True light, 3x."
+  "note": "Daylight comes in from the stairs, not out of thin air. True light, 3x.",
+  "passed": true
  },
  {
   "file": "v0.943-tunnel-a.gif",
-  "title": "DRAFT: rat tunnel floor A, quieter (before on top, new below)",
-  "version": "v0.943",
+  "title": "NOT PICKED: rat tunnel floor A, quieter (before on top, new below)",
+  "version": "v0.945",
   "date": "2026-12-24",
-  "tag": "draft",
+  "tag": "live",
   "lane": "animation",
   "note": "Trodden earth, stones along the walls, a few roots and a puddle, with the new daylight down the hole. True light, 3x.",
   "ask": [
    "Rat tunnel floor: A (this one, quieter) or B (next clip, richer)? My pick: B."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "file": "v0.943-tunnel-b.gif",
-  "title": "DRAFT: rat tunnel floor B, richer (before on top, new below)",
-  "version": "v0.943",
+  "title": "LIVE: rat tunnel floor B, richer (before on top, new below)",
+  "version": "v0.945",
   "date": "2026-12-24",
-  "tag": "draft",
+  "tag": "live",
   "lane": "animation",
-  "note": "More roots from the crossroads above, moss where the daylight lands, more puddles and claw marks. True light, 3x."
+  "note": "More roots from the crossroads above, moss where the daylight lands, more puddles and claw marks. True light, 3x.",
+  "passed": true
  },
  {
   "file": "v0.943-tunnel-den.gif",
-  "title": "DRAFT: Gnawbone's den on floor B",
-  "version": "v0.943",
+  "title": "LIVE: Gnawbone's den on floor B",
+  "version": "v0.945",
   "date": "2026-12-24",
-  "tag": "draft",
+  "tag": "live",
   "lane": "animation",
-  "note": "A little daylight from the way in, claw marks, the glow caps light the ground teal. True light, 3x."
+  "note": "A little daylight from the way in, claw marks, the glow caps light the ground teal. True light, 3x.",
+  "passed": true
  },
  {
   "file": "v0.939-d1-stream-slow.gif",
@@ -28647,7 +28662,9 @@
   "note": "Same path as before: draw the new path on the pixel notes page. True light, 4x.",
   "ask": [
    "Is this speed right for the stream? My pick: yes."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "file": "v0.940-d1-hall-pillars.gif",
@@ -28656,7 +28673,8 @@
   "date": "2026-12-23",
   "tag": "live",
   "lane": "animation",
-  "note": "All four moved a tile out of the corners. The cage and one table moved to make room. True light, 3x."
+  "note": "All four moved a tile out of the corners. The cage and one table moved to make room. True light, 3x.",
+  "passed": true
  },
  {
   "file": "v0.934-d1-stream.gif",
@@ -28713,7 +28731,8 @@
   "date": "2026-12-23",
   "tag": "live",
   "lane": "animation",
-  "note": "A slow loop of about 5 seconds. Ripples open and close instead of sliding. True light, 5x."
+  "note": "A slow loop of about 5 seconds. Ripples open and close instead of sliding. True light, 5x.",
+  "passed": true
  },
  {
   "file": "v0.929-d1-room.gif",

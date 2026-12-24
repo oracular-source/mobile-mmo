@@ -1,4 +1,4 @@
-"""Dungeon 1's bell foundry props as pixel pictures (Art 1 DRAFT, D1PASS, Dec 23): the iron gate, the bell mould, the fallen bell, firewood,
+"""Dungeon 1's bell foundry props as pixel pictures (Art 1, D1PASS, live Dec 24): the iron gate, the bell mould, the fallen bell, firewood,
 the slag shovel. Run from the repo root: python3 tools/d1props/foundry.py [sheet.png] -> js/data/d1p_foundry.js
 (ox, oy) = a picture's top-left from the object's tile corner. Edges are each material's own darkest shade; light from the top left.
 RECIPE.
@@ -230,7 +230,7 @@ def embers(m):
 def main():
     P={'fd_mould':mould(),'fd_bell':bell(),'fd_wood':firewood(),'fd_shovel':shovel()};P['fd_mould']['ember']=embers(P['fd_mould']);G=gate();J=lambda o:json.dumps(o,separators=(',',':'))
     with open(os.path.join(ROOT,'js/data/d1p_foundry.js'),'w') as f:
-        f.write("// D1PASS props (Art 1 DRAFT, Dec 23): the foundry: iron gate, bell mould, fallen bell, firewood, shovel, as pixel pictures (numbers only; written by tools/d1props/foundry.py).\n"
+        f.write("// D1PASS props (Art 1, live Dec 24): the foundry: iron gate, bell mould, fallen bell, firewood, shovel, as pixel pictures (numbers only; written by tools/d1props/foundry.py).\n"
           "// D1SET[name] = {pal, rows, ox, oy, sh:[[x,y,w,h]...] soft shadows}; D1USE[kind or 'kind:opt'] = the names it picks from; D1ALL = kinds that change in every area.\n"
           "// hit = the exact solid shape when it isn't the picture itself; ember = 4 pictures of the pit's coals [x,y,colour], drawn live (d1Embers).\n")
         for k,v in P.items(): f.write("D1SET.%s=%s;\n"%(k,J(v)))

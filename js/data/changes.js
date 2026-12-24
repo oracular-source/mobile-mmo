@@ -15,6 +15,13 @@ const CHANGES=[
     'Deer and rabbits run round trees instead of through them, and a few more live in Wolfwood and at the crossroads.',
     'The Curled Tusk and the Wallowed Boots have their own pictures in your bags.',
   ]},
+  {date:'Dec 24',items:[
+    'Dungeon 1: everything in it is redrawn: tables that tell a story, the caged monk, books burning, tombs, a new altar for Brother Iris, the bell foundry, the ember pit, and the cult\'s banners and carpet.',
+    'New treasure chests everywhere: oak with iron straps, and gold inside when you open one.',
+    'Caves and crypts: daylight now comes in from the way in or through cracks in the roof.',
+    'Rat tunnel: a new dug-earth floor with roots, puddles, stones and claw marks.',
+    'The crypt: the King\'s two feast tables are redrawn. The chapel: a new fire of burning books.',
+  ]},
   {date:'Dec 23',items:[
     'The Skeleton King is redrawn from crown to cape: a bigger battered sword he swings with both hands, a bone throw where he tears out his own rib, crypt bats, and a new death. He turns to face you from every side.',
     'Dungeon 1: the hall\'s four pillars stand clear of the walls, and the cage moved up along the east wall.',

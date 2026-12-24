@@ -1,4 +1,4 @@
-"""D1PASS props (Art 1 DRAFT, Dec 23): what's built into Dungeon 1: the catacomb's grave slabs, the ember pit, the sanctum's candlesticks,
+"""D1PASS props (Art 1, live Dec 24): what's built into Dungeon 1: the catacomb's grave slabs, the ember pit, the sanctum's candlesticks,
 the corner webs. Pixel pictures at true size, in the game only with ?d1props=1.
   python3 tools/d1props/walls.py [sheet.png]   -> js/data/d1p_walls.js (and an enlarged sheet to look at)
 
@@ -223,7 +223,7 @@ PROPS={'grave_a':slab('a'),'grave_b':slab('b'),'grave_c':slab('c'),'grave_d':sla
 USE={'bone_niche':['grave_a','grave_b','grave_c','grave_d'],'candlestand':['cstick_a','cstick_b'],'cobweb':['web_l'],'cobweb:r':['web_r']}
 if __name__=='__main__':
     with open(os.path.join(ROOT,'js/data/d1p_walls.js'),'w') as f:
-        f.write("// D1PASS props (Art 1 DRAFT, Dec 23): Dungeon 1's grave slabs, ember pit, candlesticks and corner webs (written by tools/d1props/walls.py).\n"
+        f.write("// D1PASS props (Art 1, live Dec 24): Dungeon 1's grave slabs, ember pit, candlesticks and corner webs (written by tools/d1props/walls.py).\n"
           "// Shelves as in the other d1p_ files; emberpit.fire = 6 pictures, each the cracks that differ from the still one: [x, y, step on ramp].\n'use strict';\n")
         for n,p in PROPS.items():
             used={c for r in p['rows'] for c in r}-{'.'}; bad=used-set(PAL); assert not bad,(n,bad)

@@ -1,4 +1,4 @@
-"""D1PASS props (Art 1 DRAFT, Dec 23): the sanctum's altar and carpet, the cult's wall banners, the monks' thrown-down banner.
+"""D1PASS props (Art 1, live Dec 24): the sanctum's altar and carpet, the cult's wall banners, the monks' thrown-down banner.
 Pixel pictures at true size. In the game only with ?d1props=1 (js/area.js d1Prop).
   python3 tools/d1props/sanctum.py [sheet.png]   -> js/data/d1p_sanctum.js (and an enlarged sheet to look at)
 (No stained glass: no map in Dungeon 1 has a `window`.)
@@ -259,7 +259,7 @@ PROPS={'altar_a':altar(),'d1carpet_a':carpet(),'cultban_a':banner(0),'cultban_b'
 USE={'altar':['altar_a'],'carpet':['d1carpet_a'],'banner':['cultban_a','cultban_b'],'torn_banner':['monkban_a']}
 if __name__=='__main__':
     with open(os.path.join(ROOT,'js/data/d1p_sanctum.js'),'w') as f:
-        f.write("// D1PASS props (Art 1 DRAFT, Dec 23): the sanctum's altar and carpet, the cult's banners, the monks' thrown banner (written by tools/d1props/sanctum.py).\n"
+        f.write("// D1PASS props (Art 1, live Dec 24): the sanctum's altar and carpet, the cult's banners, the monks' thrown banner (written by tools/d1props/sanctum.py).\n"
           "// D1SET[name] = {pal, rows, ox, oy, sh:[[x,y,w,h]...] soft shadows}; D1USE[kind or 'kind:opt'] = the names it picks from; D1ALL = kinds that change in every area.\n'use strict';\n")
         for n,p in PROPS.items():
             used={c for r in p['rows'] for c in r}-{'.'}; bad=used-set(PAL); assert not bad,(n,bad)

@@ -1343,7 +1343,7 @@ function ringLight(ox,oy,DW,DH){
   rdg.globalCompositeOperation='destination-out';
   for(const m of FLM)if(m.ring&&m.hit)rdg.drawImage(m.mk[0],0,0,m.x1-m.x0,m.y1-m.y0,m.x0-ox,m.y0-oy,m.x1-m.x0,m.y1-m.y0);
   rdg.globalCompositeOperation='source-over';dg.globalAlpha=0.5;dg.drawImage(ringDots,0,0);dg.globalAlpha=1}
-// D1PASS (Art 1 DRAFT, Dec 23): with ?d1props=1 chests are pixel pictures (js/data/d1p_chest.js); ?chest=B is the brass strongbox, else the oak one.
+// D1PASS (Art 1, live Dec 24): chests are pixel pictures (js/data/d1p_chest.js); ?chest=B is the brass strongbox, else the oak one.
 // Each picture is drawn once onto its own canvas. The gold shows for a moment after the lid opens (you just took it), then one coin is left.
 const CHEST_TAKE=typeof location!=='undefined'&&/[?&]chest=B/i.test(location.search)?'B':'A',CHEST_PICS={},CHEST_GOLD=1.2;
 function chestPic(ch){const n=ch.small?(ch.open?'lockbox_open':'lockbox_shut'):'chest_'+CHEST_TAKE+(ch.open?(time-ch.at<CHEST_GOLD?'_full':'_open'):(ch.tx+ch.ty)%2?'_shut':'_shut2');

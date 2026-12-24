@@ -1,4 +1,4 @@
-"""D1PASS props (Art 1 DRAFT, Dec 23): the treasure chest (two takes), the half-buried lockbox and the monk's cage, at true size.
+"""D1PASS props (Art 1, live Dec 24): the treasure chest (two takes), the half-buried lockbox and the monk's cage, at true size.
   python3 tools/d1props/chest.py [sheet.png]   -> js/data/d1p_chest.js (and a 6x sheet on the floor colour, beside a player-sized box)
 
 RECIPE. Light from the top left; each edge a dark shade of its own material, never black.
@@ -225,7 +225,7 @@ PICS={'chest_A_shut':chest_a(),'chest_A_shut2':chest_a(True),'chest_A_full':ches
  'chest_B_shut':chest_b(),'chest_B_shut2':chest_b(True),'chest_B_full':chest_b_open(True),'chest_B_open':chest_b_open(False),
  'lockbox_shut':small(False),'lockbox_open':small(True),'cage':cage()}
 def main():
-    L=['// D1PASS props (Art 1 DRAFT, Dec 23): chests and the cage, as pixel pictures (numbers only; written by tools/d1props/chest.py).',
+    L=['// D1PASS props (Art 1, live Dec 24): chests and the cage, as pixel pictures (numbers only; written by tools/d1props/chest.py).',
        '// D1SET[name] = {pal, rows, ox, oy, sh:[[x,y,w,h]...] soft shadows}; the chests are drawn live by drawChest (js/render.js), their ox,oy count from the chest\'s own spot.']
     for k,p in PICS.items():
         used=set(''.join(p['rows']))-{'.'}

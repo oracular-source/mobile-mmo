@@ -48,6 +48,7 @@ Every asset in the game is listed here with its source and license.
 | Boulders, bushes, little stones and hand carts (`js/data/oldprops.js`, drawn by `tools/oldprops/draw.py`) and clips `docs/media/clips/v0.901-old1-*.gif` (OLD1 draft, Dec 20) | Made for this game (Claude, Art 1 chat, Dec 20) | Original |
 
 - Dungeon 1 gate picture (`tools/d1gates/draw.py` -> `js/data/d1gates.js`): original, drawn for the game (Dec 23).
+- Dungeon 1 props (`tools/d1props/*.py` -> `js/data/d1p_*.js`): chests, cage, tables, bedrolls, urns, book pyre, bones, altar, carpet, banners, foundry, grave slabs, ember pit, candlesticks: original, drawn for the game (Dec 24).
 
 | NIGHT1 drafts (Dec 24) | Source | License |
 | --- | --- | --- |

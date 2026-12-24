@@ -19,11 +19,11 @@ const AREA_TINT={moonlit:{amb:0.44,col:'3,12,14',text:'#9fd8c0'},crypt:{amb:0.22
   // The boar cave (BOAR1, owner Dec 20: "dark ... light seeps in from the entrance only, so the back is darker"): the rat
   // tunnel's earth darkness much deeper; its only light is the daylight object at the way in (cave_daylight).
   burrow:{amb:0.13,col:'6,8,8',text:'#c8b89a',spill:0.35,reach:2.6}};
-// LIGHT2 (owner: "lights coming down from areas should make sense ... light coming from direction of entrance"), a draft behind
-// ?light2=1: daylight indoors comes in by the way in and runs out along the floor, instead of beams from mid-air. One line a
+// LIGHT2 (owner: "lights coming down from areas should make sense ... light coming from direction of entrance"), live
+// (his "fantastic", Dec 24; ?light2=0 = old): daylight indoors comes in by the way in and runs out along the floor, instead of beams from mid-air. One line a
 // spill: x,y = the middle of the opening (tiles), to = the way it runs, hw = half the opening (px), sp = how fast it widens,
 // len = how far it reaches (px), k = how strong, c = how much cold daylight colour, soft = how blurred its sides are (px).
-const LIGHT2=typeof location!=='undefined'&&/[?&]light2=1\b/.test(location.search);
+const LIGHT2=!(typeof location!=='undefined'&&/[?&]light2=0\b/.test(location.search));
 const LIGHT2_SPILLS={
   rat_tunnel:[{x:8,y:3,to:[0.12,1],hw:15,sp:0.32,len:150,k:1,c:62,soft:5,dust:12},   // down the sinkhole
     {x:7.5,y:13,to:[0.1,1],hw:20,sp:0.2,len:150,k:0.3,c:14,soft:14,back:40},          // what's left of it down the burrow
@@ -637,7 +637,7 @@ function* paintGroundGen(A,g,groundOf){ // pauses after each row of tiles (see B
   d1Px(A,types,at,d32,W,H); // D1PASS: Dungeon 1's stone and water
   if(tun2On(A))tun2Px(A,types,at,d32,W,H); // TUN1 draft, ?tun2=1 only: the rat tunnel's packed earth
   chap3Px(A,types,at,d32,W,H); // CHAP3 draft, ?chap3=1 only (js/chap3.js)
-  yield* tun1PxGen(A,types,at,d32,W,H); // TUN1 draft, ?tun1=A|B only
+  yield* tun1PxGen(A,types,at,d32,W,H); // TUN1
   gyMood(A,d32,W,H); // GRD3 (live): the graveyard's darker ground with a lead-in from the crossroads
   putPx(g,img);
   if(!readsPixels())A.groundPx=img.data; // the minimap's colours when this browser can't read the canvas back (Firefox privacy)
@@ -963,8 +963,8 @@ function cpPic(R,X,Y,k){const P=CRYPTPROPS.pal,t=CRYPTPROPS.props[k],put=t=>t.ro
 const RUG2_TAKE=typeof location!=='undefined'&&(location.search.match(/[?&]rug2=([abc])/)||[])[1]||'c'; // live: take c (owner, Dec 23 21:09: "C"); ?rug2=a|b to compare
 const THRONESET=typeof CRYPTTHRONE!=='undefined',throneOn=A=>THRONESET&&!!A&&A.id==='crypt';
 function ctPic(R,X,Y,k){const P=CRYPTTHRONE.pal,t=CRYPTTHRONE.props[k];t.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+t.ox+x,Y+t.oy+y,1,1,P[r[x]])})}
-// D1PASS props (Art 1 DRAFT, Dec 23): Dungeon 1's old props as pictures (js/data/d1p_*.js, tools/d1props/), only with ?d1props=1 until the owner's OK.
-const D1PROPS_ON=typeof location!=='undefined'&&/[?&]d1props=1/.test(location.search);
+// D1PASS props (Art 1 DRAFT, Dec 23): Dungeon 1's old props as pictures (js/data/d1p_*.js, tools/d1props/), live (owner, Dec 24 01:16: "yes to everything ... I love the new altar"); ?d1props=0 = the old ones.
+const D1PROPS_ON=!(typeof location!=='undefined'&&/[?&]d1props=0/.test(location.search));
 function d1Prop(A,o){if(!D1PROPS_ON||!(IN_D1(A)||D1ALL.has(o.kind)))return null;const L=D1USE[o.kind+':'+(o.opt||(o.cornerR?'r':''))]||D1USE[o.kind];return L?D1SET[L[(o.x*7+o.y*3)%L.length]]||null:null}
 // Has the finale's flood reached this carpet? Then it isn't drawn at all (owner, Dec 6; same tiles as the old carpet's check in drawCryptProp).
 function carpetSunk(A,o){if(A)for(let y=o.y;y<o.y+o.h;y++)for(let x=o.x;x<o.x+o.w;x++){const c=A.rows[y]&&A.rows[y][x];if(c&&AREA_TILES[c].tags.indexOf('flood')>=0)return true}return false}
@@ -3505,7 +3505,7 @@ function crypt3Wall(R,bx,by){
    four flat tones with the drowned slabs showing through near the edge. When the whole room floods, the risen water is shallow
    (slabs show everywhere) and the pool still reads as the deep part. Drained: a damp sunken basin, a silt line round it, a
    few puddles (PRIOR4: a little grimy, never mossy). The painter's own hash only (no rng). */
-/* ---------- TUN1 the rat tunnel's floor (Art 2 DRAFT, Dec 23; only with ?tun1=A or ?tun1=B) ----------
+/* ---------- TUN1 the rat tunnel's floor (Art 1, live Dec 24) ----------
    Owner: "the lit floor is plain sand: dirt, roots, puddles, rough rock edges". A dug burrow: earth trodden smooth and paler
    along the ways feet and rats really take (TUN1_WALK, door to door, plus a thin run to every rat hole), crumbly clods and
    pebbles toward the walls, the walls' foot broken by slumped earth and stones, roots in from the walls (thick under the
@@ -3513,8 +3513,8 @@ function crypt3Wall(R,bx,by){
    Two halves: tun1PxGen paints every floor pixel (in paintGroundGen), tun1Foot lays what leans on the walls (in
    paintEarthWallsGen, under the holes and mushrooms). Only looks: walking, wading and hitboxes read the tiles as before.
    Stable: the painter's own hash and noise only (ah/noiseGrid), never rng() or rnd(). */
-const TUN1=typeof location!=='undefined'&&(/[?&]tun1=([AB])\b/.exec(location.search)||[])[1]||'';
-const tun1On=A=>!!TUN1&&A.id==='rat_tunnel';
+const TUN1=(m=>m?(m[1]==='0'?'':m[1]):'B')(typeof location!=='undefined'&&/[?&]tun1=([AB0])\b/.exec(location.search)); // live B (owner, Dec 24 01:16); ?tun1=0 = the old floor, A = the quieter one
+const tun1On=A=>!!TUN1&&A.id==='rat_tunnel'&&!tun2On(A); // Art 2's take C draws its own
 // where people and rats walk, in tiles (middle of a tile = .5): sinkhole, the west crawl, the warren, side burrow, round the pool, the squeeze, the den
 const TUN1_WALK=[[[8,2],[8.2,5],[9,7.5],[13,8.2],[17,9.6],[21,9.4],[24.5,7.8],[29,6.4],[32,4.6]],[[8.6,7],[7.6,9.5],[7,12],[7,15],[8.2,17.6],[9.6,19.6],[12.5,20.4],[17,20.2],[19.6,18]],
   [[21,9.4],[21.4,12],[20,14.5],[19.8,18],[18.6,20.6],[20.4,24],[21.6,26.8],[25,28.4],[29,29.8],[33,30.6]],[[24,9.6],[26.6,11.6],[28.4,13.6],[28.5,17],[29.4,20],[30.2,22.5],[31.6,25.4],[32,28],[33.4,29]],[[9.4,20],[9.2,22.5],[10,25.4],[13,26.6],[18,26.4],[21.4,26.6]]];

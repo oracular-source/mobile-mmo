@@ -1,4 +1,4 @@
-"""D1PASS props (Art 1 DRAFT, Dec 23): Dungeon 1's refectory tables, the cultists' bedrolls and the burial urns, plus the crypt's two
+"""D1PASS props (Art 1, live Dec 24): Dungeon 1's refectory tables, the cultists' bedrolls and the burial urns, plus the crypt's two
 feast tables, as pixel pictures at true size. Run from the repo root: python3 tools/d1props/tables.py [sheet.png]
 -> writes js/data/d1p_tables.js (and, with a path, a sheet at 5x and 1x on a dark floor next to a player-sized box).
 Coordinates are pixels from the object's tile corner. Light from the top left; every edge is a dark shade of its own material.
