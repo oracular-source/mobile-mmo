@@ -995,7 +995,7 @@ function treeImg(kind,sp,size,shade,v){
 // stand north of the front wall and you're behind the building, and it fades so you can still see yourself.
 // Floor things (carpets, the ash circle) stay painted into the ground.
 const SORTED_OBJS=new Set(['bank','townhouse','forge','wizard_tower','stable','well','bell_tower','mausoleum','crypt_mouth','shack',
-  'boar_cave_mouth','hill_face','shrine','statue','drying_rack','game_rack','throne','altar','candlestand']);
+  'boar_cave_mouth','hill_face','shrine','statue','throne','altar','candlestand']);
 // Draw one object on its own picture (same drawObj as the ground, same seeded detail), cropped to what it draws.
 function objImg(A,o){const X=o.x*T+(o.ox||0),Y=o.y*T,P=96,W=o.w*T+P*2,H=o.h*T+P*2,c=document.createElement('canvas');c.width=W;c.height=H;
   const g=c.getContext('2d');g.translate(P-X,P-Y);const R=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
@@ -2985,15 +2985,16 @@ const HB_KEEP=new Set(['bank','townhouse','forge','wizard_tower','stable','bell_
 // could walk through the line (the reach check found it at the graveyard fence, the chapel wall and Town 1's ring).
 const HB_WALLS=new Set(['stone_wall','iron_fence','fence','fence_grate','broken_fence','palisade','rail_fence','rail_gate','gate','rock','bone_niche','earth_wall','rat_hole']);
 // Low piles that are still worth walking behind block their lower half, like a bush (owner, HB2b: the smith's barrels).
-const HB_HALF=new Set(['barrels','frog_rock']);
+// HB4 (owner, Dec 20): fallen logs too; the hide-tanning rack also blocks its lower half (and HB_TABLE fills its frame), so you can't step inside it.
+const HB_HALF=new Set(['barrels','frog_rock','fallen_log','drying_rack']);
 const hbBand=(h,half)=>half?Math.ceil(h/2):h<=16?h:Math.min(34,Math.max(8,Math.round(h*0.22)));
 // The first row that blocks, for a thing drawn from row y0 to row y1 (the hitbox and the draw order both use this).
 const hbTop=(y0,y1,flat,half)=>flat?y0:y1-hbBand(y1-y0+1,half)+1;
 // Things that lie flat on the ground are drawn taller than 16 px in this view but have no "up" to walk behind: they block
 // their whole shape (helpers' review: coffins, open graves, fallen bells). Tables, benches and counters block their whole
 // footprint, legs and the space between them, so you can't stand under one.
-const HB_FLAT=new Set(['coffin','open_coffin','smashed_coffin','sarcophagus','pine_box','dug_grave','fresh_dig','barrow','fallen_bell','bell_mold','slab','bedroll','cot','carpet','throne','fallen_log','herb_garden','saw_log','log_stack','firewood','robber_remains','hunter_remains','deer_bones','skull_pile','gnaw_pile']),
-  HB_TABLE=new Set(['table','feast_table','gem_table','bench','pew','chop_block','orb_stand','altar','stall','market_stall']);
+const HB_FLAT=new Set(['coffin','open_coffin','smashed_coffin','sarcophagus','pine_box','dug_grave','fresh_dig','barrow','fallen_bell','bell_mold','slab','bedroll','cot','carpet','throne','herb_garden','saw_log','log_stack','firewood','robber_remains','hunter_remains','deer_bones','skull_pile','gnaw_pile']),
+  HB_TABLE=new Set(['table','feast_table','gem_table','bench','pew','chop_block','orb_stand','altar','stall','market_stall','drying_rack']);
 // HB3 (owner, Dec 14): "anywhere you can walk behind something, it draws in front of you, and you never look like you're
 // standing on top of something". Anything whose picture rises above the ground it blocks (hbTop, the same line the hitbox
 // uses) gets its own picture, sorted with characters like a tree: stand north of its foot and it covers you. The rest stays
@@ -3075,7 +3076,7 @@ function* hb2RefineGen(A){
     const top=hbTop(y0,y1,p.flat,p.half);
     if(p.table){const lo={},hi={};for(let i=0;i<p.length;i+=2){const x=p[i],y=p[i+1];if(lo[y]===undefined||x<lo[y])lo[y]=x;if(hi[y]===undefined||x>hi[y])hi[y]=x}
       // a table's footprint: from its top edge down to its feet, as wide as the top at each row (fills between the legs)
-      let L=1e9,R=-1;for(const y in lo){if(lo[y]<L)L=lo[y];if(hi[y]>R)R=hi[y]}const tb=Math.max(y0,y1-hbBand(y1-y0+1)+1);
+      let L=1e9,R=-1;for(const y in lo){if(lo[y]<L)L=lo[y];if(hi[y]>R)R=hi[y]}const tb=Math.max(y0,y1-hbBand(y1-y0+1,p.half)+1);
       for(let y=tb;y<=y1;y++){const a=lo[y]!==undefined?lo[y]:L,b=hi[y]!==undefined?hi[y]:R;for(let x=a;x<=b;x++)if(x>=0&&y>=0&&x<W&&y<H)hit[y*W+x]=1}continue}
     for(let i=0;i<p.length;i+=2){const x=p[i],y=p[i+1];if(y>=top&&x>=0&&y>=0&&x<W&&y<H)hit[y*W+x]=1}}
   yield;

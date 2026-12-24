@@ -3,6 +3,24 @@
  "title": "Art lane",
  "clips": [
   {
+   "file": "v0.922-hb4-logs.gif",
+   "title": "IN GAME: walk behind the fallen logs (before left, now right)",
+   "version": "v0.922",
+   "date": "2026-12-23",
+   "tag": "live",
+   "lane": "animation",
+   "note": "The log blocks only its lower half now, so you can stand behind it with your legs hidden. Same for every fallen log. True light, 5x."
+  },
+  {
+   "file": "v0.922-hb4-rack.gif",
+   "title": "IN GAME: the hide-tanning rack is solid (before left, now right)",
+   "version": "v0.922",
+   "date": "2026-12-23",
+   "tag": "live",
+   "lane": "animation",
+   "note": "Before, it faded and drew over you when you stood in front, and you could walk inside the frame. Now you go round it. True light, 5x."
+  },
+  {
    "version": "v0.917",
    "date": "2026-12-23",
    "lane": "animation",

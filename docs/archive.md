@@ -2253,3 +2253,4 @@ ORB1. ✅ **The Seeing Stone with the eye, live v0.620** (owner's pick B): the q
 - Godot Dec 20: first slice step 1: the crossroads in Godot, portrait, the Warrior fighting the real rats and beetles on the new rules engine (godot-web link) (GODOT2)
 - Art 2 Dec 20: crossroads trees thinned and spread out so each one stands on its own; rats roam the woods off the roads (THIN1)
 - Godot Dec 20: his character no longer wiggles while walking, diagonals included (GODOT2)
+- Art 1 Dec 20: the stable got a love pass: wood shingles over a stone ground floor, a hay loft; the horses face you with their heads out over their doors (BLD1)

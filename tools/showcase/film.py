@@ -532,6 +532,18 @@ SETUP['boarfight2']=("G.mobs.forEach(o=>o.dead=true);P.lvl=13;P.x=9.5*16;P.y=10*
   "W.acts=[];for(let f=0;f<640;f++)W.acts.push([f,()=>{if(!bcDodge()&&!(m.bc&&m.bc.ph))P.tx=W.go?W.go.x:null,P.ty=W.go?W.go.y:null}]);"
   "W.acts.push([215,()=>{W.go={x:9.5*16,y:8.2*16}}]);W.n=640;")
 AREA['boarfight2']='boar_cave';VIEW['boarfight2']=(1170,800,1)
+# HB4 (Art 1, Dec 23): push into the tanning rack and the fallen logs from each side; walk behind both.
+_push="G.mobs.forEach(o=>o.dead=true);P.x=%d;P.y=%d;P.tx=null;W.focus={x:%d,y:%d};W.crop=[%d,%d];W.n=%d;W.god=1;W.acts=[];const L=%s;for(let f=0;f<W.n;f++)W.acts.push([f,()=>{let k=L[0];L.forEach(l=>{if(f>=l[0])k=l});joy.active=!!(k[1]||k[2]);joy.dx=k[1];joy.dy=k[2]}]);"
+def _hb(k,area,x,y,fx,fy,w,h,n,legs): SETUP[k]=_push%(x,y,fx,fy,w,h,n,legs);AREA[k]=area
+_rx,_ry=57*16,28*16 # the rack
+_hb('hb4rackS','wolfwood',_rx+16,_ry+40,_rx+16,_ry+4,96,88,45,'[[0,0,-1]]')
+_hb('hb4rackN','wolfwood',_rx+16,_ry-36,_rx+16,_ry+4,96,88,45,'[[0,0,1]]')
+_hb('hb4rackW','wolfwood',_rx-20,_ry+4,_rx+16,_ry+4,96,88,45,'[[0,1,0]]')
+_hb('hb4rack','wolfwood',_rx-26,_ry+34,_rx+16,_ry+4,112,96,230,'[[0,1,-0.35],[34,0,-1],[60,1,0],[75,1,-1],[95,0,-1],[125,-1,0],[150,0,1],[185,-1,0]]')
+for _k,_a,_x,_y in (('hb4logA','crossroads',19,27),('hb4logB','wolfwood',47,26),('hb4logC','graveyard',30,27),('hb4logD','chapel',22,31)):
+  _hb(_k+'N',_a,_x*16+24,_y*16-20,_x*16+24,_y*16+2,96,72,40,'[[0,0,1]]')
+  _hb(_k+'S',_a,_x*16+24,_y*16+36,_x*16+24,_y*16+2,96,72,40,'[[0,0,-1]]')
+  _hb(_k,_a,_x*16-14,_y*16-6,_x*16+24,_y*16+2,112,80,130,'[[0,1,0.45],[70,0.3,-1],[84,-1,0.45]]')
 async def main(scene):
   os.makedirs(OUT,exist_ok=True)
   async with async_playwright() as p:
