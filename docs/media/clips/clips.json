@@ -28355,7 +28355,8 @@
   "tag": "draft",
   "file": "v0.926-king-headoff.gif",
   "title": "DRAFT: King A, Taking his head off",
-  "note": "Grips his skull, shudders with light leaking from his ribs, lifts it off with bats bursting out of his neck, holds it up."
+  "note": "Grips his skull, shudders with light leaking from his ribs, lifts it off with bats bursting out of his neck, holds it up.",
+  "passed": true
  },
  {
   "version": "v0.926",
@@ -28382,7 +28383,8 @@
   "tag": "draft",
   "file": "v0.926-king-death.gif",
   "title": "DRAFT: King A, Death",
-  "note": "Staggers, the skull slips from his hand, he collapses into bones on his cape, the crown pops off and lands on the heap."
+  "note": "Staggers, the skull slips from his hand, he collapses into bones on his cape, the crown pops off and lands on the heap.",
+  "passed": true
  },
  {
   "version": "v0.926",
@@ -28407,6 +28409,82 @@
    "v0.926-king-headless_idle.gif",
    "v0.926-king-headless_attack.gif",
    "v0.926-king-death.gif"
+  ],
+  "answered": true
+ },
+ {
+  "version": "v0.928",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.928-king-death.gif",
+  "title": "DRAFT: King A death, redone",
+  "note": "The skull slips out of his hand whole, lands beside the heap, cracks, its eyes go dark, it crumbles to dust. Only then the crown hits the floor, bounces and settles with a glint. His ribs and spine show in the pile."
+ },
+ {
+  "version": "v0.928",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.928-king-headoff.gif",
+  "title": "DRAFT: King A taking his head off, new bats",
+  "note": "Light bursts from his neck as the skull lifts; the new bats pour out and fan away."
+ },
+ {
+  "version": "v0.928",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.928-king-bats_fly.gif",
+  "title": "DRAFT: New bone bat, flying",
+  "note": "Horned fanged skull with his purple eyes, bare bone wings with torn dark skin and holes, a purple wisp under it. As wide as a player."
+ },
+ {
+  "version": "v0.928",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.928-king-bats_swoop.gif",
+  "title": "DRAFT: New bone bat, diving to bite",
+  "note": "Circles a Warrior at true size, sweeps its wings back and dives."
+ },
+ {
+  "version": "v0.928",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.928-king-bats_today.gif",
+  "title": "DRAFT: Bone bat today",
+  "note": "For comparison, same scale."
+ },
+ {
+  "version": "v0.928",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.928-king-bats_room.gif",
+  "title": "DRAFT: New bats in the throne room",
+  "note": "Real game light, not brightened."
+ },
+ {
+  "version": "v0.928",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "",
+  "title": "DRAFT: King death and bats, questions",
+  "ask": [
+   "1. Death: does the skull crumbling and then the crown hitting the floor read? My pick: yes.",
+   "2. Bats: menacing enough now, at a player's width? My pick: yes.",
+   "3. Still open from last round: keep every frame by moving the King to the Prior's newer boss setup (the old one fits 4 frames of the chop, none for Bone Throw)? My pick: yes."
+  ],
+  "for": [
+   "v0.928-king-death.gif",
+   "v0.928-king-headoff.gif",
+   "v0.928-king-bats_fly.gif",
+   "v0.928-king-bats_swoop.gif",
+   "v0.928-king-bats_today.gif",
+   "v0.928-king-bats_room.gif"
   ]
  }
 ]

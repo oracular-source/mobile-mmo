@@ -154,11 +154,17 @@ def rib_in_hand(hx, hy, up=False):
 
 
 def bats(pts):
-    """Little bats bursting out of his neck (the game flies the real ones; these are just the first wingbeat)."""
+    """The new bone bats (tools/king2/bats.py) bursting out of his neck: (x, y, frame) = where the bat's skull is."""
+    import bats as BT
     def fn(f, gl):
-        for x, y in pts:
-            f.draw({(C + x - 1, y): '#1c1418', (C + x + 1, y): '#1c1418', (C + x, y + 1): '#2a1d45', (C + x - 2, y - 1): '#1c1418', (C + x + 2, y - 1): '#1c1418'}, 'bat')
-            gl[(C + x, y)] = '#e8d8ff'
+        for p in pts:
+            x, y = p[0], p[1]; n = p[2] if len(p) > 2 else 'up'; im = BT.bat(n); px = im.load()
+            for j in range(im.height):
+                for i in range(im.width):
+                    c = px[i, j]
+                    if c[3] == 0: continue
+                    q = (C + x + i - BT.OX, y + j - BT.OY)
+                    gl[q] = '#%02x%02x%02x' % c[:3] if c[3] == 255 else ('#%02x%02x%02x' % c[:3], c[3] / 255)
     return fn
 
 
@@ -228,10 +234,10 @@ def headoff():
         dict(farm=[(8, 27), (12, 24), (7, 19)], farm_late=True, g=1),
         dict(bx=-1, farm=[(7, 27), (11, 24), (6, 19)], farm_late=True, ribglow=.35, g=2, sarm=[(-9, 27), (-12, 29), (-14, 30)]),
         dict(bx=1, farm=[(9, 27), (13, 24), (8, 19)], farm_late=True, ribglow=.55, g=1, sarm=[(-7, 27), (-12, 29), (-14, 30)]),
-        dict(head='off', skull=(-5, 11), farm=[(8, 26), (12, 22), (8, 16)], farm_late=True, neck=1., g=2, fx=(bats([(1, 18)]),)),
+        dict(head='off', skull=(-5, 11), farm=[(8, 26), (12, 22), (8, 16)], farm_late=True, neck=1., g=2, fx=(spark([(0, 20), (-1, 19), (1, 18)], '#d8c4ff'),)),
         dict(head='off', skull=(3, -4), farm=[(8, 26), (11, 18), (9, 9)], farm_late=True, neck=1., g=3, dy=-1,
-             fx=(bats([(-3, 15), (3, 12), (0, 9)]),)),
-        dict(head='off', skull=(5, 1), farm=[(9, 26), (13, 20), (11, 14)], neck=.9, g=1, fx=(held_hand((5, 1)), bats([(-6, 10), (7, -2)]))),
+             fx=(bats([(-9, 15, 'up'), (-1, 13, 'down'), (10, 17, 'flat')]),)),
+        dict(head='off', skull=(5, 1), farm=[(9, 26), (13, 20), (11, 14)], neck=.9, g=1, fx=(held_hand((5, 1)), bats([(-13, 10, 'mid'), (-3, 4, 'flat'), (20, 16, 'up')]))),
     ]
     for p in poses: out.append(king(**p))
     return out, [300, 220, 110, 110, 140, 260, 340]
@@ -247,57 +253,87 @@ def headless_idle():
 
 
 def death():
-    out = []
-    sk = (5, 1)
+    """Held skull, stagger, knees go (the skull slips, whole), collapse, the skull lands whole, cracks, crumbles to dust with
+    its light going out, and only then the crown drops, hits the floor, bounces, settles, glints (owner, Dec 23)."""
+    out = []; sk = (5, 1)
     out.append(king(head='off', skull=sk, g=1, farm=[(9, 26), (13, 20), (11, 14)], fx=(held_hand(sk),)))
-    out.append(king(head='off', skull=(6, 4), dy=-1, bx=-1, g=0, neck=.5, farm=[(8, 26), (12, 22), (11, 18)], sway=-1,
+    out.append(king(head='off', skull=(6, 4), dy=-1, bx=-1, g=1, neck=.5, farm=[(8, 26), (12, 22), (11, 18)], sway=-1,
                     sarm=[(-9, 26), (-12, 29), (-14, 30)], fx=(held_hand((6, 4)),)))
-    # knees go, the skull slips out of his hand, the sword tips over
-    out.append(king(head='off', skull=(12, 20), dy=4, bx=0, g=0, neck=.3, farm=[(8, 30), (11, 34), (10, 37)], sway=1,
+    out.append(king(head='off', skull=(12, 20), dy=4, g=1, neck=.3, farm=[(8, 30), (11, 34), (10, 37)], sway=1,
                     sarm=[(-8, 31), (-12, 32), (-14, 33)], blade=((-15, 33), 250, 15)))
-    out.append(slump(0)); out.append(slump(1)); out.append(slump(2)); out.append(slump(3))
-    return out, [300, 260, 200, 150, 160, 220, 1400]
+    SX = C + 11                                                   # where the skull comes to rest, right of the heap
+    out.append(heap(0, skull=('fall', SX - 1, 26)))
+    out.append(heap(1, skull=('whole', SX, GY - 12, 2)))
+    out.append(heap(1, skull=('crack', SX, GY - 12, 0)))
+    out.append(heap(1, skull=('crumble', SX, 1)))
+    out.append(heap(1, skull=('crumble', SX, 3)))
+    out.append(heap(1, skull=('crumble', SX, 6, -4, 'fall')))    # dust; the crown falling
+    out.append(heap(1, skull=('crumble', SX, 6, 0, 'hit')))
+    out.append(heap(1, skull=('crumble', SX, 6, -2)))            # the bounce
+    out.append(heap(1, skull=('crumble', SX, 6, 0, 'glint')))
+    return out, [300, 260, 200, 150, 260, 240, 150, 150, 100, 90, 90, 1500]
 
 
-def slump(k):
-    """The collapse: 0 falling in, 1 a heap with the crown knocked up off the skull, 2 the crown in the air, 3 crown on top."""
+def heap(k, skull=None):
+    """His heap: 0 falling in, 1 settled. Cape pooled, legs folded, the ribcage tipped over in front, a little ermine behind."""
     f = Fig(W2, H2, TOP2); gl = {}
-    # the sword: falling flat, then lying on the floor in front of the heap
     if k == 0: blade(f, (C - 14, 38), 205, 15, notch={(5, 1), (6, 1)}, guard=9, wide=3)
     else: blade(f, (C - 5, GY), 180, 16, notch={(5, 1), (6, 1)}, guard=7, wide=3)
-    # the cape pools on the floor
     top = 34 if k == 0 else 37
-    pool = hem(poly([(C - 9, top), (C + 9, top), (C + 15, 41), (C + 18, GY + 1), (C - 17, GY + 1), (C - 13, 41)]), GY, 5)
+    pool = hem(poly([(C - 9, top), (C + 9, top), (C + 14, 41), (C + 16, GY + 1), (C - 17, GY + 1), (C - 13, 41)]), GY, 5)
     f.draw(folds(pool, CRIM, 4, 1), 'pool')
     f.draw(shade(poly([(C - 5, top + 3), (C + 5, top + 3), (C + 8, GY + 1), (C - 7, GY + 1)]) & pool, LINE, mode='v'), 'lin')
-    # bones heaped on it: legs folded, pelvis, the ribcage tipped over, the ermine collar slumped on top
-    for a, b in (((-9, 43), (-3, 41)), ((-2, 44), (5, 42)), ((6, 43), (12, 44)), ((-12, 45), (-7, 44)), ((9, 41), (13, 39))):
-        bonebit(f, (C + a[0], a[1]), (C + b[0], b[1]))
-    cy = 37 if k == 0 else 39
-    cage = ell(C + 1, cy, 5.5, 3); rp = shade(cage, BONE)
-    for (x, y) in cage:
-        if (x + y) % 2 == 0 and abs(x - C - 1) < 5: rp[(x, y)] = K
-    f.draw(rp, 'ribs', edge=True)
-    col = ell(C, cy - 3, 9, 2.2) | ell(C - 7, cy - 2, 3.5, 2) | ell(C + 7, cy - 2, 3.5, 2)
+    cy = 37 if k == 0 else 40
+    col = ell(C - 2, cy - 3, 7, 1.8) | ell(C - 8, cy - 2, 3, 1.6)
     cp = shade(col, FUR)
-    for sx in (-7, -2, 4, 8):
+    for sx in (-7, -3, 1):
         q = (C + sx, cy - 3)
-        if q in col: cp[q] = K; cp[(q[0], q[1] + 1)] = '#2a2228'
+        if q in col: cp[q] = K
     f.draw(cp, 'collar', edge=True)
-    # the skull: falling, landed by the heap; the crown knocked up off it, then down on top of the heap
-    if k == 0: stamp_skull(f, C + 9, 24, None, gl, crown=True)
-    else:
-        f.stamp(SKULL, C + 6, cy - 10 + 3, HP, 'skull', edge=True)
-        ex = [(C + 6 + a, cy - 10 + 3 + b - 6) for a, b in EYES_A]
-        if k < 3: gl.update(glow_eyes(f, ex, 3 if k == 1 else 0, halo=k == 1))
-        else: gl.update({q: '#3d2a63' for q in ex})
-        cx, cyy = {1: (C + 9, cy - 17), 2: (C + 1, cy - 19), 3: (C - 7, cy - 9)}[k]
-        rows = CROWN if k != 2 else [r for r in CROWN]
-        if k == 3: rows = tilt(CROWN)
-        f.stamp(rows, cx, cyy, HP, 'crown', edge=True)
-        if k == 1: gl.update({(C + 12, cy - 14): '#f4ecff', (C + 4, cy - 12): '#e4cc74'})
+    for a, b in (((-11, 44), (-5, 42)), ((6, 44), (11, 45)), ((-14, 45), (-9, 45)), ((7, 41), (10, 39))):
+        bonebit(f, (C + a[0], a[1]), (C + b[0], b[1]))
+    cage = ell(C, cy, 6.5, 3.4); rp = shade(cage, BONE)       # the ribcage on its side: rib bars across, the spine down the middle
+    for (x, y) in cage:
+        if (y - cy) % 2 == 1: rp[(x, y)] = K if abs(x - C) > 1 else BONE[1]
+    for y in range(cy - 3, cy + 4):
+        if (C, y) in cage: rp[(C, y)] = BONE[2] if y % 2 else BONE[1]
+    f.draw(rp, 'ribs', edge=True)
+    pel = poly([(C - 4, cy + 3), (C + 4, cy + 3), (C + 3, cy + 5), (C - 3, cy + 5)]); f.draw(shade(pel, BONE), 'pelvis', edge=True)
+    if skull: _skull(f, gl, *skull)
     f.outline()
     return f.img(gl)
+
+
+def _skull(f, gl, kind, x0, a=0, b=0, extra=None):
+    """The fallen skull, always whole until it crumbles; the crown sits on it (never through it) and falls only after."""
+    if kind == 'fall': stamp_skull(f, x0, a, 1, gl); return
+    if kind in ('whole', 'crack'):
+        y0 = a; f.stamp(HEAD_A, x0, y0, HP, 'skull', edge=True)
+        ex = [(x0 + p, y0 + q) for p, q in EYES_A]
+        if kind == 'whole': gl.update(glow_eyes(f, ex, b))
+        else:
+            gl.update({e: ('#6a4aa8', .8) for e in ex})
+            f.draw({(x0 + 5, y0 + 6): K, (x0 + 6, y0 + 7): K, (x0 + 6, y0 + 8): K, (x0 + 7, y0 + 9): K, (x0 + 9, y0 + 6): K, (x0 + 9, y0 + 7): K}, 'crack')
+        return
+    lvl, cdy = a, b                                            # crumble: lvl rows of the skull gone to dust, crown cdy px off its rest
+    rows = SKULL; top = GY - len(rows) + 1                     # skull rows sit on the floor
+    for j, r in enumerate(rows):
+        if j < lvl: continue
+        for i, ch in enumerate(r):
+            if ch in '. ': continue
+            if lvl and j < lvl + 2 and (i * 3 + j) % 4 == 0: continue          # crumbling edge
+            f.draw({(x0 + i, top + j + lvl // 2): HP[ch] if ch not in 'pV' else '#2a2228'}, 'skull')
+    dust = ell(x0 + 6, GY - .5, 3 + lvl, .8 + lvl * .25)
+    f.draw({q: (BONE[1] if (q[0] + q[1]) % 3 else BONE[0]) for q in dust if q[1] <= GY}, 'dust')
+    if lvl < 3: gl.update({(x0 + p, top + q - 6 + lvl // 2): ('#6a4aa8', .5) for p, q in EYES_A})
+    surf = min([y for (x, y) in f.c if x0 + 3 <= x <= x0 + 9 and f.part.get((x, y)) in ('skull', 'dust')] or [GY])
+    crown = CROWN if extra != 'hit' else tilt(CROWN)
+    cy = surf - len(CROWN) + cdy
+    if extra in ('hit', 'glint', 'fall') or lvl >= 6: cy = GY - len(crown) + 1 + cdy       # on the floor itself once the skull is dust
+    cx = x0 if lvl < 6 else x0 - 1
+    f.stamp(crown, cx, cy, HP, 'crown', edge=True)
+    if extra == 'hit': gl.update({(cx - 1, GY): ('#8c8272', .6), (cx + 13, GY): ('#8c8272', .6), (cx + 14, GY - 1): ('#8c8272', .4)})
+    if extra == 'glint': gl.update({(cx + 3, cy + 1): '#f4ecff', (cx + 3, cy): ('#f4ecff', .6), (cx + 2, cy + 1): ('#f4ecff', .5), (cx + 4, cy + 1): ('#f4ecff', .5), (cx + 3, cy + 2): ('#f4ecff', .5)})
 
 
 def tilt(rows):
