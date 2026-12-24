@@ -3,13 +3,55 @@
  "title": "Art lane",
  "clips": [
   {
-   "file": "v0.926-prior4-floor.gif",
-   "title": "IN GAME: the Drowned Prior's floor after the water drains (before on top, now below)",
-   "version": "v0.926",
+   "file": "v0.929-d1-room.gif",
+   "title": "DRAFT: the Drowned Prior's room, new stone and water (today on top, new below)",
+   "version": "v0.929",
+   "date": "2026-12-23",
+   "tag": "draft",
+   "lane": "animation",
+   "note": "Squared, wet monk-cut slabs, deep and shallow water, fallen stones where the daylight lands. True light, 3x.",
+   "ask": [
+    "Does the new room look right, so it goes live and helpers do the rest of Dungeon 1 the same way? My pick: yes."
+   ]
+  },
+  {
+   "file": "v0.929-d1-stairs.gif",
+   "title": "DRAFT: the stairs down, A, B, C (top to bottom)",
+   "version": "v0.929",
+   "date": "2026-12-23",
+   "tag": "draft",
+   "lane": "animation",
+   "note": "A: plain worn steps. B: the last of the flood still runs down them, to the cistern on floor 2. C: B plus two stone monks, the cult's red eye painted in their hoods. True light, 5x.",
+   "ask": [
+    "Which stairs: A plain, B with the water, or C with the water and the two monks? My pick: C."
+   ]
+  },
+  {
+   "file": "v0.929-d1-lights.gif",
+   "title": "IN GAME: the Prior's fires go out as the water rises, and catch again after",
+   "version": "v0.929",
    "date": "2026-12-23",
    "tag": "live",
    "lane": "animation",
-   "note": "Before, the whole room was left covered in silt and weed. Now the stone comes back and only the old pool stays damp. True light, 3x."
+   "note": "Your idea. The door's fires go first, the ones by the stairs last. The daylight stays so you can see the fight. The fires are live; the floor, water and gate round them are still the draft. True light, 3x."
+  },
+  {
+   "file": "v0.929-d1-gate.gif",
+   "title": "DRAFT: the gate that slams behind you (today left, new right)",
+   "version": "v0.929",
+   "date": "2026-12-23",
+   "tag": "draft",
+   "lane": "animation",
+   "note": "Rusty iron with weed over the lower bar. Part of question 1. True light, 5x."
+  },
+  {
+   "file": "v0.929-d1-pillars.gif",
+   "title": "IN GAME: the crypt's pillars and lights in Dungeon 1 (before on top, now below)",
+   "version": "v0.929",
+   "date": "2026-12-23",
+   "tag": "live",
+   "lane": "animation",
+   "note": "The ember pit room on floor 2. Every pillar, fire bowl and wall torch on both floors is the crypt's now. True light, 3x."
   },
   {
    "file": "v0.922-hb4-logs.gif",

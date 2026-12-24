@@ -4,6 +4,8 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 23',items:[
+    'The Drowned Prior: when the gate slams and the water rises, the fires in his room gutter out one by one. They catch again when the fight is over.',
+    'Dungeon 1: new fluted stone pillars, fire bowls and wall torches on both floors.',
     'Dungeon 1: when the Drowned Prior\'s water drains, the stone floor comes back clean. Only the old pool in the middle stays damp.',
     'Fallen logs: you can now walk behind them. The hunter\'s hide-tanning rack in Wolfwood is solid, and no longer fades or draws over you when you stand in front of it.',
     'Town 1: the smith, the bank, the wizard\'s tower, the well, the wagon, barrels, benches, lanterns and the stable redrawn without black outlines; the smith has a new slate roof and the bank\'s windows sit even.',

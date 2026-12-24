@@ -1518,8 +1518,10 @@ function renderFrame(){
       const H=22,top=sl.y1*T-6,h=Math.round(H*p);f(x-1,top-2,w+2,3,'#0b0a0f');f(x,top-1,w,1,'#4a4652');
       for(let bx=x+1;bx<x+w-1;bx+=4){f(bx,top,3,h,'#0b0a0f');f(bx+1,top,1,h,'#6a5a4e');if(h>=H-1)f(bx+1,top+h,1,2,'#0b0a0f')}
       [5,14].forEach(cy=>{if(cy<h){f(x,top+cy,w,3,'#0b0a0f');f(x,top+cy+1,w,1,'#7a6458');for(let bx=x+2;bx<x+w-1;bx+=4)f(bx,top+cy+1,1,1,'#a08870')}});return}
+    if(sl.open&&sl.named&&d1On(CHA)&&D1STAIR!=='A'){const mx=x+w/2,H=(sl.y1-sl.y0+1)*T;for(let i=0;i<9;i++){const q=(time*0.55+i*0.37)%1,yy=Math.round(y+H-1-q*(H-3)),xx=Math.round(mx-6+((i*5)%12)*(1-q*0.25));lx.globalAlpha=0.55*(1-q);f(xx,yy,1,2,'#a8ccc8')}lx.globalAlpha=1;return} // the last of the flood running down the steps
     if(sl.open)return;
     // v0.66: a seal a named holds (the Drowned Prior's stairs) is dark flood water over the steps, a slow ripple on it, until he dies.
+    if(sl.named&&d1On(CHA)){const hh=(sl.y1-sl.y0+1)*T;lx.globalAlpha=0.8;f(x,y,w,hh,'#1a2e37');lx.globalAlpha=1;for(let i=0;i<7;i++){const rx=x+3+((i*23+Math.floor(time*5))%(w-12)),ry=y+4+((i*11)%(hh-7));f(rx,ry,4+i%3,1,'#42646b')}for(let i=0;i<w;i+=5)if((i*7)%3)f(x+i,y+hh-1,3,1,'#557a7e');return} // D1PASS: deep water, the steps just showing under it
     if(sl.named){const hh=(sl.y1-sl.y0+1)*T;f(x,y,w,hh,AP.flood[1]);f(x,y,w,1,AP.floodDk);for(let i=0;i<6;i++){const rx=x+((i*23+Math.floor(time*6))%(w-4)),ry=y+3+((i*11)%(hh-6));f(rx,ry,4,1,AP.floodHi)}
       f(x+4,y+hh-6,3,1,'#4a4652');f(x+w-9,y+hh-9,3,1,'#4a4652');return} // the top edge of a step just showing under the water
     f(x-1,y-2,w+2,18,AP.out);f(x,y-1,w,16,AP.cst);f(x,y-1,w,2,AP.cstHi);f(x+w-3,y-1,3,16,AP.cstDk);f(x+9,y+3,1,5,AP.cstMor);f(x+10,y+7,1,4,AP.cstMor);f(x+20,y+4,4,1,AP.cstMor);f(x+4,y+12,w-8,1,AP.cstDk)});
@@ -1528,6 +1530,8 @@ function renderFrame(){
   if(CHA&&CHA.locks)CHA.locks.forEach(L=>{let p=L.shut?Math.min(1,(time-L.closeT)/0.16):L.openT?1-Math.min(1,(time-L.openT)/1.2):0;if(p<=0)return;
     if(L.shut&&time-L.closeT<0.3&&time-L.closeT>0.16)p=1-0.08*Math.sin((time-L.closeT-0.16)/0.14*Math.PI); // the bounce
     const x=L.x0*T,w=(L.x1-L.x0+1)*T,H=19,top=L.y0*T-4,h=Math.round(H*p),f=(X,Y,ww,hh,c)=>{lx.fillStyle=c;lx.fillRect(X,Y,ww,hh)};
+    if(d1On(CHA)){const im=d1GateImg('prior'),t2=L.y0*T-9,hh=Math.round(im.height*p); // the picture slides down out of its slot, feet first
+      lx.drawImage(im,0,im.height-hh,im.width,hh,x,t2,im.width,hh);f(x-3,t2-3,w+6,4,'#2a2f39');f(x-3,t2-3,w+6,1,'#626775');f(x-3,t2+1,w+6,1,'#14161d');return}
     f(x-1,top-2,w+2,3,'#0b0a0f');f(x,top-1,w,1,'#4a4652'); // the slot in the arch it drops from
     for(let bx=x+1;bx<x+w-1;bx+=4){f(bx,top,3,h,'#0b0a0f');f(bx+1,top,1,h,'#5c5c66');if(h>=H-1){f(bx+1,top+h,1,2,'#0b0a0f')}} // bars, then spikes into the floor
     [5,12].forEach(cy=>{if(cy<h){f(x,top+cy,w,3,'#0b0a0f');f(x,top+cy+1,w,1,'#6e6a72');for(let bx=x+2;bx<x+w-1;bx+=4)f(bx,top+cy+1,1,1,'#8a8690')}}); // crossbars with rivets
@@ -1808,15 +1812,15 @@ function renderFrame(){
   dg.globalCompositeOperation='source-over';dg.clearRect(0,0,DW,DH);dg.fillStyle='rgba('+(AT?AT.col:'0,0,0')+','+(1-amb)+')';dg.fillRect(0,0,DW,DH);
   if(AR&&AR.blend)blendEdges(AR,AT,ox,oy,DW,DH);
   dg.globalCompositeOperation='destination-out';
-  if(baked){drawLightMap(dg,AR.lmCut,ox,oy,DW,DH,0,0);joinLight(AR,'lmCut',dg,ox,oy,DW,DH,0,0)}
+  if(baked){priorMaps(AR,'lmCut',(im,k)=>{dg.globalAlpha=k;drawLightMap(dg,im,ox,oy,DW,DH,0,0)});dg.globalAlpha=1;joinLight(AR,'lmCut',dg,ox,oy,DW,DH,0,0)}
   lights.forEach(l=>dg.drawImage(lightStamp(l.r,amb,'cut'),l.x-ox-l.r-1,l.y-oy-l.r-1));
   ringLight(ox,oy,DW,DH); // the target ring: half the darkness, faint but findable
   dg.globalCompositeOperation='source-over';perfSub(1);
   // The firelight, gathered small: the baked glow, each flame's flicker, the lights that move.
   worldIn(gl);gl.clearRect(0,0,VW,VH);gl.save();gl.translate(-camX,-camY);gl.globalCompositeOperation='lighter';
-  if(baked){drawLightMap(gl,AR.lmGlow,ox,oy,DW,DH,ox,oy);joinLight(AR,'lmGlow',gl,ox,oy,DW,DH,ox,oy);
+  if(baked){priorMaps(AR,'lmGlow',(im,k)=>{gl.globalAlpha=k;drawLightMap(gl,im,ox,oy,DW,DH,ox,oy)});gl.globalAlpha=1;joinLight(AR,'lmGlow',gl,ox,oy,DW,DH,ox,oy);
     // Fire flickers: a small warm glow near each flame breathes with the flicker (kept small so it never reaches past a wall).
-    AR.lights.forEach(l=>{if(!(l.w>0)||(l.ent&&!malEntLit(l))||(l.cand&&l.cand.up)||l.x<camX-l.r||l.x>camX+VW+l.r||l.y<camY-l.r||l.y>camY+VH+l.r)return;const a=(fl-0.95)*3;if(a<=0)return;
+    AR.lights.forEach(l=>{if(!(l.w>0)||(l.ent&&!malEntLit(l))||(l.cand&&l.cand.up)||l.x<camX-l.r||l.x>camX+VW+l.r||l.y<camY-l.r||l.y>camY+VH+l.r)return;const a=(fl-0.95)*3*priorLit(l);if(a<=0)return;
       const r=Math.max(6,Math.round(l.r*0.45));gl.globalAlpha=a*l.w/255;gl.drawImage(lightStamp(r,amb,'warm'),Math.round(l.x)-r-1,Math.round(l.y)-r-1)})}
   lights.forEach(l=>{if(l.w>0){gl.globalAlpha=l.w/255;gl.drawImage(lightStamp(l.r,amb,'warm'),l.x-l.r-1,l.y-l.r-1)}if(l.c>0){gl.globalAlpha=l.c/255;gl.drawImage(lightStamp(l.r,amb,'cool'),l.x-l.r-1,l.y-l.r-1)}}); // c = cold daylight
   gl.restore();worldOut();perfSub(2);

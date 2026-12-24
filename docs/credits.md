@@ -46,3 +46,5 @@ Every asset in the game is listed here with its source and license.
 | Crossroads gate and town wall, three takes (`js/data/gate2.js`, drawn by `tools/gate2/draw.py`) and clips `docs/media/clips/v0.912-*.gif` (GATE1, LINES1, Dec 20) | Made for this game (Claude, Art 1 chat, Dec 20) | Original |
 | Town 1 without black lines: smith, bank, wizard's tower, well, wagon, barrels, bench, lantern and stable recolours (`js/data/townbld2.js`, `townprops2.js`, `lantern3.js`, `stable3.js`; tools `tools/townbld2`, `tools/townprops2`, `tools/lines1`) and clips `docs/media/clips/v0.917-lines1-*.gif` (LINES1, Dec 23) | Made for this game (Claude, Art 1 chat and helpers, Dec 23) | Original |
 | Boulders, bushes, little stones and hand carts (`js/data/oldprops.js`, drawn by `tools/oldprops/draw.py`) and clips `docs/media/clips/v0.901-old1-*.gif` (OLD1 draft, Dec 20) | Made for this game (Claude, Art 1 chat, Dec 20) | Original |
+
+- Dungeon 1 gate picture (`tools/d1gates/draw.py` -> `js/data/d1gates.js`): original, drawn for the game (Dec 23).

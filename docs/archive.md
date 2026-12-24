@@ -2215,3 +2215,4 @@ ORB1. ✅ **The Seeing Stone with the eye, live v0.620** (owner's pick B): the q
 - Art 1 Dec 20: the stable got a love pass: wood shingles over a stone ground floor, a hay loft; the horses face you with their heads out over their doors (BLD1)
 - Art 2 Dec 20: the Ruined Chapel redrawn with a door that opens on stairs down; Gnawbone's hole is a mudslide; new crossroads sign; chapel and Town 1 trees spread out, a west camp, a fence beside the town wall (CHDOOR1, SINK2, THIN1)
 - Art 1 Dec 20: fallen logs and candles got a love pass: mossy, hollow and blown-over logs, melted candles, iron holders and skull candles, each where it fits (OLD1)
+- Godot Dec 20: first slice step 2: down the sinkhole into the rat tunnel, Gnawbone and his rats, the Pale Rat, bags, souls, saving, pinch zoom (godot-web link) (GODOT2)

@@ -133,9 +133,10 @@ function gemLamp(f){const F=GEMSTALL2.lamp.f,n=Math.floor(time*6);gemPic(F[Math.
 function gemGlint(f){const G=GEM_GLINT,n=Math.floor(time/G.every);if(ah(n,1,172)>G.chance||Math.floor(ah(n,2,173)*f.gn)!==f.gs-1)return;
   const k=Math.floor((time-n*G.every-ah(n,3,174)*(G.every-0.6))/G.step);if(k>=0&&k<G.seq.length)gemPic(GEMSTALL2.star[G.seq[k]],f.x-2,f.y-2)}
 // Crypt props: the brazier's and wall torch's flame pictures, 8 a second, each on its own beat.
-function cpFlame(f){const p=CRYPTPROPS.props[f.cp],P=CRYPTPROPS.pal,F=p.flame,n=F.length,im=F[((Math.floor(time*8+f.x*0.37)%n)+n)%n];
-  im.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.'){lx.fillStyle=P[r[x]];lx.fillRect(f.x-8+p.fox+x,f.y-3+p.foy+y,1,1)}})}
-function glowFlame(f){if(f.cp&&!f.hid){cpFlame(f);return}if(f.hid||(f.ent&&!malEntLit(f)))return;if(f.gl){gemLamp(f);return}if(f.gs){gemGlint(f);return}if(f.camp&&cf2Flame(f))return;if(f.l2&&lamp2Flame(f))return;if(f.out&&!f.out.dead){if(Math.floor(time*3+f.x)%2){lx.fillStyle='#8a8690';lx.fillRect(f.x,f.y-3,1,1);lx.fillRect(f.x+(Math.floor(time*1.5)%2),f.y-5,1,1)}return}if(f.c2){candle2Flame(f);return}if(f.tiny){const k=Math.floor(time*6+f.x)%3;lx.fillStyle='#ffb347';lx.fillRect(f.x,f.y-2-(k===1?1:0),1,2);lx.fillStyle='#ffe9a8';lx.fillRect(f.x,f.y-1,1,1)}else if(f.lamp){lx.fillStyle=Math.floor(time*5)%4?'#ffd27a':'#ffb347';lx.fillRect(f.x+4,f.y-4,2,3)}else flame(f.x,f.y,f.big)}
+function cpFlame(f,k){const p=CRYPTPROPS.props[f.cp],P=CRYPTPROPS.pal,F=p.flame,n=F.length,im=F[((Math.floor(time*8+f.x*0.37)%n)+n)%n];
+  const cut=k<1?Math.round((1-k)*im.length):0; // a guttering fire loses its top
+  im.forEach((r,y)=>{if(y<cut)return;for(let x=0;x<r.length;x++)if(r[x]!=='.'){lx.fillStyle=P[r[x]];lx.fillRect(f.x-8+p.fox+x,f.y-3+p.foy+y,1,1)}})}
+function glowFlame(f){const pk=f.pr===undefined?1:priorLit(f);if(pk<=0){if(!f.hid)priorSmoke(f);return}if(f.cp&&!f.hid){cpFlame(f,pk);return}if(f.hid||(f.ent&&!malEntLit(f)))return;if(f.gl){gemLamp(f);return}if(f.gs){gemGlint(f);return}if(f.camp&&cf2Flame(f))return;if(f.l2&&lamp2Flame(f))return;if(f.out&&!f.out.dead){if(Math.floor(time*3+f.x)%2){lx.fillStyle='#8a8690';lx.fillRect(f.x,f.y-3,1,1);lx.fillRect(f.x+(Math.floor(time*1.5)%2),f.y-5,1,1)}return}if(f.c2){candle2Flame(f);return}if(f.tiny){const k=Math.floor(time*6+f.x)%3;lx.fillStyle='#ffb347';lx.fillRect(f.x,f.y-2-(k===1?1:0),1,2);lx.fillStyle='#ffe9a8';lx.fillRect(f.x,f.y-1,1,1)}else if(f.lamp){lx.fillStyle=Math.floor(time*5)%4?'#ffd27a':'#ffb347';lx.fillRect(f.x+4,f.y-4,2,3)}else flame(f.x,f.y,f.big)}
 function glowCap(c){c.spots.forEach(([x,y],i)=>{const p=0.5+0.5*Math.sin(time*0.8+c.ph+i*1.3);lx.globalAlpha=0.45+0.55*p;lx.fillStyle='#b8fff0';lx.fillRect(c.x+x,c.y+y-2,1,1);if(p>0.7){lx.globalAlpha=0.5*p;lx.fillRect(c.x+x-1,c.y+y-2,3,1)}});
       const ph=(time*0.15+c.ph)%1;lx.globalAlpha=0.6*Math.sin(ph*Math.PI);lx.fillStyle='#9af0e0';lx.fillRect(c.x+8+Math.round(Math.sin(time*0.9+c.ph)*3),Math.round(c.y+8-ph*16),1,1);lx.globalAlpha=1}
 function glowFox(f){const p=0.55+0.45*Math.sin(time*0.9+f.ph);
@@ -329,7 +330,7 @@ function checkPortals(){
   if(inst&&run.stairs){const S=run.stairs,tx=Math.floor(player.x/T),ty=Math.floor(player.y/T),on=time-S.t0>=STAIRS.form&&(tx===S.tx||tx===S.tx+1)&&ty<=S.ty+1&&ty>=S.ty-1; // its two tiles and the row in front
     if(on&&!run.atPortal)finishRun();run.atPortal=on}
   const A=curArea();
-  if(A){checkSummon(A);checkChests(A);checkBars(A);if(!netGuestMirror()){checkSeals(A);checkLocks(A)} // a guest's floor follows the host's (js/net.js)
+  if(A){priorLightTick(A);checkSummon(A);checkChests(A);checkBars(A);if(!netGuestMirror()){checkSeals(A);checkLocks(A)} // a guest's floor follows the host's (js/net.js)
     const tx=Math.floor(player.x/T),ty=Math.floor(player.y/T),ex=A.exits.find(e=>exitTrigger(A,e,tx,ty))||A.exits.find(e=>e.rim&&rimStep(A,e)); // v0.94: doorways fire under your feet, not a tile early
     // The exit you just came out of wakes up 1 second after you arrive (owner, Nov 20; was "after walking 3 tiles away"):
     // you can run straight back in (to help a friend), but you can't flicker in and out. If you're already back on it when the
@@ -1326,7 +1327,7 @@ function drawOwl(c){
 // health (l.cand.up). Always-lit lights (braziers, lanterns, the crypt's torches) keep their moths. c.lt: the light the
 // moth circles, the nearest within 24 px, found once.
 function mothLit(A,c){if(c.lt===undefined){c.lt=null;let bd=24;(A.lights||[]).forEach(l=>{const d=Math.hypot(l.x-c.hx,l.y-(c.hy-6));if(d<bd){bd=d;c.lt=l}})}
-  const l=c.lt;if(!l)return true;if(l.cand&&l.cand.up)return false;return !l.ent||typeof malEntLit!=='function'||malEntLit(l)}
+  const l=c.lt;if(!l)return true;if(l.pr!==undefined&&priorLit(l)<=0)return false;if(l.cand&&l.cand.up)return false;return !l.ent||typeof malEntLit!=='function'||malEntLit(l)}
 function drawCritterGlows(A){
   if(!A.crit)return;
   A.crit.forEach(c=>{

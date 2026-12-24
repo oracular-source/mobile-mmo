@@ -167,6 +167,10 @@ function* buildAreaGen(id){
   A.objs.forEach(o=>{if(o.kind!=='bone_wall')return;o.nl=A.objs.some(q=>q.kind==='bone_wall'&&q.y===o.y&&q.x===o.x-1);o.nr=A.objs.some(q=>q.kind==='bone_wall'&&q.y===o.y&&q.x===o.x+1)});
   // Holes in the tunnel walls: where Old Gnawbone's rats burrow out (the open floor just below each hole).
   for(let y=0;y<h-1;y++)for(let x=0;x<w;x++)if(rows[y][x]==='h'&&A.map[y+1][x]===0)A.holes.push({x:x*T+8,y:(y+1)*T+10,tx:x,ty:y});
+  // D1PASS draft: the way down is lit (a wall torch either side; take C: a candle in each stone monk's hands).
+  if(d1On(A))A.seals.forEach(sl=>{if(!sl.by||sl.y0>9)return;[[sl.x0-1,0],[sl.x1+1,1]].forEach(([tx,right])=>{const X=tx*T,Y=sl.y1*T;
+    if(D1STAIR==='C'){const cx=X+(right?8:7);A.lights.push({x:cx,y:Y+20,r:50,w:34});A.flames.push({x:cx,y:Y+2,big:0,tiny:1,by:Y+15})}
+    else{A.lights.push({x:X+8,y:Y+19,r:50,w:32});A.flames.push({x:X+8,y:Y+3,big:0,cp:'sconce'})}})});
   // Lights: torches and lanterns are warm, the crypt mouth is cold.
   A.objs.forEach(o=>{const cx=o.x*T+(o.ox||0)+o.w*T/2,nf=A.flames.length;o.cp=cpKind(A,o);
     // Wall torch (v0.96): hangs on the face of a north wall; its light starts on the floor just in front (never inside the wall).
@@ -236,6 +240,7 @@ function* buildAreaGen(id){
   for(const f of A.flames){f.hid=flameHid(f,A.trees);yield} // flameHide, a flame a step (NEW1)
   yield;flameLines(A);yield;
   malrecEntTag(A); // the sanctum's candles start dark: kept out of the bake, lit live (js/malrec_entrance.js)
+  if(typeof priorLightTag==='function')priorLightTag(A); // the Prior's fires (js/priorlights.js)
   yield* bakeLightGen(A);
   return A;
 }
@@ -264,13 +269,13 @@ function flameLines(A){
 // tail past its bright core, like real light. Outdoors spill is 0, so the open-air look stays exactly as it was.
 // Drawing it each frame is two picture draws, the same cost as before; the live flicker is a small glow near each flame.
 const LM=2; // one light-map cell = 2 x 2 game pixels, drawn smoothed (light is soft anyway)
-function* bakeLightGen(A){ // pauses after each light
+function* bakeLightGen(A,only,out){ // pauses after each light; only: bake just the lights it says yes to, into out
   const w=A.w,h=A.h,AT=AREA_TINT[A.tint]||{amb:0.38},amb=AT.amb,S=AT.spill||0,RE=AT.reach||1,K=1.15; // K: the 3/4 view squashes light up and down, as the old pools did
   const wall=new Uint8Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++)wall[y*w+x]=AREA_TILES[A.rows[y][x]].tags.indexOf('wall')>=0?1:0;
   const isW=(x,y)=>x<0||y<0||x>=w||y>=h||wall[y*w+x]===1;
   const CW=Math.ceil(w*T/LM),CH=Math.ceil(h*T/LM),keep=new Float32Array(CW*CH).fill(1),warm=new Float32Array(CW*CH),cool=new Float32Array(CW*CH);
   const RIM=10; // a wall tile only catches light on the face within 10 px of the open floor it borders
-  for(const L of A.lights){if(L.ent)continue; // Malrec's sanctum candles: drawn live once lit
+  for(const L of A.lights){if(L.ent||only&&!only(L))continue; // Malrec's sanctum candles: drawn live once lit
     const R=L.r*Math.max(1,S>0?RE:1),tr=Math.ceil(R/T)+2,ltx=Math.floor(L.x/T),lty=Math.floor(L.y/T);
     const x0=Math.max(0,ltx-tr),y0=Math.max(0,lty-tr),x1=Math.min(w-1,ltx+tr),y1=Math.min(h-1,lty+tr),bw=x1-x0+1,bh=y1-y0+1;
     const geo=new Float32Array(bw*bh).fill(1e9),dir=(tx,ty)=>Math.hypot(tx*T+8-L.x,(ty*T+8-L.y)*K);
@@ -314,7 +319,7 @@ function* bakeLightGen(A){ // pauses after each light
     gi.data[p]=(255*aw+170*ac)/s;gi.data[p+1]=(150*aw+200*ac)/s;gi.data[p+2]=(60*aw+215*ac)/s;gi.data[p+3]=Math.round(a*255)}
     if(cy%32===31)yield}
   putPx(cutC.getContext("2d"),ci);putPx(gloC.getContext("2d"),gi);
-  A.lmCut=cutC;A.lmGlow=gloC;
+  out=out||A;out.lmCut=cutC;out.lmGlow=gloC;
 }
 // Box blur in place, r cells each way, across then down.
 function blurCells(a,W,H,r){const tmp=new Float32Array(Math.max(W,H)),n=2*r+1;
@@ -588,6 +593,7 @@ function* paintGroundGen(A,g,groundOf){ // pauses after each row of tiles (see B
   g2Road(A,types,at,d32,W,H); // ROAD1 draft, ?ground2&road2 only
   g2Cob(A,types,at,d32,W,H); // COB1 draft, ?cob2 only (Town 1)
   crypt3Px(A,types,at,d32,W,H); // CRYPT3: the crypt's broken slabs
+  d1Px(A,types,at,d32,W,H); // D1PASS draft, ?d1=1 only (Dungeon 1)
   gyMood(A,d32,W,H); // GRD3 (live): the graveyard's darker ground with a lead-in from the crossroads
   putPx(g,img);
   if(!readsPixels())A.groundPx=img.data; // the minimap's colours when this browser can't read the canvas back (Firefox privacy)
@@ -651,7 +657,8 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
       else if(gname==='marsh'){const dead=A.tint==='moonlit'; // reeds inside the graveyard are dead and tan, with a few seed heads (v0.49)
         if(i<3){R(x,y-2,1,3,dead?'#5e5638':AP.reed);R(x,y-2,1,1,dead?'#8a7d52':AP.reedHi);if(dead&&i===0&&r1<0.5)R(x,y-4,1,2,'#3b2a1e')}else if(i===3)R(x,y,3,1,AP.water)}
       else if(gname==='water'){if(i<2)R(x,y,3,1,AP.waterHi);if(i===2&&r1<0.15)R(x,y,1,1,AP.glint)}
-      else if(gname==='floor'&&crypt3On(A)){}
+      else if(gname==='floor'&&(crypt3On(A)||d1On(A))||(gname==='flood'||gname==='drained')&&d1On(A)){}
+      else if(gname==='steps'&&d1On(A)&&ty<10){if(i===0)d1Steps(R,A,tx,ty,bx,by)}
       else if(gname==='floor'){if(i===0){R(bx,by+15,16,1,AP.flrLine);R(bx+((ty%2)?7:15),by,1,16,AP.flrLine)}else if(i===1&&r1<0.3)R(x,y,3,1,AP.flrLine);else if(i===2&&r1<0.2)R(x,y,1,1,AP.boneDk)}
       else if(gname==='cave_dirt'){
         if(i<2)R(x,y,1,1,AP.caveHi);else if(i===2)R(x,y,2,1,AP.caveDk);
@@ -774,12 +781,13 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
       // grew a brick face every other tile down the ossuary's walls, reading as stubs sticking out (audit, Dec 14)
       // ED1c: stairs cut into a wall count as that wall for the rock below them, so no lip strip shows under the last step
       else if(n==='rock'){const rk=(x,y)=>{const m=name(x,y);return m==='rock'||m==='stairs'&&y===ty-1||m==='bone_niche'&&(name(x,y+1)==='rock'||name(x,y+1)==='bone_niche')};
-        drawRock(R,bx,by,!rk(tx,ty+1)&&ty+1<A.h,!rk(tx,ty-1)&&ty>0,ah(tx,ty,9));if(crypt3On(A)&&!rk(tx,ty+1)&&ty+1<A.h)crypt3Wall(R,bx,by)}
+        drawRock(R,bx,by,!rk(tx,ty+1)&&ty+1<A.h,!rk(tx,ty-1)&&ty>0,ah(tx,ty,9));if(crypt3On(A)&&!rk(tx,ty+1)&&ty+1<A.h)crypt3Wall(R,bx,by);if(d1On(A)&&!rk(tx,ty+1)&&ty+1<A.h){d1Wall(R,bx,by);if(ty<10){const l=name(tx+1,ty)==='steps',q=name(tx-1,ty)==='steps';if((l||q)&&!rk(tx,ty+1)){if(D1STAIR==='C')d1Monk(R,bx,by,q);else cpPic(R,bx,by,'sconce')}}}}
       else if(n==='bones')drawBones(R,bx,by,ah(tx,ty,11));
       else if(n==='stairs'){const W_=m=>m==='rock'||m==='bone_niche';drawCutStairs(R,bx,by,W_(name(tx-1,ty)),W_(name(tx+1,ty)),name(tx,ty-1)==='stairs')}
       else if(n==='stone_wall'){const isW=(x,y)=>{const m=name(x,y)||joinName(A,x,y);return m==='stone_wall'||m==='gate'||A.objs.some(o=>o.kind==='town_gate'&&x>=o.x&&x<o.x+o.w&&y>=o.y+o.h-1&&y<o.y+o.h)}; /* v0.172: runs on under the gatehouse's towers */ (GATE2_TAKE&&GATE2_AREAS[A.id]?gate2Wall:drawStoneWall)(R,g,bx,by,isW(tx,ty-1),isW(tx,ty+1),isW(tx+1,ty),isW(tx-1,ty),tx,ty)}
       else if(n==='stone_wall'){const isW=(x,y)=>{const m=name(x,y)||joinName(A,x,y);return m==='stone_wall'||m==='gate'||A.objs.some(o=>o.kind==='town_gate'&&x>=o.x&&x<o.x+o.w&&y>=o.y+o.h-1&&y<o.y+o.h)}; /* v0.172: runs on under the gatehouse's towers */ drawStoneWall(R,g,bx,by,isW(tx,ty-1),isW(tx,ty+1),isW(tx+1,ty),isW(tx-1,ty),tx,ty)}
       else if(n==='pillar'&&throneOn(A)){const r=ah(tx,ty,17);ctPic(R,bx,by,r<0.25&&ty>12?'pillar_c':'pillar_a')} // one style, fluted (owner, Dec 23: "the pillars aren't consistent ... keep it ... vertical"); none broken in the throne room itself (rows 2-12)
+      else if(n==='pillar'&&IN_D1(A)&&THRONESET)ctPic(R,bx,by,ah(tx,ty,17)<0.25?'pillar_c':'pillar_a'); // the crypt's fluted pillars; broken ones where they always were
       else if(n==='pillar')drawColumn(R,g,bx,by,ah(tx,ty,17));
       else if(n==='palisade'){const isP=(x,y)=>name(x,y)==='palisade';drawPalisade(R,bx,by,isP(tx-1,ty),isP(tx+1,ty),tx,ty)}
       else if(n==='rail_fence'){const isJ=(x,y)=>{const m=name(x,y);return m==='rail_fence'||m==='rail_gate'||m==='palisade'||m==='stone_wall'},isR=(x,y)=>name(x,y)==='rail_fence';drawRailFence(R,g,bx,by,isJ(tx-1,ty),isJ(tx+1,ty),isR(tx,ty-1),isR(tx,ty+1),tx,ty)}
@@ -885,7 +893,9 @@ const BUSH_MIX={crossroads:[['W',0.4],['E',0.18],['D',0.16],['C',0.14],['A',0.12
 function opPic(R,k,X,Y,look){const r=ah(X/T,Y/T,151),t=look||(OP_TAKE[k]==='M'?(r<0.4?'A':r<0.75?'B':'C'):OP_TAKE[k]);if(!t||typeof OLDPROPS==='undefined')return false;const P=OLDPROPS.pal,O=OLDPROPS[k][t];O.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+O.ox+x,Y+O.oy+y,1,1,P[r[x]])});return true}
 // Crypt props love pass (Art 2, live Dec 20): new wood and stone coffins, braziers and wall torches as pictures (js/data/cryptprops.js,
 // tools/cryptprops/draw.py). Only in the crypt so far; the other coffin versions stay as they were for now.
-const cpKind=(A,o)=>!A||A.id!=='crypt'?'':TOMBS_ON&&tombKind(o)||(o.kind==='brazier'||o.kind==='sconce'?o.kind:o.kind==='coffin'&&(o.opt==='wood'||!o.opt||o.opt==='stone')?'coffin_'+(o.opt||'stone'):'');
+// D1PASS (owner, Dec 23: "look at the pillars and light sources ... just reuse the ones from the crypt"): fire bowls and wall torches in Dungeon 1 too.
+const IN_D1=A=>!!A&&(A.id==='dungeon1'||A.id==='dungeon1_f2');
+const cpKind=(A,o)=>IN_D1(A)&&(o.kind==='brazier'||o.kind==='sconce')?o.kind:!A||A.id!=='crypt'?'':TOMBS_ON&&tombKind(o)||(o.kind==='brazier'||o.kind==='sconce'?o.kind:o.kind==='coffin'&&(o.opt==='wood'||!o.opt||o.opt==='stone')?'coffin_'+(o.opt||'stone'):'');
 // The rest of the crypt's dead (Art 2, live Dec 23): every coffin version, tombs, slabs and the robber from the same tool.
 // Wood and stone coffins come in two looks, picked from the spot so neighbours differ.
 const TOMBS_ON=true; // live (owner, Dec 23: "everything looks way better")
@@ -2642,6 +2652,7 @@ function drawObj(g,R,o){
       if(y%4===2)R(cx-hw,yy,2*hw,1,'#4a3a29');if(y>1&&y<h-2)R(cx-hw+1,yy,1,1,y%3?'#7a6a54':'#8f7e64')}
     R(cx-1,foot-h,2,1,'#9a8a70');R(cx-6,foot-2,12,2,AP.out);R(cx-5,foot-2,10,1,AP.earthFace2);R(cx-5,foot-2,4,1,AP.earthFace); // flowstone skirt
     R(cx+3,foot-3,1,1,'#2e241a');return}
+  if(k==='light_shaft'&&d1On(PAINT_A)){d1Rubble(R,X,Y);return true}
   if(k==='light_shaft'){
     // A crack of daylight from above: paler dirt and a few pale specks (the beam and dust are lit live).
     for(let y=-6;y<=6;y++)for(let x=-9;x<=9;x++){if(x*x/81+y*y/36>1)continue;if(ah(X+x,Y+y,7)<0.35)R(X+8+x,Y+8+y,1,1,'#4a3e30')}
@@ -3404,6 +3415,115 @@ function crypt3Wall(R,bx,by){
       const j=x+o===a,c=B[Math.floor(ah(n,by+k,924)*4)];R(x,y,1,3,j?J:c);if(!j)R(x,y,1,1,ah(n,by+k,925)<0.6?'#524a5a':c);R(x,y+3,1,1,J);
       if(!j&&ah(n,by+k,926)<0.14&&(x+o-a)===3)R(x,y+1,1,2,J)}
     if(ah(x>>2,by,927)<0.2)R(x,by+12,1,2,'#2f3a30');R(x,by+15,1,1,AP.out)}}
+/* ---------- D1PASS Dungeon 1's look (Art 1 DRAFT, Dec 23; only with ?d1=1, pilot in the Drowned Prior's chamber) ----------
+   Owner: "everything needs a pass here. It's built on the old system since we just updated the crypt". Our pick, his yes: the
+   crypt's worn stone, darker, wetter and cut in neater blocks, since monks built it. Even courses of long squared slabs, cold
+   blue-grey; one in eight cracked, chipped or sunk (a sunk one holds a thin puddle). The old pool is a hole where the floor
+   went down: the slabs end in a broken rim, its far side shows a stone face, and the water steps darker toward the middle in
+   four flat tones with the drowned slabs showing through near the edge. When the whole room floods, the risen water is shallow
+   (slabs show everywhere) and the pool still reads as the deep part. Drained: a damp sunken basin, a silt line round it, a
+   few puddles (PRIOR4: a little grimy, never mossy). The painter's own hash only (no rng). */
+const D1LOOK=typeof location!=='undefined'&&/[?&]d1=1\b/.test(location.search);
+const d1On=A=>D1LOOK&&!!A&&A.id==='dungeon1';
+function d1Px(A,types,at,d32,W,H){
+  if(!d1On(A))return;const fi=types.indexOf('floor'),zi=types.indexOf('flood'),di=types.indexOf('drained'),vi=types.indexOf('steps');
+  const pack=h=>(255<<24)|(parseInt(h.slice(5,7),16)<<16)|(parseInt(h.slice(3,5),16)<<8)|parseInt(h.slice(1,3),16);
+  const ch=(c,k)=>[c&255,(c>>8)&255,(c>>16)&255][k],mk=(r,g,b)=>(255<<24)|(b<<16)|(g<<8)|r;
+  const shade=(c,k)=>mk(...[0,1,2].map(q=>Math.max(0,Math.min(255,Math.round(ch(c,q)*k)))));
+  const mix=(a,b,k)=>mk(...[0,1,2].map(q=>Math.round(ch(a,q)*(1-k)+ch(b,q)*k)));
+  const TONE=[['#434855','#373b47'],['#3f4451','#343843'],['#464a56','#393d49'],['#3e4550','#333943']].map(t=>t.map(pack));
+  const JOINT=pack('#1b1d26'),CRK=pack('#191b23'),FACE=['#2b2f39','#242832','#2f343e'].map(pack);
+  const SEA=['#2c4850','#21383f','#192c35','#13222b'].map(pack),RIP=pack('#42646b'),RIPDK=pack('#101c24'),EDGE=pack('#557a7e'),SILT=pack('#45443f'),SILT2=pack('#37383a');
+  const r0=A.rows0||A.rows,cell=(R,x,y)=>(R[y]||'')[x]||'X';
+  const poolT=(x,y)=>{const c=cell(r0,x,y);return c==='z'||c==='P'&&(cell(r0,x-1,y)==='z'||cell(r0,x+1,y)==='z')?1:0};
+  const drained=A.rows.some(r=>r.indexOf('Z')>=0),risen=A.rows.some((r,y)=>{for(let x=0;x<A.w;x++)if(r[x]==='z'&&r0[y][x]!=='z')return true;return false});
+  const open=(tx,ty)=>{const t=AREA_TILES[cell(A.rows,tx,ty)];return !!t&&(t.walk||t.name==='bones'||t.name==='coffin'||t.name==='pillar')};
+  const N=W*H,wall=new Uint8Array(N),pool=new Uint8Array(N),dry=new Uint8Array(N);
+  const big=noiseGrid(W+64,H+64,44,941),mid=noiseGrid(W+64,H+64,13,942),sml=noiseGrid(W+64,H+64,5,943);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(!open(x>>4,y>>4))wall[i]=1;
+    const u=x/T-0.47,v=y/T-0.47,a=Math.floor(u),b=Math.floor(v),fx=u-a,fy=v-b;
+    const f=(poolT(a,b)*(1-fx)+poolT(a+1,b)*fx)*(1-fy)+(poolT(a,b+1)*(1-fx)+poolT(a+1,b+1)*fx)*fy;
+    if(f>0.02&&f+(mid(x,y)-0.5)*0.3+(sml(x,y)-0.5)*0.2>0.5&&!wall[i])pool[i]=1;else dry[i]=1}
+  const dS=g2Dist(dry,W,H,34),dO=g2Dist(pool,W,H,14),dE=g2Dist(wall,W,H,20);
+  // Even courses, 14 px; slabs 22-33 px long, joints never lining up with the course above
+  const RH=14,cuts=[];for(let r=0;r*RH<H+RH;r++){const c=[];let x=-Math.floor(ah(r,7,944)*24);while(x<W+40){c.push(x);x+=22+Math.floor(ah(r,x,945)*12)}cuts.push(c)}
+  const slab=(x,y)=>{const r=Math.floor(y/RH),ry=y-r*RH,C=cuts[r];let k=0;while(C[k+1]<=x)k++;const sx=x-C[k],w=C[k+1]-C[k]-1,id=r*1000+k,h=ah(id,3,946),t=TONE[Math.floor(ah(id,5,947)*4)];
+    if(ry===RH-1||sx===w)return [JOINT,1,0];
+    if((sx===0||sx===w-1)&&(ry===0||ry===RH-2))return [shade(JOINT,1.35),1,0];
+    let c=ry===0?t[0]:sx===0?shade(t[1],1.07):ry===RH-2||sx===w-1?shade(t[1],0.88):t[1];
+    if(ry>1&&ry<RH-3&&sml(x,y*1.5)>0.74)c=shade(c,0.94);
+    const cx=w*(0.3+ah(id,11,948)*0.4);let wet=0;
+    if(h<0.06){const z=Math.round(cx+(ry-RH/2)*0.7+(ah(id,ry>>1,949)-0.5)*3);if(sx===z)c=CRK;else if(sx===z+1)c=shade(t[0],1.05)}
+    else if(h<0.1&&w-sx+RH-ry<7+ah(id,x>>1,950)*3)c=w-sx+RH-ry>6?CRK:FACE[1];
+    else if(h>0.945){c=shade(c,0.74);if(ry<2)c=CRK;else wet=1} // sunk: holds a thin puddle
+    return [c,0,wet]};
+  // the way people walk: door to the pool's edge, and round to the steps
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,a=at[i];if((a!==fi&&a!==zi&&a!==di||a<0)&&!(a>=0&&a===vi&&cell(A.rows,x>>4,y>>4)!=='V'))continue; // (the steps' colour spilling onto the floor counts as floor)
+    const inP=pool[i];let [c,joint,wet]=slab(x,y);
+    let up=0;while(up<8&&y-up-1>=0&&!wall[(y-up-1)*W+x])up++;
+    if(!inP){
+      if(risen&&a===zi){ // shallow flood over the slabs: they show through, wavering a little
+        const q=slab(x+Math.round((sml(x>>1,y)-0.5)*2.5),y);c=mix(q[0],SEA[1],0.62);if(dE[i]<4+mid(x,y)*4)c=shade(c,0.86);
+        const b=ah(Math.floor((x+y*5)/11),y,951),z=(x+y*5)%11;if(b<0.075&&z<3+b*50)c=mix(RIP,c,0.25);
+        d32[i]=up<8?shade(c,up<3?0.62:up<5?0.78:0.9):c;continue}
+      if(wet&&mid(x,y+9)>0.32){c=mix(SEA[1],c,0.25);if(ah(x>>2,y,952)<0.12)c=RIP}
+      else if(big(x+20,y+9)+0.25*mid(x,y+40)>0.72)c=joint?c:shade(c,0.87);             // damp patches
+      if(dE[i]<3.5*mid(x+7,y+3)+1.5*sml(x,y))c=mix(c,SILT2,0.6);                        // grime gathered along the walls
+      const o=dO[i];if(o<4+mid(x+3,y)*5)c=mix(shade(c,0.8),SEA[1],0.16);                // wet where the water laps
+      if(y>0&&pool[i-W])c=shade(TONE[2][0],1.12);                                         // the near rim, lit on its broken lip
+      d32[i]=up<8?shade(c,up<3?0.62:up<5?0.78:0.9):c;continue}
+    // the pool: how far down from the far rim (its stone face shows), then the water by depth
+    let k=0;const fh=drained?5:3;while(k<fh&&y-k-1>=0&&pool[(y-k-1)*W+x])k++;
+    if(k<fh){c=k===0?CRK:FACE[Math.floor(ah(x>>3,y>>2,953)*3)];if(risen)c=mix(shade(c,0.8),SEA[2],0.65);else if(!drained&&k===fh-1&&ah(x>>2,y,954)<0.7)c=shade(EDGE,0.75);d32[i]=c;continue}
+    const dep=dS[i]+(mid(x+13,y*1.3)-0.5)*11;
+    if(drained){c=joint?SILT2:mix(shade(c,0.66),SEA[3],0.3);if(joint&&mid(x+30,y)>0.62)c=mix(SILT,SILT2,0.5);
+      if(dS[i]<4+mid(x,y)*5)c=mix(c,SILT2,0.3);                                             // a soft band of silt the water left round the edge
+      const p=mid(x+40,y*1.6);if(dep>9&&p>0.68){c=p<0.7?mix(c,SEA[2],0.5):mix(SEA[1],c,0.2);if(p>0.72&&ah(Math.floor((x+y*3)/9),y,956)<0.12)c=RIP}
+      d32[i]=c;continue}
+    const L=dep<5?0:dep<12?1:dep<21?2:3;c=SEA[L];
+    if(L<2){const q=slab(x+Math.round((sml(x>>1,y)-0.5)*3),y);c=q[1]?shade(c,0.78):mix(c,q[0],L?0.14:0.3)}
+    if(!risen&&dS[i]<1.6&&ah(x>>1,y>>1,957)<0.6)c=EDGE;                                           // the broken pale line where it meets stone
+    const cl=mid(x+60,y*1.4),z=(x+y*7)%13,b=ah(Math.floor((x+y*7)/13),y,958);if(cl>0.5&&b<0.14&&z<3+b*36)c=L>1?mix(RIP,SEA[L],0.35):RIP;
+    else if(cl>0.5&&y>0){const b2=ah(Math.floor((x+(y-1)*7)/13),y-1,958),z2=(x+(y-1)*7)%13;if(b2<0.14&&z2<3+b2*36)c=RIPDK}
+    d32[i]=c}}
+// The wall over it: two courses of dressed blocks, cold grey, a worn lip, and the tide line the flood has left along its foot.
+function d1Wall(R,bx,by){
+  const TOP=['#5c616e','#555a67','#626775'],B=['#434854','#3d424d','#484d59','#393e49'],J='#20232c';
+  for(let x=bx;x<bx+16;x++){R(x,by+6,1,1,TOP[Math.floor(ah(x>>2,by,961)*3)]);
+    for(let k=0;k<2;k++){const y=by+7+k*4;let a=0,n=0,b=0;const o=Math.floor(k*7+ah(k,by,962)*4);while(true){b=a+10+Math.floor(ah(n,by+k,963)*6);if(b>x+o)break;a=b;n++}
+      const j=x+o===a,c=B[Math.floor(ah(n,by+k,964)*4)];R(x,y,1,3,j?J:c);if(!j)R(x,y,1,1,ah(n,by+k,965)<0.7?'#525763':c);R(x,y+3,1,1,J)}
+    if(ah(x>>1,by,966)<0.75)R(x,by+12,1,1,'#5b5f58');R(x,by+13,1,2,ah(x>>2,by,967)<0.3?'#27332f':'#2a2f38'); // tide line, wet below it
+    if(ah(x,by,968)<0.07)R(x,by+8,1,4,'#2f3540');R(x,by+15,1,1,'#14161d')}}
+// The steps down at the north end. What makes them read as stairs: they narrow as they go down (stepped side walls close in), each
+// tread is shorter than the one before, a bright lip over a black drop, no joints (even strips with joints read as brick).
+const D1TREAD=[[0,6],[6,5],[11,5],[16,4],[20,4],[24,3],[27,3],[30,2]]; // from the floor down: how far up the picture each starts, how tall it is
+function d1Steps(R,A,tx,ty,bx,by){
+  let b=ty;while((A.rows[b+1]||'')[tx]==='V')b++;const hex=(r,g,bl,k)=>'rgb('+Math.round(r*k)+','+Math.round(g*k)+','+Math.round(bl*k)+')';
+  let x0=tx,x1=tx;while((A.rows[ty]||'')[x0-1]==='V')x0--;while((A.rows[ty]||'')[x1+1]==='V')x1++;const lx0=x0*16,rx0=(x1+1)*16-1,mx=(lx0+rx0+1)/2;
+  for(let y=by;y<by+16;y++){const d=(b+1)*16-1-y;let n=0;while(D1TREAD[n+1]&&D1TREAD[n+1][0]<=d)n++;const t=D1TREAD[n],k=d-t[0],top=k===t[1]-1,q=1-n*0.105,in_=2+Math.round(n*1.7);
+    const water=D1STAIR!=='A',wl=mx-7-ah(n,1,973)*3+n*0.5,wr=mx+6+ah(n,2,973)*3-n*0.5;
+    for(let x=bx;x<bx+16;x++){const e=Math.min(x-lx0,rx0-x);let c;
+      if(e<in_)c=e===in_-1?hex(20,22,30,1):hex(52,57,68,Math.max(0.45,q-0.12)*(x-lx0<rx0-x?1:0.8)); // the side walls, closing in
+      else{const w=Math.abs(x+0.5-mx),worn=w<11+ah(n,3,971)*5-n;
+        c=k===0?hex(104,110,122,q*(worn?0.88:1)):top?hex(13,14,20,1):worn?hex(80,86,98,q):hex(66,71,83,q);          // lip nearest you, tread, the dark drop to the next
+        if(k===0&&ah(x>>1,n,977)<0.08)c=hex(60,65,76,q);                                                            // a nick in the lip
+        if(water&&x>=wl&&x<=wr)c=k===0?(ah(x,n,974)<0.6?hex(132,170,170,q):hex(84,120,124,q)):top?hex(22,42,50,1):hex(48,82,92,q);
+        else if(water&&(Math.abs(x-wl)<2||Math.abs(x-wr)<2)&&k===1&&ah(n,x>>1,975)<0.6)c=hex(74,70,62,q)}          // silt left beside the water
+      R(x,y,1,1,c)}}}
+// The stairs' three takes (owner, Dec 23 21:39: basic is fine, "it's very identifiable", but they could "build the world a little more"):
+// ?stairs=A plain worn treads, B the last of the flood still runs down them (it ends in floor 2's cistern), C B + two stone monks
+// in the wall either side, the cult's eye daubed where their faces were.
+const D1STAIR=typeof location!=='undefined'&&(location.search.match(/[?&]stairs=([ABC])/)||[])[1]||'C';
+const D1MONK=['....eddb.....','...eddccb....','..eddcccba...','..edcaaaba...','..edarraba...','..edrpraba...','..edcrraba...','.eeddaaccba..','.eddddccccba.','eddcdccccbba.','edccddccbbba.','edccceecbbba.',
+  'edccekdebbba.','edcbdkcdbbba.','eddcbddbcbba.','.ddcbccbcba..','.ddcbccbcba..','.edcbccbcba..','.edcbccbcbba.','.edcbccbcbba.','edccbccbccbba','edccbccbccbba','deeeddddccccb','dccccccbbbbba'],
+  D1MONKP={a:'#171921',b:'#2f343f',c:'#454b57',d:'#5f6572',e:'#7c828e',r:'#7e2420',p:'#d8c8a0',k:'#cfc4a4'};
+function d1Monk(R,bx,by,right){D1MONK.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(bx+(right?14-x:1+x),by-8+y,1,1,D1MONKP[r[x]])})} // each is lit from its outer side, where the fire bowls stand
+// What the daylight falls on: a few stones that came down when the vault cracked, so the light has a reason (LIGHT2).
+const D1RUB={a:'#1a1c25',b:'#363b47',c:'#4b515e',d:'#666c79',e:'#7f8591'},D1RUBR=['......dee.......','.....dcccb..de..','..de.bccbba.cbb.','.dccbabbaa..aa..','.bccba.de..dd...','..aaa.dccb.ccb..','......abba..a...'];
+function d1Rubble(R,X,Y){loose(()=>D1RUBR.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+x,Y+7+y,1,1,D1RUB[r[x]])}))}
+// Gates as pictures (js/data/d1gates.js): one small canvas each, made the first time it's drawn.
+const D1GIM={};function d1GateImg(k){if(D1GIM[k])return D1GIM[k];const G=D1GATES.gates[k],c=document.createElement('canvas');c.width=G.w;c.height=G.h;const g=c.getContext('2d');
+  G.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.'){g.fillStyle=D1GATES.pal[r[x]];g.fillRect(x,y,1,1)}});return D1GIM[k]=c}
 /* ---------- GRD3 graveyard mood (Art 2, Dec 19; live, ?gymood=0 turns it off) ----------
    Owner, Dec 19 01:25 (via Desk): the graveyard's ground carries its mood, darker soil and darker grass, and the ground eases
    into it as you walk toward it: a few tiles where the colours drift, not a hard line. Don't overdo it (a strong shift reads
