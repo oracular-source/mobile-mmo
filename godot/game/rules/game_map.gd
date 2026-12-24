@@ -4,6 +4,7 @@ extends RefCounted
 ## (world/area_loader.gd, area.json) or as the web game's testing-grounds arena (js/map.js:104). Only map code changes
 ## collision: a seal or a gate would call set_solid_rect here, never write the grid from elsewhere.
 
+const HEAVY := {"fallen_bell": &"fallen bell", "bell_mold": &"bell mould"}   # world.js TOLL_COVER
 const T := 16                        # px per tile (core.js T)
 
 var id: String = ""
@@ -21,6 +22,8 @@ var wet_w: int = 0
 var water_tile := PackedByteArray()  # w * h, 1 = a water tile (walk code 2): never on a monster's path grid
 var wall_tile := PackedByteArray()   # w * h, 1 = blocks sight (tile tag "wall", path.js sightClear)
 var slow_tile := PackedByteArray()   # w * h, 1 = wading ground (fx.js moveToward)
+var pillar_tile := PackedByteArray()  # w * h, 1 = a wall tile that is a single pillar (heavy_at names it)
+var covers: Array[Dictionary] = []   # {rect, name}: heavy things that stop the Bellringer's toll (heavy_at)
 var display_name: String = ""
 var enter_text: String = ""          # what the log says when you walk in
 var holes: Array[Vector2] = []       # rat holes in the walls: the open floor just below each
@@ -54,6 +57,7 @@ static func from_area(area: RefCounted, zone_id: String) -> GameMap:
 	m.wet_w = area.coarse_w
 	m.water_tile.resize(m.w * m.h)
 	m.wall_tile.resize(m.w * m.h)
+	m.pillar_tile.resize(m.w * m.h)
 	m.slow_tile = area.slow.duplicate()
 	for ty in m.h:
 		var row: String = area.tiles[ty]
@@ -62,6 +66,10 @@ static func from_area(area: RefCounted, zone_id: String) -> GameMap:
 			var lg: Dictionary = area.legend.get(row[tx], {})
 			var tags: Array = lg.get("tags", [])
 			m.wall_tile[ty * m.w + tx] = 1 if tags.has("wall") else 0
+			m.pillar_tile[ty * m.w + tx] = 1 if lg.get("name", "") == "pillar" else 0
+	for o: Dictionary in area.objects:
+		if HEAVY.has(o.kind):                        # its box, a little inside its tiles (world.js:822)
+			m.covers.append({"name": HEAVY[o.kind], "rect": Rect2(o.tile[0] * T + 3, o.tile[1] * T + 4, o.size[0] * T - 6, o.size[1] * T - 4)})
 	m.spawns = area.spawns
 	m.display_name = area.name
 	var enter: Variant = area.info.get("enter")
@@ -136,6 +144,19 @@ func slow_at(px: float, py: float) -> bool:
 	if tx < 0 or ty < 0 or tx >= w or ty >= h:
 		return false
 	return slow_tile[ty * w + tx] == 1
+
+
+## Something heavy standing here that stops a wave rolling along the floor: "wall", "pillar", a cover's name, or "".
+func heavy_at(px: float, py: float) -> StringName:
+	var i := floori(py / T) * w + floori(px / T)
+	if px < 0.0 or py < 0.0 or px >= w_px or py >= h_px:
+		return &""
+	if wall_tile[i] == 1:
+		return &"pillar" if not pillar_tile.is_empty() and pillar_tile[i] == 1 else &"wall"
+	for c in covers:
+		if (c.rect as Rect2).has_point(Vector2(px, py)):
+			return c.name
+	return &""
 
 
 func is_water_tile(tx: int, ty: int) -> bool:

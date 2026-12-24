@@ -4,6 +4,8 @@ extends RefCounted
 
 ## Monster id -> its script. One line per boss (paths, so a script that isn't written yet costs nothing).
 const SCRIPTS := {
+	&"prior": "res://game/rules/bosses/prior.gd",
+	&"bellringer": "res://game/rules/bosses/bellringer.gd",
 }
 
 

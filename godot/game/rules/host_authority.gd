@@ -117,3 +117,5 @@ func _run_timers() -> void:
 			var m := s.mob(t.data.mob)
 			if m:
 				s.mobs.erase(m)
+		elif t.kind == &"call":                       # a boss script's own "a moment later": fn(state)
+			t.data.fn.call(s)
