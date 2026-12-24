@@ -514,7 +514,7 @@ function* paintWaterGen(A,g,groundOf){ // pauses after each water-edge tile
   for(const [tx,ty] of near){const isW=groundOf(tx,ty)==='water';
     for(let oy=0;oy<T;oy++)for(let ox=0;ox<T;ox++){const px=tx*T+ox,py=ty*T+oy,v=V(px,py);
       const bankW=0.07+0.13*NB(px,py); // the wet strip changes width along the bank
-      if(v<0){
+      if(v<0){if(tun1On(A))continue; // TUN1 painted its own wet bank
         if(v>-bankW)put(px,py,cave?(ah(px,py,5)<0.5?'#2a231b':'#241e17'):(ah(px,py,5)<0.6?AP.mud:(ah(px,py,6)<0.5?'#2c2820':AP.mudDk))); // wet mud
         else if(isW)put(px,py,groundPatch(bankOf(tx,ty,ox,oy),px,py,A.patch)); // land biting into a water tile
         continue}
@@ -594,6 +594,7 @@ function* paintGroundGen(A,g,groundOf){ // pauses after each row of tiles (see B
   g2Cob(A,types,at,d32,W,H); // COB1 draft, ?cob2 only (Town 1)
   crypt3Px(A,types,at,d32,W,H); // CRYPT3: the crypt's broken slabs
   d1Px(A,types,at,d32,W,H); // D1PASS: Dungeon 1's stone and water
+  yield* tun1PxGen(A,types,at,d32,W,H); // TUN1 draft, ?tun1=A|B only
   gyMood(A,d32,W,H); // GRD3 (live): the graveyard's darker ground with a lead-in from the crossroads
   putPx(g,img);
   if(!readsPixels())A.groundPx=img.data; // the minimap's colours when this browser can't read the canvas back (Firefox privacy)
@@ -660,6 +661,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
       else if(gname==='floor'&&(crypt3On(A)||d1On(A))||(gname==='flood'||gname==='drained')&&d1On(A)){}
       else if(gname==='steps'&&d1On(A)){if(i===0)(ty<10?d1Steps:d1StepsUp)(R,A,tx,ty,bx,by)}
       else if(gname==='floor'){if(i===0){R(bx,by+15,16,1,AP.flrLine);R(bx+((ty%2)?7:15),by,1,16,AP.flrLine)}else if(i===1&&r1<0.3)R(x,y,3,1,AP.flrLine);else if(i===2&&r1<0.2)R(x,y,1,1,AP.boneDk)}
+      else if(gname==='cave_dirt'&&tun1On(A)){}
       else if(gname==='cave_dirt'){
         if(i<2)R(x,y,1,1,AP.caveHi);else if(i===2)R(x,y,2,1,AP.caveDk);
         // drips darken the dirt (mushrooms at the foot of the walls: paintEarthWalls)
@@ -670,6 +672,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
         for(let k=0;k<3;k++){const y0=by+3+k*5;for(let p=0;p<16;){const n=Math.min(16-p,3+Math.floor(ah(tx*5+k,ty*3+p,93)*6)),w=ah(tx+p,ty+k,94)<0.3?1:0;
           if(ah(tx*7+p,ty+k,95)<0.78){R(bx+p,y0+w,n,1,AP.caveDk);R(bx+p,y0+w-1,n,1,AP.caveHi)}p+=n+1}}
         R(bx+2+Math.floor(ah(tx,ty,96)*9),by+12,1,2,AP.mudDk);R(bx+4+Math.floor(ah(tx,ty,96)*9),by+12,1,2,AP.mudDk)} // a split hoof print going in
+      else if(gname==='dirt_slope'&&tun1On(A)){if(i===0)tun1Ramp(A,R,tx,ty,bx,by)}
       else if(gname==='dirt_slope'&&i===0){for(let k=0;k<4;k++){R(bx,by+k*4,16,3,k%2?'#3a3026':'#463a2c');R(bx,by+k*4,16,1,AP.root)}R(bx+3,by,1,16,AP.root);R(bx+11,by+2,1,14,AP.rootHi)}
       // Wolfwood floor (v0.40): rusty needles, soft moss, grey blight with ash and cracks, ferns.
       else if(gname==='needles'&&n2On(A)){}else if(gname==='moss'&&n2On(A)){if(i===3&&r1<0.3)R(x,y,1,1,'#7a8a4a')} // GRD2 draft: its own clusters (needles2Detail)
@@ -695,7 +698,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
     }
     }
     // Where a neighbour's ground spills into this tile, give it that ground's own little details too.
-    for(let i=0;i<4;i++){const x=bx+Math.floor(ah(tx,ty,60+i)*16),y=by+Math.floor(ah(tx,ty,70+i)*16),e=egAt(x,y);if(e!==gname)groundDetail(R,e,x,y,ah(tx,ty,80+i))}
+    if(!tun1On(A))for(let i=0;i<4;i++){const x=bx+Math.floor(ah(tx,ty,60+i)*16),y=by+Math.floor(ah(tx,ty,70+i)*16),e=egAt(x,y);if(e!==gname)groundDetail(R,e,x,y,ah(tx,ty,80+i))}
     // Tree variety (v0.50): seedlings, small ferns and fallen twigs on open ground beside trees, so a wood has something growing between the trunks.
     // Ground only: you walk over them, and the trees still draw over them.
     {const nb=m=>[[0,1],[0,-1],[1,0],[-1,0]].some(([dx,dy])=>name(tx+dx,ty+dy)===m);const here=name(tx,ty);
@@ -1478,7 +1481,7 @@ function* paintEarthWallsGen(A,g,name){ // pauses after each row of pixels
   if(!any)return;
   const E=earthWallField(A,name),W=A.w*T,H=A.h*T,N1=E.N1;
   const M=new Uint8Array(W*H);
-  for(let py=0;py<H;py++){for(let px=0;px<W;px++)M[py*W+px]=E.at(px,py);yield}
+  if(A.tunM)M.set(A.tunM);else for(let py=0;py<H;py++){for(let px=0;px<W;px++)M[py*W+px]=E.at(px,py);yield} // (TUN1 has just worked it out)
   const wall=(x,y)=>x<0||y<0||x>=W||y>=H?1:M[y*W+x];
   const img=g.createImageData(W,H),d=img.data; // a blank layer laid over the ground (putOver): no pixel reads (v0.247)
   // Colours written as whole pixels (one 32-bit number each, in the byte order of this device) rather than four bytes apiece.
@@ -1490,7 +1493,7 @@ function* paintEarthWallsGen(A,g,name){ // pauses after each row of pixels
   // from the bottom up, instead of searching down from every wall pixel.
   const down=new Uint8Array(W*H);for(let px=0;px<W;px++){let n=255;for(let py=H-1;py>=0;py--){const i=py*W+px;if(!M[i]){n=0;continue}n=n>=EARTH_FACE?255:n+1;down[i]=n<=EARTH_FACE?n:0}}
   for(let py=0;py<H;py++){for(let px=0;px<W;px++){
-    if(!wall(px,py)){if(wall(px,py-1)&&py>0&&ah(px,py,41)<0.8)put(px,py,'#241e17');else if(wall(px,py-2)&&py>1&&ah(px,py,42)<0.4)put(px,py,'#2a231b');continue} // damp shadow at the foot
+    if(!wall(px,py)){if(tun1On(A))continue;if(wall(px,py-1)&&py>0&&ah(px,py,41)<0.8)put(px,py,'#241e17');else if(wall(px,py-2)&&py>1&&ah(px,py,42)<0.4)put(px,py,'#2a231b');continue} // damp shadow at the foot
     const k=down[py*W+px];
     if(k){ // the soil face
       if(k===1)put(px,py,AP.out);
@@ -1503,7 +1506,7 @@ function* paintEarthWallsGen(A,g,name){ // pauses after each row of pixels
     else if(!wall(px-1,py)||!wall(px+1,py))put(px,py,'#1f1913'); // a thin rim on the sides
     else put(px,py,ah(px,py,44)<0.02?'#211b15':AP.earth)}yield}
   yield* putOverGen(g,img);
-  const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+  const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};if(tun1On(A)){tun1Foot(A,R,wall,W,H,name);A.tunG=A.tunM=null}
   // Where a face column ends: the last wall pixel above the floor, searched down from y0. -1 if there's no full face there.
   const footAt=(x,y0,y1)=>{for(let y=y0;y<y1&&y<H-1;y++)if(wall(x,y)&&!wall(x,y+1)){for(let s=1;s<EARTH_FACE;s++)if(!wall(x,y-s))return -1;return y}return -1};
   for(let ty=0;ty<A.h;ty++)for(let tx=0;tx<A.w;tx++){const n=name(tx,ty);if(n!=='earth_wall'&&n!=='rat_hole')continue;
@@ -2660,6 +2663,7 @@ function drawObj(g,R,o){
       if(y%4===2)R(cx-hw,yy,2*hw,1,'#4a3a29');if(y>1&&y<h-2)R(cx-hw+1,yy,1,1,y%3?'#7a6a54':'#8f7e64')}
     R(cx-1,foot-h,2,1,'#9a8a70');R(cx-6,foot-2,12,2,AP.out);R(cx-5,foot-2,10,1,AP.earthFace2);R(cx-5,foot-2,4,1,AP.earthFace); // flowstone skirt
     R(cx+3,foot-3,1,1,'#2e241a');return}
+  if(k==='light_shaft'&&tun1On(PAINT_A))return; // TUN1: no pale specks, the floor there is its own (B: moss)
   if(k==='light_shaft'&&d1On(PAINT_A)){d1Rubble(R,X,Y);return true}
   if(k==='light_shaft'){
     // A crack of daylight from above: paler dirt and a few pale specks (the beam and dust are lit live).
@@ -3431,6 +3435,126 @@ function crypt3Wall(R,bx,by){
    four flat tones with the drowned slabs showing through near the edge. When the whole room floods, the risen water is shallow
    (slabs show everywhere) and the pool still reads as the deep part. Drained: a damp sunken basin, a silt line round it, a
    few puddles (PRIOR4: a little grimy, never mossy). The painter's own hash only (no rng). */
+/* ---------- TUN1 the rat tunnel's floor (Art 2 DRAFT, Dec 23; only with ?tun1=A or ?tun1=B) ----------
+   Owner: "the lit floor is plain sand: dirt, roots, puddles, rough rock edges". A dug burrow: earth trodden smooth and paler
+   along the ways feet and rats really take (TUN1_WALK, door to door, plus a thin run to every rat hole), crumbly clods and
+   pebbles toward the walls, the walls' foot broken by slumped earth and stones, roots in from the walls (thick under the
+   crossroads' trees, few deep down), cold damp earth round the pool, claw marks and crumbs by the den. A = quieter, B = richer.
+   Two halves: tun1PxGen paints every floor pixel (in paintGroundGen), tun1Foot lays what leans on the walls (in
+   paintEarthWallsGen, under the holes and mushrooms). Only looks: walking, wading and hitboxes read the tiles as before.
+   Stable: the painter's own hash and noise only (ah/noiseGrid), never rng() or rnd(). */
+const TUN1=typeof location!=='undefined'&&(/[?&]tun1=([AB])\b/.exec(location.search)||[])[1]||'';
+const tun1On=A=>!!TUN1&&A.id==='rat_tunnel';
+// where people and rats walk, in tiles (middle of a tile = .5): sinkhole, the west crawl, the warren, side burrow, round the pool, the squeeze, the den
+const TUN1_WALK=[[[8,2],[8.2,5],[9,7.5],[13,8.2],[17,9.6],[21,9.4],[24.5,7.8],[29,6.4],[32,4.6]],[[8.6,7],[7.6,9.5],[7,12],[7,15],[8.2,17.6],[9.6,19.6],[12.5,20.4],[17,20.2],[19.6,18]],
+  [[21,9.4],[21.4,12],[20,14.5],[19.8,18],[18.6,20.6],[20.4,24],[21.6,26.8],[25,28.4],[29,29.8],[33,30.6]],[[24,9.6],[26.6,11.6],[28.4,13.6],[28.5,17],[29.4,20],[30.2,22.5],[31.6,25.4],[32,28],[33.4,29]],[[9.4,20],[9.2,22.5],[10,25.4],[13,26.6],[18,26.4],[21.4,26.6]]];
+const TUN1P={worn:['#4d4031','#483b2d','#54473a'],base:['#3a3027','#342b23','#3f352a'],loose:['#2e2620','#29221d','#332a22'],damp:['#2c2721','#28241f','#312b24'],wet:['#211e1b','#1d1b19','#25211d']};
+function* tun1PxGen(A,types,at,d32,W,H){
+  if(!tun1On(A))return;const B=TUN1==='B',pack=h=>(255<<24)|(parseInt(h.slice(5,7),16)<<16)|(parseInt(h.slice(3,5),16)<<8)|parseInt(h.slice(1,3),16);
+  const PK={};for(const k in TUN1P)PK[k]=TUN1P[k].map(pack);const memo={},hx=h=>memo[h]||(memo[h]=pack(h));
+  const shade=(c,k)=>(255<<24)|(Math.round(((c>>16)&255)*k)<<16)|(Math.round(((c>>8)&255)*k)<<8)|Math.round((c&255)*k);
+  const name=(x,y)=>{const r=A.rows[y],t=r&&r[x];return t?AREA_TILES[t].name:''},groundOf=areaGroundOf(A);
+  // the drawn wall and water shapes (the same two fields the wall and water painters use)
+  const E=earthWallField(A,name),N=W*H,M=new Uint8Array(N),P=new Uint8Array(N),V=waterField(A,groundOf);
+  for(let y=0;y<H;y++){for(let x=0;x<W;x++)M[y*W+x]=E.at(x,y);if(y%16===15)yield}
+  for(let ty=0;ty<A.h;ty++)for(let tx=0;tx<A.w;tx++){let n=0;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)if(groundOf(tx+i,ty+j)==='water')n=1;
+    if(n)for(let y=ty*T;y<ty*T+T;y++)for(let x=tx*T;x<tx*T+T;x++)if(V(x,y)>=0)P[y*W+x]=1}
+  yield;
+  const GH=Math.ceil(H*1.5)+64,big=noiseGrid(W+64,GH,46,1001),mid=noiseGrid(W+64,GH,17,1002),sml=noiseGrid(W+64,GH,7,1003),jit=noiseGrid(W+64,GH,3,1004);
+  // the trodden ways, wandering a little; and a thin run from every rat hole to the nearest of them
+  const K=new Uint8Array(N),RN=new Uint8Array(N),mark=(a,x,y)=>{x|=0;y|=0;if(x>=0&&y>=0&&x<W&&y<H)a[y*W+x]=1},pts=[];
+  const line=(a,x0,y0,x1,y1,w,keep)=>{const n=Math.ceil(Math.hypot(x1-x0,y1-y0));for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=y0+(y1-y0)*i/n,q=x+(mid(x+20,y+20)-0.5)*w,r=y+(mid(x+44,y+9)-0.5)*w;mark(a,q,r);if(keep&&i%6===0)pts.push([q,r])}};
+  TUN1_WALK.forEach(L=>{for(let i=1;i<L.length;i++)line(K,L[i-1][0]*T,L[i-1][1]*T,L[i][0]*T,L[i][1]*T,22,1)});
+  if(B)for(let i=0;i<24;i++){const a=i*0.2618,b=a+0.2618;line(K,(35+Math.cos(a)*3.7)*T,(30.4+Math.sin(a)*2.7)*T,(35+Math.cos(b)*3.7)*T,(30.4+Math.sin(b)*2.7)*T,14)} // B: the rats' ring round Gnawbone's pile
+  const runs=[];for(let ty=0;ty<A.h;ty++)for(let tx=0;tx<A.w;tx++)if(name(tx,ty)==='rat_hole'){const x=tx*T+8,y=ty*T+18;let b=null,bd=150;pts.forEach(p=>{const d=Math.hypot(p[0]-x,p[1]-y);if(d<bd&&p[1]>y){bd=d;b=p}});if(b){line(RN,x,y,b[0],b[1],18);runs.push([x,y,b[0],b[1]])}}
+  const dW=g2Dist(M,W,H,34),dP=g2Dist(P,W,H,44);yield;const dK=g2Dist(K,W,H,26),dR=g2Dist(RN,W,H,8);yield;
+  // 1) what kind of earth each pixel is: 1 worn, 2 plain, 3 loose, 4 damp, 5 wet
+  const G=new Uint8Array(N);A.tunG=G;A.tunM=M;
+  // (each pixel looks its noise up a little off its own place, so no patch edge runs straight)
+  const wx=(x,y)=>x+6+(mid(y*1.3+5,x)-0.5)*11,wy=(x,y)=>(y+5+(mid(y+30,x+60)-0.5)*9)*1.5;
+  for(let y=0;y<H;y++){for(let x0=0;x0<W;x0++){const i=y*W+x0;if(M[i])continue;const x=wx(x0,y),v=wy(x0,y),s=(sml(x,v)-0.5)*0.55+(jit(x,v)-0.5)*0.22;
+    const wet=1-dP[i]/(3+mid(x+9,v)*5)+s*0.6,damp=1-dP[i]/(10+big(x,v)*30)+s*0.8,loose=1-dW[i]/(4+mid(x+31,v+7)*15)+s,worn=1-dK[i]/(7+mid(x+3,v+40)*12)+s*0.9,run=1-dR[i]/(2+sml(x+8,v)*2.5);
+    G[i]=wet>0.12?5:(worn>0.1&&dW[i]>3||run>0.2)?(damp>0.45?2:1):damp>0.16||big(x+30,v+50)+mid(x+70,v)*0.5+s*0.9>1.36?4:loose>0.08?3:2}
+    if(y%32===31)yield}
+  // 2) colour: flat tones in soft patches, and a trodden way sits a hair lower than the earth beside it
+  const KEY=['','worn','base','loose','damp','wet'],g=(x,y)=>x<0||y<0||x>=W||y>=H||M[y*W+x]?0:G[y*W+x];
+  for(let y=0;y<H;y++){for(let x0=0;x0<W;x0++){const i=y*W+x0,k=G[i];if(!k)continue;const x=wx(x0,y),v=wy(x0,y),L=PK[KEY[k]],n=mid(x+12,v+3)*0.6+sml(x+5,v+9)*0.4+(jit(x,v)-0.5)*0.06;
+    let c=n>0.6?L[2]:n<0.41?L[1]:L[0];const u=g(x0,y-1);
+    if(k===1&&u&&u!==1&&sml(x+20,v)>0.42)c=PK.loose[0];              // the far bank of the way: a broken dark step
+    else if(k!==1&&u===1&&sml(x+3,v+21)>0.5)c=hx('#5a4b3a');         // the near bank: its lip catches the light
+    d32[i]=c}if(y%32===31)yield}
+  const free=(x,y)=>x>1&&y>1&&x<W-1&&y<H-1&&!M[y*W+x]&&!P[y*W+x],px=(x,y,c)=>{if(free(x,y))d32[y*W+x]=typeof c==='string'?hx(c):c};
+  // the props' own tiles, so nothing is drawn half under one
+  const busy=new Set();A.objs.forEach(o=>{for(let j=-1;j<=(o.h||1);j++)for(let i=-1;i<=(o.w||1);i++)if(o.kind!=='light_shaft'&&o.kind!=='gnawed_bones')busy.add((o.x+i)+','+(o.y+j))});for(let y=0;y<A.h;y++)for(let x=0;x<A.w;x++){const n=name(x,y);if(n==='dirt_pile'||n==='bones')for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)busy.add((x+i)+','+(y+j))}
+  const clear=(x,y,w,h)=>{for(let j=-h;j<=h;j+=4)for(let i=-w;i<=w;i+=4){const a=x+i,b=y+j;if(!free(a,b)||busy.has((a>>4)+','+(b>>4))||dW[b*W+a]<3)return false}return true};
+  // 3) clods and pebbles: single lumps, thick by the walls, hardly any where it's trodden. Lit from the top left, dark underneath
+  for(let cy=0;cy*7<H;cy++){for(let cx=0;cx*8<W;cx++){const x=cx*8+Math.floor(ah(cx,cy,1010)*7),y=cy*7+Math.floor(ah(cx,cy,1011)*6),k=g(x,y);if(!k)continue;
+    const cl=mid(x+60,y*1.5+20),r=ah(cx,cy,1012),p=(k===3?0.62:k===2?0.13:k===4?0.16:k===5?0.05:0.05)*(0.35+cl*1.3);if(r>p)continue;
+    const L=PK[KEY[k===1?2:k]],stone=ah(cx,cy,1013)<0.2,w=2+Math.floor(ah(cx,cy,1014)*(k===3?4:2)),h=w>3?3:2,top=stone?hx('#686056'):shade(L[2],1.3),body=stone?hx('#494440'):shade(L[2],1.08),dk=shade(L[1],0.62);
+    for(let j=0;j<h;j++)for(let i=0;i<w;i++){if(w>2&&(j===0&&i===w-1||j===h-1&&i===0&&w>3))continue;px(x+i,y+j,j===0&&i<w-1?top:i===w-1||j===h-1?shade(body,0.85):body)}
+    for(let i=w>3?1:0;i<w;i++)px(x+i,y+h,dk);px(x+w,y+h-1,dk)}if(cy%8===7)yield}
+  // 4) dried cracks in the trodden earth: short, forked, never crossing a whole way
+  for(let cy=0;cy*40<H;cy++)for(let cx=0;cx*40<W;cx++){if(ah(cx,cy,1020)>0.5)continue;let x=cx*40+ah(cx,cy,1021)*40,y=cy*40+ah(cx,cy,1022)*40,a=ah(cx,cy,1023)*6.28;const n=9+Math.floor(ah(cx,cy,1024)*8);
+    for(let i=0;i<n;i++){if(g(x|0,y|0)!==1)break;px(x|0,y|0,'#33291f');if(g(x|0,(y|0)+1)===1&&i%3)px(x|0,(y|0)+1,'#584a3a');a+=(ah(cx*9+i,cy,1025)-0.5)*1.3;x+=Math.cos(a);y+=Math.sin(a)*0.7}}
+  // 5) puddles: a drip hollow under the sinkhole, the rest in the damp round the pool. Dark rim, still water, one glint
+  const pud=(x0,y0,rx,ry,s)=>{if(!clear(x0,y0,rx,ry))return;const f=(x,y)=>{const u=(x-x0)/rx,w=(y-y0)/ry,b=Math.atan2(w,u);return u*u+w*w-1-Math.sin(b*2+s)*0.3-Math.sin(b*3+s*2.3)*0.24-(sml(x+40,y*2)-0.5)*0.5};
+    for(let y=y0-ry-5;y<=y0+ry+5;y++)for(let x=x0-rx-6;x<=x0+rx+6;x++){const d=f(x,y);if(d>0.75)continue;
+      px(x,y,d>0.34?PK.damp[(x+y>>2)&1]:d>0?(f(x,y+1)<=0||f(x,y+2)<=0?'#17130f':'#1e1a16'):f(x,y-1)>0||f(x,y-2)>0?'#10181d':d>-0.45?'#2a3a3d':'#213034')}
+    for(let x=x0-rx;x<=x0+rx;x++)for(let y=y0;y<=y0+ry+2;y++)if(f(x,y)>0&&f(x,y-1)<=0&&x<x0+rx*0.5)px(x,y,'#4c4235'); // the near lip, wet and lit
+    const q=x0-(rx>>1);for(let i=0;i<Math.max(2,rx>>1);i++)px(q+i,y0-(ry>>2),'#445a5c');px(q+1,y0-(ry>>2),'#7f9694')};
+  (B?[[131,132,9,5,1],[300,366,11,5,2],[338,318,8,4,4],[176,436,9,4,0.5],[262,430,7,3,3],[116,297,7,4,5],[352,434,10,5,1.7],[430,470,8,4,2.6],[520,528,10,4,0.2],[126,262,6,3,3.3]]:[[131,132,8,4,1],[300,366,10,5,2],[176,436,8,4,0.5],[430,470,7,3,2.6]]).forEach(p=>pud(...p));
+  // 6) rats: paw prints on the runs, scrapes and claw marks, crumbs; thickest at the den
+  const den=(x,y)=>Math.max(0,1-Math.hypot(x-34*T,(y-29*T)*1.2)/170);
+  if(B)runs.forEach(([x0,y0,x1,y1],q)=>{const L=Math.hypot(x1-x0,y1-y0),ux=(x1-x0)/L,uy=(y1-y0)/L;for(let i=1;i*5<L-4;i++){if(ah(q,i,1030)<0.2)continue;const s=i%2?2:-2,x=Math.round(x0+ux*i*5-uy*s),y=Math.round(y0+uy*i*5+ux*s);if(!g(x,y)||g(x,y)===5)continue;px(x,y,'#241d17');px(x+1,y,'#241d17');px(x,y-1,'#2e261e');px(x,y+1,'#64543f')}});
+  for(let cy=0;cy*30<H;cy++)for(let cx=0;cx*30<W;cx++){const x=cx*30+Math.floor(ah(cx,cy,1040)*28),y=cy*30+Math.floor(ah(cx,cy,1041)*28),d=den(x,y),r=ah(cx,cy,1042);if(!clear(x,y,6,4)||g(x,y)===5)continue;
+    if(r<(B?0.09:0.04)+d*(B?0.3:0.14)){const f=ah(cx,cy,1043)<0.5?1:-1,n=6+Math.floor(ah(cx,cy,1044)*4);for(let c=0;c<3;c++)for(let i=c===1?-1:0;i<n;i++){const a=x+c*3+Math.round(i*0.55)*f,b=y+i-(n>>1);px(a,b,'#15100d');if(i>0)px(a+1,b,B?'#66553f':'#554737')}} // three claws, raked
+    else if(r>0.93-(B?0.06:0)-d*0.12){for(let j=-3;j<=3;j++)for(let i=-6;i<=6;i++){const e=i*i/36+j*j/9;if(e>1)continue;px(x+i,y+j,j<-1||e>0.75&&j<1?'#1e1914':j>1?'#4a3d2f':'#2a231c')}for(let i=0;i<7;i++){const a=x+7+Math.floor(ah(cx,i,1045)*7),b=y-2+Math.floor(ah(cy,i,1046)*6);px(a,b,'#54463a');px(a,b+1,'#241d17')}} // a shallow scrape, its earth thrown to one side
+    else if(r>0.5&&r<0.5+(B?0.1:0.04)+d*0.22){for(let i=0;i<4+d*4;i++){const a=x+Math.floor(ah(cx*3+i,cy,1047)*11)-5,b=y+Math.floor(ah(cx,cy*3+i,1048)*7)-3;if(d>0.35&&i%3===0){px(a,b,'#9a8f7a');px(a+1,b,'#776c5a');px(a,b+1,'#1d1713')}else{px(a,b,'#17120f');px(a+1,b,'#17120f');px(a,b-1,'#3a2f25')}}}} // crumbs, and gnawed splinters by the den
+  // 7) moss where the daylight lands under the sinkhole: the one green thing down here
+  if(B)A.objs.forEach(o=>{if(o.kind!=='light_shaft')return;const X=o.x*T+8,Y=o.y*T+9;for(let j=-7;j<=7;j++)for(let i=-12;i<=12;i++){const q=(a,b)=>a*a/144+b*b/49+(sml((X+a)*1.7+9,(Y+b)*2.6)-0.5)*2.6<0.55;if(!q(i,j)||g(X+i,Y+j)<1)continue;const h=ah((X+i)>>1,Y+j,1049);px(X+i,Y+j,!q(i,j-1)?(h<0.5?'#4f5733':'#424a2d'):!q(i,j+1)?'#23271b':h<0.25?'#3e462b':'#343c26')}});
+  // 8) the wall above throws its shadow on the floor, in two broken steps
+  for(let x=0;x<W;x++){let u=99;for(let y=0;y<H;y++){const i=y*W+x;if(M[i]){u=0;continue}u++;if(u<9&&!P[i]){const e=2+sml(x,y*1.5)*3;d32[i]=u<=e?shade(d32[i],0.58):u<=e+3?shade(d32[i],0.8):d32[i]}}}
+}
+// What leans on the walls: earth slumped over the foot of the face, fallen stones, roots down the face and out over the floor.
+function tun1Foot(A,R,wall,W,H,name){
+  const B=TUN1==='B',G=A.tunG,fl=(x,y)=>x>0&&y>0&&x<W&&y<H&&!wall(x,y)?G[y*W+x]:0,wet=(x,y)=>A.wetV(x,y)>-0.03;
+  const near=(x,y)=>Math.max(0,1-Math.hypot(x-8*T,y-5*T)/(17*T)),holes=A.holes.map(o=>[o.tx*T+8,o.ty*T+12]),byHole=(x,y,d)=>holes.some(h=>Math.abs(h[0]-x)<d&&Math.abs(h[1]-y)<d+4);
+  const foot=(x,y0,y1)=>{for(let y=y0;y<y1&&y<H-2;y++)if(wall(x,y)&&!wall(x,y+1))return y;return -1};
+  const stone=(x,y,w,h,s)=>{const c=s<0.5?['#6c645a','#4c4741','#332f2c']:['#5e5648','#443d34','#2d2823'];R(x+1,y+h,w-1,1,'#15110e');
+    for(let j=0;j<h;j++)for(let i=0;i<w;i++){const u=(i+0.5-w/2)/(w/2),v=(j+0.5-h/2)/(h/2);if(u*u*u*u+v*v*v*v*0.9+Math.abs(u*v)*0.5>(h>3?1.02:1.2))continue; // squarish but worn round
+      const q=j+(ah(x+i>>1,y,1078)<0.35?1:0);R(x+i,y+j,1,1,q<h*0.42&&i<w-1?c[0]:q<h*0.8&&i<w-1?c[1]:c[2])}};
+  // roots: a wandering line that thins and forks; a dark line under it, light along the top of the thick part
+  const root=(x,y,a,len,w0,s)=>{let out=0;const C=new Map(),go=(x,y,a,len,w0,s,d)=>{const a0=a;for(let i=0;i<len;i++){const w=Math.max(1,Math.round(w0*(1-i/len*0.85)));if(wall(x|0,y|0)){if(i>11)return}else out++;if(wet(x|0,y|0))return;
+        for(let k=0;k<w;k++){const q=Math.abs(Math.cos(a))>0.6?[x|0,(y|0)+k]:[(x|0)+k,y|0];C.set(q[0]+','+q[1],w)}
+        a+=(ah(s,i>>2,1061)-0.5)*0.42+(a0-a)*0.06;if(i%11===10)a+=(ah(s,i,1062)-0.5)*1.1;x+=Math.cos(a);y+=Math.sin(a)*0.8;
+        if(d<2&&i>5&&ah(s,i,1063)<0.06)go(x,y,a+(ah(s,i,1064)<0.5?-0.7:0.7),(len-i)*0.7,w*0.8,s*7+i,d+1)}};
+    go(x,y,a,len,w0,s,0);if(out<14)return;const P=[...C].map(([k,w])=>{const q=k.split(',');return [+q[0],+q[1],w]}),has=(x,y)=>C.has(x+','+y);
+    P.forEach(([x,y])=>{if(!has(x,y+1))R(x,y+1,1,1,'#17120f')});P.forEach(([x,y,w])=>R(x,y,1,1,w>1&&!has(x,y-1)?'#80694d':w>1&&!has(x,y+1)?'#453524':w>1?'#5f4b35':'#594631'))};
+  // the sinkhole room and the ways out of it: the crossroads' trees stand right above, so the big roots are placed by hand
+  (B?[[148,44,1.0,46,4],[62,92,0.25,58,4],[226,112,2.75,58,4],[78,56,1.0,30,3],[84,172,0.5,34,3],[154,164,3.5,46,3],[277,135,1.3,36,3],[64,118,0.5,34,2]]:[[148,44,1.0,34,3],[62,92,0.25,40,3],[226,112,2.75,38,3]]).forEach(([x,y,a,l,w],i)=>root(x,y,a,l,w,5000+i*31));
+  for(let ty=0;ty<A.h;ty++)for(let tx=0;tx<A.w;tx++){const n=name(tx,ty);if(n!=='earth_wall'&&n!=='rat_hole')continue;const open=(a,b)=>{const m=name(a,b);return m&&m!=='earth_wall'&&m!=='rat_hole'},bx=tx*T,by=ty*T;
+    if(open(tx,ty+1)&&n!=='rat_hole'){ // a face
+      if(ah(tx,ty,1050)<0.42){const x0=bx+3+Math.floor(ah(tx,ty,1051)*10),f=foot(x0,by,by+22),rx=6+Math.floor(ah(tx,ty,1052)*6),up=3+Math.floor(ah(tx,ty,1053)*4);
+        if(f>=0&&!byHole(x0,f,rx+7)){for(let i=-rx;i<=rx;i++){const e=1-i*i/(rx*rx),h=Math.round(up*e+(ah(tx*5+i,ty,1054)-0.5)*1.4),l=Math.round(4*Math.sqrt(e)+(ah((tx*T+i)>>1,ty,1055)-0.5)*1.6);
+            for(let y=-h;y<=l;y++){if(y>0&&!fl(x0+i,f+y))continue;const t=(y+h)/(h+l+1)+i/rx*0.22;R(x0+i,f+y,1,1,t<0.16?'#5c4a37':t<0.5?'#483a2b':t<0.8?'#3a2f24':'#2b231b')}if(e>0.1)R(x0+i,f+l+1,1,1,'#17130f')}
+          for(let k=0;k<5;k++){const a=x0-rx+Math.floor(ah(tx,ty*3+k,1056)*rx*2),b=f-1+Math.floor(ah(tx*3+k,ty,1057)*6);R(a,b,2,1,'#665340');R(a,b+1,2,1,'#241d16')}
+          if(ah(tx,ty,1058)<0.6)stone(x0-4+Math.floor(ah(tx,ty,1059)*6),f+1,5+Math.floor(ah(tx,ty,1060)*4),4,ah(tx,ty,1066))}}
+      else if(ah(tx,ty,1067)<0.4){const x=bx+1+Math.floor(ah(tx,ty,1068)*8),f=foot(x+2,by,by+22);if(f>=0&&!byHole(x,f,13)){stone(x,f-1,6+Math.floor(ah(tx,ty,1069)*3),4,ah(tx,ty,1070));if(ah(tx,ty,1071)<0.6)stone(x+8,f+2,4,3,0.7)}}
+      const c=near(bx,by);if((bx>290||by>190)&&ah(tx,ty,1072)<(B?0.1+c*0.3:0.03+c*0.12)){const x=bx+3+Math.floor(ah(tx,ty,1073)*10),f=foot(x,by,by+22);if(f>=0&&!byHole(x,f,12))root(x,f-8,1.57+(ah(tx,ty,1074)-0.5)*0.9,20+c*(B?32:22)*(0.5+ah(tx,ty,1075)),(c>0.4?3:2)*(B?1:0.8),tx*97+ty)}}
+    else{ // the sides and the near edge: stones and lumps lean out of the rock, breaking its clean line; a root now and then
+      [[1,0],[-1,0],[0,-1]].forEach(([dx,dy],q)=>{if(ty<3||!open(tx+dx,ty+dy)||ah(tx*3+q,ty,1080)>(ah(tx>>2,ty>>2,1079)<0.4?0.75:0.16))return;let x=bx+8,y=by+3+Math.floor(ah(tx,ty*3+q,1081)*10);if(dy){x=bx+3+Math.floor(ah(tx,ty*3+q,1081)*10);y=by+8}
+        for(let k=0;k<20&&wall(x,y);k++){x+=dx;y+=dy}if(!fl(x,y))return;const c=near(bx,by);
+        if(!dy&&(bx>290||by>190)&&ah(tx,ty*3+q,1082)<(B?0.1+c*0.2:c*0.08)){root(x-dx*3,y,dx>0?0.3:2.8,26+c*20,c>0.4?3:2,tx*89+ty+q);return}
+        const w=4+Math.floor(ah(tx*3+q,ty,1083)**1.6*9),h=w>8?6:w>6?4:3;stone(dx>0?x-3:dx<0?x-w+3:x-(w>>1),dy?y-2:y-1,w,h,ah(tx,ty,1084));
+        if(ah(tx*3+q,ty,1085)<0.55){const z=dx>0?x+w-3:dx<0?x-w-1:x+w;if(fl(z,y+2))stone(z,y+1,3,2,0.8)}})}}
+}
+// The way up to the daylight: earth trodden into broken steps (the old root ladder read as a grate), a root or two across them.
+function tun1Ramp(A,R,tx,ty,bx,by){
+  const lip=(X,k)=>17+k*8+Math.round(Math.sin(X*0.13+k*2.1)*1.6+Math.sin(X*0.31+k)*0.7)+((X-112)*[3,-2,2,-3][k&3]/32|0); // where step k's root lies at X
+  for(let y=0;y<T;y++)for(let x=0;x<T;x++){const X=bx+x,Y=by+y,e=Math.min(X-7*T,9*T-1-X)+ah(X>>2,Y>>2,1090)*3;let d=9;for(let k=0;k<4;k++){const q=Y-lip(X,k);if(q>=0&&q<d)d=q}
+    const th=ah(Math.floor((Y-14)/8),3,1093)<0.5?2:3,gone=e<3;
+    R(X,Y,1,1,gone?'#2b231b':d===0?'#7a644a':d<th-1?'#5f4b35':d===th-1?'#3f3122':d===th?'#1f1813':d===th+1?'#352b21':Y<30?'#54473a':'#4b3f30')}
+}
 const D1LOOK=!(typeof location!=='undefined'&&/[?&]d1=0\b/.test(location.search));
 const d1On=A=>D1LOOK&&IN_D1(A); // both floors (owner, Dec 23 22:26: "all of Dungeon 1 and like all the other dungeons moving forward ... our new starting point"): a new dungeon's id goes in IN_D1
 // The stream (owner, Dec 23 22:08: "connect the leaking water stream on the stairs to the pool in the middle ... to make it make sense"):
