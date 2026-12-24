@@ -784,8 +784,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
         drawRock(R,bx,by,!rk(tx,ty+1)&&ty+1<A.h,!rk(tx,ty-1)&&ty>0,ah(tx,ty,9));if(crypt3On(A)&&!rk(tx,ty+1)&&ty+1<A.h)crypt3Wall(R,bx,by);if(d1On(A)&&!rk(tx,ty+1)&&ty+1<A.h){d1Wall(R,bx,by);if(ty<10){const l=name(tx+1,ty)==='steps',q=name(tx-1,ty)==='steps';if((l||q)&&!rk(tx,ty+1)){if(D1STAIR==='C')d1Monk(R,bx,by,q);else cpPic(R,bx,by,'sconce')}}}}
       else if(n==='bones')drawBones(R,bx,by,ah(tx,ty,11));
       else if(n==='stairs'){const W_=m=>m==='rock'||m==='bone_niche';drawCutStairs(R,bx,by,W_(name(tx-1,ty)),W_(name(tx+1,ty)),name(tx,ty-1)==='stairs')}
-      else if(n==='stone_wall'){const isW=(x,y)=>{const m=name(x,y)||joinName(A,x,y);return m==='stone_wall'||m==='gate'||A.objs.some(o=>o.kind==='town_gate'&&x>=o.x&&x<o.x+o.w&&y>=o.y+o.h-1&&y<o.y+o.h)}; /* v0.172: runs on under the gatehouse's towers */ (GATE2_TAKE&&GATE2_AREAS[A.id]?gate2Wall:drawStoneWall)(R,g,bx,by,isW(tx,ty-1),isW(tx,ty+1),isW(tx+1,ty),isW(tx-1,ty),tx,ty)}
-      else if(n==='stone_wall'){const isW=(x,y)=>{const m=name(x,y)||joinName(A,x,y);return m==='stone_wall'||m==='gate'||A.objs.some(o=>o.kind==='town_gate'&&x>=o.x&&x<o.x+o.w&&y>=o.y+o.h-1&&y<o.y+o.h)}; /* v0.172: runs on under the gatehouse's towers */ drawStoneWall(R,g,bx,by,isW(tx,ty-1),isW(tx,ty+1),isW(tx+1,ty),isW(tx-1,ty),tx,ty)}
+      else if(n==='stone_wall'){const isW=(x,y)=>{const m=name(x,y)||joinName(A,x,y);return m==='stone_wall'||m==='gate'||A.objs.some(o=>o.kind==='town_gate'&&x>=o.x&&x<o.x+o.w&&y>=o.y+o.h-1&&y<o.y+o.h)}; /* v0.172: runs on under the gatehouse's towers */ (IN_D1(A)&&D1LOOK&&GATE2_TAKE?d1StoneWall:GATE2_TAKE&&GATE2_AREAS[A.id]?gate2Wall:drawStoneWall)(R,g,bx,by,isW(tx,ty-1),isW(tx,ty+1),isW(tx+1,ty),isW(tx-1,ty),tx,ty)}
       else if(n==='pillar'&&throneOn(A)){const r=ah(tx,ty,17);ctPic(R,bx,by,r<0.25&&ty>12?'pillar_c':'pillar_a')} // one style, fluted (owner, Dec 23: "the pillars aren't consistent ... keep it ... vertical"); none broken in the throne room itself (rows 2-12)
       else if(n==='pillar'&&IN_D1(A)&&THRONESET)ctPic(R,bx,by,ah(tx,ty,17)<0.25?'pillar_c':'pillar_a'); // the crypt's fluted pillars; broken ones where they always were
       else if(n==='pillar')drawColumn(R,g,bx,by,ah(tx,ty,17));
@@ -3477,14 +3476,11 @@ function d1Px(A,types,at,d32,W,H){
       const o=dO[i];if(o<4+mid(x+3,y)*5)c=mix(shade(c,0.8),SEA[1],0.16);                // wet where the water laps
       if(y>0&&pool[i-W])c=shade(TONE[2][0],1.12);                                         // the near rim, lit on its broken lip
       d32[i]=up<8?shade(c,up<3?0.62:up<5?0.78:0.9):c;continue}
-    if(drained){ // what still runs: the last puddle and the stream out of it
-      const px=x-D1ST.x-8,py=(y-D1ST.end)*2.1,pd=Math.hypot(px,py)+(mid(x,y)-0.5)*12,run=d1InStream(x,y);
-      if(run||pd<21){const e=run?d1Stream(y)[1]-Math.abs(x+0.5-d1Stream(y)[0]):9;c=mix(e<1.2&&pd>=20?SEA[0]:SEA[1],c,0.22);
-        if(run&&e<1&&ah(x>>1,y>>1,981)<0.45)c=shade(EDGE,0.8);else if(run&&ah(x,y>>2,982)<0.09)c=RIP;else if(!run&&ah((x+y*3)>>2,y,983)<0.06)c=RIP;
-        d32[i]=up<8?shade(c,up<3?0.7:0.9):c;continue}}
+    const run=drained&&d1InStream(x,y);
+    if(run&&y<D1ST.rim){c=mix(shade(c,0.8),SEA[2],0.2);d32[i]=up<8?shade(c,up<3?0.7:0.9):c;continue} // the worn channel: wet stone (the water on it moves: d1Flow)
     // the pool: how far down from the far rim (its stone face shows), then the water by depth
     let k=0;const fh=drained?5:3;while(k<fh&&y-k-1>=0&&pool[(y-k-1)*W+x])k++;
-    if(k<fh){c=k===0?CRK:FACE[Math.floor(ah(x>>3,y>>2,953)*3)];if(risen)c=mix(shade(c,0.8),SEA[2],0.65);else if(!drained&&k===fh-1&&ah(x>>2,y,954)<0.7)c=shade(EDGE,0.75);d32[i]=c;continue}
+    if(k<fh&&!run){c=k===0?CRK:FACE[Math.floor(ah(x>>3,y>>2,953)*3)];if(risen)c=mix(shade(c,0.8),SEA[2],0.65);else if(!drained&&k===fh-1&&ah(x>>2,y,954)<0.7)c=shade(EDGE,0.75);d32[i]=c;continue}
     const dep=dS[i]+(mid(x+13,y*1.3)-0.5)*11;
     if(drained){c=joint?SILT2:mix(shade(c,0.66),SEA[3],0.3);if(joint&&mid(x+30,y)>0.62)c=mix(SILT,SILT2,0.5);
       if(dS[i]<4+mid(x,y)*5)c=mix(c,SILT2,0.3);                                             // a soft band of silt the water left round the edge
@@ -3516,9 +3512,33 @@ function d1Lap(A,W,H,pool,wall,N,pack){
       if(Math.abs(s-e)<0.62){if(ah(gx>>1,gy>>1,957)<0.72)pd[j]=ah(gx>>2,gy>>1,960)<0.4?LINE:LINE2;else if(s>0)pd[j]=FILM}
       else if(s<e&&s>0)pd[j]=FILM}                                                                       // the thin film over the stone
     gd.putImageData(id,0,0);gw.putImageData(iw,0,0);out.dry.push(cd);out.wet.push(cw)}
-  return out}
+  out.flow=d1Flow(N);return out}
+/* The stream (his note, Dec 23 22:16: "more natural, more seamless, not as like hard cut on the lines"): see-through water laid over the
+   stone, thinning out to nothing at an uneven edge instead of an outline. Its light is long soft streaks that follow the bend and
+   slide downstream without a break, from the last puddle, over the floor, over every step (a lip only catches a little more light,
+   a drop is a little darker). 32 pictures, 1 px of travel each, a second faster streak on top; both come round exactly, so no jump. */
+const FLOW={n:32,step:0.075,x:320,y:16,w:112,h:164};
+function d1Flow(N){const P=32,cell=(a,b,k)=>ah(((a%64)+64)%64,((b%k)+k)%k,985+k),sm=v=>v*v*(3-2*v);
+  const wave=(u,v,cu,cv)=>{const k=P/cv,a=u/cu,b=v/cv,i=Math.floor(a),j=Math.floor(b),fa=sm(a-i),fb=sm(b-j);return (cell(i,j,k)*(1-fa)+cell(i+1,j,k)*fa)*(1-fb)+(cell(i,j+1,k)*(1-fa)+cell(i+1,j+1,k)*fa)*fb}; // soft noise that repeats every P px along the flow
+  const F=[],foot=D1ST.top;
+  for(let f=0;f<FLOW.n;f++){const c=document.createElement('canvas');c.width=FLOW.w;c.height=FLOW.h;const g=c.getContext('2d'),im=g.createImageData(FLOW.w,FLOW.h),D=im.data;
+    for(let y=0;y<FLOW.h;y++){const gy=y+FLOW.y,on=gy<foot,d=foot-1-gy;let n=0,k=0,t=null;if(on){while(D1TREAD[n+1]&&D1TREAD[n+1][0]<=d)n++;t=D1TREAD[n];k=d-t[0]}
+      const st=d1Stream(foot),[sc,sh]=on?[st[0]+Math.sin(d/9)*0.8,6.4-d*0.09]:d1Stream(gy),q=on?1-n*0.1:1;
+      for(let x=0;x<FLOW.w;x++){const gx=x+FLOW.x,u=gx+0.5-sc,rag=(N.sml(gx,gy)-0.5)*0.5+(N.mid(gx,gy)-0.5)*0.5;
+        let e=gy<D1ST.end+4?1-Math.abs(u)/(sh+1.8)+rag*1.1:-1;const px=gx-D1ST.x-8,py=(gy-D1ST.end)*2.1,pud=(1-Math.hypot(px,py)/25)*1.3+rag*0.7,still=pud>e;if(still)e=pud; // the puddle it comes out of
+        if(e<=0)continue;let a=e<0.14?0.16:e<0.3?0.32:e<0.5?0.48:0.6;
+        let l=wave(u+40,gy+f,2.6,16)*0.65+wave(u+90,gy+f*2,1.7,8)*0.35;l=still?0.25+0.2*l:Math.max(0,l-0.34)*1.5;l*=Math.min(1,e*2.2); // streaks fade toward the edge
+        if(on){if(k===0){l+=0.2;a+=0.08}else if(k===t[1]-1){l*=0.55;a+=0.12}}
+        const gl=!still&&e>0.35&&wave(u+20,gy+f*2,1,8)>0.86; // a glint riding the fast streaks
+        const o=(y*FLOW.w+x)*4,m=gl?1.35:l<0.1?0:l<0.24?0.18:l<0.42?0.36:l<0.62?0.56:0.78; // a few flat tones, so it stays pixels and not smoke
+        D[o]=(34+92*m)*q;D[o+1]=(66+104*m)*q;D[o+2]=(78+94*m)*q;D[o+3]=Math.min(255,(a+0.22*m)*255)}}
+    g.putImageData(im,0,0);F.push(c)}
+  return F}
+function d1FlowDraw(A){const P=A.lap;if(!P||!P.flow||!A.drained)return;if(!P.t0)P.t0=time;
+  if(FLOW.x>camX+VW||FLOW.y>camY+VH||FLOW.x+FLOW.w<camX||FLOW.y+FLOW.h<camY)return;
+  lx.globalAlpha=Math.min(1,(time-P.t0)/1.5);lx.drawImage(P.flow[Math.floor(time/FLOW.step)%FLOW.n],FLOW.x,FLOW.y);lx.globalAlpha=1}
 // render.js, on the ground, under everyone: whichever loop fits the room right now.
-function d1LapDraw(A){const P=A.lap;if(!P||A.drained||A.drain)return;const L=A.locks[0],full=L.shut&&!L.rise,im=P[full?'wet':'dry'][Math.floor(time/LAP.step)%LAP.n];
+function d1LapDraw(A){d1FlowDraw(A);const P=A.lap;if(!P||A.drained||A.drain)return;const L=A.locks[0],full=L.shut&&!L.rise,im=P[full?'wet':'dry'][Math.floor(time/LAP.step)%LAP.n];
   if(P.x>camX+VW||P.y>camY+VH||P.x+im.width<camX||P.y+im.height<camY)return;lx.drawImage(im,P.x,P.y)}
 // The wall over it: two courses of dressed blocks, cold grey, a worn lip, and the tide line the flood has left along its foot.
 function d1Wall(R,bx,by){
@@ -3528,6 +3548,20 @@ function d1Wall(R,bx,by){
       const j=x+o===a,c=B[Math.floor(ah(n,by+k,964)*4)];R(x,y,1,3,j?J:c);if(!j)R(x,y,1,1,ah(n,by+k,965)<0.7?'#525763':c);R(x,y+3,1,1,J)}
     if(ah(x>>1,by,966)<0.75)R(x,by+12,1,1,'#5b5f58');R(x,by+13,1,2,ah(x>>2,by,967)<0.3?'#27332f':'#2a2f38'); // tide line, wet below it
     if(ah(x,by,968)<0.07)R(x,by+8,1,4,'#2f3540');R(x,by+15,1,1,'#14161d')}}
+// The monks' dressed stone walls (the hall, the cistern, the wisp hall, the sanctum; owner, Dec 23 22:18: "the walls are an old pass, maybe we
+// could redo those"): the town's new wall pictures (GATE1, approved) in this place's colder, darker stone, then what the water did to them:
+// a pale tide line with damp stone under it, long wet stains from the top, moss in the joints and weed hanging from the lip here and there.
+const D1WPAL={'0':'#15171e','1':'#232730','2':'#313641','3':'#404652','4':'#505663','5':'#626976','6':'#767d8a','7':'#8b929d',n:'#1a2824',o:'#263a31',p:'#35503f',q:'#47674f'};let D1WP=null;
+function d1StoneWall(R,g,bx,by,n,s,e,w,tx,ty){D1WP=D1WP||Object.assign({},GATE2.pal,D1WPAL);g.fillStyle='rgba(6,8,14,0.4)';if(!s||e||w)g.fillRect(w?bx:bx+3,by+16,(e?16:13)-(w?0:3),3);
+  const t=GATE2.walls[((n?1:0)|(s?2:0)|(e?4:0)|(w?8:0)).toString(16)+Math.floor(ah(tx,ty,181)*4)],px=[];
+  t.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.'){const X=bx+t.ox+x,Y=by+t.oy+y;R(X,Y,1,1,D1WP[r[x]]);if(X>=bx&&X<bx+16)px[(Y-by+8)*16+X-bx]=1}});
+  if(s&&!(e||w))return; // a wall running away from you shows only its top
+  const has=(x,y)=>px[(y+8)*16+x];
+  for(let x=0;x<16;x++){if(!has(x,13)||s&&x>2&&x<13)continue;const h=ah(bx+x>>1,ty,971);
+    if(h<0.72)R(bx+x,by+12,1,1,'#646a62');R(bx+x,by+13,1,2,ah(bx+x>>2,ty,972)<0.35?'#222d2b':'#262b35');                                      // tide line, damp foot
+    if(ah(bx+x,ty,973)<0.06)for(let y=7;y<12;y++)if(has(x,y))R(bx+x,by+y,1,1,y<10?'#2b313c':'#323844');}                                       // a wet stain
+  if(ah(tx,ty,974)<0.34){const x0=2+Math.floor(ah(tx,ty,975)*9);for(let k=0;k<4;k++){const h=2+Math.floor(ah(tx+k,ty,976)*6);for(let y=0;y<h;y++)if(has(x0+k,5+y))R(bx+x0+k,by+5+y,1,1,y===0?D1WPAL.q:y<h-1?D1WPAL.p:D1WPAL.o)}}  // weed from the lip
+  if(ah(tx,ty,977)<0.3){const x0=Math.floor(ah(tx,ty,978)*12);for(let k=0;k<4;k++)if(has(x0+k,11))R(bx+x0+k,by+(k%3?11:10),1,1,k%2?D1WPAL.p:D1WPAL.o)}} // moss in a joint
 // The steps down at the north end. What makes them read as stairs: they narrow as they go down (stepped side walls close in), each
 // tread is shorter than the one before, a bright lip over a black drop, no joints (even strips with joints read as brick).
 const D1TREAD=[[0,6],[6,5],[11,5],[16,4],[20,4],[24,3],[27,3],[30,2]]; // from the floor down: how far up the picture each starts, how tall it is
@@ -3541,8 +3575,7 @@ function d1Steps(R,A,tx,ty,bx,by){
       else{const w=Math.abs(x+0.5-mx),worn=w<11+ah(n,3,971)*5-n;
         c=k===0?hex(104,110,122,q*(worn?0.88:1)):top?hex(13,14,20,1):worn?hex(80,86,98,q):hex(66,71,83,q);          // lip nearest you, tread, the dark drop to the next
         if(k===0&&ah(x>>1,n,977)<0.08)c=hex(60,65,76,q);                                                            // a nick in the lip
-        if(water&&x>=wl&&x<=wr)c=k===0?(ah(x,n,974)<0.6?hex(132,170,170,q):hex(84,120,124,q)):top?hex(22,42,50,1):hex(48,82,92,q);
-        else if(water&&(Math.abs(x-wl)<2||Math.abs(x-wr)<2)&&k===1&&ah(n,x>>1,975)<0.6)c=hex(74,70,62,q)}          // silt left beside the water
+        if(water&&w<8-n*0.4&&!top)c=k===0?hex(78,90,98,q):hex(50,60,70,q)}                                           // damp where the stream runs over them (the water moves: d1Flow)
       R(x,y,1,1,c)}}}
 // The stairs, his pick C (the others stay behind ?stairs=A|B until Godot) (owner, Dec 23 21:39: basic is fine, "it's very identifiable", but they could "build the world a little more"):
 // ?stairs=A plain worn treads, B the last of the flood still runs down them (it ends in floor 2's cistern), C B + two stone monks

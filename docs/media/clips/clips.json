@@ -28234,13 +28234,28 @@
   "note": "Before, it faded and drew over you when you stood in front, and you could walk inside the frame. Now you go round it. True light, 5x."
  },
  {
-  "file": "v0.933-d1-stream.gif",
-  "title": "IN GAME: the stream from the pool to the stairs",
-  "version": "v0.933",
+  "file": "v0.934-d1-stream.gif",
+  "title": "FIXED: the stream from the pool to the stairs, flowing",
+  "version": "v0.934",
   "date": "2026-12-23",
   "tag": "live",
   "lane": "animation",
-  "note": "After the flood drains: it runs out of the last puddle, across the floor and down the steps between the two monks. True light, 5x."
+  "note": "Your note: no more hard lines. See-through water with soft edges, one unbroken flow from the last puddle, over the floor and down every step. True light, 5x.",
+  "ask": [
+   "Does the water move naturally now, both this stream and the pool's edge below, so the river gets the same treatment later? My pick: yes."
+  ]
+ },
+ {
+  "file": "v0.934-d1-walls.gif",
+  "title": "IN GAME: new walls in Dungeon 1 (before on top, now below)",
+  "version": "v0.934",
+  "date": "2026-12-23",
+  "tag": "live",
+  "lane": "animation",
+  "note": "The hall. Colder stone, no black lines, a damp line where water has stood, moss and hanging weed kept. Floor 2 has them too. The hall's floor is still the old one. True light, 3x.",
+  "ask": [
+   "Do the new walls look right with this much moss, or more or less of it? My pick: this much."
+  ]
  },
  {
   "file": "v0.933-d1-water.gif",
@@ -28249,10 +28264,7 @@
   "date": "2026-12-23",
   "tag": "live",
   "lane": "animation",
-  "note": "A slow loop of about 5 seconds. Ripples open and close instead of sliding. True light, 5x.",
-  "ask": [
-   "Is the water's edge moving at the right speed now, so the river can get the same treatment later? My pick: yes."
-  ]
+  "note": "A slow loop of about 5 seconds. Ripples open and close instead of sliding. True light, 5x."
  },
  {
   "file": "v0.929-d1-room.gif",

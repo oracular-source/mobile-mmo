@@ -1519,9 +1519,6 @@ function renderFrame(){
       const H=22,top=sl.y1*T-6,h=Math.round(H*p);f(x-1,top-2,w+2,3,'#0b0a0f');f(x,top-1,w,1,'#4a4652');
       for(let bx=x+1;bx<x+w-1;bx+=4){f(bx,top,3,h,'#0b0a0f');f(bx+1,top,1,h,'#6a5a4e');if(h>=H-1)f(bx+1,top+h,1,2,'#0b0a0f')}
       [5,14].forEach(cy=>{if(cy<h){f(x,top+cy,w,3,'#0b0a0f');f(x,top+cy+1,w,1,'#7a6458');for(let bx=x+2;bx<x+w-1;bx+=4)f(bx,top+cy+1,1,1,'#a08870')}});return}
-    if(sl.open&&sl.named&&d1On(CHA)&&D1STAIR!=='A'){const mx=x+w/2,H=(sl.y1-sl.y0+1)*T;for(let i=0;i<9;i++){const q=(time*0.55+i*0.37)%1,yy=Math.round(y+H-1-q*(H-3)),xx=Math.round(mx-6+((i*5)%12)*(1-q*0.25));lx.globalAlpha=0.55*(1-q);f(xx,yy,1,2,'#a8ccc8')}
-      for(let i=0;i<16;i++){const q=(time*0.16+i*0.618)%1,yy=D1ST.end-q*(D1ST.end-D1ST.top),[sc,sh]=d1Stream(Math.round(yy));lx.globalAlpha=0.5*Math.min(1,q*6);f(Math.round(sc+(((i*7)%11)/10-0.5)*1.5*sh),Math.round(yy),1,i%3?2:3,'#8fb8b6')} // and the stream that feeds it
-      lx.globalAlpha=1;return} // the last of the flood running down the steps
     if(sl.open)return;
     // v0.66: a seal a named holds (the Drowned Prior's stairs) is dark flood water over the steps, a slow ripple on it, until he dies.
     if(sl.named&&d1On(CHA)){const hh=(sl.y1-sl.y0+1)*T;lx.globalAlpha=0.8;f(x,y,w,hh,'#1a2e37');lx.globalAlpha=1;for(let i=0;i<7;i++){const rx=x+3+((i*23+Math.floor(time*5))%(w-12)),ry=y+4+((i*11)%(hh-7));f(rx,ry,4+i%3,1,'#42646b')}for(let i=0;i<w;i+=5)if((i*7)%3)f(x+i,y+hh-1,3,1,'#557a7e');return} // D1PASS: deep water, the steps just showing under it
