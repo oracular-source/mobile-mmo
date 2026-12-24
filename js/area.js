@@ -898,6 +898,8 @@ function cpPic(R,X,Y,k){const P=CRYPTPROPS.pal,t=CRYPTPROPS.props[k],put=t=>t.ro
   if(t.loose&&t.under)loose(()=>put(t.loose));put(t);if(t.loose&&!t.under)loose(()=>put(t.loose))} // loose: pieces on the floor, they never block
 // The Skeleton King's set (Art 2, live Dec 23): draws a new throne, banners, pillars and weapon racks in the crypt
 // (js/data/cryptthrone.js, tools/cryptthrone/draw.py) and hides the lone rack in the throne room.
+// RUG2 (Art 2 DRAFT, Dec 23): the throne room's worn runner as a pixel picture (js/data/cryptrug.js, tools/cryptrug/draw.py), only with ?rug2=a|b|c.
+const RUG2_TAKE=typeof location!=='undefined'&&(location.search.match(/[?&]rug2=([abc])/)||[])[1];
 const THRONESET=typeof CRYPTTHRONE!=='undefined',throneOn=A=>THRONESET&&!!A&&A.id==='crypt';
 function ctPic(R,X,Y,k){const P=CRYPTTHRONE.pal,t=CRYPTTHRONE.props[k];t.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+t.ox+x,Y+t.oy+y,1,1,P[r[x]])})}
 function log2Take(look){const L=LOGCANDLE2.logs;return L[LOG2_TAKE||look]||L.A}
@@ -1852,6 +1854,8 @@ function drawCryptProp(g,R,o,X,Y,W,H,shadow){const k=o.kind,r=ah(o.x,o.y,90);
     // carpet is simply gone, not drawn at all. Only a room that floods is touched; the King's throne room is unchanged.
     if(PA){const flooded=(tx,ty)=>{const c=PA.rows[ty]&&PA.rows[ty][tx];return !!c&&AREA_TILES[c].tags.indexOf('flood')>=0};
       for(let ty=Math.floor(y0/T);ty<=Math.floor((y0+h+2)/T);ty++)for(let tx=Math.floor(x0/T);tx<=Math.floor((x0+w-1)/T);tx++)if(flooded(tx,ty))return true}
+    if(RUG2_TAKE&&typeof CRYPTRUG!=='undefined'&&PA&&PA.id==='crypt'&&CRYPTRUG.takes[RUG2_TAKE]){ // RUG2 DRAFT: the King's runner as a picture (?rug2=a|b|c)
+      const P=CRYPTRUG.pal,t=CRYPTRUG.takes[RUG2_TAKE];t.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+t.ox+x,Y+t.oy+y,1,1,P[r[x]])});return true}
     for(let j=0;j<h;j++)for(let i=0;i<w;i++){const n=ah(o.x*40+i,o.y*90+j,92),edge=i===0||i===w-1;
       const hole=(ah((o.x*40+i)>>2,(o.y*90+j)>>2,93)<0.07)&&n<0.8;if(hole)continue; // rotted through
       if(edge&&n<0.25)continue; // frayed edge

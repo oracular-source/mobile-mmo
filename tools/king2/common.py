@@ -30,6 +30,8 @@ def shadow(im, cx, gy, rx=9):
 
 def board(frames, path, ground_row, labels=None, k=6, pad=6):
     """frames: unscaled RGBA pictures whose feet sit on ground_row (same for all). Adds a Warrior at the end for scale."""
+    bb = [f.getbbox() for f in frames]; x0 = min(b[0] for b in bb); y0 = min(b[1] for b in bb); x1 = max(b[2] for b in bb)
+    frames = [f.crop((x0 - 1, y0 - 1, x1 + 1, f.height)) for f in frames]; ground_row -= y0 - 1
     pl = warrior(); H = max(f.height for f in frames) + pad * 2 + 8
     W = sum(f.width + pad for f in frames) + pl.width + pad * 2
     im = Image.new('RGBA', (W, H), BG + (255,)); x = pad; gy = pad + 8 + ground_row

@@ -3,98 +3,218 @@
  "title": "Art 2 lane",
  "clips": [
   {
-   "version": "v0.915",
+   "version": "v0.919",
    "date": "2026-12-23",
    "lane": "art2",
    "tag": "draft",
-   "file": "v0.915-tombs-today.png",
-   "title": "DRAFT: Coffin hall, today",
-   "note": "For comparison: the old coffins and tombs still mixed in."
+   "file": "v0.919-king-today.gif",
+   "title": "DRAFT: Skeleton King, today",
+   "note": "Standing loop, for comparison."
   },
   {
-   "version": "v0.915",
+   "version": "v0.919",
    "date": "2026-12-23",
    "lane": "art2",
    "tag": "draft",
-   "file": "v0.915-tombs-new.png",
-   "title": "DRAFT: Coffin hall, every coffin new",
-   "note": "Every coffin redrawn in the new style, two looks each for wood and stone; the open ones hold torn linen (no bones); the big stone tombs (sarcophagi) have arched fronts: a knight, a lady, a plain cross; the robber now reaches for the coffin he was prying open."
+   "file": "v0.919-king-a.gif",
+   "title": "DRAFT: Skeleton King A, fallen king",
+   "note": "Rusted crown fused to the skull, white fur collar, rotted red cape, a notched greatsword he leans on. Standing loop."
   },
   {
-   "version": "v0.915",
+   "version": "v0.919",
    "date": "2026-12-23",
    "lane": "art2",
    "tag": "draft",
-   "file": "v0.915-embalm-today.png",
-   "title": "DRAFT: Embalming room, today",
+   "file": "v0.919-king-a-board.png",
+   "title": "DRAFT: King A, fallen king, poses",
+   "note": "Standing, the 3 frames of his sword wind-up, and holding his own skull up; a player beside him for size."
+  },
+  {
+   "version": "v0.919",
+   "date": "2026-12-23",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.919-king-b.gif",
+   "title": "DRAFT: Skeleton King B, armoured lord",
+   "note": "Black plate on one side, bare bones on the other, a crowned great helm he lifts off; sword on his shoulder. Standing loop."
+  },
+  {
+   "version": "v0.919",
+   "date": "2026-12-23",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.919-king-b-board.png",
+   "title": "DRAFT: King B, armoured lord, poses",
+   "note": "Standing, the 3 frames of his sword wind-up, and holding his own skull up; a player beside him for size."
+  },
+  {
+   "version": "v0.919",
+   "date": "2026-12-23",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.919-king-c.gif",
+   "title": "DRAFT: Skeleton King C, bone king",
+   "note": "Tall and thin, a crown of bone spikes, purple soul-light in his ribs, a gold mace and a ragged purple cloak. Standing loop."
+  },
+  {
+   "version": "v0.919",
+   "date": "2026-12-23",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.919-king-c-board.png",
+   "title": "DRAFT: King C, bone king, poses",
+   "note": "Standing, the 3 frames of his sword wind-up, and holding his own skull up; a player beside him for size."
+  },
+  {
+   "version": "v0.919",
+   "date": "2026-12-23",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.919-king-today-board.png",
+   "title": "DRAFT: Skeleton King today, poses",
    "note": "For comparison."
   },
   {
-   "version": "v0.915",
+   "version": "v0.919",
    "date": "2026-12-23",
    "lane": "art2",
    "tag": "draft",
-   "file": "v0.915-embalm-new.png",
-   "title": "DRAFT: Embalming room, new",
-   "note": "One slab with a shrouded body tied down, one with a basin and an old stain."
+   "file": "v0.919-king-today-room.png",
+   "title": "DRAFT: King today in the throne room",
+   "note": "Real game light, not brightened."
   },
   {
-   "version": "v0.915",
+   "version": "v0.919",
    "date": "2026-12-23",
    "lane": "art2",
    "tag": "draft",
-   "file": "v0.915-throne-today.png",
-   "title": "DRAFT: Throne room, today",
+   "file": "v0.919-king-a-room.png",
+   "title": "DRAFT: King A in the throne room",
+   "note": "Real game light, not brightened."
+  },
+  {
+   "version": "v0.919",
+   "date": "2026-12-23",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.919-king-b-room.png",
+   "title": "DRAFT: King B in the throne room",
+   "note": "Real game light, not brightened."
+  },
+  {
+   "version": "v0.919",
+   "date": "2026-12-23",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.919-king-c-room.png",
+   "title": "DRAFT: King C in the throne room",
+   "note": "Real game light, not brightened."
+  },
+  {
+   "version": "v0.919",
+   "date": "2026-12-23",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.919-rug-today.png",
+   "title": "DRAFT: Throne room rug today, close",
    "note": "For comparison."
   },
   {
-   "version": "v0.915",
+   "version": "v0.919",
    "date": "2026-12-23",
    "lane": "art2",
    "tag": "draft",
-   "file": "v0.915-throne-new.png",
-   "title": "DRAFT: Throne room, new",
-   "note": "A tall carved stone throne with a crown on its back and a worn purple cushion; purple banners with a gold crown; real pillars with base and top. The odd brown rack by the wall is gone."
+   "file": "v0.919-rug-today-room.png",
+   "title": "DRAFT: Rug today in the room",
+   "note": "Real game light, not brightened."
   },
   {
-   "version": "v0.915",
+   "version": "v0.919",
    "date": "2026-12-23",
    "lane": "art2",
    "tag": "draft",
-   "file": "v0.915-ante-today.png",
-   "title": "DRAFT: Room before the throne, today",
-   "note": "For comparison."
+   "file": "v0.919-rug-a.png",
+   "title": "DRAFT: Throne room rug A, royal runner, close",
+   "note": "Gold diamond border, a crown medallion by the throne, a chain of diamonds, worn pale down the walking line, holes, tassels."
   },
   {
-   "version": "v0.915",
+   "version": "v0.919",
    "date": "2026-12-23",
    "lane": "art2",
    "tag": "draft",
-   "file": "v0.915-ante-new.png",
-   "title": "DRAFT: Room before the throne, new",
-   "note": "The weapon racks redrawn: two swords, a spear and a round shield; a fluted pillar and the broken stump."
+   "file": "v0.919-rug-a-room.png",
+   "title": "DRAFT: Rug A, royal runner in the room",
+   "note": "Real game light, not brightened."
   },
   {
-   "version": "v0.915",
+   "version": "v0.919",
+   "date": "2026-12-23",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.919-rug-b.png",
+   "title": "DRAFT: Throne room rug B, banquet runner, close",
+   "note": "Zigzag border, gold bands across, worn threadbare down the middle, a wine stain, tassels at both ends."
+  },
+  {
+   "version": "v0.919",
+   "date": "2026-12-23",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.919-rug-b-room.png",
+   "title": "DRAFT: Rug B, banquet runner in the room",
+   "note": "Real game light, not brightened."
+  },
+  {
+   "version": "v0.919",
+   "date": "2026-12-23",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.919-rug-c.png",
+   "title": "DRAFT: Throne room rug C, torn and dragged, close",
+   "note": "Cord border, a band of diamonds, a rumpled fold, a long tear, the door-end corner flipped over."
+  },
+  {
+   "version": "v0.919",
+   "date": "2026-12-23",
+   "lane": "art2",
+   "tag": "draft",
+   "file": "v0.919-rug-c-room.png",
+   "title": "DRAFT: Rug C, torn and dragged in the room",
+   "note": "Real game light, not brightened."
+  },
+  {
+   "version": "v0.919",
    "date": "2026-12-23",
    "lane": "art2",
    "tag": "draft",
    "file": "",
-   "title": "DRAFT: Crypt round 3, questions",
+   "title": "DRAFT: Skeleton King and rug, questions",
    "for": [
-    "v0.915-tombs-today.png",
-    "v0.915-tombs-new.png",
-    "v0.915-embalm-today.png",
-    "v0.915-embalm-new.png",
-    "v0.915-throne-today.png",
-    "v0.915-throne-new.png",
-    "v0.915-ante-today.png",
-    "v0.915-ante-new.png"
+    "v0.919-king-today.gif",
+    "v0.919-king-a.gif",
+    "v0.919-king-a-board.png",
+    "v0.919-king-b.gif",
+    "v0.919-king-b-board.png",
+    "v0.919-king-c.gif",
+    "v0.919-king-c-board.png",
+    "v0.919-king-today-board.png",
+    "v0.919-king-today-room.png",
+    "v0.919-king-a-room.png",
+    "v0.919-king-b-room.png",
+    "v0.919-king-c-room.png",
+    "v0.919-rug-today.png",
+    "v0.919-rug-today-room.png",
+    "v0.919-rug-a.png",
+    "v0.919-rug-a-room.png",
+    "v0.919-rug-b.png",
+    "v0.919-rug-b-room.png",
+    "v0.919-rug-c.png",
+    "v0.919-rug-c-room.png"
    ],
    "ask": [
-    "1. Coffins and tombs: put the whole new set in, so no old ones are left? My pick: yes.",
-    "2. Open coffins: do these read (torn linen inside, no bones), or want a different idea? My pick: they read; one more pass only if you want something in them.",
-    "3. Throne room: put in the new throne, banners, pillars and racks, with the lone rack by the wall gone? My pick: yes."
+    "1. Skeleton King: which look, A fallen king, B armoured lord or C bone king? My pick: A, with more body in his sword wind-up so you see the swing coming.",
+    "2. Rug: which take, A royal runner, B banquet runner or C torn and dragged? My pick: A, maybe with C's flipped corner.",
+    "3. Make the rug's holes and tears bigger so they show at game size (they're faint in the dark)? My pick: yes."
    ]
   }
  ],

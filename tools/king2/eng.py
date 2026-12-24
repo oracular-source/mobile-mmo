@@ -76,7 +76,7 @@ def shade(s, tones, mode='round', light=(-.6, -.8), rim=True, bias=0.):
 
 
 class Fig:
-    def __init__(s, w, h): s.w, s.h, s.c, s.part = w, h, {}, {}
+    def __init__(s, w, h, top=0): s.w, s.h, s.top, s.c, s.part = w, h + top, top, {}, {}
 
     def draw(s, px, part=None, edge=False, under=False):
         """px: {(x,y): colour}. edge: a black line where this piece sits over what's already drawn (it reads as in front)."""
@@ -111,9 +111,12 @@ class Fig:
 
     def img(s, glow=None):
         im = Image.new('RGBA', (s.w, s.h), (0, 0, 0, 0)); p = im.load()
+        T = s.top
         for (x, y), col in s.c.items():
+            y += T
             if 0 <= x < s.w and 0 <= y < s.h: p[x, y] = hexrgb(col) + (255,)
         for (x, y), col in (glow or {}).items():            # glows: no outline, drawn last
+            y += T
             if 0 <= x < s.w and 0 <= y < s.h:
                 if isinstance(col, tuple):                    # (colour, alpha): soft light over what's there
                     c, a = col; b = p[x, y]; rgb = hexrgb(c)
