@@ -823,7 +823,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
       // ED1b: a bone niche in a side wall draws as plain rock (drawNiche), so the rock above it counts it as rock too; else it
       // grew a brick face every other tile down the ossuary's walls, reading as stubs sticking out (audit, Dec 14)
       // ED1c: stairs cut into a wall count as that wall for the rock below them, so no lip strip shows under the last step
-      else if(n==='rock'){const rk=(x,y)=>{const m=name(x,y);return m==='rock'||m==='stairs'&&y===ty-1||m==='bone_niche'&&(name(x,y+1)==='rock'||name(x,y+1)==='bone_niche')};
+      else if(n==='rock'){const rk=(x,y)=>{const m=name(x,y);return m==='rock'||m==='stairs'&&y===ty-1||m==='bone_niche'&&(d1Built(A)||name(x,y+1)==='rock'||name(x,y+1)==='bone_niche')};
         drawRock(R,bx,by,!rk(tx,ty+1)&&ty+1<A.h,!rk(tx,ty-1)&&ty>0,ah(tx,ty,9));if(crypt3On(A)&&!rk(tx,ty+1)&&ty+1<A.h)crypt3Wall(R,bx,by);if(d1On(A)&&!rk(tx,ty+1)&&ty+1<A.h){d1Wall(R,bx,by);if(ty<10){const l=name(tx+1,ty)==='steps',q=name(tx-1,ty)==='steps';if((l||q)&&!rk(tx,ty+1)){if(D1STAIR==='C')d1Monk(R,bx,by,q);else cpPic(R,bx,by,'sconce')}}}}
       else if(n==='bones'){if(D1PROPS_ON&&IN_D1(A)&&D1USE.bones)d1PropPic(R,bx,by,D1SET[D1USE.bones[(tx+ty)%2]],(x,y,w,h)=>{g.fillStyle='rgba(0,0,0,0.35)';g.fillRect(x,y,w,h)});else drawBones(R,bx,by,ah(tx,ty,11))}
       else if(n==='stairs'){const W_=m=>m==='rock'||m==='bone_niche';drawCutStairs(R,bx,by,W_(name(tx-1,ty)),W_(name(tx+1,ty)),name(tx,ty-1)==='stairs')}
@@ -839,7 +839,9 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
       else if(n==='bridge')drawBridge(R,bx,by,name(tx,ty-1)!=='bridge',name(tx,ty+1)!=='bridge',name(tx-1,ty)!=='bridge',name(tx+1,ty)!=='bridge');
       else if(n==='coffin'){if(name(tx,ty-1)!=='coffin'){const q=ah(tx,ty,12);if(D1PROPS_ON&&IN_D1(A))cpPic(R,bx,by,q<0.3?'tc_cracked':q<0.65?'tc_stoneA':'tc_stoneB');else drawCoffin(R,bx,by,q)}}
       else if(n==='pew')drawPew(R,g,bx,by,name(tx-1,ty)==='pew',name(tx+1,ty)==='pew',ah(tx,ty,18));
+      else if(n==='bone_niche'&&d1Built(A))d1Grave(R,bx,by,name,tx,ty); // D1PASS
       else if(n==='bone_niche'){const wl=m=>m==='rock'||m==='bone_niche';drawNiche(R,bx,by,!wl(name(tx,ty+1)),ah(tx,ty,19),!wl(name(tx+1,ty))?'e':!wl(name(tx-1,ty))?'w':'',tx,ty,A.tint==='crypt')}
+      else if(n==='ember_pit'&&d1Built(A))d1Pit(A,R,g,name,tx,ty); // D1PASS
       else if(n==='ember_pit'){const K=(x,y)=>name(x,y)==='ember_pit';drawEmberPit(R,bx,by,K(tx,ty-1),K(tx,ty+1),K(tx-1,ty),K(tx+1,ty),tx,ty)}
       else if(n==='iron_fence'||n==='fence_grate'){const isF=(x,y)=>{const m=name(x,y);return m==='iron_fence'||m==='fence_grate'||m==='gate'||m==='broken_fence'};
         drawFence(R,bx,by,isF(tx-1,ty),isF(tx+1,ty),isF(tx,ty-1),isF(tx,ty+1),n==='fence_grate',tx,ty);
@@ -956,12 +958,27 @@ const THRONESET=typeof CRYPTTHRONE!=='undefined',throneOn=A=>THRONESET&&!!A&&A.i
 function ctPic(R,X,Y,k){const P=CRYPTTHRONE.pal,t=CRYPTTHRONE.props[k];t.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+t.ox+x,Y+t.oy+y,1,1,P[r[x]])})}
 // D1PASS props (Art 1 DRAFT, Dec 23): Dungeon 1's old props as pictures (js/data/d1p_*.js, tools/d1props/), only with ?d1props=1 until the owner's OK.
 const D1PROPS_ON=typeof location!=='undefined'&&/[?&]d1props=1/.test(location.search);
-function d1Prop(A,o){if(!D1PROPS_ON||!(IN_D1(A)||D1ALL.has(o.kind)))return null;const L=D1USE[o.kind+':'+(o.opt||'')]||D1USE[o.kind];return L?D1SET[L[(o.x*7+o.y*3)%L.length]]||null:null}
+function d1Prop(A,o){if(!D1PROPS_ON||!(IN_D1(A)||D1ALL.has(o.kind)))return null;const L=D1USE[o.kind+':'+(o.opt||(o.cornerR?'r':''))]||D1USE[o.kind];return L?D1SET[L[(o.x*7+o.y*3)%L.length]]||null:null}
 // Has the finale's flood reached this carpet? Then it isn't drawn at all (owner, Dec 6; same tiles as the old carpet's check in drawCryptProp).
 function carpetSunk(A,o){if(A)for(let y=o.y;y<o.y+o.h;y++)for(let x=o.x;x<o.x+o.w;x++){const c=A.rows[y]&&A.rows[y][x];if(c&&AREA_TILES[c].tags.indexOf('flood')>=0)return true}return false}
 function d1PropPic(R,X,Y,t,shadow){(t.sh||[]).forEach(s=>shadow(X+s[0],Y+s[1],s[2],s[3]));const put=()=>t.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+t.ox+x,Y+t.oy+y,1,1,t.pal[r[x]])});
   if(!t.hit){put();return}loose(put);if(HB_CUR)t.hit.forEach(h=>HB_CUR.push(X+h[0],Y+h[1],h[2],h[3]))} // hit: the solid shape is given, not read off the picture (cover in the Bellringer's fight)
-function d1Embers(A){A.objs.forEach(o=>{const t=d1Prop(A,o);if(t&&t.ember)t.ember[[0,1,2,1,3,2][Math.floor(time*3.5)%6]].forEach(e=>{lx.fillStyle=e[2];lx.fillRect(o.x*T+e[0],o.y*T+e[1],1,1)})})} // the casting pit's coals breathe
+// Built into the place (js/data/d1p_walls.js): a grave slab let into the catacomb's own new wall (only a wall facing the room shows
+// one; the rock above it counts it as rock, so the wall's top runs straight), and the ember pit, one picture over its twelve tiles.
+const d1Built=A=>D1PROPS_ON&&IN_D1(A)&&!!D1SET.emberpit;
+function d1Grave(R,bx,by,name,tx,ty){const wl=m=>m==='rock'||m==='bone_niche',face=!wl(name(tx,ty+1));drawRock(R,bx,by,false,false,0.5);
+  if(face){d1Wall(R,bx,by);d1PropPic(R,bx,by,D1SET[D1USE.bone_niche[(tx>>1)&3]])}} // >>1: the catacomb's four each get their own
+// Each tile draws its own slice, so what blocks you is still worked out tile by tile; the stones across the inner corners go with the tile beside them.
+function d1Pit(A,R,g,name,tx,ty){const K=(x,y)=>name(x,y)==='ember_pit',t=D1SET.emberpit;let P=A._pit;
+  if(!P){let x=tx;while(K(x-1,ty+1))x--;P=A._pit={x:x*T,y:ty*T,tx:tx,ty:ty}}
+  if(tx===P.tx&&ty===P.ty){g.fillStyle='rgba(8,6,10,0.3)';t.sh.forEach(s=>g.fillRect(P.x+s[0],P.y+s[1],s[2],s[3]))} // soot on the floor
+  const x0=tx*T-P.x,y0=ty*T-P.y,a=K(tx-1,ty)?x0:x0-T,b=K(tx+1,ty)?x0+T:x0+T*2;
+  for(let y=y0;y<y0+T;y++)for(let x=Math.max(0,a);x<Math.min(b,t.rows[y].length);x++){const c=t.rows[y][x];if(c!=='.')R(P.x+x,P.y+y,1,1,t.pal[c])}}
+let D1FIRE=null; // its six pictures of glowing cracks, each patch on its own beat (drawn on the ground, under everyone)
+function d1PitGlow(A){const P=A._pit;if(!P||P.x>camX+VW||P.y>camY+VH||P.x+64<camX||P.y+64<camY)return;const t=D1SET.emberpit;
+  if(!D1FIRE)D1FIRE=t.fire.map(f=>{const c=document.createElement('canvas');c.width=c.height=64;const q=c.getContext('2d');f.forEach(e=>{q.fillStyle=t.ramp[e[2]];q.fillRect(e[0],e[1],1,1)});return c});
+  lx.drawImage(D1FIRE[Math.floor(time*3)%D1FIRE.length],P.x,P.y)}
+function d1Embers(A){d1PitGlow(A);A.objs.forEach(o=>{const t=d1Prop(A,o);if(t&&t.ember)t.ember[[0,1,2,1,3,2][Math.floor(time*3.5)%6]].forEach(e=>{lx.fillStyle=e[2];lx.fillRect(o.x*T+e[0],o.y*T+e[1],1,1)})})} // the casting pit's coals breathe
 function log2Take(look){const L=LOGCANDLE2.logs;return L[LOG2_TAKE||look]||L.A}
 function candle2Take(look){const L=LOGCANDLE2.candles;return L[CANDLE2_TAKE||look]||L.A}
 function lcPic(R,X,Y,t){const P=LOGCANDLE2.pal;t.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+t.ox+x,Y+t.oy+y,1,1,P[r[x]])})}
@@ -3615,7 +3632,7 @@ function d1Px(A,types,at,d32,W,H){
   const r0=A.rows0||A.rows,cell=(R,x,y)=>(R[y]||'')[x]||'X';
   const poolT=(x,y)=>{const c=cell(r0,x,y);return c==='z'||c==='P'&&(cell(r0,x-1,y)==='z'||cell(r0,x+1,y)==='z')?1:0};
   const drained=A.rows.some(r=>r.indexOf('Z')>=0),risen=A.rows.some((r,y)=>{for(let x=0;x<A.w;x++)if(r[x]==='z'&&r0[y][x]!=='z')return true;return false});
-  const open=(tx,ty)=>{const t=AREA_TILES[cell(A.rows,tx,ty)];return !!t&&(t.walk||t.name==='bones'||t.name==='coffin'||t.name==='pillar')};
+  const open=(tx,ty)=>{const t=AREA_TILES[cell(A.rows,tx,ty)];return !!t&&(t.walk||t.name==='bones'||t.name==='coffin'||t.name==='pillar'||t.name==='ember_pit'&&d1Built(A))};
   const N=W*H,wall=new Uint8Array(N),pool=new Uint8Array(N),dry=new Uint8Array(N);
   const big=noiseGrid(W+64,H+64,44,941),mid=noiseGrid(W+64,H+64,13,942),sml=noiseGrid(W+64,H+64,5,943);
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(!open(x>>4,y>>4))wall[i]=1;

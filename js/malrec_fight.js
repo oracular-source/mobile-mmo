@@ -188,7 +188,7 @@ function malDrawLit(){mobs.forEach(m=>{if(m.dead||m.def.img!=='malrec'||!m.mf)re
     px=(x,y,w,h,c,back)=>{if(back){for(let i=0;i<w;i++)for(let j=0;j<h;j++)if(!malCovers(m,x+i,y+j)){lx.fillStyle=c;lx.fillRect(x+i,y+j,1,1)}}else{lx.fillStyle=c;lx.fillRect(x,y,w,h)}};
   const items=[];
   if(F.p2>=T.lift)malCands(m).forEach((o,j)=>{const C=malCandAt(m,F,o,j);if(C)items.push({y:C.y,f:()=>{const X=Math.round(C.x),Y=Math.round(C.y-C.h),bk=C.y<m.y&&C.h<40&&Math.abs(C.x-m.x)<44,fl=Math.floor(time*7+j)%2;
-      px(X-1,Y-9,3,10,'#0b0a0f',bk);px(X-2,Y,5,3,'#0b0a0f',bk);px(X,Y-8,1,8,'#e8e0c8',bk);px(X-1,Y+1,3,1,'#c9a227',bk);
+      if(malCandNew())malCandPic('up',X,Y,0,bk&&((x,y)=>malCovers(m,x,y)));else{px(X-1,Y-9,3,10,'#0b0a0f',bk);px(X-2,Y,5,3,'#0b0a0f',bk);px(X,Y-8,1,8,'#e8e0c8',bk);px(X-1,Y+1,3,1,'#c9a227',bk)}
       px(X,Y-11,1,2,'#ffd070',bk);px(X+(fl?0:0),Y-12-(fl||C.hot?1:0),1,1,'#fff6d8',bk);if(C.hot){px(X-1,Y-13,3,3,'#fff6d8',bk);px(X,Y-15,1,2,'#ffd070',bk)}
       if(C.v!=null)for(let q=0;q<16;q++){const z=malEase((C.v-q*0.018)/0.42);if(z>0&&z<1){const ex=m.x,ey=m.y-39,w=Math.max(1,Math.round((1-q/16)*3*(1-z*0.5)));lx.fillStyle=q<3?'#fff6d8':q<9?'#ffd070':'#ff8a3c';lx.fillRect(Math.round(X+(ex-X)*z-w/2),Math.round(Y-11+(ey-Y+11)*z-9*Math.sin(z*Math.PI)),w,w)}} // its flame drawn out in one thread, into the top of his hood
       if(MAL_PAIR2&&F.p2>T.orbs&&F.p2<T.orbs+1)for(let q=0;q<5;q++){const z=malEase((F.p2-T.orbs-q*0.08)/0.6),tx=m.x+(j%2?25:-25);if(z>0&&z<1){lx.fillStyle=q%2?'#fff6d8':'#ff8a3c';lx.fillRect(Math.round(X+(tx-X)*z),Math.round(Y-10+(m.y-7-Y+10)*z-6*Math.sin(z*Math.PI)),2,1)}}}})}); // and into the two new fires
@@ -199,6 +199,9 @@ function malDrawLit(){mobs.forEach(m=>{if(m.dead||m.def.img!=='malrec'||!m.mf)re
   const sh=malShotAt(m);if(sh)items.push({y:9e9,f:()=>malPaintIm(m,malShotIm(sh.a,Math.floor(time*14)),sh.x,sh.y,false)}); // his attack's fireball, over everything
   items.sort((a,b)=>a.y-b.y).forEach(q=>q.f());
   if(F.lash)for(let a=0;a<8;a++){lx.fillStyle='#ffd070';lx.fillRect(Math.round(F.ax+9*Math.cos(a*0.785)),Math.round(F.ay-8+7*Math.sin(a*0.785)),1,1)}})}
+// D1PASS (?d1props=1): the same candles as pictures (js/data/d1p_walls.js): 'up' floating on its pan, 'dead' on the floor. back: hidden behind him.
+const malCandNew=()=>D1PROPS_ON&&!!D1SET.cstick_up;
+function malCandPic(k,X,Y,flip,back){const t=D1SET['cstick_'+k];t.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++){if(r[x]==='.')continue;const px=flip?X-t.ox-x:X+t.ox+x,py=Y+t.oy+y;if(back&&back(px,py))continue;lx.fillStyle=t.pal[r[x]];lx.fillRect(px,py,1,1)}})}
 // Where candlestick j is in the second half (null: still standing in its place, or burnt out). hot: burning out right now.
 const malCandA=(m,F,j)=>F.t*0.6+j*2*Math.PI/Math.max(1,malCands(m).length);
 function malCandAt(m,F,o,j){const T=MFT.turn,K=MFT.candles,u=(F.p2-T.lift-j*T.gap)/T.fly;if(u<=0)return null;
@@ -208,7 +211,8 @@ function malCandAt(m,F,o,j){const T=MFT.turn,K=MFT.candles,u=(F.p2-T.lift-j*T.ga
 // A burnt-out candle: tumbles down from over his head, bounces once and lies on the floor, dead, a thread of smoke off its wick.
 function malCandFall(d,t){const H=MFT.candles.up,T0=0.42,T1=0.2,u=Math.min(1,t/T0),x=d.x0+(d.x-d.x0)*u,y=d.y0+(d.y-d.y0)*u,h=t<T0?H*(1-u*u):t<T0+T1?5*Math.sin((t-T0)/T1*Math.PI):0,X=Math.round(x),Y=Math.round(y-h),side=d.x<d.x0?-1:1,lie=t>T0||Math.floor(t*14)%2;
   if(h>2)shadow(x,y,2);
-  if(lie){lx.fillStyle='#0b0a0f';lx.fillRect(X-5,Y-2,11,3);lx.fillStyle='#cfc6ae';lx.fillRect(X-4+(side>0?2:0),Y-1,7,1);lx.fillStyle='#7a5a1a';lx.fillRect(side>0?X-4:X+3,Y-2,2,3)}
+  if(malCandNew())malCandPic(lie?'dead':'up',X,Y,lie&&side<0);
+  else if(lie){lx.fillStyle='#0b0a0f';lx.fillRect(X-5,Y-2,11,3);lx.fillStyle='#cfc6ae';lx.fillRect(X-4+(side>0?2:0),Y-1,7,1);lx.fillStyle='#7a5a1a';lx.fillRect(side>0?X-4:X+3,Y-2,2,3)}
   else{lx.fillStyle='#0b0a0f';lx.fillRect(X-1,Y-9,3,10);lx.fillStyle='#cfc6ae';lx.fillRect(X,Y-8,1,7);lx.fillStyle='#7a5a1a';lx.fillRect(X-1,Y-1,3,1)}
   if(t>T0&&t<T0+3&&!logMute){lx.fillStyle='#6a6470';for(let q=0;q<3;q++){const z=(t*0.9+q/3)%1;lx.globalAlpha=0.6*(1-z);lx.fillRect(X+side*5+Math.round(1.5*Math.sin(z*6+q)),Y-2-Math.round(z*11),1,1)}lx.globalAlpha=1}}
 // Light from his fires and floating candles (js/malrec_entrance.js malrecEntLights).
@@ -218,4 +222,4 @@ function malLights(){const L=[];mobs.forEach(m=>{const F=m.mf;if(m.dead||m.def.i
 // He dies: what held the candles lets go, and each flies back to its own place and burns on there (the finale needs the light).
 function malCandBack(f){if(f.t<0||f.z!==zoneId)return;const q=malEase(f.t/0.9),o=f.o,X=o.x*T2+8,Y=o.y*T2+13,x=Math.round(f.x+(X-f.x)*q),y=Math.round(f.y-10+(Y-f.y+10)*q-24*Math.sin(Math.PI*q));
   if(q>=1){if(o.up){malCandSet(o,false);burst(X,Y-20,'#ffd27a',5)}return}
-  lx.fillStyle='#0b0a0f';lx.fillRect(x-1,y-9,3,10);lx.fillStyle='#e8e0c8';lx.fillRect(x,y-8,1,8);lx.fillStyle='#ffd070';lx.fillRect(x,y-11,1,2)}
+  if(malCandNew())malCandPic('up',x,y);else{lx.fillStyle='#0b0a0f';lx.fillRect(x-1,y-9,3,10);lx.fillStyle='#e8e0c8';lx.fillRect(x,y-8,1,8)}lx.fillStyle='#ffd070';lx.fillRect(x,y-11,1,2)}
