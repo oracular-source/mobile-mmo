@@ -112,6 +112,9 @@ obj glow_caps 10 47
 obj glow_caps 21 50
 obj cobweb 10 43
 fog 12 44 10 6
+# the way north is lit: a torch either side of the gate (LEFT4, Art 1, Dec 24)
+obj sconce 14 30
+obj sconce 19 30
 obj brazier 13 38
 obj brazier 20 38
 obj bell_mold 10 34

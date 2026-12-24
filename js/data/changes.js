@@ -4,6 +4,9 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 24',items:[
+    'You slide along cave walls and slanted walls now instead of catching on them.',
+    'The rat tunnel: the narrow passages near Gnawbone\'s den are a little wider, and someone left a better lantern behind.',
+    'Dungeon 1: the eye on Brother Iris\'s altar glows between its candles, torches light the bell foundry\'s gate, and there are new urns, one smashed with its ashes out.',
     'Dungeon 1: the dead in the cistern and beside the Drowned Prior are drowned monks now, dripping and hung with weed.',
     'The Skeleton King\'s sword topples clear when he dies and lies on the floor where you can see it.',
     'Torches and candles no longer go dull when you walk up to them.',

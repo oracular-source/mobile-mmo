@@ -1300,8 +1300,8 @@ function offCopy(q){if(!(q instanceof HTMLCanvasElement)||q._offCard)return q;if
   return c}
 // Draw one sorted entry, and into the cover of every flame or ring it stands in front of.
 // Does this body really reach the flame? (Dec 24: the wide box above, kept for the target ring, counted anyone within 3 tiles, so
-// every wall torch went dull, drawn under the darkness, as soon as you walked up to it.) Bosses get a bigger body; Brother Iris keeps the wide box, his arms and threads reach that far.
-function flmNear(e,m,lo){if(e.fireT||e.def&&e.def.end)return true;const big=e.def&&(e.def.boss||e.def.named),im=e.def&&IMG[e.def.img],w=big?24:im?(im.w>>1)+3:13,u=big?56:im?im.h+4:23;
+// every wall torch went dull, drawn under the darkness, as soon as you walked up to it.) Bosses get a bigger body, Brother Iris (end) the biggest.
+function flmNear(e,m,lo){if(e.fireT)return true;if(e.def&&e.dead)return false;const end=e.def&&e.def.end,big=e.def&&(e.def.boss||e.def.named),im=e.def&&IMG[e.def.img],w=end?30:big?24:im?(im.w>>1)+3:13,u=end?64:big?56:im?im.h+4:23;
   return m.x1>e.x-w+Math.min(0,lo.dx)&&m.x0<e.x+w+Math.max(0,lo.dx)&&m.y1>e.y-u+Math.min(0,lo.dy)&&m.y0<e.y+3+Math.max(0,lo.dy)}
 function flmDraw(e,draw){if(!FLM.length){draw();return}
   const tr=!!e.tree,y=e.prop?e.y-5:tr?e.y:sortY(e),/* a sorted prop (HB3) never hides the flame it carries */lo=e===player&&leapOff(e)||{dx:0,dy:0},/* a Monk's leap is drawn back toward its start */

@@ -110,7 +110,7 @@ obj line_pole 42 14 1
 obj campfire 16 31 look=E
 obj cart 19 29 look=A
 obj bedroll 17 33
-obj bedroll 14 30
+obj bedroll 14 30 open
 obj stump 12 36
 obj campfire 2 6 look=E
 obj bedroll 2 4

@@ -38,10 +38,6 @@ function spillAt(F,dx,dy){const t=dx*F.ux+dy*F.uy,s=Math.abs(dy*F.ux-dx*F.uy),q=
   const b=t<0&&F.back?1+t/F.back:1; // back: the light has no visible opening there, so it also fades the way it came
  
   const so=F.soft+q*0.1,e=Math.max(0,Math.min(1,(F.hw+F.sp*q+so-s)/(2*so)));return F.k*b*e*e*(3-2*e)*Math.pow(1-q/F.len,1.25)}
-// LEFT4 (Art 1 DRAFT, Dec 24): the small Dungeon 1 leftovers, only with ?left4=1: the altar lit by its own two candles, a torch either
-// side of the foundry gate, the new bedrolls in the chapel camp, a cracked urn by the catacomb's graves and the new urns in the crypt.
-const LEFT4=typeof location!=='undefined'&&/[?&]left4=1\b/.test(location.search);
-if(LEFT4){MAPS.dungeon1_f2.things+='obj sconce 14 30\nobj sconce 19 30\n';MAPS.dungeon1.things+='obj urn 12 37\n';MAPS.chapel.things=MAPS.chapel.things.replace('obj bedroll 14 30','obj bedroll 14 30 open');D1USE['bedroll:open']=['bed_open'];D1ALL.add('bedroll').add('urn')}
 function light2Init(A){if(A.id==='rat_tunnel')A.fogs.forEach(z=>{z.k=0.4}); // pale mist on dark earth read as pools of light with no source
   (LIGHT2_SPILLS[A.id]||[]).forEach(f=>{const l=Math.hypot(f.to[0],f.to[1]),F=Object.assign({},f,{ux:f.to[0]/l,uy:f.to[1]/l,x:f.x*T,y:f.y*T});
   A.lights.push({x:F.x,y:F.y,r:F.len,w:0,c:F.c,fan:F});if(F.dust)(A.spills=A.spills||[]).push(F)})}
@@ -218,7 +214,7 @@ function* buildAreaGen(id){
     if(o.kind==='sconce'){A.lights.push({x:cx,y:(o.y+1)*T+3,r:50,w:32});A.flames.push({x:cx,y:o.y*T+3,big:0,cp:o.cp})}
     if(o.kind==='torch'){A.lights.push({x:cx,y:o.y*T-6,r:58,w:34});A.flames.push({x:cx,y:o.y*T-4,big:0})}
     if(o.kind==='town_gate'){const m=o.x*T+o.w*T/2,B=(o.y+o.h)*T;[m-22,m+23].forEach(x=>{A.lights.push({x:x,y:B-26,r:48,w:30});A.flames.push({x:x-6,y:B-22,big:0,lamp:1})});A.lights.push({x:m,y:B-6,r:34,w:22})} // v0.168: plus the town's glow through the open arch
-    if(o.kind==='ground_lantern'){A.lights.push({x:o.x*T+8,y:o.y*T+9,r:30,w:24});A.flames.push({x:o.x*T+7,y:o.y*T+10,big:0,tiny:1,by:o.y*T+13})} // the gravedigger's lantern, left burning (v0.111)
+    if(o.kind==='ground_lantern'){A.lights.push({x:o.x*T+8,y:o.y*T+9,r:30,w:24});A.flames.push({x:o.x*T+7,y:o.y*T+10,big:0,tiny:1,by:o.y*T+13,hl:1})} // the gravedigger's lantern, left burning (v0.111)
     if(o.kind==='lantern'){const L=lamp2Take(o.look),w=o.opt==='w',fw=L.flame[0][0].length,gx=w?16-L.fx-(fw%2?0:1):L.fx;A.lights.push({x:o.x*T+gx,y:o.y*T+L.fy-3,r:44,w:26});A.flames.push({x:o.x*T+gx,y:o.y*T+L.fy,big:0,lamp:1,l2:1,lw:w,look:o.look})} // OLD1 lanterns: light and flame at the look's glass
     // Wolfwood heart pass (v0.81): low gold dusk light through gaps in the canopy (more near the crossroads, fewer deeper in),
     // and foxfire's cold glow round the blight. Both drawn live too (world.js drawGlows).
@@ -250,7 +246,8 @@ function* buildAreaGen(id){
     // Dungeon 1 (v0.63): coloured light through the stained glass, the altar's own candles.
     if(o.kind==='bell_mold'){A.lights.push({x:o.x*T+16,y:o.y*T+26,r:26,w:30})}
     if(o.kind==='window'){A.lights.push({x:cx,y:o.y*T+22,r:40,w:16,c:22})}
-    if(o.kind==='altar'){if(LEFT4)[6,58].forEach((x,i)=>{A.lights.push({x:o.x*T+x+(i?-3:3),y:o.y*T+5,r:42,w:24});A.flames.push({x:o.x*T+x,y:o.y*T-3,big:0,tiny:1,c2:1+i})});else{A.lights.push({x:cx,y:o.y*T+4,r:34,w:26});A.flames.push({x:o.x*T+6,y:o.y*T-3,big:0,tiny:1},{x:o.x*T+o.w*T-6,y:o.y*T-3,big:0,tiny:1})}}
+    // The altar (LEFT4, owner Dec 24: "just make the eyes and candles glow"): each candle has a small light of its own, and the cult's eye on the cloth glows (altarEye, js/world.js).
+    if(o.kind==='altar'){[6,58].forEach((x,i)=>{A.lights.push({x:o.x*T+x,y:o.y*T+1,r:26,w:20});A.flames.push({x:o.x*T+x,y:o.y*T-3,big:0,tiny:1,c2:1+i})});if(D1PROPS_ON)A.flames.push({x:o.x*T+32,y:o.y*T+8,big:0,tiny:1,eye:o})}
     if(o.kind==='mourner_shrine'){const sx=o.x*T+(o.ox||0);A.lights.push({x:sx+8,y:o.y*T+2,r:30,w:22});A.flames.push({x:sx+4,y:o.y*T,big:0,tiny:1},{x:sx+8,y:o.y*T+1,big:0,tiny:1},{x:sx+11,y:o.y*T,big:0,tiny:1})} // someone still lights these (crypt, v0.89)
     // The King's feast (love pass v0.103): candles from the table's outer end inward, burning lower as they go, the inner one out.
     if(o.kind==='feast_table'){const C=feastCandles(o);C.forEach(c=>{if(c.lit)A.flames.push({x:c.x,y:c.top-2,big:0,tiny:1})});
@@ -2658,12 +2655,9 @@ function drawObj(g,R,o){
     [[8,'#6e5c40'],[22,'#6e5c40']].forEach(([x,c])=>{R(X+x,Y,1,14,c);R(X+x-1,Y-1,2,1,c);R(X+x+1,Y+14,2,1,c)}); // ropes, ends on the grass
     R(X+13,Y+5,11,3,AP.out);R(X+14,Y+6,9,1,PH);R(X+16,Y+3,3,7,AP.out);R(X+17,Y+4,1,5,PH); // the bare cross on the lid
     return}
-  if(k==='ground_lantern'){
-    // His hand lantern, set down on the grass and still burning (the flame is drawn live). Moths find it.
-    R(X+3,Y+14,10,2,'rgba(0,0,0,0.4)');R(X+4,Y+3,8,12,AP.out);R(X+5,Y+6,6,6,'#ffb860');R(X+5,Y+10,6,2,'#e08a3a');R(X+7,Y+6,2,6,'#ffe0a0');
-    R(X+5,Y+4,6,2,AP.iron);R(X+5,Y+12,6,2,AP.iron);R(X+5,Y+12,6,1,AP.ironHi);R(X+7,Y+1,2,1,AP.out);R(X+6,Y+2,1,2,AP.out);R(X+9,Y+2,1,2,AP.out); // cap and bail
-    R(X+12,Y+13,3,1,'#5a4632'); // a crumb of fresh dirt from his boots
-    return}
+  if(k==='ground_lantern'){ // LAMP3 (owner, Dec 24): the hand lantern, a picture (js/data/handlantern.js); the cave's one was dropped and gnawed at
+    const L=HANDLAMP.looks[o.opt==='rats'?'rats':'grave'],P=HANDLAMP.pal,x0=X+L.ox,y0=Y+L.oy,put=(x,y,r)=>{for(let i=0;i<r.length;i++)if(r[i]!=='.')R(x+i,y,1,1,P[r[i]])};
+    shadow(X+2,Y+13,13,3);loose(()=>L.floor.forEach(f=>put(x0+f[0],y0+f[1],f[2])));L.rows.forEach((r,y)=>put(x0,y0+y,r));return}
   if(k==='statue'){
     // Weathered angel on a plinth (Heart pass, v0.49): its right wing has broken off at the tip (the piece lies on the
     // plinth), dark rain streaks run down it, lichen on the robe, moss on the plinth and the wing tops.

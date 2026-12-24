@@ -77,6 +77,8 @@ obj skull_pile 12 40
 obj cobweb 14 33
 obj cobweb 31 33
 # ED1b (Dec 18): the urn moved off the east wall (it was half lost in the wall's edge) to a spot where it stands upright
+# a cracked one by the west graves (LEFT4, Dec 24)
+obj urn 12 37
 obj urn 31 40 spill   # ED1c (owner, Dec 18): tipped on its side again, its ashes spilled on the floor
 spawn skeleton 14 16 38
 spawn corpse 14 17 40

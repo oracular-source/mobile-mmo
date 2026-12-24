@@ -3,61 +3,40 @@
  "title": "Art lane",
  "clips": [
   {
-   "file": "v0.947-left4-altar.gif",
-   "title": "DRAFT: the altar lit by its own two candles (before left, after right)",
-   "version": "v0.947",
-   "date": "2026-12-24",
-   "tag": "animation",
-   "lane": "animation",
-   "note": "Before: a glow in the middle with no source and flames 1 pixel wide. After: each candle has a real flame and its own light. The room still starts dark until Brother Iris rises. True light, 3x.",
-   "ask": [
-    "Put all five of these small changes in (altar, gate torches, bedrolls, the cracked urn, the crypt urns)? My pick: yes to all five."
-   ]
-  },
-  {
-   "file": "v0.947-left4-gate.gif",
-   "title": "DRAFT: a torch either side of the foundry gate",
-   "version": "v0.947",
-   "date": "2026-12-24",
-   "tag": "animation",
-   "lane": "animation",
-   "note": "The way on to the ember pit was the darkest spot in the room; now you can see the gate. True light, 3x."
-  },
-  {
-   "file": "v0.947-left4-camp.gif",
-   "title": "DRAFT: Dungeon 1's bedrolls in the chapel camp",
-   "version": "v0.947",
-   "date": "2026-12-24",
-   "tag": "animation",
-   "lane": "animation",
-   "note": "One lies open, one half rolled up. The old ones were plain brown boxes. True light, 3x."
-  },
-  {
-   "file": "v0.947-left4-cat.gif",
-   "title": "DRAFT: a cracked urn by the catacomb graves",
-   "version": "v0.947",
-   "date": "2026-12-24",
-   "tag": "animation",
-   "lane": "animation",
-   "note": "Between the two coffins on the west wall. This one was drawn last round but stood nowhere. True light, 3x."
-  },
-  {
-   "file": "v0.947-left4-crypt.gif",
-   "title": "DRAFT: the new urns in the crypt's embalming room",
-   "version": "v0.947",
-   "date": "2026-12-24",
-   "tag": "animation",
-   "lane": "animation",
-   "note": "Same burial urns as Dungeon 1, in place of the old ones. True light, 3x."
-  },
-  {
-   "file": "v0.947-torch-bright.gif",
-   "title": "FIXED: wall torches stay bright when you walk up to them (before left, now right)",
-   "version": "v0.947",
+   "file": "v0.950-altar-eye.gif",
+   "title": "IN GAME: the altar, only the eye and the candles glow (before left, now right)",
+   "version": "v0.951",
    "date": "2026-12-24",
    "tag": "live",
    "lane": "animation",
-   "note": "The flame used to go dull whenever anyone stood within about 3 tiles. Every flame in the game gets this. True light, 6x."
+   "note": "The eye slowly brightens and dims. The room still starts dark until Brother Iris rises. True light."
+  },
+  {
+   "file": "v0.950-urn-broken.gif",
+   "title": "IN GAME: the tipped-over urn, broken open with its ashes out (before left, now right)",
+   "version": "v0.951",
+   "date": "2026-12-24",
+   "tag": "live",
+   "lane": "animation",
+   "note": "Same clay, painted band and size as the cracked one you liked. True light."
+  },
+  {
+   "file": "v0.950-hand-lantern.gif",
+   "title": "IN GAME: the lantern in Gnawbone's cave (before left, now right)",
+   "version": "v0.951",
+   "date": "2026-12-24",
+   "tag": "live",
+   "lane": "animation",
+   "note": "Dropped by someone running: cracked glass, its carrying strap gnawed through. The gravedigger has the same lantern without the damage. True light."
+  },
+  {
+   "file": "v0.950-tunnel-wider.gif",
+   "title": "IN GAME: Gnawbone's cave, the small tunnels opened up a little (before left, now right)",
+   "version": "v0.951",
+   "date": "2026-12-24",
+   "tag": "live",
+   "lane": "animation",
+   "note": "The narrow one down the middle is two steps wide, and the bump on the way from the pool to his den is gone. True light."
   },
   {
    "file": "v0.946-d1-stream-banks.gif",
@@ -70,27 +49,6 @@
    "ask": [
     "Is this the shape and flow you meant? My pick: yes."
    ]
-  },
-  {
-   "file": "v0.946-tunnel-pick.gif",
-   "title": "IN GAME on top, other take below: the rat tunnel's way in",
-   "version": "v0.946",
-   "date": "2026-12-24",
-   "tag": "live",
-   "lane": "animation",
-   "note": "Top: the one in the game now, from your Art 2 answers. Below: B, from this page. True light, 3x.",
-   "ask": [
-    "Rat tunnel: keep the one in the game (top) or switch to B (below)? My pick: keep the top one, its walls and light are warmer."
-   ]
-  },
-  {
-   "file": "v0.946-tunnel-pick-den.gif",
-   "title": "IN GAME on top, other take below: Gnawbone's den",
-   "version": "v0.946",
-   "date": "2026-12-24",
-   "tag": "live",
-   "lane": "animation",
-   "note": "Same two floors in his den. True light, 3x."
   },
   {
    "file": "v0.922-hb4-logs.gif",

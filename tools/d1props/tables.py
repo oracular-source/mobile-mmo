@@ -235,18 +235,24 @@ URN_CRACKED=[ # no lid; a piece gone from the shoulder, the ash showing inside
  '...abbbba...',
  '...acdcba...',
  '....aaaa....']
-URN_SPILL=[ # on its side: foot left, belly, neck, the dark mouth right, and the ashes
- '....aaaaa...................',
- '...affeepqa.aa..............',
- '.aaeffeeqpdaeba.............',
- 'abadfeeepqdceka..i..........',
- 'acaceeedqpcckkkiijih........',
- 'abacdedcpqcbkkijjjiihh......',
- 'abaccddcqpcbkkijiijihhig....',
- '.aabcccbpqbaakhhiijhihhhg...',
- '...abbbbqpa.aaggihihghhgg.h.',
- '....abbbaa......gghggggg....',
- '.....aaaa.........g..g......']
+URN_SPILL=[ # the cracked urn knocked over and broken open (owner, Dec 24: "like broken and with ashes on the ground"): foot left, painted
+ # band, neck right; the front of the belly is gone and the ashes pour out of the hole; three shards, one with the band on it
+ '.....aaaaaa...................',
+ '...aaeffepqaa....aa...........',
+ '..aeffffepqeda..aeda..........',
+ '.aaeffeeqpqedcaaadeca.........',
+ 'aedeffeepqpddcccdckka.........',
+ 'adceeeedqpqdkkkdcbkkka........',
+ 'aecdeeedpqkkkkkkcbkkka........',
+ 'acbdeeddqkkkhhikkbkca.aa......',
+ 'abbdddccpkkhiijhkabaa.aeda....',
+ '.aacddcbqkghijjihkaa..acca....',
+ '..abccbbpkghiijjihhg...aa.....',
+ '...abbbbqaghhijijjihhgg.......',
+ '....aaaaaqagghhiiijihhhgg.g...',
+ '......aepa.gggghhhihhhhggg....',
+ '.......aa...aeqa.ggghgggg.g...',
+ '............aaa.....g.g.......']
 
 def pic(rows,pal,ox,oy,sh):
     w=max(map(len,rows));rows=[r.ljust(w,'.') for r in rows];used={c for r in rows for c in r}-{'.'}
@@ -258,17 +264,17 @@ def build():
        'feast_l':tpic(t_feast('L'),DUSTY),'feast_r':tpic(t_feast('R'),DUSTY),
        'bed_open':pic(BED_OPEN,BEDPAL,-1,2,[[1,12,21,2]]),'bed_half':pic(BED_HALF,BEDPAL,-1,2,[[1,12,20,2]]),
        'urn_whole':pic(URN_WHOLE,URNPAL,2,-4,[[4,13,11,2]]),'urn_cracked':pic(URN_CRACKED,URNPAL,2,-2,[[4,13,11,2]]),
-       'urn_spill':pic(URN_SPILL,URNPAL,0,2,[[2,11,12,2]])}
+       'urn_spill':pic(URN_SPILL,URNPAL,-1,-1,[[1,10,17,3]])}
     # d1Prop picks list[(x*7+y*3)%length]. The table list is 5 long and the bedroll list 3 so that the hall's own spots come out
     # different: table 19,21 meal (1), 22,23 book (3), 23,26 cult (4); bedroll 18,28 open (0), 20,28 half rolled (2).
     U={'table':['table_book','table_meal','table_cult','table_book','table_cult'],'feast_table:L':['feast_l'],'feast_table:R':['feast_r'],
-       'bedroll':['bed_open','bed_open','bed_half'],'urn':['urn_whole','urn_cracked'],'urn:spill':['urn_spill']}
+       'bedroll':['bed_open','bed_open','bed_half'],'urn':['urn_whole','urn_cracked'],'urn:spill':['urn_spill'],'bedroll:open':['bed_open']}
     return S,U
 def write(S,U):
     p=os.path.join(ROOT,'js/data/d1p_tables.js');head=open(p).read().split('\n')[:2]
     js=head+['D1SET[%s]=%s;'%(json.dumps(k),json.dumps(v,separators=(',',':'))) for k,v in S.items()]
     js+=['// The lists are longer than the looks on purpose: the pick is by position, and this way each spot in the hall gets its own.']
-    js+=['D1USE[%s]=%s;'%(json.dumps(k),json.dumps(v)) for k,v in U.items()]+["D1ALL.add('feast_table');"]
+    js+=['D1USE[%s]=%s;'%(json.dumps(k),json.dumps(v)) for k,v in U.items()]+["D1ALL.add('feast_table').add('bedroll').add('urn');"]
     open(p,'w').write('\n'.join(js)+'\n')
 def sheet(S,path):
     from PIL import Image

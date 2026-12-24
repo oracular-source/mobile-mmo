@@ -2230,3 +2230,4 @@ ORB1. ✅ **The Seeing Stone with the eye, live v0.620** (owner's pick B): the q
 - Art 2 Dec 20: the crypt's new floor and walls: worn broken stones, bare earth where it gave way, real blocks in the walls (CRYPT3)
 - Art 2 Dec 20: the crypt's exit in Wolfwood is a worn stone doorway with an iron gate; new fire bowls, torches and coffins in the crypt, a finer floor in the Skeleton King's rooms (CRYPTDOOR1, CRYPT3)
 - Art 1 Dec 20: the gem cutter's stall: striped awning, big crystals on a step, stones that sparkle, a flickering lamp; the street lantern hangs over him (STALL1)
+- Art 2 Dec 23: the crypt's coffins, open coffins, stone tombs and throne room are live; one pillar style
