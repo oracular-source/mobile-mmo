@@ -48,7 +48,7 @@ static func in_combat(s: GameState, p: PlayerModel) -> bool:
 
 ## combat.js:93 engage: it turns on you (and its pack with it).
 static func engage(s: GameState, m: MobModel, p: PlayerModel) -> void:
-	if m.dead or p.dead:
+	if m.dead or p.dead or m.state == &"drift":      # a candle wisp never turns to fight (combat.js:95)
 		return
 	arrive_end(s, p)
 	m.threat[p.id] = m.threat.get(p.id, 0.0) + 1.0

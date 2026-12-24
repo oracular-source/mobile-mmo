@@ -20,6 +20,7 @@ var timers: Array[Dictionary] = []   # {at, kind, data}: game-time timers (no Ti
 var travel: Dictionary = {}          # a trip asked for this tick {player, to, at}; Travel.apply carries it out after it
 var _areas: Dictionary = {}          # area id -> [GameMap, Pathing]: areas already loaded, for walking back in
 var world_reactions: Array[Callable] = []   # kill payout's last step: quest credit, seals, a finale (s, mob, player)
+var finale: Finale = null            # Dungeon 1's last fight after Brother Iris falls (bosses/finale.gd); a fresh run clears it
 var next_id: int = 1
 
 

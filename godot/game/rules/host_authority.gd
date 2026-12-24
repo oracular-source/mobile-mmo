@@ -30,6 +30,8 @@ func step(dt: float) -> void:
 	for m: MobModel in s.mobs.duplicate():
 		if not m.dead:
 			MonsterBehaviours.tick_mob(s, m, dt)
+	if s.finale:
+		s.finale.tick(s, dt)
 	_run_timers()
 	s.time += dt
 	s.tick_n += 1

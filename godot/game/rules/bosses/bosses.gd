@@ -4,6 +4,9 @@ extends RefCounted
 
 ## Monster id -> its script. One line per boss (paths, so a script that isn't written yet costs nothing).
 const SCRIPTS := {
+	&"malrec": "res://game/rules/bosses/iris.gd",
+	&"iris": "res://game/rules/bosses/iris.gd",      # the converter gives him his new name (ID_RENAME)
+	&"cwisp": "res://game/rules/bosses/candle_wisp.gd",
 }
 
 
