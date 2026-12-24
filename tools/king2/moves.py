@@ -297,6 +297,17 @@ def death():
     return out, [300, 260, 200, 170, 200, 260, 240, 150, 150, 100, 90, 90, 1500]
 
 
+def death_on():
+    """Killed with his head still on: he staggers, his knees buckle and the head slips off his neck, whole; from there it's
+    the same death (heap, crack, dust, then the crown)."""
+    fr, ms = death()
+    a = king(dy=-1, bx=-1, hdx=-1, hdy=-1, g=1, sway=-1, sarm=[(-9, 26), (-12, 29), (-14, 30)], farm=[(8, 26), (12, 28), (13, 23)], farm_late=True)
+    b = king(dy=1, bx=1, hdx=1, hdy=1, g=2, sway=1, ribglow=.3, sarm=[(-7, 28), (-12, 30), (-14, 31)], farm=[(9, 28), (12, 31), (11, 35)])
+    c = king(head='off', skull=(4, 14), dy=4, g=1, neck=.3, farm=[(8, 30), (11, 34), (10, 37)], sway=1,
+             sarm=[(-8, 31), (-12, 32), (-14, 33)], blade=((-15, 33), 250, 15))
+    return [a, b, c] + fr[3:], [220, 220, 200] + ms[3:]
+
+
 def heap(k, skull=None):
     """He falls apart under gravity (owner, Dec 23: "just a cape and bones ... make it look natural").
     0: knees gone, the pelvis drops, the ribcage folds forward onto it and breaks, the arms fall with the shoulders; the cape
@@ -379,7 +390,7 @@ def tilt(rows):
 
 
 MOVES = {'idle': idle, 'walk': walk, 'attack': attack, 'throw': throw, 'headoff': headoff, 'headless_idle': headless_idle,
-         'headless_attack': lambda: attack(True), 'death': death}
+         'headless_attack': lambda: attack(True), 'death': death, 'death_on': death_on}
 
 
 # ============================================================ output

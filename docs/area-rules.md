@@ -1268,10 +1268,11 @@ Draft art, approved look. Scripts: `tools/king2/draw.py` (kit + front), `dirs.py
 - **Frames:** the game's 4 flap frames (up, mid, flat, down; cycle up-mid-flat-down-flat-mid at 60 ms), plus a new dive frame (wings swept back) for the bite.
 - **Death puff:** unchanged; it's code-drawn violet dust.
 
-## Frame slots to settle before the game gets these
-- **Attack:** boss1 / boss1h attack is 4 frames (wind, smear, hit, rec). The new chop is 8: use the Prior/Bellringer (boss8) format or cut it to 4.
-- **Bone Throw:** boss1 has no cast slot; it needs one.
-- **Headless idle:** the slot is 2 frames; the new one is 4.
-- **Head-off and death:** both need their timings or sequence changed in code.
-- **Flying bone:** still the code-drawn dog-bone; it should become the rib.
-- **Bat dive:** has no slot yet.
+## In the fight (v0.934, preview `?king2=1`)
+- **Data:** `tools/king2/moves8.py` draws every move in 8 views, `tools/king2_export.py` writes `js/data/king8.js`, `js/king8.js` picks the frame. Front views are the approved ones, pixel for pixel.
+- **Chop:** wind-up 0.84 s, smear 0.06, hit 0.32, recover 0.26. From behind the sword comes down past his head; the body stays in front.
+- **Bone Throw:** reach, crack the rib out, hold it up (shaking harder near the end), hurl. The flying bone is that rib's own pixels, slightly bowed. Each throw takes another rib from his lit side, up to three; the gaps glow purple and stay until he heals.
+- **Headless throw:** the skull never leaves his left hand, so the sword stays standing in the floor and his right hand throws.
+- **Head-off and deaths face you.** Living bats fly home into his neck first. Killed early, his head slips off as his knees go, then the same ending. Once the cape is down it lies under everyone's feet.
+- **Bats:** same flap; the dive frame shows on the bite.
+- **No idle head pop** (and its two sounds): this look keeps his head on until half health.

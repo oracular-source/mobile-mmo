@@ -40,7 +40,7 @@ function khHeadless(m,F){const P=MOB_POSE_IMG.boss1,pf=poseFrame(m);
   const mv=m.state!=='idle'&&!(m.near>0)&&!(m.root>0)&&!(m.casting);if(mv&&Math.floor(m.walk*4)%2)return F.carrystep;
   return Math.floor(time*6)%3?F.carry:F.carry2}
 // A bat mob (render.js): flapping, flying KH_LIFT above its shadow; for its first moment it bursts up out of his neck.
-function kbatDraw(m){const I=khImgs(),B=KING_FX.bat;if(m._t0==null)m._t0=time;
+function kbatDraw(m){if(K8B){k8BatDraw(m);return}const I=khImgs(),B=KING_FX.bat;if(m._t0==null)m._t0=time;
   const n=B.cycle[Math.floor((time+(m.nid||0)*0.13)/B.t)%B.cycle.length],im=I.bat.swarm[n],an=mobAnim(m),
     up=Math.max(0,1-(time-m._t0)/KH_BURST)*14,bob=Math.round(Math.sin(time*5+(m.nid||0))*1),
     x=Math.round(m.x+an.dx)-(im.w>>1),y=Math.round(m.y+an.dy)-KH_LIFT-im.h-Math.round(up)+bob;
@@ -49,7 +49,7 @@ function kbatDraw(m){const I=khImgs(),B=KING_FX.bat;if(m._t0==null)m._t0=time;
   lx.drawImage(im.c,x,y)}
 // Over the dark (lit 1): the bats' eyes, the violet light leaking from his ribs during the tell and from his open neck.
 // lit 0: nothing for now (kept so render.js can call both).
-function kingHeadDraw(lit){if(!lit)return;const I=khImgs(),B=KING_FX.bat;
+function kingHeadDraw(lit){if(!lit)return;if(KING2){k8Lit();return}const I=khImgs(),B=KING_FX.bat;
   for(let j=0;j<mobs.length;j++){const m=mobs[j];if(m.dead)continue;
     if(m.def.swoop&&m._bn){lx.fillStyle=B.eyes.swarm;I.eyes[m._bn].forEach(([ex,ey])=>lx.fillRect(m._bx+ex,m._by+ey,1,1));continue}
     if(!m.kh)continue;const e=khE(m),T=khT(),N=khNeckD(m);

@@ -30,7 +30,7 @@ function b8View(m,mmv){const V=m._nsv||{vx:0,vy:0},S=m._b8||(m._b8={d:'s'});let 
 // Bellringer's Toll: a loop while the bar fills, the Bellringer's maul going up in the bar's last moments, then the rest once
 // it goes off), the swing (wind-up as his countdown nears the hit, then strike, hit, recover), walking, and otherwise his idle.
 // Stunned or mezzed he just stands.
-function b8Frame(m,mmv){if(typeof BOSS8==='undefined'||!BOSS8[m.def.img])return null;const I=b8Get(m.def.img),d=b8View(m,mmv),v=I.v[d];if(!v)return null;
+function b8Frame(m,mmv){if(typeof BOSS8==='undefined'||!BOSS8[m.def.img])return null;if(m.def.img==='boss1')return KING2?k8Frame(m,mmv):null;const I=b8Get(m.def.img),d=b8View(m,mmv),v=I.v[d];if(!v)return null;
   const tw=mobT(m.def.img),pick=im=>({im:im,box:v.box}),C=I.cast,M=I.ms.cast;
   if(m.stun>0||m.mez>0)return pick(v.stand);
   if(m.casting&&C.kind&&castKind(m.casting)===C.kind){const t=m.casting.t||0,left=(m.casting.dur||0)-t,U=C.up&&b8Sec(M,C.up[0],C.up[1]);
@@ -64,7 +64,7 @@ function b8Portrait(k){const D=BOSS8[k];if(!D)return null;const q=D.v.s,R=q.stan
 function b8Flip(k,moves,hold,fade){const I=b8Get(k);if(!I)return null;const D=BOSS8[k],t=[],f=[];
   moves.forEach(([n,from])=>{const F=I.f[n];D.ms[n].forEach((ms,i)=>{if(i<from)return;t.push(ms/1000);f.push({im:F.f[i],ax:-F.box[0],by:F.box[1]+F.f[i].h-1,a:F.a?F.a[i]:1})})});
   return{t:t,hold:hold||0,fade:fade||0,f:f}}
-if(typeof BOSS8!=='undefined')Object.keys(BOSS8).forEach(k=>{const p=b8Portrait(k);if(p)IMG[k]=p;
+if(typeof BOSS8!=='undefined')Object.keys(BOSS8).forEach(k=>{if(k==='boss1')return;/* the King: js/king8.js */const p=b8Portrait(k);if(p)IMG[k]=p;
   const W=k==='prior'?b8Flip(k,[['wail',0],['vanish',1]]):b8Flip(k,[['wail',0],['vanish',0]]);if(k==='prior')W.t[9]=0.11; // the Prior's wail runs straight into the vanish (as reviewed)
   MOB_DEATH_IMG[k+'_vanish']=W;
   // The Bellringer's fallen bell stays where it landed, solid (owner, Dec 19 22:31: "you cannot walk through the bell
