@@ -89,14 +89,17 @@ const TYPES={
   // One hit kills one (owner, Nov 29 23:56: hp 1, any hit or area hit), low damage, they swoop round whoever he's fighting (swoop:1, js/world.js
   // batSwoop). Part of the boss: no XP, no loot (noxp). death:'puff' = bursts into violet dust.
   kbat:{name:'a crypt bat',img:'kbat',reach:12,death:'puff',lv:[7,7],hp:1,hpl:0,dmg:0.6,dmgl:0.25,spd:40,aggro:90,undead:1,armor:0,swoop:1,noxp:1},
-  boss1:{name:'the Skeleton King',img:'boss1',reach:19,death:'bones',deathHead:[5,0,13,10,24],lv:[7,7],hp:247,hpl:44,dmg:6.5,dmgl:2.4,spd:27,aggro:70,undead:1,armor:0.1,named:1,boss:1,zone:'Dungeon 1'}
+  boss1:{name:'the Skeleton King',img:'boss1',reach:19,death:'bones',deathHead:[5,0,13,10,24],lv:[9,9],hp:247,hpl:44,dmg:6.5,dmgl:2.4,spd:27,aggro:70,undead:1,armor:0.1,named:1,boss:1,zone:'Dungeon 1'}
 };
 // XP has three knobs (v0.34.1, owner Nov 19); tune these, never single mobs' XP or the XP-needed numbers:
 // 1) KILLS_PER_LEVEL: how many even-level, standard-toughness kills each level takes (index = level). The XP needed for
 //    each level is worked out from it in combat.js. To slow or speed the whole climb, change this row.
 //    PACE2 (owner, Dec 17): about 2 hours to level 15 on the bots' clock, and even growth: every level takes 3 kills more
 //    than the last, with no stretch that feels different. (XP1's 8,41,56,63...84 was about 4 hours.)
-const KILLS_PER_LEVEL=[0,8,11,14,17,20,23,26,29,32,35,38,41,44,47,50];
+// PACE3 (owner's pacing grill, Dec 20, run Dec 24): levels 1-3 stay quick (first 15 minutes); 4-9 about a third longer so you don't
+// outlevel the graveyard and crypt (he reached the graveyard at ~8, built for 6-7); 10-14 barely change so the chapel isn't a wall.
+// Was 8,11,14,17,20,23,26,29,32,35,38,41,44,47 (385 to 15); now 432 to 15. Quests pay less too (QUEST_XP).
+const KILLS_PER_LEVEL=[0,8,11,14,22,26,30,33,36,38,40,42,43,44,45,50];
 // XP_KILL: what an even-level standard kill pays: base at level 1, growing by this much a level. Only sets how big the numbers
 // read (the pace is KILLS_PER_LEVEL): small early, big only much later (owner, Dec 17): 10 at 1, 20 at 10, 29 at 15, 434 at 50.
 const XP_KILL={base:10,grow:1.08};

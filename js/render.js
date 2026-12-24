@@ -1332,7 +1332,9 @@ function flmUncover(){} // FPS9: flames are drawn in the sort now (flmDraw), so 
 // PASS2 (owner OK'd Dec 16): the build-up as three small marks floating by your character, lighting up one at a time,
 // each class its own shape: Cleric a star of Grace, Shadow Knight a blood drop, Paladin a shield, Bard a note.
 const PASS_MARK={grace:[0,-1,-1,0,0,0,1,0,0,1],siphon:[0,-1,-1,0,0,0,-1,1,0,1],guard:[-1,-1,0,-1,-1,0,0,0,0,1,-1,1],note:[0,-2,0,-1,0,0,-1,0,-1,1]};
-function passMarks(){const P=C.pass;if(!P||!P.col||!(player.pb>0)||player.dead)return;const pts=PASS_MARK[P.kind];if(!pts)return;
+// SKBUG1 (owner, Dec 24: "some weird things that appear next to my character ... We need to get rid of them immediately"): the marks are
+// gone for every class; the passive still builds up and pays out (combat.js). Drawing code kept below, unused, in case he wants a new look.
+function passMarks(){return;const P=C.pass;if(!P||!P.col||!(player.pb>0)||player.dead)return;const pts=PASS_MARK[P.kind];if(!pts)return;
   const bx=Math.round(player.x)+(player.dir<0?-10:10),by=Math.round(player.y)-21;lx.fillStyle=P.col;
   for(let i=0;i<P.max;i++){const y=by+i*5+Math.round(Math.sin(time*3+i*1.3)*0.8);lx.globalAlpha=i<player.pb?1:0.22;
     for(let k=0;k<pts.length;k+=2)lx.fillRect(bx+pts[k],y+pts[k+1],1,1)}

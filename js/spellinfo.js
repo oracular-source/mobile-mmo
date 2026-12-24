@@ -135,7 +135,7 @@ function spellInfo(a,o){
       ward:'+'+BUFFX.wardAC+' armor and +'+siPct(BUFFX.wardHP-1)+' max health.',
       rapid:'Shoot fires '+Math.round(1/HASTE.rapid)+'× as fast.',
       deflect:'Every melee hit on you misses.'};
-    what=B[a.buff]||'A buff on you.';if(a.toggle){row('Lasts','until you tap it again');main='toggle';rules.push('Battle: Strike +15%, Shield Bash +15%, Cleave +20% on stunned mobs, Hamstring bleeds fully. Defensive: Shield Bash stuns 30% longer, Hamstring slows swings more (half the bleed).');rules.push('Fires the moment you tap it, even mid-swing. '+cdAt(a,player.lvl)+'s between swaps.')}else{row('Lasts',siDur(dur));main=dur>=9999?'until death':siSec(dur);}
+    what=B[a.buff]||'A buff on you.';if(a.toggle){row('Lasts','until you tap it again');main='toggle';rules.push('Battle: Strike +15%, Shield Bash +15%, Cleave +30% on stunned mobs, Hamstring bleeds fully. Defensive: Shield Bash stuns 30% longer, Hamstring slows swings more (half the bleed).');rules.push('Fires the moment you tap it, even mid-swing. '+cdAt(a,player.lvl)+'s between swaps.')}else{row('Lasts',siDur(dur));main=dur>=9999?'until death':siSec(dur);}
     if(a.val){const bv=gp(a.val);row(a.onPet?'Burn on attackers (pet)':a.buff==='fshield'?'Burn back per hit':'Damage back per hit',siRoll(bv,ROLL.soft));main=siRoll(bv,ROLL.soft)+' per hit';}
     if(a.onPet)rules.push('Goes on your pet (on you when no pet is out).');
     if(typeof GROUP_BUFFS!=='undefined'&&GROUP_BUFFS.indexOf(a.buff)>=0)rules.push('In a group: also lands on players near you.');

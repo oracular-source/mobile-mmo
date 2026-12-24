@@ -4,6 +4,12 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 24',items:[
+    'Skill picks (levels 10-14) evened out: Warrior Shield Sweep stuns longer and Whirlwind hits harder (Sunder a bit softer); Paladin Divine Storm hits harder, Crusader Strike a bit softer; Cleric Radiant Renew burns harder, Warding Renew heals a bit less; Wizard Shatter Burst splashes more, Pyroblast casts faster and hits harder, Living Bomb burns and blows up harder.',
+    'Warrior: Cleave hits a stunned enemy 30% harder in Battle Stance (was 20%), so Shield Bash into Cleave really pays.',
+    'Shadow Knight, Cleric, Paladin and Bard: the little marks floating beside you when your main attack builds up are gone. The build-up still works the same.',
+    'Levelling: levels 4 to 9 take about a third longer, so you don\'t outlevel the graveyard and crypt; quests give less XP (half a level a step, was three quarters). The first few levels stay quick.',
+    'The Skeleton King is level 9 (was 7), the crypt\'s skeletons level 7, the graveyard\'s first corpses a level higher, and the packs right by Wolfwood\'s doors a level lower.',
+    'Your first horse costs 7,000 gold (was 12,000), so you can buy it right after Brother Iris.',
     'After the Drowned Prior falls, his flood leaves one puddle in the middle of the room, and the stairs down are dry.',
     'The boar cave has its own sound: a slow, heavy song on drums and log knocks, boars snuffling in their straw, earth trickling off the pillars, and the Boar boss scrapes, snorts, skids and crashes as he charges.',
     'New horses! Redrawn from every side, in four colours: chestnut, bay, grey and black. Pick yours at the stable master in Town 1, and change it whenever you like.',

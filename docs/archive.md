@@ -2233,3 +2233,20 @@ ORB1. ✅ **The Seeing Stone with the eye, live v0.620** (owner's pick B): the q
 - Art 2 Dec 23: the crypt's coffins, open coffins, stone tombs and throne room are live; one pillar style
 - Art 2 Dec 23: the Skeleton King's rug redrawn: gold border, a crown, worn path, holes, a flipped corner (RUG2)
 - Art 1 Dec 23: a new town gate (the old one with a timber lookout) and new stone walls round Town 1; every tree's black outline turned to its own dark colour (GATE1, LINES1)
+
+## Board changelog lines moved Dec 24 (Code)
+- **Code Dec 20** **CRASH9: a missing finale file no longer crashes every frame; the stone eye's timer waits for the game to start** (his 3 crash reports).
+- **Code Dec 20** **Passive pass: Druid's Thornlash +20% on a snared mob (was 15%), Enchanter's summon steals up to 70% attack speed (was 50%); Bard bot plays the songs it knows (Chant + Dirge), so his passive works** (BAL2 step 1).
+- **Code Dec 20** **Shaman bot jabs from level 7 (was only kiting): level 9 skeleton 20 -> 12 s; his passive and mana plans carded** (BAL2).
+- **v0.832** **Monsters above your level: spells, DoTs and pets 10% less per level, melee whole (his pick D); training dummy in the sim (DUMMY1, sits when dry); passives checked: 0-10% faster kills** (Code, BAL2 step 7).
+- **v0.824** **The chapel cult in 8 directions in the game: chanter, mender, summoner, deacon, Brother Tallow; the ashcaller's real steps** (Art 1, CULT8, 11 helpers over 4 rounds).
+- **v0.808** **The bell see-through only round you; candlesticks by the altar and the sanctum's moths gone** (Art 1, his notes).
+- **v0.805** **Brother Iris centred on his altar; the fallen bell fades when you're behind it** (Art 1, his notes).
+## Status: Last shipped lines moved Dec 24 (Code)
+- Art 2 Dec 23: the crypt's coffins, open coffins, stone tombs and throne room are live; one pillar style
+
+## Status: Last shipped lines moved Dec 24 (Code, 2)
+- Art 1 Dec 23: Town 1 without black outlines: the smith (new slate roof), the bank (windows even), the wizard's tower, well, wagon, barrels, benches, lanterns and the stable (LINES1)
+
+## Status: Last shipped lines moved Dec 24 (Code, 3)
+- Art 1 Dec 23: walk behind fallen logs; the hunter's hide-tanning rack in Wolfwood is solid (HB4)

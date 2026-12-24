@@ -3,7 +3,9 @@
 // first through the Wizard's Orb; together they pay QUEST_XP of the XP needed for the step's level (NEED[lvl]), the boss
 // QUEST_SPLIT.boss of it and the side task the rest. One knob for the whole line, not hand-tuned per quest.
 // Owner (Nov 29): Zone 1 should take a new player about 5-6 hours; 3/4 of a level per step cuts about 30% off the climb.
-const QUEST_XP=0.75;
+// PACE3 (owner, Dec 20 grill: "quests right now give too much XP"): 0.75 -> 0.5 of a level a step, so quests are ~19% of the climb
+// to Brother Iris (was ~28%), leaving room for the hunter's tasks to bring it to his 20-25%.
+const QUEST_XP=0.5;
 const QUEST_SPLIT={boss:2/3,side:1/3};
 // PLAY2 (owner, Dec 17): the most one part may ever pay, as a share of the level you are on when you turn it in.
 const QUEST_CAP={boss:2/3,side:1/3};

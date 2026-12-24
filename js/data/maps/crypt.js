@@ -97,10 +97,10 @@ obj bone_wall 9 32
 obj mourner_shrine 5 22 half
 obj cobweb 2 22
 obj candlestick 8 38
-spawn skeleton 5-6 5 24
+spawn skeleton 7 5 24   # PACE3 (Dec 24): crypt skeletons 5-7 -> 7
 spawn crypt_rat 5 7 25
-spawn skeleton 6 4 31
-spawn skeleton 6 6 32
+spawn skeleton 7 4 31
+spawn skeleton 7 6 32
 spawn crypt_rat 6 5 30
 
 # EMBALMING ROOM (east, 5-6): stone slabs, one still with a shrouded body, urns along the wall, two wall torches the
@@ -114,8 +114,8 @@ obj sconce 35 21
 obj sconce 40 21
 obj cobweb 34 22
 chest 40 28
-spawn skeleton 6 38 26
-spawn skeleton 5-6 39 30
+spawn skeleton 7 38 26
+spawn skeleton 7 39 30
 
 # COFFIN HALL (6). Love pass v0.103 (owner: the coffins stood in a grid, all alike; keep the open one and the cracked one):
 # four corners of the dead off a cross of aisles (door to door, and the north door down the middle). The rich in stone tombs
@@ -145,11 +145,11 @@ obj brazier 23 22
 # v0.96: a wall torch over each wing, mirrored on the north door (the hall's ends were black)
 obj sconce 14 21
 obj sconce 29 21
-spawn skeleton 6 14 25
+spawn skeleton 7 14 25
 spawn crypt_rat 6 15 26
-spawn skeleton 6 28 28
-spawn skeleton 6 29 29
-spawn skeleton 6 30 26
+spawn skeleton 7 28 28
+spawn skeleton 7 29 29
+spawn skeleton 7 30 26
 fog 11 23 22 9
 
 # ANTECHAMBER (7): the King's door guard, a pair among four pillars. Owner (Nov 25): no mini named, just the
@@ -179,7 +179,7 @@ obj crown_shards 23 6
 obj cobweb 31 2
 spawn skeleton 7 18 7
 spawn skeleton 7 25 7
-named skeleton_king 7 21 7 summon=throne key=crown_shard
+named skeleton_king 9 21 7 summon=throne key=crown_shard   # PACE3 (Dec 24): 7 -> 9, the crypt's end, above the Bride (8)
 # crypt bats asleep under the wall tops (CBATS, his yes Dec 24)
 spawn crypt_bat 6 29.7 38 lying=3 group=bats_corridor
 spawn crypt_bat 6 30.5 38 lying=3 group=bats_corridor

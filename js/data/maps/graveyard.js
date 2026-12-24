@@ -99,14 +99,14 @@ exit north 30 0 to=wolfwood at=graveyard land=17,38   # ED1 (owner, Dec 15): one
 exit crypt 13 18 to=crypt lit
 # front graves, just inside the gate: easy
 spawn rat 3 37 29
-spawn corpse 4 25 35
-spawn corpse 4 31 35
-spawn corpse 4 36 35
+spawn corpse 5 25 35   # PACE3 (Dec 24): entrance 4-5 -> 5-6
+spawn corpse 5 31 35
+spawn corpse 5 36 35
 # middle graves by the flooded corner
-spawn corpse 5 29 20
-spawn corpse 5 35 22
-spawn corpse 5 29 24
-spawn corpse 5 36 24
+spawn corpse 6 29 20   # PACE3 (Dec 24): entrance 4-5 -> 5-6
+spawn corpse 6 35 22
+spawn corpse 6 29 24
+spawn corpse 6 36 24
 rare weeping_bride 33 22
 # back graves under the fog: pairs, pull one at a time (ladder draft 2: 7-8, the top of the graveyard band)
 spawn corpse 7-8 12 27

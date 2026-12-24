@@ -239,7 +239,7 @@ const BOTS={
     }
   },
   rogue:{
-    // Hide comes at level 2: before that, walk in and Stab.
+    // Hide comes at level 1 and Backstab at 2 (SKILLFLOW1): at level 1, hide and open with Stab.
     prep(){if(hidden()||!B.knows('hide'))return true;if(B.can('hide'))B.use('hide');return false},
     think(st){
       if(player.cast)return;
@@ -250,6 +250,8 @@ const BOTS={
         if(!hidden()){if(B.can('hide'))B.use('hide');return}
         if(B.hp()<0.8&&st.reset){B.stop();player.sit=true;return}
         st.reset=false;player.sit=false;
+        // PACE3 (Dec 24): Hide comes at 1 and Backstab at 2 since SKILLFLOW1; at level 1 the bot hid and waited forever. Open with Stab.
+        if(!B.knows('backstab')){if(B.near(t,14)&&B.can('stab'))B.use('stab',t);return}
         if(B.near(t,14)&&B.can('backstab')){B.use('backstab',t);return}
         // (v0.227) Hidden beside a mob that's already in the fight with Backstab still cooling down: Stab, don't stand and wait.
         if(fight.includes(t)&&dist(player,t)<=18&&!B.ready('backstab')&&B.can('stab'))B.use('stab',t);return}
@@ -1024,7 +1026,8 @@ function runDungeon(opts){opts=opts||{};if(simState.busy||!BOTS[CLS])return null
 //  - named: up the first time you reach them; after that the rat tunnel's and the crypt's need their summon key, which must
 //    drop from that area's mobs on that lap (the others are assumed up again by the next lap).
 const CLIMB_AREAS=['crossroads','rat_tunnel','graveyard','crypt','wolfwood','chapel'];
-const CLIMB_STAY={crossroads:3,rat_tunnel:6,graveyard:7,crypt:8,wolfwood:11,chapel:14}; // XP1: the level a player moves on from each area (PACE2: the last three too, or the bots wander back to old areas)
+// PACE3 (Dec 24): leave levels moved to Desk's arrival targets (graveyard ~7, Skeleton King ~8.5, Wolfwood ~9, chapel ~12, Iris 15).
+const CLIMB_STAY={crossroads:3,rat_tunnel:7,graveyard:8,crypt:9,wolfwood:12,chapel:14}; // XP1: the level a player moves on from each area (PACE2: the last three too, or the bots wander back to old areas)
 const CLIMB_SWEEPS=4;
 const CLIMB_DUNGEON_LV=14;   // the monastery's mobs are 14-15
 const CLIMB_HOURS=30;        // give up here

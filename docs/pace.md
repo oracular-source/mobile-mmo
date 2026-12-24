@@ -19,6 +19,17 @@ The owner's calls and the numbers behind them, so Zone 2 starts from a system in
 - Each area also needs a **step-up spot** inside it (a few monsters 2–3 levels above the area) so there is somewhere to go next without leaving.
 - New monsters next to the start or the road should be at most 1–2 levels above a player who'd be there (sim: level 3 marsh beetles near the road killed level 1 bots; kept 2–3 near the road, 3–4 deeper).
 
+## PACE3 (Dec 24, from his Dec 20 pacing grill, PACE4)
+**His targets:** first-timer crossroads -> Brother Iris ~2.5-3 h; someone who knows the route ~1.5 h (his Dec 19-20 speed run was ~1-1 h 20); each area ~20-40 min, no getting stuck; first 15 minutes stay quick (levels 1-4); quests a smaller share (~20-25% once the hunter exists).
+**What changed:**
+- **Curve** (`KILLS_PER_LEVEL`): `8,11,14,22,26,30,33,36,38,40,42,43,44,45` to level 15 (was `8,11,14,17,...,47`): 432 kills to 15 (was 385). Levels 4-9 about a third longer (he reached the graveyard at ~8, built for 6-7); 10-14 barely change so the chapel isn't a wall.
+- **Quests** (`QUEST_XP`): 0.75 -> 0.5 of a level a step: the four steps before Iris are ~19% of the climb (was ~28%).
+- **Levels:** graveyard entrance corpses 4-5 -> 5-6; crypt skeletons -> 7; the Skeleton King 7 -> 9 (above the Bride's 8); the packs right by Wolfwood's three doors a level lower (his call: the rest of Wolfwood keeps its danger, Greyfang stays).
+- **Horse** 12,000 -> 7,000 gold: he had ~5-6k at Iris (bots 12.5-15.5k, enchanting as they go). First horse 1.4x walking (MOUNT3, Dec 20).
+- **Sim:** the climb bot's leave levels (`CLIMB_STAY`) now follow Desk's arrival targets: tunnel 7, graveyard 8, crypt 9, Wolfwood 12, chapel 14.
+**Measured (climb, 1 run, gear on):** Warrior 2.2 h, Necro 2.2, Cleric 2.4, Wizard 2.3, Bard 2.0, Rogue 1.8 (was Warrior 1.7, Wizard 2.5). Areas (Warrior): crossroads 9 min, rat tunnel 26, graveyard 15, crypt 7, Wolfwood 37, chapel 23, Dungeon 1 10. Bots are a guide; his timed run decides (PACE4).
+**Open:** "each area holds you 1-1.5 levels" can't hold everywhere with 6 areas for 14 levels: Wolfwood and the chapel each hold ~3 (sub-areas like the boar cave count toward it); the crypt is short (~7 min) by design (a dungeon-like run to the King).
+
 ## Targets (sim bots, gear on, all 14 classes, no quests; PACE2, v0.661)
 - **About 2 hours to level 15.** Measured: median 1 h 47 min to 15 (1 h 29 to 2 h 9), 1.9 h to Malrec down; was 4.1 h. All 14 classes beat him.
 - Minutes per level 1–14: `3, 4.5, 5, 5, 7, 7.5, 8, 8, 8.5, 11, 10, 8, 10.5, 9`. Quests make it shorter, real players are slower than bots.

@@ -151,28 +151,28 @@ obj wolf_tracks 21 25 w
 obj wolf_tracks 16 22 nw
 obj wolf_tracks 24 11 ne
 # the way in from the crossroads: easiest wolves
-spawn blight_wolf 8 52 40
-spawn blight_wolf 8 53 41
-spawn thornback_boar 8 44 41
+spawn blight_wolf 7 52 40   # PACE3 (Dec 24, his call): packs by the door a level lower
+spawn blight_wolf 7 53 41
+spawn thornback_boar 7 44 41
 # by the graveyard path
-spawn blight_wolf 8 13 37   # Dec 15: moved up off the shared rows; you see them from the graveyard before you cross
-spawn blight_wolf 8 14 38
-spawn blight_wolf 8 12 38
+spawn blight_wolf 7 13 37   # Dec 15: moved up off the shared rows; you see them from the graveyard before you cross   # PACE3 (Dec 24, his call): packs by the door a level lower
+spawn blight_wolf 7 14 38
+spawn blight_wolf 7 12 38
 # south-middle glade
 spawn blight_wolf 8-9 30 38
 spawn blight_wolf 8-9 31 39
 spawn thornback_boar 9 24 33
 # east of the road
-spawn blight_wolf 8-9 59 38
-spawn blight_wolf 8-9 60 39
+spawn blight_wolf 7-8 59 38
+spawn blight_wolf 7-8 60 39
 # west woods
 spawn blight_wolf 9 8 30
 spawn blight_wolf 9 9 31
 spawn blight_wolf 9 10 30
-spawn thornback_boar 9 6 23
+spawn thornback_boar 8 6 23
 # west glade below the hillside
-spawn blight_wolf 9-10 14 22
-spawn blight_wolf 9-10 15 23
+spawn blight_wolf 8-9 14 22   # PACE3 (Dec 24, his call): packs by the door a level lower
+spawn blight_wolf 8-9 15 23
 # round the blight
 spawn thornback_boar 10 37 20
 spawn thornback_boar 10 22 15

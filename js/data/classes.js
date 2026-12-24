@@ -43,7 +43,7 @@ const CLASSES={
     {id:'bash',icon:'star',name:'Shield Bash',short:'Bash',lvl:1,mana:0,cast:0,cd:[12,8,0.5],range:18,col:'#6a82b0',tgt:1,tag:'Stun',kind:'stun',dmg:[4,1],dur:[2,0.1],melee:1,offGcd:1,battleX:1.15,defStun:1.3}, // WAR2 (owner, Dec 20): fires the moment you tap it, even mid-swing; Battle hits 15% harder, Defensive stuns 30% longer
     {id:'ham',icon:'boot',name:'Hamstring',short:'Hamstr',lvl:7,mana:0,cast:0,cd:[18,10,1],range:18,col:'#a3252f',tgt:1,tag:'Snare',kind:'snare',dur:[16,1],melee:1,aslow:1,swingOnly:1,slowX:1.25,defSlowX:1.4,dot:[0.9,0.35],defDot:0.5}, // WAR2: also slows their swings (20%, 29% in Defensive) and bleeds them (half the bleed in Defensive)
     {id:'stance',icon:'shield',name:'Defensive Stance',short:'Stance',lvl:8,mana:0,cast:0,cd:[3,3,0],col:'#c9a227',tgt:0,tag:'Stance',kind:'buff',buff:'stance',dur:[99999,0],toggle:1,offGcd:1}, // WAR2 (owner, Dec 20): a toggle, Battle (off) vs Defensive (on), like the Bard's songs; 3s between swaps
-    {id:'cleave',icon:'arc',name:'Cleave',short:'Cleave',lvl:3,mana:0,cast:0,cd:[10,6,0.5],col:'#ffb37a',tgt:0,tag:'Area',kind:'cleave',dmg:[6,2.5],radius:24,melee:1,vsStun:1.2}, // WAR2: the Bash -> Cleave combo: stunned mobs take 20% more in Battle Stance
+    {id:'cleave',icon:'arc',name:'Cleave',short:'Cleave',lvl:3,mana:0,cast:0,cd:[10,6,0.5],col:'#ffb37a',tgt:0,tag:'Area',kind:'cleave',dmg:[6,2.5],radius:24,melee:1,vsStun:1.3}, // WAR2: the Bash -> Cleave combo: stunned mobs take 30% more in Battle Stance (BAL3 step 2: was 20%, the pair paid +14%, his rule is 15-25%)
     // B2 kit (owner, Dec 6): pull a mob off an ally. The Paladin's taunt kind (threat set above everyone else's, plus 40).
     {id:'wtaunt',icon:'shout',name:'Taunt',short:'Taunt',lvl:11,mana:0,cast:0,cd:[8,6,0.2],range:40,col:'#ffb37a',tgt:1,tag:'Taunt',kind:'taunt',melee:1}]},
   rogue:{tierX:1.06,name:'Rogue',role:'Melee',solo:'Hard',blurb:'Huge Backstab from Hide, Evade to drop aggro. No heal: best with a tank.',sprite:'rogue',hp:[50,15],mana:null,ac:8,regen:1.2,dodge:0.25,desc:'Sneaky melee damage. Open from Hide with a huge Backstab, hit hard from behind, Evade to drop aggro. Dodges a quarter of melee hits, but has no heal: best with a tank.',
@@ -236,10 +236,10 @@ const FORKS={
     {id:'b',name:'Verdant Touch',desc:'Slower cast, bigger heal. Healing past full becomes a shield for 8s.',set:{cast:2,heal:[20,8],overShield:1}}]}],
   warrior:[{lvl:10,ab:'bash',opts:[
     {id:'a',name:'Shield Slam',desc:'A longer stun that never misses, so it always breaks a cast.',set:{dur:[3.2,0.16],sure:1}},
-    {id:'b',name:'Shield Sweep',desc:'Also stuns every mob in front of you, for a shorter time.',set:{sweep:26,sweepX:0.6}}]},
+    {id:'b',name:'Shield Sweep',desc:'Also stuns every mob in front of you, for a shorter time.',set:{sweep:26,sweepX:0.8,dur:[2.6,0.13]}}]},
   {lvl:12,ab:'cleave',opts:[
-    {id:'a',name:'Whirlwind',desc:'A wider spin that hits every mob around you, with double threat on each.',set:{radius:34,dmg:[6.6,2.75],threatX:2}},
-    {id:'b',name:'Sunder',desc:'A heavy hit on your target that cracks its armor (+20% damage taken, 10s). Mobs beside it take a light hit.',set:{needT:1,mainX:1.8,sideX:0.4,crack:10}}]},
+    {id:'a',name:'Whirlwind',desc:'A wider spin that hits every mob around you, with double threat on each.',set:{radius:34,dmg:[8,3.3],threatX:2}},
+    {id:'b',name:'Sunder',desc:'A heavy hit on your target that cracks its armor (+20% damage taken, 10s). Mobs beside it take a light hit.',set:{needT:1,mainX:1.5,sideX:0.4,crack:10}}]},
   {lvl:14,ab:'stance',opts:[
     {id:'a',name:'Iron Stance',desc:'Defensive Stance blocks more: 35% less damage instead of 25%.',set:{stanceX:0.65}},
     {id:'b',name:'Retaliation',desc:'In Defensive Stance, every hit you take strikes back at the attacker.',set:{retal:[4,1.6]}}]}],
@@ -253,8 +253,8 @@ const FORKS={
     {id:'a',name:'Garrote',desc:'From Hide: stops a caster\'s spell, delays its next one, and bleeds double.',set:{dmg:[4.4,2.2],garrote:2}},
     {id:'b',name:'Lacerate',desc:'Stacks up to 3 times on one mob (each a bit weaker), for long fights.',set:{dmg:[3,1.5],stack:3}}]}],
   cleric:[{lvl:10,ab:'renew',opts:[
-    {id:'a',name:'Warding Renew',desc:'Renew heals 50% more, and while it lasts the next big hit on you is blocked.',set:{ward:1,heal:[6,2.6]}},
-    {id:'b',name:'Radiant Renew',desc:'Each tick also burns every mob near you, not just undead (undead take more).',set:{holyAll:0.45}}]},
+    {id:'a',name:'Warding Renew',desc:'Renew heals about a third more, and while it lasts the next big hit on you is blocked.',set:{ward:1,heal:[5.4,2.4]}},
+    {id:'b',name:'Radiant Renew',desc:'Each tick burns harder, and burns every mob near you, not just undead (undead take more).',set:{holy:0.8,holyAll:0.7}}]},
   {lvl:12,ab:'hlight',opts:[
     {id:'a',name:'Judgment',desc:'A bigger hit, and the target deals 15% less damage for 6s.',set:{dmg:[7.5,3],weak:0.85,weakT:6}},
     {id:'b',name:'Holy Nova',desc:'Light bursts around you: hits every mob near you and heals you a little per mob hit.',set:{kind:'cleave',tgt:0,radius:36,dmg:[5,2],tapPer:[2.5,1]}}]},
@@ -277,8 +277,8 @@ const FORKS={
     {id:'a',name:'Challenge',desc:'Taunts every mob fighting near you.',set:{aoe:40}},
     {id:'b',name:'Rebuke',desc:'One mob, and it deals 25% less damage for 8s. Doesn\'t cost you a swing.',set:{weak:0.75,weakT:8,noGcd:1}}]},
   {lvl:14,ab:'dstrike',opts:[
-    {id:'a',name:'Crusader Strike',desc:'One heavy hit on your target that heals you for 30% of the damage.',set:{single:1,dmg:[15,6],healPct:0.3}},
-    {id:'b',name:'Divine Storm',desc:'A wider circle all around you, lighter hits.',set:{radius:36,dmg:[5.6,2.25]}}]}],
+    {id:'a',name:'Crusader Strike',desc:'One heavy hit on your target that heals you for 30% of the damage.',set:{single:1,dmg:[13.5,5.4],healPct:0.3}},
+    {id:'b',name:'Divine Storm',desc:'A wider circle all around you, and it hits a bit harder.',set:{radius:36,dmg:[8.4,3.4]}}]}],
   shadowknight:[{lvl:10,ab:'dcleave',opts:[
     {id:'a',name:'Reaping Cleave',desc:'Heals much more per mob hit, but needs two or more mobs next to you.',set:{tapPer:[6.4,2.4],need2:1}},
     {id:'b',name:'Rending Blow',desc:'One big hit on your target with a solid heal.',set:{single:1,dmg:[11,4.3],tapPer:[6,2.2],tag:'Lifetap strike'}}]},
@@ -290,13 +290,13 @@ const FORKS={
     {id:'b',name:'Wraith',desc:'A fragile wraith whose hits heal you.',set:{pet:{name:'wraith',img:'minion',hp:[11,5],dmg:[3,1.5],ac:1,tap:0.6,say:'A wraith rises, cold and hungry, at your side.'}}}]}],
   wizard:[{lvl:10,ab:'shatter',opts:[
     {id:'a',name:'Deep Shatter',desc:'A bigger single hit.',set:{dmg:[44,15.5]}},
-    {id:'b',name:'Shatter Burst',desc:'Splashes 40% onto every mob near the target and chills them.',set:{burstR:30,burstX:0.4}}]},
+    {id:'b',name:'Shatter Burst',desc:'A bit bigger hit that splashes half onto every mob near the target and chills them.',set:{dmg:[32,11.5],burstR:30,burstX:0.5}}]},
   {lvl:12,ab:'nova',opts:[
     {id:'a',name:'Deep Freeze',desc:'Freezes twice as long: sets up a kite.',set:{root:[6,0.4],dmg:[6,2.4]}},
     {id:'b',name:'Nova Blast',desc:'More damage and knocks mobs back, with a short freeze.',set:{dmg:[9,3.6],knock:20,root:[1.5,0.1]}}]},
   {lvl:14,ab:'fireball',opts:[
-    {id:'a',name:'Pyroblast',desc:'Stand still a bit longer for a hit about twice as hard.',set:{cast:3,mana:28,dmg:[38,13.4]}},
-    {id:'b',name:'Living Bomb',desc:'A fast cast that burns over 9s, then explodes onto every mob near the target.',set:{cast:1,dmg:[13,4.8],bombDot:[5,1.75],bombBoom:[19,7.2],bombR:36,tag:'Burn, then explode'}/* FB1: x1.6 with the new Fireball so it stays an upgrade */}]}],
+    {id:'a',name:'Pyroblast',desc:'Stand still a bit longer for a hit over twice as hard.',set:{cast:2.3,mana:28,dmg:[44,15.5]}},
+    {id:'b',name:'Living Bomb',desc:'A fast cast that burns over 9s, then explodes onto every mob near the target.',set:{cast:1,dmg:[13,4.8],bombDot:[4.2,1.5],bombBoom:[14,5.2],bombR:36,tag:'Burn, then explode'}/* FB1: x1.6 with the new Fireball so it stays an upgrade */}]}],
   magician:[{lvl:10,ab:'detonate',opts:[
     {id:'a',name:'Volatile',desc:'A much bigger blast over a wider area.',set:{dmg:[34,13.5],radius:42}},
     {id:'b',name:'Rebirth',desc:'A slightly smaller blast, but the elemental re-forms out of it at once and the mobs it hit turn back on it.',set:{dmg:[18,7.2],rebirth:1}}]},

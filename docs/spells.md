@@ -94,8 +94,8 @@ Rules for every ability (from the code, not repeated below):
 | Cleave | cleave | 3 | 0 | 0 | 10→6 | — | — | — | 16–21 each | 26–36 each | 37–50 each |
 | Taunt | taunt | 11 | 0 | 0 | 8→6 | 2.5 | — | — | — | — | — |
 | Shield Bash → **Shield Slam** | stun | 10 | 0 | 0 | 8 | 1.1 | 4.6→5.4 | — | — | 12–16, stun 4.6s | 16–22, stun 5.4s |
-| Shield Bash → **Shield Sweep** | stun | 10 | 0 | 0 | 8 | 1.1 | 2.9→3.4 | — | — | 12–16, stun 2.9s | 16–22, stun 3.4s |
-| Cleave → **Whirlwind** | cleave | 12 | 0 | 0 | 6 | — | — | — | — | — | 41–55 each |
+| Shield Bash → **Shield Sweep** | stun | 10 | 0 | 0 | 8 | 1.1 | 3.8→4.4 | — | — | 12–16, stun 3.8s | 16–22, stun 4.4s |
+| Cleave → **Whirlwind** | cleave | 12 | 0 | 0 | 6 | — | — | — | — | — | 49–66 each |
 | Cleave → **Sunder** | cleave | 12 | 0 | 0 | 6 | — | — | — | — | — | 37–50 each |
 | Defensive Stance → **Iron Stance** | buff | 14 | 0 | 0 | 3 | — | toggle | — | — | — | toggle |
 | Defensive Stance → **Retaliation** | buff | 14 | 0 | 0 | 3 | — | toggle | — | — | — | toggle |
@@ -115,11 +115,11 @@ Rules for every ability (from the code, not repeated below):
   - Also ticks like a DoT while the snare holds (its own DoT: stacks with your others).
   - Lasts longer on lower-level mobs, shorter on higher ones.
 - **Defensive Stance** (Stance). Tap to switch between Battle Stance and Defensive Stance. In Defensive you take 25% less damage from every hit and build double threat. In Battle your skills hit harder. Stacking: Recast refreshes it.
-  - Battle: Strike +15%, Shield Bash +15%, Cleave +20% on stunned mobs, Hamstring bleeds fully. Defensive: Shield Bash stuns 30% longer, Hamstring slows swings more (half the bleed).
+  - Battle: Strike +15%, Shield Bash +15%, Cleave +30% on stunned mobs, Hamstring bleeds fully. Defensive: Shield Bash stuns 30% longer, Hamstring slows swings more (half the bleed).
   - Fires the moment you tap it, even mid-swing. 3s between swaps.
   - Lasts until you die.
 - **Cleave** (Area). Hits every mob around you. Area: Every mob within 1.5 tiles of you (plus its reach).
-  - In Battle Stance, stunned mobs take 20% more (Shield Bash, then Cleave).
+  - In Battle Stance, stunned mobs take 30% more (Shield Bash, then Cleave).
   - Each mob rolls its own resist.
 - **Taunt** (Taunt). Your target turns to attack you.
   - Never misses.
@@ -132,22 +132,22 @@ Rules for every ability (from the code, not repeated below):
   - A stun stops a mob's spell (interrupt).
   - Fires the moment you tap it, even mid-swing (no global wait).
   - In Battle Stance it hits 15% harder; in Defensive Stance the stun lasts 30% longer.
-  - Also hits and stuns every other mob in front of you within 1.6 tiles (stun 60% as long).
+  - Also hits and stuns every other mob in front of you within 1.6 tiles (stun 80% as long).
 - **Cleave → Whirlwind (lv 12 choice for Cleave)** (Area). Hits every mob around you. Area: Every mob within 2.1 tiles of you (plus its reach).
   - 2× threat on every mob hit.
-  - In Battle Stance, stunned mobs take 20% more (Shield Bash, then Cleave).
+  - In Battle Stance, stunned mobs take 30% more (Shield Bash, then Cleave).
   - Each mob rolls its own resist.
 - **Cleave → Sunder (lv 12 choice for Cleave)** (Area). Hits every mob around you. Area: Every mob within 1.5 tiles of you (plus its reach).
   - Needs your target next to you.
   - Cracks your target's armor: +20% damage taken for 10s.
-  - In Battle Stance, stunned mobs take 20% more (Shield Bash, then Cleave).
+  - In Battle Stance, stunned mobs take 30% more (Shield Bash, then Cleave).
   - Each mob rolls its own resist.
 - **Defensive Stance → Iron Stance (lv 14 choice for Defensive Stance)** (Stance). Tap to switch between Battle Stance and Defensive Stance. In Defensive you take 35% less damage from every hit and build double threat. In Battle your skills hit harder. Stacking: Recast refreshes it.
-  - Battle: Strike +15%, Shield Bash +15%, Cleave +20% on stunned mobs, Hamstring bleeds fully. Defensive: Shield Bash stuns 30% longer, Hamstring slows swings more (half the bleed).
+  - Battle: Strike +15%, Shield Bash +15%, Cleave +30% on stunned mobs, Hamstring bleeds fully. Defensive: Shield Bash stuns 30% longer, Hamstring slows swings more (half the bleed).
   - Fires the moment you tap it, even mid-swing. 3s between swaps.
   - Lasts until you die.
 - **Defensive Stance → Retaliation (lv 14 choice for Defensive Stance)** (Stance). Tap to switch between Battle Stance and Defensive Stance. In Defensive you take 25% less damage from every hit and build double threat. In Battle your skills hit harder. Stacking: Recast refreshes it.
-  - Battle: Strike +15%, Shield Bash +15%, Cleave +20% on stunned mobs, Hamstring bleeds fully. Defensive: Shield Bash stuns 30% longer, Hamstring slows swings more (half the bleed).
+  - Battle: Strike +15%, Shield Bash +15%, Cleave +30% on stunned mobs, Hamstring bleeds fully. Defensive: Shield Bash stuns 30% longer, Hamstring slows swings more (half the bleed).
   - Fires the moment you tap it, even mid-swing. 3s between swaps.
   - Retaliation: every hit you take strikes back for 15.
   - Lasts until you die.
@@ -285,7 +285,7 @@ Rules for every ability (from the code, not repeated below):
 | Turn Undead | fear | 9 | 14→19 | 0 | 20→12 | 5 | 6→7.8 | — | — | 6.3s | 7.8s |
 | Greater Heal | heal | 8 | 37→53 | 2.5 | 12→8 | — | — | — | — | 144–176 | 198–242 |
 | Divine Aura | buff | 11 | 20→24 | 0 | 120→90 | — | 4 | — | — | — | 4s |
-| Renew → **Warding Renew** | hot | 10 | 17→22 | 0 | 11.5→8 | — | 12 | — | — | 17–21/tick, 6 ticks ≈114 | 29–35/tick, 6 ticks ≈192 |
+| Renew → **Warding Renew** | hot | 10 | 17→22 | 0 | 11.5→8 | — | 12 | — | — | 16–19/tick, 6 ticks ≈104 | 26–32/tick, 6 ticks ≈176 |
 | Renew → **Radiant Renew** | hot | 10 | 17→22 | 0 | 11.5→8 | — | 12 | — | — | 12–14/tick, 6 ticks ≈78 | 20–24/tick, 6 ticks ≈132 |
 | Holy Light → **Judgment** | nuke | 12 | 13→14 | 0 | 4 | 5 | — | — | — | — | 45–60 |
 | Holy Light → **Holy Nova** | cleave | 12 | 13→14 | 0 | 4 | — | — | — | — | — | 30–40 each |
@@ -311,12 +311,12 @@ Rules for every ability (from the code, not repeated below):
   - Holy: 60% of the heal (96) burns every undead fighting within 2.5 tiles of you.
 - **Divine Aura** (Immune). Nothing can hurt you. You can't attack either (heals and buffs still work). Stacking: Recast refreshes it.
 - **Renew → Warding Renew (lv 10 choice for Renew)** (Heal over time). Heals you (or the player you picked in a group) a little every 2s. Stacking: Recast restarts it (one at a time).
-  - Holy: each tick burns undead fighting within 2.5 tiles for 11.
+  - Holy: each tick burns undead fighting within 2.5 tiles for 10.
   - While it lasts, the next big hit on you (a tenth of your health or more) is blocked.
   - Heal ticks can't crit.
 - **Renew → Radiant Renew (lv 10 choice for Renew)** (Heal over time). Heals you (or the player you picked in a group) a little every 2s. Stacking: Recast restarts it (one at a time).
-  - Holy: each tick burns undead fighting within 2.5 tiles for 8.
-  - Radiant: each tick also burns living mobs near you for 45% of that.
+  - Holy: each tick burns undead fighting within 2.5 tiles for 10.
+  - Radiant: each tick also burns living mobs near you for 70% of that.
   - Heal ticks can't crit.
 - **Holy Light → Judgment (lv 12 choice for Holy Light)** (Nuke). Hits your target.
   - The target hits 15% softer for 6s.
@@ -412,8 +412,8 @@ Rules for every ability (from the code, not repeated below):
 | Consecrate → **Wide Consecrate** | ground | 10 | 27→34 | 0 | 27→20 | — | 15 | — | — | 6–7/tick ×15 ≈95 + heal 5/tick | 11–13/tick ×15 ≈177 + heal 10/tick |
 | Taunt → **Challenge** | taunt | 12 | 0 | 0 | 7.8→6 | 2.5 | — | — | — | — | — |
 | Taunt → **Rebuke** | taunt | 12 | 0 | 0 | 7.8→6 | 2.5 | — | — | — | — | — |
-| Divine Strike → **Crusader Strike** | cleave | 14 | 14 | 0 | 7.5→6 | — | — | — | — | — | 89–121 |
-| Divine Strike → **Divine Storm** | cleave | 14 | 14 | 0 | 7.5→6 | — | — | — | — | — | 33–45 each |
+| Divine Strike → **Crusader Strike** | cleave | 14 | 14 | 0 | 7.5→6 | — | — | — | — | — | 80–109 |
+| Divine Strike → **Divine Storm** | cleave | 14 | 14 | 0 | 7.5→6 | — | — | — | — | — | 50–68 each |
 
 ### Paladin: rules
 
@@ -530,10 +530,10 @@ Rules for every ability (from the code, not repeated below):
 | Mana Shield | buff | 9 | 18→24 | 0 | 24→15 | — | 12→15.6 | — | — | 12.6s | 15.6s |
 | Flame Wall | ground | 11 | 36→43 | 0 | 24→16 | 5 | 8 | — | — | — | 12–14/tick ×8 ≈104 |
 | Shatter → **Deep Shatter** | nuke | 10 | 13→17 | 0 | 7.2→6 | 5 | — | — | — | 169–229 | 235–318 |
-| Shatter → **Shatter Burst** | nuke | 10 | 13→17 | 0 | 7.2→6 | 5 | — | — | — | 99–133 | 137–185 |
+| Shatter → **Shatter Burst** | nuke | 10 | 13→17 | 0 | 7.2→6 | 5 | — | — | — | 125–169 | 174–235 |
 | Frost Nova → **Deep Freeze** | cleave | 12 | 29→34 | 0 | 16→12 | — | — | — | — | — | 36–48 each, root 9.2s |
 | Frost Nova → **Nova Blast** | cleave | 12 | 29→34 | 0 | 16→12 | — | — | — | — | — | 54–72 each, root 2.3s |
-| Fireball → **Pyroblast** | nuke | 14 | 64→67 | 3 | 6.2→5 | 5 | — | — | — | — | 203–275 |
+| Fireball → **Pyroblast** | nuke | 14 | 64→67 | 2.3 | 6.2→5 | 5 | — | — | — | — | 235–318 |
 | Fireball → **Living Bomb** | nuke | 14 | 37→38 | 1 | 6.2→5 | 5 | — | — | — | — | 72–98 |
 
 ### Wizard: rules
@@ -556,7 +556,7 @@ Rules for every ability (from the code, not repeated below):
   - A frozen (rooted) target takes the full hit and the freeze breaks.
 - **Shatter → Shatter Burst (lv 10 choice for Shatter)** (Combo nuke). A big hit that is made for a frozen (rooted) target.
   - A frozen (rooted) target takes the full hit and the freeze breaks.
-  - Splashes 40% (39–53) onto every mob within 1.9 tiles of the target and chills them.
+  - Splashes 50% (62–85) onto every mob within 1.9 tiles of the target and chills them.
 - **Frost Nova → Deep Freeze (lv 12 choice for Frost Nova)** (Area freeze). Hits every mob around you and freezes them in place. Area: Every mob within 2.1 tiles of you.
   - Each mob rolls its own resist.
 - **Frost Nova → Nova Blast (lv 12 choice for Frost Nova)** (Area freeze). Hits every mob around you and freezes them in place. Area: Every mob within 2.1 tiles of you.
@@ -564,7 +564,7 @@ Rules for every ability (from the code, not repeated below):
   - Each mob rolls its own resist.
 - **Fireball → Pyroblast (lv 14 choice for Fireball)** (Big nuke). Hits your target.
 - **Fireball → Living Bomb (lv 14 choice for Fireball)** (Burn, then explode). Hits your target.
-  - Then burns 17 every 3s for 9s (3 ticks, 52), then explodes for 69 on every mob within 2.3 tiles (early if the mob dies).
+  - Then burns 15 every 3s for 9s (3 ticks, 44), then explodes for 50 on every mob within 2.3 tiles (early if the mob dies).
 
 ## Magician
 
