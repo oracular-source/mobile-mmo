@@ -168,7 +168,7 @@ function* buildAreaGen(id){
   // Holes in the tunnel walls: where Old Gnawbone's rats burrow out (the open floor just below each hole).
   for(let y=0;y<h-1;y++)for(let x=0;x<w;x++)if(rows[y][x]==='h'&&A.map[y+1][x]===0)A.holes.push({x:x*T+8,y:(y+1)*T+10,tx:x,ty:y});
   // D1PASS: the way down is lit (his pick C: a candle in each stone monk's hands; A, B: a wall torch either side).
-  if(d1On(A))A.seals.forEach(sl=>{if(!sl.by||sl.y0>9)return;[[sl.x0-1,0],[sl.x1+1,1]].forEach(([tx,right])=>{const X=tx*T,Y=sl.y1*T;
+  if(d1On(A))A.seals.forEach(sl=>{if(sl.by!=='drowned_prior')return;[[sl.x0-1,0],[sl.x1+1,1]].forEach(([tx,right])=>{const X=tx*T,Y=sl.y1*T;
     if(D1STAIR==='C'){const cx=X+(right?8:7);A.lights.push({x:cx,y:Y+20,r:50,w:34});A.flames.push({x:cx,y:Y+2,big:0,tiny:1,by:Y+15})}
     else{A.lights.push({x:X+8,y:Y+19,r:50,w:32});A.flames.push({x:X+8,y:Y+3,big:0,cp:'sconce'})}})});
   // Lights: torches and lanterns are warm, the crypt mouth is cold.
@@ -658,7 +658,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
         if(i<3){R(x,y-2,1,3,dead?'#5e5638':AP.reed);R(x,y-2,1,1,dead?'#8a7d52':AP.reedHi);if(dead&&i===0&&r1<0.5)R(x,y-4,1,2,'#3b2a1e')}else if(i===3)R(x,y,3,1,AP.water)}
       else if(gname==='water'){if(i<2)R(x,y,3,1,AP.waterHi);if(i===2&&r1<0.15)R(x,y,1,1,AP.glint)}
       else if(gname==='floor'&&(crypt3On(A)||d1On(A))||(gname==='flood'||gname==='drained')&&d1On(A)){}
-      else if(gname==='steps'&&d1On(A)&&ty<10){if(i===0)d1Steps(R,A,tx,ty,bx,by)}
+      else if(gname==='steps'&&d1On(A)){if(i===0)(ty<10?d1Steps:d1StepsUp)(R,A,tx,ty,bx,by)}
       else if(gname==='floor'){if(i===0){R(bx,by+15,16,1,AP.flrLine);R(bx+((ty%2)?7:15),by,1,16,AP.flrLine)}else if(i===1&&r1<0.3)R(x,y,3,1,AP.flrLine);else if(i===2&&r1<0.2)R(x,y,1,1,AP.boneDk)}
       else if(gname==='cave_dirt'){
         if(i<2)R(x,y,1,1,AP.caveHi);else if(i===2)R(x,y,2,1,AP.caveDk);
@@ -681,7 +681,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
       // gravel paths with pebbles, broken flagstone slabs before the door (seams, cracks, the odd missing corner), herb rows.
       else if(gname==='ash'){if(i<2)R(x,y,1,1,AP.ashHi);else if(i===2)R(x,y,2,1,AP.ashDk);else if(i===3&&r1<0.25){R(x,y,3,1,'#1a1a1b');R(x+1,y-1,1,1,'#1a1a1b')}else if(i===4&&r1<0.07)R(x,y,1,1,'#a8502a')}
       else if(gname==='gravel'){if(i<3){R(x,y,2,1,AP.gravHi);R(x,y+1,2,1,AP.gravDk)}else if(i===3)R(x,y,1,1,AP.gravDk)}
-      else if(gname==='flagstone'&&crypt3On(A)){}
+      else if(gname==='flagstone'&&(crypt3On(A)||d1On(A))){}
       else if(gname==='flagstone'&&i===0&&!cobOn(A)){const sx=(ty%2)?8:0;R(bx,by,16,1,AP.flagLine);R(bx+sx,by,1,16,AP.flagLine);R(bx+1,by+1,6,1,AP.flagHi);
         if(r1<0.35){R(bx+4,by+5,1,1,AP.flagLine);R(bx+5,by+6,2,1,AP.flagLine);R(bx+7,by+7,1,2,AP.flagLine)} // a crack
         if(r2<0.18){R(bx+11,by+10,5,6,AP.ashG[1]);R(bx+11,by+10,5,1,AP.flagLine);R(bx+11,by+10,1,6,AP.flagLine);R(bx+13,by+13,1,1,AP.ashHi)}} // a corner gone, ash showing
@@ -3423,7 +3423,7 @@ function crypt3Wall(R,bx,by){
    (slabs show everywhere) and the pool still reads as the deep part. Drained: a damp sunken basin, a silt line round it, a
    few puddles (PRIOR4: a little grimy, never mossy). The painter's own hash only (no rng). */
 const D1LOOK=!(typeof location!=='undefined'&&/[?&]d1=0\b/.test(location.search));
-const d1On=A=>D1LOOK&&!!A&&A.id==='dungeon1';
+const d1On=A=>D1LOOK&&IN_D1(A); // both floors (owner, Dec 23 22:26: "all of Dungeon 1 and like all the other dungeons moving forward ... our new starting point"): a new dungeon's id goes in IN_D1
 // The stream (owner, Dec 23 22:08: "connect the leaking water stream on the stairs to the pool in the middle ... to make it make sense"):
 // a shallow worn channel from the pool, through a gap in its rim, to the head of the stairs; it's always there. Once the flood has
 // drained it's what still runs, out of the last deep puddle. d1Stream(y) = its middle and half width at that height.
@@ -3431,14 +3431,14 @@ const D1ST={x:368,top:48,rim:88,end:156};
 function d1Stream(y){const u=y-D1ST.top,k=Math.min(1,u/22);return [D1ST.x+Math.sin(u/17)*7*k+Math.sin(u/41+1)*9*k*Math.min(1,u/60),6.5-2.2*Math.sin(Math.min(1,u/50)*Math.PI)+(ah(y>>2,3,980)-0.5)*1.6]}
 const d1InStream=(x,y)=>{if(y<D1ST.top-8||y>D1ST.end)return false;const [c,h]=d1Stream(Math.max(D1ST.top,y));return Math.abs(x+0.5-c)<h};
 function d1Px(A,types,at,d32,W,H){
-  if(!d1On(A))return;const fi=types.indexOf('floor'),zi=types.indexOf('flood'),di=types.indexOf('drained'),vi=types.indexOf('steps');
+  if(!d1On(A))return;const fi=types.indexOf('floor'),zi=types.indexOf('flood'),di=types.indexOf('drained'),vi=types.indexOf('steps'),gi=types.indexOf('flagstone'),prior=A.id==='dungeon1';
   const pack=h=>(255<<24)|(parseInt(h.slice(5,7),16)<<16)|(parseInt(h.slice(3,5),16)<<8)|parseInt(h.slice(1,3),16);
   const ch=(c,k)=>[c&255,(c>>8)&255,(c>>16)&255][k],mk=(r,g,b)=>(255<<24)|(b<<16)|(g<<8)|r;
   const shade=(c,k)=>mk(...[0,1,2].map(q=>Math.max(0,Math.min(255,Math.round(ch(c,q)*k)))));
   const mix=(a,b,k)=>mk(...[0,1,2].map(q=>Math.round(ch(a,q)*(1-k)+ch(b,q)*k)));
   const TONE=[['#434855','#373b47'],['#3f4451','#343843'],['#464a56','#393d49'],['#3e4550','#333943']].map(t=>t.map(pack));
   const JOINT=pack('#1b1d26'),CRK=pack('#191b23'),FACE=['#2b2f39','#242832','#2f343e'].map(pack);
-  const SEA=['#2c4850','#21383f','#192c35','#13222b'].map(pack),RIP=pack('#42646b'),EDGE=pack('#557a7e'),SILT=pack('#45443f'),SILT2=pack('#37383a');
+  const SEA=['#2c4850','#21383f','#192c35','#13222b'].map(pack),RIP=pack('#42646b'),EDGE=pack('#557a7e'),SILT=pack('#45443f'),SILT2=pack('#37383a'),WARM=pack('#6b645f');
   const r0=A.rows0||A.rows,cell=(R,x,y)=>(R[y]||'')[x]||'X';
   const poolT=(x,y)=>{const c=cell(r0,x,y);return c==='z'||c==='P'&&(cell(r0,x-1,y)==='z'||cell(r0,x+1,y)==='z')?1:0};
   const drained=A.rows.some(r=>r.indexOf('Z')>=0),risen=A.rows.some((r,y)=>{for(let x=0;x<A.w;x++)if(r[x]==='z'&&r0[y][x]!=='z')return true;return false});
@@ -3448,7 +3448,7 @@ function d1Px(A,types,at,d32,W,H){
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(!open(x>>4,y>>4))wall[i]=1;
     const u=x/T-0.47,v=y/T-0.47,a=Math.floor(u),b=Math.floor(v),fx=u-a,fy=v-b;
     const f=(poolT(a,b)*(1-fx)+poolT(a+1,b)*fx)*(1-fy)+(poolT(a,b+1)*(1-fx)+poolT(a+1,b+1)*fx)*fy;
-    if(f>0.02&&f+(mid(x,y)-0.5)*0.3+(sml(x,y)-0.5)*0.2>0.5&&!wall[i]||y<D1ST.rim&&d1InStream(x,y))pool[i]=1;else dry[i]=1}
+    if(f>0.02&&f+(mid(x,y)-0.5)*0.3+(sml(x,y)-0.5)*0.2>0.5&&!wall[i]||prior&&y<D1ST.rim&&d1InStream(x,y))pool[i]=1;else dry[i]=1}
   const dS=g2Dist(dry,W,H,34),dO=g2Dist(pool,W,H,14),dE=g2Dist(wall,W,H,20);
   // Even courses, 14 px; slabs 22-33 px long, joints never lining up with the course above
   const RH=14,cuts=[];for(let r=0;r*RH<H+RH;r++){const c=[];let x=-Math.floor(ah(r,7,944)*24);while(x<W+40){c.push(x);x+=22+Math.floor(ah(r,x,945)*12)}cuts.push(c)}
@@ -3463,20 +3463,21 @@ function d1Px(A,types,at,d32,W,H){
     else if(h>0.945){c=shade(c,0.74);if(ry<2)c=CRK;else wet=1} // sunk: holds a thin puddle
     return [c,0,wet]};
   // the way people walk: door to the pool's edge, and round to the steps
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,a=at[i];if((a!==fi&&a!==zi&&a!==di||a<0)&&!(a>=0&&a===vi&&cell(A.rows,x>>4,y>>4)!=='V'))continue; // (the steps' colour spilling onto the floor counts as floor)
-    const inP=pool[i];let [c,joint,wet]=slab(x,y);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,a=at[i];if((a!==fi&&a!==zi&&a!==di&&a!==gi||a<0)&&!(a>=0&&a===vi&&cell(A.rows,x>>4,y>>4)!=='V'))continue; // (the steps' colour spilling onto the floor counts as floor)
+    const inP=pool[i],lived=a===gi;let [c,joint,wet]=slab(x,y);if(lived){c=joint?c:mix(c,WARM,0.16)} // rooms the monks lived in: the same stone, drier and a touch warmer from feet and fires
     let up=0;while(up<8&&y-up-1>=0&&!wall[(y-up-1)*W+x])up++;
     if(!inP){
       if(risen&&a===zi){ // shallow flood over the slabs: they show through, wavering a little
         const q=slab(x+Math.round((sml(x>>1,y)-0.5)*2.5),y);c=mix(q[0],SEA[1],0.62);if(dE[i]<4+mid(x,y)*4)c=shade(c,0.86);
+        if(!prior){const b=ah(Math.floor((x+y*5)/11),y,951),z=(x+y*5)%11;if(b<0.075&&z<3+b*50)c=mix(RIP,c,0.25)} // (the Prior's room has moving ripples: d1Lap)
         d32[i]=up<8?shade(c,up<3?0.62:up<5?0.78:0.9):c;continue}
-      if(wet&&mid(x,y+9)>0.32){c=mix(SEA[1],c,0.25);if(ah(x>>2,y,952)<0.12)c=RIP}
-      else if(big(x+20,y+9)+0.25*mid(x,y+40)>0.72)c=joint?c:shade(c,0.87);             // damp patches
+      if(wet&&!lived&&mid(x,y+9)>0.32){c=mix(SEA[1],c,0.25);if(ah(x>>2,y,952)<0.12)c=RIP}
+      else if(big(x+20,y+9)+0.25*mid(x,y+40)>(lived?0.8:0.72))c=joint?c:shade(c,0.87);             // damp patches
       if(dE[i]<3.5*mid(x+7,y+3)+1.5*sml(x,y))c=mix(c,SILT2,0.6);                        // grime gathered along the walls
       const o=dO[i];if(o<4+mid(x+3,y)*5)c=mix(shade(c,0.8),SEA[1],0.16);                // wet where the water laps
       if(y>0&&pool[i-W])c=shade(TONE[2][0],1.12);                                         // the near rim, lit on its broken lip
       d32[i]=up<8?shade(c,up<3?0.62:up<5?0.78:0.9):c;continue}
-    const run=drained&&d1InStream(x,y);
+    const run=prior&&drained&&d1InStream(x,y);
     if(run&&y<D1ST.rim){c=mix(shade(c,0.8),SEA[2],0.2);d32[i]=up<8?shade(c,up<3?0.7:0.9):c;continue} // the worn channel: wet stone (the water on it moves: d1Flow)
     // the pool: how far down from the far rim (its stone face shows), then the water by depth
     let k=0;const fh=drained?5:3;while(k<fh&&y-k-1>=0&&pool[(y-k-1)*W+x])k++;
@@ -3497,7 +3498,9 @@ function d1Px(A,types,at,d32,W,H){
    dry = the pool alone (shore + its ripples); wet = the whole room flooded (ripples everywhere, no shore). */
 const LAP={n:16,step:0.3,reach:1.3};
 function d1Lap(A,W,H,pool,wall,N,pack){
-  const L=(A.locks||[]).find(l=>l.room);if(!L)return null;const X0=L.room.x0*T,Y0=L.room.y0*T,w=(L.room.x1-L.room.x0+1)*T,h=(L.room.y1-L.room.y0+1)*T;
+  const L=(A.locks||[]).find(l=>l.room);let X0,Y0,w,h;
+  if(L){X0=L.room.x0*T;Y0=L.room.y0*T;w=(L.room.x1-L.room.x0+1)*T;h=(L.room.y1-L.room.y0+1)*T}
+  else{let a=W,b=H,c=-1,d=-1;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(pool[y*W+x]){if(x<a)a=x;if(x>c)c=x;if(y<b)b=y;if(y>d)d=y}if(c<0)return {dry:[]};X0=a-4;Y0=b-4;w=c-a+9;h=d-b+9} // a pool in a plain room (the cistern)
   const wat=new Uint8Array(W*H),land=new Uint8Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(pool[i]&&y>2&&pool[i-W]&&pool[i-2*W]&&pool[i-3*W])wat[i]=1;else land[i]=1} // not the stone face under the far rim
   const dI=g2Dist(land,W,H,8),dU=g2Dist(wat,W,H,8),rub=new Set();
   A.objs.forEach(o=>{if(o.kind==='light_shaft')D1RUBR.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')rub.add((o.y*T+7+y)*W+o.x*T+x)})});
@@ -3512,7 +3515,7 @@ function d1Lap(A,W,H,pool,wall,N,pack){
       if(Math.abs(s-e)<0.62){if(ah(gx>>1,gy>>1,957)<0.72)pd[j]=ah(gx>>2,gy>>1,960)<0.4?LINE:LINE2;else if(s>0)pd[j]=FILM}
       else if(s<e&&s>0)pd[j]=FILM}                                                                       // the thin film over the stone
     gd.putImageData(id,0,0);gw.putImageData(iw,0,0);out.dry.push(cd);out.wet.push(cw)}
-  out.flow=d1Flow(N);return out}
+  if(L)out.flow=d1Flow(N);return out}
 /* The stream (his note, Dec 23 22:16: "more natural, more seamless, not as like hard cut on the lines"): see-through water laid over the
    stone, thinning out to nothing at an uneven edge instead of an outline. Its light is long soft streaks that follow the bend and
    slide downstream without a break, from the last puddle, over the floor, over every step (a lip only catches a little more light,
@@ -3538,7 +3541,7 @@ function d1FlowDraw(A){const P=A.lap;if(!P||!P.flow||!A.drained)return;if(!P.t0)
   if(FLOW.x>camX+VW||FLOW.y>camY+VH||FLOW.x+FLOW.w<camX||FLOW.y+FLOW.h<camY)return;
   lx.globalAlpha=Math.min(1,(time-P.t0)/1.5);lx.drawImage(P.flow[Math.floor(time/FLOW.step)%FLOW.n],FLOW.x,FLOW.y);lx.globalAlpha=1}
 // render.js, on the ground, under everyone: whichever loop fits the room right now.
-function d1LapDraw(A){d1FlowDraw(A);const P=A.lap;if(!P||A.drained||A.drain)return;const L=A.locks[0],full=L.shut&&!L.rise,im=P[full?'wet':'dry'][Math.floor(time/LAP.step)%LAP.n];
+function d1LapDraw(A){d1FlowDraw(A);const P=A.lap;if(!P||!P.dry.length||A.drained||A.drain)return;const L=(A.locks||[])[0],full=!!L&&L.shut&&!L.rise,im=P[full?'wet':'dry'][Math.floor(time/LAP.step)%LAP.n];
   if(P.x>camX+VW||P.y>camY+VH||P.x+im.width<camX||P.y+im.height<camY)return;lx.drawImage(im,P.x,P.y)}
 // The wall over it: two courses of dressed blocks, cold grey, a worn lip, and the tide line the flood has left along its foot.
 function d1Wall(R,bx,by){
@@ -3577,6 +3580,10 @@ function d1Steps(R,A,tx,ty,bx,by){
         if(k===0&&ah(x>>1,n,977)<0.08)c=hex(60,65,76,q);                                                            // a nick in the lip
         if(water&&w<8-n*0.4&&!top)c=k===0?hex(78,90,98,q):hex(50,60,70,q)}                                           // damp where the stream runs over them (the water moves: d1Flow)
       R(x,y,1,1,c)}}}
+// The way you came in: the same treads going up and out toward the light, so each is a little paler than the one before.
+function d1StepsUp(R,A,tx,ty,bx,by){let a=ty;while((A.rows[a-1]||'')[tx]==='V')a--;const L=(A.rows[ty]||'')[tx-1]!=='V',E=(A.rows[ty]||'')[tx+1]!=='V',c=(r,g,b,q)=>'rgb('+Math.round(r*q)+','+Math.round(g*q)+','+Math.round(b*q)+')';
+  for(let k=0;k<4;k++){const n=(ty-a)*4+k,q=0.8+Math.min(0.3,n*0.035),y=by+k*4;for(let x=bx;x<bx+16;x++){R(x,y,1,1,ah(x>>1,n,977)<0.08?c(60,65,76,q):c(104,110,122,q));R(x,y+1,1,2,ah(x>>2,n,979)<0.4?c(72,78,90,q):c(64,69,81,q));R(x,y+3,1,1,'#14161d')}}
+  if(L)R(bx,by,2,16,'#20232c');if(E)R(bx+14,by,2,16,'#20232c')}
 // The stairs, his pick C (the others stay behind ?stairs=A|B until Godot) (owner, Dec 23 21:39: basic is fine, "it's very identifiable", but they could "build the world a little more"):
 // ?stairs=A plain worn treads, B the last of the flood still runs down them (it ends in floor 2's cistern), C B + two stone monks
 // in the wall either side, the cult's eye daubed where their faces were.

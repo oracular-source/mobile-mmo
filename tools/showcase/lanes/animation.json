@@ -5,7 +5,7 @@
   {
    "file": "v0.934-d1-stream.gif",
    "title": "FIXED: the stream from the pool to the stairs, flowing",
-   "version": "v0.934",
+   "version": "v0.937",
    "date": "2026-12-23",
    "tag": "live",
    "lane": "animation",
@@ -17,19 +17,37 @@
   {
    "file": "v0.934-d1-walls.gif",
    "title": "IN GAME: new walls in Dungeon 1 (before on top, now below)",
-   "version": "v0.934",
+   "version": "v0.937",
    "date": "2026-12-23",
    "tag": "live",
    "lane": "animation",
-   "note": "The hall. Colder stone, no black lines, a damp line where water has stood, moss and hanging weed kept. Floor 2 has them too. The hall's floor is still the old one. True light, 3x.",
+   "note": "The hall. Colder stone, no black lines, a damp line where water has stood, moss and hanging weed kept. True light, 3x.",
    "ask": [
     "Do the new walls look right with this much moss, or more or less of it? My pick: this much."
    ]
   },
   {
+   "file": "v0.937-d1-stone-f1.gif",
+   "title": "IN GAME: the new stone in all of floor 1",
+   "version": "v0.937",
+   "date": "2026-12-23",
+   "tag": "live",
+   "lane": "animation",
+   "note": "The catacomb, then the hall. Old coffins, tables and cage are still there: they are next. True light, 3x."
+  },
+  {
+   "file": "v0.937-d1-stone-f2.gif",
+   "title": "IN GAME: the new stone in all of floor 2",
+   "version": "v0.937",
+   "date": "2026-12-23",
+   "tag": "live",
+   "lane": "animation",
+   "note": "The cistern (its pool laps too), the bell foundry, the ember room, the sanctum. True light, 3x."
+  },
+  {
    "file": "v0.933-d1-water.gif",
    "title": "IN GAME: the water at the pool's edge creeps out and slips back",
-   "version": "v0.933",
+   "version": "v0.937",
    "date": "2026-12-23",
    "tag": "live",
    "lane": "animation",
