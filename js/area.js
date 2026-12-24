@@ -205,7 +205,7 @@ function* buildAreaGen(id){
     if(o.kind==='censer'||o.kind==='hung_censer'){A.lights.push({x:o.x*T+13,y:o.y*T-4,r:26,w:22});A.flames.push({x:o.x*T+13,y:o.y*T-7,big:0,tiny:1,by:o.y*T})}
     if(o.kind==='shrine'){A.lights.push({x:o.x*T+15,y:o.y*T-6,r:44,w:30});A.flames.push({x:o.x*T+15,y:o.y*T-10,big:0,tiny:1});(A.rests=A.rests||[]).push({x:o.x*T+16,y:o.y*T+8})}
     if(o.kind==='ash_circle'){A.lights.push({x:cx,y:o.y*T+26,r:30,w:30})}
-    if(o.kind==='book_pyre'){A.lights.push({x:cx,y:o.y*T+8,r:28,w:26});A.flames.push({x:cx,y:o.y*T+8,big:0})}
+    if(o.kind==='book_pyre'){A.lights.push({x:cx,y:o.y*T+8,r:28,w:26});A.flames.push({x:cx,y:o.y*T+8,big:0,pyre:D1PROPS_ON})} // pyre: its own flame pictures (pyreFlame, js/world.js)
     // Dungeon 1 (v0.63): coloured light through the stained glass, the altar's own candles.
     if(o.kind==='bell_mold'){A.lights.push({x:o.x*T+16,y:o.y*T+26,r:26,w:30})}
     if(o.kind==='window'){A.lights.push({x:cx,y:o.y*T+22,r:40,w:16,c:22})}
@@ -782,7 +782,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
       // ED1c: stairs cut into a wall count as that wall for the rock below them, so no lip strip shows under the last step
       else if(n==='rock'){const rk=(x,y)=>{const m=name(x,y);return m==='rock'||m==='stairs'&&y===ty-1||m==='bone_niche'&&(name(x,y+1)==='rock'||name(x,y+1)==='bone_niche')};
         drawRock(R,bx,by,!rk(tx,ty+1)&&ty+1<A.h,!rk(tx,ty-1)&&ty>0,ah(tx,ty,9));if(crypt3On(A)&&!rk(tx,ty+1)&&ty+1<A.h)crypt3Wall(R,bx,by);if(d1On(A)&&!rk(tx,ty+1)&&ty+1<A.h){d1Wall(R,bx,by);if(ty<10){const l=name(tx+1,ty)==='steps',q=name(tx-1,ty)==='steps';if((l||q)&&!rk(tx,ty+1)){if(D1STAIR==='C')d1Monk(R,bx,by,q);else cpPic(R,bx,by,'sconce')}}}}
-      else if(n==='bones')drawBones(R,bx,by,ah(tx,ty,11));
+      else if(n==='bones'){if(D1PROPS_ON&&IN_D1(A)&&D1USE.bones)d1PropPic(R,bx,by,D1SET[D1USE.bones[(tx+ty)%2]],(x,y,w,h)=>{g.fillStyle='rgba(0,0,0,0.35)';g.fillRect(x,y,w,h)});else drawBones(R,bx,by,ah(tx,ty,11))}
       else if(n==='stairs'){const W_=m=>m==='rock'||m==='bone_niche';drawCutStairs(R,bx,by,W_(name(tx-1,ty)),W_(name(tx+1,ty)),name(tx,ty-1)==='stairs')}
       else if(n==='stone_wall'){const isW=(x,y)=>{const m=name(x,y)||joinName(A,x,y);return m==='stone_wall'||m==='gate'||A.objs.some(o=>o.kind==='town_gate'&&x>=o.x&&x<o.x+o.w&&y>=o.y+o.h-1&&y<o.y+o.h)}; /* v0.172: runs on under the gatehouse's towers */ (IN_D1(A)&&D1LOOK&&GATE2_TAKE?d1StoneWall:GATE2_TAKE&&GATE2_AREAS[A.id]?gate2Wall:drawStoneWall)(R,g,bx,by,isW(tx,ty-1),isW(tx,ty+1),isW(tx+1,ty),isW(tx-1,ty),tx,ty)}
       else if(n==='pillar'&&throneOn(A)){const r=ah(tx,ty,17);ctPic(R,bx,by,r<0.25&&ty>12?'pillar_c':'pillar_a')} // one style, fluted (owner, Dec 23: "the pillars aren't consistent ... keep it ... vertical"); none broken in the throne room itself (rows 2-12)
