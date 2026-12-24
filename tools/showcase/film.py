@@ -564,6 +564,10 @@ SETUP['d1bed']=SETUP['d1stream'].replace("P.x=26*16;P.y=6*16;","P.x=453;P.y=120;
 # The old props he named (Dec 23 23:07), as they are today: the hall's pyre, cage and chest, the catacomb's skull pile.
 for _r,_x,_y in(('pyre',24,21),('cage',28,24),('chest',15,22),('skulls',12,40)):
   SETUP['d1old_'+_r]="G.mobs.forEach(o=>o.dead=true);P.x=%d*16;P.y=%d*16;P.tx=null;W.focus={x:%d*16+8,y:%d*16+4};W.crop=[80,72];W.n=24;W.god=1;"%(_x+3,_y+2,_x,_y);AREA['d1old_'+_r]='dungeon1';VIEW['d1old_'+_r]=(1640,1200,1)
+# Any spot, any prop: FILM_SPOT="area,px,py,cx,cy,w,h,n" (player tile, centre tile, crop in game pixels, frames) python3 tools/showcase/film.py spot
+if os.environ.get('FILM_SPOT'):
+  _a,*_v=os.environ['FILM_SPOT'].split(',');_v=[float(v) for v in _v]
+  SETUP['spot']="G.mobs.forEach(o=>o.dead=true);P.x=%g*16;P.y=%g*16;P.tx=null;W.focus={x:%g*16,y:%g*16};W.crop=[%d,%d];W.n=%d;W.god=1;"%tuple(_v);AREA['spot']=_a;VIEW['spot']=(1640,1200,1)
 # The Prior's fires: walk in with them lit, the gate, the flood and the dark, a moment of the fight, he goes, they catch again.
 SETUP['d1lights']=_boss%'prior'+"P.x=23*16;P.y=16*16+12;P.dir=-1;P.tx=null;W.focus={x:23*16,y:9*16};W.crop=[368,272];W.acts=[[20,()=>{P.y=13*16}],[190,()=>{m.finale=1;m.hp=0;killMob(m)}]];W.n=380;"
 for _k in('d1lights','d1dry','d1gate','d1fight','d1gateup','d1stairs'):AREA[_k]='dungeon1';VIEW[_k]=(1640,1200,1)

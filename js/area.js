@@ -911,6 +911,10 @@ function cpPic(R,X,Y,k){const P=CRYPTPROPS.pal,t=CRYPTPROPS.props[k],put=t=>t.ro
 const RUG2_TAKE=typeof location!=='undefined'&&(location.search.match(/[?&]rug2=([abc])/)||[])[1]||'c'; // live: take c (owner, Dec 23 21:09: "C"); ?rug2=a|b to compare
 const THRONESET=typeof CRYPTTHRONE!=='undefined',throneOn=A=>THRONESET&&!!A&&A.id==='crypt';
 function ctPic(R,X,Y,k){const P=CRYPTTHRONE.pal,t=CRYPTTHRONE.props[k];t.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+t.ox+x,Y+t.oy+y,1,1,P[r[x]])})}
+// D1PASS props (Art 1 DRAFT, Dec 23): Dungeon 1's old props as pictures (js/data/d1p_*.js, tools/d1props/), only with ?d1props=1 until the owner's OK.
+const D1PROPS_ON=typeof location!=='undefined'&&/[?&]d1props=1/.test(location.search);
+function d1Prop(A,o){if(!D1PROPS_ON||!(IN_D1(A)||D1ALL.has(o.kind)))return null;const L=D1USE[o.kind+':'+(o.opt||'')]||D1USE[o.kind];return L?D1SET[L[(o.x*7+o.y*3)%L.length]]||null:null}
+function d1PropPic(R,X,Y,t,shadow){(t.sh||[]).forEach(s=>shadow(X+s[0],Y+s[1],s[2],s[3]));t.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+t.ox+x,Y+t.oy+y,1,1,t.pal[r[x]])})}
 function log2Take(look){const L=LOGCANDLE2.logs;return L[LOG2_TAKE||look]||L.A}
 function candle2Take(look){const L=LOGCANDLE2.candles;return L[CANDLE2_TAKE||look]||L.A}
 function lcPic(R,X,Y,t){const P=LOGCANDLE2.pal;t.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+t.ox+x,Y+t.oy+y,1,1,P[r[x]])})}
@@ -2389,6 +2393,7 @@ function drawObj(g,R,o){
   const bricks=(x,y,w,h,base,hi)=>{R(x,y,w,h,base);for(let yy=0;yy<h;yy+=4){R(x,y+yy,w,1,AP.mortar);const off=(yy/4)%2?4:0;for(let xx=off;xx<w;xx+=8)R(x+xx,y+yy,1,4,AP.mortar);if(hi)for(let xx=off+1;xx<w;xx+=8)R(x+xx,y+yy+1,3,1,hi)}};
   if(k==='frog_rock'){drawFrogRock(R,X,Y);return}
   if(o.cp){cpPic(R,X,Y,o.cp);return}
+  const dp=d1Prop(PAINT_A,o);if(dp){d1PropPic(R,X,Y,dp,shadow);return}
   if(drawTownProp(g,R,o,X,Y,W,H,shadow))return;
   if(drawChapelProp(g,R,o,X,Y,W,H,shadow))return;
   if(drawDungeonProp(g,R,o,X,Y,W,H,shadow))return;
