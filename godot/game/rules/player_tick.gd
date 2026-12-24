@@ -14,15 +14,19 @@ static func tick(s: GameState, p: PlayerModel, dt: float) -> void:
 		p.stun_t = maxf(0.0, p.stun_t - dt)
 		p.goal = Vector2.INF
 		p.steer = Vector2.ZERO
+	var pace := s.tuning.player_speed
+	if p.slow_t > 0.0:
+		p.slow_t -= dt
+		pace *= p.slow_x
 	var steering := p.steer != Vector2.ZERO
 	if steering:
-		s.paths.step_toward(p, p.x + p.steer.x * 32.0, p.y + p.steer.y * 32.0, s.tuning.player_speed, dt)
+		s.paths.step_toward(p, p.x + p.steer.x * 32.0, p.y + p.steer.y * 32.0, pace, dt)
 		p.face = p.steer
 	var walking := p.has_goal() or steering
 	if p.has_goal():
 		var ox := p.x
 		var oy := p.y
-		var spd := s.tuning.player_speed
+		var spd := pace
 		if s.paths.path_to(p, p.goal.x, p.goal.y, spd, dt):
 			p.goal = Vector2.INF
 		else:

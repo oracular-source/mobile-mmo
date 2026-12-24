@@ -100,6 +100,8 @@ static func hit_mob(s: GameState, m: MobModel, dmg: float, kind: StringName, lab
 		m.lost = 0.0
 		if m.root > 0.0 and s.rng.next() < ROOT_BREAK:
 			m.root = 0.0
+	if m.boss and m.boss.hurt_to(s, m, p):
+		return
 	if m.hp <= 0.0:
 		KillPayout.kill(s, m, p)
 

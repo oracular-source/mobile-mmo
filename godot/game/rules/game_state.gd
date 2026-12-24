@@ -115,6 +115,7 @@ func spawn(sp: SpawnPoint) -> MobModel:
 	m.wx = sp.x
 	m.wy = sp.y
 	m.wt = rng.rr(1, 4)
+	m.boss = Bosses.make(sp.type)
 	sp.mob = m
 	mobs.append(m)
 	return m

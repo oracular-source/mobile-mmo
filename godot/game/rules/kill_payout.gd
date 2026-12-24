@@ -13,6 +13,13 @@ const BODY_STAYS := 0.8              # combat.js:230: removed 800 ms after it fa
 
 static func kill(s: GameState, m: MobModel, p: PlayerModel) -> void:
 	_fall(s, m)
+	if m.boss and m.boss.died(s, m, p):
+		return
+	pay_later(s, m, p)
+
+
+## The rewards on their own: Brother Iris's wait for his finale.
+static func pay_later(s: GameState, m: MobModel, p: PlayerModel) -> void:
 	var pay := _payout(s, m, p)
 	_notice(s, m, p, pay)
 	_world_reactions(s, m, p)

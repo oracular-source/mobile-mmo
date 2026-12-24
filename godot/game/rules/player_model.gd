@@ -31,6 +31,8 @@ var goal: Vector2 = Vector2.INF      # where a move order walks to; INF = standi
 var steer: Vector2 = Vector2.ZERO    # a held joystick/key direction; ZERO = none
 var stuck_t: float = 0.0
 var stun_t: float = 0.0
+var slow_t: float = 0.0              # slowed by a boss for this long, walking at slow_x of full speed
+var slow_x: float = 1.0
 var arriving: bool = false
 var arrive_t: float = 0.0
 var at_exit: int = -1                # the way out you stand on (travel.gd), so it asks once per step onto it

@@ -160,6 +160,14 @@ static func tick_mob(s: GameState, m: MobModel, dt: float) -> void:
 	m.moved = false
 	if _tick_dots(s, m, dt):
 		return
+	if m.boss:
+		var now_held := m.stun > 0.0 or m.mez > 0.0
+		if now_held and not m.was_held:
+			m.boss.held(s, m)
+		m.was_held = now_held
+		m.boss.clock(s, m, dt)
+		if m.dead:
+			return
 	if m.climb > 0.0:
 		m.climb -= dt
 		return
@@ -188,7 +196,15 @@ static func tick_mob(s: GameState, m: MobModel, dt: float) -> void:
 				m.state = &"return"
 			else:
 				var d := m.dist_to(v)
+				if m.boss and m.boss.think(s, m, v, d, spd, dt):
+					m.settle_pose(s.time, POSE_HOLD)
+					return
+				var own: Array[StringName] = m.boss.owns() if m.boss else ([] as Array[StringName])
 				for b in m.def.behaviours:
+					if m.dead:
+						return
+					if not own.is_empty() and b.kind in own:
+						continue
 					if of(b.kind).think(s, m, v, d, spd, dt, b) and b.can_end_tick:
 						break
 		&"return":
@@ -237,6 +253,8 @@ static func _go_home(s: GameState, m: MobModel, dt: float) -> void:
 		m.fled = false
 		m.flee_t = 0.0
 		m.flee_to = Vector2.INF
+		if m.boss:
+			m.boss.reset(s, m)
 
 
 ## update.js:223 tickDots: damage over time ticks every DOT_TICK seconds. True if it died.
