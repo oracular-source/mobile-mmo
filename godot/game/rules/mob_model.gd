@@ -24,6 +24,7 @@ var root: float = 0.0
 var snare: float = 0.0
 var aslow: float = 0.0
 var aslow_x: float = 0.0
+var slow_cast: bool = false          # the attack slow on it slows its casting too (Hamstring's doesn't)
 var stun: float = 0.0
 var mez: float = 0.0
 var calm: float = 0.0

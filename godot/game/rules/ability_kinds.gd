@@ -69,6 +69,7 @@ class SnareKind:
 			t.aslow = t.snare
 			var x: float = a.params.get("defSlowX", 0.0) if in_stance else a.params.get("slowX", 0.0)
 			t.aslow_x = x if x > 0.0 else s.tuning.aslow_default
+			t.slow_cast = not a.params.has("swingOnly")
 		Combat.engage(s, t, p)
 		if a.params.has("dot"):
 			t.dots = t.dots.filter(func(d: Dictionary) -> bool: return d.id != a.id)
