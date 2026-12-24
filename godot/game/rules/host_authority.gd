@@ -43,6 +43,8 @@ func _apply(p: PlayerModel, it: Intent) -> void:
 		return
 	match it.kind:
 		Intent.Kind.MOVE_TO:
+			if it.on and Summon.tapped(s, p, it.at):
+				return
 			if p.stun_t <= 0.0:
 				p.exit_tap = Travel.tapped_pit(s.map, it.at) if it.on else -1
 				p.goal = s.paths.nearest_open(p, it.at) if it.on else it.at
@@ -79,6 +81,8 @@ func _apply(p: PlayerModel, it: Intent) -> void:
 			Gear.wear(s, p, it.slot)
 		Intent.Kind.UNWEAR:
 			Gear.unwear(s, p, it.ability_id)
+		Intent.Kind.SUMMON:
+			Summon.use_key(s, p)
 		Intent.Kind.RESPAWN:
 			if p.dead:
 				Combat.respawn(s, p)

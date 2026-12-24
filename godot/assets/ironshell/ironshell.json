@@ -475,5 +475,99 @@
  "shadow_note": "per direction: dirs[d].shadow top-left = monster position + shadow_offset, under the sprite, black 50%. While biting the game sizes it off the bite view (bite.shadow_by_view).",
  "notes": [
   "Captured from the web game (DIR_IMG / MOB_IDLE_IMG / MOB_DEATH_IMG / IMG) by tools/godot_export_mob.py, not redrawn."
- ]
+ ],
+ "moves": {
+  "tuck": {
+   "e": [
+    "move_tuck_e_0.png",
+    "move_tuck_e_1.png",
+    "move_tuck_e_2.png",
+    "move_tuck_e_3.png",
+    "move_tuck_e_4.png",
+    "move_tuck_e_5.png",
+    "move_tuck_e_6.png"
+   ],
+   "w": [
+    "move_tuck_w_0.png",
+    "move_tuck_w_1.png",
+    "move_tuck_w_2.png",
+    "move_tuck_w_3.png",
+    "move_tuck_w_4.png",
+    "move_tuck_w_5.png",
+    "move_tuck_w_6.png"
+   ],
+   "se": [
+    "move_tuck_se_0.png",
+    "move_tuck_se_1.png",
+    "move_tuck_se_2.png",
+    "move_tuck_se_3.png",
+    "move_tuck_se_4.png",
+    "move_tuck_se_5.png",
+    "move_tuck_se_6.png"
+   ],
+   "s": [
+    "move_tuck_s_0.png",
+    "move_tuck_s_1.png",
+    "move_tuck_s_2.png",
+    "move_tuck_s_3.png",
+    "move_tuck_s_4.png",
+    "move_tuck_s_5.png",
+    "move_tuck_s_6.png"
+   ],
+   "sw": [
+    "move_tuck_sw_0.png",
+    "move_tuck_sw_1.png",
+    "move_tuck_sw_2.png",
+    "move_tuck_sw_3.png",
+    "move_tuck_sw_4.png",
+    "move_tuck_sw_5.png",
+    "move_tuck_sw_6.png"
+   ],
+   "nw": [
+    "move_tuck_nw_0.png",
+    "move_tuck_nw_1.png",
+    "move_tuck_nw_2.png",
+    "move_tuck_nw_3.png",
+    "move_tuck_nw_4.png",
+    "move_tuck_nw_5.png",
+    "move_tuck_nw_6.png"
+   ],
+   "n": [
+    "move_tuck_n_0.png",
+    "move_tuck_n_1.png",
+    "move_tuck_n_2.png",
+    "move_tuck_n_3.png",
+    "move_tuck_n_4.png",
+    "move_tuck_n_5.png",
+    "move_tuck_n_6.png"
+   ],
+   "ne": [
+    "move_tuck_ne_0.png",
+    "move_tuck_ne_1.png",
+    "move_tuck_ne_2.png",
+    "move_tuck_ne_3.png",
+    "move_tuck_ne_4.png",
+    "move_tuck_ne_5.png",
+    "move_tuck_ne_6.png"
+   ],
+   "frame_s": [
+    0.08,
+    0.12,
+    0.09,
+    0.09,
+    0.09,
+    0.26,
+    0.09
+   ],
+   "frame_size": [
+    36,
+    22
+   ],
+   "anchor": [
+    18,
+    21
+   ]
+  }
+ },
+ "moves_note": "One-shot moves (castPlay): played once over the stand, by m.dir (e, w) unless it has its own picture for the view, each with its own frame_size and anchor."
 }
