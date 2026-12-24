@@ -25,6 +25,11 @@ func dist_to(o: Actor) -> float:
 	return Vector2(x - o.x, y - o.y).length()
 
 
+## Its speed in wading water, as a share of full speed (`x` = the water's own).
+func wading(x: float) -> float:
+	return x
+
+
 ## Starts a one-off pose (a swing, a cast) at this game time.
 func set_pose(p: StringName, now: float) -> void:
 	pose = p

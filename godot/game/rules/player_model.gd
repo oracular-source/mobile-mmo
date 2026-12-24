@@ -65,6 +65,14 @@ func max_mp() -> float:
 	return Rules.max_mp(cls, lvl, stat(&"wisdom"))
 
 
+## fx.js:69: the Drowned Prior's Cowl wades faster.
+func wading(x: float) -> float:
+	for t: Dictionary in tricks:
+		if t.has("wade"):
+			return x * float(t.wade)
+	return x
+
+
 func has_goal() -> bool:
 	return goal != Vector2.INF
 
