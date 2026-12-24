@@ -3520,7 +3520,7 @@ function d1Lap(A,W,H,pool,wall,N,pack){
    stone, thinning out to nothing at an uneven edge instead of an outline. Its light is long soft streaks that follow the bend and
    slide downstream without a break, from the last puddle, over the floor, over every step (a lip only catches a little more light,
    a drop is a little darker). 32 pictures, 1 px of travel each, a second faster streak on top; both come round exactly, so no jump. */
-const FLOW={n:32,step:0.075,x:320,y:16,w:112,h:164};
+const FLOW={n:32,step:0.15,x:320,y:16,w:112,h:164};
 function d1Flow(N){const P=32,cell=(a,b,k)=>ah(((a%64)+64)%64,((b%k)+k)%k,985+k),sm=v=>v*v*(3-2*v);
   const wave=(u,v,cu,cv)=>{const k=P/cv,a=u/cu,b=v/cv,i=Math.floor(a),j=Math.floor(b),fa=sm(a-i),fb=sm(b-j);return (cell(i,j,k)*(1-fa)+cell(i+1,j,k)*fa)*(1-fb)+(cell(i,j+1,k)*(1-fa)+cell(i+1,j+1,k)*fa)*fb}; // soft noise that repeats every P px along the flow
   const F=[],foot=D1ST.top;

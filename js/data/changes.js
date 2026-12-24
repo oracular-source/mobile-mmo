@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 23',items:[
+    'Dungeon 1: the stream running down the stairs in the Drowned Prior\'s room flows at half the speed.',
     'Dungeon 1: new stone everywhere, both floors: worn wet slabs, cold walls with moss and hanging weed, and a pool in the cistern that laps at its edge.',
     'The Drowned Prior\'s room is redrawn: wet cut stone, deep water that laps at its edge, a rusty gate, and stairs down watched by two stone monks. When the flood drains, a stream still runs from the pool down the stairs.',
     'The Drowned Prior: when the gate slams and the water rises, the fires in his room gutter out one by one. They catch again when the fight is over.',
