@@ -691,14 +691,16 @@ function namedSeal(m){const A=curArea();if(!A)return;A.seals.forEach(sl=>{if(sl.
   const drained=m.def.grasp?drainFlood(A):false,cx=(sl.x0+sl.x1+1)*T/2,cy=sl.y0*T+12;burst(cx,cy,drained?'#9fd8c0':'#8a8690',18,true);floatText(cx,cy-16,'The way on','#f0c890',true);
   if(drained){log('The water starts to drain, swirling down into the middle of the floor. At the north wall, steps rise out of the silt.','#f0c890');banner('The flood drains','Steps lead down at the north wall','#9fd8c0')}
   else{log('With a groan of iron, the gate at the north end of the foundry swings open.','#f0c890');banner('The gate opens','The way north is clear','#f0c890')}})}
-// The flood goes: its water becomes wet stone (tile Z), nothing wades any more, and the floor is painted again.
+// The flood goes: the old pool becomes wet stone (tile Z), the rest its own floor again, nothing wades any more, and the floor is painted again.
 // v0.198 (owner, Nov 28: "make sure the water doesn't just disappear, it flows down in the middle"): it drains over
 // DRAIN.dur seconds toward a whirlpool in the middle of the room: the edges dry first and the dry stone closes in on the
 // middle pool, which goes last with a gurgle (repainted in steps, like the water rising). You wade until your tile dries.
 const DRAIN={dur:4,step:0.25};
 function drainFlood(A){if(!A.slow||A.slow.indexOf(1)<0)return false;
   const L=(A.locks||[]).find(l=>l.room),list=[];let cx=0,cy=0,n=0;
-  for(let y=0;y<A.h;y++)for(let x=0;x<A.w;x++)if(A.slow[y*A.w+x]){list.push({x:x,y:y});cx+=x;cy+=y;n++}
+  // PRIOR4 (owner: "having the whole room turn to mossy grime after a 2-minute fight doesn't make sense"): only the old pool is
+  // left grimy (Z); everywhere the water only rose for the fight goes back to its own floor (q.c; guests: js/net.js does the same).
+  for(let y=0;y<A.h;y++)for(let x=0;x<A.w;x++)if(A.slow[y*A.w+x]){const c0=A.rows0[y][x];list.push({x:x,y:y,c:c0==='z'?'Z':c0});cx+=x;cy+=y;n++}
   if(L){cx=(L.room.x0+L.room.x1+1)/2;cy=(L.room.y0+L.room.y1+1)/2}else{cx=cx/n+0.5;cy=cy/n+0.5} // the drain: the room's middle (its pool)
   list.forEach(q=>q.d=Math.hypot(q.x+0.5-cx,q.y+0.5-cy));const dmax=Math.max(0.01,...list.map(q=>q.d));
   list.forEach(q=>q.at=DRAIN.dur*(1-q.d/dmax)*0.9);list.sort((a,b)=>a.at-b.at); // farthest first; the last tenth is the pool going down

@@ -544,6 +544,10 @@ for _k,_a,_x,_y in (('hb4logA','crossroads',19,27),('hb4logB','wolfwood',47,26),
   _hb(_k+'N',_a,_x*16+24,_y*16-20,_x*16+24,_y*16+2,96,72,40,'[[0,0,1]]')
   _hb(_k+'S',_a,_x*16+24,_y*16+36,_x*16+24,_y*16+2,96,72,40,'[[0,0,-1]]')
   _hb(_k,_a,_x*16-14,_y*16-6,_x*16+24,_y*16+2,112,80,130,'[[0,1,0.45],[70,0.3,-1],[84,-1,0.45]]')
+# PRIOR4 (Art 1, Dec 23): the whole room, water draining, then the floor it leaves; priordry = the room before the fight.
+SETUP['priorfloor']=_boss%'prior'+"P.x=m.x+46;P.y=m.y+6;P.dir=-1;P.tx=null;W.pre=140;W.focus={x:23*16,y:9.5*16};W.crop=[368,240];W.at=4;W.act=()=>{m.finale=1;m.hp=0;killMob(m)};W.n=210;"
+SETUP['priordry']="G.mobs.forEach(o=>o.dead=true);P.x=23*16;P.y=19*16;P.tx=null;W.focus={x:23*16,y:9.5*16};W.crop=[368,240];W.n=2;W.god=1;"
+AREA['priorfloor']=AREA['priordry']='dungeon1';VIEW['priorfloor']=VIEW['priordry']=(1640,1000,1)
 async def main(scene):
   os.makedirs(OUT,exist_ok=True)
   async with async_playwright() as p:

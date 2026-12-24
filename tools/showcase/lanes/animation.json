@@ -3,6 +3,15 @@
  "title": "Art lane",
  "clips": [
   {
+   "file": "v0.926-prior4-floor.gif",
+   "title": "IN GAME: the Drowned Prior's floor after the water drains (before on top, now below)",
+   "version": "v0.926",
+   "date": "2026-12-23",
+   "tag": "live",
+   "lane": "animation",
+   "note": "Before, the whole room was left covered in silt and weed. Now the stone comes back and only the old pool stays damp. True light, 3x."
+  },
+  {
    "file": "v0.922-hb4-logs.gif",
    "title": "IN GAME: walk behind the fallen logs (before left, now right)",
    "version": "v0.922",

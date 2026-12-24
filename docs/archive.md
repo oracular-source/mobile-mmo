@@ -1407,23 +1407,13 @@ GY1. **Wade into the Sunken Graveyard pond (owner, Dec 14):** make its `~` wadea
 - v0.474 Sound: creek babble off; bubbles pop in the Marsh pond; ten frogs round it (S15)
 - Art 1 Dec 14: P8 armed round 7: east sword held up, 4-pixel shield edge (draft)
 - Art 1 Dec 14: P8 armed round 6: east sword in the near hand, lowered (draft)
-- Art 1 Dec 14: P8 armed round 5: right-handed (owner's call; W2 folded into P8) (draft)
-- Art 1 Dec 14: P8 armed round 4 from the owner's pixel marks (draft)
-- Art 1 Dec 14: P8 armed round 3 (rim from behind) + Art 1 pixel notes page (draft, no game change)
-- Art 1 Dec 14: P8 armed round 2: shield held ahead, hidden from behind (draft)
-- Art 1 Dec 14: P8 Warrior armed in 8 directions, sword + shield draft round 1 (no game change)
 - v0.489 Art 1: Greyfang's side view and side bites: forehead, slimmer snout, no second tail (GF5 take A)
-- Art 1 Dec 14: Greyfang side head (forehead, thinner snout) + rump takes A/B from Pixel notes (draft, no game change)
-- Art 1 Dec 14: Pixel notes picks pictures from tiles, not names (tool only, no game change)
 - v0.481 Art 1: P8 north-east/west heads fixed (no stray shoulder pixels); Pixel notes tool
 - v0.478 Art 1: P8 the Warrior faces the way he walks, 8 directions (no weapon/shield)
-- Art 1 Dec 14: P8 pilot round 3: shield turns with him (draft)
 - v0.469 Code: Marsh beetles cut a third (11 → 7) (owner)
 - v0.471 Sound: no more creek bubbling from the Marsh and north-east ponds; brook a bit less often (S14)
-- Art 1 Dec 14: P8 pilot round 2: 8 drawn views, arm down unarmed (draft)
 - v0.466 Sound: the demon chant in the game (deep choir lead-in, mutter into choir as the eye rises); quieter moths; coin flip without the catch (S13c)
 - v0.462 Code: Marsh glade bigger and livelier, 4 big beetles; DEV mount plays the horse poof
-- Art 1 Dec 14: P8 pilot: Warrior in 8 directions, stand + walk (draft, no game change)
 - v0.461 Art 1: ID4 plain beetles sway their feelers (idle)
 - v0.459 Art 2: cistern rises redone (skeleton death backwards, corpses out of a hole in the stone) (owner)
 - v0.457 Code: PN1 1–3: Rogue Backstab from the front (half hit), multi-hit moves roll each hit, Ironshell and the 5–6 beetles moved to the Marsh
@@ -1432,19 +1422,15 @@ GY1. **Wade into the Sunken Graveyard pond (owner, Dec 14):** make its `~` wadea
 - v0.456 Sound: orb hum comes and goes, quieter orb and moths; demon chant takes on the Sound showcase (S13)
 - v0.452 Sound: wetter splash, orb hum halved, campfires on close, moths a faint steady buzz (S12b)
 - v0.449 Art 2: cistern ambush from existing pieces (corpses claw up out of the pool, skeleton reassembles from bones); lying art cut (owner)
-- Art 1 Dec 14: ID4 plain beetle feeler sway draft (no game change)
 - v0.454 Art 1: Ironshell's feelers sway from the base (ID3 take A); Bone Shield icon D (ribcage)
-- Art 1 Dec 14: ID3 round 2 (take A, left feeler's base steady; no game change)
 - v0.448 Sound: 5 reach levels for every placed sound, wizard's orb hum, splash B, Dungeon 1 drip C, deer crash into the brush (S12)
 - Desk Dec 14: top frames decided after UI rounds 9–11 (1 research helper) → Code UI1 spec; no game change
 - v0.445 Art 2: the cistern on Dungeon 1 floor 2 (pool, 2 drowned-dead packs, face-down dead that rise) (PT4(2))
-- Art 1 Dec 14: ID3 Ironshell whole-feeler idle draft (takes A/B; no game change)
 - v0.442 Art 1: Gnawbone sniff = nose lift (no flash); boar idle = blink + tail twirl (ID2 done)
 - v0.441 Sound: one-sound-at-a-time clips, splash + Dungeon 1 drip takes on the Sound showcase; deer bound into the trees (soft thuds), horses lift their heads to snort (S11b)
 - Desk Dec 14: UI round 9 top-frame takes A/B/C on a review page (1 research helper); no game change
 - v0.439 Art 1: Thornskin icon; big rat/Pale Rat sniff = snout bob (no flash); boar idle tail only (ID2)
 - v0.438 Art 1: 6 new spell icons (Starfire, Flame Wall, Warrior Taunt, Clinging Darkness, Grave Shroud, Blood Draw); Thornskin/Bone Shield round 2 drafts
-- Art 1 Dec 14: new spell icons round 1 draft (8 spells, 2 takes each; 2 helpers; no game change)
 - Desk Dec 14: Zone 1 polish audit (4 helpers): 83 rough spots, 3 causes (flames, flat props, whole-tile collision), review page; no game change
 - v0.433 Art 1: idles back on the 8-direction animals, idles carry over strolls (King keeps his head up), Gnawbone bite eye (ID1, W5b)
 - v0.432 Art 2: roofs you pass behind (19 building/prop kinds sorted with characters, fade when you're behind) (RF1)
@@ -1458,62 +1444,44 @@ GY1. **Wade into the Sunken Graveyard pond (owner, Dec 14):** make its `~` wadea
 - v0.427 Art 2: Greyfang's Tooth is a necklace (save step 16); item pictures approved + exported (IC1)
 - Desk Dec 13: UI pass approved after 8 rounds; Code cards UI1 (HUD + frames), UI2 (menus, bags, loot, comforts), UI3 (PC); mock-ups in docs/research/ui-mockups; Code card XP1 (XP pace check); no game change
 - Code Dec 13 night: XP1 pace math + 3 curve options simmed (no game change)
-- Art 1 Dec 13: 8-direction pass round 8 draft (Gnawbone chin; 1 helper; no game change)
 - v0.419 Art 2: Ironshell's shed shell removed (owner)
-- Art 1 Dec 13: 8-direction pass round 7 draft (Gnawbone side head, beetle model sheets + up-diagonal pincers; 2 helpers; no game change)
 - v0.415 Art 2: two gaps into Ironshell's glade, his old shell on its back, Town 1 well love pass (PT5)
 - Desk Dec 13: owner's UI picks (take C in greys, 12 answers) saved; Art card IC1 item pictures; no game change
 - v0.414 Art 2: two gaps into Ironshell's glade, his old shell on its back, Town 1 well love pass (PT5)
 - Desk Dec 13: UI pass research (screen audit, how other games do it, 3 look takes; 3 helpers) on a review page; no game change
-- Art 1 Dec 13: 8-direction pass round 6 draft (Gnawbone face, big rat bites, beetle diagonal heads; 2 helpers; no game change)
 - Sound Dec 13 night: ambience round 3 + level pass (beds off, rabbits into the trees, smith/banker timed sounds, levels evened, louder overall)
 - Desk Dec 13: TU1 round 3 (tour order, talk only when tapped, campfires on the minimap), campfire and gem calls on the backlog; no game change
 - v0.409 Art 2: smith's forge fire burns on coals inside its hearth (SM1)
 - Desk Dec 13: TU1 round 2 answers (Seeing Stone, town tour, skip, level 10 chime-in, mutters, voice blip); campfire + gem ideas to backlog; playtests paused (owner); no game change
 - v0.407 Art 2: new app icon (Malrec's eye in his hood) and name Oren's Eye (working name)
-- Art 1 Dec 13: 8-direction pass round 5 draft (Gnawbone, big rat bites, small rat ears, beetles; 3 helpers; no game change)
 - Desk Dec 13: owner note → Art 2 card SM1 (smith's forge fire reads as flames on bare stone); no game change
 - v0.413 Code: loot rarity pass (fewer blues/pinks, ~2–3 blues an hour; more whites and junk)
 - v0.408 Code: Necro retune (Lifetap heals less, skeletons a bit softer)
 - Code Dec 13: owner keeps targeting settings as they are (PT1.1 closed); no game change
 - v0.404 Code: multiplayer: a guest's Phantasm pulls host monsters; monsters chase a guest's pet that holds them
 - v0.403 Art 2: crypt coffin candle removed (owner); icon round 2 drafts A1–A4 on the Art 2 showcase
-- Art 1 Dec 13: 8-direction pass round 4 draft (wolf teeth, boar, big rats model sheet, Gnawbone teeth, beetles; 4 helpers; no game change)
 - v0.401 Code: Alt combos for spell and pet keys (PC)
 - v0.400 Art 2: Gnawbone's nest out in the middle of his den (reach it from any side); crypt robber's candle stands on the coffin lid
 - v0.399 Code: group difficulty (+90% health, +30% damage per extra player; XP shares retuned)
 - v0.398 Code: named monsters hit 20% harder (on top of +50% health)
 - Desk Dec 13: Zone 1 finish line (everything into Zone 1, 4 phases; `docs/zone1-finish.md`) + TU1 wizard tutorial card; no game change
-- Art 1 Dec 13: 8-direction pass round 3 draft (wolf teeth, boar, big rats, Gnawbone, beetles; 4 helpers; no game change); rule: research pixel art after 2-3 failed passes (technique, not design)
 - v0.396 Art 2: idle motion done: boar ears + tail, Prior's even lantern swing; idle loops switch off by themselves if a monster's picture is redrawn
 - v0.395 Sound: ambience round 2 (all sound louder, real fire crackle, squeakier bats, chapel pond fish, dog redrawn; cuts per owner)
 - v0.394 Code: PT3 part 2 (named +50% HP, fewer paws, quest side marker, spell text, item level, teammates on the map, jump fix)
-- Art 1 Dec 13: 8-direction pass round 2 draft (wolf side teeth, boar, big rats, Gnawbone, beetles; 4 helpers; no game change)
 - v0.389 Code: loot never lost to full bags (waits for a free square; DEV Give item by name); group mid-fight regen fixed
-- Art 2 Dec 13: drafts: Drowned Prior slow floating lantern swing, boar ear wiggle + small dip (no game change)
 - v0.386 Code: Fireball 2 s cast, 16 mana, ~60% more damage; Pyroblast is the long double-strength hit at 14, Living Bomb scaled to match
 - Desk Dec 13: full changelog page (`changelog.html`, back to Nov 28) linked from "What's new" as "All updates"
 - Desk Dec 13 (owner asked): "What's new" changelog on the start screen (last 4 update days, plain player words)
-- Art 1 Dec 13: 8-direction pass round 1 draft (boar, rats, Gnawbone, beetles, Ironshell, Old Scar rend, wolf teeth; 5 helpers; no game change)
-- Art 2 Dec 13: boar idle round 5 draft (head tilts nose-down to sniff; no game change)
 - v0.383 Art 2: Drowned Prior's chest seal gone (every picture), idle lantern swing and drip cut
 - Desk Dec 13: duo playthrough notes → Code PT3 (17 items, ordered), Art 2 PT4, 7 backlog ideas; no game change
 - v0.382 Art 1: wolves (blight wolf, Old Scar, Greyfang) run in 8 directions and bite side/front/back by where you are
 - v0.381 Sound: ambience in the game (placed sounds and zones, critter sounds, a dog by the smith, Ambience slider)
 - v0.379 Art 2: Drowned Prior's idle looks one way and back (one-eyed glance cut); boar idle round 4 draft (head down, sniffs the ground)
-- Art 1 Dec 13: round 4b: Greyfang's near front leg in front of the far one, small step on the lunge (no game change)
-- Art 1 Dec 13: wolf pilot round 4 (Old Scar blind eye always his right, Greyfang lunge front foot forward; no game change)
 - Sound Dec 11: ambience soundboard (all 9 Zone 1 areas, three takes; no game change)
 - v0.373 Art 2: Drowned Prior's eye glance fixed (sockets stay, only the glow moves)
 - v0.373 Art 2: Old Gnawbone idles; his bone is gone from every picture
 - v0.370 Code: Feign Death per class (Necro Grave Shroud, Shadow Knight Blood Draw; Monk keeps true Feign, Paladin keeps Lay on Hands)
 - v0.369 Art 2: idle motion in the game for 7 monsters (rats, Ironshell, Bellringer, Prior, Skeleton King head pop, Bride); Gnawbone and boar round 3 drafts
-- Art 1 Dec 11: round 3b approved; 3d: blight wolf/Old Scar longer side face (no game change)
-- Art 1 Dec 11: Greyfang locked in (owner); round 3c: his bite's front leg pounces forward (no game change)
-- Art 1 Dec 11: wolf pilot round 3b (slimmer down-diagonal faces for the blight wolf and Old Scar; no game change)
-- Art 1 Dec 11: wolf pilot round 3 draft (blight wolf, Old Scar, Greyfang; 2 helpers; Art lane showcase, no game change)
-- Art 2 Dec 11: idle motion round 2 (Gnawbone clean tail + sniff, boar back breath, Ironshell feelers, Bellringer blink, Prior lantern/eyes/jaw fix, Skeleton King head scratch vs head pop, Bride tatters + tear); no game change
-- Art 2 Dec 11: Malrec done (owner approved); idle motion draft for 9 big creatures on the Art 2 showcase (no game change)
 - v0.365 Art 2: Malrec casting sleeves 3 px shorter
 - Sound Dec 11: spell sounds round 6 picks in the game (fire flame lick, fire helpful warm flare, louder Shadow); spell sounds done for Zone 1
 - v0.362 Desk (owner asked): PC tab-targeting: Tab reaches every monster on screen in sight, no bouncing, Shift+Tab back, Tab/Enter leave the chat box
@@ -1526,7 +1494,6 @@ GY1. **Wade into the Sunken Graveyard pond (owner, Dec 14):** make its `~` wadea
 - Sound Dec 7: spell sounds round 6 soundboard (fire attack + helpful takes, louder Shadow; no game change)
 - Desk Dec 7: board cleanup (166 KB → 70 KB), nothing deleted; no game change
 - Sound Dec 7: spell motion by kind + frost shards + new helpful sounds (arcane chord, Shadow rise, frost chimes, nature leafier) in the game
-- Art 1 Dec 6: wolf pilot draft (diagonal walks + front/back bites for the 3 wolves, 3 helper agents; Art lane showcase, no game change)
 - v0.351 Art 2: Malrec round 4: slower swing that never flips, 3 casting tell takes (?mcast=a|b|c), finale eye ends on you and holds, darker vein roots
 - Sound Dec 6: spell sounds round 5 soundboard (per-kind motion, frost takes, helpful takes; no game change)
 - Sound: spell sounds back in the game (faint steady hum, fire crackle, arcane shimmer, Shadow hollow pulse, even levels); crunch off everywhere
@@ -1685,7 +1652,6 @@ HR1. **Horse love pass (eventually):** janky bowed legs, a stray lump on the bod
 - **v0.459** **Cistern rises redone** (Art 2 chat, owner): skeletons reassemble by their own death played backwards; corpses on stone climb out of a hole. Looks only.
 - **v0.457** **Owner's play notes, part 1** (Code chat, PN1 1–3): Rogue Backstab works from the front at half the from-behind hit; Stab, Flurry, Hundred Fists and Crane Kick roll each hit on its own; Ironshell and the 5–6 beetles moved to the Marsh (north-west glade). New sim baseline.
 - v0.517 Sound: fish sound as they leap out, not only landing; spells quieter and evened; Bellringer's Toll takes on the Sound showcase (S17)
-- Art 1 Dec 14: P8 armed round 6: east sword in the near hand, lowered (draft)
 - v0.514 Art 2: Town 1's bank redrawn as a temple front (steps, four columns, gold coin pediment, bronze doors) (TB1, owner picked A of 3)
 - Desk Dec 14: trimmed status (44 → 7 KB) and the whole board (195 → 35 KB); everything moved to docs/archive.md, nothing deleted
 
@@ -1700,7 +1666,6 @@ HR1. **Horse love pass (eventually):** janky bowed legs, a stray lump on the bod
 - v0.521 Code: summoned bosses show for everyone, spell bars fill in order, graveyard wading, loose coffin lids walk-over, draw-order pilot in Town 1 (EL1, HB2b, GY1, HB3 pilot)
 - v0.519 Art 2: flames hide behind you when you stand in front (FL1), horses snort and toss their heads (HS1), stable master sells the horse (SB1); 3 helpers
 - v0.517 Sound: fish sound as they leap out, not only landing; spells quieter and evened; Bellringer's Toll takes on the Sound showcase (S17)
-- Art 1 Dec 14: P8 armed round 6: east sword in the near hand, lowered (draft)
 
 - **v0.525** **The Bellringer's bell** (Sound chat, S17, owner picked B): a cracked bell on his Toll; spells and the wading splash a little softer.
 - **v0.517** **Fish leap, quieter spells** (Sound chat, S17/S17b, owner): a splash as fish leap out, not only the landing; spells about a third quieter and evened; Bellringer's Toll takes on the Sound showcase.
@@ -1716,7 +1681,6 @@ HR1. **Horse love pass (eventually):** janky bowed legs, a stray lump on the bod
 - v0.521 Code: summoned bosses show for everyone, spell bars fill in order, graveyard wading, loose coffin lids walk-over, draw-order pilot in Town 1 (EL1, HB2b, GY1, HB3 pilot)
 - v0.519 Art 2: flames hide behind you when you stand in front (FL1), horses snort and toss their heads (HS1), stable master sells the horse (SB1); 3 helpers
 - v0.517 Sound: fish sound as they leap out, not only landing; spells quieter and evened; Bellringer's Toll takes on the Sound showcase (S17)
-- Art 1 Dec 14: P8 armed round 6: east sword in the near hand, lowered (draft)
 
 ## Trimmed by Art 2, Dec 14 (v0.559)
 - **v0.521** **Summoned bosses for everyone, spell bar in order, graveyard wading, draw-order pilot** (Code chat, EL1 + HB2b + GY1 + HB3 pilot): guests' summons go through the host; bars fill without gaps (save step 17); loose coffin lids walk-over, smith's barrels lower half; Town 1 props you can walk behind draw in front of you.
@@ -1739,7 +1703,6 @@ HR1. **Horse love pass (eventually):** janky bowed legs, a stray lump on the bod
 - v0.521 Code: summoned bosses show for everyone, spell bars fill in order, graveyard wading, loose coffin lids walk-over, draw-order pilot in Town 1 (EL1, HB2b, GY1, HB3 pilot)
 - v0.519 Art 2: flames hide behind you when you stand in front (FL1), horses snort and toss their heads (HS1), stable master sells the horse (SB1); 3 helpers
 - v0.517 Sound: fish sound as they leap out, not only landing; spells quieter and evened; Bellringer's Toll takes on the Sound showcase (S17)
-- Art 1 Dec 14: P8 armed round 6: east sword in the near hand, lowered (draft)
 
 ## Trimmed by Art 2, Dec 15 (v0.570)
 - **Dec 14, 21:45** **Monster sound check** (Sound chat, S17b, owner): zombies quieter and one groan at a time, all monster cries evened, skeleton rattles steady, spells a teeny bit lower; howl, charge and squeal takes on the Sound showcase.
@@ -1765,7 +1728,6 @@ HR1. **Horse love pass (eventually):** janky bowed legs, a stray lump on the bod
 - v0.555 Sound: the Skeleton King growls when he spots you and his hits land heavy; takes for the Prior, Malrec and the cult (S17)
 - v0.553 Code: the quest orb: the orb starts the quest line, no orb button; effects on one row (UI1, owner)
 - v0.560 Sound: Malrec's candle wisps work again; sounds for the Prior's hands, Candle Wake and the cult's bolts (S17)
-- Art 1 Dec 14 23:45: Rogue, Monk, Ranger and Bard in 8 directions, walk and main attack (draft, not in the game); 4 helpers (P8)
 - v0.562 Art 1: Rogue, Monk, Ranger and Bard in 8 directions, walk and main attack; arrows leave the bow toward the enemy (P8, owner OK'd)
 - v0.563 Code: bigger minimap, sword panel (Pick next, Auto, Chat log), see-through chat, log holds still (UI1, owner)
 - v0.564 Sound: takes for the menders, Ember Brand, Fire Ring, the vanishing bosses and the gravedigger's voice (showcase only; S17, VB1)
@@ -2230,8 +2192,6 @@ ORB1. ✅ **The Seeing Stone with the eye, live v0.620** (owner's pick B): the q
 
 ## Status: Last shipped lines moved Dec 20 (Code, MOUNT3)
 - Sound Dec 20: the Skeleton King has his own fight music (a fast, tense loop with bat flutters); Brother Iris's fight music drafted, three scary ideas in two parts (MUS13, MUS14)
-- Art 1 Dec 20: the way up to the Ruined Chapel opened: fewer pines, dead oaks, a cult camp below the wall, 11 packs on the way from easy to hard, Brother Tallow at the Ring of Ash (CHAPEL1)
-- Art 1 Dec 20: delete a character from the start screen to start that class over (two taps; bank and settings stay) (DEL1)
 - Code Dec 20: passive pass: Druid's Thornlash +20% on a snared mob, Enchanter's summon steals up to 70% speed, the Bard's sim bot plays the songs he knows; each passive now adds ~10% (BAL2 step 1)
 
 ## Status: Last shipped lines moved Dec 20 (Art 2, THIN1)
@@ -2245,7 +2205,6 @@ ORB1. ✅ **The Seeing Stone with the eye, live v0.620** (owner's pick B): the q
 - **v0.803** **Brother Iris's entrance A in the game, no light on his body; the Bellringer's fallen bell is solid; no moths at unlit candles** (Art 1, his notes).
 - Code Dec 20: Warrior's Defensive Stance is a switch: Battle (hit harder) or Defensive (25% less damage, double threat); Shield Bash and the stance fire mid-swing; Hamstring slows swings and bleeds; Bash into Cleave hits stunned mobs 20% harder (WAR2)
 - Code Dec 20: Enchanter gets Animate Blade at level 2 (was 3), so the sword is out early to steal speed from Mind Lash's slow
-- Art 1 Dec 20: lanterns got a love pass: wooden posts, stone lanterns and crooked rope-lashed posts, each place its own; two new stone lanterns in the graveyard (OLD1)
 - Art 1 Dec 20: the crooked lanterns in Wolfwood and by the sinkhole are lit: a tree in front was hiding their flame; brighter glow (OLD1)
 - Code Dec 20: classes much closer in kill speed, in tiers (pure damage fastest, hybrids, then tanks and the Cleric): one damage dial per class, Ranger +55%, Shadow Knight +32%, Warrior -12%, Bard and Shaman -15%; Wizard mana bar +25% (BAL3 step 1)
 - Art 2 Dec 20: a boar cave in Wolfwood where Greyfang's den was, and the Boar Boss: step out of his charge so he skids or crashes into rock; Curled Tusk calls him, Wallowed Boots drop (BOAR1)
@@ -2254,3 +2213,5 @@ ORB1. ✅ **The Seeing Stone with the eye, live v0.620** (owner's pick B): the q
 - Art 2 Dec 20: crossroads trees thinned and spread out so each one stands on its own; rats roam the woods off the roads (THIN1)
 - Godot Dec 20: his character no longer wiggles while walking, diagonals included (GODOT2)
 - Art 1 Dec 20: the stable got a love pass: wood shingles over a stone ground floor, a hay loft; the horses face you with their heads out over their doors (BLD1)
+- Art 2 Dec 20: the Ruined Chapel redrawn with a door that opens on stairs down; Gnawbone's hole is a mudslide; new crossroads sign; chapel and Town 1 trees spread out, a west camp, a fence beside the town wall (CHDOOR1, SINK2, THIN1)
+- Art 1 Dec 20: fallen logs and candles got a love pass: mossy, hollow and blown-over logs, melted candles, iron holders and skull candles, each where it fits (OLD1)

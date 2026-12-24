@@ -682,7 +682,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
         if(ah(tx+k,ty,140)<0.4)R(hx+1+(k%2),hy,1,1,AP.herbFl)}R(bx,by+13,16,1,AP.dirt)}
       // Dungeon 1 (v0.63): flood water (ripples, a floating leaf of rot, the odd bone just under the surface) and stone steps.
       else if(gname==='flood'){if(i<2)R(x,y,4,1,AP.floodHi);else if(i===2)R(x+1,y+1,3,1,AP.floodDk);else if(i===3&&r1<0.12){R(x,y,3,1,AP.boneDk);R(x,y-1,1,1,AP.boneDk);R(x+2,y+1,1,1,AP.boneDk)}else if(i===4&&r1<0.25)R(x,y,1,1,AP.glint)}
-      else if(gname==='drained'){if(i===0&&r1<0.45){R(x-2,y,6,2,AP.flood[1]);R(x-1,y,3,1,AP.floodHi)}else if(i===1)R(x,y,3,1,AP.silt);else if(i===2&&r1<0.5){R(x,y,1,3,AP.weed);R(x+1,y+1,1,2,AP.weed);R(x,y,1,1,AP.weedHi)}else if(i===3&&r1<0.15){R(x,y,3,1,AP.boneDk);R(x+2,y+1,1,1,AP.boneDk)}else if(i===4&&r1<0.3)R(x,y,1,1,AP.glint)}
+      else if(gname==='drained'){if(i===0&&r1<0.45){R(x-2,y,6,2,AP.flood[1]);R(x-1,y,3,1,AP.floodHi)}else if(i===1&&r1<0.6)R(x,y,3,1,AP.silt);else if(i===2&&r1<0.06){R(x,y,1,3,AP.weed);R(x+1,y+1,1,2,AP.weed);R(x,y,1,1,AP.weedHi)}else if(i===3&&r1<0.15){R(x,y,3,1,AP.boneDk);R(x+2,y+1,1,1,AP.boneDk)}else if(i===4&&r1<0.3)R(x,y,1,1,AP.glint)}
       else if(gname==='steps'&&i===0){for(let k=0;k<4;k++){R(bx,by+k*4,16,4,k%2?'#3e3a46':'#4a4652');R(bx,by+k*4,16,1,'#6a6672');R(bx,by+k*4+3,16,1,'#26232e')}}
       else if(gname==='stairs'&&i===0){for(let k=0;k<4;k++){R(bx,by+k*4,16,3,k%2?'#1c1a24':'#24212c');R(bx,by+k*4,16,1,'#3a3545')}}
     }
