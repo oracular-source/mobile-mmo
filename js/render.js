@@ -1343,10 +1343,21 @@ function ringLight(ox,oy,DW,DH){
   rdg.globalCompositeOperation='destination-out';
   for(const m of FLM)if(m.ring&&m.hit)rdg.drawImage(m.mk[0],0,0,m.x1-m.x0,m.y1-m.y0,m.x0-ox,m.y0-oy,m.x1-m.x0,m.y1-m.y0);
   rdg.globalCompositeOperation='source-over';dg.globalAlpha=0.5;dg.drawImage(ringDots,0,0);dg.globalAlpha=1}
+// D1PASS (Art 1 DRAFT, Dec 23): with ?d1props=1 chests are pixel pictures (js/data/d1p_chest.js); ?chest=B is the brass strongbox, else the oak one.
+// Each picture is drawn once onto its own canvas. The gold shows for a moment after the lid opens (you just took it), then one coin is left.
+const CHEST_TAKE=typeof location!=='undefined'&&/[?&]chest=B/i.test(location.search)?'B':'A',CHEST_PICS={},CHEST_GOLD=1.2;
+function chestPic(ch){const n=ch.small?(ch.open?'lockbox_open':'lockbox_shut'):'chest_'+CHEST_TAKE+(ch.open?(time-ch.at<CHEST_GOLD?'_full':'_open'):(ch.tx+ch.ty)%2?'_shut':'_shut2');
+  if(CHEST_PICS[n])return CHEST_PICS[n];const t=D1SET[n];if(!t)return null;
+  const c=document.createElement('canvas'),g=c.getContext('2d'),sh=t.sh||[],w=t.rows[0].length,x0=Math.min(t.ox,...sh.map(s=>s[0])),y0=Math.min(t.oy,...sh.map(s=>s[1]));
+  c.width=Math.max(t.ox+w,...sh.map(s=>s[0]+s[2]))-x0;c.height=Math.max(t.oy+t.rows.length,...sh.map(s=>s[1]+s[3]))-y0;
+  g.fillStyle='rgba(8,5,16,0.35)';sh.forEach(s=>g.fillRect(s[0]-x0,s[1]-y0,s[2],s[3]));
+  t.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.'){g.fillStyle=t.pal[r[x]];g.fillRect(t.ox+x-x0,t.oy+y-y0,1,1)}});
+  return CHEST_PICS[n]={c:c,x:x0,y:y0}}
 // v0.194: a chest that pops up where a boss vanished drops in from a little above, lands with a bump of dust. Sorted with
 // characters since HB3 (you used to stand on the lid when you were behind it).
 function drawChest(ch){if(ch.popAt&&time<ch.popAt)return;const pp=ch.popAt?Math.min(1,(time-ch.popAt)/0.22):1,x=Math.round(ch.x),y=Math.round(ch.y-(1-pp*pp)*14),f=(X,Y,w,h,c)=>{lx.fillStyle=c;lx.fillRect(X,Y,w,h)};
     if(ch.popAt&&pp>=1&&!ch.landed){ch.landed=1;fxBits(ch.x,ch.y,['#6e6458','#8a7f70','#5a5248'],10,18,4,0.9)}
+    const cp=D1PROPS_ON&&chestPic(ch);if(cp){lx.drawImage(cp.c,x+cp.x,y+cp.y);return}
     if(ch.small){ // GD1: a lockbox half sunk in dug earth: a mound, the iron-bound lid just proud of it
       f(x-8,y-2,16,4,'#1c1510');f(x-7,y-3,14,4,'#3e2e20');f(x-5,y-4,10,1,'#4e3a28');
       if(ch.open){f(x-5,y-10,10,10,AP.out);f(x-4,y-9,8,2,AP.woodHi);f(x-4,y-6,8,1,'#120d0a');f(x-4,y-4,8,3,AP.wood);f(x-4,y-4,8,1,AP.woodHi)}else{f(x-5,y-7,10,6,AP.out);f(x-4,y-6,8,2,AP.woodHi);f(x-4,y-4,8,3,AP.wood)}
