@@ -4,7 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 24',items:[
-    'Dungeon 1\'s cistern: the dead in the pool are drowned monks now, dripping and hung with weed.',
+    'Dungeon 1: the dead in the cistern and beside the Drowned Prior are drowned monks now, dripping and hung with weed.',
     'The Skeleton King\'s sword topples clear when he dies and lies on the floor where you can see it.',
     'Torches and candles no longer go dull when you walk up to them.',
     'The Boar Boss, the Drowned Prior, the Bellringer and Brother Iris now stop a stride off you, like Gnawbone, instead of standing on top of you. Their swings still reach you, and the ring under each of them now goes round their whole body.',
@@ -15,7 +15,7 @@ const CHANGES=[
     'Ruined Chapel: the yard has its old broken paving back under drifted ash, and the cult has settled in: a sleeping corner under a torn canvas, prayer mats facing the door, robes on a line and a half-painted eye on the wall.',
     'The dead get up properly now: a corpse hauls himself out of the open grave, and the cistern\'s skeletons rebuild themselves bone by bone.',
     'You can walk into Town 1\'s garden: the gate swings open for you and shuts behind you. The stable horses wiggle their ears and shake their heads, and one stands back in its stall.',
-    'Ironshell pulls into his shell facing the way he was looking. The Boar Boss gores with his tusk, and drops to his belly when he dies.',
+    'Ironshell pulls into his shell facing the way he was looking. The Boar Boss gores with his tusk, and drops to his belly when he dies, tail still wiggling.',
     'Deer and rabbits run round trees instead of through them, and a few more live in Wolfwood and at the crossroads.',
     'The Curled Tusk and the Wallowed Boots have their own pictures in your bags.',
     'Dungeon 1: everything in it is redrawn: tables that tell a story, the caged monk, books burning, tombs, a new altar for Brother Iris, the bell foundry, the ember pit, and the cult\'s banners and carpet.',

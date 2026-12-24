@@ -123,13 +123,14 @@ function sfxOther(name,x,y){if(typeof player==='undefined')return;sfx(name,{othe
 // A monster's voice (v0.268): what = 'notice' (it spots you and comes at you), 'attack' (v0.280: its hit lands on you) or 'die'. MOB_SFX (js/data/sounds.js) gives
 // its family and a pitch (bigger = lower). Families without a sound yet stay silent. Noticing is heard even off-screen
 // (owner: you should hear the wolf before you see it), just a little quieter far away.
-function sfxMob(m,what){const f=typeof MOB_SFX!=='undefined'&&MOB_SFX[m.type];if(!f||typeof player==='undefined')return;
+const mobVoice=m=>typeof MOB_SFX==='undefined'?null:MOB_SFX[m.def&&m.def.img==='drown'?'dead':m.type]; // the drowned monks all sound like the corpse, never like bones
+function sfxMob(m,what){const f=mobVoice(m);if(!f||typeof player==='undefined')return;
   const R=SOUNDS[what+'_'+f.fam];if(!R)return;
   // Dec 13 23:44: on the shared distance curve; a wide reach and gentle fall so a notice is still heard well off screen.
   sfx(what+'_'+f.fam,{cat:'mob',pitch:f.p||1,vol:(f.v||1)*(what==='attack'?1:MOB_CRY),x:m.x,y:m.y,range:MOB_SFX_FAR*2,ref:3,roll:0.4})}
 // A monster's hit lands on you (v0.280): its own attack sound, with the shared thud underneath, quieter (owner, Nov 30).
 // Monsters with no attack sound yet just play the thud.
-function sfxHurt(m){const f=m&&typeof MOB_SFX!=='undefined'&&MOB_SFX[m.type];
+function sfxHurt(m){const f=m&&mobVoice(m);
   if(f&&SOUNDS['attack_'+f.fam]){sfxMob(m,'attack');sfx('hurt',{cat:'mob',vol:HURT_UNDER})}else sfx('hurt',{cat:'mob'})}
 // Loot (v0.286; v0.287 coins only on buy/sell; v0.300 one sound per drop + timer; v0.305 rarity only, owner Nov 30). Only
 // drops that matter make a sound, like RuneScape keeps rarity mostly visual: plain white and green gear and junk are silent;
@@ -152,7 +153,7 @@ function sfxAfterDeath(m){
   // the Skeleton King dies in beats (bats home, collapse, sword, crown): loot waits for that to finish
   const K=m&&m.type==='boss1'&&typeof fxo!=='undefined'&&fxo.filter(f=>f.k==='king8').pop();if(K)return K.crown+0.3+LOOT_BEAT;
   if(m&&m.def&&m.def.vanish)return m.vanished?LOOT_WAIT:sfxLen(SOUNDS[m.def.grasp?'prior_gone':'bell_gone'])+LOOT_BEAT; // driven off: the kill lands after his sound; killed for good: wait for it
-  const f=m&&typeof MOB_SFX!=='undefined'&&MOB_SFX[m.type],R=f&&SOUNDS['die_'+f.fam];
+  const f=m&&mobVoice(m),R=f&&SOUNDS['die_'+f.fam];
   return R?Math.max(LOOT_WAIT,sfxLen(R)/(f.p||1)+LOOT_BEAT):LOOT_WAIT}
 // ids = item ids; wait = seconds before the sound (sfxAfterDeath after a kill, 0 when you take something by hand).
 function sfxLoot(ids,wait){

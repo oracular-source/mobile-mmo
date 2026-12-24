@@ -202,3 +202,7 @@ One Zone 1 pink in every gear slot, one per named (card KIT1).
 
 **Crypt bat** (`cbat`, `crypt_bat` in map files)
 The small bats asleep under the crypt's walls that drop and bite (live Dec 24, CBATS). The Skeleton King's bats (`kbat`) are his own. Drops a **Torn Bat Wing** (junk).
+
+**Drowned monk** (`drown`)
+The dead of Dungeon 1's water: the cistern's six, the pair beside the **Drowned Prior** and the ones he raises (live Dec 24). In the files they are still `corpse` and `skeleton` lines with their own numbers.
+_Avoid_: shambling corpse, crypt skeleton (for these)

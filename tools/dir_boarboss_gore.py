@@ -146,7 +146,7 @@ FLAT = dict(    # on his side: belly and legs away from you, the spine and its s
     head=[(37, 18), (43, 18), (49, 20), (54, 21), (57, 22), (57, 28), (53, 30), (47, 32), (40, 32)])
 
 
-def lying(shape, up='L', breath=0, shut=False, fx=()):
+def lying(shape, up='L', breath=0, shut=False, fx=(), wag=0):
     """Down on the floor. shape: BELLY / ROLL / FLAT; up: the flank you see ('R' = claw scars and the big tusk; tipping toward
     you turns the OTHER flank up). breath 1 = the ribs lift a row."""
     s = D.Spr(); flat, roll = shape is FLAT, shape is ROLL
@@ -247,9 +247,11 @@ def lying(shape, up='L', breath=0, shut=False, fx=()):
             for dx, d in ((3, -2), (0, 1), (1, 1)): s.put(bx + dx, by + d, 'W', 'tusk')
             for dx, d in ((5, -9), (5, -8), (6, -7), (6, -6), (6, -5)):
                 if (bx + dx, by + d) not in s.px: s.put(bx + dx, by + d, 'W', 'tusk')
-    # tail, limp on the floor behind him
-    for dx, d, c in ((0, 0, 'A'), (0, 1, 'd'), (-1, 1, 'A'), (-1, 2, 'd'), (-2, 2, 'A'), (-2, 3, 'd'), (-3, 3, 'b'), (-4, 3, 'b'), (-3, 4, 'B'), (-4, 4, 'b'),
-                     (-5, 4, 'b'), (-5, 5, 'B'), (-6, 5, 'b')): s.put(7 + dx, 23 + d, c, 'tail')
+    # tail: limp on the floor behind him, or still wagging (wag 1 = flicked up, 2 = half way; owner, Dec 24: "wiggle his tail as he dies a little bit more")
+    TAIL = {0: ((0, 0, 'A'), (0, 1, 'd'), (-1, 1, 'A'), (-1, 2, 'd'), (-2, 2, 'A'), (-2, 3, 'd'), (-3, 3, 'b'), (-4, 3, 'b'), (-3, 4, 'B'), (-4, 4, 'b'), (-5, 4, 'b'), (-5, 5, 'B'), (-6, 5, 'b')),
+            2: ((0, 0, 'A'), (0, 1, 'd'), (-1, 0, 'A'), (-1, 1, 'd'), (-2, 0, 'A'), (-2, 1, 'd'), (-3, 0, 'A'), (-3, 1, 'd'), (-4, 0, 'b'), (-4, 1, 'B'), (-5, 0, 'b'), (-5, 1, 'b'), (-6, 1, 'b')),
+            1: ((0, 0, 'A'), (0, 1, 'd'), (-1, -1, 'A'), (-1, 0, 'd'), (-2, -2, 'A'), (-2, -1, 'd'), (-3, -3, 'A'), (-3, -2, 'd'), (-3, -4, 'b'), (-4, -4, 'b'), (-4, -5, 'b'), (-3, -5, 'B'), (-4, -6, 'b'), (-5, -5, 'b'))}
+    for dx, d, c in TAIL[wag]: s.put(7 + dx, 23 + d, c, 'tail')
     s.outline()
     for x, y, c in fx:
         if (x, y) not in s.px: s.px[(x, y)] = c
@@ -268,14 +270,15 @@ def death(fl):
         lying(BELLY, fl, fx=cl(4, G - 1, 2, 24) + cl(49, G + 1, 2, 25, G + 2) + cl(61, G - 1, 1, 26)),
         lying(SAG, fl, fx=cl(1, G - 2, 2, 28) + cl(14, G + 4, 2, 29, G + 6) + cl(61, G - 1, 2, 30) + cl(43, G + 5, 2, 31, G + 6)),
         lying(BELLY, fl, fx=cl(-2, G - 4, 1, 32) + cl(64, G - 3, 1, 35) + cl(26, G + 6, 1, 33, G + 7)),
-        lying(SAG, fl),
-        lying(SAG, fl, breath=1),
-        lying(SAG, fl, fx=[(60, 28, 'X'), (61, 28, 'Q'), (62, 27, 'q'), (63, 28, 'Q'), (64, 26, 'q')]),
-        lying(SAG, fl, shut=True),
+        lying(SAG, fl, wag=1), lying(SAG, fl, wag=2), lying(SAG, fl), lying(SAG, fl, wag=2),
+        lying(SAG, fl, wag=1), lying(SAG, fl, wag=2), lying(SAG, fl), lying(SAG, fl, wag=2),
+        lying(SAG, fl, wag=1, breath=1), lying(SAG, fl, wag=2, breath=1), lying(SAG, fl, breath=1),
+        lying(SAG, fl, wag=2, fx=[(60, 28, 'X'), (61, 28, 'Q'), (62, 27, 'q'), (63, 28, 'Q'), (64, 26, 'q')]),
+        lying(SAG, fl), lying(SAG, fl, shut=True),
     ]
 
 
-DEATH_MS = [170, 140, 120, 90, 130, 100, 420, 480, 420, 500]   # owner, Dec 24: "just drop to its belly. That shouldn't flip."   # then the game holds him and fades
+DEATH_MS = [170, 140, 120, 90, 130, 100] + [80, 60, 80, 60] * 2 + [150, 110, 260, 180, 380, 500]   # owner, Dec 24: "just drop to its belly. That shouldn't flip."   # then the game holds him and fades
 DEATH = {'e': death('R'), 'w': [f.mirror(C._AXL) for f in death('L')]}
 
 # ---- the other six ------------------------------------------------------------------------------------------------
@@ -381,4 +384,4 @@ if __name__ == '__main__':
     if '--export' in sys.argv: export(); sys.exit()
     sheet({d: GORE[d] for d in ('s', 'se', 'e', 'ne')}, TMP + '/gore1.png')
     sheet({d: GORE[d] for d in ('n', 'nw', 'w', 'sw')}, TMP + '/gore2.png')
-    sheet({'e': DEATH['e'][:5], 'w': DEATH['w'][:5]}, TMP + '/death1.png'); sheet({'e': DEATH['e'][5:], 'w': DEATH['w'][5:]}, TMP + '/death2.png')
+    sheet({'e': DEATH['e'][:5], 'w': DEATH['w'][:5]}, TMP + '/death1.png'); sheet({'e': DEATH['e'][5:12], 'w': DEATH['w'][5:12]}, TMP + '/death2.png')

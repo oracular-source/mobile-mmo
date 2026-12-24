@@ -81,7 +81,7 @@ MAPS.dungeon1_f2 = {
 # (were two packs; one ambush since Dec 14 15:41, below). Three of them wait at the pool's edge (lying=1; owner Dec 14:
 # made from what we have: corpses under the water claw up out of it, the skeleton waits as a heap of bones that flies back
 # together) and rise when someone comes within ~3.5 tiles, or when they or a packmate are hit or pulled (js/world.js lieUp).
-# Placeholder look: shambling corpses + crypt skeletons; their own drowned-victim sprites and names are on the backlog.
+# All six look, sound and are named as drowned monks (js/rise2.js, owner Dec 24); the lines keep corpse / skeleton for their numbers.
 # No chest here (floor 2 keeps its one chest by the Bellringer).
 # Rows 40+ were pushed south 14 rows for it: the stairs up were rows 40-42 (exit at 16,42), now rows 54-56 (exit at 16,56).
 exit up 16 56 to=dungeon1 at=down lit

@@ -22,6 +22,33 @@
    "file": "v0.950-horse-turntable.gif",
    "title": "DRAFT: all eight ways, trotting",
    "note": "Only the straight-toward and straight-away views changed; the rest are the ones you liked (plain background, not game light)."
+  },
+  {
+   "version": "v0.950",
+   "date": "2026-12-24",
+   "lane": "art2",
+   "tag": "Your notes",
+   "file": "v0.950-monk-prior.gif",
+   "title": "FIXED: the Drowned Prior's fight, with drowned monks",
+   "note": "The skeleton and the zombie beside him are gone; the dead he raises are monks too."
+  },
+  {
+   "version": "v0.950",
+   "date": "2026-12-24",
+   "lane": "art2",
+   "tag": "Your notes",
+   "file": "v0.950-monk-cistern.gif",
+   "title": "FIXED: the cistern, all six are drowned monks",
+   "note": "Two of them were skeletons; now everyone in the pool room is a monk."
+  },
+  {
+   "version": "v0.950",
+   "date": "2026-12-24",
+   "lane": "art2",
+   "tag": "Your notes",
+   "file": "v0.950-boar-tail.gif",
+   "title": "FIXED: the Boar Boss wiggles his tail as he dies",
+   "note": "He drops to his belly, the tail flicks up and down three times, each slower, then goes limp."
   }
  ],
  "sub": "Only new work you haven't passed yet. Each question sits right under its clip. Once you pass something, it leaves this page."

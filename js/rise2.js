@@ -28,14 +28,16 @@ function rise2Fall(m){if(m.def.img==='drown')return drownDie(m);if(!BONEFALL2||m
   fxo.push({k:'flip',D:D,x:m.x,y:m.y+1,dir:1,sr:5,sy:m.y,lie:'floor',t:0,life:deathLife(D),type:m.type,z:zoneId});
   soon.push({t:0.5,f:()=>fxBits(m.x,m.y-1,['#6e6458','#8a7f70','#5a5248'],6,16,3,0.8)});return true}
 /* ---------- The drowned monk ----------
-   Looks only. The cistern's corpses keep their type, name, numbers, loot, sounds and timings; the first time one is drawn its def is
-   swapped for a copy that differs in the picture key alone, so every drawing path (walk, grab, stun, portrait, charmed pet) finds him.
+   Looks only. These dead keep their type, numbers, loot and timings; the first time one is drawn its def is swapped for a copy with
+   his picture and name (and the corpse's voice: mobVoice, js/audio.js), so every drawing path (walk, grab, stun, portrait, charmed pet) finds him.
    Never touched by the balance sim, which draws nothing. */
-// One of the cistern's own: its group on this phone's monsters; a guest's copy carries no group, so there it's a corpse on this floor
-// that isn't one of the Prior's risen (they are level RISEN.lv).
-function drownIs(m){return m.def.img==='dead'&&zoneId==='d2'&&!!DIR_IMG.drown&&(m.mirror?m.lv!==RISEN.lv:!!(m.sp&&m.sp.group==='g_cis'))}
+// Who wears it (owner, Dec 24: "in the cistern and in the Prior fight ... instead of the skeletons and zombies"): every corpse and
+// skeleton on floor 2 (the cistern's six and the ones the Prior raises there) and, on floor 1, the pair that guards him and the ones he raises. A guest's copy
+// carries no group, so there they are told apart by where they stand: his chamber is the north end, the catacomb's dead are south of it.
+function drownIs(m){if((m.type!=='dead'&&m.type!=='cskel')||m.pet||!DIR_IMG.drown)return false;
+  return zoneId==='d2'||zoneId==='d1'&&(m.mirror?m.y<25*T:!!(m.sp&&m.sp.group==='g_prior'))}
 const DROWN_DEF=new Map();let drownPics=null;
-function drownDress(m){if(m.def.img==='drown')return;drownX();const d=m.def;if(!DROWN_DEF.has(d))DROWN_DEF.set(d,Object.assign({},d,{img:'drown'}));m.def=DROWN_DEF.get(d)}
+function drownDress(m){if(m.def.img==='drown')return;drownX();const d=m.def;if(!DROWN_DEF.has(d))DROWN_DEF.set(d,Object.assign({},d,{img:'drown',name:'a drowned monk',death:undefined,deathHead:undefined}));m.def=DROWN_DEF.get(d)}
 // His pictures, made the first time one is needed. IMG.drown (stunned, asleep, portrait, a charmed pet) keeps the corpse's 16 x 20 box,
 // so taps, aim points and shadows measure the same as today; the picture itself is 17 x 22 (by: 2 rows over the box).
 function drownX(){if(drownPics)return drownPics;const D=MOB_DIRS.drown,one=f=>({im:mk(f.rows,D.pal),ax:f.ax,by:f.by}),V=DIR_IMG.drown.v,B=DIR_IMG.drown.b.e,h=V.e.stand.w>>1;
