@@ -3,7 +3,7 @@
 // (tools/king2/cryptbats.py). Looks only: the rules (when the move starts, the bats as real mobs, his death) are in js/world.js.
 'use strict';
 const KH_LIFT=11,KH_BURST=0.35,KH_STAGGER=0.06,KH_BACK=0.45; // bats: px they fly above the floor; seconds each takes to burst out of his neck; the gap between bats; the flight home when he dies
-const K8_TELL=1.32,K8_RIP=[0.14,0.26,0.34]; // seconds: gripping and shuddering, then the skull off, up high, down into his hand
+const K8_TELL=1.32,K8_RIP=[0.12,0.2,0.14],K8_SHOW=0.74; // the rules' clock, unchanged since Nov 29 (the sim depends on it): gripping and shuddering, then the rip. K8_SHOW: how long the rip's pictures run; the last bit plays on while he's already free to act
 const K8_CYCLE=['up','mid','flat','down','flat','mid'],K8_FLAP=0.06;
 // The head-off move's beats (rip = the skull comes off, born = the first bat leaves his neck, out = he fights on), and how far in he is.
 function khT(){return{rip:K8_TELL,born:K8_TELL+K8_RIP[0]+0.03,out:K8_TELL+K8_RIP[0]+K8_RIP[1]+K8_RIP[2]}}
@@ -21,7 +21,7 @@ const k8Off=m=>!!m.kh&&khE(m)>=khT().out; // his head is off and held up in his 
 // Which picture he shows now (called from b8Frame). Order: tearing his head off, a cast, a swing, walking, standing.
 function k8Frame(m,mmv){const g=m.ribs||0,T=khT();
   if(m.state==='idle'&&m.hp>=m.maxhp&&!m.casting)m.ribs=0; // home and healed: whole again
-  if(m.kh&&khE(m)<T.out){m._b8={d:'s'};return k8F('headoff',k8HeadAt(khE(m),T),g)}
+  if(m.kh&&(khE(m)<T.out||khE(m)<T.rip+K8_SHOW&&!mmv&&!(m.swT>0)&&!m.casting&&!(m.near>0&&m.atk<mobT('boss1')[0]))){m._b8={d:'s'};return k8F('headoff',k8HeadAt(khE(m),T),g)}
   const h=k8Off(m)?'h':'',d=b8View(m,mmv),M=K8.ms,tw=mobT('boss1');
   if(m.stun>0||m.mez>0){m._hurl=null;return h?k8Im(d,'hidle',0,g):k8Im(d,'stand',0,g)}
   if(m.casting&&m.casting.bone){const c=m.casting,t=c.t||0,L=(c.dur||2)-BONE_FLIGHT,C=M[h+'cast'];
