@@ -1276,7 +1276,7 @@ Replaces every older Skeleton King note above. Scripts: `tools/king2/draw.py` (k
 - **Sounds land with the thing:** crumble as he caves in, the sword's clank on the frame it lies flat, the crown's lighter ring on the frame it hits the floor, last.
 - **No idle head pop** (and its two sounds): this look keeps his head on until half health.
 
-## Drafts waiting for his yes (NIGHT1, Dec 24; switches and steps in `docs/specs/NIGHT1.md`)
+## Approved Dec 24 (NIGHT1; live in v0.945 except the riding horse and the drowned monk)
 
 **Moving water outdoors (WATER1, `js/water2.js`; draft behind `?water2=1`).** The painted water stays; two loops of pictures lie on it, made while the area is built.
 - **Speed by place, measured mid-stream:** creek by the bridge about 14 px a second (3-4 along the banks), marsh meadow 3, the arm into the graveyard 4-5, the graveyard pond under 1.5 and fading to nothing. The Marsh pond only drifts 1.6 px a second.

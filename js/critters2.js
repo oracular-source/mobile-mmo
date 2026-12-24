@@ -1,4 +1,4 @@
-// CRIT2 (draft behind ?crit2=1, owner Dec 14: the deer "jumped straight into the middle of a tree and a bush"; more life, "nothing crazy").
+// CRIT2 (live Dec 24; owner Dec 14: the deer "jumped straight into the middle of a tree and a bush"; more life, "nothing crazy").
 // Looks only: Math.random, never rng(). What it adds to js/critters.js:
 // 1. A way round trees. An animal is drawn behind a tree while its feet are above the tree's foot line, in front of it below. Crossing that
 //    line where its body touches the picture is what looked like walking through the trunk, so those cells are shut (fur2Cell 2): it has to

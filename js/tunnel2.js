@@ -1,13 +1,12 @@
-// The rat tunnel's love pass (Art 2, Dec 23; only with ?tun2=1, only the rat tunnel). TUN1: a burrow dug under a road: packed
+// The rat tunnel's love pass (Art 2, Dec 23; only the rat tunnel). TUN1: a burrow dug under a road: packed
 // earth with worn runs, pebbles, damp, broken earth-and-rock walls. LIGHT2: daylight only falls in at the sinkhole and dies away
 // down the tunnel; deeper in, only things that really glow. PROP1: the cart is a wreck. Pictures: js/data/tunnel2.js
 // (tools/tunnel2/draw.py). The map, the walls you bump into and the rat holes stay as they are. The painter's own hash only, never rng().
 'use strict';
-const TUN2=typeof location!=='undefined'&&/[?&]tun2=1\b/.test(location.search);
+const TUN2=typeof location==='undefined'||!/[?&]tun1=[AB]\b/.test(location.search); // live (his yes, Dec 24); ?tun1=A|B still shows Art 1's two takes until they go
 const tun2On=A=>TUN2&&!!A&&A.id==='rat_tunnel';
 // The two shafts stood in the middle of the floor under solid roof: out. A lantern someone dropped as they ran, still burning just
 // inside Gnawbone's den on the side you come in from (it never blocks).
-if(TUN2)MAPS.rat_tunnel.things=MAPS.rat_tunnel.things.replace(/^obj light_shaft.*$/gm,'')+'obj ground_lantern 26 28\n';
 const TUN2_DAY={x:128,y:30};       // the foot of the hole, in game pixels
 function tun2Lights(A){
   A.tunDay=1;

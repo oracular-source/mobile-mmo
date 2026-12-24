@@ -3,7 +3,7 @@
 // blow along. In between it's nearly still (one loose leaf now and then). Bushes also jostle when somebody brushes past. Looks only:
 // nothing here touches the game's own dice, hitboxes or the sim. Which clumps move: js/data/wind2.js (tools/wind2/sway.py).
 'use strict';
-const WIND2=typeof location!=='undefined'&&/[?&]wind2=1/.test(location.search);
+const WIND2=typeof location!=='undefined'&&!/[?&]wind2=0/.test(location.search);
 // Per area: seconds between gusts, strength (under 0.7 the trees only take the small swing), share of the trees that move, leaves per gust.
 const WIND_AREA={crossroads:{every:[15,30],k:1,share:1,n:26,leaf:'green'},town1:{every:[18,34],k:0.8,share:0.9,n:14,leaf:'green'},
   wolfwood:{every:[17,34],k:0.85,share:1,n:26,leaf:'wood'},chapel:{every:[18,36],k:0.75,share:0.9,n:17,leaf:'dry'},graveyard:{every:[24,40],k:0.55,share:0.7,n:11,leaf:'dead'}};

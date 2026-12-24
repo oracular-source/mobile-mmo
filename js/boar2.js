@@ -2,7 +2,7 @@
 // tools/dir_boarboss_gore.py). Off unless ?boar2=1; without it he swings with the wind-up picture and dies dazed, as before
 // (js/boarboss.js). Looks only: the hit lands on the same tick (m.atk), the wind-up is just drawn over its last part.
 'use strict';
-const BOAR2=/[?&]boar2=1/.test(location.search)&&typeof BOARGORE8!=='undefined';
+const BOAR2=typeof BOARGORE8!=='undefined';
 // Seconds: the wind-up before the hit (dip, then the coil held to the end), then swipe, hook (the hit), follow, settle.
 const BG={dip:0.18,wind:0.5,t:[0.06,0.13,0.1,0.14],lunge:[0.5,1,0.7,0.3]};
 const BGIMG={};

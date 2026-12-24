@@ -180,6 +180,14 @@ obj cobweb 31 2
 spawn skeleton 7 18 7
 spawn skeleton 7 25 7
 named skeleton_king 7 21 7 summon=throne key=crown_shard
+# crypt bats asleep under the wall tops (CBATS, his yes Dec 24)
+spawn crypt_bat 6 29.7 38 lying=3 group=bats_corridor
+spawn crypt_bat 6 30.5 38 lying=3 group=bats_corridor
+spawn crypt_bat 6-7 25.1 22 lying=3 group=bats_hall
+spawn crypt_bat 6-7 26.2 22 lying=3 group=bats_hall
+spawn crypt_bat 6-7 26.8 22 lying=3 group=bats_hall
+spawn crypt_bat 6 8.1 22 lying=3 group=bats_ossuary
+spawn crypt_bat 6 8.8 22 lying=3 group=bats_ossuary
 fog 12 2 20 4
 
 # life: bats in every room, moths at the warm lights

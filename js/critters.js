@@ -11,7 +11,7 @@
 const FUR_T={
   rabbit:{near:40,look:0,calm:84,hold:56,wait:[10,14],run:78,top:130,beat:0.224,high:4,snd:'rabbit',step:'rabbit_hop',cov:null},
   deer:{near:56,look:96,calm:116,hold:80,wait:[14,19],run:92,top:140,beat:0.349,high:6,snd:null,step:'deer_hoof',cov:'deer_cover'}};
-const CRIT2=/[?&]crit2=1/.test(location.search); // CRIT2 (draft, Dec 23): round the trunk, never through it; pairs; calmer, more varied (js/critters2.js)
+const CRIT2=true; // CRIT2 (his yes, Dec 24): round the trunk, never through it; pairs; calmer, more varied (js/critters2.js)
 const FUR_C=4,FUR_R=56; // grid: 4 px cells, searched up to 56 cells (14 tiles) each way
 const furUnseen=(x,y,m)=>!crowSeen(x,y-5,m+8);
 // Which 4 px cells it can stand on: not solid, not water (deep or wadeable). Worked out as needed and kept per area.

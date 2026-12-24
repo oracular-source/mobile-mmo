@@ -1,4 +1,4 @@
-// CHAP3 (Art 2, Dec 23; DRAFT, only with ?chap3=1): the Ruined Chapel grounds' floor love pass and its new props (CHAPELPROPS1).
+// CHAP3 (Art 2, Dec 23; live Dec 24): the Ruined Chapel grounds' floor love pass and its new props (CHAPELPROPS1).
 // 1) Floor: the monks' old churchyard paving, broken up under drifted ash. One set of worn, uneven flags lies under the whole
 //    yard; how much of it shows is one soft "exposure" field: clear where feet go (gap to door, door to the ring, the gate, the
 //    well), islands elsewhere, buried in ash along the walls. The ash itself is a soft relief lit from the top left, so it reads
@@ -7,7 +7,7 @@
 // 2) Props: the three loose bedrolls become a sleeping corner, a ring of kneeling mats, a line of robes and a half-painted eye.
 // Everything here is the painter's own hash and noise (never rng), and with the switch off nothing here runs.
 'use strict';
-const CHAP3=typeof location!=='undefined'&&/[?&]chap3=1\b/.test(location.search);
+const CHAP3=true;
 const chap3On=A=>CHAP3&&A.id==='chapel';
 // Where people walk, in tiles: x0,y0,x1,y1, half width in pixels where the stones are swept clear.
 const C3_WALK=[[5.5,22,18,22.3,13],[18,22.3,27.5,24.2,15],[27.5,22,27.5,24.5,30],[27.5,24.4,33.4,23,11],[33.4,23,34.5,22,9],[37.6,20.4,44,18.4,9],
@@ -92,26 +92,10 @@ const C3_OWN={ash:1,gravel:1,flagstone:1}; // these grounds have their own small
 const chap3Skip=(A,n)=>chap3On(A)&&C3_OWN[n]===1;
 /* ---------- CHAPELPROPS1: what the cult leaves lying about (pictures: js/data/chap3props.js, from tools/chap3/draw.py) ----------
    Owner, Dec 20: "the cots outside are just random places at the chapel ... Maybe there's another way to like add some more flavor."
-   The three loose bedrolls go; the ones round the two campfires stay. The map file is untouched: the lines are swapped here. */
-const C3_GONE=/^obj bedroll (19 20|41 14|29 9)\b.*$/gm;
-const C3_THINGS=`
-obj sleep_rolls 28 4 half
-obj torn_canvas 28 4 half
-obj canvas_pole 28 5 0
-obj canvas_pole 31 5 1
-obj painted_eye 25 3
-obj paint_bucket 26 4
-obj prayer_ring 18 17
-obj robe_line 38 13
-obj line_pole 38 14 0
-obj line_pole 42 14 1
-`;
-const chap3Things=(id,s)=>CHAP3&&id==='chapel'?s.replace(C3_GONE,'')+C3_THINGS:s;
+   The three loose bedrolls go; the ones round the two campfires stay. They are in js/data/maps/chapel.js. */
 // Footprints: mats, rolls and the paint lie flat and you walk over them; the canvas and the robes hang from their poles, so only
 // the poles (and the bucket) stop you, and the cloth fades like a tree while you're behind or under it.
-if(CHAP3){const O=(k,w,h,b)=>{AREA_OBJS[k]={w,h,blocks:b,light:0}};
-  O('sleep_rolls',3,2,false);O('torn_canvas',3,2,false);O('canvas_pole',1,1,true);O('painted_eye',2,1,false);O('paint_bucket',1,1,true);O('prayer_ring',5,4,false);O('robe_line',5,2,false);O('line_pole',1,1,true);
-  HB_STAND.add('torn_canvas').add('robe_line');HB_POST.add('canvas_pole').add('line_pole')}
+if(CHAP3){HB_STAND.add('torn_canvas').add('robe_line');HB_POST.add('canvas_pole').add('line_pole')}
 const C3_POLE={canvas_pole:[28.5,4],line_pole:[38,13]}; // a pole is drawn in its cloth's own grid, so the two always meet
 function chap3Obj(R,o,X,Y){if(!CHAP3||typeof CHAP3PROPS==='undefined')return false;const at=C3_POLE[o.kind],P=CHAP3PROPS[o.kind+(at?o.opt:'')];if(!P)return false;
   drawPic(R,P,at?at[0]*T:X,at?at[1]*T:Y);return true}

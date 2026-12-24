@@ -5,11 +5,13 @@
   "lane": "art2",
   "tag": "Water",
   "file": "v0.944-water-oldnew.gif",
-  "title": "DRAFT: The creek by the bridge: old on top, new below",
+  "title": "LIVE: The creek by the bridge: old on top, new below",
   "note": "Same spot, same light: the old water stands still, the new one runs east out of the zone and parts round a few small stones.",
   "ask": [
    "1. Should all the water move like this (creek, ponds, graveyard, chapel, rat tunnel), with the seven small stones in the creek? My pick: yes."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.944",
@@ -17,8 +19,9 @@
   "lane": "art2",
   "tag": "Water",
   "file": "v0.944-water-creek.gif",
-  "title": "DRAFT: The crossroads creek, close up",
-  "note": "Quick in the middle, slow along the banks, with ripples trailing off the stones and the bridge."
+  "title": "LIVE: The crossroads creek, close up",
+  "note": "Quick in the middle, slow along the banks, with ripples trailing off the stones and the bridge.",
+  "passed": true
  },
  {
   "version": "v0.944",
@@ -26,8 +29,9 @@
   "lane": "art2",
   "tag": "Water",
   "file": "v0.944-water-marsh.gif",
-  "title": "DRAFT: The Marsh pond",
-  "note": "Nearly still: the edge creeps in and out, thin ripples come and go, a ring opens now and then."
+  "title": "LIVE: The Marsh pond",
+  "note": "Nearly still: the edge creeps in and out, thin ripples come and go, a ring opens now and then.",
+  "passed": true
  },
  {
   "version": "v0.944",
@@ -35,11 +39,13 @@
   "lane": "art2",
   "tag": "Wind",
   "file": "v0.944-wind-crossroads.gif",
-  "title": "DRAFT: A gust crosses the crossroads",
+  "title": "LIVE: A gust crosses the crossroads",
   "note": "The wind comes in from the left: leaves lift, grass leans, and the birches and oaks swing one after another, then settle.",
   "ask": [
    "2. Is this the right strength for a gust, gentle but easy to see? My pick: yes."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.944",
@@ -47,8 +53,9 @@
   "lane": "art2",
   "tag": "Wind",
   "file": "v0.944-wind-wolfwood.gif",
-  "title": "DRAFT: The same wind in Wolfwood",
-  "note": "Firs barely move, the flat pine tops swing a little more, and leaves and needles blow through."
+  "title": "LIVE: The same wind in Wolfwood",
+  "note": "Firs barely move, the flat pine tops swing a little more, and leaves and needles blow through.",
+  "passed": true
  },
  {
   "version": "v0.944",
@@ -56,8 +63,9 @@
   "lane": "art2",
   "tag": "Wind",
   "file": "v0.944-wind-bush.gif",
-  "title": "DRAFT: Brushing past a bush",
-  "note": "The bush shivers once and drops two or three leaves when you walk by it, and again when a beetle does."
+  "title": "LIVE: Brushing past a bush",
+  "note": "The bush shivers once and drops two or three leaves when you walk by it, and again when a beetle does.",
+  "passed": true
  },
  {
   "version": "v0.944",
@@ -65,11 +73,13 @@
   "lane": "art2",
   "tag": "Rat tunnel",
   "file": "v0.944-tunnel-b-or-c-entrance.gif",
-  "title": "DRAFT: Rat tunnel, where you land: B on top, C below",
+  "title": "LIVE: Rat tunnel, where you land: B on top, C below",
   "note": "B (Art 1 chat) is a new floor with roots and a puddle. C (mine) also turns the ladder grid into a mudslide and the cart into a wreck that fell in with the road.",
   "ask": [
    "3. Which rat tunnel: B (Art 1 chat, top) or C (mine, below)? My pick: C. This also answers the rat tunnel question on the Art 1 page."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.944",
@@ -77,8 +87,9 @@
   "lane": "art2",
   "tag": "Rat tunnel",
   "file": "v0.944-tunnel-b-or-c-den.gif",
-  "title": "DRAFT: Gnawbone's den: B on top, C below",
-  "note": "C has a lantern someone dropped where you walk in, and a redrawn bone pile."
+  "title": "LIVE: Gnawbone's den: B on top, C below",
+  "note": "C has a lantern someone dropped where you walk in, and a redrawn bone pile.",
+  "passed": true
  },
  {
   "version": "v0.944",
@@ -86,11 +97,13 @@
   "lane": "art2",
   "tag": "Chapel yard",
   "file": "v0.944-chapel-door.gif",
-  "title": "DRAFT: The walk to the chapel door",
+  "title": "LIVE: The walk to the chapel door",
   "note": "Today on the left, new on the right: the monks' old paving breaks up under drifted ash, clearest where people walk to the door.",
   "ask": [
    "4. Use the new chapel yard: this floor, and the cult's sleeping corner and prayer mats in place of the three loose cots? My pick: yes."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.944",
@@ -98,8 +111,9 @@
   "lane": "art2",
   "tag": "Chapel yard",
   "file": "v0.944-chapel-sleeping-corner.gif",
-  "title": "DRAFT: The sleeping corner and the painted eye",
-  "note": "Three bedrolls lie under a torn canvas tied to the north wall, with a half-painted red eye and its bucket beside them."
+  "title": "LIVE: The sleeping corner and the painted eye",
+  "note": "Three bedrolls lie under a torn canvas tied to the north wall, with a half-painted red eye and its bucket beside them.",
+  "passed": true
  },
  {
   "version": "v0.944",
@@ -107,8 +121,9 @@
   "lane": "art2",
   "tag": "Chapel yard",
   "file": "v0.944-chapel-prayer-ring.gif",
-  "title": "DRAFT: The prayer mats",
-  "note": "Five worn straw mats in an arc face the door, each with a candle burnt right down."
+  "title": "LIVE: The prayer mats",
+  "note": "Five worn straw mats in an arc face the door, each with a candle burnt right down.",
+  "passed": true
  },
  {
   "version": "v0.944",
@@ -116,11 +131,13 @@
   "lane": "art2",
   "tag": "Crypt bats",
   "file": "v0.944-bats-wake.gif",
-  "title": "DRAFT: Three crypt bats wake up",
+  "title": "LIVE: Three crypt bats wake up",
   "note": "Asleep under the coffin hall's wall; you walk close, their eyes open, they drop and come at you.",
   "ask": [
    "5. Do crypt bats go into the crypt, seven of them in three spots? They are a new monster and they bite hard. My pick: yes."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.944",
@@ -128,8 +145,9 @@
   "lane": "art2",
   "tag": "Crypt bats",
   "file": "v0.944-bats-fight.gif",
-  "title": "DRAFT: A level 7 Warrior fights three",
-  "note": "They weave in, bite, flit off a step and circle before the next bite; two or three hits kill one."
+  "title": "LIVE: A level 7 Warrior fights three",
+  "note": "They weave in, bite, flit off a step and circle before the next bite; two or three hits kill one.",
+  "passed": true
  },
  {
   "version": "v0.944",
@@ -137,8 +155,9 @@
   "lane": "art2",
   "tag": "Crypt bats",
   "file": "v0.944-bats-death.gif",
-  "title": "DRAFT: Hit and death",
-  "note": "A hit crumples its wings; killed, it tumbles down, a wing twitches, and it lies there before it fades."
+  "title": "LIVE: Hit and death",
+  "note": "A hit crumples its wings; killed, it tumbles down, a wing twitches, and it lies there before it fades.",
+  "passed": true
  },
  {
   "version": "v0.944",
@@ -146,8 +165,9 @@
   "lane": "art2",
   "tag": "Crypt bats",
   "file": "v0.944-bats-roosts.gif",
-  "title": "DRAFT: The other two sleeping spots",
-  "note": "A pair in the east corridor by the torch, and a pair in the ossuary by the candle shrine."
+  "title": "LIVE: The other two sleeping spots",
+  "note": "A pair in the east corridor by the torch, and a pair in the ossuary by the candle shrine.",
+  "passed": true
  },
  {
   "version": "v0.944",
@@ -155,11 +175,13 @@
   "lane": "art2",
   "tag": "Smaller things",
   "file": "v0.944-undead-grave.gif",
-  "title": "DRAFT: The corpse climbs out of the open grave",
+  "title": "LIVE: The corpse climbs out of the open grave",
   "note": "Left is today, right is new: hands over the edge, head, a heave on one elbow, a knee up, then he stands and shambles off.",
   "ask": [
    "6. Put all the smaller things in (this clip and the next nine)? Name any you don't want. My pick: yes, all of them."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.944",
@@ -167,8 +189,9 @@
   "lane": "art2",
   "tag": "Smaller things",
   "file": "v0.944-undead-bones.gif",
-  "title": "DRAFT: The cistern skeleton puts himself back together",
-  "note": "Left is today, right is new: a clear heap (skull, ribs, long bones, sword, shield) that builds itself from the feet up, eyes lighting last."
+  "title": "LIVE: The cistern skeleton puts himself back together",
+  "note": "Left is today, right is new: a clear heap (skull, ribs, long bones, sword, shield) that builds itself from the feet up, eyes lighting last.",
+  "passed": true
  },
  {
   "version": "v0.944",
@@ -176,8 +199,9 @@
   "lane": "art2",
   "tag": "Smaller things",
   "file": "v0.944-town-garden-gate.gif",
-  "title": "DRAFT: The garden gate swings as you walk through",
-  "note": "In from the path it swings into the garden and shuts behind you; on the way out it swings the other way."
+  "title": "LIVE: The garden gate swings as you walk through",
+  "note": "In from the path it swings into the garden and shuts behind you; on the way out it swings the other way.",
+  "passed": true
  },
  {
   "version": "v0.944",
@@ -185,8 +209,9 @@
   "lane": "art2",
   "tag": "Smaller things",
   "file": "v0.944-town-stable.gif",
-  "title": "DRAFT: The stable horses, one full round",
-  "note": "The middle horse stands back in its stall, looks round at you and swishes its tail; the other two wiggle an ear, snort and shake their heads. Waits are shortened for the clip."
+  "title": "LIVE: The stable horses, one full round",
+  "note": "The middle horse stands back in its stall, looks round at you and swishes its tail; the other two wiggle an ear, snort and shake their heads. Waits are shortened for the clip.",
+  "passed": true
  },
  {
   "version": "v0.944",
@@ -194,8 +219,9 @@
   "lane": "art2",
   "tag": "Smaller things",
   "file": "v0.944-beetle-hide-all-sides.gif",
-  "title": "DRAFT: Ironshell hides the way he's facing",
-  "note": "Hit once from each of 8 sides in his glade: head and legs pull in, the hit glints off, he holds, he comes back out. The two flat side views are today's; the other six are new."
+  "title": "LIVE: Ironshell hides the way he's facing",
+  "note": "Hit once from each of 8 sides in his glade: head and legs pull in, the hit glints off, he holds, he comes back out. The two flat side views are today's; the other six are new.",
+  "passed": true
  },
  {
   "version": "v0.944",
@@ -203,8 +229,9 @@
   "lane": "art2",
   "tag": "Smaller things",
   "file": "v0.944-boar-gore8.gif",
-  "title": "DRAFT: Boar Boss: his tusk swing, all 8 directions",
-  "note": "He drops his head, leans back, then hooks the big tusk up and to his right with his shoulders behind it; filmed on the crossroads because his cave is dark."
+  "title": "LIVE: Boar Boss: his tusk swing, all 8 directions",
+  "note": "He drops his head, leans back, then hooks the big tusk up and to his right with his shoulders behind it; filmed on the crossroads because his cave is dark.",
+  "passed": true
  },
  {
   "version": "v0.944",
@@ -212,8 +239,9 @@
   "lane": "art2",
   "tag": "Smaller things",
   "file": "v0.944-boar-death.gif",
-  "title": "DRAFT: Boar Boss: his death, both ways",
-  "note": "Front legs buckle, chest hits, he rolls onto his side, takes one last breath and fades."
+  "title": "LIVE: Boar Boss: his death, both ways",
+  "note": "Front legs buckle, chest hits, he rolls onto his side, takes one last breath and fades.",
+  "passed": true
  },
  {
   "version": "v0.944",
@@ -221,8 +249,9 @@
   "lane": "art2",
   "tag": "Smaller things",
   "file": "v0.944-critters-deer-bolt.gif",
-  "title": "DRAFT: Deer run round the trees (new)",
-  "note": "You startle two does in Wolfwood: they cross open ground, slip behind a fir from its side, and later walk back out the same way. Only their waiting time is shortened for the clip."
+  "title": "LIVE: Deer run round the trees (new)",
+  "note": "You startle two does in Wolfwood: they cross open ground, slip behind a fir from its side, and later walk back out the same way. Only their waiting time is shortened for the clip.",
+  "passed": true
  },
  {
   "version": "v0.944",
@@ -230,8 +259,9 @@
   "lane": "art2",
   "tag": "Smaller things",
   "file": "v0.944-critters-doe-pair.gif",
-  "title": "DRAFT: A doe with a second deer, west Wolfwood",
-  "note": "They graze with slow steps and take turns lifting their heads."
+  "title": "LIVE: A doe with a second deer, west Wolfwood",
+  "note": "They graze with slow steps and take turns lifting their heads.",
+  "passed": true
  },
  {
   "version": "v0.944",
@@ -239,8 +269,9 @@
   "lane": "art2",
   "tag": "Smaller things",
   "file": "v0.944-critters-deer-trail.gif",
-  "title": "DRAFT: A doe and an owl on the deer trail",
-  "note": "South-west crossroads: the owl sits in the fork of the bare oak and the doe grazes below it."
+  "title": "LIVE: A doe and an owl on the deer trail",
+  "note": "South-west crossroads: the owl sits in the fork of the bare oak and the doe grazes below it.",
+  "passed": true
  },
  {
   "version": "v0.944",
@@ -252,7 +283,9 @@
   "note": "Left today, middle A (today's horse with straight jointed legs and the lump gone), right B (slimmer, smaller head, finer legs). Standing, then running, in the game.",
   "ask": [
    "7. Which riding horse: today's (left), A (middle) or B (right)? My pick: B. The other directions wait for your answer."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.944",
@@ -261,7 +294,8 @@
   "tag": "Riding horse",
   "file": "v0.944-beetle-horse-legs-slow.gif",
   "title": "DRAFT: The three horses close up, half speed",
-  "note": "Same order, big and slow so the knees, hocks and hooves are easy to see."
+  "note": "Same order, big and slow so the knees, hocks and hooves are easy to see.",
+  "passed": true
  },
  {
   "version": "v0.944",
@@ -273,7 +307,9 @@
   "note": "A on the left, B on the right, swaying and dripping, seen from the front only until you pick a look.",
   "ask": [
    "8. Should the cistern's dead be both of these, monks and villagers mixed? My pick: yes. Only the front view is drawn until you pick."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.944",
@@ -282,7 +318,8 @@
   "tag": "Cistern dead",
   "file": "v0.944-undead-drowned-rise.gif",
   "title": "DRAFT: Drowned victims, two drafts, rising from the pool",
-  "note": "Left (A) a drowned monk, right (B) a drowned villager; hair spreads on the water first, then they come up streaming."
+  "note": "Left (A) a drowned monk, right (B) a drowned villager; hair spreads on the water first, then they come up streaming.",
+  "passed": true
  },
  {
   "version": "v0.785",
@@ -29296,7 +29333,9 @@
   "note": "The bones crumble, the sword clanks as it lands flat, and the crown rings as it hits the floor last.",
   "ask": [
    "9. The Skeleton King, live now: do the sword and crown sound right as they land, and are his bats (two clips down) the regular bats you meant? My pick: yes to both."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.939",
@@ -29305,7 +29344,8 @@
   "tag": "fight",
   "file": "v0.939-snd-kdeath.mp4",
   "title": "IN GAME: King, his death with the room around it (turn the sound on)",
-  "note": "The same moment with the crypt's own sounds."
+  "note": "The same moment with the crypt's own sounds.",
+  "passed": true
  },
  {
   "version": "v0.939",
@@ -29314,7 +29354,8 @@
   "tag": "fight",
   "file": "v0.939-king-bats.gif",
   "title": "IN GAME: King, plain crypt bats",
-  "note": "Fur, ears and leather wings, a bit bigger than the little ones in the crypt, with small purple eyes."
+  "note": "Fur, ears and leather wings, a bit bigger than the little ones in the crypt, with small purple eyes.",
+  "passed": true
  },
  {
   "version": "v0.939",
@@ -29323,6 +29364,7 @@
   "tag": "fight",
   "file": "v0.939-king-bones.gif",
   "title": "IN GAME: King, the broken rib",
-  "note": "The pieces now match his own bones and sit in the room's light."
+  "note": "The pieces now match his own bones and sit in the room's light.",
+  "passed": true
  }
 ]

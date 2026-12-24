@@ -46,8 +46,8 @@ MAPS.rat_tunnel = {
   ],
   things: `
 # daylight only under the sinkhole (owner, Nov 27: no light shafts deeper in); the cart fell in from the road above
-obj light_shaft 8 4
-obj light_shaft 6 5
+# no light shafts: daylight comes in at the hole you climb down (js/tunnel2.js); a dropped lantern lights the way into the den
+obj ground_lantern 26 28
 obj cart 10 6 look=A
 obj gnaw_pile 34 29   # PT2 (Dec 13): out in the middle of the den so you can walk up to it from every side (it hugged the north wall)
 # one way in and out: the sinkhole (owner, Nov 20: it's a rat tunnel; the old back hole is gone)

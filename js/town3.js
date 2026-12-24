@@ -2,7 +2,7 @@
 // STALL2, the stable horses' ear wiggles, head shakes and the one that stands back in its stall (?stall3=1).
 // Every look is a picture (js/data/town3.js, drawn by tools/town3/draw.py); this file only picks which one shows and when.
 'use strict';
-const T3Q=typeof location!=='undefined'?location.search:'',GATE3=/[?&]gate3=1\b/.test(T3Q),STALL3=/[?&]stall3=1\b/.test(T3Q);
+const T3Q=typeof location!=='undefined'?location.search:'',GATE3=true,STALL3=true;
 const t3Imgs={};
 function t3Img(k){if(t3Imgs[k])return t3Imgs[k];const P=TOWN3[k],c=document.createElement('canvas');c.width=P.w;c.height=P.h;const g=c.getContext('2d');
   drawPic((x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)},P,-P.ox,-P.oy);return t3Imgs[k]={c:c,ox:P.ox,oy:P.oy}}

@@ -199,3 +199,6 @@ The tier above **Pink**, dropped rarely by dungeon bosses; the only gear with a 
 
 **Full kit**:
 One Zone 1 pink in every gear slot, one per named (card KIT1).
+
+**Crypt bat** (`cbat`, `crypt_bat` in map files)
+The small bats asleep under the crypt's walls that drop and bite (live Dec 24, CBATS). The Skeleton King's bats (`kbat`) are his own. Drops a **Torn Bat Wing** (junk).

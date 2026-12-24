@@ -7,7 +7,7 @@
 // the bends and parts round stones by itself. It's worked out once on one grid for both maps, so it carries on across the border.
 // All pictures are made while the area is built and packed on one sheet per loop. A frame of the game only copies the few pieces in view.
 'use strict';
-const WATER2=/[?&]water2=1/.test(location.search);
+const WATER2=!/[?&]water2=0/.test(location.search); // ?water2=0 = the old still water, to compare
 const W2={
   C:64,         // size of one piece of water picture
   east:320,     // how much water leaves east (px of width x px a second): about 14 px a second mid-stream

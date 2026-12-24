@@ -94,10 +94,18 @@ obj banner 22 3
 obj banner 32 3
 obj banner 10 13
 obj banner 44 10
-obj bedroll 19 20
-obj bedroll 41 14
-obj bedroll 29 9
 obj fallen_log 22 31 look=A
+# CHAPELPROPS1 (his yes, Dec 24): the cult's sleeping corner, half-painted eye, prayer mats and drying robes
+obj sleep_rolls 28 4 half
+obj torn_canvas 28 4 half
+obj canvas_pole 28 5 0
+obj canvas_pole 31 5 1
+obj painted_eye 25 3
+obj paint_bucket 26 4
+obj prayer_ring 18 17
+obj robe_line 38 13
+obj line_pole 38 14 0
+obj line_pole 42 14 1
 # CHAPEL1 (owner Dec 20): the cult's camp below the wall: just the fire, their hand cart and a couple of bedrolls ("they're not loggers")
 obj campfire 16 31 look=E
 obj cart 19 29 look=A

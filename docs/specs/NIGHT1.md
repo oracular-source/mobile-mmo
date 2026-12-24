@@ -4,6 +4,8 @@ The owner asked for everything within reason, made with helpers, to look at late
 
 When he says yes to one: make its switch default on (the "to make it default" steps below), drop the switch from the `?new=1` list, re-run check.py (the bats change the sim), add its changelog line, and its Godot note if it has one.
 
+**Dec 24: he said yes; everything below is live in v0.945 except the riding horse and the drowned monk.** The switches named below are gone (only `?water2=0` and `?wind2=0` turn those two off, to compare); the chapel's, tunnel's and bats' things are in the map files now.
+
 ## WATER1: moving water (question 1)
 - **Switch:** `?water2=1`
 - **Weak:** No phone test. In true night light the still ponds are very quiet. Trees cover much of the creek. The water band round your shins keeps the old, slightly lighter colour in the darker graveyard pond. Past the zone's east edge the old mirrored creek shape still shows scalloped banks. If a phone browser blocks reading pictures back, the new water stays off and the old painted dashes are missing. There is no ford in the map; the stones and the bridge break the current instead.

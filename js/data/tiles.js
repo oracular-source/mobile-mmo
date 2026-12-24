@@ -117,6 +117,14 @@ censer       1 1 1      ground 0     -    2
 hung_censer  1 1 0      ground 0     -    2
 banner       1 1 0      wall   0     -    0
 bedroll      1 1 0      ground 0     -    0
+sleep_rolls  3 2 0      ground 0     -    0
+torn_canvas  3 2 0      ground 0     -    0
+canvas_pole  1 1 1      ground 0     -    0
+painted_eye  2 1 0      wall   0     -    0
+paint_bucket 1 1 1      ground 0     -    0
+prayer_ring  5 4 0      ground 0     -    0
+robe_line    5 2 0      ground 0     -    0
+line_pole    1 1 1      ground 0     -    0
 cot          1 1 1      ground 0     -    0
 flowers      1 1 0      ground 0     -    1
 shovel       1 1 0      ground 0     -    0

@@ -85,7 +85,7 @@ def check(m, tiles, objs):
             if kind not in objs: E.append(f'unknown object {kind}'); continue
             o = dict(objs[kind], kind=kind, x=x, y=y, against='against' in t[4:])  # against: set right beside a building on purpose (owner, e.g. the wizard's own orb)
             placed.append(o)
-        elif k == 'spawn': markers.append(dict(k=k, type=t[1], lv=lv_range(t[2]), x=int(t[3]), y=int(t[4]), aloof='aloof' in t[5:]))  # aloof: seen but out of reach on purpose (v0.126)
+        elif k == 'spawn': markers.append(dict(k=k, type=t[1], lv=lv_range(t[2]), x=int(float(t[3])), y=int(float(t[4])), aloof='aloof' in t[5:]))  # aloof: seen but out of reach on purpose (v0.126)
         elif k == 'named': markers.append(dict(k=k, type=t[1], lv=lv_range(t[2]), x=int(float(t[3])), y=int(t[4]), extra=t[5:]))  # a named may sit on a half tile (Brother Iris centred on his altar, Dec 19)
         elif k == 'rare':
             if len(t) > 4: E.append(f'rare {t[1]}: a rare line is "rare <type> x y" with no level; the extra number moves it (Tallow sat at 13,36 instead of 36,19, Dec 20)')
@@ -132,6 +132,7 @@ def check(m, tiles, objs):
             for xx in range(o['x'], o['x'] + o['w']):
                 if not inb(xx, yy): E.append(f'{name} goes off the map'); continue
                 if o['on'] not in T(xx, yy)['tags']: E.append(f'{name}: tile {xx},{yy} is {T(xx,yy)["name"]}, needs {o["on"]}')
+                if (xx, yy) in foot and (o['kind'] in CLOTH or o['kind'] == 'canvas_pole' or placed[foot[(xx, yy)]]['kind'] in CLOTH): continue  # cloth hangs over things on its poles
                 if (xx, yy) in foot: E.append(f'{name} overlaps {placed[foot[(xx, yy)]]["kind"]} at {xx},{yy}')
                 foot[(xx, yy)] = i
     def solid_at(p, i):
@@ -152,6 +153,7 @@ def check(m, tiles, objs):
         for yy in range(o['y'] - c, o['y'] + o['h'] + c):
             for xx in range(o['x'] - c, o['x'] + o['w'] + c):
                 if not inb(xx, yy) or (xx, yy) in foot and foot[(xx, yy)] == i: continue
+                if (xx, yy) in foot and (o['kind'] in CLOTH or o['kind'] == 'sleep_rolls' and 'canvas' in placed[foot[(xx, yy)]]['kind']): continue
                 if (xx, yy) in foot and placed[foot[(xx, yy)]]['blocks'] and not placed[foot[(xx, yy)]].get('against'):
                     E.append(f'{name}: {placed[foot[(xx,yy)]]["kind"]} too close at {xx},{yy} (keep {c} tile clear)'); continue
                 tg = T(xx, yy)['tags']
@@ -304,7 +306,8 @@ def font(sz, bold=False):
         if os.path.exists(p): return ImageFont.truetype(p, sz)
     return ImageFont.load_default()
 
-SPAWN_COL = {'corpse': (190, 220, 170, 255), 'rat': (220, 170, 130, 255), 'crypt_rat': (220, 170, 130, 255), 'skeleton': (240, 234, 216, 255),
+CLOTH = {'torn_canvas', 'robe_line'}  # hung over their poles and what lies below (CHAPELPROPS1)
+SPAWN_COL = {'corpse': (190, 220, 170, 255), 'rat': (220, 170, 130, 255), 'crypt_rat': (220, 170, 130, 255), 'crypt_bat': (170, 120, 220, 255), 'skeleton': (240, 234, 216, 255),
              'tunnel_rat': (220, 170, 130, 255), 'big_rat': (200, 140, 100, 255), 'beetle': (130, 170, 220, 255),
              'blight_wolf': (170, 176, 184, 255), 'thornback_boar': (176, 120, 80, 255),
              'cult_zealot': (200, 90, 70, 255), 'cult_ashcaller': (170, 168, 176, 255), 'cult_chanter': (170, 110, 210, 255), 'ash_wisp': (255, 230, 160, 255),

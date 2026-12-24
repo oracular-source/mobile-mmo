@@ -126,7 +126,7 @@ function walkStep(){const J=walkJob,cur=curArea();
 function* buildAreaGen(id){
   const M=MAPS[id],rows=cobRows(id,M.tiles),w=rows[0].length,h=rows.length;
   const A={id:id,name:M.name,w:w,h:h,rows:rows.slice(),rows0:rows.slice(),map:[],objs:[],spawns:[],exits:[],fogs:[],lights:[],flames:[],chests:[],holes:[],named:[],start:null,tint:M.tint,enter:M.enter||'',wake:M.wake||'',instance:!!M.instance,seals:[],blend:M.blend||null};
-  chap3Things(id,M.things+(id==='crypt'?cbThings():'')).split('\n').forEach(line=>{const p=line.split('#')[0].trim().split(/\s+/);if(!p[0])return;
+  M.things.split('\n').forEach(line=>{const p=line.split('#')[0].trim().split(/\s+/);if(!p[0])return;
     const k=p[0],px=x=>x*T+8,py=y=>y*T+10;
     if(k==='obj'){const o=Object.assign({kind:p[1],x:+p[2],y:+p[3],opt:p[4]||''},AREA_OBJS[p[1]]); // opt: an optional word after x y (e.g. campfire ... pot)
       // 'half' (love pass, v0.103): drawn half a tile to the right, to sit on a room's middle line when its width doesn't
@@ -156,7 +156,7 @@ function* buildAreaGen(id){
           sp.group=mate?(mate.group=mate.group||'cp'+A.spawns.indexOf(mate)):null}}
     else if(k==='exit')A.exits.push({name:p[1],tx:+p[2],ty:+p[3],to:(p.find(s=>s.indexOf('to=')===0)||'to=?').slice(3),at:(p.find(s=>s.indexOf('at=')===0)||'at=').slice(3),land:(p.find(s=>s.indexOf('land=')===0)||'').slice(5).split(',').filter(Boolean).map(Number),rim:p.indexOf('rim')>3}); // land=x,y (tiles, v0.172): exactly where you step out on the other side when you leave by this exit (a gate's far side) // at = the exit you arrive by on the other side
     else if(k==='npc'&&TOWNSFOLK[p[1]])(A.folk=A.folk||[]).push({folk:p[1],name:TOWNSFOLK[p[1]].name,x:+p[2]*T,y:+p[3]*T,ph:(A.folk||[]).length*0.37}); // townsfolk (v0.158, Town 1): stand at their station, tap for their service
-    else if(k==='critter'&&(p.indexOf('crit2')<0||typeof CRIT2!=='undefined'&&CRIT2))(A.critDefs=A.critDefs||[]).push({kind:p[1],x:+p[2]*T,y:+p[3]*T,n:+p[4]||1,high:p.indexOf('high')>0,tied:p.indexOf('tied')>0,rock:p.indexOf('rock')>0}); // small living things (v0.49, world.js)
+    else if(k==='critter')(A.critDefs=A.critDefs||[]).push({kind:p[1],x:+p[2]*T,y:+p[3]*T,n:+p[4]||1,high:p.indexOf('high')>0,tied:p.indexOf('tied')>0,rock:p.indexOf('rock')>0}); // small living things (v0.49, world.js)
     // A barred gate (v0.62, the chapel's east gate): closed until you lift the bar from the inside (the side named, W = west).
     // Once opened it stays open for every character (saved under ashfen-gates).
     else if(k==='bar')(A.bars=A.bars||[]).push({tx:+p[1],ty:+p[2],id:p[3],from:p[4]||'W'});

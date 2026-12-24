@@ -24,6 +24,7 @@ Rules for every new monster: black outline, faces right, its own family colours 
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Grave rat | Gate Road | Rat | 16×8 (mid-size) | — | **New look in game (v0.19):** long low body, snout, pink ear, long tail, 4 legs, red eye, scurry frame |
 | 1b | Crypt rat | Crypt | Rat | 16×8 | — | **New look in game (v0.19):** pale colourway |
+| 1c | Crypt bat | Crypt (7: corridor, coffin hall, ossuary) | Bat | about 16 wide | — | **In game (v0.945):** hangs asleep under a wall top, drops when you come within 3 tiles, bites hard (15 at level 6) every 4 s and flits off; 51 health; half a kill's XP |
 | 1c | Tunnel rat | Rat tunnel | Rat | 16×8 | — | **In game (v0.29):** earthy brown colourway |
 | 1d | Big tunnel rat | Rat tunnel (deeper) | Rat | 29×12 | — | **Redesign in game (v0.70):** a small Gnawbone: shaggy back spikes, mangy patch, scar, long yellow teeth, legs straight down like Gnawbone's; the Pale Rat is its white colourway. **In game (v0.29):** the rat a size up, darker; its own step frame |
 | 2 | Mire beetle | Crossroads | Beetle | 19×11 | — | **New look in game (v0.70):** domed shell with a seam and sheen, mandibles, six legs, feelers, step frame |

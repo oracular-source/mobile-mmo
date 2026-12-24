@@ -1,26 +1,16 @@
-// The crypt's own bats (CBATS, Dec 23; owner yes Dec 14: "small, fast, hit hard/decently, flutter in, purple eyes"). A PREVIEW: only with
-// ?cryptbats=1. Without it the monster doesn't exist (no TYPES.cbat, no spawns) and nothing here runs.
+// The crypt's own bats (CBATS, Dec 23; owner yes Dec 14: "small, fast, hit hard/decently, flutter in, purple eyes"; live Dec 24).
 // They hang asleep under a wall top (the map's lying=N: they wake when someone comes within N tiles, or their pack is pulled), drop
 // awake, weave in, bite and flit off a step before the next bite. Pictures: js/data/cryptbats.js (tools/cryptbats/draw.py).
 'use strict';
-const CBATS_ON=/[?&]cryptbats=1/.test(location.search);
+const CBATS_ON=true;
 // flit:1 = everything in this file (the King's bats are swoop:1 and stay as they are). atkX: bites this many times slower than a
 // normal swing. Numbers (level 6): 51 health (a crypt rat 170), a 15 bite (rat 11.5) every 4 s (rat 2 s).
 // XP and loot are a normal monster's; toughness() counts the slow bites, so one pays half a standard kill.
 if(CBATS_ON){
   TYPES.cbat={name:'a crypt bat',img:'cbat',reach:14,lunge:0,death:'flip',shadow:3,lv:[6,7],hp:15,hpl:6,dmg:3.6,dmgl:1.9,spd:44,aggro:48,armor:0,flit:1,atkX:2};
-  AREA_MOBS.crypt_bat='cbat';JUNK.cbat='batwing';PORTRAITS.cbat=PORTRAITS.kbat;MOB_SFX.cbat={fam:'rat',p:1.45,v:0.7}} // voice: a small high squeak until Sound makes theirs
-// The three roosts, in map-file words: move these lines into js/data/maps/crypt.js when it goes live. Each hangs on a wall that faces you.
-const CB_THINGS=`
-spawn crypt_bat 6 29.7 38 lying=3 group=bats_corridor
-spawn crypt_bat 6 30.5 38 lying=3 group=bats_corridor
-spawn crypt_bat 6-7 25.1 22 lying=3 group=bats_hall
-spawn crypt_bat 6-7 26.2 22 lying=3 group=bats_hall
-spawn crypt_bat 6-7 26.8 22 lying=3 group=bats_hall
-spawn crypt_bat 6 8.1 22 lying=3 group=bats_ossuary
-spawn crypt_bat 6 8.8 22 lying=3 group=bats_ossuary
-`;
-function cbThings(){return CBATS_ON?CB_THINGS:''}
+  AREA_MOBS.crypt_bat='cbat';
+  if(typeof JUNK!=='undefined')JUNK.cbat='batwing',PORTRAITS.cbat=PORTRAITS.kbat,MOB_SFX.cbat={fam:'rat',p:1.45,v:0.7}} // voice: a small high squeak until Sound makes theirs
+// The three roosts are in js/data/maps/crypt.js; each hangs on a wall that faces you.
 const CB_EXTRA=[[-14,0],[24,0],[-24,0],[34,0],[-34,0],[44,0]]; // where a bigger group's extra bats hang: along the same wall (js/spawns.js)
 const CB={hang:21,fly:15,low:8,wake:0.62,stag:0.14,flap:0.055,off:0.6,ring:[18,14]}; // px: his feet up the wall, his head over the floor flying, and low (stunned, rooted, asleep); seconds: dropping awake, the gap between bats, a wing step, flitting off; the ring he hangs in between bites (inside melee reach)
 const cbSide=m=>(m.nid||0)%2?1:-1;
