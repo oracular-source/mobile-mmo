@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/backstab.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"backstab"
+kind = ExtResource("2")
+cast_time = 0.0
+has_cooldown = true
+cooldown = PackedFloat64Array(10.0, 6.0, 0.4)
+color = Color(0.8784314, 0.3529412, 0.3529412, 1)
+damage = PackedFloat64Array(10.0, 6.0)
+icon = &"backstab"
+level = 2
+mana = 0.0
+melee = true
+display_name = "Backstab"
+cast_range = 18.0
+short_name = "Backst"
+tag = "Backstab"
+targeted = true
+look_id = &"swing"

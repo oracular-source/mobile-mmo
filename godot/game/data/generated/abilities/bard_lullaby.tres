@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/mez.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"lullaby"
+kind = ExtResource("2")
+cast_time = 0.0
+has_cooldown = true
+cooldown = PackedFloat64Array(10.0, 7.0, 0.3)
+color = Color(0.8784314, 0.7647059, 1.0, 1)
+duration = PackedFloat64Array(9.0, 0.2)
+icon = &"moon"
+level = 9
+mana = 8.0
+display_name = "Lullaby"
+cast_range = 70.0
+short_name = "Lullaby"
+tag = "Sleep: 2 mobs"
+targeted = true
+params = {
+"mass": 2
+}

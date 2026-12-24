@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="MonsterDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/monster_def.gd" id="1"]
+[ext_resource type="Script" path="res://game/data/defs/behaviour_def.gd" id="2"]
+[ext_resource type="Resource" path="res://game/data/generated/loot/boarboss.tres" id="3"]
+
+[sub_resource type="Resource" id="beh_chase_and_swing"]
+script = ExtResource("2")
+kind = &"chase_and_swing"
+can_end_tick = true
+
+[resource]
+script = ExtResource("1")
+id = &"boarboss"
+display_name = "Boar Boss"
+look_id = &"boarboss"
+levels = Vector2i(13, 13)
+hp = 222.0
+hp_per_level = 56.0
+damage = 6.0
+damage_per_level = 2.3
+speed = 30.0
+aggro = 60.0
+armor = 0.15
+reach = 37.0
+lunge = 6.0
+attack_time = 2.0
+rank = 1
+undead = false
+gives_xp = true
+death = &"flip"
+zone_name = "Wolfwood"
+params = {
+"bcharge": 1,
+"bite": 1,
+"ring": 30
+}
+behaviours = Array[ExtResource("2")]([SubResource("beh_chase_and_swing")])
+loot = ExtResource("3")

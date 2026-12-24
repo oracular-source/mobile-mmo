@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AbilityKindDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_kind_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"trap"
+card_what = "A trap at your feet: the first mob to step in is hit and bleeds."
+card_rows = PackedStringArray("damage", "cooldown")
+crit = 1
+needs_target = false
+look_id = &"trap"
+net_messages = PackedStringArray("c", "h")
+js_source = "combat.js (trap), update.js:113"

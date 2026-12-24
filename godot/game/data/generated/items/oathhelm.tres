@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"oathhelm"
+display_name = "Oathbound Helm"
+rarity = &"uncommon"
+slot = &"head"
+value = 22
+stackable = false
+armor_class = 3
+stamina = 1
+wisdom = 1
+gear_group = &"knight"
+usable_by = PackedStringArray("paladin", "shadowknight")

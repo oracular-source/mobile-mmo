@@ -12,6 +12,7 @@ var area_id := ""
 var origin := Vector2.ZERO
 var sorted: Node2D                 # things + actors, y-sorted
 var floor_layer: Node2D            # on the ground, under everything standing (target ring, bodies)
+var light: Sprite2D                # the darkness picture (moving lights cut holes in it, fx/dark_lights.gd)
 var overlay: Node2D                # over the darkness (health bars)
 var _fog: Node2D
 var _flick: Array = []             # [Sprite2D, light weight]
@@ -34,7 +35,7 @@ func build(id: String) -> void:
 	sorted.y_sort_enabled = true
 	add_child(sorted)
 	_add_things(dir)
-	_sprite(load(dir + "light.png"))
+	light = _sprite(load(dir + "light.png"))
 	var add := CanvasItemMaterial.new()
 	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	_sprite(load(dir + "glow.png")).material = add

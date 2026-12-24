@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/taunt.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"taunt"
+kind = ExtResource("2")
+cast_time = 0.0
+has_cooldown = true
+cooldown = PackedFloat64Array(8.0, 6.0, 0.2)
+color = Color(1.0, 0.7019608, 0.4784314, 1)
+icon = &"taunt"
+level = 11
+mana = 0.0
+display_name = "Taunt"
+cast_range = 40.0
+short_name = "Taunt"
+tag = "Taunt"
+targeted = true

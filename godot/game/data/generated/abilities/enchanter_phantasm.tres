@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/decoy.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"phantasm"
+kind = ExtResource("2")
+cast_time = 0.0
+has_cooldown = true
+cooldown = PackedFloat64Array(45.0, 30.0, 1.5)
+color = Color(0.7843137, 0.627451, 1.0, 1)
+duration = PackedFloat64Array(5.0, 0.2)
+icon = &"mask"
+level = 11
+mana = 12.0
+display_name = "Phantasm"
+short_name = "Phantm"
+tag = "Decoy"
+targeted = false

@@ -1,0 +1,123 @@
+[gd_resource type="Resource" script_class="ClassDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/class_def.gd" id="1"]
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="2"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/ranger_shoot.tres" id="3"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/ranger_mark.tres" id="4"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/ranger_ensnare.tres" id="5"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/ranger_trap.tres" id="6"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/ranger_disengage.tres" id="7"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/ranger_salve.tres" id="8"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/ranger_volley.tres" id="9"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/ranger_rapid.tres" id="10"]
+[ext_resource type="Script" path="res://game/data/defs/fork_option_def.gd" id="11"]
+[ext_resource type="Script" path="res://game/data/defs/fork_def.gd" id="12"]
+
+[sub_resource type="Resource" id="fork_10_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Barbed Trap"
+description = "A bigger hit and a long, deep bleed on the mob that steps in."
+overrides = {
+"bleed": [5.4, 2.5],
+"bleedT": 18,
+"damage": PackedFloat64Array(20.0, 7.5)
+}
+
+[sub_resource type="Resource" id="fork_10_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Blast Trap"
+description = "Hits every mob near the trap and knocks them back."
+overrides = {
+"blast": 30,
+"knock": 24
+}
+
+[sub_resource type="Resource" id="fork_10"]
+script = ExtResource("12")
+level = 10
+ability_id = &"trap"
+options = Array[ExtResource("11")]([SubResource("fork_10_a"), SubResource("fork_10_b")])
+
+[sub_resource type="Resource" id="fork_12_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Rain of Arrows"
+description = "Wider and longer, lighter hits."
+overrides = {
+"damage": PackedFloat64Array(3.2, 1.3),
+"duration": PackedFloat64Array(6.0, 0.0),
+"radius": 32.0
+}
+
+[sub_resource type="Resource" id="fork_12_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Pinning Volley"
+description = "Same size; every mob it hits is rooted for 3s once."
+overrides = {
+"damage": PackedFloat64Array(4.2, 1.7),
+"pin": 3
+}
+
+[sub_resource type="Resource" id="fork_12"]
+script = ExtResource("12")
+level = 12
+ability_id = &"volley"
+options = Array[ExtResource("11")]([SubResource("fork_12_a"), SubResource("fork_12_b")])
+
+[sub_resource type="Resource" id="fork_14_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Recoil Shot"
+description = "Hop back and fire a free shot that snares."
+overrides = {
+"recoil": 5
+}
+
+[sub_resource type="Resource" id="fork_14_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Double Hop"
+description = "Two hops stored, for long kites."
+overrides = {
+"charges": 2
+}
+
+[sub_resource type="Resource" id="fork_14"]
+script = ExtResource("12")
+level = 14
+ability_id = &"disengage"
+options = Array[ExtResource("11")]([SubResource("fork_14_a"), SubResource("fork_14_b")])
+
+[resource]
+script = ExtResource("1")
+id = &"ranger"
+display_name = "Ranger"
+role = "Hybrid"
+solo = "Steady"
+blurb = "Archer who shoots on the move and drags mobs through traps."
+description = "Archer who never stops moving. Shoots while walking, lays traps, and drags mobs through them. Solo: good if you keep moving."
+sprite = &"ranger"
+hp = PackedFloat64Array(44.0, 13.0)
+has_mana = true
+mana = PackedFloat64Array(20.0, 5.0)
+armor_class = 6.0
+regen = 1.1
+caster = false
+gear_groups = PackedStringArray("ranger")
+weapon_type = &"bow"
+crit_chance = 0.05
+passive = {
+"kind": "far",
+"main": "shoot",
+"text": "Shoot hits harder the farther you stand: nothing extra up close, up to 30% at full range.",
+"x": 0.3
+}
+params = {
+"tierX": 1.55
+}
+loadout = PackedStringArray("shoot", "mark", "ensnare", "trap", "disengage", "salve", "volley", "rapid")
+abilities = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10")])
+forks = Array[ExtResource("12")]([SubResource("fork_10"), SubResource("fork_12"), SubResource("fork_14")])

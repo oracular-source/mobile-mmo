@@ -42,6 +42,9 @@ func sync(delta: float, alpha := 1.0) -> void:
 	for pid: int in state.players:
 		seen[pid] = true
 		_ensure(state.players[pid], "").update_view(delta)
+		for q: PetModel in (state.players[pid] as PlayerModel).pets:
+			seen[q.id] = true
+			_ensure(q, MOB_PICS % [q.look, q.look]).update_view(delta)
 	for m in state.mobs:
 		seen[m.id] = true
 		var look := String(m.def.look_id if m.def.look_id != &"" else m.type)
@@ -53,6 +56,9 @@ func sync(delta: float, alpha := 1.0) -> void:
 		if not seen.has(id):
 			var v: ActorView = views[id]
 			views.erase(id)
+			if v.model is PlayerModel:          # a player who left (a class switch): gone at once, no body
+				v.queue_free()
+				continue
 			v.gone = true
 			if v.get_parent() != world.floor_layer:
 				v.reparent(world.floor_layer)

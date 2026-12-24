@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="MonsterDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/monster_def.gd" id="1"]
+[ext_resource type="Script" path="res://game/data/defs/behaviour_def.gd" id="2"]
+[ext_resource type="Resource" path="res://game/data/generated/loot/dead.tres" id="3"]
+
+[sub_resource type="Resource" id="beh_chase_and_swing"]
+script = ExtResource("2")
+kind = &"chase_and_swing"
+can_end_tick = true
+
+[resource]
+script = ExtResource("1")
+id = &"dead"
+display_name = "a shambling corpse"
+look_id = &"dead"
+levels = Vector2i(3, 5)
+hp = 51.0
+hp_per_level = 21.0
+damage = 4.4
+damage_per_level = 1.75
+speed = 25.0
+aggro = 48.0
+armor = 0.0
+reach = 16.0
+lunge = 6.0
+attack_time = 2.0
+rank = 0
+undead = true
+gives_xp = true
+death = &"flip"
+zone_name = ""
+params = {}
+behaviours = Array[ExtResource("2")]([SubResource("beh_chase_and_swing")])
+loot = ExtResource("3")

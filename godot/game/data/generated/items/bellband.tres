@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"bellband"
+display_name = "Bellringer's Band"
+rarity = &"named"
+slot = &"ring"
+value = 150
+stackable = false
+stamina = 3
+strength = 2
+dexterity = 1
+intelligence = 1
+usable_by = PackedStringArray("bard", "cleric", "druid", "enchanter", "magician", "monk", "necro", "paladin", "ranger", "rogue", "shadowknight", "shaman", "warrior", "wizard")
+tricks = {
+"all": {
+"desc": "Stuns on you wear off 20% sooner.",
+"stun": 0.8
+}
+}

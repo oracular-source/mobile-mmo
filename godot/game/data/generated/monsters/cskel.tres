@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="MonsterDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/monster_def.gd" id="1"]
+[ext_resource type="Script" path="res://game/data/defs/behaviour_def.gd" id="2"]
+[ext_resource type="Resource" path="res://game/data/generated/loot/cskel.tres" id="3"]
+
+[sub_resource type="Resource" id="beh_chase_and_swing"]
+script = ExtResource("2")
+kind = &"chase_and_swing"
+can_end_tick = true
+
+[resource]
+script = ExtResource("1")
+id = &"cskel"
+display_name = "a crypt skeleton"
+look_id = &"skel"
+levels = Vector2i(4, 6)
+hp = 56.0
+hp_per_level = 23.0
+damage = 5.2
+damage_per_level = 2.0
+speed = 29.0
+aggro = 52.0
+armor = 0.15
+reach = 16.0
+lunge = 0.0
+attack_time = 2.0
+rank = 0
+undead = true
+gives_xp = true
+death = &"bones"
+zone_name = ""
+params = {
+"deathHead": [3, 0, 9, 7, 16]
+}
+behaviours = Array[ExtResource("2")]([SubResource("beh_chase_and_swing")])
+loot = ExtResource("3")

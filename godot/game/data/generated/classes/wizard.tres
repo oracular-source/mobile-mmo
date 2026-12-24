@@ -1,0 +1,125 @@
+[gd_resource type="Resource" script_class="ClassDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/class_def.gd" id="1"]
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="2"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/wizard_frost.tres" id="3"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/wizard_blink.tres" id="4"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/wizard_freeze.tres" id="5"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/wizard_shatter.tres" id="6"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/wizard_fireball.tres" id="7"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/wizard_nova.tres" id="8"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/wizard_mshield.tres" id="9"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/wizard_fwall.tres" id="10"]
+[ext_resource type="Script" path="res://game/data/defs/fork_option_def.gd" id="11"]
+[ext_resource type="Script" path="res://game/data/defs/fork_def.gd" id="12"]
+
+[sub_resource type="Resource" id="fork_10_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Deep Shatter"
+description = "A bigger single hit."
+overrides = {
+"damage": PackedFloat64Array(44.0, 15.5)
+}
+
+[sub_resource type="Resource" id="fork_10_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Shatter Burst"
+description = "A bit bigger hit that splashes half onto every mob near the target and chills them."
+overrides = {
+"burstR": 30,
+"burstX": 0.5,
+"damage": PackedFloat64Array(32.0, 11.5)
+}
+
+[sub_resource type="Resource" id="fork_10"]
+script = ExtResource("12")
+level = 10
+ability_id = &"shatter"
+options = Array[ExtResource("11")]([SubResource("fork_10_a"), SubResource("fork_10_b")])
+
+[sub_resource type="Resource" id="fork_12_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Deep Freeze"
+description = "Freezes twice as long: sets up a kite."
+overrides = {
+"damage": PackedFloat64Array(6.0, 2.4),
+"root": [6, 0.4]
+}
+
+[sub_resource type="Resource" id="fork_12_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Nova Blast"
+description = "More damage and knocks mobs back, with a short freeze."
+overrides = {
+"damage": PackedFloat64Array(9.0, 3.6),
+"knock": 20,
+"root": [1.5, 0.1]
+}
+
+[sub_resource type="Resource" id="fork_12"]
+script = ExtResource("12")
+level = 12
+ability_id = &"nova"
+options = Array[ExtResource("11")]([SubResource("fork_12_a"), SubResource("fork_12_b")])
+
+[sub_resource type="Resource" id="fork_14_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Pyroblast"
+description = "Stand still a bit longer for a hit over twice as hard."
+overrides = {
+"cast_time": 2.3,
+"damage": PackedFloat64Array(44.0, 15.5),
+"mana": 28.0
+}
+
+[sub_resource type="Resource" id="fork_14_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Living Bomb"
+description = "A fast cast that burns over 9s, then explodes onto every mob near the target."
+overrides = {
+"bombBoom": [14, 5.2],
+"bombDot": [4.2, 1.5],
+"bombR": 36,
+"cast_time": 1.0,
+"damage": PackedFloat64Array(13.0, 4.8),
+"tag": "Burn, then explode"
+}
+
+[sub_resource type="Resource" id="fork_14"]
+script = ExtResource("12")
+level = 14
+ability_id = &"fireball"
+options = Array[ExtResource("11")]([SubResource("fork_14_a"), SubResource("fork_14_b")])
+
+[resource]
+script = ExtResource("1")
+id = &"wizard"
+display_name = "Wizard"
+role = "Caster"
+solo = "Steady"
+blurb = "Glass cannon. Freeze and Shatter, Blink away. Strong on one mob, weak on two."
+description = "Glass cannon. Frost Bolt chills, Freeze holds, Shatter hits huge. Blink to get around, Flame Wall to burn what chases you. Solo: strong on one mob, weak on two."
+sprite = &"wizard"
+hp = PackedFloat64Array(32.0, 10.0)
+has_mana = true
+mana = PackedFloat64Array(60.0, 15.0)
+armor_class = 0.0
+regen = 1.0
+caster = true
+gear_groups = PackedStringArray()
+weapon_type = &"staff"
+crit_chance = 0.07
+passive = {}
+params = {
+"spellX": 1.12,
+"tierX": 1.09
+}
+loadout = PackedStringArray("frost", "freeze", "blink", "shatter", "nova", "fireball", "mshield", "fwall")
+abilities = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10")])
+forks = Array[ExtResource("12")]([SubResource("fork_10"), SubResource("fork_12"), SubResource("fork_14")])

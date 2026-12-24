@@ -1,11 +1,11 @@
 extends Node2D
-## The first slice's main scene (GODOT2): one GameState + HostAuthority, one Warrior, and whichever area he is in.
+## The first slice's main scene (GODOT2): one GameState + HostAuthority, your character (any class: player_switch.gd), and
+## whichever area you are in.
 ## Steps the rules on a fixed 1/30 s clock; everything on screen only reads the state (world, actors, ring, souls, numbers,
 ## HUD), the input router is the only way in, and the save keeper listens. When the rules move him to another area, this
 ## swaps the area's pictures behind a black veil.
 
 const NEW_AT := SaveSchema.START_AREA
-const CLASS := "res://game/data/generated/classes/warrior.tres"
 const MAX_STEPS := 8              # a long frame (tab in the background) catches up at most this many ticks
 const KEEP_AREAS := 2             # areas whose pictures stay ready, so walking straight back is instant
 const VEIL_FRAMES := 6            # frames spent black after a swap while the phone readies the new pictures (warmup.gd)
@@ -23,8 +23,9 @@ var _areas: Array[WorldView] = [] # built areas, the one on screen last
 var _swap := false                # the rules changed area: build its pictures next frame
 var _black := 0                   # frames left fully black
 var _veil := ColorRect.new()
-var _souls := SoulView.new()
+var souls := SoulView.new()
 var sound := SoundBoard.new()
+var fx := FxHome.new()            # effects and small life (fx/)
 @onready var holder: Node2D = $World
 @onready var ring: Node2D = $World/Ring
 @onready var bars: Node2D = $World/Bars
@@ -42,16 +43,7 @@ func _ready() -> void:
 	auth.dev = true                            # the Dev button, until friends play
 	if keeper == null:                         # a test may hand in its own save file first
 		keeper = SaveKeeper.new(SaveFile.new())
-	var cls: ClassDef = load(CLASS)
-	var saved := keeper.character(cls.id)
-	var p: PlayerModel
-	if saved.is_empty():
-		state.enter_area(NEW_AT)
-		p = Progress.new_player(state, cls, 1, state.map.start)
-		Combat.arrive_safe(state, p)           # a fresh arrival, as the web game's load does
-	else:
-		p = SaveSchema.unpack(state, cls, saved)
-	me = p.id
+	me = PlayerSwitch.load_player(state, keeper, PlayerSwitch.start_class(keeper))
 	keeper.follow(state, me)
 	_add_veil()
 	actors.setup(state, null)
@@ -60,12 +52,21 @@ func _ready() -> void:
 	ring.me = me
 	bars.state = state
 	bars.actors = actors
-	_souls.setup(state, actors, me)
-	holder.add_child(_souls)
+	souls.setup(state, actors, me)
+	holder.add_child(souls)
 	hud.setup(state, me)
 	hud.start_over.connect(_start_over)
+	hud._saved_levels = func() -> Dictionary:
+		var out := {}
+		for c: String in keeper.data.characters:
+			if keeper.data.characters[c] is Dictionary:
+				out[StringName(c)] = int(keeper.data.characters[c].get("level", 1))
+		return out
+	hud.class_picked.connect(func(id: StringName) -> void: PlayerSwitch.switch(self, id))
 	pops.setup(state, actors, me)
 	router.setup(state, auth, me, actors, hud, zoom)
+	add_child(fx)
+	fx.setup(state, actors, me)
 	add_child(sound)
 	sound.setup(state, me, actors.view)
 	_mute(bool(keeper.data.settings.get("mute", false)))
@@ -80,7 +81,7 @@ func _ready() -> void:
 	state.events.listen(func(kind: StringName, d: Dictionary) -> void:
 		if kind == &"area_changed" and d.player == me:
 			_swap = true)
-	_show_area()
+	show_area()
 	hud.warm()
 
 
@@ -95,9 +96,9 @@ func _add_veil() -> void:
 
 
 ## Puts the area the state is in on screen: built once, kept while it's one of the last few.
-func _show_area() -> void:
+func show_area() -> void:
 	_swap = false
-	for n: Node2D in [ring, bars, _souls]:
+	for n: Node2D in [ring, bars, souls]:
 		n.reparent(holder, false)              # they live inside an area's layers; take them out before it goes
 	if world:
 		holder.remove_child(world)
@@ -111,6 +112,9 @@ func _show_area() -> void:
 		world = WorldView.new()
 		holder.add_child(world)
 		world.build(state.map.id)
+		var bits := AreaBits.new()               # gates, rings of fire, bolts, cast bars, townsfolk
+		world.add_child(bits)
+		bits.setup(world, state, actors)
 	_areas.append(world)
 	while _areas.size() > KEEP_AREAS:
 		(_areas.pop_front() as WorldView).queue_free()
@@ -121,13 +125,14 @@ func _show_area() -> void:
 	router.let_go()
 	ring.reparent(world.floor_layer, false)
 	bars.reparent(world.overlay, false)
-	_souls.reparent(world.overlay, false)
-	_souls.new_area(world.origin)
+	souls.reparent(world.overlay, false)
+	souls.new_area(world.origin)
 	actors.sync(0.0)
+	fx.new_area(world)
 	# Shows every fight picture and number size once, nearly invisible, so the first swing doesn't freeze (warmup.gd).
 	var w := preload("res://screen/warmup.gd").new()
 	pops.add_child(w)
-	w.setup(hud.ui)
+	w.setup(hud.ui, fx)
 	_black = VEIL_FRAMES
 	_veil.color.a = 1.0
 	_veil.visible = true
@@ -146,7 +151,7 @@ func _process(delta: float) -> void:
 			_veil.color.a = 1.0
 			_veil.visible = true
 			return
-		_show_area()
+		show_area()
 		_acc = 0.0
 	if _black > 0:
 		_black -= 1
@@ -178,6 +183,7 @@ func _process(delta: float) -> void:
 	var vs := get_viewport().get_visible_rect().size
 	get_viewport().canvas_transform = Transform2D(Vector2(z, 0), Vector2(0, z), (vs / 2.0 - cam.position * z).round())
 	world.animate(delta, cam.position)
+	fx.tick(delta)
 	sound.listener_at(state.player(me).pos())
 	ring.follow()
 	hud.refresh()

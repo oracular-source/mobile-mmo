@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/loot_table.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+monster_id = &"prior"
+coin_per_level = 3.0
+junk_item = &"bone"
+junk_chance = 0.7
+junk_always = false
+cave_areas = PackedStringArray("crypt", "tunnel", "boarcave")
+cave_multiplier = 1.5
+named_pinks = PackedStringArray("priorcowl")
+pink_chance = 0.1
+pink_step = 0.05
+named_blue_chance = 0.2
+blue_cooldown_min = 30.0
+orb_chance = 0.5
+orb_min_level = 0

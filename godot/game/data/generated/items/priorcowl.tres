@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"priorcowl"
+display_name = "Drowned Prior's Cowl"
+rarity = &"named"
+slot = &"head"
+value = 150
+stackable = false
+armor_class = 4
+stamina = 3
+dexterity = 1
+wisdom = 2
+usable_by = PackedStringArray("bard", "cleric", "druid", "enchanter", "magician", "monk", "necro", "paladin", "ranger", "rogue", "shadowknight", "shaman", "warrior", "wizard")
+tricks = {
+"all": {
+"desc": "You wade through water 10% faster.",
+"wade": 1.1
+}
+}

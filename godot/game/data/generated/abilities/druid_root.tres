@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/root.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"root"
+kind = ExtResource("2")
+cast_time = 0.6
+has_cooldown = true
+cooldown = PackedFloat64Array(24.0, 12.0, 1.5)
+color = Color(0.6078431, 0.4823529, 0.227451, 1)
+duration = PackedFloat64Array(12.0, 0.5)
+icon = &"roots"
+level = 7
+mana = 7.0
+display_name = "Rootgrip"
+cast_range = 80.0
+short_name = "Root"
+tag = "Root"
+targeted = true
+params = {
+"brk": 0.1
+}

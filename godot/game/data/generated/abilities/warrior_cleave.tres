@@ -22,5 +22,5 @@ short_name = "Cleave"
 tag = "Area"
 targeted = false
 params = {
-"vsStun": 1.2
+"vsStun": 1.3
 }

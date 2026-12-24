@@ -1,392 +1,106 @@
 {
- "dirs": {
-  "s": {
-   "stand": [
-    "s_stand_0.png"
-   ],
-   "walk": [
-    "s_walk_0.png",
-    "s_walk_1.png",
-    "s_walk_2.png",
-    "s_walk_3.png"
-   ],
-   "bite": [
-    "bite_s_wind.png",
-    "bite_s_smear.png",
-    "bite_s_hit.png",
-    "bite_s_rec.png"
-   ],
-   "bite_view": "s",
-   "mirrored_from_east": false,
-   "anchor": [
-    10,
-    10
-   ],
-   "shadow": "shadow_r3.png",
-   "shadow_offset": [
-    -3,
-    -1
-   ]
-  },
-  "se": {
-   "stand": [
-    "se_stand_0.png"
-   ],
-   "walk": [
-    "se_walk_0.png",
-    "se_walk_1.png",
-    "se_walk_2.png",
-    "se_walk_3.png"
-   ],
-   "bite": [
-    "bite_e_wind.png",
-    "bite_e_smear.png",
-    "bite_e_hit.png",
-    "bite_e_rec.png"
-   ],
-   "bite_view": "e",
-   "mirrored_from_east": false,
-   "anchor": [
-    10,
-    10
-   ],
-   "shadow": "shadow_r7.png",
-   "shadow_offset": [
-    -7,
-    -1
-   ]
-  },
-  "e": {
-   "stand": [
-    "e_stand_0.png"
-   ],
-   "walk": [
-    "e_walk_0.png",
-    "e_walk_1.png",
-    "e_walk_2.png",
-    "e_walk_3.png"
-   ],
-   "bite": [
-    "bite_e_wind.png",
-    "bite_e_smear.png",
-    "bite_e_hit.png",
-    "bite_e_rec.png"
-   ],
-   "bite_view": "e",
-   "mirrored_from_east": false,
-   "anchor": [
-    10,
-    10
-   ],
-   "shadow": "shadow_r6.png",
-   "shadow_offset": [
-    -6,
-    -1
-   ]
-  },
-  "ne": {
-   "stand": [
-    "ne_stand_0.png"
-   ],
-   "walk": [
-    "ne_walk_0.png",
-    "ne_walk_1.png",
-    "ne_walk_2.png",
-    "ne_walk_3.png"
-   ],
-   "bite": [
-    "bite_e_wind.png",
-    "bite_e_smear.png",
-    "bite_e_hit.png",
-    "bite_e_rec.png"
-   ],
-   "bite_view": "e",
-   "mirrored_from_east": false,
-   "anchor": [
-    10,
-    10
-   ],
-   "shadow": "shadow_r7.png",
-   "shadow_offset": [
-    -7,
-    -1
-   ]
-  },
-  "n": {
-   "stand": [
-    "n_stand_0.png"
-   ],
-   "walk": [
-    "n_walk_0.png",
-    "n_walk_1.png",
-    "n_walk_2.png",
-    "n_walk_3.png"
-   ],
-   "bite": [
-    "bite_n_wind.png",
-    "bite_n_smear.png",
-    "bite_n_hit.png",
-    "bite_n_rec.png"
-   ],
-   "bite_view": "n",
-   "mirrored_from_east": false,
-   "anchor": [
-    10,
-    10
-   ],
-   "shadow": "shadow_r3.png",
-   "shadow_offset": [
-    -3,
-    -1
-   ]
-  },
-  "nw": {
-   "stand": [
-    "nw_stand_0.png"
-   ],
-   "walk": [
-    "nw_walk_0.png",
-    "nw_walk_1.png",
-    "nw_walk_2.png",
-    "nw_walk_3.png"
-   ],
-   "bite": [
-    "bite_w_wind.png",
-    "bite_w_smear.png",
-    "bite_w_hit.png",
-    "bite_w_rec.png"
-   ],
-   "bite_view": "w",
-   "mirrored_from_east": true,
-   "anchor": [
-    10,
-    10
-   ],
-   "shadow": "shadow_r7.png",
-   "shadow_offset": [
-    -7,
-    -1
-   ]
-  },
-  "w": {
-   "stand": [
-    "w_stand_0.png"
-   ],
-   "walk": [
-    "w_walk_0.png",
-    "w_walk_1.png",
-    "w_walk_2.png",
-    "w_walk_3.png"
-   ],
-   "bite": [
-    "bite_w_wind.png",
-    "bite_w_smear.png",
-    "bite_w_hit.png",
-    "bite_w_rec.png"
-   ],
-   "bite_view": "w",
-   "mirrored_from_east": true,
-   "anchor": [
-    10,
-    10
-   ],
-   "shadow": "shadow_r6.png",
-   "shadow_offset": [
-    -6,
-    -1
-   ]
-  },
-  "sw": {
-   "stand": [
-    "sw_stand_0.png"
-   ],
-   "walk": [
-    "sw_walk_0.png",
-    "sw_walk_1.png",
-    "sw_walk_2.png",
-    "sw_walk_3.png"
-   ],
-   "bite": [
-    "bite_w_wind.png",
-    "bite_w_smear.png",
-    "bite_w_hit.png",
-    "bite_w_rec.png"
-   ],
-   "bite_view": "w",
-   "mirrored_from_east": true,
-   "anchor": [
-    10,
-    10
-   ],
-   "shadow": "shadow_r7.png",
-   "shadow_offset": [
-    -7,
-    -1
-   ]
-  }
- },
- "type": [
-  0.24,
-  0.05,
-  0.06,
-  0.1
- ],
+ "type": "rat",
+ "look": "rat",
  "name": "a grave rat",
- "views_drawn": [
-  "e",
-  "se",
-  "ne",
-  "s",
-  "n"
- ],
- "bite_views_drawn": [
-  "e",
-  "s",
-  "n"
- ],
- "views_note": "views_drawn = the views the game really has; every other direction is a mirror (mirrored_from_east). Bites: ['e', 's', 'n'] drawn, west = east mirrored; diagonals bite with the side picture.",
- "frame_size": [
-  20,
-  13
- ],
- "anchor": [
-  10,
-  10
- ],
- "anchor_note": "anchor [x,y] = frame pixel on the monster position (round(x), round(y)), its feet; same for every frame. Godot: Sprite2D centered=false, offset = -anchor.",
- "timing": {
-  "note": "THE one timing table for this monster (seconds). bite = EATK_T (js/anim.js), what the web game plays.",
-  "walk_frame_s": [
-   0.16666666666666666,
-   0.16666666666666666,
-   0.16666666666666666,
-   0.16666666666666666
-  ],
-  "idle_frame_s": null,
-  "bite": {
-   "wind": 0.24,
-   "smear": 0.05,
-   "hit": 0.06,
-   "rec": 0.1
-  },
-  "bite_old_pose_t": {
-   "wind": 0.15,
-   "smear": 0.06,
-   "hit": 0.12,
-   "rec": 0.1
-  },
-  "dead_frame_s": [
-   0.09,
-   0.16,
-   0.09,
-   0.09,
-   0.09,
-   0.15
-  ],
-  "dead_hold_s": 0.25,
-  "dead_fade_s": 0.35,
-  "swing_interval_s": 2
+ "made_by": "tools/godot_export_mob.py from js/ (DIR_IMG, MOB_IDLE_IMG, MOB_DEATH_IMG ... and films of code-drawn looks)",
+ "sheet": "rat.png",
+ "canvas": [20, 13],
+ "anchor": [10, 10],
+ "width": 16,
+ "height": 11,
+ "floats": false,
+ "keeps_views": false,
+ "keeps_views_note": "true: stunned or casting it stays in its 8-way views; false: it shows its old side picture (stun)",
+ "timing": {"note": "THE one timing table for this look, in seconds. wind = the last beats before the hit lands (m.atk counts down through it), swing = from the hit tick on.", "wind_s": [0.24], "swing_s": [0.05, 0.06, 0.1], "walk_s": [0.16666666666666666, 0.16666666666666666, 0.16666666666666666, 0.16666666666666666], "idle_s": null},
+ "lunge_px": 3,
+ "lunge": [0.5, 1, 0.35],
+ "dirs": {
+  "s": {"stand":["s_stand_0"],"walk":["s_walk_0","s_walk_1","s_walk_2","s_walk_3"],"idle":[],"wind":["bite_s_wind"],"swing":["bite_s_smear","bite_s_hit","bite_s_rec"],"bite_view":"s","shadow_r":3,"bite_shadow_r":3,"mirrored":false},
+  "se": {"stand":["se_stand_0"],"walk":["se_walk_0","se_walk_1","se_walk_2","se_walk_3"],"idle":[],"wind":["bite_e_wind"],"swing":["bite_e_smear","bite_e_hit","bite_e_rec"],"bite_view":"e","shadow_r":7,"bite_shadow_r":6,"mirrored":false},
+  "e": {"stand":["e_stand_0"],"walk":["e_walk_0","e_walk_1","e_walk_2","e_walk_3"],"idle":[],"wind":["bite_e_wind"],"swing":["bite_e_smear","bite_e_hit","bite_e_rec"],"bite_view":"e","shadow_r":6,"bite_shadow_r":6,"mirrored":false},
+  "ne": {"stand":["ne_stand_0"],"walk":["ne_walk_0","ne_walk_1","ne_walk_2","ne_walk_3"],"idle":[],"wind":["bite_e_wind"],"swing":["bite_e_smear","bite_e_hit","bite_e_rec"],"bite_view":"e","shadow_r":7,"bite_shadow_r":6,"mirrored":false},
+  "n": {"stand":["n_stand_0"],"walk":["n_walk_0","n_walk_1","n_walk_2","n_walk_3"],"idle":[],"wind":["bite_n_wind"],"swing":["bite_n_smear","bite_n_hit","bite_n_rec"],"bite_view":"n","shadow_r":3,"bite_shadow_r":3,"mirrored":false},
+  "nw": {"stand":["nw_stand_0"],"walk":["nw_walk_0","nw_walk_1","nw_walk_2","nw_walk_3"],"idle":[],"wind":["bite_w_wind"],"swing":["bite_w_smear","bite_w_hit","bite_w_rec"],"bite_view":"w","shadow_r":7,"bite_shadow_r":6,"mirrored":true},
+  "w": {"stand":["w_stand_0"],"walk":["w_walk_0","w_walk_1","w_walk_2","w_walk_3"],"idle":[],"wind":["bite_w_wind"],"swing":["bite_w_smear","bite_w_hit","bite_w_rec"],"bite_view":"w","shadow_r":6,"bite_shadow_r":6,"mirrored":true},
+  "sw": {"stand":["sw_stand_0"],"walk":["sw_walk_0","sw_walk_1","sw_walk_2","sw_walk_3"],"idle":[],"wind":["bite_w_wind"],"swing":["bite_w_smear","bite_w_hit","bite_w_rec"],"bite_view":"w","shadow_r":7,"bite_shadow_r":6,"mirrored":true}
  },
- "dead": {
-  "e": [
-   "dead_e_0.png",
-   "dead_e_1.png",
-   "dead_e_2.png",
-   "dead_e_3.png",
-   "dead_e_4.png",
-   "dead_e_5.png"
-  ],
-  "w": [
-   "dead_w_0.png",
-   "dead_w_1.png",
-   "dead_w_2.png",
-   "dead_w_3.png",
-   "dead_w_4.png",
-   "dead_w_5.png"
-  ],
-  "frame_s": [
-   0.09,
-   0.16,
-   0.09,
-   0.09,
-   0.09,
-   0.15
-  ],
-  "hold_s": 0.25,
-  "fade_s": 0.35,
-  "frame_alpha": [
-   1,
-   1,
-   1,
-   1,
-   1,
-   1
-  ],
-  "shadow": "shadow_r7.png",
-  "shadow_offset": [
-   -7,
-   -1
-  ],
-  "note": "Death faces only left/right (m.dir), not 8 ways. The body lies on the floor layer, holds, then fades; its shadow (sized off the old side picture) stays under it at the same alpha. Variants in game: ['rat'] (only the first exported)."
- },
- "walk_frame_s": 0.16666666666666666,
- "walk_note": "4 frames of 1/6 s (floor(walk*6)%4), walk clock runs only while moving. Frame 0 = the stand picture.",
- "idle_loop": false,
- "idle": null,
- "stun": {
-  "e": "stun_e.png",
-  "w": "stun_w.png",
-  "size_px": [
-   16,
-   8
-  ],
-  "note": "Stunned or mezzed (and casting, for casters) the game drops the 8-way views and shows its old one-view side picture (IMG[type], js/data/sprites.js / render.js), facing m.dir. Same anchor."
- },
- "hurt": null,
- "hurt_note": "The web game has no hurt picture for this monster (no flinch or flash; a hit shows only the number).",
- "bite": {
-  "order": [
-   "wind",
-   "smear",
-   "hit",
-   "rec"
-  ],
-  "wind_s": 0.24,
-  "smear_s": 0.05,
-  "hit_s": 0.06,
-  "rec_s": 0.1,
-  "note": "Wind-up shows for the last wind_s before the bite lands (m.atk < t0); the damage tick starts the swing: smear, hit, rec. Lunge: the bite frames slide toward the target def.lunge px (x0.5 smear, x1 hit, x0.35 rec; y x0.7) - NOT baked into the PNGs.",
-  "lunge_px": 3,
-  "shadow_by_view": {
-   "e": "shadow_r6.png",
-   "s": "shadow_r3.png",
-   "n": "shadow_r3.png",
-   "w": "shadow_r6.png"
-  }
- },
- "speed_px_per_s": 30,
- "speed_note": "def.spd (js/data/mobs.js); going home after a leash runs at 1.6x.",
- "attack": {
-  "range_px": 16,
-  "swing_interval_s": 2,
-  "damage_at_level_10": 15.2,
-  "damage_note": "(dmg + dmgl*lv) x random 0.7..1.25, before armour. Interval MOBX.atk = 2 s (slows stretch it)."
- },
- "hp_at_level_10": 226,
- "level_range": [
-  1,
-  2
- ],
- "aggro_radius_px": 40,
- "aggro_note": "base notice range; x (1 + 0.10 x (mob lv - your lv)) clamped 0.8..1.25.",
- "dir_rule": {
-  "moving": "mobDir8 on smoothed velocity: angle a = atan2(|vy|,|vx|); <22.5 deg side (e/w), <67.5 diagonal, else n/s; stays in its band until 6 deg past the edge (no flicker).",
-  "standing_in_fight": "faces the target with mobFaceDir: |dy| > 1.2|dx| -> s/n, else e/w.",
-  "bite": "mobFaceDir toward the target (e, w, s or n only).",
-  "chasing_but_stopped": "side-on (e or w by m.dir); otherwise keeps last view."
- },
- "shadow_note": "per direction: dirs[d].shadow top-left = monster position + shadow_offset, under the sprite, black 50%. While biting the game sizes it off the bite view (bite.shadow_by_view).",
- "notes": [
-  "Captured from the web game (DIR_IMG / MOB_IDLE_IMG / MOB_DEATH_IMG / IMG) by tools/godot_export_mob.py, not redrawn."
- ]
+ "moves": {},
+ "casts": {},
+ "stun": {"e": "stun_e", "w": "stun_w"},
+ "dead": {"e": ["dead_e_0", "dead_e_1", "dead_e_2", "dead_e_3", "dead_e_4", "dead_e_5"], "w": ["dead_w_0", "dead_w_1", "dead_w_2", "dead_w_3", "dead_w_4", "dead_w_5"], "frame_s": [0.09, 0.16, 0.09, 0.09, 0.09, 0.15], "hold_s": 0.25, "fade_s": 0.35, "stay": false, "shadow_r": 7},
+ "rects": {
+  "bite_e_hit": [192,13,18,7,2,4],
+  "bite_e_rec": [20,13,17,8,2,3],
+  "bite_e_smear": [211,13,18,7,2,4],
+  "bite_e_wind": [268,13,16,7,2,4],
+  "bite_n_hit": [502,0,9,9,6,2],
+  "bite_n_rec": [82,0,9,10,6,1],
+  "bite_n_smear": [12,0,9,11,6,0],
+  "bite_n_wind": [0,13,9,9,6,2],
+  "bite_s_hit": [22,0,9,11,6,1],
+  "bite_s_rec": [92,0,9,10,6,1],
+  "bite_s_smear": [0,0,11,12,5,1],
+  "bite_s_wind": [10,13,9,9,6,2],
+  "bite_w_hit": [230,13,18,7,0,4],
+  "bite_w_rec": [38,13,17,8,1,3],
+  "bite_w_smear": [249,13,18,7,0,4],
+  "bite_w_wind": [285,13,16,7,2,4],
+  "dead_e_0": [56,13,16,8,2,1],
+  "dead_e_1": [73,13,16,8,2,3],
+  "dead_e_2": [90,13,16,8,2,3],
+  "dead_e_3": [73,13,16,8,2,3],
+  "dead_e_4": [90,13,16,8,2,3],
+  "dead_e_5": [73,13,16,8,2,3],
+  "dead_w_0": [107,13,16,8,2,1],
+  "dead_w_1": [124,13,16,8,2,3],
+  "dead_w_2": [141,13,16,8,2,3],
+  "dead_w_3": [124,13,16,8,2,3],
+  "dead_w_4": [141,13,16,8,2,3],
+  "dead_w_5": [124,13,16,8,2,3],
+  "e_stand_0": [158,13,16,8,2,3],
+  "e_walk_0": [158,13,16,8,2,3],
+  "e_walk_1": [56,13,16,8,2,3],
+  "e_walk_2": [158,13,16,8,2,3],
+  "e_walk_3": [56,13,16,8,2,3],
+  "n_stand_0": [102,0,9,10,6,1],
+  "n_walk_0": [112,0,9,10,6,1],
+  "n_walk_1": [122,0,9,10,6,1],
+  "n_walk_2": [132,0,9,10,6,1],
+  "n_walk_3": [142,0,9,10,6,1],
+  "ne_stand_0": [332,0,16,9,3,2],
+  "ne_walk_0": [349,0,16,9,3,2],
+  "ne_walk_1": [366,0,16,9,3,2],
+  "ne_walk_2": [383,0,16,9,3,2],
+  "ne_walk_3": [400,0,16,9,3,2],
+  "nw_stand_0": [417,0,16,9,2,2],
+  "nw_walk_0": [434,0,16,9,2,2],
+  "nw_walk_1": [451,0,16,9,2,2],
+  "nw_walk_2": [468,0,16,9,2,2],
+  "nw_walk_3": [485,0,16,9,2,2],
+  "s_stand_0": [32,0,9,11,6,0],
+  "s_walk_0": [42,0,9,11,6,0],
+  "s_walk_1": [52,0,9,11,6,0],
+  "s_walk_2": [62,0,9,11,6,0],
+  "s_walk_3": [72,0,9,11,6,0],
+  "se_stand_0": [152,0,17,9,2,2],
+  "se_walk_0": [170,0,17,9,2,2],
+  "se_walk_1": [188,0,17,9,2,2],
+  "se_walk_2": [206,0,17,9,2,2],
+  "se_walk_3": [224,0,17,9,2,2],
+  "shadow_r3": [332,13,7,3,0,0],
+  "shadow_r6": [318,13,13,3,0,0],
+  "shadow_r7": [302,13,15,3,0,0],
+  "stun_e": [158,13,16,8,2,3],
+  "stun_w": [175,13,16,8,2,3],
+  "sw_stand_0": [242,0,17,9,1,2],
+  "sw_walk_0": [260,0,17,9,1,2],
+  "sw_walk_1": [278,0,17,9,1,2],
+  "sw_walk_2": [296,0,17,9,1,2],
+  "sw_walk_3": [314,0,17,9,1,2],
+  "w_stand_0": [175,13,16,8,2,3],
+  "w_walk_0": [175,13,16,8,2,3],
+  "w_walk_1": [107,13,16,8,2,3],
+  "w_walk_2": [175,13,16,8,2,3],
+  "w_walk_3": [107,13,16,8,2,3]
+ }
 }

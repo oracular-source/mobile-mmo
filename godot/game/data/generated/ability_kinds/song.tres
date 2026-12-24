@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AbilityKindDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_kind_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"song"
+card_what = "A song that pulses every 3 seconds until you stop it (two at once)."
+card_rows = PackedStringArray("heal", "damage", "radius")
+crit = 0
+needs_target = false
+look_id = &"song_notes"
+net_messages = PackedStringArray("c", "sg")
+js_source = "combat.js (song), songPulse"

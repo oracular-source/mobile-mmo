@@ -21,7 +21,9 @@ static func load_map(id: String, tuning: RulesTuning) -> GameMap:
 		push_error(e)
 	if not area.errors.is_empty():
 		return null
-	return GameMap.from_area(area, String(tuning.zone_of.get(id, id)))
+	var m := GameMap.from_area(area, String(tuning.zone_of.get(id, id)))
+	Gates.shut_all(m)                             # part of the area as built: the walk grid is baked with its gates shut
+	return m
 
 
 static func load_paths(m: GameMap, tuning: RulesTuning) -> Pathing:

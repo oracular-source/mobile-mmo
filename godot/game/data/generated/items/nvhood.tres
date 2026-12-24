@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"nvhood"
+display_name = "Nightveil Hood"
+rarity = &"rare"
+slot = &"head"
+value = 80
+stackable = false
+armor_class = 2
+stamina = 2
+strength = 3
+dexterity = 2
+gear_group = &"rogue"
+usable_by = PackedStringArray("rogue")

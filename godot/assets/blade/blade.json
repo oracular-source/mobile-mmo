@@ -1,0 +1,76 @@
+{
+ "dirs": {
+  "e": {
+   "stand": [
+    "e_stand_0.png"
+   ],
+   "walk": [],
+   "bite": [],
+   "anchor": [
+    3,
+    19
+   ],
+   "shadow": "shadow_r2.png",
+   "shadow_offset": [
+    -2,
+    -1
+   ]
+  },
+  "w": {
+   "stand": [
+    "w_stand_0.png"
+   ],
+   "walk": [],
+   "bite": [],
+   "anchor": [
+    3,
+    19
+   ],
+   "shadow": "shadow_r2.png",
+   "shadow_offset": [
+    -2,
+    -1
+   ]
+  }
+ },
+ "type": "blade",
+ "frame_size": [
+  7,
+  16
+ ],
+ "anchor": [
+  3,
+  19
+ ],
+ "walk_frame_s": 0.16666666666666666,
+ "views_note": "One side picture, left and right by the pet's dir; no bite, stun or death pictures in the web game.",
+ "lunge": {
+  "px": 4,
+  "s": 0.26,
+  "out": 0.25,
+  "note": "A hit slides it px toward its target and back over s seconds, out for the first `out` of it, y x0.7 (js/anim.js petOff)."
+ },
+ "idle": {
+  "e": [
+   "e_stand_0.png",
+   "e_down.png",
+   "e_stand_0.png",
+   "e_up.png",
+   "e_stand_0.png"
+  ],
+  "w": [
+   "w_stand_0.png",
+   "w_down.png",
+   "w_stand_0.png",
+   "w_up.png",
+   "w_stand_0.png"
+  ],
+  "frame_s": [
+   0.17453292519943298,
+   0.6981317007977317,
+   0.34906585039886595,
+   0.6981317007977317,
+   0.17453292519943298
+  ]
+ }
+}

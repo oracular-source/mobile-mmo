@@ -1,0 +1,35 @@
+{
+ "type": "kbat",
+ "look": "kbat",
+ "name": "a crypt bat",
+ "made_by": "tools/godot_export_mob.py from js/ (DIR_IMG, MOB_IDLE_IMG, MOB_DEATH_IMG ... and films of code-drawn looks)",
+ "sheet": "kbat.png",
+ "canvas": [15, 8],
+ "anchor": [7, 16],
+ "width": 15,
+ "height": 21,
+ "floats": false,
+ "keeps_views": true,
+ "keeps_views_note": "true: stunned or casting it stays in its 8-way views; false: it shows its old side picture (stun)",
+ "timing": {"note": "THE one timing table for this look, in seconds. wind = the last beats before the hit lands (m.atk counts down through it), swing = from the hit tick on.", "wind_s": [0.3], "swing_s": [0.06, 0.1, 0.1], "walk_s": [0.16666666666666666, 0.16666666666666666, 0.16666666666666666, 0.16666666666666666], "idle_s": null},
+ "lunge_px": 0,
+ "lunge": [0.5, 1, 0.35],
+ "dirs": {
+  "s": {"stand":["e_stand_0"],"walk":["e_stand_0"],"idle":[],"wind":[],"swing":[],"bite_view":"e","shadow_r":6,"bite_shadow_r":6,"mirrored":false},
+  "se": {"stand":["e_stand_0"],"walk":["e_stand_0"],"idle":[],"wind":[],"swing":[],"bite_view":"e","shadow_r":6,"bite_shadow_r":6,"mirrored":false},
+  "e": {"stand":["e_stand_0"],"walk":["e_stand_0"],"idle":[],"wind":[],"swing":[],"bite_view":"e","shadow_r":6,"bite_shadow_r":6,"mirrored":false},
+  "ne": {"stand":["e_stand_0"],"walk":["e_stand_0"],"idle":[],"wind":[],"swing":[],"bite_view":"e","shadow_r":6,"bite_shadow_r":6,"mirrored":false},
+  "n": {"stand":["e_stand_0"],"walk":["e_stand_0"],"idle":[],"wind":[],"swing":[],"bite_view":"e","shadow_r":6,"bite_shadow_r":6,"mirrored":false},
+  "nw": {"stand":["w_stand_0"],"walk":["w_stand_0"],"idle":[],"wind":[],"swing":[],"bite_view":"w","shadow_r":6,"bite_shadow_r":6,"mirrored":true},
+  "w": {"stand":["w_stand_0"],"walk":["w_stand_0"],"idle":[],"wind":[],"swing":[],"bite_view":"w","shadow_r":6,"bite_shadow_r":6,"mirrored":true},
+  "sw": {"stand":["w_stand_0"],"walk":["w_stand_0"],"idle":[],"wind":[],"swing":[],"bite_view":"w","shadow_r":6,"bite_shadow_r":6,"mirrored":true}
+ },
+ "moves": {},
+ "casts": {},
+ "rects": {
+  "e_stand_0": [0,0,15,8,0,0],
+  "shadow_r3": [46,0,7,3,0,0],
+  "shadow_r6": [32,0,13,3,0,0],
+  "w_stand_0": [16,0,15,8,0,0]
+ }
+}

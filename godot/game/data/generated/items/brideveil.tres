@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"brideveil"
+display_name = "Bride's Mourning Veil"
+rarity = &"rare"
+slot = &"head"
+value = 80
+stackable = false
+armor_class = 2
+wisdom = 3
+intelligence = 2
+from_monster = &"bride"
+usable_by = PackedStringArray("bard", "cleric", "druid", "enchanter", "magician", "monk", "necro", "paladin", "ranger", "rogue", "shadowknight", "shaman", "warrior", "wizard")

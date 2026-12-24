@@ -12,9 +12,19 @@ extends RefCounted
 enum Source { TAP, AUTO, BOT }
 
 const QUEUE_FOR := 2.0
+const SPARE_WAIT := 0.6              # combat.js: the pause before Double Hop's second hop
+const MANA_KEPT := 0.15              # auto-attack stops casting a main attack that costs mana here, so a heal stays affordable
 ## true = the web game's single clock (every non-off-GCD cast, the main attack too, waits on one 1.5 s GCD). Only for
 ## comparing with the web sim: it shows how much of any drift comes from the two clocks rather than from the port.
 static var shared_clock := false               # combat.js:651: a skill tapped during the wait goes off when it ends, for 2 s
+
+
+## combat.js:671: the main attack out of Hide opens with Backstab when it's ready.
+static func _opener(p: PlayerModel, a: AbilityDef) -> AbilityDef:
+	if a == null or not p.hidden() or not is_main(p, a):
+		return a
+	var b := p.ability(&"backstab")
+	return b if b and p.lvl >= b.level and p.cds.get(b.id, 0.0) <= 0.0 else a
 
 
 static func is_main(p: PlayerModel, a: AbilityDef) -> bool:
@@ -31,6 +41,10 @@ static func check(s: GameState, p: PlayerModel, a: AbilityDef) -> StringName:
 		return &"stunned"
 	if p.lvl < a.level:
 		return &"not_learned"
+	if AbilityKinds.of(a.kind.id).is_on(p, a):
+		return &""   # a song that plays: a second tap stops it, whatever you wait on
+	if p.lying and not p.shroud and a.kind.id != &"feign":
+		return &"playing_dead"
 	if p.cds.get(a.id, 0.0) > 0.0:
 		return &"cooldown"
 	if a.toggle and p.buff(a.buff) > 0.0:
@@ -42,22 +56,35 @@ static func check(s: GameState, p: PlayerModel, a: AbilityDef) -> StringName:
 			return &"swing"
 	elif not a.off_gcd and p.gcd > 0.0:
 		return &"busy"
-	if a.mana > 0.0 and p.mp < a.mana:
+	if a.mana > 0.0 and p.mp < Rules.mana_cost(s.tuning, p.cls, a, p.lvl):
 		return &"no_mana"
+	if a.params.has("hpCost") and p.hp <= p.max_hp() * float(a.params.hpCost) + 1.0:
+		return &"no_health"
+	if p.buff(&"aura") > 0.0 and not a.kind.id in [&"heal", &"hot", &"buff"]:
+		return &"in_aura"                              # Divine Aura: nothing hurts you, but you can't attack
 	return AbilityKinds.of(a.kind.id).gate(s, p, a)
 
 
 ## combat.js:640 cast(): the gate, then commit. Returns "" when it went off (or started casting).
 static func try_cast(s: GameState, p: PlayerModel, a: AbilityDef, source: Source) -> StringName:
+	a = _opener(p, a)
 	var why := check(s, p, a)
 	if why == &"" and a.toggle and p.buff(a.buff) > 0.0:
 		p.buffs[a.buff] = 0.0                          # WAR2: back to Battle Stance
 		p.cds[a.id] = a.cooldown_at(p.lvl)
 		s.events.emit(&"buff_off", {"player": p.id, "buff": a.buff})
 		return &""
+	var kind := AbilityKinds.of(a.kind.id) if a else null
+	if why == &"" and kind.is_on(p, a):
+		kind.switch_off(s, p, a)
+		return &""
 	var t: MobModel = null
 	if why == &"" and a.targeted:
-		t = s.mob(p.target_id)
+		t = kind.pick_target(s, p, a)
+		if t == null:
+			t = s.mob(p.target_id)
+		if t == null:
+			t = Pets.charmed_mob(p, p.target_id)
 		if t == null or t.dead:
 			t = _nearest(s, p, a.cast_range)
 			if t == null:
@@ -70,6 +97,15 @@ static func try_cast(s: GameState, p: PlayerModel, a: AbilityDef, source: Source
 			why = &"out_of_range"
 		elif not s.map.sight_clear(p.x, p.y, t.x, t.y) and s.map.zone != "arena":
 			why = &"no_sight"
+		else:
+			why = kind.target_gate(s, p, a, t)
+			var mine := Pets.holder_of(p, t)
+			if why == &"" and mine:                    # attacking your own charmed monster lets it go first
+				if source == Source.AUTO:
+					why = &"own_pet"                   # auto-attack never does that by itself
+				else:
+					Pets.release_charm(s, p, mine)
+					p.target_id = t.id
 	if why != &"":
 		if source == Source.TAP:
 			if (why == &"busy" or why == &"swing") or (why == &"cooldown" and p.cds.get(a.id, 0.0) < 1.0):
@@ -82,25 +118,51 @@ static func try_cast(s: GameState, p: PlayerModel, a: AbilityDef, source: Source
 	if t and t.pos() != p.pos() and not p.moved:
 		p.face = (t.pos() - p.pos()).normalized()   # standing: turn to what you hit; walking keeps facing the way you go
 	p.sit = false
-	if shared_clock and not a.off_gcd:
-		p.gcd = s.tuning.gcd
-		p.swing_t = s.tuning.gcd
-	elif is_main(p, a):
-		p.swing_t = s.tuning.gcd
-	elif not a.off_gcd:
-		p.gcd = s.tuning.gcd
-		if a.cast_time <= 0.0:
-			p.swing_t += s.tuning.gcd               # takes the place of the next swing
+	if p.shroud and a.kind.id != &"feign":
+		Feign.stand(s, p)                            # any spell gets you up out of the Grave Shroud
+	_start_clocks(s, p, a)
+	p.from_hide = p.hidden()                         # doing anything but Hide brings you out of it
+	if a.kind.id != &"stealth":
+		Combat.unhide(s, p)
+	var grace := Passives.spend_grace(s, p, a)
+	var cost := Rules.mana_cost(s.tuning, p.cls, a, p.lvl) * grace.y
 	if a.cast_time <= 0.0:
+		p.mp -= cost
 		p.cds[a.id] = a.cooldown_at(p.lvl)
+		if a.params.has("charges") and p.spare_t <= 0.0:   # Double Hop: a second one waits in store
+			p.spare_t = a.cooldown_at(p.lvl)
+			p.cds[a.id] = SPARE_WAIT
 		land(s, p, a, t)
 	else:
 		p.goal = Vector2.INF                         # a cast bar stops a walk
-		p.cast = {"a": a, "target": t.id if t else -1, "time": 0.0}
+		p.cast = {"a": a, "target": t.id if t else -1, "time": 0.0, "speed": grace.x, "cost": cost}
 		p.pose_ability = a.id
 		p.set_pose(&"cast", s.time)
-		s.events.emit(&"cast_start", {"player": p.id, "ability": a.id, "secs": a.cast_time})
+		s.events.emit(&"cast_start", {"player": p.id, "ability": a.id, "secs": a.cast_time / grace.x})
 	return &""
+
+
+## Which waits a cast starts (combat.js:692). Rapid Fire halves Shoot's; a Monk's combo shortens a skill's.
+static func _start_clocks(s: GameState, p: PlayerModel, a: AbilityDef) -> void:
+	if a.off_gcd:
+		return
+	var wait := 0.0 if a.params.has("noGcd") else s.tuning.gcd    # Rebuke doesn't cost you a swing
+	if a.params.has("shot") and p.buff(&"rapid") > 0.0:
+		wait *= s.tuning.rapid_x
+	if a.melee:
+		wait *= Songs.swing_wait(s, p)               # Chant of Blades
+	wait = Passives.combo_wait(s, p, a, wait)
+	if shared_clock:
+		p.gcd = wait
+		p.swing_t = wait
+	elif is_main(p, a):
+		p.swing_t = wait
+	else:
+		p.gcd = wait
+		if a.cast_time <= 0.0:
+			p.swing_t += wait                            # takes the place of the next swing
+		elif not a.melee:
+			p.swing_t += maxf(wait, a.cast_time)         # a spell's cast bar costs the main attack its whole length, as on one clock
 
 
 ## combat.js:770 applyAbilityCore's shared part: the pose, the miss roll for a targeted single hit, then the kind.
@@ -108,38 +170,57 @@ static func land(s: GameState, p: PlayerModel, a: AbilityDef, t: MobModel) -> vo
 	p.pose_ability = a.id
 	p.set_pose(&"swing" if a.melee else &"cast", s.time)
 	s.events.emit(&"cast", {"player": p.id, "ability": a.id, "target": t.id if t else -1})
-	# state.js meleeMult, spellMult: strength for weapon skills, intelligence for spells, both from gear.
-	var mult := 1.0 + (p.stat(&"strength") * Rules.MELEE_PER_STR if a.melee else p.stat(&"intelligence") * Rules.SPELL_PER_INT)
+	var mult := Rules.power(p, a)
 	if a.melee and p.buff(&"stance") > 0.0 and p.stance_hit > 0.0:
 		mult *= p.stance_hit
-	if a.targeted and t and a.kind.id != &"taunt" and not a.params.has("sure") and s.rng.next() < Rules.resist_at(t.lv - p.lvl):
+	if a.params.has("hpCost"):                       # health is the price (Spirit Offering, Harm Touch)
+		var cost := Rules.js_round(p.max_hp() * float(a.params.hpCost))
+		p.hp = maxf(1.0, p.hp - cost)
+		s.events.emit(&"paid_health", {"player": p.id, "amount": cost, "ability": a.id})
+	if a.targeted and t and _can_miss(p, a, t) and s.rng.next() < Rules.resist_at(t.lv - p.lvl):
 		s.events.emit(&"miss", {"mob": t.id, "player": p.id, "label": a.display_name})
 		Combat.engage(s, t, p)
 		return
+	Passives.landed(s, p, a, t)
 	AbilityKinds.of(a.kind.id).apply(s, p, a, t, mult)
+
+
+## One roll for the whole ability, except: taunts and sure hits never miss, a Backstab they didn't see coming neither, and
+## a flurry rolls every hit by itself (HitKinds.lands).
+static func _can_miss(p: PlayerModel, a: AbilityDef, t: MobModel) -> bool:
+	if a.kind.id == &"taunt" or a.params.has("sure") or int(a.params.get("hits", 1)) > 1:
+		return false
+	return not (a.kind.id == &"backstab" and (p.from_hide or t.lost > 0.0))
 
 
 ## The player's half of the tick for casting (update.js:41-64): the cast bar, the clocks, a queued tap, auto-attack.
 static func tick(s: GameState, p: PlayerModel, dt: float, moving: bool) -> void:
 	if p.casting():
 		if moving:
+			if not (p.cast.a as AbilityDef).melee:
+				p.swing_t = minf(p.swing_t, s.tuning.gcd)    # the rest of the cast bar isn't owed
 			p.cast = {}
 			s.events.emit(&"interrupted", {"player": p.id, "why": "moved"})
 		else:
-			p.cast.time += dt
+			p.cast.time += dt * p.cast.speed
 			var a: AbilityDef = p.cast.a
 			var t := s.mob(p.cast.target)
 			if t and not t.dead and absf(t.x - p.x) > 3.0:
 				p.dir = 1 if t.x > p.x else -1
 				p.face = (t.pos() - p.pos()).normalized()
 			if p.cast.time >= a.cast_time:
+				var cost: float = p.cast.cost
 				p.cast = {}
 				if a.targeted and (t == null or t.dead):
 					s.events.emit(&"cast_failed", {"player": p.id, "ability": a.id, "why": &"target_gone"})
 				elif a.targeted and p.dist_to(t) > a.cast_range * 1.2:
 					s.events.emit(&"cast_failed", {"player": p.id, "ability": a.id, "why": &"out_of_range"})
+				elif p.mp < cost:
+					s.events.emit(&"cast_failed", {"player": p.id, "ability": a.id, "why": &"no_mana"})
 				else:
+					p.mp -= cost
 					p.cds[a.id] = a.cooldown_at(p.lvl)
+					p.from_hide = false
 					land(s, p, a, t)
 	p.gcd = maxf(0.0, p.gcd - dt)
 	p.swing_t = maxf(0.0, p.swing_t - dt)
@@ -163,12 +244,14 @@ static func in_reach(p: PlayerModel, t: MobModel) -> bool:
 
 ## Auto-attack: the main attack swings whenever its clock comes round and the target is in reach (update.js:58 auto-cast).
 static func _auto_swing(s: GameState, p: PlayerModel) -> void:
-	if not p.auto_attack or p.casting() or p.sit or p.swing_t > 0.0:
+	if not p.auto_attack or p.casting() or p.sit or p.lying or p.swing_t > 0.0:
 		return
 	var t := s.mob(p.target_id)
-	if t == null or t.dead or t.mez > 0.0:
+	if t == null or t.dead or t.mez > 0.0 or t.lost > 0.0 or p.hidden():   # not out of Hide, not at a confused one
 		return
 	var a := p.main_attack()
+	if a.mana > 0.0 and p.mp <= p.max_mp() * MANA_KEPT:
+		return
 	if in_reach(p, t):
 		try_cast(s, p, a, Source.AUTO)
 

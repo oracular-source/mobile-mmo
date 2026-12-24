@@ -3,7 +3,7 @@ extends RefCounted
 ## What a player asks for. Touch, keys, a bot or a guest's network message all become these and go to the Authority,
 ## which checks and applies them inside the tick. Nothing else changes a player.
 
-enum Kind { MOVE_TO, STEER, STOP, SET_TARGET, CAST_SLOT, CAST_ABILITY, AUTO_ATTACK, SIT, RESPAWN, WEAR, UNWEAR, DEV, SUMMON }
+enum Kind { MOVE_TO, STEER, STOP, SET_TARGET, CAST_SLOT, CAST_ABILITY, AUTO_ATTACK, SIT, RESPAWN, WEAR, UNWEAR, PET, OPTION, DEV, SUMMON }
 
 var kind: Kind
 var at: Vector2 = Vector2.ZERO
@@ -109,6 +109,24 @@ static func unwear(gear_slot: StringName) -> Intent:
 static func summon() -> Intent:
 	var i := Intent.new()
 	i.kind = Kind.SUMMON
+	return i
+
+
+## The pet bar: "attack" (at your target), "back_off", "break_charm". pet_id -1 = all of your pets.
+static func pet(order: StringName, pet_id: int = -1) -> Intent:
+	var i := Intent.new()
+	i.kind = Kind.PET
+	i.ability_id = order
+	i.target_id = pet_id
+	return i
+
+
+## A setting the rules must know: "mez_nearest_add" (sleep goes on the extra coming at you, not your target).
+static func option(what: StringName, want: bool) -> Intent:
+	var i := Intent.new()
+	i.kind = Kind.OPTION
+	i.ability_id = what
+	i.on = want
 	return i
 
 

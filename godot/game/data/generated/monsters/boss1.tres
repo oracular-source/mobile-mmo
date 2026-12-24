@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="MonsterDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/monster_def.gd" id="1"]
+[ext_resource type="Script" path="res://game/data/defs/behaviour_def.gd" id="2"]
+[ext_resource type="Resource" path="res://game/data/generated/loot/boss1.tres" id="3"]
+
+[sub_resource type="Resource" id="beh_boss_think"]
+script = ExtResource("2")
+kind = &"boss_think"
+can_end_tick = true
+params = {}
+
+[sub_resource type="Resource" id="beh_chase_and_swing"]
+script = ExtResource("2")
+kind = &"chase_and_swing"
+can_end_tick = true
+
+[resource]
+script = ExtResource("1")
+id = &"boss1"
+display_name = "the Skeleton King"
+look_id = &"boss1"
+levels = Vector2i(9, 9)
+hp = 247.0
+hp_per_level = 44.0
+damage = 6.5
+damage_per_level = 2.4
+speed = 27.0
+aggro = 70.0
+armor = 0.1
+reach = 19.0
+lunge = 0.0
+attack_time = 2.0
+rank = 3
+undead = true
+gives_xp = true
+death = &"bones"
+zone_name = "Dungeon 1"
+params = {
+"deathHead": [5, 0, 13, 10, 24]
+}
+behaviours = Array[ExtResource("2")]([SubResource("beh_boss_think"), SubResource("beh_chase_and_swing")])
+loot = ExtResource("3")

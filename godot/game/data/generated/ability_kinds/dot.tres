@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AbilityKindDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_kind_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"dot"
+card_what = "Your target takes damage every 3 seconds."
+card_rows = PackedStringArray("damage", "duration", "cooldown", "cast_range")
+crit = 1
+needs_target = true
+look_id = &"dot_drip"
+net_messages = PackedStringArray("c", "h")
+js_source = "combat.js (dot), update.js:223 tickDots"

@@ -1,0 +1,82 @@
+[gd_resource type="Resource" script_class="MonsterDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/monster_def.gd" id="1"]
+[ext_resource type="Script" path="res://game/data/defs/behaviour_def.gd" id="2"]
+[ext_resource type="Resource" path="res://game/data/generated/loot/iris.tres" id="3"]
+
+[sub_resource type="Resource" id="beh_candle_wake"]
+script = ExtResource("2")
+kind = &"candle_wake"
+can_end_tick = false
+params = {}
+
+[sub_resource type="Resource" id="beh_iris_think"]
+script = ExtResource("2")
+kind = &"iris_think"
+can_end_tick = true
+params = {}
+
+[sub_resource type="Resource" id="beh_heal_cast"]
+script = ExtResource("2")
+kind = &"heal_cast"
+can_end_tick = true
+params = {
+"below": 0.5,
+"boss": 1,
+"col": "#ffd27a",
+"dur": 2,
+"every": 10,
+"first": 5,
+"name": "Rite of Mending",
+"x": 0.25
+}
+
+[sub_resource type="Resource" id="beh_cast"]
+script = ExtResource("2")
+kind = &"cast"
+can_end_tick = true
+params = {
+"boss": 1,
+"col": "#ff9a4a",
+"dur": 1.6,
+"every": 6,
+"far": 14,
+"first": 4,
+"fling": 1,
+"name": "Ash Bolt",
+"range": 140
+}
+
+[sub_resource type="Resource" id="beh_chase_and_swing"]
+script = ExtResource("2")
+kind = &"chase_and_swing"
+can_end_tick = true
+
+[resource]
+script = ExtResource("1")
+id = &"iris"
+js_id = &"malrec"
+display_name = "Brother Iris"
+look_id = &"iris"
+levels = Vector2i(15, 15)
+hp = 240.0
+hp_per_level = 60.0
+damage = 4.2
+damage_per_level = 1.6
+speed = 26.0
+aggro = 70.0
+armor = 0.1
+reach = 38.0
+lunge = 0.0
+attack_time = 2.0
+rank = 3
+undead = false
+gives_xp = true
+death = &"flip"
+zone_name = "Dungeon 1"
+params = {
+"ring": 31,
+"shadow": 17
+}
+behaviours = Array[ExtResource("2")]([SubResource("beh_candle_wake"), SubResource("beh_iris_think"), SubResource("beh_heal_cast"), SubResource("beh_cast"), SubResource("beh_chase_and_swing")])
+loot = ExtResource("3")

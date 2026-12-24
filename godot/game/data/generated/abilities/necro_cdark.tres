@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/snare.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"cdark"
+kind = ExtResource("2")
+cast_time = 0.0
+has_cooldown = true
+cooldown = PackedFloat64Array(12.0, 8.0, 0.4)
+color = Color(0.4156863, 0.3529412, 0.6588235, 1)
+duration = PackedFloat64Array(18.0, 0.5)
+icon = &"cling"
+level = 5
+mana = 9.0
+display_name = "Clinging Darkness"
+cast_range = 80.0
+short_name = "Cling"
+tag = "Snare + DoT"
+targeted = true
+params = {
+"dot": [2.5, 1.2]
+}

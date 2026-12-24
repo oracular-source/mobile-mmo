@@ -29,8 +29,9 @@ id = &"b"
 display_name = "Shield Sweep"
 description = "Also stuns every mob in front of you, for a shorter time."
 overrides = {
+"duration": PackedFloat64Array(2.6, 0.13),
 "sweep": 26,
-"sweepX": 0.6
+"sweepX": 0.8
 }
 
 [sub_resource type="Resource" id="fork_10"]
@@ -45,7 +46,7 @@ id = &"a"
 display_name = "Whirlwind"
 description = "A wider spin that hits every mob around you, with double threat on each."
 overrides = {
-"damage": PackedFloat64Array(6.6, 2.75),
+"damage": PackedFloat64Array(8.0, 3.3),
 "radius": 34.0,
 "threatX": 2
 }
@@ -57,7 +58,7 @@ display_name = "Sunder"
 description = "A heavy hit on your target that cracks its armor (+20% damage taken, 10s). Mobs beside it take a light hit."
 overrides = {
 "crack": 10,
-"mainX": 1.8,
+"mainX": 1.5,
 "needT": 1,
 "sideX": 0.4
 }

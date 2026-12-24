@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/nuke.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"hlight"
+kind = ExtResource("2")
+beam_color = Color(1.0, 0.9137255, 0.6588235, 1)
+cast_time = 0.0
+has_cooldown = true
+cooldown = PackedFloat64Array(6.0, 4.0, 0.25)
+color = Color(1.0, 0.9137255, 0.6588235, 1)
+damage = PackedFloat64Array(6.0, 2.4)
+icon = &"holy"
+level = 3
+mana = 6.0
+display_name = "Holy Light"
+cast_range = 80.0
+short_name = "Light"
+tag = "Nuke"
+targeted = true
+params = {
+"undead": 2
+}
+look_id = &"bolt"

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/song.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"smend"
+kind = ExtResource("2")
+cast_time = 0.0
+has_cooldown = true
+cooldown = PackedFloat64Array(2.0, 2.0, 0.0)
+color = Color(0.4901961, 1.0, 0.6509804, 1)
+heal = PackedFloat64Array(3.0, 1.2)
+icon = &"note"
+level = 3
+mana = 5.0
+display_name = "Song of Mending"
+short_name = "Mending"
+tag = "Song: heal"
+targeted = false
+params = {
+"song": "heal",
+"team": 0.5
+}

@@ -16,9 +16,13 @@ var players: Dictionary = {}         # id -> PlayerModel
 var mobs: Array[MobModel] = []
 var spawns: Array[SpawnPoint] = []
 var monsters: Dictionary = {}        # type id -> MonsterDef
+var grounds: Array[Dictionary] = []  # circles and traps on the floor (ground_effects.gd)
 var timers: Array[Dictionary] = []   # {at, kind, data}: game-time timers (no Timer nodes, no setTimeout)
 var travel: Dictionary = {}          # a trip asked for this tick {player, to, at}; Travel.apply carries it out after it
 var _areas: Dictionary = {}          # area id -> [GameMap, Pathing]: areas already loaded, for walking back in
+var hazards: Array[Dictionary] = []  # rings of fire on the ground (behaviours/fire_ways.gd)
+var gates: Dictionary = {}           # gate id -> true: barred gates lifted for good
+var run: Dictionary = {}             # the dungeon run you are on (dungeon_run.gd), {} outside
 var world_reactions: Array[Callable] = []   # kill payout's last step: quest credit, seals, a finale (s, mob, player)
 var next_id: int = 1
 
@@ -34,6 +38,7 @@ func set_map(m: GameMap) -> void:
 	mobs.clear()
 	spawns.clear()
 	timers.clear()
+	grounds.clear()
 
 
 ## Swaps in an area (loaded once, then kept) with all its monsters fresh, as walking in always did (world.js enterZone).
@@ -44,14 +49,19 @@ func enter_area(id: String) -> bool:
 		if m == null:
 			return false
 		_areas[id] = [m, AreaStore.load_paths(m, tuning)]
+	DungeonRun.entering(self, map.id if map else "", id)
 	map = _areas[id][0]
 	paths = _areas[id][1]
 	mobs.clear()
 	spawns.clear()
 	timers.clear()
+	grounds.clear()
+	hazards.clear()
+	Gates.entered(self)
 	load_spawns()
 	for sp in spawns:
-		spawn(sp)
+		if not DungeonRun.gone(self, sp):
+			spawn(sp)
 	return true
 
 
@@ -71,6 +81,12 @@ func mob(mid: int) -> MobModel:
 		if m.id == mid:
 			return m
 	return null
+
+
+## Living monsters within r of a spot. padded: a big monster counts from its edge, as melee reaches do.
+func mobs_within(at: Vector2, r: float, padded := false, skip: MobModel = null) -> Array[MobModel]:
+	return mobs.filter(func(m: MobModel) -> bool:
+		return m != skip and not m.dead and m.pos().distance_to(at) <= r + (m.pad() if padded else 0.0))
 
 
 func monster_def(type: StringName) -> MonsterDef:
@@ -94,7 +110,16 @@ func load_spawns() -> void:
 		sp.lv = Vector2i(int(s.lv[0]), int(s.lv[1]))
 		sp.group = str(s.group) if s.group != null else ""
 		sp.named = s.kind == "named"
+		sp.map_name = str(s.map_name)
+		sp.no_respawn = s.get("no_respawn", false)
+		sp.lying = float(s.get("lying", 0.0))
+		for q: Dictionary in s.get("route", []):
+			sp.route.append(Vector2(q.x, q.y))
 		spawns.append(sp)
+	for i in spawns.size():                          # a pack keeps beside its leader (Greyfang's wolves)
+		if map.spawns[i].has("follow"):
+			spawns[i].follow = spawns[int(map.spawns[i].follow)]
+			spawns[i].follow_at = Vector2(map.spawns[i].fo.x, map.spawns[i].fo.y)
 
 
 ## spawns.js spawn(): the level is rolled in its range, the wander clock starts at 1-4 s (two dice, in this order).
@@ -117,5 +142,6 @@ func spawn(sp: SpawnPoint) -> MobModel:
 	m.wt = rng.rr(1, 4)
 	m.boss = Bosses.make(sp.type)
 	sp.mob = m
+	IdleWays.placed(self, m)
 	mobs.append(m)
 	return m

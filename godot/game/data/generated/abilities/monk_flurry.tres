@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/nuke.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"flurry"
+kind = ExtResource("2")
+cast_time = 0.0
+has_cooldown = true
+cooldown = PackedFloat64Array(14.0, 9.0, 0.5)
+color = Color(1.0, 0.9137255, 0.6588235, 1)
+damage = PackedFloat64Array(3.11, 1.24)
+icon = &"flurry"
+level = 3
+mana = 0.0
+melee = true
+display_name = "Flurry"
+cast_range = 18.0
+short_name = "Flurry"
+tag = "Five punches"
+targeted = true
+params = {
+"beat": [0.05, 0.15, 0.25, 0.35, 0.45],
+"hits": 5
+}
+look_id = &"swing"

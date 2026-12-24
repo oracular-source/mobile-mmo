@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/nuke.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"smiteu"
+kind = ExtResource("2")
+beam_color = Color(1.0, 0.9137255, 0.6588235, 1)
+cast_time = 0.0
+has_cooldown = true
+cooldown = PackedFloat64Array(12.0, 8.0, 0.5)
+color = Color(1.0, 0.9137255, 0.6588235, 1)
+damage = PackedFloat64Array(8.0, 3.0)
+icon = &"holy"
+level = 8
+mana = 10.0
+display_name = "Smite Undead"
+cast_range = 80.0
+short_name = "SmiteU"
+tag = "Holy nuke"
+targeted = true
+params = {
+"undead": 2
+}
+look_id = &"bolt"

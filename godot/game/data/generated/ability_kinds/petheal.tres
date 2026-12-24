@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AbilityKindDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_kind_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"petheal"
+card_what = "Heals your pet."
+card_rows = PackedStringArray("heal", "cooldown", "cast_time")
+crit = 0
+needs_target = false
+look_id = &"pet_heal"
+net_messages = PackedStringArray("c")
+js_source = "combat.js (petheal)"

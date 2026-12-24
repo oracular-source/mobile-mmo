@@ -4,6 +4,10 @@
   python3 tools/godot_web_baseline.py                 Warrior duels + 5-minute crossroads walk -> /tmp/web_sim_warrior.json
                                                      and docs/research/godot2/web_baseline_warrior.json
   python3 tools/godot_web_baseline.py --seeds 5       quicker
+  python3 tools/godot_web_baseline.py --cls druid,monk --seeds 10
+                                                     other classes ("all" = every one but the Warrior): duels against
+                                                     same-level crossroads monsters (CLASS_DUELS) and one pair, merged into
+                                                     docs/research/godot2/web_baseline_classes.json (sim_class.gd reads it)
 
 Drives the game's own sim (js/sim.js: simBegin / simFight / simEnd, the Warrior bot in BOTS) headless in Chrome.
 Nothing in js/ or index.html is changed: the counters (abilities used, monster swings that land, damage dealt) are
@@ -20,9 +24,11 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--seeds', type=int, default=20)
 ap.add_argument('--pace-seeds', type=int, default=5)
 ap.add_argument('--pace-secs', type=float, default=300)
+ap.add_argument('--cls', default='warrior', help='warrior, or a comma list of other classes, or all')
 ap.add_argument('--chrome', default='/usr/bin/google-chrome')
 ap.add_argument('--out', default='/tmp/web_sim_warrior.json')
 ap.add_argument('--doc', default=os.path.join(ROOT, 'docs', 'research', 'godot2', 'web_baseline_warrior.json'))
+ap.add_argument('--classes-doc', default=os.path.join(ROOT, 'docs', 'research', 'godot2', 'web_baseline_classes.json'))
 a = ap.parse_args()
 
 SEED0 = 1000  # the same seeds runSim uses: fight s uses seedRng(1000+s)
@@ -31,19 +37,24 @@ SEED0 = 1000  # the same seeds runSim uses: fight s uses seedRng(1000+s)
 DUELS = [(wl, t, ml) for wl in (1, 2, 3, 4, 5) for t, mls in (('rat', (1, 2)), ('beetle', (2, 3))) for ml in mls] + \
         [(wl, 'ironshell', 7) for wl in (5, 6, 7)]
 
+# The other classes: [level, monster, monster level, how many]. Four levels, so most of the kit is in by the last one.
+CLASS_DUELS = [(l, t, l, 1) for l in (2, 5, 8, 12) for t in ('rat', 'beetle')] + [(8, 'rat', 8, 2)]
+ALL = ['paladin', 'shadowknight', 'cleric', 'druid', 'shaman', 'rogue', 'monk', 'ranger', 'bard', 'wizard', 'necro',
+       'magician', 'enchanter']
+
 JS = r"""
 (o)=>{
   const keep=simBegin(),C0=cast,H0=hurtPlayer,M0=hitMob;let on=false,cnt={},hits=0,dealt=0;
   cast=function(ab,q){const r=C0(ab,q);if(on&&r&&ab)cnt[ab.id]=(cnt[ab.id]||0)+1;return r};
   hurtPlayer=function(m){if(on)hits++;return H0(m)};
   hitMob=function(m,d,k,l,s){const h=m.hp;M0(m,d,k,l,s);if(on&&s!=='pet'&&s!=='npc')dealt+=Math.max(0,h-Math.max(0,m.hp))};
-  const fight=(type,lv,L,seed)=>{cnt={};hits=0;dealt=0;on=true;
-    let r;try{r=simFight({id:type,mobs:[type],lv:lv},L,seed,'')}finally{on=false}
+  const fight=(type,lv,L,seed,n)=>{cnt={};hits=0;dealt=0;on=true;
+    let r;try{r=simFight({id:type,mobs:Array(n||1).fill(type),lv:lv},L,seed,'')}finally{on=false}
     return{win:!!r.win,death:!!r.death,timeout:!!r.timeout,t:r.t,dmg:r.dmg,rest:r.rest||0,
-      xp:r.win?xpPay(lv,TYPES[type],L,'crossroads'):0,swings:cnt.strike||0,abilities:Object.assign({},cnt),mobHits:hits,dealt:dealt}};
+      xp:r.win?xpPay(lv,TYPES[type],L,'crossroads'):0,swings:cnt[loadout[0]]||0,abilities:Object.assign({},cnt),mobHits:hits,dealt:dealt}};
   const out={duels:[],pace:[],meta:{}};
   try{
-    o.duels.forEach(d=>{const rs=[];for(let s=0;s<o.seeds;s++)rs.push(fight(d[1],d[2],d[0],o.seed0+s));out.duels.push({warrior:d[0],mob:d[1],mobLv:d[2],runs:rs})});
+    o.duels.forEach(d=>{const rs=[];for(let s=0;s<o.seeds;s++)rs.push(fight(d[1],d[2],d[0],o.seed0+s,d[3]));out.duels.push({warrior:d[0],mob:d[1],mobLv:d[2],n:d[3]||1,runs:rs})});
     // Scenario 2: the pace sim's crossroads rules (paceRun in js/sim.js), from the start spot, cut at o.secs game seconds.
     const A=buildArea('crossroads'),list=paceList('crossroads'),st=MAPS.crossroads.startAt;
     out.meta.start={x:st[0]*T+8,y:st[1]*T+8};out.meta.spawns=list.map(sp=>[sp.type,sp.lv,Math.round(sp.x),Math.round(sp.y),sp.named?1:0]);
@@ -83,6 +94,39 @@ def summ(runs):
             'mob_hits_landed': ms('mobHits', runs), 'dealt': ms('dealt', runs), 'rest_s_wins': ms('rest', wins),
             'abilities_mean_per_fight': {k: round(n / len(runs), 2) for k, n in sorted(ab.items())}}
 
+
+def run_classes(names):
+    """Duels for classes other than the Warrior, one fresh page each (the web game fixes its class when it loads)."""
+    srv = serve(); url = 'http://127.0.0.1:%d/index.html?debug' % srv.server_address[1]
+    try: doc = json.load(open(a.classes_doc))
+    except Exception: doc = {'what': 'Web kill times per class for the Godot port check: tools/godot_web_baseline.py --cls all', 'classes': {}}
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path=a.chrome or None, args=['--no-sandbox'])
+        for cls in names:
+            ctx = b.new_context()
+            ctx.add_init_script("try{localStorage.setItem('ashfen-class',JSON.stringify('%s'))}catch(e){}" % cls)
+            pg = ctx.new_page()
+            pg.on('pageerror', lambda e: print('PAGE ERROR', e))
+            pg.goto(url); pg.wait_for_function('window.__game'); pg.set_default_timeout(0)
+            raw = pg.evaluate(JS, {'duels': CLASS_DUELS, 'seeds': a.seeds, 'seed0': SEED0, 'paceSeeds': 0, 'secs': 0})
+            ctx.close()
+            rows = []
+            for d in raw['duels']:
+                r = summ(d['runs'])
+                rows.append({'level': d['warrior'], 'mob': d['mob'], 'mobLv': d['mobLv'], 'n': d['n'], 'runs': r['runs'],
+                             'wins': r['wins'], 'deaths': r['deaths'], 'ttk': r['ttk_s_wins'], 'dmg_taken': r['dmg_taken'],
+                             'swings': r['swings'], 'abilities': r['abilities_mean_per_fight']})
+                print('%-12s L%-2d vs %d %-7s win %2d/%d  ttk %s  dmg %s  %s' % (cls, d['warrior'], d['n'], d['mob'], r['wins'],
+                      r['runs'], r['ttk_s_wins'] and r['ttk_s_wins']['mean'], r['dmg_taken']['mean'], r['abilities_mean_per_fight']), flush=True)
+            doc['classes'][cls] = {'game_version': raw['meta'].get('version'), 'seeds': a.seeds, 'duels': rows}
+        b.close()
+    srv.shutdown()
+    json.dump(doc, open(a.classes_doc, 'w'), indent=1, sort_keys=True)
+
+
+if a.cls != 'warrior':
+    run_classes(ALL if a.cls == 'all' else a.cls.split(','))
+    sys.exit(0)
 
 srv = serve(); url = 'http://127.0.0.1:%d/' % srv.server_address[1]
 with sync_playwright() as p:

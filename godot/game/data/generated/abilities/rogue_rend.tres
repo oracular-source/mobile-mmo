@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/dot.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"rend"
+kind = ExtResource("2")
+cast_time = 0.0
+has_cooldown = true
+cooldown = PackedFloat64Array(12.0, 6.0, 0.6)
+color = Color(0.6392157, 0.145098, 0.1843137, 1)
+damage = PackedFloat64Array(4.0, 2.0)
+duration = PackedFloat64Array(15.0, 0.5)
+icon = &"drip"
+level = 9
+mana = 0.0
+melee = true
+display_name = "Rend"
+cast_range = 18.0
+short_name = "Rend"
+tag = "Bleed"
+targeted = true
+look_id = &"swing"

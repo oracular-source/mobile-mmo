@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"tabard"
+display_name = "Squire's Tabard"
+rarity = &"common"
+slot = &"chest"
+value = 10
+stackable = false
+armor_class = 3
+wisdom = 1
+gear_group = &"knight"
+usable_by = PackedStringArray("paladin", "shadowknight")

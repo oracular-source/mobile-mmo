@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="MonsterDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/monster_def.gd" id="1"]
+[ext_resource type="Script" path="res://game/data/defs/behaviour_def.gd" id="2"]
+[ext_resource type="Resource" path="res://game/data/generated/loot/wolf.tres" id="3"]
+
+[sub_resource type="Resource" id="beh_flee"]
+script = ExtResource("2")
+kind = &"flee"
+can_end_tick = true
+params = {
+"at": 0.2
+}
+
+[sub_resource type="Resource" id="beh_chase_and_swing"]
+script = ExtResource("2")
+kind = &"chase_and_swing"
+can_end_tick = true
+
+[resource]
+script = ExtResource("1")
+id = &"wolf"
+display_name = "a blight wolf"
+look_id = &"wolf"
+levels = Vector2i(8, 11)
+hp = 47.0
+hp_per_level = 19.0
+damage = 3.3
+damage_per_level = 1.5
+speed = 34.0
+aggro = 52.0
+armor = 0.0
+reach = 22.0
+lunge = 2.0
+attack_time = 2.0
+rank = 0
+undead = false
+gives_xp = true
+death = &"flip"
+zone_name = ""
+params = {
+"bite": 1,
+"pack": 1
+}
+behaviours = Array[ExtResource("2")]([SubResource("beh_flee"), SubResource("beh_chase_and_swing")])
+loot = ExtResource("3")

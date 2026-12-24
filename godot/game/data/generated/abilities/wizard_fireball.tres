@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/nuke.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"fireball"
+kind = ExtResource("2")
+beam_color = Color(1.0, 0.6039216, 0.2901961, 1)
+cast_time = 2.0
+has_cooldown = true
+cooldown = PackedFloat64Array(8.0, 5.0, 0.3)
+color = Color(1.0, 0.6039216, 0.2901961, 1)
+damage = PackedFloat64Array(19.0, 6.7)
+icon = &"flame"
+level = 8
+mana = 16.0
+display_name = "Fireball"
+cast_range = 80.0
+short_name = "Fire"
+tag = "Big nuke"
+targeted = true
+look_id = &"bolt"

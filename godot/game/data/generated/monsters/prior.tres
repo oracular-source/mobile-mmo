@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="MonsterDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/monster_def.gd" id="1"]
+[ext_resource type="Script" path="res://game/data/defs/behaviour_def.gd" id="2"]
+[ext_resource type="Resource" path="res://game/data/generated/loot/prior.tres" id="3"]
+
+[sub_resource type="Resource" id="beh_grasp"]
+script = ExtResource("2")
+kind = &"grasp"
+can_end_tick = true
+params = {}
+
+[sub_resource type="Resource" id="beh_chase_and_swing"]
+script = ExtResource("2")
+kind = &"chase_and_swing"
+can_end_tick = true
+
+[resource]
+script = ExtResource("1")
+id = &"prior"
+display_name = "the Drowned Prior"
+look_id = &"prior"
+levels = Vector2i(15, 15)
+hp = 230.0
+hp_per_level = 58.0
+damage = 5.0
+damage_per_level = 2.0
+speed = 23.0
+aggro = 60.0
+armor = 0.1
+reach = 26.0
+lunge = 0.0
+attack_time = 2.0
+rank = 1
+undead = true
+gives_xp = true
+death = &"flip"
+zone_name = "Dungeon 1"
+params = {
+"glow": 38,
+"ring": 19,
+"vanish": 1
+}
+behaviours = Array[ExtResource("2")]([SubResource("beh_grasp"), SubResource("beh_chase_and_swing")])
+loot = ExtResource("3")

@@ -1,0 +1,119 @@
+[gd_resource type="Resource" script_class="ClassDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/class_def.gd" id="1"]
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="2"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/rogue_stab.tres" id="3"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/rogue_backstab.tres" id="4"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/rogue_hide.tres" id="5"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/rogue_knife.tres" id="6"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/rogue_gouge.tres" id="7"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/rogue_rend.tres" id="8"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/rogue_evade.tres" id="9"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/rogue_sprint.tres" id="10"]
+[ext_resource type="Script" path="res://game/data/defs/fork_option_def.gd" id="11"]
+[ext_resource type="Script" path="res://game/data/defs/fork_def.gd" id="12"]
+
+[sub_resource type="Resource" id="fork_10_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Ambush"
+description = "Evade also stuns your target for 3s, and your next Backstab crits for double."
+overrides = {
+"evCrit": 2,
+"evStun": 3
+}
+
+[sub_resource type="Resource" id="fork_10_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Feint"
+description = "Evade also dazes every mob around you for 2s, so you can handle two."
+overrides = {
+"evDaze": 2
+}
+
+[sub_resource type="Resource" id="fork_10"]
+script = ExtResource("12")
+level = 10
+ability_id = &"evade"
+options = Array[ExtResource("11")]([SubResource("fork_10_a"), SubResource("fork_10_b")])
+
+[sub_resource type="Resource" id="fork_12_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Blind"
+description = "With another mob on you, a long sleep that any damage breaks: park it out of the fight. Alone or on a boss, the usual stun."
+overrides = {
+"blind": 1,
+"cooldown": PackedFloat64Array(8.0, 5.0, 0.4),
+"duration": PackedFloat64Array(12.0, 0.3)
+}
+
+[sub_resource type="Resource" id="fork_12_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Kidney Shot"
+description = "A shorter stun on a shorter cooldown, and your next 2 Backstabs hit full from any side."
+overrides = {
+"cooldown": PackedFloat64Array(7.0, 4.0, 0.4),
+"duration": PackedFloat64Array(2.5, 0.08),
+"kidney": 2
+}
+
+[sub_resource type="Resource" id="fork_12"]
+script = ExtResource("12")
+level = 12
+ability_id = &"gouge"
+options = Array[ExtResource("11")]([SubResource("fork_12_a"), SubResource("fork_12_b")])
+
+[sub_resource type="Resource" id="fork_14_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Garrote"
+description = "From Hide: stops a caster's spell, delays its next one, and bleeds double."
+overrides = {
+"damage": PackedFloat64Array(4.4, 2.2),
+"garrote": 2
+}
+
+[sub_resource type="Resource" id="fork_14_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Lacerate"
+description = "Stacks up to 3 times on one mob (each a bit weaker), for long fights."
+overrides = {
+"damage": PackedFloat64Array(3.0, 1.5),
+"stack": 3
+}
+
+[sub_resource type="Resource" id="fork_14"]
+script = ExtResource("12")
+level = 14
+ability_id = &"rend"
+options = Array[ExtResource("11")]([SubResource("fork_14_a"), SubResource("fork_14_b")])
+
+[resource]
+script = ExtResource("1")
+id = &"rogue"
+display_name = "Rogue"
+role = "Melee"
+solo = "Hard"
+blurb = "Huge Backstab from Hide, Evade to drop aggro. No heal: best with a tank."
+description = "Sneaky melee damage. Open from Hide with a huge Backstab, hit hard from behind, Evade to drop aggro. Dodges a quarter of melee hits, but has no heal: best with a tank."
+sprite = &"rogue"
+hp = PackedFloat64Array(50.0, 15.0)
+has_mana = false
+armor_class = 8.0
+regen = 1.2
+caster = false
+gear_groups = PackedStringArray()
+weapon_type = &"dagger"
+crit_chance = 0.07
+passive = {}
+params = {
+"dodge": 0.25,
+"tierX": 1.06
+}
+loadout = PackedStringArray("stab", "backstab", "hide", "gouge", "evade", "rend", "knife", "sprint")
+abilities = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10")])
+forks = Array[ExtResource("12")]([SubResource("fork_10"), SubResource("fork_12"), SubResource("fork_14")])

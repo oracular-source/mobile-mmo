@@ -48,7 +48,19 @@ func _on_event(kind: StringName, d: Dictionary) -> void:
 			if d.player == me:
 				_add(0.0, me, "+%d" % int(round(d.amount)), Color("#7ee081"), 24)
 		&"calls_adds":
-			_add(0.0, d.mob, "SQUEAL!", Color("#ffb37a"), 30)
+			_add(0.0, d.mob, d.get("shout", "SQUEAL!"), Color("#ffb37a"), 30)
+		&"shouts":
+			_add(0.0, d.mob, "TO ME!", Color("#ffb37a"), 30)
+		&"rises":
+			_add(0.0, d.mob, "rises", Color("#9fd8c0"), 20)
+		&"chants":
+			_add(0.0, d.mob, "chants", Color("#e0c3ff"), 20)
+		&"blinks":
+			_add(0.0, d.mob, "blinks", Color("#ffd27a"), 20)
+		&"mob_healed":
+			_add(0.0, d.mob, "+%d" % int(d.amount), Color("#9be37a"), 24)
+		&"charge_hits":
+			_add(0.0, d.mob, "CHARGE!", Color("#ffb37a"), 24)
 		&"summoned":
 			_add(0.0, d.mob, state.mob(d.mob).def.display_name, Color("#ff9de2"), 30)
 		&"flees":
@@ -65,6 +77,8 @@ func _lands(kind: StringName) -> float:
 	var p := state.player(me)
 	if kind != &"direct" or p == null:
 		return 0.0
+	if p.pose_ability == &"throw":
+		return FxKinds.STONE_WAIT + FxKinds.STONE_FLY    # as the stone cracks on it
 	return 0.2 if not p.loadout.is_empty() and p.pose_ability == p.loadout[0] else 0.28
 
 

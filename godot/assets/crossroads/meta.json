@@ -216,14 +216,14 @@
    "c": 0
   },
   {
-   "x": 672,
-   "y": 1184,
-   "r": 30,
-   "w": 24,
+   "x": 685,
+   "y": 1179,
+   "r": 38,
+   "w": 28,
    "c": 0
   },
   {
-   "x": 654,
+   "x": 642,
    "y": 1166,
    "r": 44,
    "w": 26,
@@ -447,8 +447,8 @@
    "phase": 155.44
   },
   {
-   "x": 683,
-   "y": 1178,
+   "x": 685,
+   "y": 1181,
    "sort_y": 1195.99,
    "big": 0,
    "tiny": 0,
@@ -459,7 +459,103 @@
    "front_y": null
   },
   {
-   "x": 654,
+   "x": 660,
+   "y": 1186,
+   "sort_y": 1195.99,
+   "big": 0,
+   "tiny": 0,
+   "lamp": 0,
+   "camp": 0,
+   "hidden": false,
+   "kind": "gem_table",
+   "front_y": null
+  },
+  {
+   "x": 666,
+   "y": 1186,
+   "sort_y": 1195.99,
+   "big": 0,
+   "tiny": 0,
+   "lamp": 0,
+   "camp": 0,
+   "hidden": false,
+   "kind": "gem_table",
+   "front_y": null
+  },
+  {
+   "x": 672,
+   "y": 1186,
+   "sort_y": 1195.99,
+   "big": 0,
+   "tiny": 0,
+   "lamp": 0,
+   "camp": 0,
+   "hidden": false,
+   "kind": "gem_table",
+   "front_y": null
+  },
+  {
+   "x": 678,
+   "y": 1186,
+   "sort_y": 1195.99,
+   "big": 0,
+   "tiny": 0,
+   "lamp": 0,
+   "camp": 0,
+   "hidden": false,
+   "kind": "gem_table",
+   "front_y": null
+  },
+  {
+   "x": 684,
+   "y": 1186,
+   "sort_y": 1195.99,
+   "big": 0,
+   "tiny": 0,
+   "lamp": 0,
+   "camp": 0,
+   "hidden": false,
+   "kind": "gem_table",
+   "front_y": null
+  },
+  {
+   "x": 688,
+   "y": 1186,
+   "sort_y": 1195.99,
+   "big": 0,
+   "tiny": 0,
+   "lamp": 0,
+   "camp": 0,
+   "hidden": false,
+   "kind": "gem_table",
+   "front_y": null
+  },
+  {
+   "x": 665,
+   "y": 1176,
+   "sort_y": 1195.99,
+   "big": 0,
+   "tiny": 0,
+   "lamp": 0,
+   "camp": 0,
+   "hidden": false,
+   "kind": "gem_table",
+   "front_y": null
+  },
+  {
+   "x": 676,
+   "y": 1178,
+   "sort_y": 1195.99,
+   "big": 0,
+   "tiny": 0,
+   "lamp": 0,
+   "camp": 0,
+   "hidden": false,
+   "kind": "gem_table",
+   "front_y": null
+  },
+  {
+   "x": 642,
    "y": 1169,
    "sort_y": 1180.99,
    "big": 0,
@@ -468,9 +564,9 @@
    "camp": 0,
    "hidden": false,
    "kind": "lantern",
-   "front_y": 1196,
-   "strip": "lantern_A",
-   "phase": 87.58
+   "front_y": null,
+   "strip": "lantern_A_w",
+   "phase": 84.1
   },
   {
    "x": 809,
@@ -512,8 +608,21 @@
     -4
    ]
   },
-  "lantern_B": {
+  "lantern_A_w": {
    "y": 16,
+   "frames": 5,
+   "fps": 6,
+   "frame_size": [
+    3,
+    4
+   ],
+   "offset": [
+    -1,
+    -4
+   ]
+  },
+  "lantern_B": {
+   "y": 21,
    "frames": 5,
    "fps": 6,
    "frame_size": [
@@ -526,7 +635,7 @@
    ]
   },
   "lantern_C": {
-   "y": 22,
+   "y": 27,
    "frames": 5,
    "fps": 6,
    "frame_size": [
@@ -687,6 +796,30 @@
    "kind": "rabbit",
    "x": 977.6,
    "y": 646.4,
+   "n": 1
+  },
+  {
+   "kind": "rabbit",
+   "x": 1017.6,
+   "y": 929.6,
+   "n": 1
+  },
+  {
+   "kind": "rabbit",
+   "x": 1033.6,
+   "y": 937.6,
+   "n": 1
+  },
+  {
+   "kind": "deer",
+   "x": 406.4,
+   "y": 937.6,
+   "n": 1
+  },
+  {
+   "kind": "owl",
+   "x": 438.4,
+   "y": 900.8,
    "n": 1
   },
   {

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/nuke.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"lash"
+kind = ExtResource("2")
+beam_color = Color(1.0, 0.7019608, 0.4784314, 1)
+cast_time = 0.0
+color = Color(1.0, 0.6039216, 0.2901961, 1)
+damage = PackedFloat64Array(5.0, 2.0)
+icon = &"flame"
+level = 1
+mana = 5.25
+display_name = "Elemental Lash"
+cast_range = 40.0
+short_name = "Lash"
+tag = "Short-range hit, heals pet"
+targeted = true
+params = {
+"petHeal": [2, 1]
+}
+look_id = &"bolt"

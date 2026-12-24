@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/nuke.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"frost"
+kind = ExtResource("2")
+beam_color = Color(0.6235294, 0.8470588, 1.0, 1)
+cast_time = 0.0
+color = Color(0.6235294, 0.8470588, 1.0, 1)
+damage = PackedFloat64Array(6.8, 2.7)
+icon = &"frost"
+level = 1
+mana = 5.25
+display_name = "Frost Bolt"
+cast_range = 80.0
+short_name = "Frost"
+tag = "Nuke + chill"
+targeted = true
+params = {
+"chill": 1
+}
+look_id = &"bolt"

@@ -40,17 +40,71 @@ const MP_PER_WIS := 5.0
 const MELEE_PER_STR := 0.02
 const SPELL_PER_INT := 0.03
 const CRIT_PER_DEX := 0.005
+const REGEN_PER_WIS := 0.03
+# state.js BUFFX: what the self buffs do.
+const BARK_TAKE := 0.75              # Barkskin: the share of a hit you still take
+const WARD_HP := 1.1                 # Spirit Ward: health and armour
+const WARD_AC := 8.0
+const SPRINT_X := 1.5
+const HIDE_X := 0.7                  # sneaking is slower
 
 
 ## state.js maxHP: the class's own plus stamina from gear.
-static func max_hp(c: ClassDef, lv: int, sta := 0.0) -> float:
-	return js_round(c.hp[0] + c.hp[1] * lv + sta * HP_PER_STA)
+static func max_hp(c: ClassDef, lv: int, sta := 0.0, x := 1.0) -> float:
+	return js_round((c.hp[0] + c.hp[1] * lv + sta * HP_PER_STA) * x)
 
 
 static func max_mp(c: ClassDef, lv: int, wis := 0.0) -> float:
 	if not c.has_mana:
 		return 0.0
 	return js_round(c.mana[0] + c.mana[1] * lv + wis * MP_PER_WIS)
+
+
+## How much bigger a class's bare mana bar is than at level 1.
+static func mana_growth(c: ClassDef, lv: int) -> float:
+	return (c.mana[0] + c.mana[1] * lv) / (c.mana[0] + c.mana[1])
+
+
+## state.js manaCost: an ability's level-1 cost, growing at half the pace the mana bar does.
+static func mana_cost(t: RulesTuning, c: ClassDef, a: AbilityDef, lv: int) -> float:
+	if a.mana <= 0.0 or not c.has_mana:
+		return a.mana
+	return js_round(a.mana * (1.0 + t.mana_grow * (mana_growth(c, lv) - 1.0)))
+
+
+## state.js fightRegen x wisRegen: mana back per second in a fight.
+static func fight_regen(t: RulesTuning, p: PlayerModel) -> float:
+	if not p.cls.has_mana:
+		return 0.0
+	return float(t.mana_regen.base) * pow(mana_growth(p.cls, p.lvl), float(t.mana_regen.grow)) * (1.0 + p.stat(&"wisdom") * REGEN_PER_WIS)
+
+
+## state.js meleeMult and spellMult: strength for weapon skills and bow shots, intelligence for spells.
+static func power(p: PlayerModel, a: AbilityDef) -> float:
+	return melee_power(p) if a.melee or a.params.has("bow") else spell_power(p)
+
+
+static func melee_power(p: PlayerModel) -> float:
+	return 1.0 + p.stat(&"strength") * MELEE_PER_STR
+
+
+static func spell_power(p: PlayerModel) -> float:
+	return (1.0 + p.stat(&"intelligence") * SPELL_PER_INT * float(p.cls.params.get("intX", 1.0))) * float(p.cls.params.get("spellX", 1.0))
+
+
+## state.js pSpeed: walking, sneaking or sprinting, px a second.
+static func run_speed(t: RulesTuning, p: PlayerModel) -> float:
+	return t.player_speed * (HIDE_X if p.hidden() else 1.0) * (SPRINT_X if p.buff(&"sprint") > 0.0 else 1.0)
+
+
+## A number an ability keeps in `params` as [base, per level], grown from the learn level (state.js at(arr, a)).
+static func extra(a: AbilityDef, key: String, lv: int) -> float:
+	return lv_at(PackedFloat64Array(a.params.get(key, [])), a.level, lv)
+
+
+## Seconds a stun, root, snare or DoT lasts on this monster.
+static func secs_on(a: AbilityDef, p: PlayerModel, m: MobModel) -> float:
+	return at(a, a.duration, p.lvl) * dur_x(m.lv - p.lvl)
 
 
 ## state.js critChance: the class's own base plus dexterity from gear.
@@ -100,6 +154,9 @@ static func xp_pay(t: RulesTuning, lv: int, d: MonsterDef, player_lv: int, area:
 
 ## combat.js:85 noticeRange: higher monsters see a bit further, lower ones a bit less, times the zone's knob.
 static func notice_range(t: RulesTuning, m: MobModel, player_lv: int, zone: String) -> float:
+	var own := IdleWays.notice(m)                    # lying in wait, or lost in a chant
+	if own > 0.0:
+		return own
 	var a := t.aggro
 	var k := minf(a.cap, maxf(a.floor, 1.0 + a.step * (m.lv - player_lv)))
 	return m.def.aggro * k * float(a.zone.get(zone, 1.0))

@@ -20,6 +20,7 @@ import hashlib, json, os, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FORMAT = 1
+ID_RENAME = {'malrec': 'iris'}   # glossary names, as tools/godot_convert_data.py writes them
 
 # Runs inside node. argv: repo root, area id. Prints one JSON object.
 HARNESS = r"""
@@ -156,7 +157,7 @@ def main(area, quiet=False):
     spawns, camps, cidx = [], [], {}
     for i, s in enumerate(R['spawns']):
         line = s['line']
-        e = {'i': i, 'kind': line['k'], 'map_name': line.get('name', ''), 'type': s['type'], 'x': s['x'], 'y': s['y'],
+        e = {'i': i, 'kind': line['k'], 'map_name': line.get('name', ''), 'type': ID_RENAME.get(s['type'], s['type']), 'x': s['x'], 'y': s['y'],
              'tile': [s['x'] // T, s['y'] // T], 'lv': s['lv'], 'group': s['group']}
         for k in ('route', 'lying', 'aloof', 'fo'):
             if s[k]: e[k] = s[k]
@@ -220,10 +221,10 @@ def main(area, quiet=False):
                                                'sha1': fine_sha, 'rle': rle_rows(fine)},
         },
         'objects': objects,
-        'mob_types': R['types'],
+        'mob_types': {ID_RENAME.get(k, k): v for k, v in R['types'].items()},
         'spawns': spawns,
         'camps': camps,
-        'named': R['named'],
+        'named': [{**n, 'type': ID_RENAME.get(n['type'], n['type'])} for n in R['named']],
         'exits': [{'name': e['name'], 'tile': [e['tx'], e['ty']], 'to': e['to'], **({'at': e['at']} if e['at'] else {}),
                    **({'land_tile': e['land']} if e['land'] else {}), **({'rim': True, 'pit_px': e['pit'], 'pit_center': e['pitC'], 'pit_box_px': e['pitBox']} if e['rim'] else {}),
                    'trigger_tiles': e['tiles'], 'arrive_px': e['arrive'], **({'joined': e['join']} if e['join'] else {})} for e in R['exits']],

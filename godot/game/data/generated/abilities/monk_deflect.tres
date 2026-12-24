@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/buff.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"deflect"
+kind = ExtResource("2")
+buff = &"deflect"
+cast_time = 0.0
+has_cooldown = true
+cooldown = PackedFloat64Array(40.0, 28.0, 1.2)
+color = Color(0.8117647, 0.8392157, 0.8784314, 1)
+duration = PackedFloat64Array(3.0, 0.1)
+icon = &"shield"
+level = 11
+mana = 0.0
+melee = true
+display_name = "Deflect"
+short_name = "Deflct"
+tag = "Dodge melee hits"
+targeted = false

@@ -1,7 +1,7 @@
 class_name PlayerTick
 extends RefCounted
-## A player's own half of the tick (update.js:7-100 for what the Warrior uses): walking a move order, the cast bar and
-## clocks, regen out of a fight, buffs running down.
+## A player's own half of the tick (update.js:7-100): walking a move order, the cast bar and
+## clocks, regen, heals over time, songs, pets, buffs running down.
 
 const STUCK_END := 0.5               # update.js:39: a walk that stops getting anywhere ends after half a second
 
@@ -19,23 +19,30 @@ static func tick(s: GameState, p: PlayerModel, dt: float) -> void:
 		p.slow_t -= dt
 		pace *= p.slow_x
 	var steering := p.steer != Vector2.ZERO
+	var run := Rules.run_speed(s.tuning, p) * Songs.run_speed(s, p)
+	run *= pace / s.tuning.player_speed            # a boss's slow (the Prior's water) on top
 	if steering:
-		s.paths.step_toward(p, p.x + p.steer.x * 32.0, p.y + p.steer.y * 32.0, pace, dt)
+		s.paths.step_toward(p, p.x + p.steer.x * 32.0, p.y + p.steer.y * 32.0, run, dt)
 		p.face = p.steer
+		p.heading = p.steer
 	var walking := p.has_goal() or steering
+	Feign.tick(s, p, dt, walking)
 	if p.has_goal():
 		var ox := p.x
 		var oy := p.y
-		var spd := pace
-		if s.paths.path_to(p, p.goal.x, p.goal.y, spd, dt):
+		if s.paths.path_to(p, p.goal.x, p.goal.y, run, dt):
 			p.goal = Vector2.INF
 		else:
-			var md := Vector2(p.x - ox, p.y - oy).length()
-			p.stuck_t = p.stuck_t + dt if md < spd * dt * 0.2 else 0.0
+			var went := Vector2(p.x - ox, p.y - oy)
+			var md := went.length()
+			if md > 0.01:
+				p.heading = went / md
+			p.stuck_t = p.stuck_t + dt if md < run * dt * 0.2 else 0.0
 			if p.stuck_t > STUCK_END:
 				p.goal = Vector2.INF
 				p.stuck_t = 0.0
 				s.events.emit(&"walk_stuck", {"player": p.id})
+	HitKinds.tick_late(s, p, dt)
 	Cast.tick(s, p, dt, walking)
 	if not walking:
 		var t := s.mob(p.target_id)
@@ -48,12 +55,53 @@ static func tick(s: GameState, p: PlayerModel, dt: float) -> void:
 		p.hp = minf(mx, p.hp + mx * (0.12 if p.sit else 0.05) * dt)   # out of a fight: ~5% a second, 12% sitting
 		var mm := p.max_mp()
 		p.mp = minf(mm, p.mp + mm * (0.12 if p.sit else 0.05) * dt)
+	elif p.cls.has_mana:                             # in a fight mana trickles back, four times as fast sitting
+		p.mp = minf(p.max_mp(), p.mp + Rules.fight_regen(s.tuning, p) * (4.0 if p.sit else 1.0) * dt)
+	HealKinds.tick_hots(s, p, dt)
 	for k: StringName in p.buffs:
 		p.buffs[k] = maxf(0.0, p.buffs[k] - dt)
+	_timers(s, p, dt)
+	Passives.tick(s, p)
+	Songs.tick(s, p, dt)
+	if p.decoy:
+		p.decoy.t -= dt
+		if p.decoy.t <= 0.0:
+			p.decoy = null
+			s.events.emit(&"decoy_off", {"player": p.id})
 	Progress.soul_tick(s, p)
 	Summon.tick(s, p)
+	Pets.tick(s, p, dt)
 	Travel.tick(s, p, dt)
-	if not p.casting():
+	if not p.casting() and not p.lying:
 		p.settle_pose(s.time, MonsterBehaviours.POSE_HOLD)
 	if p.sit and not p.moved and p.pose == &"idle":
 		p.pose = &"sit"
+
+
+## Shields and fork charges running out (update.js:78-89).
+static func _timers(s: GameState, p: PlayerModel, dt: float) -> void:
+	p.ward_t = maxf(0.0, p.ward_t - dt)
+	p.spare_t = maxf(0.0, p.spare_t - dt)
+	if p.over_shield_t > 0.0:
+		p.over_shield_t -= dt
+		if p.over_shield_t <= 0.0:
+			p.over_shield = 0.0
+	if p.kidney_t > 0.0:
+		p.kidney_t -= dt
+		if p.kidney_t <= 0.0:
+			p.kidney = 0
+	if not p.wrath.is_empty():                       # Divine Wrath: the aura ends in a blast
+		p.wrath.t -= dt
+		if p.wrath.t <= 0.0:
+			var w := p.wrath
+			p.wrath = {}
+			s.events.emit(&"wrath", {"player": p.id, "r": w.r})
+			for m in s.mobs_within(p.pos(), w.r):
+				var roll := s.rng.rr(s.tuning.roll_soft.x, s.tuning.roll_soft.y)
+				Combat.hit_mob(s, m, w.dmg * (1.5 if m.def.undead else 1.0) * roll * (1.0 - m.def.armor), &"direct", "Divine Wrath", p)
+	if not p.mana_drain.is_empty():                  # Mind Drain: mana back while your slow holds
+		var m := s.mob(p.mana_drain.mob)
+		if m == null or m.dead or m.aslow <= 0.0:
+			p.mana_drain = {}
+		else:
+			p.mp = minf(p.max_mp(), p.mp + p.max_mp() * p.mana_drain.x * dt)

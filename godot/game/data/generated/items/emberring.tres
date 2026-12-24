@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"emberring"
+display_name = "Ember-knot Ring"
+rarity = &"rare"
+slot = &"ring"
+value = 80
+stackable = false
+stamina = 2
+strength = 1
+wisdom = 1
+intelligence = 1
+from_monster = &"acolyte"
+usable_by = PackedStringArray("bard", "cleric", "druid", "enchanter", "magician", "monk", "necro", "paladin", "ranger", "rogue", "shadowknight", "shaman", "warrior", "wizard")

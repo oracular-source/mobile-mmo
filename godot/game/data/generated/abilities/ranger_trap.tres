@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/trap.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"trap"
+kind = ExtResource("2")
+cast_time = 0.0
+has_cooldown = true
+cooldown = PackedFloat64Array(8.0, 5.0, 0.3)
+color = Color(0.5529412, 0.5254902, 0.572549, 1)
+damage = PackedFloat64Array(16.0, 6.0)
+icon = &"trap"
+level = 8
+mana = 6.0
+melee = true
+display_name = "Spike Trap"
+short_name = "Trap"
+tag = "Ground trap"
+targeted = false
+params = {
+"bleed": [3, 1.4]
+}

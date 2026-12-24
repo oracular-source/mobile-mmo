@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/crescendo.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"crescendo"
+kind = ExtResource("2")
+cast_time = 0.0
+has_cooldown = true
+cooldown = PackedFloat64Array(60.0, 40.0, 2.0)
+color = Color(1.0, 0.8235294, 0.4784314, 1)
+icon = &"notes"
+level = 8
+mana = 12.0
+display_name = "Crescendo"
+short_name = "Cresc"
+tag = "Big final pulse"
+targeted = false
+params = {
+"power": 4
+}

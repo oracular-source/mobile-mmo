@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="MonsterDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/monster_def.gd" id="1"]
+[ext_resource type="Script" path="res://game/data/defs/behaviour_def.gd" id="2"]
+[ext_resource type="Resource" path="res://game/data/generated/loot/boar.tres" id="3"]
+
+[sub_resource type="Resource" id="beh_charge"]
+script = ExtResource("2")
+kind = &"charge"
+can_end_tick = true
+params = {}
+
+[sub_resource type="Resource" id="beh_chase_and_swing"]
+script = ExtResource("2")
+kind = &"chase_and_swing"
+can_end_tick = true
+
+[resource]
+script = ExtResource("1")
+id = &"boar"
+display_name = "a thornback boar"
+look_id = &"boar"
+levels = Vector2i(8, 11)
+hp = 56.0
+hp_per_level = 23.0
+damage = 3.5
+damage_per_level = 1.65
+speed = 27.0
+aggro = 44.0
+armor = 0.15
+reach = 22.0
+lunge = 2.0
+attack_time = 2.0
+rank = 0
+undead = false
+gives_xp = true
+death = &"flip"
+zone_name = ""
+params = {}
+behaviours = Array[ExtResource("2")]([SubResource("beh_charge"), SubResource("beh_chase_and_swing")])
+loot = ExtResource("3")

@@ -6,9 +6,8 @@ godot/game/data/generated/. The JS stays the source of truth until the switch, s
 Code changes a number: output is deterministic (sorted, stable ids, fixed float format) so a re-run only changes the
 lines whose numbers changed.
 
-Pilot scope (GODOT2 first slice): the Warrior with every ability and fork, the monsters of the crossroads and
-the rat tunnel, and the items and
-loot tables they can drop for a Warrior. Widen PILOT_CLASSES / PILOT_AREAS to grow it.
+Scope: all 14 classes with every ability and fork, the monsters of the crossroads and the rat tunnel, and the items and
+loot tables they can drop for any class. Widen PILOT_AREAS to grow it.
 
 Usage: python3 tools/godot_convert_data.py            (writes the files, prints a summary)
        python3 tools/godot_convert_data.py --check    (exit 1 if a re-run would change anything)
@@ -24,8 +23,11 @@ OUT = os.path.join(ROOT, 'godot', 'game', 'data', 'generated')
 RES_OUT = 'res://game/data/generated'
 DEFS = 'res://game/data/defs'
 
-PILOT_CLASSES = ['warrior']
-PILOT_AREAS = ['crossroads', 'rat_tunnel']
+PILOT_CLASSES = ['warrior', 'paladin', 'shadowknight', 'cleric', 'druid', 'shaman', 'rogue', 'monk', 'ranger', 'bard',
+                 'wizard', 'necro', 'magician', 'enchanter']
+PILOT_AREAS = ['crossroads', 'rat_tunnel', 'graveyard', 'crypt', 'wolfwood', 'boar_cave', 'chapel', 'town1', 'dungeon1', 'dungeon1_f2']
+# Made in a fight, so they're on no map line: Brother Iris's candle wisps, the Skeleton King's bats.
+MADE_MONSTERS = ['cwisp', 'kbat']
 
 # Glossary names in new code (GODOT2 Q9, docs/glossary.md). Old ids stay in js_id so saves/sims/docs can be matched.
 ID_RENAME = {'malrec': 'iris'}
@@ -53,6 +55,62 @@ KINDS = {
                    target=False, look='swing_arc', net=['c', 'h'], src='combat.js (cleave)'),
     'taunt':  dict(what='Your target turns to you: your threat goes above everyone else\'s.', rows=['cooldown', 'cast_range'],
                    crit='NEVER', target=True, look='shout', net=['c', 'tn'], src='combat.js (taunt), net.js netTaunt'),
+    # Healers and holds
+    'hot':    dict(what='Heals you a little every 2 seconds.', rows=['heal', 'duration', 'cooldown'], crit='NEVER',
+                   target=False, look='heal_motes', net=['c', 'sh', 'hl'], src='combat.js (hot), update.js:71'),
+    'root':   dict(what="Holds your target in place: it can't walk, but it can still swing and cast.",
+                   rows=['duration', 'cooldown', 'cast_time', 'cast_range'], crit='NEVER', target=True, look='roots',
+                   net=['c', 'h'], src='combat.js (root), combat.js:20 ROOT_BREAK'),
+    'slow':   dict(what='Your target swings slower (it still runs at full speed).', rows=['duration', 'cooldown', 'cast_range'],
+                   crit='NEVER', target=True, look='slow_aura', net=['c', 'h'], src='combat.js (slow)'),
+    # Damage
+    'dot':    dict(what='Your target takes damage every 3 seconds.', rows=['damage', 'duration', 'cooldown', 'cast_range'],
+                   crit='ALWAYS', target=True, look='dot_drip', net=['c', 'h'], src='combat.js (dot), update.js:223 tickDots'),
+    'mark':   dict(what='Your hits on your target do more until it dies.', rows=['cooldown', 'cast_range'], crit='NEVER',
+                   target=True, look='mark', net=['c', 'h'], src='combat.js (mark), hitMob'),
+    'backstab': dict(what="A big hit from behind, from Hide, or on a target that isn't watching you.",
+                   rows=['damage', 'cooldown', 'cast_range'], crit='ALWAYS', target=True, look='backstab', net=['c', 'h'],
+                   src='combat.js (backstab), backstabOpen'),
+    'ground': dict(what='A circle on the ground that works on whoever stands in it.',
+                   rows=['damage', 'heal', 'radius', 'duration', 'cooldown'], crit='IF_DAMAGE', target=False,
+                   look='ground_circle', net=['c', 'h', 'gr'], src='combat.js (ground), update.js:98'),
+    'trap':   dict(what='A trap at your feet: the first mob to step in is hit and bleeds.', rows=['damage', 'cooldown'],
+                   crit='ALWAYS', target=False, look='trap', net=['c', 'h'], src='combat.js (trap), update.js:113'),
+    # Getting about, hiding, health for mana
+    'blink':  dict(what='Moves you a short way at once.', rows=['cooldown'], crit='NEVER', target=False, look='blink',
+                   net=['c'], src='combat.js (blink) and blink()'),
+    'stealth': dict(what="You hide: monsters don't notice you until you attack or get hit.", rows=['cooldown'],
+                   crit='NEVER', target=False, look='smoke', net=['c'], src='combat.js (stealth), hidden()'),
+    'evade':  dict(what='Everything fighting you loses track of you for a moment.', rows=['duration', 'cooldown'],
+                   crit='NEVER', target=False, look='smoke', net=['c', 'h'], src='combat.js (evade), update.js:171'),
+    'canni':  dict(what='Trades health for mana.', rows=['cooldown'], crit='NEVER', target=False, look='mana_burst',
+                   net=['c'], src='combat.js (canni)'),
+    # Pets, sleep, fear and songs
+    'lifetap': dict(what='Hits your target and heals you for a share of it.', rows=['damage', 'cooldown', 'cast_range'],
+                   crit='ALWAYS', target=True, look='lifetap', net=['c', 'h'], src='combat.js (lifetap)'),
+    'pet':    dict(what='Calls a pet that fights for you.', rows=['cast_time', 'cooldown'], crit='NEVER', target=False,
+                   look='summon', net=['c'], src='combat.js raisePet, updatePet'),
+    'petheal': dict(what='Heals your pet.', rows=['heal', 'cooldown', 'cast_time'], crit='NEVER', target=False,
+                   look='pet_heal', net=['c'], src='combat.js (petheal)'),
+    'petbuff': dict(what='Your pet attacks faster for a while.', rows=['duration', 'cooldown'], crit='NEVER', target=False,
+                   look='pet_glow', net=['c'], src='combat.js (petbuff)'),
+    'detonate': dict(what='Your pet blows up and hits everything around it.', rows=['damage', 'radius', 'cooldown'],
+                   crit='ALWAYS', target=False, look='explosion', net=['c', 'h'], src='combat.js (detonate)'),
+    'mez':    dict(what='Puts your target to sleep. Anything that hits it wakes it.', rows=['duration', 'cooldown', 'cast_range'],
+                   crit='NEVER', target=True, look='sleep_stars', net=['c', 'h'], src='combat.js (mez)'),
+    'charm':  dict(what='Your target fights for you until the charm breaks; then it comes for you.',
+                   rows=['duration', 'cooldown', 'cast_time', 'cast_range'], crit='NEVER', target=True, look='charm',
+                   net=['c', 'h'], src='combat.js charmMob, releaseCharm'),
+    'decoy':  dict(what='A see-through copy of you that nearby monsters attack instead.', rows=['duration', 'cooldown'],
+                   crit='NEVER', target=False, look='phantasm', net=['c'], src='combat.js (decoy), victimSolo'),
+    'fear':   dict(what='Your target runs from you.', rows=['duration', 'cooldown', 'cast_range'], crit='NEVER', target=True,
+                   look='fear', net=['c', 'h'], src='combat.js (fear), path.js fearThink'),
+    'feign':  dict(what='You drop to the ground and your foes lose interest.', rows=['cooldown'], crit='NEVER', target=False,
+                   look='feign', net=['c'], src='combat.js (feign), shroudStart, update.js:29'),
+    'song':   dict(what='A song that pulses every 3 seconds until you stop it (two at once).', rows=['heal', 'damage', 'radius'],
+                   crit='NEVER', target=False, look='song_notes', net=['c', 'sg'], src='combat.js (song), songPulse'),
+    'crescendo': dict(what='Your songs end in one big pulse.', rows=['cooldown'], crit='NEVER', target=False, look='crescendo',
+                   net=['c', 'h'], src='combat.js (crescendo), songPulse'),
 }
 
 # Monster think ladder, in the exact order of update.js:183-197. (flag, behaviour kind, can it take the whole tick).
@@ -258,12 +316,14 @@ def ability_props(ab, tres):
     return props, params
 
 
-def fork_overrides(sets):
+def fork_overrides(sets, tres):
     """A fork's `set` in AbilityDef field names, so with_overrides() can apply it with set()."""
     out = {}
     for k, v in sets.items():
         f = AB_FIELDS.get(k)
-        if f is None:
+        if k == 'kind':                                  # a side that turns the ability into another kind (Wild Regrowth)
+            out['kind'] = tres.ext_ref('Resource', res_path('ability_kinds', v))
+        elif f is None:
             out[k] = v
         elif f in AB_PACKED:
             out[f] = Packed('PackedFloat64Array', v)
@@ -366,7 +426,7 @@ def build(d):
                 sid = 'fork_%d_%s' % (f['lvl'], o['id'])
                 opts.append(t.sub(sid, [('script', t.script('fork_option_def')), ('id', Name(o['id'])),
                                         ('display_name', o['name']), ('description', o['desc']),
-                                        ('overrides', fork_overrides(o['set']))]))
+                                        ('overrides', fork_overrides(o['set'], t))]))
                 if f['ab'] not in [a['id'] for a in C['abilities']]:
                     report['oddities'].append('fork %s L%d names unknown ability %s' % (cid, f['lvl'], f['ab']))
             fork_subs.append(t.sub('fork_%d' % f['lvl'], [('script', t.script('fork_def')), ('level', f['lvl']),
@@ -392,7 +452,7 @@ def build(d):
 
     # Monsters and their loot tables
     own_item = {it['src']: iid for iid, it in d['ITEMS'].items() if it.get('src')}
-    mob_ids = sorted({m for a in PILOT_AREAS for m in area_monsters(d, a)})
+    mob_ids = sorted({m for a in PILOT_AREAS for m in area_monsters(d, a)} | set(MADE_MONSTERS))
     item_ids = set()
     for mid in mob_ids:
         M = d['TYPES'][mid]
@@ -468,7 +528,7 @@ def build(d):
         props = [('script', sc), ('id', Name(nid))]
         if nid != mid:
             props.append(('js_id', Name(mid)))
-        props += [('display_name', M['name']), ('look_id', Name(M['img'])),
+        props += [('display_name', M['name']), ('look_id', Name(new_id(M['img']))),
                   ('levels', Raw('Vector2i(%d, %d)' % tuple(M['lv']))), ('hp', float(M['hp'])),
                   ('hp_per_level', float(M['hpl'])), ('damage', float(M['dmg'])), ('damage_per_level', float(M['dmgl'])),
                   ('speed', float(M['spd'])), ('aggro', float(M['aggro'])), ('armor', float(M.get('armor', 0))),
@@ -530,7 +590,9 @@ def build(d):
         pools[cid] = {r: [new_id(i) for i in d['ITEM_ORDER'] if d['ITEMS'][i]['rar'] == r and in_pool(i, d['ITEMS'][i])
                           and for_me(d['ITEMS'][i], cid, C, d['WPN_OF'])] for r in ('common', 'uncommon', 'rare')}
     tuning = {k: d[k] for k in ('XP_KILL', 'KILLS_PER_LEVEL', 'LEVEL_CAP', 'STD_MOB', 'TOUGH_RANGE', 'AREA_XP', 'AGGRO',
-                                'STATS', 'CRIT', 'MOBX', 'ROLL', 'LVGAP', 'CAST_PUSH', 'DOT_TICK', 'GCD', 'PSPEED', 'BUFFX',
+                                'STATS', 'CRIT', 'MOBX', 'ROLL', 'LVGAP', 'CAST_PUSH', 'DOT_TICK', 'HOT_TICK',
+                                'ROOT_BREAK', 'HASTE', 'SONG_EVERY', 'PET_BURN', 'CHARM_X', 'FEIGN', 'XR', 'LIFETAP_HEAL',
+                                'SKELETON', 'MANA_GROW', 'MANA_REGEN', 'GCD', 'PSPEED', 'BUFFX',
                                 'ARRIVE', 'WADE', 'GROUP_XP', 'SOUL_XP', 'SOUL_FREE_LV', 'SOUL_TOUCH', 'ZONE_OF')}
     # Changing areas and the rat tunnel's fight: js/path.js RIM (walking into a hole), js/world.js HOLE_CLIMB (seconds a rat takes
     # out of its wall hole) and SUMMON_TEXT (what a named's spot says), items.js chests per map. Only the pilot maps' own.
@@ -557,6 +619,10 @@ def build(d):
         'monsters': {m: {'hp': d['TYPES'][m]['hp'], 'hpl': d['TYPES'][m]['hpl'], 'dmg': d['TYPES'][m]['dmg'],
                          'behaviours': [k for f, k, _ in BEHAVIOUR_CHAIN if d['TYPES'][m].get(f)] + ['chase_and_swing']}
                      for m in mob_ids},
+        'classes': {c: {'hp': d['CLASSES'][c]['hp'], 'mana': d['CLASSES'][c].get('mana'), 'ac': d['CLASSES'][c]['ac'],
+                        'abilities': [[new_id(a['id']), a['kind'], a.get('mana', 0), a.get('dmg'), a.get('cd')]
+                                      for a in d['CLASSES'][c]['abilities']],
+                        'forks': [f['ab'] for f in d['FORKS'].get(c, [])]} for c in PILOT_CLASSES},
         'items': len(item_ids),
         'loot_junk_chance': L['junk'],
     }

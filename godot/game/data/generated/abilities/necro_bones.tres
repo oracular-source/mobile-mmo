@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/buff.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"bones"
+kind = ExtResource("2")
+buff = &"bones"
+cast_time = 0.0
+has_cooldown = true
+cooldown = PackedFloat64Array(20.0, 12.0, 0.6)
+color = Color(0.9098039, 0.8862745, 0.8117647, 1)
+duration = PackedFloat64Array(30.0, 0.0)
+icon = &"ribcage"
+level = 11
+mana = 10.0
+display_name = "Bone Shield"
+short_name = "BoneSh"
+tag = "Soaks the next 3 hits"
+targeted = false
+params = {
+"soakEach": [10, 3],
+"soakHits": 3
+}

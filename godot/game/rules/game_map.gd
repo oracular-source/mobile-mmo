@@ -26,8 +26,16 @@ var enter_text: String = ""          # what the log says when you walk in
 var holes: Array[Vector2] = []       # rat holes in the walls: the open floor just below each
 var exits: Array = []                # the ways out (area.json exits: to, at, trigger_tiles or pit_px, arrive_px)
 var exit_tiles: Dictionary = {}      # Vector2i tile -> index in exits
+var npcs: Array = []                 # townsfolk where they stand (area.json npcs_px), looks only for now
+var objects: Array = []              # buildings and props (area.json objects), for rules that ask what stands where
+var bars: Array = []                 # gates barred from one side (area.json bars)
+var seals: Array = []                # ways shut until a named falls (area.json seals)
+var joins: Array = []                # borders that meet the next area tile for tile (area.json join)
+var instance: bool = false           # a dungeon: a fresh run each time you come in from outside
+var fence_tile := PackedByteArray()  # w * h, 1 = a wall or fence: a shout does not carry past
 var spawns: Array = []               # the area's spawn lines (area.json), read by GameState.load_spawns
 var summons: Array[Dictionary] = []  # where a key calls a named back (summon.gd): {type, spawn, key, object, tiles: Rect2i}
+var changed := Rect2i()              # the tiles changed since the walk grid was last worked out
 var version: int = 0                 # bumps when collision changes, so path grids rebuild
 
 
@@ -55,6 +63,7 @@ static func from_area(area: RefCounted, zone_id: String) -> GameMap:
 	m.wet_w = area.coarse_w
 	m.water_tile.resize(m.w * m.h)
 	m.wall_tile.resize(m.w * m.h)
+	m.fence_tile.resize(m.w * m.h)
 	m.slow_tile = area.slow.duplicate()
 	for ty in m.h:
 		var row: String = area.tiles[ty]
@@ -63,6 +72,7 @@ static func from_area(area: RefCounted, zone_id: String) -> GameMap:
 			var lg: Dictionary = area.legend.get(row[tx], {})
 			var tags: Array = lg.get("tags", [])
 			m.wall_tile[ty * m.w + tx] = 1 if tags.has("wall") else 0
+			m.fence_tile[ty * m.w + tx] = 1 if tags.has("wall") or tags.has("border") else 0
 	m.spawns = area.spawns
 	for n: Dictionary in area.named:
 		if n.summon == "" or n.key == "":
@@ -72,6 +82,12 @@ static func from_area(area: RefCounted, zone_id: String) -> GameMap:
 				m.summons.append({"type": StringName(n.type), "spawn": int(n.spawn), "key": StringName(n.key), "object": StringName(n.summon),
 					"tiles": Rect2i(int(o.tile[0]), int(o.tile[1]), int(o.size[0]), int(o.size[1]))})
 				break
+	m.objects = area.objects
+	m.npcs = area.npcs
+	m.bars = area.bars
+	m.seals = area.seals
+	m.joins = area.joins
+	m.instance = bool(area.info.get("instance"))
 	m.display_name = area.name
 	var enter: Variant = area.info.get("enter")
 	m.enter_text = enter if enter is String else ""
@@ -107,6 +123,7 @@ static func arena() -> GameMap:
 	for b: Vector2i in [Vector2i(1, 1), Vector2i(24, 1), Vector2i(1, 18), Vector2i(24, 18), Vector2i(13, 1), Vector2i(13, 18)]:
 		m.set_solid_rect(b.x * T, b.y * T, T, T, 1)
 	m.version = 0
+	m.changed = Rect2i()
 	return m
 
 
@@ -115,7 +132,30 @@ func set_solid_rect(x0: int, y0: int, rw: int, rh: int, v: int) -> void:
 	for y in range(maxi(0, y0), mini(h_px, y0 + rh)):
 		for x in range(maxi(0, x0), mini(w_px, x0 + rw)):
 			solid[y * w_px + x] = v
+	_changed(x0, y0, rw, rh)
+
+
+## A rectangle of the grid as it is now, and putting it back (a gate that shuts and opens again).
+func get_solid_rect(r: Rect2i) -> PackedByteArray:
+	var out := PackedByteArray()
+	for y in range(r.position.y, r.end.y):
+		out.append_array(solid.slice(y * w_px + r.position.x, y * w_px + r.end.x))
+	return out
+
+
+func put_solid_rect(r: Rect2i, was: PackedByteArray) -> void:
+	var i := 0
+	for y in range(r.position.y, r.end.y):
+		for x in range(r.position.x, r.end.x):
+			solid[y * w_px + x] = was[i]
+			i += 1
+	_changed(r.position.x, r.position.y, r.size.x, r.size.y)
+
+
+func _changed(x0: int, y0: int, rw: int, rh: int) -> void:
 	version += 1
+	var t := Rect2i(floori(x0 / float(T)), floori(y0 / float(T)), 0, 0).expand(Vector2i(ceili((x0 + rw) / float(T)), ceili((y0 + rh) / float(T))))
+	changed = changed.merge(t) if changed.has_area() else t
 
 
 ## map.js blocked(): off the map counts as solid.
@@ -168,3 +208,16 @@ func sight_clear(ax: float, ay: float, bx: float, by: float) -> bool:
 		if wall_tile[ty * w + tx] == 1:
 			return false
 	return true
+
+
+## js/world.js wallBetween: a wall or fence stands on the line between two spots.
+func wall_between(a: Vector2, b: Vector2) -> bool:
+	if fence_tile.is_empty():
+		return false
+	var n := ceili(a.distance_to(b) / 4.0)
+	for i in range(1, n):
+		var q := a.lerp(b, float(i) / n) / T
+		var k := floori(q.y) * w + floori(q.x)
+		if k >= 0 and k < fence_tile.size() and fence_tile[k] == 1:
+			return true
+	return false

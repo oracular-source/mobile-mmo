@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AbilityKindDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_kind_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"decoy"
+card_what = "A see-through copy of you that nearby monsters attack instead."
+card_rows = PackedStringArray("duration", "cooldown")
+crit = 0
+needs_target = false
+look_id = &"phantasm"
+net_messages = PackedStringArray("c")
+js_source = "combat.js (decoy), victimSolo"

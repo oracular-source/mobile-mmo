@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"windtrousers"
+display_name = "Wind-step Trousers"
+rarity = &"rare"
+slot = &"legs"
+value = 80
+stackable = false
+armor_class = 3
+stamina = 2
+strength = 2
+dexterity = 2
+gear_group = &"monk"
+usable_by = PackedStringArray("monk")

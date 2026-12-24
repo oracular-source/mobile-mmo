@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/buff.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"thornskin"
+kind = ExtResource("2")
+buff = &"thornskin"
+cast_time = 0.0
+has_cooldown = true
+cooldown = PackedFloat64Array(6.0, 6.0, 0.0)
+color = Color(0.5607843, 0.7490196, 0.3529412, 1)
+duration = PackedFloat64Array(120.0, 0.0)
+icon = &"thornwrap"
+level = 11
+mana = 10.0
+display_name = "Thornskin"
+short_name = "Thrnskn"
+tag = "Damage shield (you or an ally)"
+targeted = false
+params = {
+"ally": 1,
+"val": [1.6, 0.65]
+}

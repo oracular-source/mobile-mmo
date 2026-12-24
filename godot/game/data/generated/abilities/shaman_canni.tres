@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/canni.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"canni"
+kind = ExtResource("2")
+cast_time = 0.0
+has_cooldown = true
+cooldown = PackedFloat64Array(8.0, 5.0, 0.3)
+color = Color(0.6392157, 0.145098, 0.1843137, 1)
+icon = &"mana"
+level = 11
+mana = 0.0
+display_name = "Spirit Offering"
+short_name = "Offer"
+tag = "Health for mana"
+targeted = false
+params = {
+"hpCost": 0.15,
+"ratio": 1.2
+}

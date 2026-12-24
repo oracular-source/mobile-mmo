@@ -26,7 +26,45 @@ var auto_attack: bool = false
 var pose_ability: StringName          # which ability the swing or cast pose belongs to (the screen picks its pictures)
 var cast: Dictionary = {}            # a cast bar: {a, target, time}; empty = not casting
 var queued: Dictionary = {}          # a tapped skill waiting for the wait to end: {a, until}
+var pets: Array[PetModel] = []       # first = the main one; only pets.gd changes them
+var pet_haste: float = 0.0           # Burnout's own speed, drain and splash (forks); 0 = the usual speed, none
+var pet_drain: float = 0.0
+var pet_splash: float = 0.0
+var steal_x: float = 0.0             # the Enchanter's passive: speed the pet has stolen, and for how long
+var steal_t: float = 0.0
+var decoy: DecoyModel = null
+var mez_nearest_add: bool = false    # Settings "Mez: nearest add"
+var lying: bool = false              # Feign Death or Grave Shroud (feign.gd)
+var shroud: bool = false             # ...the Shroud: they turn on your pet and come back after
+var feign_t: float = 0.0
+var feign_keep: int = -1             # the monster a split keeps
+var feign_stun: float = 0.0
+var feign_still: float = 0.0
+var songs: Array[StringName] = []    # playing now, oldest first (songs.gd)
+var song_next: float = 0.0
+var note_up: bool = false            # the next pulse is stronger (the Bard's passive)
+var tempo: float = 0.0
 var target_id: int = -1
+var heading: Vector2 = Vector2.ZERO  # the way you last walked or steered: Blink goes there (face turns to your target)
+var from_hide: bool = false          # the ability landing right now was used out of Hide
+var build: int = 0                   # the class passive's build-up (passives.gd)
+var build_at: float = 0.0
+var quick_until: float = 0.0         # Monk: your next skill has the short wait until then
+var late_hits: Array[Dictionary] = []   # a flurry's punches still on their way (kinds/hits.gd)
+var hots: Array[Dictionary] = []     # heals over time on you: {id, name, t, next, heal, holy, holy_all}
+var ward_t: float = 0.0              # Warding Renew: the next big hit is blocked
+var over_shield: float = 0.0         # Verdant Touch: healing past full, as a shield
+var over_shield_t: float = 0.0
+var mana_soak: float = 1.0           # Mana Shield: damage soaked per point of mana
+var soak: Dictionary = {}            # Bone Shield: {buff, name, n, each}: the next n hits lose up to `each`
+var thorns: Dictionary = {}          # buff id -> {name, dmg}: what hits you takes this back (Thornskin, Flame Shield)
+var retal: float = 0.0               # Retaliation (fork): the same while in Defensive Stance
+var ambush_x: float = 0.0            # Ambush (fork): your next Backstab is a sure crit
+var kidney: int = 0                  # Kidney Shot (fork): Backstabs left that work from any side
+var kidney_t: float = 0.0
+var spare_t: float = 0.0             # Double Hop (fork): seconds until the second hop is back
+var wrath: Dictionary = {}           # Divine Wrath (fork): {t, dmg, r}: the aura ends in a blast
+var mana_drain: Dictionary = {}      # Mind Drain (fork): {mob, x}: mana back while it is slowed
 var goal: Vector2 = Vector2.INF      # where a move order walks to; INF = standing
 var steer: Vector2 = Vector2.ZERO    # a held joystick/key direction; ZERO = none
 var stuck_t: float = 0.0
@@ -59,7 +97,33 @@ func stat(k: StringName) -> float:
 
 
 func max_hp() -> float:
-	return Rules.max_hp(cls, lvl, stat(&"stamina"))
+	return Rules.max_hp(cls, lvl, stat(&"stamina"), Rules.WARD_HP if buff(&"ward") > 0.0 else 1.0)
+
+
+func hidden() -> bool:
+	return buff(&"hide") > 0.0
+
+
+func hot(id: StringName) -> bool:
+	return hots.any(func(o: Dictionary) -> bool: return o.id == id)
+
+
+## Everything a death takes off you (combat.js:324): buffs, shields, heals over time, build-ups.
+func forget_fight() -> void:
+	buffs.clear()
+	hots.clear()
+	late_hits.clear()
+	thorns.clear()
+	soak = {}
+	wrath = {}
+	mana_drain = {}
+	ls_used = false
+	build = 0
+	quick_until = 0.0
+	ward_t = 0.0
+	over_shield = 0.0
+	ambush_x = 0.0
+	kidney = 0
 
 
 func max_mp() -> float:

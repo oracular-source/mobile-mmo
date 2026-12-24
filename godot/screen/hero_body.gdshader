@@ -9,5 +9,5 @@ void vertex() {
 
 void fragment() {
 	float n = floor(texture(TEXTURE, UV).r * 255.0 + 0.5);
-	COLOR = n < 0.5 ? vec4(0.0) : texture(palette, vec2((n + 0.5) / 64.0, 0.5)) * tint;
+	COLOR = n < 0.5 ? vec4(0.0) : texture(palette, vec2((n + 0.5) / float(textureSize(palette, 0).x), 0.5)) * tint;
 }

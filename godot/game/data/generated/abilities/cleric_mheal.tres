@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/heal.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"mheal"
+kind = ExtResource("2")
+cast_time = 1.5
+has_cooldown = true
+cooldown = PackedFloat64Array(5.0, 2.0, 0.4)
+color = Color(1.0, 0.9137255, 0.6588235, 1)
+heal = PackedFloat64Array(16.0, 7.0)
+icon = &"heal"
+level = 1
+mana = 7.5
+display_name = "Minor Heal"
+short_name = "Heal"
+tag = "Heal"
+targeted = false
+params = {
+"holy": 0.6
+}

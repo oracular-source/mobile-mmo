@@ -1,0 +1,130 @@
+[gd_resource type="Resource" script_class="ClassDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/class_def.gd" id="1"]
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="2"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/monk_palm.tres" id="3"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/monk_mmend.tres" id="4"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/monk_fkick.tres" id="5"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/monk_mfeign.tres" id="6"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/monk_sweep.tres" id="7"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/monk_flurry.tres" id="8"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/monk_deflect.tres" id="9"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/monk_dragon.tres" id="10"]
+[ext_resource type="Script" path="res://game/data/defs/fork_option_def.gd" id="11"]
+[ext_resource type="Script" path="res://game/data/defs/fork_def.gd" id="12"]
+
+[sub_resource type="Resource" id="fork_10_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Perfect Split"
+description = "When you stand up, the mob you kept is stunned for 2s."
+overrides = {
+"standStun": 2
+}
+
+[sub_resource type="Resource" id="fork_10_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Still Water"
+description = "You get health back fast while you lie there: a rest in the middle of a fight."
+overrides = {
+"still": 0.08
+}
+
+[sub_resource type="Resource" id="fork_10"]
+script = ExtResource("12")
+level = 10
+ability_id = &"mfeign"
+options = Array[ExtResource("11")]([SubResource("fork_10_a"), SubResource("fork_10_b")])
+
+[sub_resource type="Resource" id="fork_12_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Hundred Fists"
+description = "More punches on one mob."
+overrides = {
+"beat": [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35],
+"damage": PackedFloat64Array(2.48, 1.03),
+"hits": 7,
+"tag": "Seven punches"
+}
+
+[sub_resource type="Resource" id="fork_12_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Whirling Flurry"
+description = "Six punches spread across every mob around you."
+overrides = {
+"beat": [0.04, 0.15, 0.26, 0.37, 0.48, 0.59],
+"hits": 6,
+"spread": 24,
+"tag": "Six punches around you"
+}
+
+[sub_resource type="Resource" id="fork_12"]
+script = ExtResource("12")
+level = 12
+ability_id = &"flurry"
+options = Array[ExtResource("11")]([SubResource("fork_12_a"), SubResource("fork_12_b")])
+
+[sub_resource type="Resource" id="fork_14_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Tiger Leap"
+description = "If the mob you leap at dies within 3s, Flying Kick is ready again."
+overrides = {
+"damage": PackedFloat64Array(6.83, 2.69),
+"tiger": 3
+}
+
+[sub_resource type="Resource" id="fork_14_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Crane Kick"
+description = "Landing stuns every mob near you for 1.5s."
+overrides = {
+"beat": [0.13, 0.33],
+"crane": 1.5,
+"craneR": 24,
+"damage": PackedFloat64Array(3.11, 1.24),
+"hits": 2
+}
+
+[sub_resource type="Resource" id="fork_14"]
+script = ExtResource("12")
+level = 14
+ability_id = &"fkick"
+options = Array[ExtResource("11")]([SubResource("fork_14_a"), SubResource("fork_14_b")])
+
+[resource]
+script = ExtResource("1")
+id = &"monk"
+display_name = "Monk"
+role = "Melee"
+solo = "Steady"
+blurb = "Fast fists, no armor. Pull a group, Feign Death, fight the one that stays."
+description = "Fast fists, no armor. Pull a group, then Feign Death: everything walks home except your target. Solo: good, one mob at a time."
+sprite = &"monk"
+hp = PackedFloat64Array(50.0, 14.0)
+has_mana = false
+armor_class = 4.0
+regen = 1.4
+caster = false
+gear_groups = PackedStringArray("monk")
+weapon_type = &"wraps"
+crit_chance = 0.05
+passive = {}
+params = {
+"combo": {
+"by": ["palm", "fkick"],
+"cut": {
+"flurry": 1
+},
+"gcd": 1.05,
+"main": "palm",
+"t": 6
+}
+}
+loadout = PackedStringArray("palm", "mmend", "fkick", "mfeign", "sweep", "flurry", "deflect", "dragon")
+abilities = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10")])
+forks = Array[ExtResource("12")]([SubResource("fork_10"), SubResource("fork_12"), SubResource("fork_14")])

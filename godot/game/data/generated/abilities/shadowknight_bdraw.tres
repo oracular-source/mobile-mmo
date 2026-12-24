@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/cleave.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"bdraw"
+kind = ExtResource("2")
+cast_time = 0.0
+has_cooldown = true
+cooldown = PackedFloat64Array(90.0, 60.0, 2.0)
+color = Color(0.4784314, 0.0588235, 0.1098039, 1)
+damage = PackedFloat64Array(5.0, 2.0)
+icon = &"blooddraw"
+level = 9
+mana = 22.0
+display_name = "Blood Draw"
+radius = 28.0
+short_name = "BDraw"
+tag = "Area drain heal"
+targeted = false
+params = {
+"drain": [0.3, 0.15, 0.6]
+}

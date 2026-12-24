@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AbilityKindDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_kind_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"crescendo"
+card_what = "Your songs end in one big pulse."
+card_rows = PackedStringArray("cooldown")
+crit = 0
+needs_target = false
+look_id = &"crescendo"
+net_messages = PackedStringArray("c", "h")
+js_source = "combat.js (crescendo), songPulse"

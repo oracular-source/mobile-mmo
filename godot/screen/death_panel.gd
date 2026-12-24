@@ -87,6 +87,11 @@ func _end_warm() -> void:
 
 
 ## Fills the panel from a died event's data (or PlayerModel.death, the same thing).
+## Another character took over (class switch): not this one's death any more.
+func hide_panel() -> void:
+	_panel.visible = false
+
+
 func show_death(d: Dictionary) -> void:
 	_waiting = false
 	if _warming:

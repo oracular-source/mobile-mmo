@@ -1,0 +1,572 @@
+{
+ "area": "crypt",
+ "tile": 16,
+ "map_w_px": 704,
+ "map_h_px": 736,
+ "w_tiles": 44,
+ "h_tiles": 46,
+ "origin": [
+  352,
+  352
+ ],
+ "ground_size": [
+  1408,
+  1440
+ ],
+ "walk": [
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000011111111111111111111000011111100",
+  "00000000000011111111000111111111000011111100",
+  "00000000000011011101000110111011111111101100",
+  "00000000000011111111111111111111111111100000",
+  "00000000000011111111111111111111000000000000",
+  "00000000000011111111111111111111000000000000",
+  "00000000000011111111111111111111000000000000",
+  "00000000000011011000111100011011000000000000",
+  "00000000000011111111111111111111000000000000",
+  "00000000000011111111111111111111000000000000",
+  "00000000000011111111111111111111000000000000",
+  "00000000000000000000011000000000000000000000",
+  "00000000000000000111011011100000000000000000",
+  "00000000000000001101111110110000000000000000",
+  "00000000000000001111111111110000000000000000",
+  "00000000000000001011111111010000000000000000",
+  "00000000000000001111111111110000000000000000",
+  "00000000000000001101111110110000000000000000",
+  "00000000000000000111111111100000000000000000",
+  "00000000000000000000011000000000000000000000",
+  "00111011110111111111011011111111101111111000",
+  "00111111110100110111111111101100101111111100",
+  "00000110000100110101100110101100101100111100",
+  "00111111110111111101111110111111101111111000",
+  "00111111111111111111111111111111111111111100",
+  "00111111111111111011111111111110111111111100",
+  "00000110000111111011111110111110101100111100",
+  "00111111110111111111111110111111101111111100",
+  "00111111110101110110100111011001101111111100",
+  "00111111110101110110111111011001101111111000",
+  "00000110000000000000000000000000001111111100",
+  "00111111110000000000000000000000001111111100",
+  "00111111110000000000000000000000001111111100",
+  "00000110000000000000000000000000000001100000",
+  "00000110000000000111111111100000000001100000",
+  "00000110000000001111111100110000000001100000",
+  "00000111111111111111111111111111111111100000",
+  "00000111111111111111111111111111111111100000",
+  "00000000000000001111111111110000000000000000",
+  "00000000000000001111111111110000000000000000",
+  "00000000000000000111111111100000000000000000",
+  "00000000000000000000011000000000000000000000",
+  "00000000000000000000000000000000000000000000",
+  "00000000000000000000000000000000000000000000"
+ ],
+ "hit": {
+  "img": "hit.png",
+  "cell_px": 1,
+  "w": 704,
+  "h": 736,
+  "note": "black = solid. One pixel per collision cell of cell_px game pixels, map space (no margin: cell (0,0) = origin). This is what the game's blocked() reads; walk is only the coarse tile map."
+ },
+ "start": [
+  696,
+  1032
+ ],
+ "start_map_px": [
+  344,
+  680
+ ],
+ "tint": {
+  "amb": 0.22,
+  "col": "2,4,14",
+  "text": "#9fb4ee",
+  "spill": 0.35,
+  "reach": 2.6
+ },
+ "tint_name": "crypt",
+ "blend": [],
+ "light_composite": "Draw order, all at 1 game px = 1 px: ground.png; then things (and the player and mobs) sorted by sort_y; then light.png over everything with NORMAL alpha blending (out = scene*(1-a) + rgb*a); then glow.png with ADDITIVE blending (out += glow.rgb; it is already multiplied by its strength, black adds nothing); then the flames. light.png already contains the ambient tint (rgb = tint.col, alpha = 1 - tint.amb in the open dark), the border fades toward the neighbours' tints (blend) and every fixed light cut out of it, so do not add the tint again. Moving lights (spell glows, mobs that carry light) are not in it: in the game each is a radial stamp that cuts the darkness by min(1, v*v*0.9/(1-amb)) and adds warm (255,150,60) at alpha v*v*w/255, v = max(0, 1 - hypot(dx, dy*1.15)/r).",
+ "flicker": "Every frame fl = 1 + 0.04*sin(9t) + 0.02*sin(23t) (t in seconds). For each light in lights with w > 0, when a = (fl - 0.95)*3 > 0, add (additively) a warm stamp of radius rr = max(6, round(r*0.45)) centred on (x, y): colour (255,150,60), alpha a*w/255 * v*v, v = max(0, 1 - hypot(dx, dy*1.15)/rr). The baked light itself does not flicker.",
+ "lights": [
+  {
+   "x": 520,
+   "y": 963,
+   "r": 50,
+   "w": 32,
+   "c": 0
+  },
+  {
+   "x": 888,
+   "y": 963,
+   "r": 50,
+   "w": 32,
+   "c": 0
+  },
+  {
+   "x": 448,
+   "y": 706,
+   "r": 30,
+   "w": 22,
+   "c": 0
+  },
+  {
+   "x": 920,
+   "y": 707,
+   "r": 50,
+   "w": 32,
+   "c": 0
+  },
+  {
+   "x": 1000,
+   "y": 707,
+   "r": 50,
+   "w": 32,
+   "c": 0
+  },
+  {
+   "x": 680,
+   "y": 702,
+   "r": 56,
+   "w": 30,
+   "c": 0
+  },
+  {
+   "x": 728,
+   "y": 702,
+   "r": 56,
+   "w": 30,
+   "c": 0
+  },
+  {
+   "x": 584,
+   "y": 707,
+   "r": 50,
+   "w": 32,
+   "c": 0
+  },
+  {
+   "x": 824,
+   "y": 707,
+   "r": 50,
+   "w": 32,
+   "c": 0
+  },
+  {
+   "x": 680,
+   "y": 574,
+   "r": 56,
+   "w": 30,
+   "c": 0
+  },
+  {
+   "x": 728,
+   "y": 574,
+   "r": 56,
+   "w": 30,
+   "c": 0
+  },
+  {
+   "x": 648,
+   "y": 414,
+   "r": 56,
+   "w": 30,
+   "c": 0
+  },
+  {
+   "x": 760,
+   "y": 414,
+   "r": 56,
+   "w": 30,
+   "c": 0
+  },
+  {
+   "x": 632,
+   "y": 498,
+   "r": 34,
+   "w": 22,
+   "c": 0
+  },
+  {
+   "x": 775,
+   "y": 498,
+   "r": 34,
+   "w": 22,
+   "c": 0
+  },
+  {
+   "x": 704,
+   "y": 1040,
+   "r": 125,
+   "w": 0,
+   "c": 46
+  },
+  {
+   "x": 1008,
+   "y": 416,
+   "r": 62,
+   "w": 0,
+   "c": 46
+  },
+  {
+   "x": 1008,
+   "y": 403.2,
+   "r": 140,
+   "w": 0,
+   "c": 24
+  }
+ ],
+ "flames": [
+  {
+   "x": 520,
+   "y": 947,
+   "sort_y": 946,
+   "big": 0,
+   "tiny": 0,
+   "lamp": 0,
+   "camp": 0,
+   "hidden": false,
+   "kind": "sconce",
+   "front_y": null
+  },
+  {
+   "x": 888,
+   "y": 947,
+   "sort_y": 946,
+   "big": 0,
+   "tiny": 0,
+   "lamp": 0,
+   "camp": 0,
+   "hidden": false,
+   "kind": "sconce",
+   "front_y": null
+  },
+  {
+   "x": 444,
+   "y": 704,
+   "sort_y": 703,
+   "big": 0,
+   "tiny": 1,
+   "lamp": 0,
+   "camp": 0,
+   "hidden": false,
+   "kind": "mourner_shrine",
+   "front_y": null
+  },
+  {
+   "x": 448,
+   "y": 705,
+   "sort_y": 704,
+   "big": 0,
+   "tiny": 1,
+   "lamp": 0,
+   "camp": 0,
+   "hidden": false,
+   "kind": "mourner_shrine",
+   "front_y": null
+  },
+  {
+   "x": 451,
+   "y": 704,
+   "sort_y": 703,
+   "big": 0,
+   "tiny": 1,
+   "lamp": 0,
+   "camp": 0,
+   "hidden": false,
+   "kind": "mourner_shrine",
+   "front_y": null
+  },
+  {
+   "x": 920,
+   "y": 691,
+   "sort_y": 690,
+   "big": 0,
+   "tiny": 0,
+   "lamp": 0,
+   "camp": 0,
+   "hidden": false,
+   "kind": "sconce",
+   "front_y": null
+  },
+  {
+   "x": 1000,
+   "y": 691,
+   "sort_y": 690,
+   "big": 0,
+   "tiny": 0,
+   "lamp": 0,
+   "camp": 0,
+   "hidden": false,
+   "kind": "sconce",
+   "front_y": null
+  },
+  {
+   "x": 680,
+   "y": 707,
+   "sort_y": 706,
+   "big": 1,
+   "tiny": 0,
+   "lamp": 0,
+   "camp": 0,
+   "hidden": false,
+   "kind": "brazier",
+   "front_y": null
+  },
+  {
+   "x": 728,
+   "y": 707,
+   "sort_y": 706,
+   "big": 1,
+   "tiny": 0,
+   "lamp": 0,
+   "camp": 0,
+   "hidden": false,
+   "kind": "brazier",
+   "front_y": null
+  },
+  {
+   "x": 584,
+   "y": 691,
+   "sort_y": 690,
+   "big": 0,
+   "tiny": 0,
+   "lamp": 0,
+   "camp": 0,
+   "hidden": false,
+   "kind": "sconce",
+   "front_y": null
+  },
+  {
+   "x": 824,
+   "y": 691,
+   "sort_y": 690,
+   "big": 0,
+   "tiny": 0,
+   "lamp": 0,
+   "camp": 0,
+   "hidden": false,
+   "kind": "sconce",
+   "front_y": null
+  },
+  {
+   "x": 680,
+   "y": 579,
+   "sort_y": 578,
+   "big": 1,
+   "tiny": 0,
+   "lamp": 0,
+   "camp": 0,
+   "hidden": false,
+   "kind": "brazier",
+   "front_y": null
+  },
+  {
+   "x": 728,
+   "y": 579,
+   "sort_y": 578,
+   "big": 1,
+   "tiny": 0,
+   "lamp": 0,
+   "camp": 0,
+   "hidden": false,
+   "kind": "brazier",
+   "front_y": null
+  },
+  {
+   "x": 648,
+   "y": 419,
+   "sort_y": 418,
+   "big": 1,
+   "tiny": 0,
+   "lamp": 0,
+   "camp": 0,
+   "hidden": false,
+   "kind": "brazier",
+   "front_y": null
+  },
+  {
+   "x": 760,
+   "y": 419,
+   "sort_y": 418,
+   "big": 1,
+   "tiny": 0,
+   "lamp": 0,
+   "camp": 0,
+   "hidden": false,
+   "kind": "brazier",
+   "front_y": null
+  },
+  {
+   "x": 628,
+   "y": 489,
+   "sort_y": 488,
+   "big": 0,
+   "tiny": 1,
+   "lamp": 0,
+   "camp": 0,
+   "hidden": false,
+   "kind": "feast_table",
+   "front_y": 507
+  },
+  {
+   "x": 636,
+   "y": 491,
+   "sort_y": 506.99,
+   "big": 0,
+   "tiny": 1,
+   "lamp": 0,
+   "camp": 0,
+   "hidden": false,
+   "kind": "feast_table",
+   "front_y": null
+  },
+  {
+   "x": 779,
+   "y": 489,
+   "sort_y": 488,
+   "big": 0,
+   "tiny": 1,
+   "lamp": 0,
+   "camp": 0,
+   "hidden": false,
+   "kind": "feast_table",
+   "front_y": 507
+  },
+  {
+   "x": 771,
+   "y": 491,
+   "sort_y": 506.99,
+   "big": 0,
+   "tiny": 1,
+   "lamp": 0,
+   "camp": 0,
+   "hidden": false,
+   "kind": "feast_table",
+   "front_y": null
+  }
+ ],
+ "flame_strips": {},
+ "flame_strips_note": "A flame with `strip` is a row of pictures in flames.png (top `y`, frames side by side; pixel 0,0 is white), not the drawn flame below: frame = floor(t * fps + phase) mod frames, its top-left at (x, y) + offset.",
+ "rat_holes": [],
+ "rat_holes_note": "Where Gnawbone's rats climb out (js/anim.js emergeDraw): mouth = [left, top, width] of the dark hole, floor_y = the floor line under it; x, y = where the rat really stands (same order and spots as rat_holes in area.json).",
+ "shafts": [],
+ "motes": [],
+ "glow_caps": [],
+ "live_glow_note": "Drawn live after the light, not in any picture here: shafts and motes = daylight beams and their dust (js/world.js drawGlows, A.shafts / A.motes), glow_caps = the breathing cap tops (glowCap; spots are offsets from x, y).",
+ "flames_note": "Flames are drawn after the light, unlit, animated (world.js glowFlame / flame): tiny = 1x2 px candle #ffb347 with a #ffe9a8 top pixel, flickering 6 fps; lamp = a 2x3 px #ffd27a/#ffb347 at (x+4, y-4); otherwise the flame() sprite (big for campfires and braziers). hidden = behind a tree crown, never drawn. sort_y: a character whose feet are south of it (y > sort_y) and overlaps it covers the flame: it is then drawn in the depth sort, before the darkness. front_y: the sort line of the first tree or building that always does so, or null.",
+ "fogs": [
+  {
+   "x": 528,
+   "y": 720,
+   "w": 352,
+   "h": 144
+  },
+  {
+   "x": 544,
+   "y": 384,
+   "w": 320,
+   "h": 64
+  }
+ ],
+ "fogs_note": "Live mist (area.js drawAreaFog): per fog rect, round(w*h/2600)+2 blobs 96x48, radial white-green rgba(190,210,205,0.55 -> 0) squashed to half height, at alpha 0.22, drifting sideways 18 px on a slow sine. Drawn on the ground under the things. Not in ground.png.",
+ "critters": [
+  {
+   "kind": "bat",
+   "x": 432,
+   "y": 784,
+   "n": 2
+  },
+  {
+   "kind": "bat",
+   "x": 960,
+   "y": 880,
+   "n": 1
+  },
+  {
+   "kind": "bat",
+   "x": 704,
+   "y": 768,
+   "n": 2
+  },
+  {
+   "kind": "bat",
+   "x": 704,
+   "y": 496,
+   "n": 2
+  },
+  {
+   "kind": "bat",
+   "x": 960,
+   "y": 400,
+   "n": 1
+  },
+  {
+   "kind": "moth",
+   "x": 920,
+   "y": 712,
+   "n": 2
+  },
+  {
+   "kind": "moth",
+   "x": 680,
+   "y": 584,
+   "n": 1
+  },
+  {
+   "kind": "moth",
+   "x": 648,
+   "y": 424,
+   "n": 2
+  },
+  {
+   "kind": "moth",
+   "x": 760,
+   "y": 424,
+   "n": 1
+  },
+  {
+   "kind": "moth",
+   "x": 448,
+   "y": 720,
+   "n": 1
+  }
+ ],
+ "exits": [
+  {
+   "name": "stairs_up",
+   "tx": 21,
+   "ty": 43,
+   "to": "graveyard"
+  },
+  {
+   "name": "back_tunnel",
+   "tx": 41,
+   "ty": 4,
+   "to": "wolfwood"
+  }
+ ],
+ "joins": [],
+ "sort_rule": "Things and characters are drawn north to south by their sort y (a thing: sort_y; a character: its feet y). Ties: characters first, then things, so a player at exactly sort_y is drawn behind the thing. So the player is behind a thing when player_feet_y <= sort_y. things.json is already in draw order (sort_y, then the game's list order).",
+ "fade_rule": "A thing with fades=true turns 40% opaque while the player (or their target) stands behind it: feet y < sort_y, x within box[0]-6..box[2]+6, feet y > box[1]+4 and feet y - 14 < box[3]. It eases each frame toward the goal by 1 - 0.8^(dt*60).",
+ "camera_zoom_default": 5,
+ "camera_zoom_note": "Screen DEVICE pixels per game pixel at Normal zoom = max(2, ceil(min(canvas_w, canvas_h) / 210) - 1), canvas = CSS size * min(3, devicePixelRatio). Measured here on a 390x844 CSS phone at dpr 3: canvas [1170, 2532], S = 5 device px per game px, view [234, 507] game px. The player can zoom one step closer or further.",
+ "notes": [
+  "All positions are in ground.png pixel space (top-left = 0,0); add origin to map pixels to get there.",
+  "ground.png includes 352 px of edge past every map side: the game's mirrored edge strips plus the neighbours' real ground past joined borders.",
+  "things include the edge woods and the neighbours' trees past joined borders (at the crossroads: Wolfwood north, graveyard west). Their crowns can reach past ground.png; positions may be negative.",
+  "live=true things animate in the game (a swinging bell, stable horses, the orb eye); they are exported as their still picture.",
+  "Not in these files (drawn live in the game): critters (moths, crows, frogs, owl), fog, flames, mobs, NPCs, the creek wading effect.",
+  "The game draws the light maps (2x2 px cells) with smoothing; light.png/glow.png are those maps as Chrome draws them at this alignment, so they can differ from a moving camera by at most a rounding step."
+ ],
+ "game_camera_at_shot": {
+  "camX": 227,
+  "camY": 417.8,
+  "S": 5,
+  "dpr": 3,
+  "VW": 234,
+  "VH": 507,
+  "px": 344,
+  "py": 680,
+  "zk": 1
+ }
+}

@@ -1,10 +1,12 @@
 class_name ActorView
 extends Node2D
-## One player or monster on screen. Reads its model (position, face, dir, pose, pose_at, walk clock, stun) and picks
+## One player, pet or monster on screen. Reads its model (position, face, dir, pose, pose_at, walk clock, stun) and picks
 ## the picture; never changes the model. The rules decide facing and the pose beat; this only maps them to a frame.
 ## No name over the head (owner rule). With no exported pictures it draws a coloured placeholder.
 
 const LOOK_SLOTS: Array[StringName] = [&"weapon", &"offhand", &"chest", &"head", &"legs"]   # the slots that show on a player
+const CALM_AFTER := 4.0            # seconds after his last blow a Bard takes his lute in hand again
+const SHEATH := 0.1               # ...with one quick beat as the rapier goes away or comes out
 const PLACEHOLDER := {&"rat": Color("#7a5a44"), &"beetle": Color("#3f5a3a"), &"ironshell": Color("#6d7076")}
 
 var model: Actor
@@ -17,6 +19,8 @@ var _d := "se"                    # the 8-way view showing now
 var _dead_t := -1.0               # real seconds since it fell (bodies outlive the model by a moment)
 var _tuck_at := -INF               # game time he last pulled into his shell
 var _phase := 0.0                 # idle loop phase (from the spawn spot, so a camp doesn't breathe in step)
+var _swings := 0                  # how many swings it has shown
+var _swung_at := -1.0
 var _shadow := Sprite2D.new()
 var _body := Sprite2D.new()
 # A player: his body (painted by his palette) and the gear over it (hero_set.gd).
@@ -24,11 +28,18 @@ var _hero: HeroSet
 var _gear: Node2D                 # draws what his hands hold, over _body
 var _worn: Array = [null]         # the item ids his look was last built from
 var _hands := {}                  # "w" / "o" -> that item's sheet
-var _mode := ""                   # what his hands hold: "", "w", "o", "wo"
+var _mode := ""                   # what his hands hold: "", "w", "o", "wo"; a Bard's lute held while calm: "l", "wl"
+var _fight_mode := ""             # the same, in a fight
 var _act := ""                    # the move he's playing (a hero.json clip)
 var _act_at := 0.0
 var _act_end := false             # the last beats of a cast bar's move
-var _punch := 0
+var _act_hold := {}               # it is a cast hold: {t: seconds of each part, f: its frames}
+var _act_from := Vector2.ZERO     # where he stood as it began (leaps are drawn from there)
+var _turns := 0                   # how many main attacks: punches take turns
+var _lie := {}                    # Feign Death / Grave Shroud: the act he lies down with
+var _fought := -99.0              # his last weapon move
+var _plays := -99.0               # a song's own move runs until then: the lute stays in his hands
+var _swap_at := -99.0             # when his lute changed place
 var _frame := -1
 var _shift := Vector2.ZERO
 var _shade := Vector2(0, 5)    # his shadow: x off the feet, half width
@@ -72,6 +83,30 @@ func height() -> float:
 ## The side picture's width in game pixels (the web game's im.w), for the target ring.
 func width() -> float:
 	return pics.width if pics else 16.0
+
+
+## What the effects ask (fx/): which move he is in and which beat of it (0 = the wind-up, or none), the view he is drawn in,
+## what his hands hold, and how tall his side picture is.
+var act: String:
+	get: return _act
+var act_beat := 0
+var act_view := 0
+
+
+func view_dir() -> String:
+	return _d
+
+
+func held(hand: String) -> String:
+	return _hands.get(hand, "")
+
+
+func holds(hand: String) -> bool:
+	return _hands.has(hand)
+
+
+func side_height() -> float:
+	return float(_hero.height) if _hero else pics.side_height if pics else 14.0
 
 
 ## Where the model stood before the last rules tick; the screen draws between that and now (rules tick 30 times a
@@ -119,6 +154,8 @@ func update_view(delta: float) -> void:
 	_pick_dir()
 	if model is MobModel:
 		_show_mob(model as MobModel)
+	elif model is PetModel:
+		_show_pet(model as PetModel)
 	else:
 		_show_player(model as PlayerModel)
 
@@ -126,17 +163,21 @@ func update_view(delta: float) -> void:
 ## 8 equal sectors on the rules' facing, staying in a sector until 6 degrees past its edge (no flicker).
 func _pick_dir() -> void:
 	var f := model.face
-	if f.length() < 0.01:
-		return
-	var a := atan2(f.y, f.x)
+	if f.length() >= 0.01:
+		_follow(atan2(f.y, f.x), deg_to_rad(6.0))
+
+
+## Turns to angle `a`, but only once it is `slack` past the line between two directions.
+func _follow(a: float, slack: float) -> void:
 	var cur := SpriteSet.ORDER.find(_d)
 	var off := absf(wrapf(a - cur * PI / 4.0, -PI, PI))
-	if cur < 0 or off > PI / 8.0 + deg_to_rad(6.0):
+	if cur < 0 or off > PI / 8.0 + slack:
 		_d = SpriteSet.ORDER[posmod(roundi(a / (PI / 4.0)), 8)]
 
 
 func _show(tex: Texture2D, anchor: Vector2, shadow: Texture2D, shadow_off: Vector2, nudge := Vector2.ZERO) -> void:
 	_body.texture = tex
+	_body.modulate.a = 1.0
 	_body.offset = -anchor
 	_body.position = nudge.round()
 	_shadow.texture = shadow
@@ -147,7 +188,7 @@ func _show(tex: Texture2D, anchor: Vector2, shadow: Texture2D, shadow_off: Vecto
 func _show_player(p: PlayerModel) -> void:
 	var e := pics.dir(_d)
 	var list: Array = e.walk if p.pose == &"walk" and not e.walk.is_empty() else e.stand
-	var i := int(p.walk / pics.walk_frame_s) % list.size() if p.pose == &"walk" else 0
+	var i := SpriteSet.frame_at(pics.walk_frames_s, p.walk, true) % list.size() if p.pose == &"walk" else 0
 	_show(list[i], e.anchor, e.shadow, e.shadow_off)
 
 
@@ -160,90 +201,219 @@ func _notification(what: int) -> void:
 
 
 ## A move starts: the rules landed one of his abilities. It plays to its end whatever his pose does meanwhile (a hit on
-## him doesn't cut it short, as in the web game).
+## him doesn't cut it short, as in the web game). Which move: hero_set.gd act(), all data, no class has code of its own.
 func _heard(kind: StringName, d: Dictionary) -> void:
 	if kind != &"cast" or d.player != model.id:
 		return
 	var p := model as PlayerModel
 	var a := p.ability(d.ability)
-	var clip := _clip_of(p, a)
-	if clip == "":
+	var e := _hero.act(p, a.id, _fight_mode) if a else {}
+	var clip: String = e.get("clip", "")
+	if e.has("cycle"):
+		clip = e.cycle[_turns % e.cycle.size()]
+		_turns += 1
+	if e.has("grow"):                         # a spell whose light grows with his level: its smaller sizes are clips too
+		var small := "%s@%d" % [clip, e.grow.filter(func(l: float) -> bool: return p.lvl >= l).size()]
+		clip = small if _hero.clips.has(small) else clip
+	if not _hero.clips.has(clip):
 		return
+	var c := _clip(clip)
 	_act = clip
 	_act_at = state.time
-	_act_end = _hero.clips[clip].has("end")
-	if not _act_end and not _hero.clips[clip].has("free"):
-		_turn_to(state.mob(p.target_id))
+	_act_from = model.pos()
+	_act_end = c.has("end")
+	_act_hold = _release(p, a, e.hold) if e.has("hold") else {}
+	_lie = e if e.has("lie") else {}
+	if a.melee:
+		_fought = state.time
+		_plays = -99.0
+	elif not c.f.has(_fight_mode):            # only drawn with the lute in his hands
+		_plays = state.time + (_sum(c.t) if c.t is Array else 0.0)
+	if e.get("face") == "pet" and not p.pets.is_empty():
+		_turn_at(p.pets[0].pos())
+	elif not _act_end and not c.has("free") and (_act_hold.is_empty() or (e.hold == "aim" and a.targeted)):
+		var t := state.mob(int(d.target)) if int(d.target) >= 0 else state.mob(p.target_id)
+		if t and not t.dead:
+			_turn_at(t.pos())
 
 
-## anim.js animPlayer, skillMove, punchPose: the main attack swings the weapon or throws the next punch; a skill plays its own.
-func _clip_of(p: PlayerModel, a: AbilityDef) -> String:
-	if a == null:
-		return ""
-	if a == p.main_attack():
-		if _mode.contains("w"):
-			return "main"
-		_punch = _punch % (2 if _mode == "o" else 3) + 1     # the third is a cross with his off hand: not with a shield on it
-		return "p%d" % _punch
-	var id := String(a.id)
-	if id == "cleave" and a.params.has("threatX"):
-		id = "whirl"
-	elif id == "cleave" and a.params.has("crack"):
-		id = "sunder"
-	elif id == "bash" and a.params.has("sweep"):
-		id = "sweep"
-	return id if _hero.clips.has(id) else ""
+func _turn_at(at: Vector2) -> void:
+	if at != model.pos():
+		_d = SpriteSet.ORDER[posmod(roundi((at - model.pos()).angle() / (PI / 4.0)), 8)]
 
 
-func _turn_to(t: MobModel) -> void:
-	if t and not t.dead and t.pos() != model.pos():
-		_d = SpriteSet.ORDER[posmod(roundi((t.pos() - model.pos()).angle() / (PI / 4.0)), 8)]
+# ---------- Cast holds (js/anim.js castHoldPose, castHoldFrame, glowLv): the staff goes up, holds by kind of spell, lets go ----------
+
+## The end of a cast: after a bar only the letting go; an instant spell first raises and holds a moment, longer the more
+## mana it takes. f: -1 = the hold itself.
+func _release(p: PlayerModel, a: AbilityDef, kind: String) -> Dictionary:
+	var h := _hero.hold
+	var up: float = h.frames.sumRaise if kind == "summon" else 0.0
+	var go: float = h.frames.sumUp if kind == "summon" else h.frames.up
+	if kind == "aim":
+		go = h.frames.aim[0] if a.cast_time <= 0.0 else 5.0
+	if a.cast_time > 0.0:
+		return {"t": [h.rel, h.follow], "f": [go, up], "kind": kind}
+	var size := 2.0 if a.mana >= h.big[1] else 1.0 if a.mana >= h.big[0] else 0.0
+	if a.mana > 0.0:                          # costs grow half as fast as the mana bar does
+		var bar := Rules.max_mp(p.cls, p.lvl) / maxf(1.0, Rules.max_mp(p.cls, 1))
+		size = minf(h.grow.max, size + h.grow.k * log(maxf(1.0, (1.0 + bar) / 2.0)) / log(2.0))
+	var i := mini(1, int(size))
+	return {"t": [h.raise, lerpf(h.hold[i], h.hold[i + 1], size - i), h.rel, h.follow], "f": [up, -1.0, go, up], "kind": kind}
+
+
+## Which frame of the hold shows, `at` seconds into a cast of `secs`.
+func _hold_frame(at: float, secs: float, kind: String) -> int:
+	var h := _hero.hold
+	var f: Dictionary = h.frames
+	if at < h.raise:
+		return int(f.sumRaise) if kind == "summon" else 0
+	var t: float = at - h.raise
+	match kind:
+		"buff":
+			return int(f.up)
+		"summon":
+			return int(f.wave[int(t / h.wave) % 2])
+		"heal":
+			return int(f.high[int(t / h.def) % 2])
+	var left: float = maxf(0.0, secs - h.raise)   # aimed: shakes at the start and the end, steady in between
+	var burst := minf(h.burst, left * h.burstQ)
+	return int(f.aim[int(t / h.fast) % 2 if t < burst or t > left - burst else 0])
 
 
 func _show_hero(p: PlayerModel) -> void:
+	act_beat = 0
 	_dress(p)
+	_carry(p)
 	var side := 0 if p.dir >= 0 else 1
 	if p.dead:
 		_act = ""
+		_lie = {}
 		var k := _beat(_hero.clips.dead.t, state.time - p.dead_at)
 		var x := -2.0 * p.dir if k == 2 else 0.0
 		var slide := Vector2.ZERO
 		if k > 2:                         # lying: a longer weapon slides him a little (deathImgs centres the turned picture)
-			var q: Array = _hero.clips.dead.lie.get("%s|%s" % [_hands.get("w", ""), _hands.get("o", "")], [0, 0])
+			var q: Array = _hero.clips.dead.lie.get("%s|%s" % [_hands.get("w", ""), "l" if _mode.contains("l") else _hands.get("o", "")], [0, 0])
 			slide = Vector2(q[0] * (1 if p.dir >= 0 else -1), q[1])
-		_pose(_hero.clips.dead.f[_mode][side][k], Vector2(x, [5, 5, 6, 8, 8][k]), slide)
+		_pose(_side_frames(&"dead")[side][k], Vector2(x, [5, 5, 6, 8, 8][k]), slide)
 		return
 	if p.sit:
 		_act = ""
-		_pose(_hero.clips.sit.f[_mode][side], Vector2(0, 5))
+		_pose(_side_frames(&"sit")[side], Vector2(0, 5))
 		return
 	var step := int(p.walk * 6.0) % 4
 	step = 1 if step == 1 else 2 if step == 3 else 0
 	var leg := step + 1 if p.moved else 0
 	var vi := SpriteSet.ORDER.find(_d)
+	if state.time - _swap_at < SHEATH and _has("sheath", _fight_mode):
+		_pose(_hero.clips.sheath.f[_fight_mode][vi][0][leg], Vector2(0, 5))
+		return
 	if p.casting():
 		var a: AbilityDef = p.cast.a
-		var c: Dictionary = _hero.clips.get(String(a.id), {})
-		if c.has("at"):
+		var e := _hero.act(p, a.id, _fight_mode)
+		var clip: String = e.get("clip", "")
+		if _has(clip, _mode):
 			_act = ""
+			var c := _clip(clip)
 			var k := 0
-			while k < c.at.size() - 1 and p.cast.time / a.cast_time >= float(c.at[k + 1]):
-				k += 1
+			if e.has("hold"):
+				k = _hold_frame(p.cast.time, a.cast_time, e.hold)
+				var t := state.mob(p.cast.target) if e.hold == "aim" and a.targeted else null
+				if t and not t.dead:              # his staff follows it for the whole cast
+					_follow((t.pos() - p.pos()).angle(), 0.12)
+					vi = SpriteSet.ORDER.find(_d)
+			else:
+				while k < c.at.size() - 1 and p.cast.time / a.cast_time >= float(c.at[k + 1]):
+					k += 1
 			_pose(c.f[_mode][vi][k][leg], Vector2(0, 5))
 			return
-	if _act != "":
-		var c: Dictionary = _hero.clips[_act]
-		var times: Array = c.end.t if _act_end else c.t
-		var k := _beat(times, state.time - _act_at)
+	if not p.lying and not _lie.is_empty():      # up from Feign Death
+		if _lie.has("rise"):
+			_act = _lie.rise
+			_act_at = state.time
+			_act_hold = {}
+			if _act == "ps" and state.mob(p.target_id):
+				_turn_at(state.mob(p.target_id).pos())
+				vi = SpriteSet.ORDER.find(_d)
+		_lie = {}
+	if _act != "" and _has(_act, _mode):
+		var c := _clip(_act)
+		var times: Array = _act_hold.t if not _act_hold.is_empty() else c.end.t if _act_end else c.t
+		var since := state.time - _act_at
+		var k := _beat(times, since)
 		if k < times.size():
+			var shift := _leap(c, k, since, vi)
+			var f := k
+			if not _act_hold.is_empty():
+				f = int(_act_hold.f[k])
+				if f < 0:
+					f = int(_hero.hold.frames.aim[0]) if _act_hold.kind == "aim" else _hold_frame(since, 0.0, _act_hold.kind)
+			elif _act_end:
+				f = int(c.end.beats[k])
 			if c.has("turn"):
 				vi = (vi + int(c.turn[k])) & 7
-			_pose(c.f[_mode][vi][int(c.end.beats[k]) if _act_end else k][leg], Vector2(0, 5))
+			act_beat = k
+			act_view = vi
+			if c.has("step"):                 # he backs away from where he faces
+				shift.x -= float(c.step[k]) * p.dir
+			_pose(c.f[_mode][vi][f][leg], Vector2(shift.x, 5), shift)
 			return
-		_act = ""
+		if p.lying:
+			_act_at = minf(_act_at, state.time - 100.0)
+	if p.lying and not _lie.is_empty():
+		var c: Dictionary = _hero.clips[_lie.lie]
+		if c.has("t"):                            # the Shroud: he stays in its last beat
+			_pose(c.f[_mode][vi][c.t.size() - 1][0], Vector2(0, 5))
+		else:                                     # flat on his back, breathing (not at all in Still Water)
+			_pose(c.f[_mode][vi][0 if _lie.has("still") else int(state.time * 2.0) % 2], Vector2(0, 5))
+		return
+	_act = ""
 	_pick_dir()
 	vi = SpriteSet.ORDER.find(_d)
-	_pose(_hero.clips.stand.f[_mode][vi][step if p.moved else 0], Vector2(_hero.clips.stand.fo["w" if _mode.contains("w") else ""][vi], 5))
+	_pose(_hero.clips.stand.f[_mode][vi][step if p.moved else 0], Vector2(_hero.clips.stand.fo["l" if _mode.contains("l") else "w" if _mode.contains("w") else ""][vi], 5))
+
+
+## Sitting and falling: some classes have them per weapon (a longer one keeps more of him when the bottom rows are cut).
+func _side_frames(clip: StringName) -> Array:
+	var c: Dictionary = _hero.clips[clip]
+	return c.get("fw", {}).get(_mode, {}).get(_hands.get("w", ""), c.f[_mode])
+
+
+## A clip as drawn for what his hands hold now: a few moves differ bare-handed (clips[c].m[mode]).
+func _clip(name: String) -> Dictionary:
+	var c: Dictionary = _hero.clips[name]
+	if not c.has("m") or not c.m.has(_mode):
+		return c
+	var out := c.duplicate()
+	for k: String in c.m[_mode]:
+		if c.m[_mode][k] == null:
+			out.erase(k)
+		else:
+			out[k] = c.m[_mode][k]
+	return out
+
+
+func _has(clip: String, mode: String) -> bool:
+	return _hero.clips.has(clip) and _hero.clips[clip].f.has(mode)
+
+
+static func _sum(times: Array) -> float:
+	return times.reduce(func(a: float, b: float) -> float: return a + b, 0.0)
+
+
+## The rules move him the moment he leaps, so the picture catches up from where he jumped (js/anim.js leapOff). Moves this
+## node (his shadow comes along) and returns how far above it he is; kicks stop a few pixels short of the enemy.
+func _leap(c: Dictionary, k: int, since: float, vi: int) -> Vector2:
+	var back := origin + _act_from - smooth_pos()
+	if c.has("hop"):
+		var f := maxf(0.0, 1.0 - since / float(c.hop))
+		position += (back * f).round()
+		return Vector2(0, -roundf(sin(PI * f) * 6.0))
+	if c.has("tr") and k < c.tr.size():
+		position += (back * float(c.tr[k])).round()
+	if c.has("so") and k < c.so.f.size():
+		position += (Vector2(c.so.d[vi][0], c.so.d[vi][1]) * float(c.so.f[k])).round()
+	return Vector2.ZERO
 
 
 ## Which beat of a list of beat lengths is on after t seconds; one past the last when it's over.
@@ -268,10 +438,22 @@ func _dress(p: PlayerModel) -> void:
 	for i in 2:
 		if look[i].has("sheet"):
 			_hands["wo"[i]] = look[i].sheet
-	_mode = "".join(_hands.keys())
+	_fight_mode = "".join(_hands.keys())
+	_mode = _fight_mode
 	(_body.material as ShaderMaterial).set_shader_parameter("palette",
-		_hero.palette(look[2].get("part", ""), look[3].get("part", ""), look[4].get("part", "")))
+		_hero.palette(look[2].get("part", ""), look[3].get("part", ""), look[4].get("part", ""), look[1].get("lute", "")))
 	_frame = -1
+
+
+## A Bard holds his lute while calm and slings it on his back to fight (render.js offKey). Every other class: always _fight_mode.
+func _carry(_p: PlayerModel) -> void:
+	var calm := _fight_mode.replace("o", "l")
+	if calm == _fight_mode or not _hero.clips.stand.f.has(calm):
+		return
+	var m := calm if state.time - _fought >= CALM_AFTER or state.time < _plays else _fight_mode
+	if m != _mode:
+		_mode = m
+		_swap_at = state.time
 
 
 ## shade: his shadow (x off the feet, half width).
@@ -335,14 +517,39 @@ func _draw_climb(m: MobModel) -> void:
 ## Ironshell pulls into his shell as a hit glances off (combat.js:142 castPlay 'tuck'). Another hit while he's in there
 ## doesn't start it over.
 func _glanced(kind: StringName, d: Dictionary) -> void:
-	if kind == &"glances" and d.mob == model.id and state.time - _tuck_at >= float(pics.moves.tuck.total_s):
+	if kind == &"glances" and d.mob == model.id and state.time - _tuck_at >= float(pics.moves.tuck.total):
 		_tuck_at = state.time
 
 
 ## One of its own moves: from the side it faces, or the view he's turned to where the move has a picture for it.
 func _show_move(mv: Dictionary, view: String, side: String, since: float, e: Dictionary) -> void:
-	var fr: Array = mv.views.get(view, mv.views[side])
-	_show(fr[mini(SpriteSet.frame_at(mv.frame_s, since, false), fr.size() - 1)], mv.anchor, e.shadow, e.shadow_off)
+	var fr: Array = pics.seen(mv.views, view, side)
+	_show(fr[mini(SpriteSet.frame_at(mv.frame_s, since, false), fr.size() - 1)], e.anchor, e.shadow, e.shadow_off)
+
+
+## A pet: what a class called up has one side picture, left and right; a charmed monster keeps its own views. Its hit is a
+## short slide at its target and back (js/anim.js petOff). When it is gone it is simply gone.
+const LUNGE := {"px": 4.0, "s": 0.26, "out": 0.25}
+
+
+func _show_pet(q: PetModel) -> void:
+	if gone:
+		modulate.a = 0.0
+		return
+	if not pics.dirs.has(_d) or pics.dirs.size() == 2:
+		_d = "e" if q.dir >= 0 else "w"
+	var e := pics.dir(_d)
+	var move: Dictionary = pics.pet_lunge if not pics.pet_lunge.is_empty() else LUNGE
+	var nudge := Vector2.ZERO
+	var k: float = (state.time - q.pose_at) / float(move.s)
+	if q.pose == &"swing" and k < 1.0:
+		nudge = q.face * Vector2(1.0, 0.7) * float(move.px) * (k / float(move.out) if k < move.out else 1.0 - (k - float(move.out)) / (1.0 - float(move.out)))
+	var tex: Texture2D = e.stand[0]
+	if q.moved and not e.walk.is_empty():
+		tex = e.walk[SpriteSet.frame_at(pics.walk_frames_s, q.walk, true) % e.walk.size()]
+	elif not e.idle.is_empty() and not pics.idle_frame_s.is_empty():     # a charmed monster idles in its own pictures
+		tex = e.idle[SpriteSet.frame_at(pics.idle_frame_s, state.time, true) % e.idle.size()]
+	_show(tex, e.anchor, e.shadow, e.shadow_off, nudge)
 
 
 func _show_mob(m: MobModel) -> void:
@@ -350,45 +557,98 @@ func _show_mob(m: MobModel) -> void:
 		return
 	var side := "e" if m.dir >= 0 else "w"
 	if _dead_t >= 0.0 and not pics.dead.is_empty():
-		var frames: Array = pics.dead[side]
-		var i := SpriteSet.frame_at(pics.dead_frame_s, _dead_t, false)
-		var total := 0.0
-		for x in pics.dead_frame_s:
-			total += float(x)
-		_show(frames[mini(i, frames.size() - 1)], pics.dir(side).anchor, pics.dead_shadow, pics.dead_shadow_off)
-		modulate.a = clampf(1.0 - (_dead_t - total - pics.dead_hold_s) / maxf(0.01, pics.dead_fade_s), 0.0, 1.0)
+		_show_dead(side)
 		return
 	var e := pics.dir(_d)
+	if m.lying > 0.0:                 # waiting: a heap of bones, or nothing to see at all (under the water, in its grave)
+		_show(pics.lying.get(side), e.anchor, null, Vector2.ZERO)
+		return
+	var bob := roundi(sin(state.time * 3.0 + m.hx) * 1.5) if pics.floats else 0      # a wisp hovers over its shadow
 	var held := m.stun > 0.0 or m.mez > 0.0
 	# Before the stun and the bite, as in the web (poseFrame asks castFrame first); held, only his side pose.
-	if state.time - _tuck_at < float(pics.moves.get("tuck", {}).get("total_s", 0.0)):
+	if state.time - _tuck_at < float(pics.moves.get("tuck", {}).get("total", 0.0)):
 		_show_move(pics.moves.tuck, side if held else _d, side, state.time - _tuck_at, e)
 		return
-	if held and not pics.stun.is_empty():
-		_show(pics.stun[side], e.anchor, e.shadow, e.shadow_off)
+	if m.stun > 0.0 or m.mez > 0.0:
+		_show(pics.stun.get(side, e.stand[0]), e.anchor, e.shadow, e.shadow_off, Vector2(0, bob))
 		return
-	var bt: Dictionary = pics.bite_t
 	var since := state.time - m.pose_at
-	if m.pose == &"swing" and since < float(bt.smear) + float(bt.hit) + float(bt.rec) and e.bite.size() >= 4:
-		var k := 1 if since < float(bt.smear) else (2 if since < float(bt.smear) + float(bt.hit) else 3)
-		var push: float = [0.0, 0.5, 1.0, 0.35][k] * pics.lunge_px
-		var nudge := Vector2(m.face.x, m.face.y * 0.7) * push
-		_show(e.bite[k], e.anchor, pics.bite_shadow.get(e.bite_view, e.shadow), e.shadow_off, nudge)
+	if m.pose == &"swing" and _show_swing(m, e, since, bob):
 		return
+	if pics.casts.has(String(m.casting.get("kind", ""))):
+		var c: Dictionary = pics.casts[String(m.casting.kind)]
+		var hold: Array = pics.seen(c.hold, _d, side)
+		if not hold.is_empty():
+			_show(hold[_cast_beat(c, hold.size(), m.casting)], e.anchor, e.shadow, e.shadow_off, Vector2(0, bob))
+			return
+	if pics.casts.has(String(m.pose)):          # the spell just went off
+		var c: Dictionary = pics.casts[String(m.pose)]
+		var rel: Array = pics.seen(c.release, _d, side)
+		if since < float(c.total) and not rel.is_empty():
+			_show(rel[mini(SpriteSet.frame_at(c.release_s, since, false), rel.size() - 1)], e.anchor, e.shadow, e.shadow_off, Vector2(0, bob))
+			return
 	if pics.moves.has(String(m.pose)):
-		_show_move(pics.moves[String(m.pose)], _d, side, since, e)
+		var mv: Dictionary = pics.moves[String(m.pose)]
+		if since < float(mv.total):
+			var fr: Array = pics.seen(mv.views, _d, side)
+			_show(fr[mini(SpriteSet.frame_at(mv.frame_s, since, false), fr.size() - 1)], e.anchor, e.shadow, e.shadow_off, Vector2(0, bob))
+			return
+	if m.charge == &"wind":                     # the boar lowers its head before the rush
+		_show(e.wind[-1], e.anchor, e.bite_shadow, e.bite_shadow_off)
 		return
-	if m.state == &"chase" and not m.moved and m.atk < float(bt.wind) and e.bite.size() >= 4:
-		_show(e.bite[0], e.anchor, pics.bite_shadow.get(e.bite_view, e.shadow), e.shadow_off)
+	if m.state == &"chase" and not m.moved and m.near and m.atk < pics.wind_total and not e.wind.is_empty():
+		var w := SpriteSet.frame_at(pics.wind_s, pics.wind_total - m.atk, false)
+		_show(e.wind[mini(w, e.wind.size() - 1)], e.anchor, e.bite_shadow, e.bite_shadow_off, Vector2(0, bob))
 		return
 	if m.pose == &"walk" and not e.walk.is_empty():
-		_show(e.walk[int(m.walk / pics.walk_frame_s) % e.walk.size()], e.anchor, e.shadow, e.shadow_off)
+		_show(e.walk[SpriteSet.frame_at(pics.walk_frames_s, m.walk, true) % e.walk.size()], e.anchor, e.shadow, e.shadow_off, Vector2(0, bob))
 		return
-	if (_d == "e" or _d == "w") and not pics.idle.is_empty():
-		var fr: Array = pics.idle[_d]
-		_show(fr[SpriteSet.frame_at(pics.idle_frame_s, state.time + _phase, true)], e.anchor, e.shadow, e.shadow_off)
+	if not e.idle.is_empty():
+		_show(e.idle[SpriteSet.frame_at(pics.idle_frame_s, state.time + _phase, true) % e.idle.size()], e.anchor, e.shadow, e.shadow_off, Vector2(0, bob))
 		return
-	_show(e.stand[0], e.anchor, e.shadow, e.shadow_off)
+	_show(e.stand[0], e.anchor, e.shadow, e.shadow_off, Vector2(0, bob))
+
+
+func _show_dead(side: String) -> void:
+	var frames: Array = pics.dead[side]
+	var i := mini(SpriteSet.frame_at(pics.dead_frame_s, _dead_t, false), frames.size() - 1)
+	_show(frames[i], pics.dir(side).anchor, pics.dead_shadow, pics.dead_shadow_off)
+	if i < pics.dead_alpha.size():
+		_body.modulate.a = pics.dead_alpha[i]
+	if not pics.dead_stay:
+		modulate.a = clampf(1.0 - (_dead_t - SpriteSet._sum(pics.dead_frame_s) - pics.dead_hold_s) / maxf(0.01, pics.dead_fade_s), 0.0, 1.0)
+
+
+## The hit and what follows it. False once the swing is over.
+func _show_swing(m: MobModel, e: Dictionary, since: float, bob: int) -> bool:
+	if m.pose_at != _swung_at:
+		_swung_at = m.pose_at
+		_swings += 1
+	var aim := Vector2(m.face.x, m.face.y * 0.7) * pics.lunge_px
+	if pics.moves.has("rend") and _swings % 3 == 0:      # Old Scar: every third bite he clamps on and shakes (js/anim.js animSwing)
+		var r: Dictionary = pics.moves.rend
+		if since < float(r.total):
+			var fr: Array = r.views[e.bite_view]
+			_show(fr[SpriteSet.frame_at(r.frame_s, since, false)], e.anchor, e.bite_shadow, e.bite_shadow_off, aim)
+			return true
+	if since >= pics.swing_total or e.swing.is_empty():
+		return false
+	var k := mini(SpriteSet.frame_at(pics.swing_s, since, false), e.swing.size() - 1)
+	_show(e.swing[k], e.anchor, e.bite_shadow, e.bite_shadow_off, aim * float(pics.lunge[k]) + Vector2(0, bob))
+	return true
+
+
+## Which of a cast's holding pictures: spread over the bar, or for the big bosses a loop with the last beats kept for the end.
+static func _cast_beat(c: Dictionary, n: int, casting: Dictionary) -> int:
+	if c.loop.is_empty():
+		return mini(int(casting.t / casting.dur * n), n - 1)
+	var beats: Array = c.hold_s
+	var left: float = casting.dur - casting.t
+	if not c.up.is_empty():
+		var rise: Array = beats.slice(int(c.up[0]), int(c.up[1]))
+		if left < SpriteSet._sum(rise):
+			return int(c.up[0]) + SpriteSet.frame_at(rise, SpriteSet._sum(rise) - left, false)
+	return int(c.loop[0]) + SpriteSet.frame_at(beats.slice(int(c.loop[0]), int(c.loop[1])), casting.t, true)
 
 
 func _draw() -> void:

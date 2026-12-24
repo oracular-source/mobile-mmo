@@ -80,49 +80,69 @@
  "flicker": "Every frame fl = 1 + 0.04*sin(9t) + 0.02*sin(23t) (t in seconds). For each light in lights with w > 0, when a = (fl - 0.95)*3 > 0, add (additively) a warm stamp of radius rr = max(6, round(r*0.45)) centred on (x, y): colour (255,150,60), alpha a*w/255 * v*v, v = max(0, 1 - hypot(dx, dy*1.15)/rr). The baked light itself does not flicker.",
  "lights": [
   {
-   "x": 488,
-   "y": 424,
-   "r": 54,
-   "w": 0,
-   "c": 30
-  },
-  {
-   "x": 456,
-   "y": 440,
-   "r": 54,
-   "w": 0,
-   "c": 30
+   "x": 776,
+   "y": 809,
+   "r": 76,
+   "w": 24,
+   "c": 0
   },
   {
    "x": 504,
    "y": 762,
-   "r": 26,
+   "r": 17,
    "w": 0,
-   "c": 24
+   "c": 17
   },
   {
    "x": 632,
    "y": 714,
-   "r": 26,
+   "r": 17,
    "w": 0,
-   "c": 24
+   "c": 17
   },
   {
    "x": 936,
    "y": 810,
-   "r": 26,
+   "r": 17,
    "w": 0,
-   "c": 24
+   "c": 17
   },
   {
    "x": 872,
    "y": 858,
-   "r": 26,
+   "r": 17,
    "w": 0,
-   "c": 24
+   "c": 17
+  },
+  {
+   "x": 480,
+   "y": 382,
+   "r": 96,
+   "w": 0,
+   "c": 36
+  },
+  {
+   "x": 486,
+   "y": 444,
+   "r": 80,
+   "w": 0,
+   "c": 12
   }
  ],
- "flames": [],
+ "flames": [
+  {
+   "x": 775,
+   "y": 810,
+   "sort_y": 814.99,
+   "big": 0,
+   "tiny": 1,
+   "lamp": 0,
+   "camp": 0,
+   "hidden": false,
+   "kind": "ground_lantern",
+   "front_y": null
+  }
+ ],
  "flame_strips": {},
  "flame_strips_note": "A flame with `strip` is a row of pictures in flames.png (top `y`, frames side by side; pixel 0,0 is white), not the drawn flame below: frame = floor(t * fps + phase) mod frames, its top-left at (x, y) + offset.",
  "rat_holes": [
@@ -228,28 +248,8 @@
   }
  ],
  "rat_holes_note": "Where Gnawbone's rats climb out (js/anim.js emergeDraw): mouth = [left, top, width] of the dark hole, floor_y = the floor line under it; x, y = where the rat really stands (same order and spots as rat_holes in area.json).",
- "shafts": [
-  {
-   "x": 488,
-   "y": 428,
-   "phase": 0.8339301742147655
-  },
-  {
-   "x": 456,
-   "y": 444,
-   "phase": 4.591005736263469
-  }
- ],
- "motes": [
-  {
-   "x": 488,
-   "y": 428
-  },
-  {
-   "x": 456,
-   "y": 444
-  }
- ],
+ "shafts": [],
+ "motes": [],
  "glow_caps": [
   {
    "x": 496,

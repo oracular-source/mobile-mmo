@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"shroud"
+display_name = "Mourner's Shroud"
+rarity = &"rare"
+slot = &"chest"
+value = 90
+stackable = false
+armor_class = 4
+stamina = 2
+wisdom = 3
+intelligence = 2
+gear_group = &"caster"
+usable_by = PackedStringArray("druid", "enchanter", "magician", "necro", "shaman", "wizard")

@@ -9,6 +9,7 @@ signal summon_pressed
 signal dev_pressed(what: String)     # the developer menu asks the rules for something
 signal start_over
 signal mute_pressed
+signal class_picked(id: StringName)    # the class picker: play that class now
 
 const W := 720.0
 const SlotScript := preload("res://screen/action_slot.gd")
@@ -42,6 +43,7 @@ var loot_card := LootCard.new()
 var death := DeathPanel.new()
 var summon := SummonPanel.new()
 var _dev: DevMenu
+var picker := ClassPicker.new()
 var _place: Label                 # the area's name, shown for a moment as you arrive
 var perf: PerfReport
 var muted := false
@@ -86,6 +88,8 @@ func setup(s: GameState, player_id: int) -> void:
 	for c: Control in [summon, bag, loot_card, death]:       # death last: it sits on top
 		add_child(c)
 		c.call(&"setup", s, player_id)
+	add_child(picker)                                # over everything while it's open
+	picker.picked.connect(func(id: StringName) -> void: class_picked.emit(id))
 	death.respawn_pressed.connect(func() -> void: respawn_pressed.emit())
 	summon.summon_pressed.connect(func() -> void: summon_pressed.emit())
 	s.events.listen(_on_event)
@@ -97,7 +101,7 @@ func covers(screen_pos: Vector2) -> bool:
 	for b in _slots:
 		if Rect2(b.position, b.size).has_point(p):
 			return true
-	return bag.covers(p) or death.covers(p) or summon.covers(p) or _dev.covers(p)
+	return picker.visible or bag.covers(p) or death.covers(p) or summon.covers(p) or _dev.covers(p)
 
 
 func layout(view: Vector2) -> void:
@@ -113,6 +117,29 @@ func layout(view: Vector2) -> void:
 	_log.size = Vector2(590, LOG_ROWS * LOG_ROW_H)                 # the bag button stands to its right
 	for c: Control in [summon, bag, loot_card, death]:
 		c.call(&"layout", size)
+	picker.layout(size)
+
+
+## Another character is "me" now (player_switch.gd): everything here follows it; windows of the old one close.
+func set_me(id: int) -> void:
+	me = id
+	for b in _slots:
+		b.me = id
+	_lines.clear()
+	_log.text = ""
+	for c: Control in [bag, loot_card, death]:
+		c.set(&"me", id)
+	bag.close()
+	bag.call(&"_refresh")
+	death.call(&"hide_panel")
+
+
+## The class picker (Dev menu): shows each class with its saved level.
+func open_picker() -> void:
+	picker.open(state.player(me).cls.id, _saved_levels.call() if _saved_levels.is_valid() else {})
+
+
+var _saved_levels: Callable           # slice: class id -> level of its saved character
 
 
 func refresh() -> void:

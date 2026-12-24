@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/mark.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"mark"
+kind = ExtResource("2")
+cast_time = 0.0
+has_cooldown = true
+cooldown = PackedFloat64Array(6.0, 4.0, 0.2)
+color = Color(1.0, 0.7019608, 0.4784314, 1)
+icon = &"target"
+level = 3
+mana = 4.0
+display_name = "Hunter's Mark"
+cast_range = 80.0
+short_name = "Mark"
+tag = "+20% damage on it"
+targeted = true
+params = {
+"mark": 1.2
+}

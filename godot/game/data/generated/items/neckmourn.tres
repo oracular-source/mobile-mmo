@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"neckmourn"
+display_name = "Mourner's Locket"
+rarity = &"rare"
+slot = &"neck"
+value = 80
+stackable = false
+stamina = 1
+wisdom = 2
+intelligence = 3
+lean = &"caster"
+usable_by = PackedStringArray("druid", "enchanter", "magician", "necro", "shaman", "wizard")

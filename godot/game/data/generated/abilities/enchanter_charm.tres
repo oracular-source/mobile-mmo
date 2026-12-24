@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/charm.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"charm"
+kind = ExtResource("2")
+cast_time = 1.0
+has_cooldown = true
+cooldown = PackedFloat64Array(40.0, 25.0, 1.5)
+color = Color(1.0, 0.6156863, 0.8862745, 1)
+duration = PackedFloat64Array(24.0, 1.5)
+icon = &"heart"
+level = 8
+mana = 15.0
+display_name = "Charm"
+cast_range = 60.0
+short_name = "Charm"
+tag = "Charm"
+targeted = true

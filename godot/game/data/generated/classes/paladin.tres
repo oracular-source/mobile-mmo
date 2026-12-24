@@ -1,0 +1,128 @@
+[gd_resource type="Resource" script_class="ClassDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/class_def.gd" id="1"]
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="2"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/paladin_pstrike.tres" id="3"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/paladin_loh.tres" id="4"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/paladin_hbash.tres" id="5"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/paladin_pmend.tres" id="6"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/paladin_smiteu.tres" id="7"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/paladin_taunt.tres" id="8"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/paladin_consec.tres" id="9"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/paladin_dstrike.tres" id="10"]
+[ext_resource type="Script" path="res://game/data/defs/fork_option_def.gd" id="11"]
+[ext_resource type="Script" path="res://game/data/defs/fork_def.gd" id="12"]
+
+[sub_resource type="Resource" id="fork_10_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Sanctuary"
+description = "A smaller circle that burns any mob in it, with a stronger heal, and you take 20% less damage inside it."
+overrides = {
+"all": 1,
+"heal": PackedFloat64Array(4.8, 1.9),
+"radius": 18.0,
+"sanct": 0.8
+}
+
+[sub_resource type="Resource" id="fork_10_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Wide Consecrate"
+description = "A bigger circle that burns any mob, not just undead. Heals a little less."
+overrides = {
+"all": 1,
+"damage": PackedFloat64Array(3.0, 1.1),
+"heal": PackedFloat64Array(2.4, 1.0),
+"radius": 38.0
+}
+
+[sub_resource type="Resource" id="fork_10"]
+script = ExtResource("12")
+level = 10
+ability_id = &"consec"
+options = Array[ExtResource("11")]([SubResource("fork_10_a"), SubResource("fork_10_b")])
+
+[sub_resource type="Resource" id="fork_12_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Challenge"
+description = "Taunts every mob fighting near you."
+overrides = {
+"aoe": 40
+}
+
+[sub_resource type="Resource" id="fork_12_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Rebuke"
+description = "One mob, and it deals 25% less damage for 8s. Doesn't cost you a swing."
+overrides = {
+"noGcd": 1,
+"weak": 0.75,
+"weakT": 8
+}
+
+[sub_resource type="Resource" id="fork_12"]
+script = ExtResource("12")
+level = 12
+ability_id = &"taunt"
+options = Array[ExtResource("11")]([SubResource("fork_12_a"), SubResource("fork_12_b")])
+
+[sub_resource type="Resource" id="fork_14_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Crusader Strike"
+description = "One heavy hit on your target that heals you for 30% of the damage."
+overrides = {
+"damage": PackedFloat64Array(13.5, 5.4),
+"healPct": 0.3,
+"single": 1
+}
+
+[sub_resource type="Resource" id="fork_14_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Divine Storm"
+description = "A wider circle all around you, and it hits a bit harder."
+overrides = {
+"damage": PackedFloat64Array(8.4, 3.4),
+"radius": 36.0
+}
+
+[sub_resource type="Resource" id="fork_14"]
+script = ExtResource("12")
+level = 14
+ability_id = &"dstrike"
+options = Array[ExtResource("11")]([SubResource("fork_14_a"), SubResource("fork_14_b")])
+
+[resource]
+script = ExtResource("1")
+id = &"paladin"
+display_name = "Paladin"
+role = "Tank"
+solo = "Steady"
+blurb = "Holy tank. Heals, stuns and holy ground. Strong in the crypt."
+description = "Holy tank. Heals, stuns, and lays holy ground that heals you and burns the undead. Very strong in the crypt. Solo: steady."
+sprite = &"paladin"
+hp = PackedFloat64Array(54.0, 15.0)
+has_mana = true
+mana = PackedFloat64Array(24.0, 6.0)
+armor_class = 10.0
+regen = 1.3
+caster = false
+gear_groups = PackedStringArray("warrior", "knight")
+weapon_type = &"mace"
+crit_chance = 0.04
+passive = {
+"col": "#f2e6b0",
+"kind": "guard",
+"main": "pstrike",
+"max": 2,
+"text": "Two Strikes that land ready a guard: the next hit you take is 30% weaker.",
+"x": 0.7
+}
+params = {}
+loadout = PackedStringArray("pstrike", "pmend", "hbash", "loh", "smiteu", "taunt", "consec", "dstrike")
+abilities = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10")])
+forks = Array[ExtResource("12")]([SubResource("fork_10"), SubResource("fork_12"), SubResource("fork_14")])

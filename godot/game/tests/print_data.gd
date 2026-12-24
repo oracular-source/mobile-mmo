@@ -40,6 +40,27 @@ func _init() -> void:
 	_same("base bash untouched", Array(bash.duration), [2.0, 0.1])
 	_same("Shield Slam sure", slam.params.get("sure"), 1)
 
+	for id: String in expected.classes:
+		var c: ClassDef = load("%s/classes/%s.tres" % [GEN, id])
+		var ec: Dictionary = expected.classes[id]
+		_same(id + " hp", Array(c.hp), ec.hp)
+		_same(id + " mana", Array(c.mana), ec.mana if ec.mana != null else [])
+		_same(id + " ac", c.armor_class, ec.ac)
+		_same(id + " forks", c.forks.map(func(f: ForkDef) -> String: return String(f.ability_id)), ec.forks)
+		_same(id + " abilities", c.abilities.size(), ec.abilities.size())
+		for i in c.abilities.size():
+			var a := c.abilities[i]
+			var ea: Array = ec.abilities[i]
+			_same("%s.%s" % [id, a.id], [String(a.id), String(a.kind.id), a.mana], ea.slice(0, 3))
+			_same("%s.%s damage" % [id, a.id], Array(a.damage), ea[3] if ea[3] != null else [])
+			_same("%s.%s cooldown" % [id, a.id], Array(a.cooldown), ea[4] if ea[4] != null else [])
+		for f in c.forks:                            # laying a fork side on must keep the kind a real record
+			for o in f.options:
+				var over := c.ability(f.ability_id).with_overrides(o.overrides)
+				if over.kind == null:
+					failures.append("%s fork %s has no kind" % [id, o.display_name])
+		print("%s: %d abilities, %d forks" % [c.display_name, c.abilities.size(), c.forks.size()])
+
 	for id: String in expected.monsters:
 		var m: MonsterDef = load("%s/monsters/%s.tres" % [GEN, id])
 		var em: Dictionary = expected.monsters[id]

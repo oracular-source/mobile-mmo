@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/song.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"travel"
+kind = ExtResource("2")
+cast_time = 0.0
+has_cooldown = true
+cooldown = PackedFloat64Array(2.0, 2.0, 0.0)
+color = Color(0.4901961, 0.7333333, 0.8156863, 1)
+icon = &"note"
+level = 7
+mana = 3.0
+display_name = "Song of Travel"
+short_name = "Travel"
+tag = "Song: run faster (less in a fight)"
+targeted = false
+params = {
+"song": "speed",
+"team": 0.5
+}

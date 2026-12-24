@@ -1,0 +1,122 @@
+[gd_resource type="Resource" script_class="ClassDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/class_def.gd" id="1"]
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="2"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/bard_slash.tres" id="3"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/bard_smend.tres" id="4"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/bard_dirge.tres" id="5"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/bard_travel.tres" id="6"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/bard_lullaby.tres" id="7"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/bard_chant.tres" id="8"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/bard_discord.tres" id="9"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/bard_crescendo.tres" id="10"]
+[ext_resource type="Script" path="res://game/data/defs/fork_option_def.gd" id="11"]
+[ext_resource type="Script" path="res://game/data/defs/fork_def.gd" id="12"]
+
+[sub_resource type="Resource" id="fork_10_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Finale"
+description = "A bigger final pulse. Your songs end."
+overrides = {
+"power": 5.5
+}
+
+[sub_resource type="Resource" id="fork_10_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Encore"
+description = "A smaller pulse, and your songs keep playing."
+overrides = {
+"keep": 1,
+"power": 2.6
+}
+
+[sub_resource type="Resource" id="fork_10"]
+script = ExtResource("12")
+level = 10
+ability_id = &"crescendo"
+options = Array[ExtResource("11")]([SubResource("fork_10_a"), SubResource("fork_10_b")])
+
+[sub_resource type="Resource" id="fork_12_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Bladesong"
+description = "Your swings also hit one mob next to your target, for half."
+overrides = {
+"blade": 0.5
+}
+
+[sub_resource type="Resource" id="fork_12_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Battle Tempo"
+description = "Swing speed keeps building through a long fight, up to twice as fast."
+overrides = {
+"tempo": 1
+}
+
+[sub_resource type="Resource" id="fork_12"]
+script = ExtResource("12")
+level = 12
+ability_id = &"chant"
+options = Array[ExtResource("11")]([SubResource("fork_12_a"), SubResource("fork_12_b")])
+
+[sub_resource type="Resource" id="fork_14_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Dirge of Ruin"
+description = "Damage builds the longer a mob stays near you (up to +75%)."
+overrides = {
+"damage": PackedFloat64Array(5.6, 2.75),
+"ruin": 1
+}
+
+[sub_resource type="Resource" id="fork_14_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Requiem"
+description = "Doesn't build up, but each mob it kills heals you."
+overrides = {
+"damage": PackedFloat64Array(4.5, 2.2),
+"requiem": 0.15
+}
+
+[sub_resource type="Resource" id="fork_14"]
+script = ExtResource("12")
+level = 14
+ability_id = &"dirge"
+options = Array[ExtResource("11")]([SubResource("fork_14_a"), SubResource("fork_14_b")])
+
+[resource]
+script = ExtResource("1")
+id = &"bard"
+display_name = "Bard"
+role = "Hybrid"
+solo = "Steady"
+blurb = "Light melee. Two songs pulse on their own: heal, hurt, speed, slow."
+description = "Light melee who is always playing. Two songs pulse around you on their own: heal, hurt, run fast, swing faster, or slow the mobs. Solo: steady."
+sprite = &"bard"
+hp = PackedFloat64Array(50.0, 14.0)
+has_mana = true
+mana = PackedFloat64Array(26.0, 6.0)
+armor_class = 5.0
+regen = 1.2
+caster = false
+gear_groups = PackedStringArray("bard")
+weapon_type = &"rapier"
+crit_chance = 0.05
+passive = {
+"col": "#9fd0ff",
+"kind": "note",
+"main": "slash",
+"max": 2,
+"text": "Every second Slash that lands makes the next pulse of your songs 50% stronger.",
+"x": 1.5
+}
+params = {
+"tierX": 0.85
+}
+loadout = PackedStringArray("slash", "smend", "dirge", "travel", "lullaby", "chant", "discord", "crescendo")
+abilities = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10")])
+forks = Array[ExtResource("12")]([SubResource("fork_10"), SubResource("fork_12"), SubResource("fork_14")])

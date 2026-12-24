@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"robe"
+display_name = "Frayed Robe"
+rarity = &"common"
+slot = &"chest"
+value = 10
+stackable = false
+armor_class = 2
+wisdom = 1
+gear_group = &"caster"
+usable_by = PackedStringArray("druid", "enchanter", "magician", "necro", "shaman", "wizard")

@@ -1,0 +1,127 @@
+[gd_resource type="Resource" script_class="ClassDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/class_def.gd" id="1"]
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="2"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/necro_tap.tres" id="3"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/necro_raise.tres" id="4"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/necro_plague.tres" id="5"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/necro_dread.tres" id="6"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/necro_shroud.tres" id="7"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/necro_mendb.tres" id="8"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/necro_cdark.tres" id="9"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/necro_bones.tres" id="10"]
+[ext_resource type="Script" path="res://game/data/defs/fork_option_def.gd" id="11"]
+[ext_resource type="Script" path="res://game/data/defs/fork_def.gd" id="12"]
+
+[sub_resource type="Resource" id="fork_10_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Bone Pair"
+description = "One cast raises two skeletons, each a bit over half as strong. The second one picks up any extra mob that hits you."
+overrides = {
+"pet": {
+"ac": 4,
+"dmg": [2.1, 1.1],
+"hp": [15.6, 7.2],
+"img": "pet",
+"name": "skeleton",
+"pair": 1
+}
+}
+
+[sub_resource type="Resource" id="fork_10_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Bone Knight"
+description = "One tougher skeleton (half again the health, more armor, about the same damage). Every 8s it taunts back any mob that turned on you."
+overrides = {
+"pet": {
+"ac": 10,
+"dmg": [3.1, 1.6],
+"hp": [39, 18],
+"img": "pet",
+"name": "bone knight",
+"say": "A bone knight in rusted plate claws its way out of the ground.",
+"taunt": 8
+}
+}
+
+[sub_resource type="Resource" id="fork_10"]
+script = ExtResource("12")
+level = 10
+ability_id = &"raise"
+options = Array[ExtResource("11")]([SubResource("fork_10_a"), SubResource("fork_10_b")])
+
+[sub_resource type="Resource" id="fork_12_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Leaping Plague"
+description = "When the plagued mob dies, the rest of the plague jumps to the nearest mob that's fighting you."
+overrides = {
+"damage": PackedFloat64Array(4.4, 2.2),
+"leap": 1
+}
+
+[sub_resource type="Resource" id="fork_12_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Twin Plague"
+description = "Stacks twice on one mob (each copy a bit weaker): cast it again while it's still on."
+overrides = {
+"damage": PackedFloat64Array(3.5, 1.75),
+"stack": 2
+}
+
+[sub_resource type="Resource" id="fork_12"]
+script = ExtResource("12")
+level = 12
+ability_id = &"plague"
+options = Array[ExtResource("11")]([SubResource("fork_12_a"), SubResource("fork_12_b")])
+
+[sub_resource type="Resource" id="fork_14_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Bone Tap"
+description = "Lifetap also heals your skeleton for half of what it heals you."
+overrides = {
+"petTap": 0.5
+}
+
+[sub_resource type="Resource" id="fork_14_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Twin Tap"
+description = "Lifetap also hits a second mob near your target for half."
+overrides = {
+"twin": 0.5
+}
+
+[sub_resource type="Resource" id="fork_14"]
+script = ExtResource("12")
+level = 14
+ability_id = &"tap"
+options = Array[ExtResource("11")]([SubResource("fork_14_a"), SubResource("fork_14_b")])
+
+[resource]
+script = ExtResource("1")
+id = &"necro"
+display_name = "Necromancer"
+role = "Pet"
+solo = "Easy"
+blurb = "Undead pet tanks while you lifetap, plague and fear."
+description = "Dark caster with an undead pet that tanks for you. Lifetaps, plague, fear, and a shroud that hands your foes to the pet."
+sprite = &"necro"
+hp = PackedFloat64Array(36.0, 11.0)
+has_mana = true
+mana = PackedFloat64Array(59.0, 10.0)
+armor_class = 0.0
+regen = 1.0
+caster = true
+gear_groups = PackedStringArray()
+weapon_type = &"staff"
+crit_chance = 0.05
+passive = {}
+params = {}
+loadout = PackedStringArray("tap", "plague", "dread", "raise", "cdark", "shroud", "bones", "mendb")
+abilities = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10")])
+forks = Array[ExtResource("12")]([SubResource("fork_10"), SubResource("fork_12"), SubResource("fork_14")])

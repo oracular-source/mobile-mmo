@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/nuke.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"sstrike"
+kind = ExtResource("2")
+cast_time = 0.0
+color = Color(0.6392157, 0.145098, 0.1843137, 1)
+damage = PackedFloat64Array(7.0, 2.8)
+icon = &"sword"
+level = 1
+mana = 0.0
+melee = true
+display_name = "Strike"
+cast_range = 18.0
+short_name = "Strike"
+tag = "Melee"
+targeted = true
+look_id = &"swing"

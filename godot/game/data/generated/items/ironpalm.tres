@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ironpalm"
+display_name = "Ironpalm Wraps"
+rarity = &"rare"
+slot = &"weapon"
+value = 90
+stackable = false
+stamina = 2
+strength = 6
+dexterity = 2
+gear_group = &"monk"
+weapon_type = &"wraps"
+look_tier = 3
+usable_by = PackedStringArray("monk")

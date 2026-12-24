@@ -1,0 +1,121 @@
+[gd_resource type="Resource" script_class="ClassDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/class_def.gd" id="1"]
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="2"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/druid_thorn.tres" id="3"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/druid_mend.tres" id="4"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/druid_snare.tres" id="5"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/druid_rot.tres" id="6"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/druid_root.tres" id="7"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/druid_bark.tres" id="8"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/druid_thornskin.tres" id="9"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/druid_starfire.tres" id="10"]
+[ext_resource type="Script" path="res://game/data/defs/fork_option_def.gd" id="11"]
+[ext_resource type="Script" path="res://game/data/defs/fork_def.gd" id="12"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/hot.tres" id="13"]
+
+[sub_resource type="Resource" id="fork_10_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Thornsnare"
+description = "The snared mob takes thorn damage every few seconds while it walks. Keep it moving."
+overrides = {
+"thorns": [3, 1.2]
+}
+
+[sub_resource type="Resource" id="fork_10_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Tangle Field"
+description = "Also snares every mob near your target, for a little less time."
+overrides = {
+"splash": 48,
+"splashX": 0.8
+}
+
+[sub_resource type="Resource" id="fork_10"]
+script = ExtResource("12")
+level = 10
+ability_id = &"snare"
+options = Array[ExtResource("11")]([SubResource("fork_10_a"), SubResource("fork_10_b")])
+
+[sub_resource type="Resource" id="fork_12_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Sap Strength"
+description = "The rotting mob hits about 15% softer while the rot lasts."
+overrides = {
+"damage": PackedFloat64Array(3.15, 1.7),
+"weak": 0.85
+}
+
+[sub_resource type="Resource" id="fork_12_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Blight Spores"
+description = "The rot also lands on up to 2 mobs near your target, at 60% strength."
+overrides = {
+"sporeX": 0.6,
+"spores": 2
+}
+
+[sub_resource type="Resource" id="fork_12"]
+script = ExtResource("12")
+level = 12
+ability_id = &"rot"
+options = Array[ExtResource("11")]([SubResource("fork_12_a"), SubResource("fork_12_b")])
+
+[sub_resource type="Resource" id="fork_14_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Wild Regrowth"
+description = "Instant: heals over 8s instead, so you can cast it while kiting."
+overrides = {
+"cast_time": 0.0,
+"duration": PackedFloat64Array(8.0, 0.0),
+"heal": PackedFloat64Array(4.5, 1.8),
+"kind": ExtResource("13")
+}
+
+[sub_resource type="Resource" id="fork_14_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Verdant Touch"
+description = "Slower cast, bigger heal. Healing past full becomes a shield for 8s."
+overrides = {
+"cast_time": 2.0,
+"heal": PackedFloat64Array(20.0, 8.0),
+"overShield": 1
+}
+
+[sub_resource type="Resource" id="fork_14"]
+script = ExtResource("12")
+level = 14
+ability_id = &"mend"
+options = Array[ExtResource("11")]([SubResource("fork_14_a"), SubResource("fork_14_b")])
+
+[resource]
+script = ExtResource("1")
+id = &"druid"
+display_name = "Druid"
+role = "Caster"
+solo = "Steady"
+blurb = "Nature caster. Kites with snares, roots and rot."
+description = "Nature caster. Kites with snares, roots and rot."
+sprite = &"druid"
+hp = PackedFloat64Array(40.0, 12.0)
+has_mana = true
+mana = PackedFloat64Array(48.0, 12.0)
+armor_class = 0.0
+regen = 1.0
+caster = true
+gear_groups = PackedStringArray()
+weapon_type = &"crook"
+crit_chance = 0.05
+passive = {}
+params = {
+"spellX": 1.12
+}
+loadout = PackedStringArray("thorn", "mend", "snare", "rot", "thornskin", "root", "starfire", "bark")
+abilities = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10")])
+forks = Array[ExtResource("12")]([SubResource("fork_10"), SubResource("fork_12"), SubResource("fork_14")])

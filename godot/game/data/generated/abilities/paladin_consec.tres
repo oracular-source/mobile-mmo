@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/ground.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"consec"
+kind = ExtResource("2")
+cast_time = 0.0
+has_cooldown = true
+cooldown = PackedFloat64Array(30.0, 20.0, 1.0)
+color = Color(1.0, 0.8235294, 0.4784314, 1)
+damage = PackedFloat64Array(3.0, 1.2)
+duration = PackedFloat64Array(15.0, 0.0)
+heal = PackedFloat64Array(3.0, 1.2)
+icon = &"consec"
+level = 7
+mana = 14.0
+display_name = "Consecrate"
+radius = 26.0
+short_name = "Consec"
+tag = "Holy ground"
+targeted = false
+params = {
+"team": 0.5
+}

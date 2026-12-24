@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/dot.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"disease"
+kind = ExtResource("2")
+cast_time = 0.0
+has_cooldown = true
+cooldown = PackedFloat64Array(10.0, 6.0, 0.4)
+color = Color(0.4784314, 0.6039216, 0.227451, 1)
+damage = PackedFloat64Array(3.0, 1.4)
+duration = PackedFloat64Array(18.0, 0.5)
+icon = &"cloud"
+level = 3
+mana = 6.0
+display_name = "Disease Cloud"
+cast_range = 80.0
+short_name = "Cloud"
+tag = "DoT"
+targeted = true

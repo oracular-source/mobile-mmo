@@ -63,6 +63,12 @@ func setup(s: GameState, player_id: int, view_of: Callable) -> void:
 		_enter(s.map.id)
 
 
+## Another character is you now (class switch): your hits sound like its weapon.
+func set_me(id: int) -> void:
+	me = id
+	_weapon = _weapon_kind()
+
+
 func listener_at(map_pos: Vector2) -> void:
 	voices.ear = map_pos
 

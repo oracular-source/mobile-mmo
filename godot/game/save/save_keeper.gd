@@ -29,7 +29,8 @@ func character(cls: StringName) -> Dictionary:
 func follow(s: GameState, player_id: int) -> void:
 	state = s
 	me = player_id
-	s.events.listen(_on_event)
+	if not s.events.listeners.has(_on_event):   # a class switch follows the new character on the same game
+		s.events.listen(_on_event)
 
 
 func _on_event(kind: StringName, d: Dictionary) -> void:

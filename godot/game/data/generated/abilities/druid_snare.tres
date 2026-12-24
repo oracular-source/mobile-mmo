@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/snare.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"snare"
+kind = ExtResource("2")
+cast_time = 0.0
+has_cooldown = true
+cooldown = PackedFloat64Array(18.0, 10.0, 1.0)
+color = Color(0.372549, 0.6196078, 0.627451, 1)
+duration = PackedFloat64Array(24.0, 1.0)
+icon = &"boot"
+level = 1
+mana = 6.0
+display_name = "Tanglefoot"
+cast_range = 80.0
+short_name = "Tangle"
+tag = "Snare"
+targeted = true

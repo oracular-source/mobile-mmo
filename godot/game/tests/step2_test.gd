@@ -85,7 +85,11 @@ func travel() -> void:
 	p.target_id = s.mobs[0].id
 	Travel.go(s, p, "crossroads", "sinkhole")
 	ok(p.target_id == -1 and not Combat.in_combat(s, p) and heard(w[3], &"area_changed")[0][1].chased, "leaving mid-fight ends the fight")
-	# A closed road says so once and leaves you standing.
+	# A closed road says so once and leaves you standing. (Town 1 is built now, so its road is pointed at nowhere here.)
+	for i in s.map.exits.size():
+		if s.map.exits[i].to == "town1":
+			s.map.exits[i] = s.map.exits[i].duplicate()
+			s.map.exits[i].to = "not_built"
 	p.x = 408.0
 	p.y = 700.0
 	(w[1] as HostAuthority).submit(p.id, Intent.steer(Vector2.DOWN))

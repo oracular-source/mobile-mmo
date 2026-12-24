@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/lifetap.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"siphon"
+kind = ExtResource("2")
+beam_color = Color(0.6392157, 0.145098, 0.1843137, 1)
+cast_time = 0.0
+has_cooldown = true
+cooldown = PackedFloat64Array(6.0, 4.0, 0.25)
+color = Color(0.7058824, 0.5490196, 1.0, 1)
+damage = PackedFloat64Array(5.0, 2.0)
+icon = &"tap"
+level = 1
+mana = 6.0
+display_name = "Siphon"
+cast_range = 60.0
+short_name = "Siphon"
+tag = "Lifetap"
+targeted = true
+look_id = &"bolt"

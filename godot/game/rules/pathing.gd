@@ -206,13 +206,39 @@ func warm() -> void:
 	_sync()
 
 
+## Small questions about the walk grid, for rules that choose where to go (fear.gd).
+func open_tile(t: Vector2i) -> bool:
+	_sync()
+	return _ok(t.x, t.y)
+
+
+func can_step(t: Vector2i, d: Vector2i) -> bool:
+	return _ok(t.x, t.y) and _step(t.x, t.y, d.x, d.y)
+
+
+func spot_of(t: Vector2i) -> Vector2:
+	return Vector2(_sx(t.x, t.y), _sy(t.x, t.y))
+
+
+## Steps from this tile to every other (y * map.w + x), FAR = can't.
+func steps_from(t: Vector2i) -> PackedInt32Array:
+	_sync()
+	return _field(t.x, t.y)
+
+
 # --- the walk grid (path.js mobWalkRows) -----------------------------------------------------------------------------
 
 func _sync() -> void:
 	if _built_version == map.version:
 		return
+	var known := _built_version >= 0
 	_built_version = map.version
 	_fields.clear()
+	if known and map.changed.has_area():         # a gate opened: only the ground round it is worked out again
+		_patch(map.changed)
+		map.changed = Rect2i()
+		return
+	map.changed = Rect2i()
 	var n := map.w * map.h
 	_open.resize(n)
 	_open.fill(0)
@@ -223,14 +249,7 @@ func _sync() -> void:
 		for x in map.w:
 			if map.is_water_tile(x, y):
 				continue
-			for s in SPOTS:
-				var px := x * T + s.x
-				var py := y * T + s.y
-				if not _wide(px, py) and not _wet3(px, py):
-					_open[y * map.w + x] = 1
-					_spot[(y * map.w + x) * 2] = s.x
-					_spot[(y * map.w + x) * 2 + 1] = s.y
-					break
+			_find_spot(x, y)
 	for y in map.h:
 		for x in map.w:
 			if _open[y * map.w + x] == 0:
@@ -251,6 +270,51 @@ func _sync() -> void:
 				var dd: Vector2i = DIRS[k]
 				if _step(x, y, dd.x, dd.y):
 					_nbr[(y * map.w + x) * 8 + k] = (y + dd.y) * map.w + x + dd.x
+
+
+## Where a body fits in this tile, if it does.
+func _find_spot(x: int, y: int) -> void:
+	for s in SPOTS:
+		var px := x * T + s.x
+		var py := y * T + s.y
+		if not _wide(px, py) and not _wet3(px, py):
+			_open[y * map.w + x] = 1
+			_spot[(y * map.w + x) * 2] = s.x
+			_spot[(y * map.w + x) * 2 + 1] = s.y
+			return
+
+
+## The same work as _sync for the tiles round a change only (a whole area takes a phone about a second).
+func _patch(r: Rect2i) -> void:
+	var all := Rect2i(0, 0, map.w, map.h)
+	for q in _tiles(r.grow(1).intersection(all)):
+		_open[q.y * map.w + q.x] = 0
+		if not map.is_water_tile(q.x, q.y):
+			_find_spot(q.x, q.y)
+	for q in _tiles(r.grow(2).intersection(all)):
+		var no := 0
+		if _ok(q.x, q.y):
+			for dd in DIRS:
+				if not _ok(q.x + dd.x, q.y + dd.y):
+					continue
+				var first := dd.y > 0 or dd == Vector2i(1, 0)      # always tried the same way round, as _sync does
+				var a := q if first else q + dd
+				var b := q + dd if first else q
+				if not body_line(_sx(a.x, a.y), _sy(a.x, a.y), _sx(b.x, b.y), _sy(b.x, b.y)):
+					no |= _bit(dd.x, dd.y)
+		_no[q.y * map.w + q.x] = no
+	for q in _tiles(r.grow(3).intersection(all)):
+		for k in DIRS.size():
+			var can := _ok(q.x, q.y) and _step(q.x, q.y, DIRS[k].x, DIRS[k].y)
+			_nbr[(q.y * map.w + q.x) * 8 + k] = (q.y + DIRS[k].y) * map.w + q.x + DIRS[k].x if can else -1
+
+
+static func _tiles(r: Rect2i) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for y in range(r.position.y, r.end.y):
+		for x in range(r.position.x, r.end.x):
+			out.append(Vector2i(x, y))
+	return out
 
 
 ## The finished walk grid, for paths.bin.
@@ -359,6 +423,27 @@ func _field(gx: int, gy: int) -> PackedInt32Array:
 	return f
 
 
+## The first few tile centres on the way from one spot to another, for a leap that has to go round something.
+func way_to(from: Vector2, to: Vector2, n: int) -> Array[Vector2]:
+	_sync()
+	var out: Array[Vector2] = []
+	var f := _field(int(floor(to.x / T)), int(floor(to.y / T)))
+	var i := int(floor(from.y / T)) * map.w + int(floor(from.x / T))
+	if i < 0 or i >= f.size() or f[i] == FAR:
+		return out
+	while out.size() < n and f[i] > 0:
+		var best := i
+		for k in 8:
+			var j := _nbr[i * 8 + k]
+			if j >= 0 and f[j] < f[best]:
+				best = j
+		if best == i:
+			break
+		i = best
+		out.append(Vector2(i % map.w * T + T * 0.5, floori(float(i) / map.w) * T + T * 0.5))
+	return out
+
+
 ## path.js walkFirst: of the tiles round you that you can walk straight to, the one nearest the goal.
 func _first(e: Actor, f: PackedInt32Array) -> Vector2i:
 	var ex := int(floor(e.x / T))
@@ -379,3 +464,19 @@ func _first(e: Actor, f: PackedInt32Array) -> Vector2i:
 				bv = v
 				best = Vector2i(x, y)
 	return best
+
+
+## path.js randomRunSpot: open ground 4 to 8 tiles off it can really walk to, no nearer to `from`; straight away if none.
+func run_spot(e: Actor, from: Vector2, rng: GameRng) -> Vector2:
+	_sync()
+	var ex := floori(e.x / GameMap.T)
+	var ey := floori(e.y / GameMap.T)
+	if _ok(ex, ey):
+		for i in 20:
+			var a := rng.next() * TAU
+			var r := (4.0 + rng.next() * 4.0) * GameMap.T
+			var to := Vector2i(floori((e.x + cos(a) * r) / GameMap.T), floori((e.y + sin(a) * r) / GameMap.T))
+			var at := Vector2(to * GameMap.T) + Vector2(8, 8)
+			if _ok(to.x, to.y) and at.distance_to(from) >= e.pos().distance_to(from) and steps_between(at, e.pos()) <= 12:
+				return at
+	return e.pos() * 2.0 - from

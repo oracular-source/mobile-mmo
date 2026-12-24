@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="MonsterDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/monster_def.gd" id="1"]
+[ext_resource type="Script" path="res://game/data/defs/behaviour_def.gd" id="2"]
+[ext_resource type="Resource" path="res://game/data/generated/loot/gwisp.tres" id="3"]
+
+[sub_resource type="Resource" id="beh_burn"]
+script = ExtResource("2")
+kind = &"burn"
+can_end_tick = false
+params = {}
+
+[sub_resource type="Resource" id="beh_chase_and_swing"]
+script = ExtResource("2")
+kind = &"chase_and_swing"
+can_end_tick = true
+
+[resource]
+script = ExtResource("1")
+id = &"gwisp"
+display_name = "a great ash wisp"
+look_id = &"gwisp"
+levels = Vector2i(14, 15)
+hp = 70.0
+hp_per_level = 26.0
+damage = 3.2
+damage_per_level = 1.4
+speed = 24.0
+aggro = 52.0
+armor = 0.0
+reach = 15.0
+lunge = 2.0
+attack_time = 2.0
+rank = 0
+undead = false
+gives_xp = true
+death = &"flip"
+zone_name = ""
+params = {
+"camp": 1,
+"float": 1
+}
+behaviours = Array[ExtResource("2")]([SubResource("beh_burn"), SubResource("beh_chase_and_swing")])
+loot = ExtResource("3")

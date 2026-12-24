@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/slow.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"drowsy"
+kind = ExtResource("2")
+cast_time = 0.0
+has_cooldown = true
+cooldown = PackedFloat64Array(12.0, 8.0, 0.4)
+color = Color(0.6235294, 0.7215686, 0.8784314, 1)
+duration = PackedFloat64Array(24.0, 1.0)
+icon = &"hourglass"
+level = 7
+mana = 6.0
+display_name = "Drowsy"
+cast_range = 80.0
+short_name = "Drowsy"
+tag = "Attack slow"
+targeted = true
+params = {
+"aslowX": 1.43
+}

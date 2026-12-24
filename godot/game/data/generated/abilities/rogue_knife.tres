@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/nuke.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"knife"
+kind = ExtResource("2")
+beam_color = Color(0.8470588, 0.8666667, 0.9019608, 1)
+cast_time = 0.0
+has_cooldown = true
+cooldown = PackedFloat64Array(6.0, 4.0, 0.25)
+color = Color(0.6039216, 0.6392157, 0.6901961, 1)
+damage = PackedFloat64Array(3.0, 1.2)
+icon = &"knife"
+level = 5
+mana = 0.0
+melee = true
+display_name = "Throwing Knife"
+cast_range = 80.0
+short_name = "Knife"
+tag = "Pull"
+targeted = true
+params = {
+"bounce": {
+"n": 2,
+"r": 48,
+"x": 0.6
+}
+}
+look_id = &"bolt"

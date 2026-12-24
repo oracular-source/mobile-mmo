@@ -9,11 +9,18 @@ const SIZES := [20, 24, 30, 34]                  # pops.gd's sizes: miss/stunned
 const TEXT := "0123456789! miss Stunned Level +"
 
 var ui := 1.0
+var fx: FxHome
 var _n := 0
 
 
-func setup(scale_ui: float) -> void:
+func setup(scale_ui: float, effects: FxHome) -> void:
 	ui = scale_ui
+	fx = effects
+	var dark := ColorRect.new()                  # the darkness with a moving light in it (its shader)
+	dark.size = Vector2(8, 8)
+	dark.position = Vector2(0, 300)
+	fx.lights.warm(dark)
+	add_child(dark)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	modulate.a = 0.02
 	for s: int in SIZES:
@@ -39,6 +46,9 @@ func _draw() -> void:
 	for t: Texture2D in _hero():
 		draw_texture(t, Vector2(x, 260))
 		x = fmod(x + 4.0, 200.0)
+	for t: Texture2D in fx.warm():               # effects, blades over enemies, moving lights
+		draw_texture_rect(t, Rect2(x, 290, 4, 4), false)
+		x = fmod(x + 4.0, 200.0)
 	for d in SpriteSet._cache.values():
 		if d == null:                            # looks with no picture set of their own
 			continue
@@ -53,23 +63,6 @@ func _hero() -> Array:
 	return HeroSet.warm()
 
 
+## A monster's pictures are all one sheet (sprite_set.gd): showing the sheet readies every one of them.
 func _textures(s: SpriteSet) -> Array:
-	var out: Array = []
-	for e: Dictionary in s.dirs.values():
-		for k in ["stand", "walk", "bite"]:
-			out.append_array(e.get(k, []))
-		if e.get("shadow"):
-			out.append(e.shadow)
-	for a: Array in s.dead.values():
-		out.append_array(a)
-	for a: Array in s.idle.values():
-		out.append_array(a)
-	out.append_array(s.stun.values())
-	out.append_array(s.climb)
-	for mv: Dictionary in s.moves.values():
-		for a: Array in mv.views.values():
-			out.append_array(a)
-	out.append_array(s.bite_shadow.values())
-	if s.dead_shadow:
-		out.append(s.dead_shadow)
-	return out.filter(func(t: Variant) -> bool: return t is Texture2D)
+	return [s.sheet]

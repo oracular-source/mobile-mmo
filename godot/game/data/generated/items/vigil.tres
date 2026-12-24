@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"vigil"
+display_name = "Vestments of the Vigil"
+rarity = &"rare"
+slot = &"chest"
+value = 90
+stackable = false
+armor_class = 5
+stamina = 2
+wisdom = 3
+intelligence = 1
+gear_group = &"cleric"
+usable_by = PackedStringArray("cleric")

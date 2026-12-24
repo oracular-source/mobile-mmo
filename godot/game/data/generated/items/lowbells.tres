@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"lowbells"
+display_name = "Lute of Low Bells"
+rarity = &"rare"
+slot = &"offhand"
+value = 80
+stackable = false
+stamina = 1
+dexterity = 2
+wisdom = 3
+intelligence = 2
+gear_group = &"bard"
+usable_by = PackedStringArray("bard")

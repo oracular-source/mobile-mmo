@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"jerkin"
+display_name = "Leather Jerkin"
+rarity = &"common"
+slot = &"chest"
+value = 10
+stackable = false
+armor_class = 2
+strength = 1
+gear_group = &"rogue"
+usable_by = PackedStringArray("rogue")

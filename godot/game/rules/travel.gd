@@ -31,8 +31,22 @@ static func tick(s: GameState, p: PlayerModel, dt: float) -> void:
 	var e: Dictionary = s.map.exits[ex]
 	if AreaStore.has(e.to):
 		s.travel = {"player": p.id, "to": e.to, "at": e.get("at", "")}
+		s.travel.merge(_landing(s, p, e))
 	else:
 		s.events.emit(&"exit_closed", {"player": p.id, "to": e.to})
+
+
+## js/join.js joinCross: over a joined border you carry on at the very same spot of the shared ground. Other ways out may
+## name the tile you step out on (land_tile), the far side of a gate.
+static func _landing(s: GameState, p: PlayerModel, e: Dictionary) -> Dictionary:
+	var out := {}
+	if e.has("land_tile") and e.land_tile.size() == 2:
+		out.land = Vector2(e.land_tile[0], e.land_tile[1]) * GameMap.T
+	if e.has("joined"):
+		for j: Dictionary in s.map.joins:
+			if j.map == e.to and j.side == e.joined:
+				out.shift = Vector2(j.dx, j.dy) * GameMap.T
+	return out
 
 
 static func _exit_under(s: GameState, p: PlayerModel, dt: float) -> int:
@@ -90,11 +104,12 @@ static func apply(s: GameState) -> void:
 	var p := s.player(t.player)
 	if p == null or p.dead:                          # something caught you on the doorstep: you stay
 		return
-	go(s, p, t.to, t.at)
+	go(s, p, t.to, t.at, t)
 
 
 ## Puts the player into an area. `by`: the exit there you come out of ("" = the way back to where you were, or its start).
-static func go(s: GameState, p: PlayerModel, to: String, by := "") -> bool:
+static func go(s: GameState, p: PlayerModel, to: String, by := "", how := {}) -> bool:
+	var was := {"at": p.pos(), "steer": p.steer, "goal": p.goal}
 	var from := s.map.id if s.map else ""
 	var chased := s.map != null and Combat.in_combat(s, p)
 	if not s.enter_area(to):
@@ -107,13 +122,24 @@ static func go(s: GameState, p: PlayerModel, to: String, by := "") -> bool:
 	var at := s.map.start
 	if ex >= 0:
 		at = Vector2(s.map.exits[ex].arrive_px[0], s.map.exits[ex].arrive_px[1])
+	if how.has("land"):
+		at = how.land
+	var joined := false
+	if how.has("shift"):
+		var same: Vector2 = was.at + how.shift
+		joined = not s.map.blocked(same.x, same.y)       # the two maps disagree there: the exit's own landing spot
+		at = same if joined else at
 	place(s, p, at)
+	Pets.owner_moved(s, p)
+	if joined:                                       # still walking the way you were
+		p.steer = was.steer
+		p.goal = was.goal + how.shift if was.goal != Vector2.INF else was.goal
 	p.at_exit = ex
 	p.exit_guard = ex
 	p.at_summon = -1
 	p.exit_guard_t = s.time
 	Combat.arrive_safe(s, p)
-	s.events.emit(&"area_changed", {"player": p.id, "area": to, "from": from, "chased": chased})
+	s.events.emit(&"area_changed", {"player": p.id, "area": to, "from": from, "chased": chased, "joined": joined, "shift": how.get("shift", Vector2.ZERO)})
 	return true
 
 
@@ -128,6 +154,8 @@ static func place(s: GameState, p: PlayerModel, at: Vector2) -> void:
 	p.auto_attack = false
 	p.cast = {}
 	p.queued = {}
+	p.late_hits.clear()
+	p.heading = Vector2.ZERO
 	p.stun_t = 0.0
 	p.exit_tap = -1
 	p.rim_t = 0.0

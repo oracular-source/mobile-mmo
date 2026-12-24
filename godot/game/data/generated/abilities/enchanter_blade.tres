@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/pet.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"blade"
+kind = ExtResource("2")
+cast_time = 2.0
+has_cooldown = true
+cooldown = PackedFloat64Array(20.0, 10.0, 1.0)
+color = Color(0.8117647, 0.8392157, 0.8784314, 1)
+icon = &"sword"
+level = 2
+mana = 14.0
+display_name = "Animate Blade"
+short_name = "Blade"
+tag = "Pet"
+targeted = false
+params = {
+"pet": {
+"ac": 2,
+"atk": 1.5,
+"dmg": [3, 1.5],
+"hp": [16, 6],
+"img": "blade",
+"life": 120,
+"name": "floating sword"
+}
+}

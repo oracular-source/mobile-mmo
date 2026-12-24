@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/nuke.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"starfire"
+kind = ExtResource("2")
+beam_color = Color(0.8745098, 0.9098039, 1.0, 1)
+cast_time = 2.5
+has_cooldown = true
+cooldown = PackedFloat64Array(8.0, 5.0, 0.25)
+color = Color(0.7490196, 0.8470588, 1.0, 1)
+damage = PackedFloat64Array(18.0, 6.6)
+icon = &"starfire"
+level = 8
+mana = 10.0
+display_name = "Starfire"
+cast_range = 80.0
+short_name = "Starfr"
+tag = "Slow big nuke"
+targeted = true
+params = {
+"vsRoot": 1.5
+}
+look_id = &"bolt"

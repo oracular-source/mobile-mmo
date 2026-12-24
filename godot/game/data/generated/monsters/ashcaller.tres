@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="MonsterDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/monster_def.gd" id="1"]
+[ext_resource type="Script" path="res://game/data/defs/behaviour_def.gd" id="2"]
+[ext_resource type="Resource" path="res://game/data/generated/loot/ashcaller.tres" id="3"]
+
+[sub_resource type="Resource" id="beh_cast"]
+script = ExtResource("2")
+kind = &"cast"
+can_end_tick = true
+params = {
+"col": "#ff9a4a",
+"dur": 1,
+"every": 4.5,
+"first": 1.5,
+"name": "Ash Bolt",
+"range": 90,
+"x": 1.6
+}
+
+[sub_resource type="Resource" id="beh_chase_and_swing"]
+script = ExtResource("2")
+kind = &"chase_and_swing"
+can_end_tick = true
+
+[resource]
+script = ExtResource("1")
+id = &"ashcaller"
+display_name = "a fen ashcaller"
+look_id = &"ashcaller"
+levels = Vector2i(10, 14)
+hp = 42.0
+hp_per_level = 17.0
+damage = 2.6
+damage_per_level = 1.2
+speed = 27.0
+aggro = 56.0
+armor = 0.0
+reach = 17.0
+lunge = 0.0
+attack_time = 2.0
+rank = 0
+undead = false
+gives_xp = true
+death = &"flip"
+zone_name = ""
+params = {
+"camp": 1,
+"shadow": 8
+}
+behaviours = Array[ExtResource("2")]([SubResource("beh_cast"), SubResource("beh_chase_and_swing")])
+loot = ExtResource("3")

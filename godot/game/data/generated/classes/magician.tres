@@ -1,0 +1,117 @@
+[gd_resource type="Resource" script_class="ClassDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/class_def.gd" id="1"]
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="2"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/magician_lash.tres" id="3"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/magician_earth.tres" id="4"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/magician_fire.tres" id="5"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/magician_mende.tres" id="6"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/magician_burnout.tres" id="7"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/magician_detonate.tres" id="8"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/magician_fshield.tres" id="9"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/magician_elink.tres" id="10"]
+[ext_resource type="Script" path="res://game/data/defs/fork_option_def.gd" id="11"]
+[ext_resource type="Script" path="res://game/data/defs/fork_def.gd" id="12"]
+
+[sub_resource type="Resource" id="fork_10_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Volatile"
+description = "A much bigger blast over a wider area."
+overrides = {
+"damage": PackedFloat64Array(34.0, 13.5),
+"radius": 42.0
+}
+
+[sub_resource type="Resource" id="fork_10_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Rebirth"
+description = "A slightly smaller blast, but the elemental re-forms out of it at once and the mobs it hit turn back on it."
+overrides = {
+"damage": PackedFloat64Array(18.0, 7.2),
+"rebirth": 1
+}
+
+[sub_resource type="Resource" id="fork_10"]
+script = ExtResource("12")
+level = 10
+ability_id = &"detonate"
+options = Array[ExtResource("11")]([SubResource("fork_10_a"), SubResource("fork_10_b")])
+
+[sub_resource type="Resource" id="fork_12_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Overdrive"
+description = "Your pet attacks much faster for a shorter time, and loses a little health each second."
+overrides = {
+"duration": PackedFloat64Array(10.0, 0.0),
+"petDrain": 0.02,
+"petHaste": 1.8
+}
+
+[sub_resource type="Resource" id="fork_12_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Wildfire"
+description = "The normal speed-up, and your pet's hits splash 40% onto mobs near its target."
+overrides = {
+"petSplash": 0.4
+}
+
+[sub_resource type="Resource" id="fork_12"]
+script = ExtResource("12")
+level = 12
+ability_id = &"burnout"
+options = Array[ExtResource("11")]([SubResource("fork_12_a"), SubResource("fork_12_b")])
+
+[sub_resource type="Resource" id="fork_14_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Inferno Shield"
+description = "A stronger shield on you."
+overrides = {
+"val": [3, 1.2]
+}
+
+[sub_resource type="Resource" id="fork_14_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Shared Flames"
+description = "The shield goes on your pet: mobs hitting it burn (on you when no pet is out)."
+overrides = {
+"onPet": 1,
+"val": [2.6, 1.05]
+}
+
+[sub_resource type="Resource" id="fork_14"]
+script = ExtResource("12")
+level = 14
+ability_id = &"fshield"
+options = Array[ExtResource("11")]([SubResource("fork_14_a"), SubResource("fork_14_b")])
+
+[resource]
+script = ExtResource("1")
+id = &"magician"
+display_name = "Magician"
+role = "Pet"
+solo = "Easy"
+blurb = "Summons an elemental for each fight, then blows it up and calls the next."
+description = "Summoner. Pick an elemental for the fight (Earth tanks, Fire burns), then blow it up with Detonate and call the next. Solo: strong, like the Necro."
+sprite = &"magician"
+hp = PackedFloat64Array(34.0, 10.0)
+has_mana = true
+mana = PackedFloat64Array(48.0, 12.0)
+armor_class = 0.0
+regen = 1.0
+caster = true
+gear_groups = PackedStringArray()
+weapon_type = &"scepter"
+crit_chance = 0.05
+passive = {}
+params = {
+"tierX": 1.09
+}
+loadout = PackedStringArray("lash", "earth", "fire", "mende", "burnout", "detonate", "fshield", "elink")
+abilities = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10")])
+forks = Array[ExtResource("12")]([SubResource("fork_10"), SubResource("fork_12"), SubResource("fork_14")])

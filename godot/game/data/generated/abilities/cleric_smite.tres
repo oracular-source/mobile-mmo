@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/nuke.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"smite"
+kind = ExtResource("2")
+cast_time = 0.0
+color = Color(0.9098039, 0.8862745, 0.8117647, 1)
+damage = PackedFloat64Array(6.5, 3.0)
+icon = &"hammer"
+level = 1
+mana = 0.0
+melee = true
+display_name = "Smite"
+cast_range = 18.0
+short_name = "Smite"
+tag = "Melee"
+targeted = true
+look_id = &"swing"

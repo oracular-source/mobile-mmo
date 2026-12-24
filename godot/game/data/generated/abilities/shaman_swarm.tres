@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/dot.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"swarm"
+kind = ExtResource("2")
+cast_time = 0.0
+has_cooldown = true
+cooldown = PackedFloat64Array(10.0, 6.0, 0.4)
+color = Color(0.7882353, 0.6352941, 0.1529412, 1)
+damage = PackedFloat64Array(4.0, 2.0)
+duration = PackedFloat64Array(15.0, 0.5)
+icon = &"swarm"
+level = 3
+mana = 8.0
+display_name = "Swarm"
+cast_range = 80.0
+short_name = "Swarm"
+tag = "Second DoT"
+targeted = true

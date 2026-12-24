@@ -1,0 +1,122 @@
+[gd_resource type="Resource" script_class="ClassDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/class_def.gd" id="1"]
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="2"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/enchanter_mlash.tres" id="3"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/enchanter_mrot.tres" id="4"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/enchanter_mez.tres" id="5"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/enchanter_blade.tres" id="6"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/enchanter_slow.tres" id="7"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/enchanter_charm.tres" id="8"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/enchanter_flash.tres" id="9"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/enchanter_phantasm.tres" id="10"]
+[ext_resource type="Script" path="res://game/data/defs/fork_option_def.gd" id="11"]
+[ext_resource type="Script" path="res://game/data/defs/fork_def.gd" id="12"]
+
+[sub_resource type="Resource" id="fork_10_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Deep Sleep"
+description = "One mob sleeps much longer, and the first hit doesn't wake it."
+overrides = {
+"deep": 1,
+"duration": PackedFloat64Array(36.0, 0.6)
+}
+
+[sub_resource type="Resource" id="fork_10_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Mass Mez"
+description = "Your target and up to 2 mobs near it fall asleep, for a shorter time."
+overrides = {
+"duration": PackedFloat64Array(12.0, 0.2),
+"mass": 3
+}
+
+[sub_resource type="Resource" id="fork_10"]
+script = ExtResource("12")
+level = 10
+ability_id = &"mez"
+options = Array[ExtResource("11")]([SubResource("fork_10_a"), SubResource("fork_10_b")])
+
+[sub_resource type="Resource" id="fork_12_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Lasting Charm"
+description = "The charm lasts much longer."
+overrides = {
+"duration": PackedFloat64Array(40.0, 2.5)
+}
+
+[sub_resource type="Resource" id="fork_12_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Thrall"
+description = "Normal length, but when it ends the mob falls asleep for 6s and then walks home instead of turning on you."
+overrides = {
+"thrall": 6
+}
+
+[sub_resource type="Resource" id="fork_12"]
+script = ExtResource("12")
+level = 12
+ability_id = &"charm"
+options = Array[ExtResource("11")]([SubResource("fork_12_a"), SubResource("fork_12_b")])
+
+[sub_resource type="Resource" id="fork_14_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Deep Slow"
+description = "A stronger slow (mobs attack half as often), and slowed mobs take 25% more from Mind Rot."
+overrides = {
+"deepSlow": 1.25,
+"slowX": 2
+}
+
+[sub_resource type="Resource" id="fork_14_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Mind Drain"
+description = "The normal slow, and you get mana back while it lasts."
+overrides = {
+"drain": 0.02
+}
+
+[sub_resource type="Resource" id="fork_14"]
+script = ExtResource("12")
+level = 14
+ability_id = &"slow"
+options = Array[ExtResource("11")]([SubResource("fork_14_a"), SubResource("fork_14_b")])
+
+[resource]
+script = ExtResource("1")
+id = &"enchanter"
+display_name = "Enchanter"
+role = "CC"
+solo = "Steady"
+blurb = "Puts extra mobs to sleep and slows the one you fight. Keep control."
+description = "Crowd control. Puts extra mobs to sleep, slows the one you fight, and lets a floating sword or a charmed mob do the hitting. Solo: fine if you keep control."
+sprite = &"enchanter"
+hp = PackedFloat64Array(34.0, 9.0)
+has_mana = true
+mana = PackedFloat64Array(48.0, 12.0)
+armor_class = 0.0
+regen = 1.0
+caster = true
+gear_groups = PackedStringArray()
+weapon_type = &"scepter"
+crit_chance = 0.05
+passive = {
+"k": 1.2,
+"kind": "steal",
+"main": "mlash",
+"max": 0.7,
+"t": 4,
+"text": "Your summon steals speed from what you slow: it attacks up to 70% faster against a slowed enemy, and keeps it for 4s after."
+}
+params = {
+"tierX": 0.94
+}
+loadout = PackedStringArray("mlash", "mrot", "mez", "blade", "slow", "charm", "flash", "phantasm")
+abilities = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10")])
+forks = Array[ExtResource("12")]([SubResource("fork_10"), SubResource("fork_12"), SubResource("fork_14")])

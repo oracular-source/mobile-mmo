@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"minhat"
+display_name = "Minstrel's Feathered Hat"
+rarity = &"rare"
+slot = &"head"
+value = 80
+stackable = false
+armor_class = 2
+stamina = 2
+strength = 1
+dexterity = 2
+wisdom = 2
+gear_group = &"bard"
+usable_by = PackedStringArray("bard")

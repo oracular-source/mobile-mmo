@@ -1,7 +1,1604 @@
 {
- "items": 30,
+ "classes": {
+  "bard": {
+   "abilities": [
+    [
+     "slash",
+     "nuke",
+     0,
+     [
+      9,
+      3.6
+     ],
+     null
+    ],
+    [
+     "smend",
+     "song",
+     5,
+     null,
+     [
+      2,
+      2,
+      0
+     ]
+    ],
+    [
+     "dirge",
+     "song",
+     5,
+     [
+      5.6,
+      2.7
+     ],
+     [
+      2,
+      2,
+      0
+     ]
+    ],
+    [
+     "travel",
+     "song",
+     3,
+     null,
+     [
+      2,
+      2,
+      0
+     ]
+    ],
+    [
+     "lullaby",
+     "mez",
+     8,
+     null,
+     [
+      10,
+      7,
+      0.3
+     ]
+    ],
+    [
+     "chant",
+     "song",
+     5,
+     null,
+     [
+      2,
+      2,
+      0
+     ]
+    ],
+    [
+     "discord",
+     "song",
+     5,
+     null,
+     [
+      2,
+      2,
+      0
+     ]
+    ],
+    [
+     "crescendo",
+     "crescendo",
+     12,
+     null,
+     [
+      60,
+      40,
+      2
+     ]
+    ]
+   ],
+   "ac": 5,
+   "forks": [
+    "crescendo",
+    "chant",
+    "dirge"
+   ],
+   "hp": [
+    50,
+    14
+   ],
+   "mana": [
+    26,
+    6
+   ]
+  },
+  "cleric": {
+   "abilities": [
+    [
+     "smite",
+     "nuke",
+     0,
+     [
+      6.5,
+      3
+     ],
+     null
+    ],
+    [
+     "mheal",
+     "heal",
+     7.5,
+     null,
+     [
+      5,
+      2,
+      0.4
+     ]
+    ],
+    [
+     "renew",
+     "hot",
+     9,
+     null,
+     [
+      14,
+      8,
+      0.5
+     ]
+    ],
+    [
+     "hlight",
+     "nuke",
+     6,
+     [
+      6,
+      2.4
+     ],
+     [
+      6,
+      4,
+      0.25
+     ]
+    ],
+    [
+     "daze",
+     "stun",
+     0,
+     [
+      3,
+      1
+     ],
+     [
+      14,
+      9,
+      0.5
+     ]
+    ],
+    [
+     "turn",
+     "fear",
+     8,
+     null,
+     [
+      20,
+      12,
+      0.8
+     ]
+    ],
+    [
+     "gheal",
+     "heal",
+     22,
+     null,
+     [
+      12,
+      8,
+      0.5
+     ]
+    ],
+    [
+     "aura",
+     "buff",
+     10,
+     null,
+     [
+      120,
+      90,
+      3
+     ]
+    ]
+   ],
+   "ac": 6,
+   "forks": [
+    "renew",
+    "hlight",
+    "aura"
+   ],
+   "hp": [
+    44,
+    13
+   ],
+   "mana": [
+    44,
+    11
+   ]
+  },
+  "druid": {
+   "abilities": [
+    [
+     "thorn",
+     "nuke",
+     4.5,
+     [
+      8,
+      3
+     ],
+     null
+    ],
+    [
+     "mend",
+     "heal",
+     9,
+     null,
+     [
+      8,
+      4,
+      0.5
+     ]
+    ],
+    [
+     "snare",
+     "snare",
+     6,
+     null,
+     [
+      18,
+      10,
+      1
+     ]
+    ],
+    [
+     "rot",
+     "dot",
+     8,
+     [
+      3,
+      1.6
+     ],
+     [
+      12,
+      6,
+      0.75
+     ]
+    ],
+    [
+     "root",
+     "root",
+     7,
+     null,
+     [
+      24,
+      12,
+      1.5
+     ]
+    ],
+    [
+     "bark",
+     "buff",
+     10,
+     null,
+     [
+      30,
+      15,
+      1.5
+     ]
+    ],
+    [
+     "thornskin",
+     "buff",
+     10,
+     null,
+     [
+      6,
+      6,
+      0
+     ]
+    ],
+    [
+     "starfire",
+     "nuke",
+     10,
+     [
+      18,
+      6.6
+     ],
+     [
+      8,
+      5,
+      0.25
+     ]
+    ]
+   ],
+   "ac": 0,
+   "forks": [
+    "snare",
+    "rot",
+    "mend"
+   ],
+   "hp": [
+    40,
+    12
+   ],
+   "mana": [
+    48,
+    12
+   ]
+  },
+  "enchanter": {
+   "abilities": [
+    [
+     "mlash",
+     "nuke",
+     4.5,
+     [
+      5.5,
+      2.3
+     ],
+     null
+    ],
+    [
+     "mrot",
+     "dot",
+     6,
+     [
+      4.5,
+      2.1
+     ],
+     [
+      8,
+      5,
+      0.4
+     ]
+    ],
+    [
+     "mez",
+     "mez",
+     8,
+     null,
+     [
+      6,
+      4,
+      0.2
+     ]
+    ],
+    [
+     "blade",
+     "pet",
+     14,
+     null,
+     [
+      20,
+      10,
+      1
+     ]
+    ],
+    [
+     "slow",
+     "snare",
+     7,
+     null,
+     [
+      14,
+      8,
+      0.5
+     ]
+    ],
+    [
+     "charm",
+     "charm",
+     15,
+     null,
+     [
+      40,
+      25,
+      1.5
+     ]
+    ],
+    [
+     "flash",
+     "cleave",
+     12,
+     null,
+     [
+      30,
+      20,
+      1
+     ]
+    ],
+    [
+     "phantasm",
+     "decoy",
+     12,
+     null,
+     [
+      45,
+      30,
+      1.5
+     ]
+    ]
+   ],
+   "ac": 0,
+   "forks": [
+    "mez",
+    "charm",
+    "slow"
+   ],
+   "hp": [
+    34,
+    9
+   ],
+   "mana": [
+    48,
+    12
+   ]
+  },
+  "magician": {
+   "abilities": [
+    [
+     "lash",
+     "nuke",
+     5.25,
+     [
+      5,
+      2
+     ],
+     null
+    ],
+    [
+     "earth",
+     "pet",
+     15,
+     null,
+     [
+      8,
+      5,
+      0.3
+     ]
+    ],
+    [
+     "fire",
+     "pet",
+     15,
+     null,
+     [
+      8,
+      5,
+      0.3
+     ]
+    ],
+    [
+     "mende",
+     "petheal",
+     9,
+     null,
+     [
+      8,
+      5,
+      0.3
+     ]
+    ],
+    [
+     "burnout",
+     "petbuff",
+     8,
+     null,
+     [
+      30,
+      20,
+      1
+     ]
+    ],
+    [
+     "detonate",
+     "detonate",
+     10,
+     [
+      20,
+      8
+     ],
+     [
+      20,
+      12,
+      0.8
+     ]
+    ],
+    [
+     "fshield",
+     "buff",
+     12,
+     null,
+     [
+      10,
+      10,
+      0
+     ]
+    ],
+    [
+     "elink",
+     "buff",
+     10,
+     null,
+     [
+      45,
+      30,
+      1.5
+     ]
+    ]
+   ],
+   "ac": 0,
+   "forks": [
+    "detonate",
+    "burnout",
+    "fshield"
+   ],
+   "hp": [
+    34,
+    10
+   ],
+   "mana": [
+    48,
+    12
+   ]
+  },
+  "monk": {
+   "abilities": [
+    [
+     "palm",
+     "nuke",
+     0,
+     [
+      9.31,
+      2.9
+     ],
+     null
+    ],
+    [
+     "mmend",
+     "heal",
+     0,
+     null,
+     [
+      40,
+      25,
+      1.5
+     ]
+    ],
+    [
+     "fkick",
+     "nuke",
+     0,
+     [
+      6.21,
+      2.48
+     ],
+     [
+      12,
+      8,
+      0.4
+     ]
+    ],
+    [
+     "mfeign",
+     "feign",
+     0,
+     null,
+     [
+      20,
+      12,
+      0.6
+     ]
+    ],
+    [
+     "sweep",
+     "stun",
+     0,
+     [
+      3.11,
+      1.03
+     ],
+     [
+      10,
+      6,
+      0.5
+     ]
+    ],
+    [
+     "flurry",
+     "nuke",
+     0,
+     [
+      3.11,
+      1.24
+     ],
+     [
+      14,
+      9,
+      0.5
+     ]
+    ],
+    [
+     "deflect",
+     "buff",
+     0,
+     null,
+     [
+      40,
+      28,
+      1.2
+     ]
+    ],
+    [
+     "dragon",
+     "nuke",
+     0,
+     [
+      18.63,
+      6.21
+     ],
+     [
+      16,
+      10,
+      0.6
+     ]
+    ]
+   ],
+   "ac": 4,
+   "forks": [
+    "mfeign",
+    "flurry",
+    "fkick"
+   ],
+   "hp": [
+    50,
+    14
+   ],
+   "mana": null
+  },
+  "necro": {
+   "abilities": [
+    [
+     "tap",
+     "lifetap",
+     4.25,
+     [
+      6,
+      2.4
+     ],
+     null
+    ],
+    [
+     "raise",
+     "pet",
+     15,
+     null,
+     [
+      30,
+      15,
+      1.5
+     ]
+    ],
+    [
+     "plague",
+     "dot",
+     9,
+     [
+      4,
+      2
+     ],
+     [
+      10,
+      5,
+      0.5
+     ]
+    ],
+    [
+     "dread",
+     "fear",
+     8,
+     null,
+     [
+      20,
+      12,
+      0.8
+     ]
+    ],
+    [
+     "shroud",
+     "feign",
+     5,
+     null,
+     [
+      60,
+      35,
+      2.5
+     ]
+    ],
+    [
+     "mendb",
+     "petheal",
+     10,
+     null,
+     [
+      10,
+      6,
+      0.4
+     ]
+    ],
+    [
+     "cdark",
+     "snare",
+     9,
+     null,
+     [
+      12,
+      8,
+      0.4
+     ]
+    ],
+    [
+     "bones",
+     "buff",
+     10,
+     null,
+     [
+      20,
+      12,
+      0.6
+     ]
+    ]
+   ],
+   "ac": 0,
+   "forks": [
+    "raise",
+    "plague",
+    "tap"
+   ],
+   "hp": [
+    36,
+    11
+   ],
+   "mana": [
+    59,
+    10
+   ]
+  },
+  "paladin": {
+   "abilities": [
+    [
+     "pstrike",
+     "nuke",
+     0,
+     [
+      7.5,
+      3.1
+     ],
+     null
+    ],
+    [
+     "loh",
+     "heal",
+     0,
+     null,
+     [
+      180,
+      120,
+      4
+     ]
+    ],
+    [
+     "hbash",
+     "stun",
+     0,
+     [
+      4,
+      1
+     ],
+     [
+      12,
+      8,
+      0.5
+     ]
+    ],
+    [
+     "pmend",
+     "heal",
+     8,
+     null,
+     [
+      7,
+      4,
+      0.4
+     ]
+    ],
+    [
+     "smiteu",
+     "nuke",
+     10,
+     [
+      8,
+      3
+     ],
+     [
+      12,
+      8,
+      0.5
+     ]
+    ],
+    [
+     "taunt",
+     "taunt",
+     0,
+     null,
+     [
+      8,
+      6,
+      0.2
+     ]
+    ],
+    [
+     "consec",
+     "ground",
+     14,
+     [
+      3,
+      1.2
+     ],
+     [
+      30,
+      20,
+      1
+     ]
+    ],
+    [
+     "dstrike",
+     "cleave",
+     6,
+     [
+      7,
+      2.8
+     ],
+     [
+      10,
+      6,
+      0.5
+     ]
+    ]
+   ],
+   "ac": 10,
+   "forks": [
+    "consec",
+    "taunt",
+    "dstrike"
+   ],
+   "hp": [
+    54,
+    15
+   ],
+   "mana": [
+    24,
+    6
+   ]
+  },
+  "ranger": {
+   "abilities": [
+    [
+     "shoot",
+     "nuke",
+     0,
+     [
+      7,
+      2.8
+     ],
+     null
+    ],
+    [
+     "mark",
+     "mark",
+     4,
+     null,
+     [
+      6,
+      4,
+      0.2
+     ]
+    ],
+    [
+     "ensnare",
+     "snare",
+     5,
+     [
+      3,
+      1.2
+     ],
+     [
+      14,
+      8,
+      0.5
+     ]
+    ],
+    [
+     "trap",
+     "trap",
+     6,
+     [
+      16,
+      6
+     ],
+     [
+      8,
+      5,
+      0.3
+     ]
+    ],
+    [
+     "disengage",
+     "blink",
+     0,
+     null,
+     [
+      12,
+      8,
+      0.4
+     ]
+    ],
+    [
+     "salve",
+     "heal",
+     8,
+     null,
+     [
+      8,
+      5,
+      0.3
+     ]
+    ],
+    [
+     "volley",
+     "ground",
+     10,
+     [
+      4,
+      1.6
+     ],
+     [
+      20,
+      12,
+      0.8
+     ]
+    ],
+    [
+     "rapid",
+     "buff",
+     0,
+     null,
+     [
+      40,
+      25,
+      1.5
+     ]
+    ]
+   ],
+   "ac": 6,
+   "forks": [
+    "trap",
+    "volley",
+    "disengage"
+   ],
+   "hp": [
+    44,
+    13
+   ],
+   "mana": [
+    20,
+    5
+   ]
+  },
+  "rogue": {
+   "abilities": [
+    [
+     "stab",
+     "nuke",
+     0,
+     [
+      3.5,
+      1.4
+     ],
+     null
+    ],
+    [
+     "backstab",
+     "backstab",
+     0,
+     [
+      10,
+      6
+     ],
+     [
+      10,
+      6,
+      0.4
+     ]
+    ],
+    [
+     "hide",
+     "stealth",
+     0,
+     null,
+     [
+      6,
+      3,
+      0.3
+     ]
+    ],
+    [
+     "knife",
+     "nuke",
+     0,
+     [
+      3,
+      1.2
+     ],
+     [
+      6,
+      4,
+      0.25
+     ]
+    ],
+    [
+     "gouge",
+     "stun",
+     0,
+     [
+      3,
+      1
+     ],
+     [
+      10,
+      6,
+      0.5
+     ]
+    ],
+    [
+     "rend",
+     "dot",
+     0,
+     [
+      4,
+      2
+     ],
+     [
+      12,
+      6,
+      0.6
+     ]
+    ],
+    [
+     "evade",
+     "evade",
+     0,
+     null,
+     [
+      30,
+      18,
+      1.2
+     ]
+    ],
+    [
+     "sprint",
+     "buff",
+     0,
+     null,
+     [
+      40,
+      25,
+      1.5
+     ]
+    ]
+   ],
+   "ac": 8,
+   "forks": [
+    "evade",
+    "gouge",
+    "rend"
+   ],
+   "hp": [
+    50,
+    15
+   ],
+   "mana": null
+  },
+  "shadowknight": {
+   "abilities": [
+    [
+     "sstrike",
+     "nuke",
+     0,
+     [
+      7,
+      2.8
+     ],
+     null
+    ],
+    [
+     "siphon",
+     "lifetap",
+     6,
+     [
+      5,
+      2
+     ],
+     [
+      6,
+      4,
+      0.25
+     ]
+    ],
+    [
+     "disease",
+     "dot",
+     6,
+     [
+      3,
+      1.4
+     ],
+     [
+      10,
+      6,
+      0.4
+     ]
+    ],
+    [
+     "terror",
+     "fear",
+     7,
+     null,
+     [
+      20,
+      12,
+      0.8
+     ]
+    ],
+    [
+     "minion",
+     "pet",
+     14,
+     null,
+     [
+      30,
+      15,
+      1.5
+     ]
+    ],
+    [
+     "dcleave",
+     "cleave",
+     6,
+     [
+      6,
+      2.4
+     ],
+     [
+      10,
+      6,
+      0.5
+     ]
+    ],
+    [
+     "bdraw",
+     "cleave",
+     22,
+     [
+      5,
+      2
+     ],
+     [
+      90,
+      60,
+      2
+     ]
+    ],
+    [
+     "harm",
+     "nuke",
+     0,
+     [
+      40,
+      14
+     ],
+     [
+      90,
+      60,
+      2
+     ]
+    ]
+   ],
+   "ac": 10,
+   "forks": [
+    "dcleave",
+    "disease",
+    "minion"
+   ],
+   "hp": [
+    52,
+    14
+   ],
+   "mana": [
+    26,
+    7
+   ]
+  },
+  "shaman": {
+   "abilities": [
+    [
+     "jab",
+     "nuke",
+     0,
+     [
+      6,
+      2.4
+     ],
+     null
+    ],
+    [
+     "sicken",
+     "dot",
+     7,
+     [
+      4,
+      2
+     ],
+     [
+      8,
+      5,
+      0.4
+     ]
+    ],
+    [
+     "sheal",
+     "heal",
+     7.5,
+     null,
+     [
+      6,
+      3,
+      0.4
+     ]
+    ],
+    [
+     "drowsy",
+     "slow",
+     6,
+     null,
+     [
+      12,
+      8,
+      0.4
+     ]
+    ],
+    [
+     "swarm",
+     "dot",
+     8,
+     [
+      4,
+      2
+     ],
+     [
+      10,
+      6,
+      0.4
+     ]
+    ],
+    [
+     "totem",
+     "ground",
+     10,
+     [
+      4,
+      1.6
+     ],
+     [
+      24,
+      16,
+      0.8
+     ]
+    ],
+    [
+     "ward",
+     "buff",
+     14,
+     null,
+     [
+      10,
+      10,
+      0
+     ]
+    ],
+    [
+     "canni",
+     "canni",
+     0,
+     null,
+     [
+      8,
+      5,
+      0.3
+     ]
+    ]
+   ],
+   "ac": 4,
+   "forks": [
+    "drowsy",
+    "swarm",
+    "totem"
+   ],
+   "hp": [
+    40,
+    12
+   ],
+   "mana": [
+    44,
+    11
+   ]
+  },
+  "warrior": {
+   "abilities": [
+    [
+     "strike",
+     "nuke",
+     0,
+     [
+      7,
+      3
+     ],
+     null
+    ],
+    [
+     "bandage",
+     "heal",
+     0,
+     null,
+     [
+      20,
+      12,
+      1
+     ]
+    ],
+    [
+     "throw",
+     "nuke",
+     0,
+     [
+      3,
+      1
+     ],
+     [
+      6,
+      4,
+      0.25
+     ]
+    ],
+    [
+     "bash",
+     "stun",
+     0,
+     [
+      4,
+      1
+     ],
+     [
+      12,
+      8,
+      0.5
+     ]
+    ],
+    [
+     "ham",
+     "snare",
+     0,
+     null,
+     [
+      18,
+      10,
+      1
+     ]
+    ],
+    [
+     "stance",
+     "buff",
+     0,
+     null,
+     [
+      3,
+      3,
+      0
+     ]
+    ],
+    [
+     "cleave",
+     "cleave",
+     0,
+     [
+      6,
+      2.5
+     ],
+     [
+      10,
+      6,
+      0.5
+     ]
+    ],
+    [
+     "wtaunt",
+     "taunt",
+     0,
+     null,
+     [
+      8,
+      6,
+      0.2
+     ]
+    ]
+   ],
+   "ac": 12,
+   "forks": [
+    "bash",
+    "cleave",
+    "stance"
+   ],
+   "hp": [
+    60,
+    16
+   ],
+   "mana": null
+  },
+  "wizard": {
+   "abilities": [
+    [
+     "frost",
+     "nuke",
+     5.25,
+     [
+      6.8,
+      2.7
+     ],
+     null
+    ],
+    [
+     "blink",
+     "blink",
+     5,
+     null,
+     [
+      12,
+      6,
+      0.6
+     ]
+    ],
+    [
+     "freeze",
+     "root",
+     7,
+     null,
+     [
+      14,
+      8,
+      0.6
+     ]
+    ],
+    [
+     "shatter",
+     "nuke",
+     7,
+     [
+      26,
+      9
+     ],
+     [
+      10,
+      6,
+      0.4
+     ]
+    ],
+    [
+     "fireball",
+     "nuke",
+     16,
+     [
+      19,
+      6.7
+     ],
+     [
+      8,
+      5,
+      0.3
+     ]
+    ],
+    [
+     "nova",
+     "cleave",
+     14,
+     [
+      6,
+      2.4
+     ],
+     [
+      20,
+      12,
+      0.8
+     ]
+    ],
+    [
+     "mshield",
+     "buff",
+     10,
+     null,
+     [
+      24,
+      15,
+      0.6
+     ]
+    ],
+    [
+     "fwall",
+     "ground",
+     18,
+     [
+      5,
+      2
+     ],
+     [
+      24,
+      16,
+      0.8
+     ]
+    ]
+   ],
+   "ac": 0,
+   "forks": [
+    "shatter",
+    "nova",
+    "fireball"
+   ],
+   "hp": [
+    32,
+    10
+   ],
+   "mana": [
+    60,
+    15
+   ]
+  }
+ },
+ "items": 120,
  "loot_junk_chance": 0.7,
  "monsters": {
+  "acolyte": {
+   "behaviours": [
+    "birth",
+    "cast",
+    "brand",
+    "chase_and_swing"
+   ],
+   "dmg": 5.52,
+   "hp": 180,
+   "hpl": 43
+  },
+  "ashcaller": {
+   "behaviours": [
+    "cast",
+    "chase_and_swing"
+   ],
+   "dmg": 2.6,
+   "hp": 42,
+   "hpl": 17
+  },
   "beetle": {
    "behaviours": [
     "chase_and_swing"
@@ -10,12 +1607,113 @@
    "hp": 41,
    "hpl": 17
   },
+  "bellringer": {
+   "behaviours": [
+    "toll",
+    "chase_and_swing"
+   ],
+   "dmg": 5.6,
+   "hp": 210,
+   "hpl": 54
+  },
+  "boar": {
+   "behaviours": [
+    "charge",
+    "chase_and_swing"
+   ],
+   "dmg": 3.5,
+   "hp": 56,
+   "hpl": 23
+  },
+  "boarboss": {
+   "behaviours": [
+    "chase_and_swing"
+   ],
+   "dmg": 6,
+   "hp": 222,
+   "hpl": 56
+  },
+  "boss1": {
+   "behaviours": [
+    "boss_think",
+    "chase_and_swing"
+   ],
+   "dmg": 6.5,
+   "hp": 247,
+   "hpl": 44
+  },
   "brat": {
    "behaviours": [
     "chase_and_swing"
    ],
    "dmg": 3,
    "hp": 56,
+   "hpl": 21
+  },
+  "bride": {
+   "behaviours": [
+    "summon_adds",
+    "chase_and_swing"
+   ],
+   "dmg": 6.24,
+   "hp": 165,
+   "hpl": 51
+  },
+  "cbat": {
+   "behaviours": [
+    "chase_and_swing"
+   ],
+   "dmg": 3.6,
+   "hp": 15,
+   "hpl": 6
+  },
+  "chanter": {
+   "behaviours": [
+    "chant",
+    "chase_and_swing"
+   ],
+   "dmg": 2.8,
+   "hp": 46,
+   "hpl": 18
+  },
+  "crat": {
+   "behaviours": [
+    "chase_and_swing"
+   ],
+   "dmg": 2.8,
+   "hp": 50,
+   "hpl": 20
+  },
+  "cskel": {
+   "behaviours": [
+    "chase_and_swing"
+   ],
+   "dmg": 5.2,
+   "hp": 56,
+   "hpl": 23
+  },
+  "cwisp": {
+   "behaviours": [
+    "chase_and_swing"
+   ],
+   "dmg": 0,
+   "hp": 30,
+   "hpl": 6
+  },
+  "deacon": {
+   "behaviours": [
+    "chase_and_swing"
+   ],
+   "dmg": 3.2,
+   "hp": 55,
+   "hpl": 22
+  },
+  "dead": {
+   "behaviours": [
+    "chase_and_swing"
+   ],
+   "dmg": 4.4,
+   "hp": 51,
    "hpl": 21
   },
   "gnaw": {
@@ -27,6 +1725,23 @@
    "hp": 125,
    "hpl": 31
   },
+  "greyfang": {
+   "behaviours": [
+    "chase_and_swing"
+   ],
+   "dmg": 5.88,
+   "hp": 207,
+   "hpl": 51
+  },
+  "gwisp": {
+   "behaviours": [
+    "burn",
+    "chase_and_swing"
+   ],
+   "dmg": 3.2,
+   "hp": 70,
+   "hpl": 26
+  },
   "ironshell": {
    "behaviours": [
     "chase_and_swing"
@@ -34,6 +1749,44 @@
    "dmg": 4.56,
    "hp": 120,
    "hpl": 36
+  },
+  "kbat": {
+   "behaviours": [
+    "swoop",
+    "chase_and_swing"
+   ],
+   "dmg": 0.6,
+   "hp": 1,
+   "hpl": 0
+  },
+  "malrec": {
+   "behaviours": [
+    "candle_wake",
+    "iris_think",
+    "heal_cast",
+    "cast",
+    "chase_and_swing"
+   ],
+   "dmg": 4.2,
+   "hp": 240,
+   "hpl": 60
+  },
+  "mender": {
+   "behaviours": [
+    "heal_cast",
+    "chase_and_swing"
+   ],
+   "dmg": 2.6,
+   "hp": 44,
+   "hpl": 18
+  },
+  "oldscar": {
+   "behaviours": [
+    "chase_and_swing"
+   ],
+   "dmg": 6.72,
+   "hp": 168,
+   "hpl": 48
   },
   "palerat": {
    "behaviours": [
@@ -44,11 +1797,29 @@
    "hp": 135,
    "hpl": 42
   },
+  "prior": {
+   "behaviours": [
+    "grasp",
+    "chase_and_swing"
+   ],
+   "dmg": 5,
+   "hp": 230,
+   "hpl": 58
+  },
   "rat": {
    "behaviours": [
     "chase_and_swing"
    ],
    "dmg": 2.2,
+   "hp": 46,
+   "hpl": 18
+  },
+  "summoner": {
+   "behaviours": [
+    "cast",
+    "chase_and_swing"
+   ],
+   "dmg": 2.6,
    "hp": 46,
    "hpl": 18
   },
@@ -59,6 +1830,32 @@
    "dmg": 2.4,
    "hp": 48,
    "hpl": 18
+  },
+  "wisp": {
+   "behaviours": [
+    "blink",
+    "chase_and_swing"
+   ],
+   "dmg": 2.8,
+   "hp": 36,
+   "hpl": 15
+  },
+  "wolf": {
+   "behaviours": [
+    "flee",
+    "chase_and_swing"
+   ],
+   "dmg": 3.3,
+   "hp": 47,
+   "hpl": 19
+  },
+  "zealot": {
+   "behaviours": [
+    "chase_and_swing"
+   ],
+   "dmg": 3.6,
+   "hp": 55,
+   "hpl": 22
   }
  },
  "warrior": {

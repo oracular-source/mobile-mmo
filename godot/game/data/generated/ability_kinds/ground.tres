@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AbilityKindDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_kind_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ground"
+card_what = "A circle on the ground that works on whoever stands in it."
+card_rows = PackedStringArray("damage", "heal", "radius", "duration", "cooldown")
+crit = 2
+needs_target = false
+look_id = &"ground_circle"
+net_messages = PackedStringArray("c", "h", "gr")
+js_source = "combat.js (ground), update.js:98"

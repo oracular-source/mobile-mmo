@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="1"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/feign.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"mfeign"
+kind = ExtResource("2")
+cast_time = 0.0
+has_cooldown = true
+cooldown = PackedFloat64Array(20.0, 12.0, 0.6)
+color = Color(0.6039216, 0.6039216, 0.6039216, 1)
+icon = &"tomb"
+level = 8
+mana = 0.0
+melee = true
+display_name = "Feign Death"
+short_name = "Feign"
+tag = "Split the pull"
+targeted = false
+params = {
+"split": 1
+}

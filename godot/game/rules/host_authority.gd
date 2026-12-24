@@ -22,6 +22,7 @@ func step(dt: float) -> void:
 			_apply(p, pair[1])
 	for pid: int in s.players:
 		PlayerTick.tick(s, s.players[pid], dt)
+	GroundEffects.tick(s, dt)
 	for sp in s.spawns:
 		if sp.mob == null and sp.timer < INF:
 			sp.timer -= dt
@@ -30,6 +31,8 @@ func step(dt: float) -> void:
 	for m: MobModel in s.mobs.duplicate():
 		if not m.dead:
 			MonsterBehaviours.tick_mob(s, m, dt)
+	FireWays.tick(s, dt)
+	Gates.tick(s)
 	_run_timers()
 	s.time += dt
 	s.tick_n += 1
@@ -53,6 +56,8 @@ func _apply(p: PlayerModel, it: Intent) -> void:
 		Intent.Kind.STEER:
 			p.steer = it.at
 			if it.at != Vector2.ZERO:
+				p.heading = it.at
+			if it.at != Vector2.ZERO:
 				p.goal = Vector2.INF
 				p.exit_tap = -1
 				p.sit = false
@@ -61,6 +66,8 @@ func _apply(p: PlayerModel, it: Intent) -> void:
 			p.steer = Vector2.ZERO
 		Intent.Kind.SET_TARGET:
 			var m := s.mob(it.target_id)
+			if m == null:
+				m = Pets.charmed_mob(p, it.target_id)   # your charmed one can be picked, to break the charm
 			p.target_id = m.id if m and not m.dead else -1
 		Intent.Kind.CAST_SLOT:
 			if it.slot >= 0 and it.slot < p.loadout.size() and p.loadout[it.slot] != &"":
@@ -83,6 +90,11 @@ func _apply(p: PlayerModel, it: Intent) -> void:
 			Gear.unwear(s, p, it.ability_id)
 		Intent.Kind.SUMMON:
 			Summon.use_key(s, p)
+		Intent.Kind.PET:
+			Pets.order(s, p, it.ability_id, it.target_id)
+		Intent.Kind.OPTION:
+			if it.ability_id == &"mez_nearest_add":
+				p.mez_nearest_add = it.on
 		Intent.Kind.RESPAWN:
 			if p.dead:
 				Combat.respawn(s, p)

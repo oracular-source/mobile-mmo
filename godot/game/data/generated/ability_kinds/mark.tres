@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AbilityKindDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/ability_kind_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"mark"
+card_what = "Your hits on your target do more until it dies."
+card_rows = PackedStringArray("cooldown", "cast_range")
+crit = 0
+needs_target = true
+look_id = &"mark"
+net_messages = PackedStringArray("c", "h")
+js_source = "combat.js (mark), hitMob"

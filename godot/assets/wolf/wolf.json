@@ -1,299 +1,103 @@
 {
+ "type": "wolf",
+ "look": "wolf",
+ "name": "a blight wolf",
+ "made_by": "tools/godot_export_mob.py from js/ (DIR_IMG, MOB_IDLE_IMG, MOB_DEATH_IMG ... and films of code-drawn looks)",
+ "sheet": "wolf.png",
+ "canvas": [35, 21],
+ "anchor": [17, 18],
+ "width": 27,
+ "height": 17,
+ "floats": false,
+ "keeps_views": false,
+ "keeps_views_note": "true: stunned or casting it stays in its 8-way views; false: it shows its old side picture (stun)",
+ "timing": {"note": "THE one timing table for this look, in seconds. wind = the last beats before the hit lands (m.atk counts down through it), swing = from the hit tick on.", "wind_s": [0.31], "swing_s": [0.05, 0.07, 0.11], "walk_s": [0.16666666666666666, 0.16666666666666666, 0.16666666666666666, 0.16666666666666666], "idle_s": null},
+ "lunge_px": 2,
+ "lunge": [0.5, 1, 0.35],
  "dirs": {
-  "s": {
-   "stand": [
-    "s_stand_0.png"
-   ],
-   "walk": [
-    "s_walk_0.png",
-    "s_walk_1.png",
-    "s_walk_2.png",
-    "s_walk_3.png"
-   ],
-   "bite": [
-    "bite_s_wind.png",
-    "bite_s_smear.png",
-    "bite_s_hit.png",
-    "bite_s_rec.png"
-   ],
-   "bite_view": "s",
-   "mirrored_from_east": false,
-   "anchor": [
-    17,
-    18
-   ],
-   "shadow": "shadow_r5.png",
-   "shadow_offset": [
-    -5,
-    -1
-   ]
-  },
-  "se": {
-   "stand": [
-    "se_stand_0.png"
-   ],
-   "walk": [
-    "se_walk_0.png",
-    "se_walk_1.png",
-    "se_walk_2.png",
-    "se_walk_3.png"
-   ],
-   "bite": [
-    "bite_e_wind.png",
-    "bite_e_smear.png",
-    "bite_e_hit.png",
-    "bite_e_rec.png"
-   ],
-   "bite_view": "e",
-   "mirrored_from_east": false,
-   "anchor": [
-    17,
-    18
-   ],
-   "shadow": "shadow_r10.png",
-   "shadow_offset": [
-    -10,
-    -1
-   ]
-  },
-  "e": {
-   "stand": [
-    "e_stand_0.png"
-   ],
-   "walk": [
-    "e_walk_0.png",
-    "e_walk_1.png",
-    "e_walk_2.png",
-    "e_walk_3.png"
-   ],
-   "bite": [
-    "bite_e_wind.png",
-    "bite_e_smear.png",
-    "bite_e_hit.png",
-    "bite_e_rec.png"
-   ],
-   "bite_view": "e",
-   "mirrored_from_east": false,
-   "anchor": [
-    17,
-    18
-   ],
-   "shadow": "shadow_r12.png",
-   "shadow_offset": [
-    -12,
-    -1
-   ]
-  },
-  "ne": {
-   "stand": [
-    "ne_stand_0.png"
-   ],
-   "walk": [
-    "ne_walk_0.png",
-    "ne_walk_1.png",
-    "ne_walk_2.png",
-    "ne_walk_3.png"
-   ],
-   "bite": [
-    "bite_e_wind.png",
-    "bite_e_smear.png",
-    "bite_e_hit.png",
-    "bite_e_rec.png"
-   ],
-   "bite_view": "e",
-   "mirrored_from_east": false,
-   "anchor": [
-    17,
-    18
-   ],
-   "shadow": "shadow_r10.png",
-   "shadow_offset": [
-    -10,
-    -1
-   ]
-  },
-  "n": {
-   "stand": [
-    "n_stand_0.png"
-   ],
-   "walk": [
-    "n_walk_0.png",
-    "n_walk_1.png",
-    "n_walk_2.png",
-    "n_walk_3.png"
-   ],
-   "bite": [
-    "bite_n_wind.png",
-    "bite_n_smear.png",
-    "bite_n_hit.png",
-    "bite_n_rec.png"
-   ],
-   "bite_view": "n",
-   "mirrored_from_east": false,
-   "anchor": [
-    17,
-    18
-   ],
-   "shadow": "shadow_r5.png",
-   "shadow_offset": [
-    -5,
-    -1
-   ]
-  },
-  "nw": {
-   "stand": [
-    "nw_stand_0.png"
-   ],
-   "walk": [
-    "nw_walk_0.png",
-    "nw_walk_1.png",
-    "nw_walk_2.png",
-    "nw_walk_3.png"
-   ],
-   "bite": [
-    "bite_w_wind.png",
-    "bite_w_smear.png",
-    "bite_w_hit.png",
-    "bite_w_rec.png"
-   ],
-   "bite_view": "w",
-   "mirrored_from_east": true,
-   "anchor": [
-    17,
-    18
-   ],
-   "shadow": "shadow_r10.png",
-   "shadow_offset": [
-    -10,
-    -1
-   ]
-  },
-  "w": {
-   "stand": [
-    "w_stand_0.png"
-   ],
-   "walk": [
-    "w_walk_0.png",
-    "w_walk_1.png",
-    "w_walk_2.png",
-    "w_walk_3.png"
-   ],
-   "bite": [
-    "bite_w_wind.png",
-    "bite_w_smear.png",
-    "bite_w_hit.png",
-    "bite_w_rec.png"
-   ],
-   "bite_view": "w",
-   "mirrored_from_east": true,
-   "anchor": [
-    17,
-    18
-   ],
-   "shadow": "shadow_r12.png",
-   "shadow_offset": [
-    -12,
-    -1
-   ]
-  },
-  "sw": {
-   "stand": [
-    "sw_stand_0.png"
-   ],
-   "walk": [
-    "sw_walk_0.png",
-    "sw_walk_1.png",
-    "sw_walk_2.png",
-    "sw_walk_3.png"
-   ],
-   "bite": [
-    "bite_w_wind.png",
-    "bite_w_smear.png",
-    "bite_w_hit.png",
-    "bite_w_rec.png"
-   ],
-   "bite_view": "w",
-   "mirrored_from_east": true,
-   "anchor": [
-    17,
-    18
-   ],
-   "shadow": "shadow_r10.png",
-   "shadow_offset": [
-    -10,
-    -1
-   ]
-  }
+  "s": {"stand":["s_stand_0"],"walk":["s_walk_0","s_walk_1","s_walk_2","s_walk_3"],"idle":[],"wind":["bite_s_wind"],"swing":["bite_s_smear","bite_s_hit","bite_s_rec"],"bite_view":"s","shadow_r":5,"bite_shadow_r":5,"mirrored":false},
+  "se": {"stand":["se_stand_0"],"walk":["se_walk_0","se_walk_1","se_walk_2","se_walk_3"],"idle":[],"wind":["bite_e_wind"],"swing":["bite_e_smear","bite_e_hit","bite_e_rec"],"bite_view":"e","shadow_r":10,"bite_shadow_r":12,"mirrored":false},
+  "e": {"stand":["e_stand_0"],"walk":["e_walk_0","e_walk_1","e_walk_2","e_walk_3"],"idle":[],"wind":["bite_e_wind"],"swing":["bite_e_smear","bite_e_hit","bite_e_rec"],"bite_view":"e","shadow_r":12,"bite_shadow_r":12,"mirrored":false},
+  "ne": {"stand":["ne_stand_0"],"walk":["ne_walk_0","ne_walk_1","ne_walk_2","ne_walk_3"],"idle":[],"wind":["bite_e_wind"],"swing":["bite_e_smear","bite_e_hit","bite_e_rec"],"bite_view":"e","shadow_r":10,"bite_shadow_r":12,"mirrored":false},
+  "n": {"stand":["n_stand_0"],"walk":["n_walk_0","n_walk_1","n_walk_2","n_walk_3"],"idle":[],"wind":["bite_n_wind"],"swing":["bite_n_smear","bite_n_hit","bite_n_rec"],"bite_view":"n","shadow_r":5,"bite_shadow_r":5,"mirrored":false},
+  "nw": {"stand":["nw_stand_0"],"walk":["nw_walk_0","nw_walk_1","nw_walk_2","nw_walk_3"],"idle":[],"wind":["bite_w_wind"],"swing":["bite_w_smear","bite_w_hit","bite_w_rec"],"bite_view":"w","shadow_r":10,"bite_shadow_r":12,"mirrored":true},
+  "w": {"stand":["w_stand_0"],"walk":["w_walk_0","w_walk_1","w_walk_2","w_walk_3"],"idle":[],"wind":["bite_w_wind"],"swing":["bite_w_smear","bite_w_hit","bite_w_rec"],"bite_view":"w","shadow_r":12,"bite_shadow_r":12,"mirrored":true},
+  "sw": {"stand":["sw_stand_0"],"walk":["sw_walk_0","sw_walk_1","sw_walk_2","sw_walk_3"],"idle":[],"wind":["bite_w_wind"],"swing":["bite_w_smear","bite_w_hit","bite_w_rec"],"bite_view":"w","shadow_r":10,"bite_shadow_r":12,"mirrored":true}
  },
- "frame_size": [
-  35,
-  21
- ],
- "anchor_note": "anchor [x,y] = frame pixel on the wolf position (round(x), round(y)), its feet; same for every frame. Godot: Sprite2D centered=false, offset = -anchor.",
- "dead": {
-  "e": [
-   "dead_e_0.png",
-   "dead_e_1.png",
-   "dead_e_2.png",
-   "dead_e_3.png"
-  ],
-  "w": [
-   "dead_w_0.png",
-   "dead_w_1.png",
-   "dead_w_2.png",
-   "dead_w_3.png"
-  ],
-  "frame_s": [
-   0.09,
-   0.08,
-   0.11,
-   0.22
-  ],
-  "hold_s": 0.8,
-  "fade_s": 0.6,
-  "note": "Death faces only left/right (m.dir), not 8 ways. The body lies on the floor layer, holds, then fades. Variants in game: ['wolf'] (only the first exported)."
- },
- "walk_frame_s": 0.16666666666666666,
- "walk_note": "4 frames of 1/6 s (floor(walk*6)%4), walk clock runs only while moving. Frame 0 = the stand picture.",
- "idle_loop": false,
- "bite": {
-  "order": [
-   "wind",
-   "smear",
-   "hit",
-   "rec"
-  ],
-  "wind_s": 0.31,
-  "smear_s": 0.05,
-  "hit_s": 0.07,
-  "rec_s": 0.11,
-  "note": "Wind-up shows for the last wind_s before the bite lands (m.atk < t0); the damage tick starts the swing: smear, hit, rec. Lunge: the bite frames slide toward the target def.lunge px (x0.5 smear, x1 hit, x0.35 rec; y x0.7) - NOT baked into the PNGs.",
-  "lunge_px": 2
- },
- "speed_px_per_s": 34,
- "speed_note": "def.spd (js/data/mobs.js); going home after a leash runs at 1.6x.",
- "attack": {
-  "range_px": 22,
-  "swing_interval_s": 2,
-  "damage_at_level_10": 18.3,
-  "damage_note": "(dmg + dmgl*lv) x random 0.7..1.25, before armour. Interval MOBX.atk = 2 s (slows stretch it)."
- },
- "hp_at_level_10": 237,
- "level_range": [
-  8,
-  11
- ],
- "aggro_radius_px": 52,
- "aggro_note": "base notice range; x (1 + 0.10 x (mob lv - your lv)) clamped 0.8..1.25. Packs: groupmates within 70 px join. Flees at 0.2 of health.",
- "dir_rule": {
-  "moving": "mobDir8 on smoothed velocity: angle a = atan2(|vy|,|vx|); <22.5 deg side (e/w), <67.5 diagonal, else n/s; stays in its band until 6 deg past the edge (no flicker).",
-  "standing_in_fight": "faces the target with mobFaceDir: |dy| > 1.2|dx| -> s/n, else e/w.",
-  "bite": "mobFaceDir toward the target (e, w, s or n only).",
-  "chasing_but_stopped": "side-on (e or w by m.dir); otherwise keeps last view."
- },
- "shadow_note": "per direction: dirs[d].shadow top-left = wolf position + shadow_offset, under the sprite, black 50%. While biting the game sizes it off the bite view (side r=12, front/back r=5).",
- "notes": [
-  "Captured from the web game (DIR_IMG.wolf / MOB_DEATH_IMG.wolf), not redrawn. Pilot only, numbers approximate.",
-  "Stuns/sleep use the old side picture (js/data/sprites.js wolf); not exported."
- ]
+ "moves": {},
+ "casts": {},
+ "stun": {"e": "stun_e", "w": "stun_w"},
+ "dead": {"e": ["dead_e_0", "dead_e_1", "dead_e_2", "dead_e_3"], "w": ["dead_w_0", "dead_w_1", "dead_w_2", "dead_w_3"], "frame_s": [0.09, 0.08, 0.11, 0.22], "hold_s": 0.8, "fade_s": 0.6, "stay": false, "shadow_r": 11},
+ "rects": {
+  "bite_e_hit": [240,20,33,15,2,4],
+  "bite_e_rec": [28,0,32,17,2,2],
+  "bite_e_smear": [274,20,33,15,2,4],
+  "bite_e_wind": [404,20,31,14,2,5],
+  "bite_n_hit": [16,0,11,18,12,1],
+  "bite_n_rec": [42,20,11,17,12,2],
+  "bite_n_smear": [54,20,11,17,12,2],
+  "bite_n_wind": [376,20,13,15,11,4],
+  "bite_s_hit": [488,0,15,17,10,2],
+  "bite_s_rec": [226,20,13,16,11,3],
+  "bite_s_smear": [0,0,15,19,10,0],
+  "bite_s_wind": [390,20,13,15,11,4],
+  "bite_w_hit": [308,20,33,15,0,4],
+  "bite_w_rec": [61,0,32,17,1,2],
+  "bite_w_smear": [342,20,33,15,0,4],
+  "bite_w_wind": [436,20,31,14,2,5],
+  "dead_e_0": [26,38,25,12,6,7],
+  "dead_e_1": [182,38,25,9,6,10],
+  "dead_e_2": [78,38,25,10,6,11],
+  "dead_e_3": [104,38,25,10,6,11],
+  "dead_w_0": [52,38,25,12,4,7],
+  "dead_w_1": [208,38,25,9,4,10],
+  "dead_w_2": [130,38,25,10,4,11],
+  "dead_w_3": [156,38,25,10,4,11],
+  "e_stand_0": [94,0,31,17,2,2],
+  "e_walk_0": [94,0,31,17,2,2],
+  "e_walk_1": [126,0,31,17,2,2],
+  "e_walk_2": [94,0,31,17,2,2],
+  "e_walk_3": [222,0,30,17,3,2],
+  "n_stand_0": [66,20,11,17,12,2],
+  "n_walk_0": [78,20,11,17,12,2],
+  "n_walk_1": [90,20,11,17,12,2],
+  "n_walk_2": [102,20,11,17,12,2],
+  "n_walk_3": [114,20,11,17,12,2],
+  "ne_stand_0": [284,0,25,17,5,2],
+  "ne_walk_0": [284,0,25,17,5,2],
+  "ne_walk_1": [310,0,25,17,5,2],
+  "ne_walk_2": [284,0,25,17,5,2],
+  "ne_walk_3": [126,20,24,16,6,2],
+  "nw_stand_0": [336,0,25,17,5,2],
+  "nw_walk_0": [336,0,25,17,5,2],
+  "nw_walk_1": [362,0,25,17,5,2],
+  "nw_walk_2": [336,0,25,17,5,2],
+  "nw_walk_3": [151,20,24,16,5,2],
+  "s_stand_0": [0,20,13,17,11,2],
+  "s_walk_0": [0,20,13,17,11,2],
+  "s_walk_1": [14,20,13,17,11,2],
+  "s_walk_2": [0,20,13,17,11,2],
+  "s_walk_3": [28,20,13,17,11,2],
+  "se_stand_0": [388,0,24,17,4,2],
+  "se_walk_0": [388,0,24,17,4,2],
+  "se_walk_1": [176,20,24,16,4,2],
+  "se_walk_2": [388,0,24,17,4,2],
+  "se_walk_3": [413,0,24,17,4,2],
+  "shadow_r10": [284,38,21,3,0,0],
+  "shadow_r11": [260,38,23,3,0,0],
+  "shadow_r12": [234,38,25,3,0,0],
+  "shadow_r5": [306,38,11,3,0,0],
+  "stun_e": [468,20,25,14,6,5],
+  "stun_w": [0,38,25,14,4,5],
+  "sw_stand_0": [438,0,24,17,6,2],
+  "sw_walk_0": [438,0,24,17,6,2],
+  "sw_walk_1": [201,20,24,16,6,2],
+  "sw_walk_2": [438,0,24,17,6,2],
+  "sw_walk_3": [463,0,24,17,6,2],
+  "w_stand_0": [158,0,31,17,2,2],
+  "w_walk_0": [158,0,31,17,2,2],
+  "w_walk_1": [190,0,31,17,2,2],
+  "w_walk_2": [158,0,31,17,2,2],
+  "w_walk_3": [253,0,30,17,2,2]
+ }
 }

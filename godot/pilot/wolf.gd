@@ -4,7 +4,7 @@ extends Node2D
 
 static var D: Dictionary = {}          # wolf.json, shared by every wolf
 static var TEX := {}                   # file -> Texture2D
-const ASSET := "res://assets/wolf/"
+const ASSET := "res://pilot/wolf_art/"
 const ORDER := ["e", "se", "s", "sw", "w", "nw", "n", "ne"]
 
 var world

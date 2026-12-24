@@ -2,7 +2,8 @@ class_name KillPayout
 extends RefCounted
 ## A kill, in named steps (combat.js killMob + mobPay, which did all of this and called the UI, the quest log, the net and
 ## the save in one function). Callers make one call; each step has one job:
-##   1. fall: it's dead; its spawn's clock starts; its body is cleared away after a moment (a game-time timer).
+##   1. fall: it's dead; its spawn's clock starts; its body is cleared away after a moment (a game-time timer). What was
+##      on it moves on (a leaping plague, a living bomb).
 ##   2. payout: XP, coin, loot, level-ups for the player who earned it.
 ##   3. notice: one "mob_killed" event with everything above; screen, sound, net and save listen to it.
 ##   4. world reactions: whatever the world hangs on a kill (journal, quest credit, later seals and finales).
@@ -13,6 +14,7 @@ const BODY_STAYS := 0.8              # combat.js:230: removed 800 ms after it fa
 
 static func kill(s: GameState, m: MobModel, p: PlayerModel) -> void:
 	_fall(s, m)
+	DotKinds.on_death(s, m)
 	if m.boss and m.boss.died(s, m, p):
 		return
 	pay_later(s, m, p)
@@ -47,7 +49,7 @@ static func _payout(s: GameState, m: MobModel, p: PlayerModel) -> Dictionary:
 	var out := {"xp": xp, "coin": 0, "items": [], "levels": []}
 	if xp > 0 and not p.xp_frozen:
 		p.xp += xp
-	if credit and m.def.gives_xp:
+	if credit and m.def.gives_xp and not m.no_loot:
 		var coin := Rules.kill_coin(t, s.rng, m.lv)
 		p.copper += coin
 		out.coin = coin
@@ -77,5 +79,7 @@ static func _world_reactions(s: GameState, m: MobModel, p: PlayerModel) -> void:
 			p.hp = minf(p.max_hp(), p.hp + h)
 			s.events.emit(&"healed", {"player": p.id, "amount": h})
 	p.kills[m.type] = int(p.kills.get(m.type, 0)) + 1
+	Gates.fell(s, m)
+	DungeonRun.fell(s, m)
 	for f in s.world_reactions:
 		f.call(s, m, p)

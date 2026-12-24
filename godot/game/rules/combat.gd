@@ -2,22 +2,31 @@ class_name Combat
 extends RefCounted
 ## Hits, threat, getting hurt, dying. Static functions on a GameState; they emit events and never touch a screen.
 
-const ROOT_BREAK := 0.25             # combat.js:20
 const GROUP_PULL := 70.0             # combat.js:105: a pack joins from this far
 const SOUL_MAX := 20                 # mobs.js SOUL_MAX: a safety cap, every soul is kept
 
 
-## Who a monster goes for: the living player with the most threat on it (combat.js victim; solo that's always you).
+## Who a monster goes for (combat.js victim), the one place that decides it: a decoy close by, else the living player or
+## the pets with the most threat on it. Returns a PlayerModel, a PetModel or a DecoyModel; null when nobody is left.
 ## A packmate pulled in without any threat yet goes for the nearest player.
-static func victim(s: GameState, m: MobModel) -> PlayerModel:
-	var best: PlayerModel = null
+static func victim(s: GameState, m: MobModel) -> Actor:
+	var best: Actor = null
 	var bt := 0.0
 	for pid: int in s.players:
 		var p: PlayerModel = s.players[pid]
+		if p.dead:
+			continue
+		if p.decoy and m.dist_to(p.decoy) < DecoyModel.PULL:
+			return p.decoy
 		var th: float = m.threat.get(pid, 0.0)
-		if not p.dead and th > bt:
+		if th > bt:
 			bt = th
 			best = p
+		var pet_th: float = m.pet_threat.get(pid, 0.0)
+		if pet_th > maxf(th, bt) and not p.pets.is_empty():
+			bt = pet_th
+			var q := Pets.by_id(p, m.pet_id)
+			best = q if q else p.pets[0]
 	if best:
 		return best
 	var bd := INF
@@ -27,6 +36,21 @@ static func victim(s: GameState, m: MobModel) -> PlayerModel:
 			bd = m.dist_to(p)
 			best = p
 	return best
+
+
+## The player behind a victim: themselves, or the owner of the pet or decoy.
+static func owner_of(s: GameState, v: Actor) -> PlayerModel:
+	return v as PlayerModel if v is PlayerModel else s.player(v.get("owner_id"))
+
+
+## This player's fight: they, or their pet, have threat on it, or it is after them.
+static func hates(s: GameState, m: MobModel, p: PlayerModel) -> bool:
+	return m.threat.get(p.id, 0.0) > 0.0 or m.pet_threat.get(p.id, 0.0) > 0.0 or victim(s, m) == p
+
+
+## Does anyone still have threat on it?
+static func hated(m: MobModel) -> bool:
+	return m.threat.values().any(func(t: float) -> bool: return t > 0.0) or m.pet_threat.values().any(func(t: float) -> bool: return t > 0.0)
 
 
 ## Monsters fighting this player right now (combat.js fightingMe).
@@ -41,27 +65,30 @@ static func fighting(s: GameState, p: PlayerModel) -> Array[MobModel]:
 ## fx.js inCombat, per player: something is fighting you, or fighting after you hit it.
 static func in_combat(s: GameState, p: PlayerModel) -> bool:
 	for m in s.mobs:
-		if not m.dead and m.state == &"chase" and (m.threat.get(p.id, 0.0) > 0.0 or victim(s, m) == p):
+		if not m.dead and m.state == &"chase" and hates(s, m, p):
 			return true
 	return false
 
 
-## combat.js:93 engage: it turns on you (and its pack with it).
-static func engage(s: GameState, m: MobModel, p: PlayerModel) -> void:
+## combat.js:93 engage: it turns on you (and its pack with it). pet: it was your pet that started it.
+static func engage(s: GameState, m: MobModel, p: PlayerModel, pet: PetModel = null) -> void:
 	if m.dead or p.dead:
 		return
 	arrive_end(s, p)
-	m.threat[p.id] = m.threat.get(p.id, 0.0) + 1.0
+	var reach := CampWays.pull_reach(s, m)
+	var hate := m.pet_threat if pet else m.threat
+	hate[p.id] = hate.get(p.id, 0.0) + 1.0
 	if m.state != &"chase":
 		m.state = &"chase"
 		if p.target_id < 0:
 			p.target_id = m.id
-		s.events.emit(&"notice", {"mob": m.id, "player": p.id})
+		s.events.emit(&"notice", {"mob": m.id, "player": p.id, "pet": pet.id if pet else -1})
 	if m.sp and m.sp.group != "":
 		for o in s.mobs:
-			if o != m and not o.dead and o.sp and o.sp.group == m.sp.group and o.state != &"chase" and o.calm <= 0.0 and o.dist_to(m) < GROUP_PULL:
+			if o != m and not o.dead and o.sp and o.sp.group == m.sp.group and o.state != &"chase" and o.calm <= 0.0 and o.dist_to(m) < reach:
 				o.state = &"chase"
 				s.events.emit(&"joins", {"mob": o.id})
+	CampWays.pulled(s, m, p)
 
 
 static func def_threat(p: PlayerModel) -> float:
@@ -69,10 +96,15 @@ static func def_threat(p: PlayerModel) -> float:
 
 
 ## combat.js:112 hitMob for a player's hit. melee: a weapon skill, which the level-gap cut leaves whole (LVGAP.melee).
-static func hit_mob(s: GameState, m: MobModel, dmg: float, kind: StringName, label: String, p: PlayerModel, melee: bool = false) -> void:
+## bonus: your setup paid off (a rooted target, a stance): the number shows it. pet: it was this pet of theirs that hit, so
+## the threat is the pet's.
+static func hit_mob(s: GameState, m: MobModel, dmg: float, kind: StringName, label: String, p: PlayerModel, melee: bool = false,
+		bonus: bool = false, pet: PetModel = null) -> void:
 	if m.dead:
 		return
 	var t := s.tuning
+	if m.mark > 0.0:
+		dmg *= m.mark                                  # Hunter's Mark
 	if m.crack > 0.0:
 		dmg *= 1.2
 	dmg *= float(p.cls.params.get("tierX", 1.0))      # BAL3: one damage dial per class, every hit and DoT
@@ -91,17 +123,26 @@ static func hit_mob(s: GameState, m: MobModel, dmg: float, kind: StringName, lab
 	var n := maxi(1, Rules.js_round(dmg))
 	m.hp -= n
 	m.pdmg += n
-	m.threat[p.id] = m.threat.get(p.id, 0.0) + n * def_threat(p)
-	s.events.emit(&"hit", {"mob": m.id, "player": p.id, "dmg": n, "crit": crit, "kind": kind, "label": label})
-	engage(s, m, p)
-	if m.mez > 0.0:
+	if pet:
+		m.pet_id = pet.id
+		m.pet_threat[p.id] = m.pet_threat.get(p.id, 0.0) + n * pet.threat_x + (0.0 if m.pet_hit else Pets.FIRST_HIT_THREAT)
+		m.pet_hit = true
+	else:
+		m.threat[p.id] = m.threat.get(p.id, 0.0) + n * def_threat(p)
+	s.events.emit(&"hit", {"mob": m.id, "player": p.id, "dmg": n, "crit": crit, "kind": kind, "label": label, "bonus": bonus,
+		"pet": pet.id if pet else -1})
+	engage(s, m, p, pet)
+	if m.mez > 0.0 and m.mez_deep:
+		m.mez_deep = false                            # Deep Sleep: the first hit only stirs it
+	elif m.mez > 0.0:
 		m.mez = 0.0
+		s.events.emit(&"woke", {"mob": m.id})
 	if kind == &"direct" and m.def.params.has("shell"):   # combat.js:142: Ironshell pulls in; you're told why once
 		s.events.emit(&"glances", {"mob": m.id, "player": p.id, "first": not m.glanced.has(p.id)})
 		m.glanced[p.id] = true
 	if kind == &"direct":
 		m.lost = 0.0
-		if m.root > 0.0 and s.rng.next() < ROOT_BREAK:
+		if m.root > 0.0 and s.rng.next() < (m.root_brk if m.root_brk > 0.0 else t.root_break):
 			m.root = 0.0
 	if m.boss and m.boss.hurt_to(s, m, p):
 		return
@@ -109,28 +150,66 @@ static func hit_mob(s: GameState, m: MobModel, dmg: float, kind: StringName, lab
 		KillPayout.kill(s, m, p)
 
 
-## combat.js:234 hurtPlayerNow: a monster's melee hit on you, the Warrior's passives, armour, a chance to break a cast.
+## A confused monster's swing at another (Evade's brawl): it does no threat and earns nobody anything.
+static func hit_by_mob(s: GameState, m: MobModel, from: MobModel, credit: PlayerModel) -> void:
+	var dmg := (from.def.damage + from.def.damage_per_level * from.lv) * s.rng.rr(0.7, 1.25) * Defence.weak_share(from)
+	var n := maxi(1, Rules.js_round(dmg))
+	m.hp -= n
+	m.odmg += n
+	m.mez = 0.0
+	s.events.emit(&"brawl", {"mob": m.id, "by": from.id, "dmg": n})
+	if m.hp <= 0.0:
+		KillPayout.kill(s, m, credit)
+
+
+static func heal(s: GameState, p: PlayerModel, amount: int, label: String, crit := false) -> void:
+	p.hp = minf(p.max_hp(), p.hp + amount)
+	s.events.emit(&"healed", {"player": p.id, "amount": amount, "crit": crit, "label": label})
+
+
+## combat.js:234 hurtPlayerNow: a monster's melee hit on you, the class's defences, armour, a chance to break a cast.
 static func hurt_player(s: GameState, m: MobModel, p: PlayerModel) -> void:
+	if Defence.avoids(s, p, m):
+		return
 	var t := s.tuning
 	var dmg := (m.def.damage + m.def.damage_per_level * m.lv) * s.rng.rr(0.7, 1.25)
 	var ld := m.lv - p.lvl
 	dmg *= (1.0 + 0.15 * ld) if ld > 0 else maxf(0.7, 1.0 + 0.05 * ld)
+	if m.chant_t > 0.0:
+		dmg *= CampWays.CHANT_X
 	if p.buff(&"stance") > 0.0:
 		dmg *= p.stance_x if p.stance_x > 0.0 else t.stance_take
+	dmg *= Defence.share(s, p, m)
 	dmg = tank_mods(s, p, dmg)
-	dmg *= 100.0 / (100.0 + (p.cls.armor_class + p.stat(&"armor_class")) * 4.0)
+	var ac := p.cls.armor_class + p.stat(&"armor_class") + (Rules.WARD_AC if p.buff(&"ward") > 0.0 else 0.0)
+	dmg *= 100.0 / (100.0 + ac * 4.0)
 	if p.sit:
 		dmg *= 1.25
 		p.sit = false
 	var n := maxi(1, Rules.js_round(dmg))
+	if p.ward_t > 0.0 and n >= p.max_hp() * Defence.BIG_HIT:   # Warding Renew
+		p.ward_t = 0.0
+		s.events.emit(&"warded", {"player": p.id, "mob": m.id})
+		return
+	n = Rules.js_round(Defence.absorb(s, p, Pets.share_hit(s, p, n, m)))   # Elemental Link, then your shields
 	p.hp -= n
-	p.set_pose(&"hurt", s.time)
+	if n > 0:
+		p.set_pose(&"hurt", s.time)
 	s.events.emit(&"hurt", {"player": p.id, "mob": m.id, "dmg": n})
+	Defence.strike_back(s, p, m)
+	unhide(s, p)
+	MobSpells.touch(s, m, p, n)
 	if p.casting() and s.rng.next() < t.cast_push:
 		p.cast = {}
 		s.events.emit(&"interrupted", {"player": p.id})
 	if p.hp <= 0.0 and not last_stand(s, p):
 		player_die(s, p, m)
+
+
+static func unhide(s: GameState, p: PlayerModel) -> void:
+	if p.hidden():
+		p.buffs[&"hide"] = 0.0
+		s.events.emit(&"buff_off", {"player": p.id, "buff": &"hide"})
 
 
 ## combat.js:284 tankMods: Hold the Line (less per hit the more are on you), Last Stand's cut.
@@ -168,6 +247,10 @@ static func player_die(s: GameState, p: PlayerModel, m: MobModel) -> void:
 	p.target_id = -1
 	p.sit = false
 	p.auto_attack = false
+	Pets.owner_died(s, p)
+	Feign.stand(s, p)
+	p.decoy = null
+	p.songs.clear()
 	p.set_pose(&"dead", s.time)
 	var loss := 0
 	var first := false
@@ -182,17 +265,20 @@ static func player_die(s: GameState, p: PlayerModel, m: MobModel) -> void:
 		if o.dead:
 			continue
 		o.threat.erase(p.id)
+		o.pet_threat.erase(p.id)
+		o.pet_hit = false
 		o.dots = o.dots.filter(func(d: Dictionary) -> bool: return d.by != p.id)
-		if victim(s, o) != null and o.threat.size() > 0:
+		if victim(s, o) != null and (o.threat.size() > 0 or o.pet_threat.size() > 0):
 			continue   # another player still holds it
 		o.root = 0.0
 		o.snare = 0.0
 		o.stun = 0.0
+		o.fear = 0.0
 		o.lost = 0.0
 		if o.state == &"chase":
 			o.state = &"return"
-	p.buffs.clear()
-	p.ls_used = false
+	p.forget_fight()
+	GroundEffects.remove_all(s, p.id)
 	p.death = {"player": p.id, "by": m.id if m else -1, "by_name": m.def.display_name if m else "", "soul_xp": loss,
 		"souls": p.souls.size(), "first_soul": first, "free": p.lvl <= t.soul_free_lv}
 	s.events.emit(&"died", p.death)

@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="MonsterDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/monster_def.gd" id="1"]
+[ext_resource type="Script" path="res://game/data/defs/behaviour_def.gd" id="2"]
+[ext_resource type="Resource" path="res://game/data/generated/loot/acolyte.tres" id="3"]
+
+[sub_resource type="Resource" id="beh_birth"]
+script = ExtResource("2")
+kind = &"birth"
+can_end_tick = true
+params = {}
+
+[sub_resource type="Resource" id="beh_cast"]
+script = ExtResource("2")
+kind = &"cast"
+can_end_tick = true
+params = {
+"boss": 1,
+"col": "#ff8a3c",
+"dur": 2,
+"every": 6,
+"first": 3,
+"name": "Ember Bolt",
+"range": 110
+}
+
+[sub_resource type="Resource" id="beh_brand"]
+script = ExtResource("2")
+kind = &"brand"
+can_end_tick = false
+params = {}
+
+[sub_resource type="Resource" id="beh_chase_and_swing"]
+script = ExtResource("2")
+kind = &"chase_and_swing"
+can_end_tick = true
+
+[resource]
+script = ExtResource("1")
+id = &"acolyte"
+display_name = "Brother Tallow"
+look_id = &"acolyte"
+levels = Vector2i(14, 14)
+hp = 180.0
+hp_per_level = 43.0
+damage = 5.52
+damage_per_level = 2.28
+speed = 28.0
+aggro = 56.0
+armor = 0.05
+reach = 22.0
+lunge = 0.0
+attack_time = 2.0
+rank = 2
+undead = false
+gives_xp = true
+death = &"flip"
+zone_name = "Ruined Chapel"
+params = {
+"shadow": 10
+}
+behaviours = Array[ExtResource("2")]([SubResource("beh_birth"), SubResource("beh_cast"), SubResource("beh_brand"), SubResource("beh_chase_and_swing")])
+loot = ExtResource("3")

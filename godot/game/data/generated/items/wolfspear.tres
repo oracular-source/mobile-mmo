@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"wolfspear"
+display_name = "Wolfbone Spear"
+rarity = &"rare"
+slot = &"weapon"
+value = 90
+stackable = false
+stamina = 1
+wisdom = 2
+intelligence = 5
+gear_group = &"shaman"
+weapon_type = &"spear"
+look_tier = 3
+usable_by = PackedStringArray("shaman")

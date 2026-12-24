@@ -1,0 +1,130 @@
+[gd_resource type="Resource" script_class="ClassDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/class_def.gd" id="1"]
+[ext_resource type="Script" path="res://game/data/defs/ability_def.gd" id="2"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/cleric_smite.tres" id="3"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/cleric_mheal.tres" id="4"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/cleric_renew.tres" id="5"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/cleric_hlight.tres" id="6"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/cleric_daze.tres" id="7"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/cleric_turn.tres" id="8"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/cleric_gheal.tres" id="9"]
+[ext_resource type="Resource" path="res://game/data/generated/abilities/cleric_aura.tres" id="10"]
+[ext_resource type="Script" path="res://game/data/defs/fork_option_def.gd" id="11"]
+[ext_resource type="Script" path="res://game/data/defs/fork_def.gd" id="12"]
+[ext_resource type="Resource" path="res://game/data/generated/ability_kinds/cleave.tres" id="13"]
+
+[sub_resource type="Resource" id="fork_10_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Warding Renew"
+description = "Renew heals about a third more, and while it lasts the next big hit on you is blocked."
+overrides = {
+"heal": PackedFloat64Array(5.4, 2.4),
+"ward": 1
+}
+
+[sub_resource type="Resource" id="fork_10_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Radiant Renew"
+description = "Each tick burns harder, and burns every mob near you, not just undead (undead take more)."
+overrides = {
+"holy": 0.8,
+"holyAll": 0.7
+}
+
+[sub_resource type="Resource" id="fork_10"]
+script = ExtResource("12")
+level = 10
+ability_id = &"renew"
+options = Array[ExtResource("11")]([SubResource("fork_10_a"), SubResource("fork_10_b")])
+
+[sub_resource type="Resource" id="fork_12_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Judgment"
+description = "A bigger hit, and the target deals 15% less damage for 6s."
+overrides = {
+"damage": PackedFloat64Array(7.5, 3.0),
+"weak": 0.85,
+"weakT": 6
+}
+
+[sub_resource type="Resource" id="fork_12_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Holy Nova"
+description = "Light bursts around you: hits every mob near you and heals you a little per mob hit."
+overrides = {
+"damage": PackedFloat64Array(5.0, 2.0),
+"kind": ExtResource("13"),
+"radius": 36.0,
+"tapPer": [2.5, 1],
+"targeted": false
+}
+
+[sub_resource type="Resource" id="fork_12"]
+script = ExtResource("12")
+level = 12
+ability_id = &"hlight"
+options = Array[ExtResource("11")]([SubResource("fork_12_a"), SubResource("fork_12_b")])
+
+[sub_resource type="Resource" id="fork_14_a"]
+script = ExtResource("11")
+id = &"a"
+display_name = "Divine Shelter"
+description = "You also heal over time while you're immune, and the aura comes back much sooner."
+overrides = {
+"cooldown": PackedFloat64Array(50.0, 35.0, 1.0),
+"shelter": [10, 4]
+}
+
+[sub_resource type="Resource" id="fork_14_b"]
+script = ExtResource("11")
+id = &"b"
+display_name = "Divine Wrath"
+description = "When the aura ends, holy light blasts every mob near you, and the aura comes back much sooner."
+overrides = {
+"cooldown": PackedFloat64Array(50.0, 35.0, 1.0),
+"wrath": [14, 5.5],
+"wrathR": 40
+}
+
+[sub_resource type="Resource" id="fork_14"]
+script = ExtResource("12")
+level = 14
+ability_id = &"aura"
+options = Array[ExtResource("11")]([SubResource("fork_14_a"), SubResource("fork_14_b")])
+
+[resource]
+script = ExtResource("1")
+id = &"cleric"
+display_name = "Cleric"
+role = "Healer"
+solo = "Steady"
+blurb = "Healer with a hammer. Slow kills, almost never dies; heals burn undead."
+description = "Healer with a hammer. Slow kills, almost never dies. Every heal also burns nearby undead. Solo: slow but safe."
+sprite = &"cleric"
+hp = PackedFloat64Array(44.0, 13.0)
+has_mana = true
+mana = PackedFloat64Array(44.0, 11.0)
+armor_class = 6.0
+regen = 1.0
+caster = false
+gear_groups = PackedStringArray("cleric")
+weapon_type = &"mace"
+crit_chance = 0.05
+passive = {
+"col": "#ffe9a8",
+"kind": "grace",
+"main": "smite",
+"mana": 0.05,
+"max": 3,
+"spd": 0.2,
+"text": "Each Smite that lands builds Grace (up to 3). Your next direct heal spends it: 20% quicker and 5% cheaper per Grace. Heals over time don't spend it."
+}
+params = {}
+loadout = PackedStringArray("smite", "mheal", "renew", "hlight", "daze", "turn", "gheal", "aura")
+abilities = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10")])
+forks = Array[ExtResource("12")]([SubResource("fork_10"), SubResource("fork_12"), SubResource("fork_14")])

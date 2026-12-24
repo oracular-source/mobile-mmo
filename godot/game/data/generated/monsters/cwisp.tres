@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="MonsterDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/monster_def.gd" id="1"]
+[ext_resource type="Script" path="res://game/data/defs/behaviour_def.gd" id="2"]
+[ext_resource type="Resource" path="res://game/data/generated/loot/cwisp.tres" id="3"]
+
+[sub_resource type="Resource" id="beh_chase_and_swing"]
+script = ExtResource("2")
+kind = &"chase_and_swing"
+can_end_tick = true
+
+[resource]
+script = ExtResource("1")
+id = &"cwisp"
+display_name = "a candle wisp"
+look_id = &"cwisp"
+levels = Vector2i(15, 15)
+hp = 30.0
+hp_per_level = 6.0
+damage = 0.0
+damage_per_level = 0.0
+speed = 11.0
+aggro = 0.0
+armor = 0.0
+reach = 13.0
+lunge = 6.0
+attack_time = 2.0
+rank = 0
+undead = false
+gives_xp = false
+death = &"flip"
+zone_name = ""
+params = {
+"drift": 1,
+"float": 1
+}
+behaviours = Array[ExtResource("2")]([SubResource("beh_chase_and_swing")])
+loot = ExtResource("3")
