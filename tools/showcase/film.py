@@ -550,6 +550,8 @@ SETUP['priordry']="G.mobs.forEach(o=>o.dead=true);P.x=23*16;P.y=19*16;P.tx=null;
 AREA['priorfloor']=AREA['priordry']='dungeon1';VIEW['priorfloor']=VIEW['priordry']=(1640,1000,1)
 # D1PASS (Art 1, Dec 23): the Prior's chamber: dry with the pool, the gate slamming and the flood, its south door, close-ups.
 SETUP['d1dry']="G.mobs.forEach(o=>o.dead=true);P.x=25*16;P.y=13.6*16;P.tx=null;W.focus={x:23*16,y:9*16};W.crop=[368,272];W.n=30;W.god=1;"
+SETUP['d1stream']=_boss%'prior'+"P.x=26*16;P.y=6*16;P.dir=-1;P.tx=null;W.pre=140;W.preAct=()=>{m.finale=1;m.hp=0;killMob(m);for(let i=0;i<260;i++){time+=1/30;update(1/30)}};W.focus={x:23*16,y:6*16};W.crop=[176,176];W.n=90;";AREA['d1stream']='dungeon1';VIEW['d1stream']=(1640,1200,1)
+SETUP['d1water']="G.mobs.forEach(o=>o.dead=true);(curArea().locks||[]).forEach(l=>{l.done=true});P.x=20*16;P.y=13.2*16;P.dir=1;P.tx=null;W.focus={x:21.5*16,y:10.6*16};W.crop=[224,112];W.n=145;W.god=1;";AREA['d1water']='dungeon1';VIEW['d1water']=(1640,1200,1)
 SETUP['d1gate']=_boss%'prior'+"P.x=23*16;P.y=16*16+12;P.dir=-1;P.tx=null;W.focus={x:23*16,y:12.5*16};W.crop=[160,144];W.at=6;W.act=()=>{P.y=12*16+8};W.n=130;"
 SETUP['d1fight']=_boss%'prior'+"P.x=m.x+46;P.y=m.y+6;P.dir=-1;P.tx=null;W.pre=140;W.focus={x:23*16,y:9*16};W.crop=[368,272];W.n=30;"
 SETUP['d1gateup']=_boss%'prior'+"P.x=23*16;P.y=13*16;P.dir=-1;P.tx=null;W.pre=140;W.focus={x:23*16,y:16*16};W.crop=[72,64];W.n=2;"
