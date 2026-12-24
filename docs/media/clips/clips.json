@@ -28301,7 +28301,8 @@
   "tag": "draft",
   "file": "v0.926-king-turn.gif",
   "title": "DRAFT: King A all the way round, back details",
-  "note": "Two moth holes in the cape, a torn notch in the hem, four fur tails off the collar, the crown's back points lit."
+  "note": "Two moth holes in the cape, a torn notch in the hem, four fur tails off the collar, the crown's back points lit.",
+  "passed": true
  },
  {
   "version": "v0.926",
@@ -28310,7 +28311,8 @@
   "tag": "draft",
   "file": "v0.926-king-idle.gif",
   "title": "DRAFT: King A, Standing",
-  "note": "A slow breath, eyes flicker, the cape hem stirs."
+  "note": "A slow breath, eyes flicker, the cape hem stirs.",
+  "passed": true
  },
  {
   "version": "v0.926",
@@ -28319,7 +28321,8 @@
   "tag": "draft",
   "file": "v0.926-king-walk.gif",
   "title": "DRAFT: King A, Walk",
-  "note": "Heavy steps, a bob down on each, the cape swinging, the sword carried low."
+  "note": "Heavy steps, a bob down on each, the cape swinging, the sword carried low.",
+  "passed": true
  },
  {
   "version": "v0.926",
@@ -28328,7 +28331,8 @@
   "tag": "draft",
   "file": "v0.926-king-attack.gif",
   "title": "DRAFT: King A, Sword attack",
-  "note": "He pulls the sword over his shoulder and leans back, holds it high with a glint (your warning), then a fast chop to the floor, held with dust, a small bounce, back to rest."
+  "note": "He pulls the sword over his shoulder and leans back, holds it high with a glint (your warning), then a fast chop to the floor, held with dust, a small bounce, back to rest.",
+  "passed": true
  },
  {
   "version": "v0.926",
@@ -28337,7 +28341,8 @@
   "tag": "draft",
   "file": "v0.926-king-attack_room.gif",
   "title": "DRAFT: King A, Sword attack in the throne room",
-  "note": "Real game light, not brightened."
+  "note": "Real game light, not brightened.",
+  "passed": true
  },
  {
   "version": "v0.926",
@@ -28346,7 +28351,8 @@
   "tag": "draft",
   "file": "v0.926-king-throw.gif",
   "title": "DRAFT: King A, Bone Throw",
-  "note": "He rips out a long rib (the gap glows purple), holds it up, hurls it."
+  "note": "He rips out a long rib (the gap glows purple), holds it up, hurls it.",
+  "passed": true
  },
  {
   "version": "v0.926",
@@ -28365,7 +28371,8 @@
   "tag": "draft",
   "file": "v0.926-king-headless_idle.gif",
   "title": "DRAFT: King A, Headless, standing",
-  "note": "The skull held up, its eyes on you, light flickering at the neck."
+  "note": "The skull held up, its eyes on you, light flickering at the neck.",
+  "passed": true
  },
  {
   "version": "v0.926",
@@ -28374,7 +28381,8 @@
   "tag": "draft",
   "file": "v0.926-king-headless_attack.gif",
   "title": "DRAFT: King A, Headless sword attack",
-  "note": "The same chop one-handed, the skull held up the whole time."
+  "note": "The same chop one-handed, the skull held up the whole time.",
+  "passed": true
  },
  {
   "version": "v0.926",
@@ -28419,7 +28427,8 @@
   "tag": "draft",
   "file": "v0.928-king-death.gif",
   "title": "DRAFT: King A death, redone",
-  "note": "The skull slips out of his hand whole, lands beside the heap, cracks, its eyes go dark, it crumbles to dust. Only then the crown hits the floor, bounces and settles with a glint. His ribs and spine show in the pile."
+  "note": "The skull slips out of his hand whole, lands beside the heap, cracks, its eyes go dark, it crumbles to dust. Only then the crown hits the floor, bounces and settles with a glint. His ribs and spine show in the pile.",
+  "passed": true
  },
  {
   "version": "v0.928",
@@ -28428,7 +28437,8 @@
   "tag": "draft",
   "file": "v0.928-king-headoff.gif",
   "title": "DRAFT: King A taking his head off, new bats",
-  "note": "Light bursts from his neck as the skull lifts; the new bats pour out and fan away."
+  "note": "Light bursts from his neck as the skull lifts; the new bats pour out and fan away.",
+  "passed": true
  },
  {
   "version": "v0.928",
@@ -28481,6 +28491,136 @@
   "for": [
    "v0.928-king-death.gif",
    "v0.928-king-headoff.gif",
+   "v0.928-king-bats_fly.gif",
+   "v0.928-king-bats_swoop.gif",
+   "v0.928-king-bats_today.gif",
+   "v0.928-king-bats_room.gif"
+  ],
+  "answered": true
+ },
+ {
+  "version": "v0.929",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.929-king-turn.gif",
+  "title": "DRAFT: King A all the way round, battered sword",
+  "note": "The sword is notched, pitted and rusty in every direction now (your \"crinkly\" look, kept on purpose)."
+ },
+ {
+  "version": "v0.929",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.929-king-dirs-room.png",
+  "title": "DRAFT: King A in the throne room, each way",
+  "note": "Real game light, not brightened."
+ },
+ {
+  "version": "v0.929",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.929-king-idle.gif",
+  "title": "DRAFT: King A, Standing",
+  "note": "Battered sword."
+ },
+ {
+  "version": "v0.929",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.929-king-walk.gif",
+  "title": "DRAFT: King A, Walk",
+  "note": "The battered blade carried low."
+ },
+ {
+  "version": "v0.929",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.929-king-attack.gif",
+  "title": "DRAFT: King A, Sword attack, two-handed",
+  "note": "Both arms show whole the whole swing; hands pass above the crown at the top."
+ },
+ {
+  "version": "v0.929",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.929-king-attack_room.gif",
+  "title": "DRAFT: King A, Sword attack in the throne room",
+  "note": "Real game light, not brightened."
+ },
+ {
+  "version": "v0.929",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.929-king-throw.gif",
+  "title": "DRAFT: King A, Bone Throw",
+  "note": "He tears out one of his own ribs, the same pixels as on his chest; the gap stays empty with the purple glow."
+ },
+ {
+  "version": "v0.929",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.929-king-headoff.gif",
+  "title": "DRAFT: King A, Taking his head off",
+  "note": "With the new bats."
+ },
+ {
+  "version": "v0.929",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.929-king-headless_idle.gif",
+  "title": "DRAFT: King A, Headless, standing",
+  "note": "Battered sword."
+ },
+ {
+  "version": "v0.929",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.929-king-headless_attack.gif",
+  "title": "DRAFT: King A, Headless sword attack",
+  "note": "One-handed; the skull arm shows whole."
+ },
+ {
+  "version": "v0.929",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "v0.929-king-death.gif",
+  "title": "DRAFT: King A, Death",
+  "note": "The skull crumbles first, then the crown hits the floor."
+ },
+ {
+  "version": "v0.929",
+  "date": "2026-12-23",
+  "lane": "art2",
+  "tag": "draft",
+  "file": "",
+  "title": "DRAFT: King round 4, questions",
+  "ask": [
+   "1. Do the battered sword, the two-handed chop and the rib throw read? My pick: yes.",
+   "2. Do the new bats (just above) look menacing enough, at a player's width? My pick: yes.",
+   "3. Keep every frame by moving the King to the Prior's newer boss setup (the old one fits 4 frames of the chop, none for Bone Throw)? My pick: yes."
+  ],
+  "for": [
+   "v0.929-king-turn.gif",
+   "v0.929-king-dirs-room.png",
+   "v0.929-king-idle.gif",
+   "v0.929-king-walk.gif",
+   "v0.929-king-attack.gif",
+   "v0.929-king-attack_room.gif",
+   "v0.929-king-throw.gif",
+   "v0.929-king-headoff.gif",
+   "v0.929-king-headless_idle.gif",
+   "v0.929-king-headless_attack.gif",
+   "v0.929-king-death.gif",
    "v0.928-king-bats_fly.gif",
    "v0.928-king-bats_swoop.gif",
    "v0.928-king-bats_today.gif",

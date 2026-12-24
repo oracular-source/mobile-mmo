@@ -17,6 +17,8 @@ from eng import Fig, ell, rect, poly, line, thick, shift, shade, K
 import draw as D
 from draw import BONE, GOLD, CRIM, LINE, FUR, HP, W, H, GY, CX, TOP, blade, arm, hem, folds, glow_eyes, HEAD_A
 from common import BG, gif, shadow
+import sword
+blade = D.blade = sword.blade            # the battered greatsword everywhere (owner, Dec 23), the approved front too
 OUT = '/tmp/king2'
 ORDER = ['s', 'se', 'e', 'ne', 'n', 'nw', 'w', 'sw']
 
@@ -347,7 +349,7 @@ def row(path, k=6):
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     s0 = D.take_a('idle', 0, 0, 0); s1 = king('s')
-    print('front matches the approved take A:', list(s0.getdata()) == list(s1.getdata()))
+    print('front matches take A (with the battered sword):', list(s0.getdata()) == list(s1.getdata()))
     sheet(OUT + '/a_sheet.png')
     ims, x0 = row(OUT + '/a_dirs.png')
     fr = []

@@ -11,9 +11,12 @@ from PIL import Image, ImageDraw
 from eng import Fig, ell, rect, poly, line, thick, shift, shade, K
 from draw import BONE, GOLD, CRIM, LINE, FUR, STEEL, HP, GY, blade, arm, hem, folds, glow_eyes, HEAD_A, EYES_A, GLOW
 from common import BG, shadow
+import sword, draw as _D
+blade = _D.blade = sword.blade           # the battered greatsword (owner, Dec 23)
 OUT = '/tmp/king2/moves'
 W2, H2, TOP2, C = 76, 50, 16, 38
 CROWN, SKULL = HEAD_A[:6], HEAD_A[6:]
+RIB = 29                                # the rib he tears out: the top lit bar, left of the spine
 S0 = [(-8, 27), (-12, 29), (-14, 30)]; F0 = [(8, 27), (10, 31), (8, 34)]
 DEF = dict(dy=0, bx=0, g=0, beat=0, sway=0, hdx=0, hdy=0, head='on', skull=None, sarm=S0, blade=((-15, 30), 270, 16),
            farm=F0, legs={}, rib_out=False, ribglow=0, neck=0, fx=(), mantle=True, sback=False, body=True)
@@ -76,9 +79,9 @@ def king(**P):
         for (x, y) in cage:
             if (y - dy) % 2 == 0: rp[(x, y)] = K if x != C + bx else BONE[1]
         for y in range(25, 34): rp[(C + bx, y + dy)] = BONE[2] if y % 2 else BONE[1]
-        if P['rib_out']:                                          # the torn-out rib: a gap of soul-light in his right ribs (our right)
-            for x in range(C + 2 + bx, C + 7 + bx):
-                if (x, 31 + dy) in rp: rp[(x, 31 + dy)] = '#2a1d45'; gl[(x, 31 + dy)] = ('#b48cff', .85 if x < C + 5 + bx else .5)
+        if P['rib_out']:                                          # the torn-out rib: a gap of soul-light in his ribs, left of the spine (our left, the lit side)
+            for x in range(C - 7 + bx, C + bx):
+                if (x, RIB + dy) in rp: rp[(x, RIB + dy)] = '#2a1d45'; gl[(x, RIB + dy)] = ('#b48cff', .85 if x > C - 4 + bx else .5)
         f.draw(rp, 'ribs', edge=True)
         f.fill(U({(C, 32), (C, 33)}), BONE[1], 'spine')
         if P['ribglow']:                                          # light leaks between the ribs
@@ -141,15 +144,16 @@ def spark(pts, col='#f2eaff'):
     return fn
 
 
+def rib_pixels():
+    """His own rib bar, pixel for pixel: row RIB (29) of the ribcage, left of the spine (our left, the lit side), its own shading."""
+    rp = shade(ell(C, 29.5, 6.2, 4.6), BONE); xs = [x for x in range(C - 7, C) if (x, RIB) in rp]
+    return [(x - xs[0], rp[(x, RIB)]) for x in xs]
+
+
 def rib_in_hand(hx, hy, up=False):
-    """The rib he tore out: a long curved bone, 2 px thick, a knob where it broke off the spine, in his left hand."""
+    """That same rib in his left hand: held level by its spine end (the hand's at its left), outlined like the cage."""
     def fn(f, gl):
-        pts = [(hx + 1, hy), (hx + 3, hy - 2), (hx + 6, hy - 3), (hx + 9, hy - 2), (hx + 10, hy)] if not up else \
-              [(hx - 4, hy - 1), (hx - 2, hy - 3), (hx + 1, hy - 4), (hx + 4, hy - 3), (hx + 6, hy - 1)]
-        sh = set()
-        for q, r in zip(pts, pts[1:]): sh |= thick((C + q[0], q[1]), (C + r[0], r[1]), 2)
-        px = shade(sh, BONE); e = pts[-1]; px[(C + e[0] + 1, e[1])] = BONE[3]; px[(C + e[0] + 1, e[1] + 1)] = BONE[1]
-        f.draw(px, 'rib', edge=True)
+        f.draw({(C + hx + 1 + i, hy - (1 if up else 0)): c for i, c in rib_pixels()}, 'rib', edge=True)
     return fn
 
 
@@ -188,28 +192,46 @@ def walk():
     return fr, [210, 190, 210, 190]
 
 
+def grip(hand, deg, t=-2):
+    """A point down the grip from the hand (toward the pommel): where his second hand goes."""
+    dx, dy = math.cos(math.radians(deg)), -math.sin(math.radians(deg)); m = max(abs(dx), abs(dy))
+    return (round(hand[0] + dx / m * t), round(hand[1] + dy / m * t))
+
+
+# the swing: (right hand, blade angle, blade length, right elbow, left elbow, dy, bx, hdy, glow, sway)
+SWING = [
+    None,
+    ((-13, 22), 135, 16, (-12, 26), (1, 30), 0, 0, 0, 1, 0),             # pull it up out of the floor, both hands on
+    ((-7, 7), 120, 16, (-11, 17), (10, 13), -1, 1, -1, 1, -1),          # up over his right shoulder, arms framing his head
+    ((-3, 5), 96, 16, (-10, 15), (10, 12), -2, 1, -1, 2, -1),           # the held telegraph: high, leaning back
+    ((12, 28), 15, 16, (2, 30), (12, 32), 1, 0, 0, 1, 1),               # smear
+    ((8, 35), 322, 13, (1, 33), (11, 33), 2, 1, 1, 2, 2),               # impact
+    ((8, 33), 330, 14, (1, 31), (11, 31), 1, 1, 0, 1, 1),               # rebound
+    ((-12, 32), 282, 14, (-11, 30), (0, 31), 0, 0, 0, 0, 0),            # recover
+]
+
+
 def attack(headless=False):
-    """rest, pull up, over the shoulder, the held telegraph, smear, impact (held), rebound, recover."""
-    H = (lambda sk, **k: dict(head='off', skull=sk, farm=[(9, 26 + k.get('dy', 0)), (13, 20 + k.get('dy', 0)), (11, 14 + k.get('dy', 0))], fx=(held_hand(sk),) + k.get('fx', ()))) if headless else None
-    poses = [
-        dict(),
-        dict(sarm=[(-8, 27), (-12, 26), (-13, 22)], blade=((-14, 22), 135, 16), g=1),
-        dict(dy=-1, bx=1, hdy=-1, sarm=[(-7, 26), (-11, 20), (-8, 15)], blade=((-9, 15), 118, 16), g=1, farm=[(9, 26), (12, 28), (13, 27)], sway=-1),
-        dict(dy=-2, bx=1, hdy=-1, sarm=[(-7, 25), (-9, 17), (-5, 11)], blade=((-6, 11), 100, 16), g=2, farm=[(9, 25), (13, 26), (15, 24)], sway=-1,
-             fx=(spark([(-6, -5), (-7, -4), (-5, -4)]),)),
-        dict(dy=1, sarm=[(-7, 28), (0, 27), (7, 26)], blade=((8, 26), 15, 16), g=1, sway=1, farm=[(8, 28), (11, 31), (10, 35)],
-             fx=(lambda f, gl: smear(gl, C - 4, 28, 12, 22, 20, 115),)),
-        dict(dy=2, bx=1, hdy=1, sarm=[(-7, 29), (1, 32), (6, 35)], blade=((7, 35), 322, 13), g=2, sway=2, farm=[(9, 29), (13, 27), (16, 28)],
-             fx=(dust([(19, 45), (20, 44), (22, 45), (17, 44), (23, 44), (21, 43), (16, 45)]), spark([(18, 43), (22, 42)], '#d4d8e2'))),
-        dict(dy=1, bx=1, sarm=[(-7, 28), (1, 31), (6, 33)], blade=((7, 33), 330, 14), g=1, sway=1, farm=[(9, 28), (12, 29), (14, 30)],
-             fx=(dust([(21, 44), (23, 43), (18, 44)]),)),
-        dict(sarm=[(-8, 27), (-11, 30), (-11, 32)], blade=((-12, 32), 282, 14), sway=0),
-    ]
+    """rest, pull up, over the shoulder, the held telegraph, smear, impact (held), rebound, recover. With his head on it's
+    two-handed (owner, Dec 23: the free arm got lost when it went up); headless the other hand holds his skull up."""
+    FX = {3: (spark([(-3, -11), (-4, -10), (-2, -10)]),), 4: (lambda f, gl: smear(gl, C - 4, 28, 12, 22, 20, 115),),
+          5: (dust([(19, 45), (20, 44), (22, 45), (17, 44), (23, 44), (21, 43), (16, 45)]), spark([(18, 43), (22, 42)], '#d4d8e2')),
+          6: (dust([(21, 44), (23, 43), (18, 44)]),)}
     out = []
-    for p in poses:
+    for i, S in enumerate(SWING):
+        if S is None:
+            p = dict()
+        else:
+            hand, deg, n, re, le, dy, bx, hdy, g, sw = S
+            if headless and i in (4, 5, 6):                       # one hand: the blade comes across shorter
+                hand = (hand[0] - 3, hand[1]) if i == 4 else hand
+            p = dict(dy=dy, bx=bx, hdy=hdy, g=g, sway=sw, sarm=[(-8 + bx, 27 + dy), re, hand], blade=((hand[0] - 1, hand[1]), deg, n),
+                     farm=[(8 + bx, 27 + dy), le, grip(hand, deg)], farm_late=True, fx=FX.get(i, ()))
         if headless:
-            sk = (5 + p.get('bx', 0), 1 + p.get('dy', 0)); p = dict(p); fx = p.pop('fx', ()); p.pop('farm', None); p.pop('hdy', None)
-            p.update(H(sk, dy=p.get('dy', 0), fx=fx)); p['g'] = max(p.get('g', 0), 1)
+            dy = p.get('dy', 0); bx = p.get('bx', 0); sk = (5 + bx, 1 + dy)
+            p.pop('hdy', None)
+            p.update(head='off', skull=sk, farm=[(9 + bx, 26 + dy), (13 + bx, 20 + dy), (11 + bx, 14 + dy)], farm_late=True,
+                     fx=(held_hand(sk),) + tuple(p.get('fx', ()))); p['g'] = max(p.get('g', 0), 1)
         out.append(king(**p))
     return out, [420, 130, 150, 560, 60, 320, 90, 170]
 
@@ -217,10 +239,10 @@ def attack(headless=False):
 def throw():
     poses = [
         dict(),
-        dict(farm=[(8, 27), (10, 31), (5, 30)], ribglow=.25, g=1),
-        dict(farm=[(8, 27), (11, 30), (11, 28)], rib_out=True, g=2, fx=(rib_in_hand(11, 29), spark([(6, 30), (8, 29), (7, 32)]))),
-        dict(dy=-1, rib_out=True, g=2, farm=[(8, 26), (11, 19), (9, 13)], sway=-1, fx=(rib_in_hand(9, 13, True),)),
-        dict(dy=-1, rib_out=True, g=3, farm=[(8, 26), (11, 19), (9, 13)], sway=-1, fx=(rib_in_hand(9, 13, True),)),
+        dict(farm=[(8, 27), (4, 31), (-3, 29)], farm_late=True, ribglow=.25, g=1),
+        dict(farm=[(8, 27), (11, 30), (11, 28)], farm_late=True, rib_out=True, g=2, fx=(rib_in_hand(11, 28), spark([(-4, 28), (-2, 30), (-5, 30)]))),
+        dict(dy=-1, rib_out=True, g=2, farm=[(8, 26), (11, 19), (9, 13)], farm_late=True, sway=-1, fx=(rib_in_hand(8, 13, True),)),
+        dict(dy=-1, rib_out=True, g=3, farm=[(8, 26), (11, 19), (9, 13)], farm_late=True, sway=-1, fx=(rib_in_hand(8, 13, True),)),
         dict(dy=1, rib_out=True, g=1, farm=[(8, 28), (11, 31), (8, 36)], sway=1, fx=(lambda f, gl: smear(gl, C + 9, 26, 8, 13, -70, 80),)),
         dict(rib_out=True, ribglow=.3, g=0),
     ]
