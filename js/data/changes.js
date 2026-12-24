@@ -4,6 +4,8 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 24',items:[
+    'New horses! Redrawn from every side, in four colours: chestnut, bay, grey and black. Pick yours at the stable master in Town 1, and change it whenever you like.',
+    'The horses in the paddock wander about now instead of standing still.',
     'You slide along cave walls and slanted walls now instead of catching on them.',
     'The rat tunnel: the narrow passages near Gnawbone\'s den are a little wider, and someone left a better lantern behind.',
     'Dungeon 1: the eye on Brother Iris\'s altar glows between its candles, torches light the bell foundry\'s gate, and there are new urns, one smashed with its ashes out.',

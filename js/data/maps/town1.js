@@ -89,8 +89,8 @@ obj trough 30 11
 # gate in the paddock's front fence (two leaves, tiles 28-29 on the bottom rail, the trough moved aside so the way through is clear) so there's a way in and out
 # v0.223 (mounts build): the new horses are bigger (35 long, owner OK'd), so the paddock grew a row north (rows 18-22
 # inside, the space there was open grass) hay top-left, trough bottom-right (out of the gate's way), a horse in each of the other two corners.
-critter horse 30.6 9.7
-critter horse 28.6 10.9
+critter horse 31.2 9.4
+critter horse 29.2 11.3
 # townsfolk (v0.158): each stands at their station; tap one for their service
 npc smith 14.3 15.3
 npc gems 13 10.9

@@ -210,7 +210,7 @@ function peerUpsert(d){const id=d.f;if(!id||id===net.myId)return null;const cls=
   p.z=d.z;p.tx=d.x;p.ty=d.y;if(zoneChanged||Math.hypot(p.x-d.x,p.y-d.y)>48){p.x=d.x;p.y=d.y} // a jump (new area, a blink): snap instead of sliding
   if(d.dead&&!p.dead&&net.role==='host')netAllyDown(id);
   if(!d.dead)p.deadT=null;else if(!p.dead)p.deadT=known&&wasHere&&!zoneChanged?time:-99; // when they fell (js/anim.js deathDraw): seen falling here, else already lying // down: monsters on them go home (unless someone else is fighting them)
-  {const mt=!!d.mt;if(known&&!zoneChanged&&d.z===zoneId&&mt!==!!p.mt)horsePuff(d.x,d.y);p.mt=mt} // on their horse (M1): drawn mounted, the same poof when it comes or goes
+  {const mt=!!d.mt;if(known&&!zoneChanged&&d.z===zoneId&&mt!==!!p.mt)horsePuff(d.x,d.y);p.mt=mt;if(mt){p.coat=String(d.hc||'chestnut');p.saddle=String(d.hs||'violet')}} // on their horse (M1): drawn mounted, the same poof when it comes or goes
   p.hid=!!d.hid;p.fd=+d.fd||0;p.fdStill=p.fd===2; // a Monk lying in Feign Death (2: Still Water, perfectly still; js/anim.js monkLie)
   p.dir=d.d<0?-1:1;p.moving=!!d.m;p.sit=!!d.sit;p.dead=!!d.dead;p.hp=d.hp;p.mhp=d.mhp||1;if(p.lv&&d.lv>p.lv&&typeof confetti==='function')confetti(p.id);p.lv=d.lv;p.w=d.w&&ITEMS[d.w]?d.w:'';p.cast=d.c&&typeof d.c==='object'?d.c:null;
   if(p.cast){const t0=time-Math.max(0,+p.cast.e||0);if(p.castT0==null||Math.abs(p.castT0-t0)>0.25)p.castT0=t0}else p.castT0=null; // when their cast started (their cast hold's raise and wobble, js/anim.js)
@@ -267,7 +267,7 @@ function netShowHeal(who,h){if(net.state==='on'&&!simState.busy&&h>0)netSend({t:
 // What you look like right now. Short keys: this goes out 10 times a second.
 function netSendState(){const p=player,moving=p.tx!==null||joy.active||(settings.move==='hold'&&joy.id!==null)||keyMove();
   const w=inv.equip.weapon;
-  netSend({t:'s',z:zoneId,x:Math.round(p.x*10)/10,y:Math.round(p.y*10)/10,d:p.dir,m:moving&&!p.sit?1:0,sit:p.sit?1:0,mt:riding()?1:0,dead:p.dead>0?1:0,hid:hidden()||p.fd>0?1:0,fd:p.fd>0?(p.fdStill?2:1):0,
+  netSend({t:'s',z:zoneId,x:Math.round(p.x*10)/10,y:Math.round(p.y*10)/10,d:p.dir,m:moving&&!p.sit?1:0,sit:p.sit?1:0,mt:riding()?1:0,hc:riding()?horse.coat:undefined,hs:riding()&&horse.saddle!=='violet'?horse.saddle:undefined,dead:p.dead>0?1:0,hid:hidden()||p.fd>0?1:0,fd:p.fd>0?(p.fdStill?2:1):0,
     hp:Math.round(p.hp),mhp:Math.round(maxHP(p.lvl)),lv:p.lvl,cls:CLS,w:w&&ITEMS[w]?w:'',name:netName(),ch:inv.equip.chest||'',hd:inv.equip.head||'',oh:inv.equip.offhand||'',lg:inv.equip.legs||'',
     pt:[pet,pet2].filter(q=>q&&q.hp>0).map(q=>[q.img||'pet',Math.round(q.x),Math.round(q.y),q.dir<0?-1:1,Math.round(q.hp),Math.round(q.maxhp),q.charm?1:0]),
     gr:grounds.map(g=>[Math.round(g.x),Math.round(g.y),Math.round(g.r),g.col,g.totem?1:0,Math.round(g.t*10)/10].concat(g.holy?[Math.round(g.holy.p*100)/100,Math.round((time-g.holy.t0)*100)/100]:g.fire?[Math.round(g.fire.a*100)/100,Math.round(g.fire.p*100)/100]:[])), // your ground circles and totem (owner, Dec 10: teammates couldn't see them)

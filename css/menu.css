@@ -148,3 +148,4 @@ body:not(.mouse) #menuUI .hk{display:none} /* keys only with a mouse */
 #charUI .dustrow{display:flex;gap:6px;margin-top:6px}#charUI .dustrow button{flex:1;margin:0}#charUI .dustrow .on{border-color:#e24b4a;color:#ff8a80}
 /* UPD1: the Update button under Play, only when a newer version is live */
 #intro #updnew{margin-top:6px;background:#2e3a2a;border-color:#7dbb5a;color:#d8f5c4;font-size:15px}
+#stablebox .coats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#stablebox .coat{height:auto;padding:6px 2px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px}#stablebox .coat img{width:70px;height:52px;max-width:100%;object-fit:contain;image-rendering:pixelated}#stablebox .coat.on{border-color:#d9b64a;background:#26221a;color:#fff}

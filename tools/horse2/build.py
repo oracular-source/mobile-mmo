@@ -70,7 +70,7 @@ def side(pose, coat, tack=None, grow=0):
         def put(s, col):
             for x, y in s:
                 if 0 <= x < B.W and 0 <= y + dY < B.H: g[y + dY][x] = col
-        put({p for p in Q['tail'] if g[p[1] + dY][p[0]] == '#a88850'}, {'chestnut': '#a88850', 'bay': '#16121a', 'grey': '#55514d'}[coat])
+        put({p for p in Q['tail'] if g[p[1] + dY][p[0]] == '#a88850'}, {'chestnut': '#a88850', 'bay': '#16121a', 'grey': '#55514d', 'black': '#8a857c'}[coat])
         if C['s']:                                                               # the bay's dark lower legs
             for n in ('fh', 'ff', 'nh', 'nf'):
                 s, h, kn = Q['legs'][n]; put({p for p in s if p[1] >= 17 and p not in Q['body'] and g[p[1] + dY][p[0]] in (C['C'], C['c'], C['L'], C['d'])}, C['s'])
@@ -353,7 +353,7 @@ def straight(view, pose, coat, tacked=False):
         sw = pose.get('tail', 0)
         if sw: put({(10 + (6 if sw > 0 else -6), y + by) for y in range(13, 19)} | {(10 + (7 if sw > 0 else -7), y + by) for y in range(16, 21)}, C['M'] if not dk else '#4a4644')
     for s in (1, -1):
-        sk, hf, _, _ = leg_ns(view, kindf, s, L[(kindf, s)], by, False); put(sk, C['s'] or C['d']); put(hf, C['H'])
+        sk, hf, _, _ = leg_ns(view, kindf, s, L[(kindf, s)], by, False); put(sk, C['d'] if coat == 'black' else C['s'] or C['d']); put(hf, C['d'] if coat == 'black' else C['H'])
     body = grid(S_BODY if view == 's' else N_BODY, by)
     for p, ch in body.items(): put({p}, pal[ch])
     if dk: put({p for p, ch in body.items() if ch == 'C' and (p[0] * 7 + (p[1] - by) * 3) % 11 == 0}, C['c'])
@@ -362,7 +362,7 @@ def straight(view, pose, coat, tacked=False):
         put({p for p in sk if p[0] == max(q[0] for q in sk if q[1] == p[1])}, C['c'])   # lit from the left
         if C['s']: put({p for p in sk if p[1] >= 25}, C['s'])
         put({kn} & sk, C['L']); put(hf, C['H'])
-        if view == 's' and lift < 2: put({p for p in hf if p[1] == max(q[1] for q in hf)}, '#4a3c30' if not dk else '#5a5450')     # the toe catches the light: he steps toward you, never out to the side (owner, Dec 24: "like a duck")
+        if view == 's' and lift < 2: put({p for p in hf if p[1] == max(q[1] for q in hf)}, '#5a5450' if dk else '#b4afa4' if coat == 'black' else '#4a3c30')     # the toe catches the light: he steps toward you, never out to the side (owner, Dec 24: "like a duck")
         if lift > 1: put({p for p in sk if p[1] >= max(q[1] for q in sk) - 1}, C['s'] or C['c'])                          # folded under: in shade
     if view == 'n':                                                              # the tail: off the top of the rump, full in the middle, over the hocks
         sw, ty, lt = pose.get('tail', 0), pose.get('tipy', 0), pose.get('lift', 0); T = {}; n = 12
@@ -392,12 +392,14 @@ def main():
              'toss': [side(dict(STILL, toss=t), c, grow=hd.TOSS_UP) for t in hd.TOSS]}
         for v in DIRS: F[v + '_stand'] = [turned(v, STILL, c)[0]]; F[v + '_walk'] = [turned(v, walk_pose(i), c)[0] for i in range(8)]
         sets[c] = F
-    R = {'stand': [side(STILL, 'chestnut', hd.ridden_tack)], 'trot': [side(B.trot_pose(i), 'chestnut', hd.ridden_tack) for i in range(6)]}
-    for v in DIRS:
-        S, T = turned(v, STILL, 'chestnut', True), [turned(v, B.trot_pose(i), 'chestnut', True) for i in range(6)]
+    for coat in COATS:                                                           # every colour can be ridden (owner, Dec 24)
+      R = {'stand': [side(STILL, coat, hd.ridden_tack)], 'trot': [side(B.trot_pose(i), coat, hd.ridden_tack) for i in range(6)]}
+      for v in DIRS:
+        S, T = turned(v, STILL, coat, True), [turned(v, B.trot_pose(i), coat, True) for i in range(6)]
         R[v + '_stand'] = [S[0]]; R[v + '_trot'] = [t[0] for t in T]
         if v in ('s', 'se'): R[v + '_front_stand'] = [S[1]]; R[v + '_front_trot'] = [t[1] for t in T]
-    sets['ridden'] = R
+      sets['ridden' if coat == 'chestnut' else 'ridden_' + coat] = R
+    R = sets['ridden']
     ok = json.load(open(os.path.join(HERE, 'frames.json')))['b']                    # the approved side view, pixel for pixel
     assert R['stand'] == ok['stand'] and R['trot'] == ok['trot'] and sets['chestnut']['stand'] == ok['bare_stand'], 'the side view drifted from approved take B'
     CH = 'abcdefghijlmnopqrstuvwxyzABCDEFGHIJLMNOPQRSTUVWXYZ0123456789'; key = {K: 'k'}
@@ -407,7 +409,7 @@ def main():
                 for r in g:
                     for v in r:
                         if v and v not in key: key[v] = CH[len(key) - 1]
-    js = ["// HR1, the riding and paddock horse redrawn (?horse2=1). Made by tools/horse2/build.py; don't edit by hand. Facing right,", '// hooves on the bottom row. s_ toward you, n_ away, se_ / ne_ the diagonals (mirrored for the left); *_front_: what passes in front of a rider.', "'use strict';",
+    js = ["// HR1, the riding and paddock horse redrawn (live since Dec 24). Made by tools/horse2/build.py; don't edit by hand. Facing right,", '// hooves on the bottom row. s_ toward you, n_ away, se_ / ne_ the diagonals (mirrored for the left); *_front_: what passes in front of a rider.', "'use strict';",
           'const HORSE2_PAL=' + json.dumps({v: k for k, v in key.items()}, separators=(',', ':')) + ';', 'const HORSES2={']
     for s, F in sets.items():
         js.append('  %s:{' % s)

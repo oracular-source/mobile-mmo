@@ -973,7 +973,7 @@ function drawMounted(pim,moving,e,cls){e=e||player;cls=cls||CLS;const ns=rideSta
   if(ns){drawMountedNS(pim,moving,ns,e,cls);return} // north/south view (rideView picks it)
   const d=e.dir,i=moving?Math.floor(time*1000/HORSE_T.trot)%6:0,st=moving?'trot':'stand',G=HORSE_ART.ridden[st][i];
   const x0=Math.round(e.x)-17,yH=Math.round(e.y+1)-26,bob=moving?TROT_BY[(i+5)%6]:0;
-  drawHorse('ridden',[st,i],e.x,e.y+1,d);
+  drawRidden([st,i],e.x,e.y+1,d,e);
   const I=rideInfo(cls),C=rideCols(pim,I),seat=yH+9+bob,off=pim.h-(pim.by||0)-18,top=I.crotch+off;
   const X=c=>d<0?x0+34-c:x0+c,px=(c,y,col)=>{lx.fillStyle=col;lx.fillRect(X(c),y,1,1)};
   // everything above the legs sits in the saddle (your middle column over the seat)
@@ -1057,12 +1057,12 @@ function rideLegs(x0,seat,I,C){const px=(c,y,col)=>{lx.fillStyle=col;lx.fillRect
 function drawMountedNS(pim,moving,ns,e,cls){e=e||player;cls=cls||CLS;
   const i=moving?Math.floor(time*1000/HORSE_T.trot)%6:0,st=ns+(moving?'_trot':'_stand');
   const x0=Math.round(e.x)-10,yH=Math.round(e.y+1)-26,bob=moving?TROT_BY[(i+5)%6]:0;
-  drawHorse('ridden',[st,i],e.x,e.y+1,1);
+  drawRidden([st,i],e.x,e.y+1,1,e);
   const I=rideInfo(cls),C=rideCols(pim,I),off=pim.h-(pim.by||0)-18,top=I.crotch+off+1,rx=x0+10-(pim.w>>1); // rows down to the crotch sit in the saddle
   if(ns==='s'){const seat=yH+HORSE_NS.sSeat+bob; // facing you: body in the saddle, legs both sides, then the neck and head in front
     if(top>0)lx.drawImage(pim.c,0,0,pim.w,top,rx,seat-top+1,pim.w,top);
     rideLegs(x0,seat,I,C);
-    drawHorse('ridden',['s_front_'+(moving?'trot':'stand'),i],e.x,e.y+1,1);if(HORSE2)drawReinsS(moving?'_trot':'_stand',i,x0,yH,seat)}
+    drawRidden(['s_front_'+(moving?'trot':'stand'),i],e.x,e.y+1,1,e);if(HORSE2)drawReinsS(moving?'_trot':'_stand',i,x0,yH,seat)}
   else{const seat=yH+HORSE_NS.nSeat+bob; // going away: legs down the sides, then your back over the horse's neck
     rideLegs(x0,seat,I,C);
     if(top>0)lx.drawImage(riderBack(pim,cls),0,0,pim.w,top,rx,seat-top+1,pim.w,top)}}

@@ -147,6 +147,8 @@ COATS = {   # C base, L light, c shade, d deep shade, M mane/tail, Mh mane light
     'chestnut': dict(C='#8c4a24', L='#b06a38', c='#6a3418', d='#4a220e', M='#c8a868', Mh='#e4cc90', H='#2a2018', n='#5a3428', b='#e8e0d0', s=None),
     'bay':      dict(C='#7a4a2a', L='#9c6640', c='#5a341c', d='#3c2210', M='#16121a', Mh='#2c2630', H='#16121a', n='#3a2a24', b=None, s='#1c171f'),
     'grey':     dict(C='#b8b4ac', L='#dcd8d0', c='#8e8a84', d='#6a6662', M='#6a6660', Mh='#8a8680', H='#3a3634', n='#6a625e', b=None, s=None),
+    # owner, Dec 24: "a black horse ... with gray or off white accents": a blue-black coat (never as dark as the outline), pale mane, tail, blaze and socks
+    'black':    dict(C='#2c2a35', L='#474553', c='#211f29', d='#1a1821', M='#b4afa4', Mh='#dcd7cb', H='#8a857c', n='#4a444c', b='#dcd7cb', s='#c2bdb1'),
 }
 
 def pose_graze(P): return max(y for x, y in P['head']) > 15

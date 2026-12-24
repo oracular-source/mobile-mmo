@@ -47,8 +47,8 @@ const wiz=(function(){const d={orb:0,gift:0,seen:0,gemTip:0,auto:0,keep:{},ten:0
 const saveWiz=()=>store.set(KEY('wiz'),wiz);
 // Your horse (save v13, Code M1): own = this character bought the first horse from the wizard. Its own key per character,
 // 'ashfen-horse[-class]'. on (riding right now) is not saved: you start each session on foot and the horse comes when called.
-const horse=(function(){const d={own:0,on:false};try{const v=store.get(KEY('horse'),null);if(v)d.own=v.own?1:0}catch(e){}return d})();
-const saveHorse=()=>store.set(KEY('horse'),{own:horse.own});
+const horse=(function(){const d={own:0,on:false,coat:'chestnut',saddle:'violet'};try{const v=store.get(KEY('horse'),null);if(v){d.own=v.own?1:0;if(v.coat)d.coat=v.coat;if(v.saddle)d.saddle=v.saddle}}catch(e){}return d})(); // coat, saddle: names (js/horse2.js); a save without them is the chestnut in violet
+const saveHorse=()=>store.set(KEY('horse'),{own:horse.own,coat:horse.coat,saddle:horse.saddle});
 // Riding: your own horse, or the DEV mount (DEV only, rides anywhere). The sim never rides.
 const riding=()=>(horse.on||dev.mount)&&!(typeof simState!=='undefined'&&simState.busy&&!simState.film); // film: the showcase filmer (tools/showcase/film.py) steps the game by hand
 const ilvMul=l=>{if(!l)return 1;l=Math.max(1,Math.min(ILV.cap,l));return ILV.lo+(1-ILV.lo)*(l-1)/(ILV.cap-1)};

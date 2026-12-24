@@ -3,25 +3,43 @@
  "title": "Art 2 lane",
  "clips": [
   {
-   "version": "v0.950",
+   "version": "v0.951",
    "date": "2026-12-24",
    "lane": "art2",
-   "tag": "Riding horse",
-   "file": "v0.950-horse-straight.gif",
-   "title": "DRAFT: straight toward you and straight away: today's horse left, new horse right",
-   "note": "Real game, true light. His back runs away behind him, all four legs show, hooves point straight ahead, and a lifted leg folds up under him.",
-   "ask": [
-    "1. Are the front and back views right now, so the whole new horse can go in? My pick: yes."
-   ]
+   "tag": "Horses",
+   "file": "v0.951-horse-colours.gif",
+   "title": "IN GAME: the four horses you can ride, black one bottom right",
+   "note": "Chestnut, bay, grey, and the new black with an off-white mane, tail, blaze and socks. Same ride, same speed."
+  },
+  {
+   "version": "v0.951",
+   "date": "2026-12-24",
+   "lane": "art2",
+   "tag": "Horses",
+   "file": "v0.951-horse-picker.png",
+   "title": "IN GAME: pick your horse at the stable master",
+   "note": "Tap a picture to change it, as often as you like. Your friends see your colour too. Saddle colours can go here later."
+  },
+  {
+   "version": "v0.951",
+   "date": "2026-12-24",
+   "lane": "art2",
+   "tag": "Horses",
+   "file": "v0.951-horse-paddock.gif",
+   "title": "FIXED: the paddock horses really walk now",
+   "note": "You were right, they never got anywhere: an old rule cancelled every step because the two stood too close together. Now each step covers ground."
   },
   {
    "version": "v0.950",
    "date": "2026-12-24",
    "lane": "art2",
    "tag": "Riding horse",
-   "file": "v0.950-horse-turntable.gif",
-   "title": "DRAFT: all eight ways, trotting",
-   "note": "Only the straight-toward and straight-away views changed; the rest are the ones you liked (plain background, not game light)."
+   "file": "v0.950-horse-straight.gif",
+   "title": "IN GAME: straight toward you and straight away: old horse left, new horse right",
+   "note": "Real game, true light. His back runs away behind him, all four legs show, hooves point straight ahead, and a lifted leg folds up under him.",
+   "ask": [
+    "1. Are the front and back views right now, hooves included? My pick: yes."
+   ]
   },
   {
    "version": "v0.950",

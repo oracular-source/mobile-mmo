@@ -1048,7 +1048,7 @@ function areaCritters(A){
     // a crow standing where you could walk is on the ground; anywhere else it's perched up on something
     if(d.kind==='crow'){c.ground=!d.high;if(SONG_ON&&SONG_AREAS.has(A.id))c.look=1+A.crit.filter(q=>q.kind==='crow').length%SONG_LOOKS.length} // BIRD1: songbirds in place of crows (js/crows.js)
     if(d.kind==='bubbles')c.bub=[];if(d.kind==='fishjump'){c.next=vr(4,12);c.jt=-1;c.spl=[]} // ready to draw at once: an area next door shows its critters before its first tick (js/join.js)
-    if(d.kind==='horse'){c.coat=A.crit.filter(q=>q.kind==='horse').length%3;c.pose='graze';c.hop=vr(1,4)}
+    if(d.kind==='horse'){c.coat=(COAT_START+A.crit.filter(q=>q.kind==='horse').length)%4;c.pose='graze';c.hop=vr(1,4)}
     if(d.kind==='frog')c.croak=vr(0.5,3);if(c.rock){c.hy=c.y=d.y+FROG_UP;c.up=FROG_UP} // the map gives the seat on top; its feet line is the rock's foot, so it sorts in front of the rock
     A.crit.push(c)}});
   // Open water for ripples: water tiles with water all round them, so rings never cross the shore.
@@ -1114,17 +1114,17 @@ function updateAreaCritters(A,dt){
     else if(c.kind==='horse'){
       // (Town 1 draft 2) the wizard's horses in their paddock: graze, lift the head, swish the tail, now and then amble a
       // few steps (a horse tied at the rail stays put). They're tame: come close and they lift their heads and turn to look at you, they never bolt.
-      if(c.coat===undefined){c.coat=(A.crit.filter(q=>q.kind==='horse').indexOf(c))%3;c.pose='graze';c.hop=vr(1,4)}
-      c.hop-=dt;if(c.walk>0){c.walk-=dt;const nx=c.x+c.vx*dt,ny=c.y+c.vy*dt;if(blocked(nx+c.dir*16,ny)||blocked(nx-c.dir*16,ny)||blocked(nx,ny)||Math.hypot(nx-c.hx,ny-c.hy)>14||A.crit.some(q=>q!==c&&q.kind==='horse'&&Math.abs(q.x-nx)<36&&Math.abs(q.y-ny)<20)) /* v0.223: the bigger horses (35 long) keep their own room */c.walk=0; /* v0.190: never walk into another horse */else{c.x=nx;c.y=ny}}
+      if(c.coat===undefined){c.coat=(COAT_START+A.crit.filter(q=>q.kind==='horse').indexOf(c))%4;c.pose='graze';c.hop=vr(1,4)}
+      c.hop-=dt;if(c.walk>0){c.walk-=dt;const nx=c.x+c.vx*dt,ny=c.y+c.vy*dt;if(blocked(nx+c.dir*16,ny)||blocked(nx-c.dir*16,ny)&&!blocked(c.x-c.dir*16,c.y)||blocked(nx,ny)||Math.hypot(nx-c.hx,ny-c.hy)>20||A.crit.some(q=>q!==c&&q.kind==='horse'&&Math.abs(q.x-nx)<36&&Math.abs(q.y-ny)<22&&Math.hypot(q.x-nx,(q.y-ny)*2)<Math.hypot(q.x-c.x,(q.y-c.y)*2))/* stepping apart is always fine: they start this close, and the rule used to cancel every step they took (owner, Dec 24) */) /* v0.223: the bigger horses (35 long) keep their own room */c.walk=0; /* v0.190: never walk into another horse */else{c.x=nx;c.y=ny;c.gait=(c.gait||0)+Math.hypot(c.vx,c.vy*1.4)*dt}}
       // snorts now and then (Dec 13) and tosses its head as it does (HS1, Dec 14): only standing side-on, never mid-walk or grazing
       horseToss(c,dt,d<150&&player.dead<=0&&!(c.walk>0)&&c.pose!=='graze'&&!c.ns);
       const near=d<52&&player.dead<=0;
       c.look=near;if(near){c.pose='stand';c.dir=player.x>c.x?1:-1;c.walk=0}
       else if(c.hop<=0&&c.toss==null){c.hop=vr(2,6);const r=Math.random();
-        if(r<0.45)c.pose='graze';else if(r<0.75)c.pose='stand';else if(c.tied)c.pose='stand';else{const a=Math.random()*6.28;c.vx=Math.cos(a)*9;c.vy=Math.sin(a)*5;c.dir=c.vx>0?1:-1;c.walk=vr(1,2.2);c.pose='stand'}}
+        if(r<0.45)c.pose='graze';else if(r<0.75)c.pose='stand';else if(c.tied)c.pose='stand';else{for(let k=0;k<6;k++){const a=Math.random()*6.28;c.vx=Math.cos(a)*13;c.vy=Math.sin(a)*8;if(!blocked(c.x+c.vx+Math.sign(c.vx)*16,c.y+c.vy)&&!blocked(c.x+c.vx,c.y+c.vy)&&Math.hypot(c.x+c.vx-c.hx,c.y+c.vy-c.hy)<20)break} /* a way with room to walk */c.dir=c.vx>0?1:-1;c.walk=vr(1.2,2.4);c.pose='stand'}}
       c.swish=Math.sin(time*1.7+c.ph*3)>0.92;
       // a hoof set down on every other frame of the 8-frame walk (owner, Dec 14: sounds on the frames you see)
-      if(c.walk>0){const wf=Math.floor((time*1000+c.ph*997)/HORSE_T.walk);if(wf!==c.wf&&wf%2===0)ambCrit('horse_clop',c);c.wf=wf}else c.wf=null;
+      if(c.walk>0){const wf=Math.floor((c.gait||0)/HORSE_STEP);if(wf!==c.wf&&wf%2===0)ambCrit('horse_clop',c);c.wf=wf}else c.wf=null;
       // North/south views (owner OK'd, Nov 30): walking steeply up or down the screen shows the horse from behind or the
       // front; it keeps that view standing still, and grazing, swishing or looking at you turn it side-on again.
       if(c.walk>0)c.ns=nsView(c.ns,c.vx,c.vy);else if(c.pose==='graze'||c.swish||c.look)c.ns=''}
@@ -1291,11 +1291,12 @@ const DOG_BARK=['................k........','...............kuk.......','.......
 const DOG_BARK2=['...............k.........','..............kuk........','.............kuOukkkk....','............koOOOOwwkk...','............koOkOOnnk....','........kkkk.koOOwnwwk...','.......kOOOOkkoooOwwwk...','......kOOOOOOOOooOwwk....','.....kOoooooooooooOwwk...','.kkkkoouuuooooooooOwwkkk.','kwwOokuwwuooooooouwwwwwwk','.kkkk.kkkkkkkkkkkkkkkkkk.'];
 const CRIT_PAL={v:'#6e7090',S:'#f4f8f8',s:'#c4d0d6',t:'#9aaab2',d:'#6a7a84',x:'#101418',O:'#e6b86a',o:'#c48a3c',u:'#7e5024',D:'#6e4e34',L:'#9a7452',k:'#0b0a0f',e:'#d8e070',E:'#e8503a',g:'#4d7034',G:'#7aa04a',b:'#2a2733',h:'#4a4560',y:'#8d8692',r:'#6a5848',R:'#9a8670',w:'#e8e2d4',c:'#6e4a2a',C:'#a8804e',m:'#d0b088',n:'#8a2a2a'};
 // The wizard's horses (mounts build, Nov 28): the approved 35 x 26 frames from js/data/horses.js, made into pictures once.
-const HORSE_COATS=['chestnut','bay','grey'],HORSE_IMG={};
-function horseImg(set,st,i){const S=HORSE_IMG[set]||(HORSE_IMG[set]={});if(!S[st])S[st]=HORSE_ART[set][st].map(g=>mk(g,HORSE_ARTP));const F=S[st];return F[i%F.length]}
+const HORSE_COATS=['chestnut','bay','grey','black'],HORSE_IMG={};
+const COAT_START=Math.floor(Math.random()*4); // which colours stand in the paddock changes from one session to the next (looks only)
+function horseImg(set,st,i,sad){const id=sad?set+'|'+sad:set,S=HORSE_IMG[id]||(HORSE_IMG[id]={});if(!S[st])S[st]=HORSE_ART[set][st].map(g=>mk(g,sad?saddlePal(sad):HORSE_ARTP));const F=S[st];return F[i%F.length]}
 // Hooves on x,y (middle of the frame: column 17 of the 35-wide side frames, 10 of the 21-wide north/south ones); facing
 // left draws the mirrored side picture. North/south frames ('s_...', 'n_...') are never mirrored.
-function drawHorse(set,sf,x,y,dir){const im=horseImg(set,sf[0],sf[1]),ns=sf[0][1]==='_';lx.drawImage(dir<0&&!ns?im.f:im.c,Math.round(x)-(im.w>>1),Math.round(y)-im.h)}
+function drawHorse(set,sf,x,y,dir,sad){const im=horseImg(set,sf[0],sf[1],sad),ns=sf[0][1]==='_';lx.drawImage(dir<0&&!ns?im.f:im.c,Math.round(x)-(im.w>>1),Math.round(y)-im.h)}
 // Which view a moving horse shows: '' side-on, 's' coming toward you (down the screen), 'n' going away (up). Steeper than
 // 60 degrees from level switches to north/south; it only goes back to side-on below 50, so diagonals stay side-on and
 // the picture never flickers between the two.
@@ -1304,8 +1305,11 @@ function nsView(cur,vx,vy){if(HORSE2)return horse2View(cur,vx,vy); // js/horse2.
   if(cur?a<50:a<=60)return'';return vy>0?'s':'n'}
 // Which frame a paddock horse shows: amble (8-frame walk), graze (the tail flicks now and then), swish, look up at you
 // (ear flick), or stand. ph spreads them so two horses never move in step.
+// The walk goes by the ground covered, not the clock (owner, Dec 24: "when they're running, they're not going anywhere"): one of its 8
+// pictures every 2 px, so a full step carries him 16 px, as long as the legs reach.
+const HORSE_STEP=2;
 function horseState(c){const ms=time*1000+c.ph*997;
-  if(c.walk>0)return[c.ns?c.ns+'_walk':'walk',Math.floor(ms/HORSE_T.walk)];
+  if(c.walk>0)return[c.ns?c.ns+'_walk':'walk',Math.floor((c.gait||0)/HORSE_STEP)];
   if(c.ns)return[c.ns+'_stand',0]; // stopped while walking north or south: stands in that view
   if(c.toss!=null)return['toss',tossFrame(c)]; // the snort and head toss (HS1)
   if(c.pose==='graze')return['graze',Math.floor(ms/HORSE_T.graze)];

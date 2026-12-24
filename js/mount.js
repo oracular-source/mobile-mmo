@@ -100,11 +100,15 @@ const stableSay=()=>horse.own?pick(["Settled in fine. Whistle and she comes.","M
   malrecDown()?"So Iris's done for. Right, then: one horse. Not cheap. Worth every coin.":
   "Save up enough coin and one of these fine steeds could be yours. Not while Brother Iris's about, mind. No horse of mine goes out on those roads till he's dealt with.";
 function horseCard(){const num=n=>n.toLocaleString('en-US'),row=(a,b,c)=>'<div class="qrow"><span>'+a+'</span><span'+(c?' class="'+c+'"':'')+'>'+b+'</span></div>';
-  if(horse.own)return '<h2>Your horse</h2>'+row('Speed',MOUNT_X+'x')+'<p class="hint">Tap <b>Mount</b> (top right) or stay out of fights for '+HORSE.autoMount+' seconds and you climb on by yourself. A hit, a spell or an attack gets you off.</p>';
+  if(horse.own)return '<h2>Your horse</h2>'+row('Speed',MOUNT_X+'x')+'<p class="hint">Tap <b>Mount</b> (top right) or stay out of fights for '+HORSE.autoMount+' seconds and you climb on by yourself. A hit, a spell or an attack gets you off.</p>'+coatRow();
   const dead=malrecDown(),short=HORSE.price-inv.copper;
   return '<h2>A horse</h2>'+row('Speed',MOUNT_X+'x, comes when you call')+row('Price',num(HORSE.price)+' copper','cop')+
-    row('You have',num(inv.copper)+' copper'+(short>0?' · '+num(short)+' to go':''),short>0?'need':'ok')+row('Brother Iris',dead?'Dead':'Must be killed first',dead?'ok':'need')+
+    row('You have',num(inv.copper)+' copper'+(short>0?' · '+num(short)+' to go':''),short>0?'need':'ok')+row('Brother Iris',dead?'Dead':'Must be killed first',dead?'ok':'need')+coatRow()+
     '<button data-act="horsebuy" class="sellall"'+(dead&&short<=0?'':' disabled')+'>Buy horse</button>'}
+// Which horse: a small picture of each colour, tap one (owner, Dec 24). Free to change here whenever you like; it's looks only.
+const COAT_NAME={chestnut:'Chestnut',bay:'Bay',grey:'Grey',black:'Black'};
+const coatRow=()=>'<h2>'+(horse.own?'Which one today?':'Pick one')+'</h2><div class="coats">'+HORSE_COATS.map(c=>'<button data-act="coat" data-coat="'+c+'" class="coat'+(horse.coat===c?' on':'')+'"><img alt="" src="'+horseImg(c==='chestnut'?'ridden':'ridden_'+c,'stand',0,horse.saddle).c.toDataURL()+'"><span>'+COAT_NAME[c]+'</span></button>').join('')+'</div>';
+function horseCoat(c){if(!HORSE_COATS.includes(c)||horse.coat===c)return;horse.coat=c;saveHorse();if(horse.on)horsePuff(player.x,player.y)}
 function renderStable(){$('stablebox').innerHTML=horseCard()}
 function horseBuy(){if(horse.own||!malrecDown())return;
   if(inv.copper<HORSE.price){log('The horse costs '+HORSE.price+' copper; you have '+inv.copper+'.','#ff8a80');return}
@@ -114,6 +118,7 @@ function horseBuy(){if(horse.own||!malrecDown())return;
   rideT.hold=false;horseUp('buy');
   const n=(curArea().folk||[]).find(q=>q.folk==='stable');if(n)talkOpen(n,"She's yours. Whistle and she'll come.",{win:'stableUI'})}
 (function(){const sb=$('stablebox');if(!sb)return;sb.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;
+  if(el.dataset.act==='coat'){horseCoat(el.dataset.coat);renderStable();return}
   if(el.dataset.act==='horsebuy'){horseBuy();renderStable()}})})();
 
 /* ---------- The Mount button ---------- */
