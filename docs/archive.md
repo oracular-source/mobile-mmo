@@ -2251,3 +2251,5 @@ ORB1. ✅ **The Seeing Stone with the eye, live v0.620** (owner's pick B): the q
 - Art 2 Dec 20: a boar cave in Wolfwood where Greyfang's den was, and the Boar Boss: step out of his charge so he skids or crashes into rock; Curled Tusk calls him, Wallowed Boots drop (BOAR1)
 - Code Dec 20: the first horse a little slower (1.4x walking, was 1.6x) (MOUNT3); Ironshell's Bracers are a pink like the other named drops
 - Godot Dec 20: first slice step 1: the crossroads in Godot, portrait, the Warrior fighting the real rats and beetles on the new rules engine (godot-web link) (GODOT2)
+- Art 2 Dec 20: crossroads trees thinned and spread out so each one stands on its own; rats roam the woods off the roads (THIN1)
+- Godot Dec 20: his character no longer wiggles while walking, diagonals included (GODOT2)

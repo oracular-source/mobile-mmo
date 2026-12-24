@@ -850,8 +850,9 @@ function shiftCol(hex,d){const n=parseInt(hex.slice(1),16),c=[n>>16,(n>>8)&255,n
 function pickByWeight(list,r){for(const [k,w] of list){if(r<w)return k;r-=w}return list[list.length-1][0]}
 // OLD1 lanterns (Art 1, Dec 20, owner: "too cute and basic", then his set): three lantern posts as pictures (js/data/lantern2.js,
 // tools/lantern2/draw.py); each lantern picks one with look=A|B|C on its map line (A if none); ?lamp=X shows that one everywhere.
-// LINES1 review (Art 1, Dec 23): the town pieces redrawn without black, only with ?lines2=1 (forge look: &forge=B) until the owner passes them.
-const LINES2=typeof location!=='undefined'&&/[?&]lines2=1/.test(location.search),FORGE2=(typeof location!=='undefined'&&(location.search.match(/[?&]forge=([AB])/)||[])[1])||'A';
+// LINES1 (Art 1, Dec 23): the town pieces redrawn without black, as pictures; the smith in slate (A), &forge=B previews the shakes.
+const LINES2=!(typeof location!=='undefined'&&/[?&]lines2=0/.test(location.search)), // live (owner, Dec 23 20:36: "everything looks great, let's put it in, slate is my pick"); ?lines2=0 shows the old code drawings
+  FORGE2=(typeof location!=='undefined'&&(location.search.match(/[?&]forge=([AB])/)||[])[1])||'A';
 if(LINES2&&typeof LANTERN3!=='undefined')Object.assign(LANTERN2,LANTERN3);if(LINES2&&typeof STABLE3!=='undefined')Object.assign(STABLE2,STABLE3); // same takes, black swapped for each material's own dark
 function lines2Pic(R,set,key,X,Y){if(!LINES2||typeof set==='undefined'||!set[key])return false;const t=set[key].rows?set[key]:set[key][key==='forge'?FORGE2:'A'],P=set.pal;
   t.rows.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.')R(X+t.ox+x,Y+t.oy+y,1,1,P[r[x]])});return true}
