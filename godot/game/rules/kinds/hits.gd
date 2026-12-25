@@ -96,6 +96,7 @@ class HitKind:
 			return
 		t.aslow = maxf(t.aslow, float(slow.dur) * Rules.dur_x(t.lv - p.lvl))
 		t.aslow_x = float(slow.x)
+		t.slow_cast = false                  # its swings only (combat.js:880)
 
 	func _hits(s: GameState, p: PlayerModel, a: AbilityDef, t: MobModel, mult: float, bonus: bool) -> void:
 		var x := mult * (float(a.params.undead) if a.params.has("undead") and t.def.undead else 1.0)

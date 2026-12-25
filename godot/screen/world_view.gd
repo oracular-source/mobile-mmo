@@ -14,6 +14,7 @@ var sorted: Node2D                 # things + actors, y-sorted
 var floor_layer: Node2D            # on the ground, under everything standing (target ring, bodies)
 var light: Sprite2D                # the darkness picture (moving lights cut holes in it, fx/dark_lights.gd)
 var overlay: Node2D                # over the darkness (health bars)
+var flames := Node2D.new()
 var _fog: Node2D
 var _flick: Array = []             # [Sprite2D, light weight]
 var _fade_cells := {}              # 64 px cell -> [[Sprite2D, box, sort_y]]
@@ -42,7 +43,6 @@ func build(id: String) -> void:
 	var flicker := Node2D.new()
 	add_child(flicker)
 	_add_flicker(flicker, add)
-	var flames := Node2D.new()
 	flames.set_script(FlamesScript)
 	add_child(flames)
 	flames.setup(meta, id, sorted)
@@ -135,7 +135,15 @@ func _add_flicker(parent: Node2D, add: Material) -> void:
 		s.scale = Vector2(rr * 2 / 64.0, rr * 2 / 64.0 / 1.15)
 		s.position = Vector2(L["x"], L["y"])
 		parent.add_child(s)
-		_flick.append([s, float(L["w"])])
+		_flick.append([s, float(L["w"]), float(L["w"])])
+
+
+## The candles inside this box (ground pixels): do their flames burn, does their light flicker.
+func lamps(box: Rect2, burn: bool, flicker: bool) -> void:
+	flames.put_out(box, not burn)
+	for f: Array in _flick:
+		if box.has_point(f[0].position):
+			f[1] = f[2] if flicker else 0.0
 
 
 static func _radial(offsets: Array, colors: Array, w: int, h: int) -> GradientTexture2D:

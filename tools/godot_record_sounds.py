@@ -2,6 +2,7 @@
 """Records the web game's code-made sounds into fixed files for Godot (GODOT2 Q8: "sounds recorded", 3-5 versions each).
 
   python3 tools/godot_record_sounds.py            record the set (see PILOT below); also writes board.json
+  python3 tools/godot_record_sounds.py --new      record only sounds that have no files yet; the others stay as they are
   python3 tools/godot_record_sounds.py --check    also play 3 sounds live (real-time AudioContext) and compare levels
   python3 tools/godot_record_sounds.py --board    only rewrite board.json (a map or a number changed, no sound did)
   python3 tools/godot_record_sounds.py --list FILE   also write a listening list (absolute path + one line per file)
@@ -36,9 +37,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'godot', 'assets', 'sounds')
 SR = 44100
 TAKES = 4          # takes for a sound with dice in it; a sound with no dice gets 1
+RENAME = {'malrec': 'iris'}   # glossary names, as tools/godot_convert_data.py writes them
 LEAD = 0.3         # s of silence before the sound starts (tools/sound_measure.py: starting at 0 s reads attacks too quiet)
 
-# The pilot set (GODOT2 first slice: crossroads + Warrior). kind: sfx = your own sounds (Sound slider "sfx"),
+# What is recorded (GODOT2: crossroads + Warrior first, then the rat tunnel, the bosses' rooms and Dungeon 1). kind: sfx = your own sounds (Sound slider "sfx"),
 # mob = monster voices (slider "mob"), amb = scenery spot sounds, crit = critter sounds (both on the Ambience slider).
 # vol = the level the game's call adds on top of the recipe (baked in).
 PILOT = [
@@ -89,12 +91,32 @@ PILOT = [
     dict(name='crit_plop', kind='crit', what='a frog lands in the water'),
     dict(name='amb_ww_owl', kind='crit', what='the owl in the birch hoots'),
     dict(name='spark_pop', kind='crit', what='the campfire throws up sparks'),
+    # the bosses' rooms and Dungeon 1: whoever lives there, then the fights. Three takes each, two for what comes once a fight.
+    *[dict(name='%s_%s' % (w, f), kind='mob', vol=None if w == 'attack' else 'MOB_CRY', takes=3, what='%s: %s' % (n, d))
+      for f, n in (('skel', 'crypt skeleton'), ('boar', 'thornback boar'), ('dead', 'shambling or drowned corpse'), ('cult', 'cultist'))
+      for w, d in (('notice', 'spots you'), ('attack', 'hits you'), ('die', 'dies'))],
+    *[dict(name='%s_%s' % (w, t), of='%s_%s' % (w, f), type=t, kind='mob', vol=None if w == 'attack' else 'MOB_CRY', takes=2, what='%s: %s' % (n, w))
+      for t, f, n, ws in (('boarboss', 'boar', 'the Boar Boss', 'notice attack die'), ('prior', 'cult', 'the Drowned Prior', 'notice attack'),
+                          ('bellringer', 'cult', 'the Bellringer', 'notice attack'), ('malrec', 'cult', 'Brother Iris', 'notice attack die')) for w in ws.split()],
+    dict(name='notice_king', kind='mob', vol='MOB_CRY', takes=2, what='the Skeleton King sees you'),
+    dict(name='attack_king', kind='mob', takes=3, what="the Skeleton King's sword"),
+    dict(name='die_wisp', kind='mob', vol='MOB_CRY', takes=2, what='a wisp goes out'),
+    *[dict(name=n, kind='mob', takes=k, what=d) for n, k, d in (
+        ('bone_fly', 2, "Bone Throw leaves the King's hand"), ('bone_hit', 3, 'the bone cracks where it lands; a rib snapping out'),
+        ('king_rip', 1, 'he tears his skull off'), ('king_bats', 1, 'bats burst out of his neck'), ('king_crumble', 1, 'he falls apart'),
+        ('king_sword', 1, 'his sword hits the floor'), ('king_crown', 1, 'and his crown'),
+        ('boar_hoof', 3, "a hoofbeat of the boar's rush"), ('boar_ram', 2, 'a boar runs into you'), ('bb_scrape', 3, 'the Boar Boss paws the ground'),
+        ('bb_snort', 1, 'his charge is locked'), ('bb_skid', 1, 'he skids'), ('bb_crash', 1, 'he runs into rock'), ('bb_huff', 2, 'dazed'),
+        ('prior_grasp', 2, 'pale hands come up'), ('prior_gone', 1, 'the Prior wails and sinks away'),
+        ('boss_toll', 2, "the Bellringer's toll"), ('bell_gone', 1, 'the Bellringer howls and is gone'),
+        ('candle_wake', 3, "a candle flares for Brother Iris"), ('ash_bolt', 3, 'fire let loose'), ('dead_rise', 1, 'his second arms tear out'),
+        ('mob_mend', 2, 'a heal lands on a monster'), ('demon_chant', 1, 'the watching eye leaves the robes'))],
 ]
 
-AREAS = ['crossroads', 'rat_tunnel']   # the areas whose spots and music go into board.json
+AREAS = ['crossroads', 'rat_tunnel', 'crypt', 'boar_cave', 'dungeon1', 'dungeon1_f2']   # the areas whose spots and music go into board.json
 
 PAGE = """<!DOCTYPE html><html><body><script>var settings={sound:true},player={x:0,y:0};</script>
-<script src="js/data/sounds.js"></script><script src="js/data/music.js"></script><script src="js/audio.js"></script>
+<script src="js/data/sounds.js"></script><script src="js/data/chant_takes.js"></script><script src="js/data/music.js"></script><script src="js/audio.js"></script>
 <script src="js/data/ambience.js"></script><script src="js/ambience.js"></script>
 <script>
 // Real-time tap (the --check): every node the game connects to the speakers is also fed to a recorder.
@@ -121,7 +143,7 @@ async function musicGain(file){const mp3=await (await fetch(file)).arrayBuffer()
   aboost=null;try{sfxBuild(ctx)}finally{window.AudioContext=AC}
   const g=ctx.createGain();g.gain.value=MUSIC_LEVEL*mixVol('musVol');s.connect(g);g.connect(aboost);s.start(0,20);const out=await ctx.startRendering();
   const e=(b,o,n)=>{let q=0;for(let c=0;c<2;c++){const d=b.getChannelData(Math.min(c,b.numberOfChannels-1));for(let i=o;i<o+n;i++)q+=d[i]*d[i]}return q};
-  return Math.sqrt(e(out,44100,44100*38)/e(A,44100*21,44100*38))}
+  const n=Math.floor(44100*Math.min(38,A.duration-22));return Math.sqrt(e(out,44100,n)/e(A,44100*21,n))}
 // The same sound through the game's real sfx() on a live AudioContext, captured for `secs` seconds.
 async function live(name,o,secs){audioWake();await actx.resume();
   const rec=actx.createScriptProcessor(4096,2,2),got=[];rec.onaudioprocess=e=>{got.push(Array.from(e.inputBuffer.getChannelData(0)))};
@@ -185,12 +207,13 @@ INFO_JS = """([P,AR])=>{const out={};
   o.bakedLevel=s.kind==='amb'||s.kind==='crit'?o.callVol*(R.vol||1)*ambVolume():o.callVol; // everything multiplied into the layers' level
   out[s.name]=o});
  return {sounds:out,mob_sfx:MOB_SFX,amb_reach:AMB_REACH,amb_dist:AMB_DIST,amb_far:AMB_FAR,hurt_under:HURT_UNDER,mob_cry:MOB_CRY,
-  areas:Object.fromEntries(AR.map(a=>[a,{spots:AMBIENCE[a].spots,spotVol:AMBIENCE[a].spotVol||1,music:MUSIC[a]}])),pieces:MUSIC_PIECES,music_back:MUSIC_BACK,mix:SOUND_MIX,
+  areas:Object.fromEntries(AR.map(a=>[a,{spots:(AMBIENCE[a]||{}).spots||[],music:MUSIC[a]}])),pieces:MUSIC_PIECES,boss_music:BOSS_MUSIC,music_back:MUSIC_BACK,mix:SOUND_MIX,
   others:OTHERS,limit:SFX_LIMIT,sfx_master:SFX_MASTER,loot:{wait:LOOT_WAIT,beat:LOOT_BEAT,cd:LOOT_CD}}}"""
 
 
-def record(listfile=None):
+def record(listfile=None, new_only=False):
     os.makedirs(OUT, exist_ok=True)
+    old = {e['name']: e for e in json.load(open(os.path.join(OUT, 'sounds.json')))['sounds']} if new_only else {}
     with sync_playwright() as p:
         br, pg, errs = open_page(p)
         info = pg.evaluate(INFO_JS, [PILOT, AREAS])
@@ -198,9 +221,12 @@ def record(listfile=None):
         if missing: sys.exit('STOP: these recipes are not in the game: %s' % missing)
         sounds, lines = [], []
         for s in PILOT:
+            if s['name'] in old:
+                sounds.append(old[s['name']])
+                continue
             I = info['sounds'][s['name']]
             # dice: the recipe's own (jit, random noise) or a pitch roll at the call (scenery)
-            n = TAKES if (I['dice'] or I.get('pitchRoll')) else 1
+            n = s.get('takes', TAKES) if (I['dice'] or I.get('pitchRoll')) else 1
             if I.get('pitchRoll'): lo, hi = I['pitchRoll']
             else: j = I['limits'].get('jit', 0); lo, hi = 1 - j, 1 + j
             tp = I.get('typePitch', 1)
@@ -232,8 +258,7 @@ def record(listfile=None):
             sounds.append(e)
             print('  %-15s %d take%s  peak %6.1f dB  len %.2f s' % (s['name'], n, ' ' if n == 1 else 's', max(t['peak_db'] for t in st), max(t['len_s'] for t in st)), flush=True)
         gains = {}
-        for a in AREAS:
-            M = info['areas'][a]['music']
+        for M in dict.fromkeys([info['areas'][a]['music'] for a in AREAS] + ['king', 'iris', 'iris2']):
             if M: gains[M] = round(pg.evaluate('f=>musicGain(f)', info['pieces'][M]['file']), 5)
         print('  music gain:', gains)
         if errs: print('  page errors:', errs)
@@ -261,6 +286,23 @@ def sources(area, at, skip):
     return [int(v) for x, y in out if not any(b[0] <= x / T <= b[2] + 1 and b[1] <= y / T <= b[3] + 1 for b in skip or []) for v in (x, y)]
 
 
+def piece(info, gains, name):
+    """One song as sound_music.gd reads it. loop: [where it starts over, where it ends] in seconds of the decoded file, past the
+    silence every mp3 encoder adds at both ends (browsers cut that themselves)."""
+    P = info['pieces'][name]
+    o = dict(piece=name, file=P['file'].split('?')[0], url=P['file'], gap=P.get('gap', [0, 0]), gain=round(gains[name] * P.get('vol', 1), 5))
+    if P.get('from'): o['follows'] = P['from']
+    if P.get('loop'):
+        b = open(os.path.join(ROOT, o['file']), 'rb').read(8192)
+        i = max(b.find(b'Xing'), b.find(b'Info')); fl = b[i + 7]
+        frames = int.from_bytes(b[i + 8:i + 12], 'big')
+        q = b[i + 8 + 4 * (fl & 1) + 2 * (fl & 2) + 25 * (fl & 4) + (fl & 8) // 2 + 21:]
+        delay, pad = q[0] << 4 | q[1] >> 4, (q[1] & 15) << 8 | q[2]
+        start = delay + 529                      # 529: the decoder's own delay
+        o['loop'] = [round(start / SR, 5), round((start + frames * 1152 - delay - pad) / SR, 5)]
+    return o
+
+
 def write_board(info, sounds, gains):
     """The small file the game reads (godot/sound/sound_board.gd). Built from the same run, so no number is copied by hand."""
     S = {}
@@ -273,12 +315,13 @@ def write_board(info, sounds, gains):
         if 'dull_db' in P: o['dull_db'], o['wall_db'] = P['dull_db'], P['wall_db']
         if P.get('critter') and e['name'] == 'splash_in': o['per_window'], o['window'], o['roll'] = P['critter']['max'], P['critter']['win'], P['vol_roll']
         S[e['name']] = o
-    own = {(e['type'], e['family_sound']): e['name'] for e in sounds if e.get('type')}
+    own = {(RENAME.get(e['type'], e['type']), e['family_sound']): e['name'] for e in sounds if e.get('type')}
     voices = {}
-    for t, v in info['mob_sfx'].items():
-        if 'notice_' + v['fam'] not in S: continue
-        voices[t] = {}
-        for w in ('notice', 'attack', 'die'):
+    for js, v in info['mob_sfx'].items():
+        t = RENAME.get(js, js)
+        words = [w for w in ('notice', 'attack', 'die') if '%s_%s' % (w, v['fam']) in S]
+        if words: voices[t] = {}
+        for w in words:
             f = '%s_%s' % (w, v['fam'])
             voices[t][w] = dict(s=own[(t, f)]) if (t, f) in own else dict(s=f, p=v.get('p', 1), v=v.get('v', 1))
     areas = {}
@@ -291,15 +334,16 @@ def write_board(info, sounds, gains):
             elif sp['at'].startswith('mob:'): o['mobs'], o['nearest'] = sp['at'][4:].split(','), bool(sp.get('nearest'))
             else: o['src'] = sources(a, sp['at'], sp.get('skip'))
             spots.append(o)
-        M = A['music']; P = info['pieces'][M]
+        M = A['music']
         mobs = list(json.load(open(os.path.join(ROOT, 'godot', 'game', 'areas', 'generated', a, 'area.json')))['mob_types'])
-        areas[a] = dict(mobs=mobs, spots=spots, music=dict(piece=M, file=P['file'].split('?')[0], url=P['file'], gap=P['gap'], gain=round(gains[M] * P.get('vol', 1), 5)))
+        areas[a] = dict(mobs=mobs, spots=spots, music=piece(info, gains, M))
     D = info['amb_dist']
     X = info['mix']   # each bus = one web slider; its level at the slider's default is what's in the files
     levels = {bus: X[k]['def'] / 100 for bus, k in (('Master', 'allVol'), ('Music', 'musVol'), ('You', 'sfxVol'), ('Monsters', 'mobVol'), ('Ambience', 'ambVol'))}
     board = dict(made_by='tools/godot_record_sounds.py', tile=16, sounds=S, voices=voices, areas=areas, music_back=info['music_back'],
                  dist=dict(ref=D['ref'], roll=D['roll'], pan=D['pan'], edge=D['edge'], voices=D['voices'], wall=D['wallVol']),
-                 levels=levels, hurt_under=info['hurt_under'], limit=info['limit'], loot=info['loot'])
+                 levels=levels, songs={k: piece(info, gains, k) for k in ('king', 'iris', 'iris2')},
+                 boss_music={RENAME.get(k, k): v for k, v in info['boss_music'].items()}, hurt_under=info['hurt_under'], limit=info['limit'], loot=info['loot'])
     with open(os.path.join(OUT, 'board.json'), 'w') as f: json.dump(board, f, separators=(',', ':'))
 
 
@@ -335,5 +379,5 @@ def board_only():
 if __name__ == '__main__':
     if '--board' in sys.argv: sys.exit(board_only())
     lf = sys.argv[sys.argv.index('--list') + 1] if '--list' in sys.argv else None
-    m = record(lf)
+    m = record(lf, '--new' in sys.argv)
     if '--check' in sys.argv: check(m)

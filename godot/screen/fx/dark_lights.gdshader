@@ -1,7 +1,7 @@
 shader_type canvas_item;
 // The area's darkness with soft holes where a light moves (dark_lights.gd). Same sum as the web game's light stamps:
 // near the light the night colour fades by (falloff squared) x 0.9 / night, never below nothing.
-uniform vec4 lights[8];
+uniform vec4 lights[14];
 uniform int count = 0;
 uniform float night = 0.6;
 

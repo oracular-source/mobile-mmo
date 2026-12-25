@@ -35,6 +35,12 @@ func show(a: Actor, v: ActorView) -> void:
 	_bits[a.id].place(v.position, v.position.y + 0.05, int(home.time * 30.0))
 
 
+## No water drawn round it for now.
+func dry(id: int) -> void:
+	if _since.erase(id):
+		_bits[id].visible = false
+
+
 func gone(id: int) -> void:
 	if _bits.has(id):
 		_bits[id].queue_free()

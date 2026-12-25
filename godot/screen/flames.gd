@@ -39,6 +39,8 @@ class Glow:
 	var frame := -1
 	var home := 0                 # 0 off screen, 1 over the darkness, 2 in the sort
 	var node: InSort
+	var out := false              # not burning now (put_out)
+	var low := 0.0                # guttering: how much of its top is gone, 0-1 (fx/bosses/rooms/fires.gd)
 
 
 enum { STRIP, TINY, LAMP, FIRE }
@@ -120,6 +122,13 @@ func _glow(d: Dictionary, sorted: Node2D) -> Glow:
 	return g
 
 
+## The flames inside this box stop burning, or burn again (Brother Iris's candles).
+func put_out(box: Rect2, out: bool) -> void:
+	for g in _flames:
+		if box.has_point(g.pos):
+			g.out = out
+
+
 func _came(n: Node) -> void:
 	if n is ActorView and not _near.has(n):
 		_near.append(n)
@@ -164,7 +173,7 @@ func _process(_d: float) -> void:
 
 ## Off screen, over the darkness, or in the sort just before the first thing or character in front of it.
 func _place(g: Glow, view: Rect2) -> void:
-	if not view.intersects(g.box):
+	if g.out or not view.intersects(g.box):
 		if g.home == 2:
 			g.node.visible = false
 		g.home = 0
@@ -174,7 +183,7 @@ func _place(g: Glow, view: Rect2) -> void:
 		var p := v.position
 		# render.js flmDraw: a character's picture is taken as 48 px to each side, 96 up, 16 down.
 		if p.y > g.by and p.y < y and g.box.end.x > floorf(p.x) - 48.0 and g.box.position.x < floorf(p.x) + 48.0 \
-				and g.box.end.y > floorf(p.y) - 96.0 and g.box.position.y < floorf(p.y) + 16.0:
+				and g.box.end.y > floorf(p.y) - 96.0 and g.box.position.y < floorf(p.y) + 16.0 and _near_it(v, g.box):
 			y = p.y
 	if y == INF:
 		if g.home == 2:
@@ -187,6 +196,20 @@ func _place(g: Glow, view: Rect2) -> void:
 		g.node.visible = true
 		g.node.queue_redraw()
 	g.home = 2
+
+
+## render.js flmNear: does this body really reach the flame? (The wide box above alone dulled every wall torch you walked up to.)
+static func _near_it(v: ActorView, box: Rect2) -> bool:
+	var w := 13.0
+	var up := 23.0
+	var m := v.model as MobModel
+	if m:
+		if m.dead:
+			return false
+		var big := m.boss != null or m.def.rank == MonsterDef.Rank.NAMED
+		w = 30.0 if m.type == &"iris" else 24.0 if big else floorf(v.width() / 2.0) + 3.0
+		up = 64.0 if m.type == &"iris" else 56.0 if big else v.side_height() + 4.0
+	return box.intersects(Rect2(v.position.x - w, v.position.y - up, w * 2.0, up + 3.0))
 
 
 func _draw() -> void:
@@ -214,7 +237,9 @@ func draw_flame(on: Node2D, g: Glow) -> void:
 	var k := g.frame
 	match g.kind:
 		STRIP:
-			on.draw_texture_rect_region(_sheet, Rect2(g.pos + g.off, g.size), Rect2(Vector2(k * g.size.x, g.strip_y), g.size))
+			var cut := roundf(g.low * g.size.y)
+			on.draw_texture_rect_region(_sheet, Rect2(g.pos + g.off + Vector2(0, cut), g.size - Vector2(0, cut)),
+				Rect2(k * g.size.x, g.strip_y + cut, g.size.x, g.size.y - cut))
 		TINY:
 			_px(on, x, y - 2 - (1 if k == 1 else 0), 1, 2, HOT)
 			_px(on, x, y - 1, 1, 1, PALE)

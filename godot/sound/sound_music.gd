@@ -3,6 +3,8 @@ extends Node
 ## Area music (web js/music.js): the area's song plays once, then 80 to 140 quiet seconds, then again. Walk out and it fades;
 ## come back within two minutes and it carries on where it was. The songs are the web game's own files, fetched when needed
 ## (3.9 MB each, not packed). No connection: silence, and it tries again later.
+## A boss with a song of his own (board.boss_music) takes over while he fights you: it starts at once and loops without a gap;
+## a song that `follows` another picks up at the same beat (Brother Iris's second part). Which one: sound_bosses.gd.
 
 const BREATH := 2.0                  # quiet seconds after you arrive
 const FADE_OUT := 2.5
@@ -21,30 +23,54 @@ class Song:
 	var left := -INF                 # when you walked out of its area
 	var on := false
 	var fetching := false
+	var from := -1.0                 # start here: the beat the song before it had reached
 
 
 var board := {}
 var now := 0.0
 var _songs := {}
 var _cur: Song
+var _area: Song
+var _fight := ""
 
 
 func setup(b: Dictionary) -> void:
 	board = b
 
 
-func enter(area: String) -> void:
+## soon: songs of the bosses who live here, fetched now.
+func enter(area: String, soon := []) -> void:
 	var m: Dictionary = board.areas.get(area, {}).get("music", {})
-	var s := _song(m) if not m.is_empty() else null
+	_area = _song(m) if not m.is_empty() else null
+	_fight = ""
+	_go(_area)
+	for k: String in soon:
+		var s := _song(board.songs[k])
+		if s.player.stream == null and not s.fetching:
+			_fetch(s)
+
+
+## The song of whoever is fighting now, "" = nobody with one.
+func fight(piece: String) -> void:
+	if piece == _fight:
+		return
+	_fight = piece
+	_go(_song(board.songs[piece]) if piece != "" else _area)
+
+
+func _go(s: Song) -> void:
 	if s == _cur:
 		return
-	if _cur and _cur.on:
-		_cur.on = false
-		_cur.left = now
-		_fade(_cur, 0.0, FADE_OUT)
+	var was := _cur
+	if was and was.on:
+		was.on = false
+		was.left = now
+		_fade(was, 0.0, FADE_OUT)
 	_cur = s
 	if s:
-		s.next = maxf(s.next, now + BREATH)
+		s.next = 0.0 if s.data.has("loop") else maxf(s.next, now + BREATH)
+		if was and s.data.get("follows", "") == was.data.piece and was.player.playing:
+			s.from = was.player.get_playback_position()
 
 
 func _song(m: Dictionary) -> Song:
@@ -85,7 +111,14 @@ func tick(delta: float) -> void:
 		return
 	var back := now - c.left < float(board.music_back) and c.player.has_stream_playback() and c.player.get_playback_position() > 1.0
 	c.on = true
-	if back:
+	if c.from >= 0.0:
+		c.level = 0.0
+		c.player.volume_linear = 0.0
+		c.player.stream_paused = false
+		c.player.play(c.from)
+		c.from = -1.0
+		back = true
+	elif back:
 		c.player.stream_paused = false
 	else:
 		c.level = 0.0
@@ -134,4 +167,9 @@ func _take(s: Song, body: PackedByteArray) -> void:
 		return
 	var m := AudioStreamMP3.new()
 	m.data = body
+	if s.data.has("loop"):                   # counted in beats, the one way Godot ends a loop before the file does: 100 of them
+		m.loop = true
+		m.loop_offset = s.data.loop[0]
+		m.bpm = 60.0 * 100.0 / float(s.data.loop[1])
+		m.beat_count = 100
 	s.player.stream = m

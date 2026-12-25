@@ -111,7 +111,8 @@ func _run() -> void:
 	for area: String in v.board.areas:
 		var info: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://game/areas/generated/%s/area.json" % area))
 		for type: String in info.mob_types:
-			_check(v.board.voices.has(type), "%s: a %s has a voice" % [area, type])
+			if type != "cbat":                      # crypt bats are silent in the web game too
+				_check(v.board.voices.has(type), "%s: a %s has a voice" % [area, type])
 	_check(true, "%d sounds, every file loads" % v.board.sounds.size())
 
 	v.map = null

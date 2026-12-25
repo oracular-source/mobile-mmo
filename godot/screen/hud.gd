@@ -6,6 +6,7 @@ extends Control
 signal slot_pressed(slot: int)
 signal respawn_pressed
 signal summon_pressed
+signal leave_run_pressed
 signal dev_pressed(what: String)     # the developer menu asks the rules for something
 signal start_over
 signal mute_pressed
@@ -42,8 +43,11 @@ var bag := BagWindow.new()
 var loot_card := LootCard.new()
 var death := DeathPanel.new()
 var summon := SummonPanel.new()
+var run_panel := RunPanel.new()
+var banner := Banner.new()
 var _dev: DevMenu
 var picker := ClassPicker.new()
+var bosses := BossPicker.new()    # Dev menu: straight to a boss
 var _place: Label                 # the area's name, shown for a moment as you arrive
 var perf: PerfReport
 var muted := false
@@ -85,13 +89,16 @@ func setup(s: GameState, player_id: int) -> void:
 	_place.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_place.add_theme_constant_override("outline_size", 10)
 	_place.modulate.a = 0.0
-	for c: Control in [summon, bag, loot_card, death]:       # death last: it sits on top
+	for c: Control in [banner, summon, run_panel, bag, loot_card, death]:       # death last: it sits on top
 		add_child(c)
 		c.call(&"setup", s, player_id)
 	add_child(picker)                                # over everything while it's open
 	picker.picked.connect(func(id: StringName) -> void: class_picked.emit(id))
+	add_child(bosses)
+	bosses.picked.connect(func(type: StringName) -> void: dev_pressed.emit("boss:" + type))
 	death.respawn_pressed.connect(func() -> void: respawn_pressed.emit())
 	summon.summon_pressed.connect(func() -> void: summon_pressed.emit())
+	run_panel.leave_pressed.connect(func() -> void: leave_run_pressed.emit())
 	s.events.listen(_on_event)
 
 
@@ -101,7 +108,7 @@ func covers(screen_pos: Vector2) -> bool:
 	for b in _slots:
 		if Rect2(b.position, b.size).has_point(p):
 			return true
-	return picker.visible or bag.covers(p) or death.covers(p) or summon.covers(p) or _dev.covers(p)
+	return picker.visible or bosses.visible or bag.covers(p) or death.covers(p) or summon.covers(p) or run_panel.covers(p) or _dev.covers(p)
 
 
 func layout(view: Vector2) -> void:
@@ -115,9 +122,10 @@ func layout(view: Vector2) -> void:
 	_xp.position = Vector2(11, y - 28)
 	_log.position = Vector2(14, y - 40 - LOG_ROWS * LOG_ROW_H)
 	_log.size = Vector2(590, LOG_ROWS * LOG_ROW_H)                 # the bag button stands to its right
-	for c: Control in [summon, bag, loot_card, death]:
+	for c: Control in [banner, summon, run_panel, bag, loot_card, death]:
 		c.call(&"layout", size)
 	picker.layout(size)
+	bosses.layout(size)
 
 
 ## Another character is "me" now (player_switch.gd): everything here follows it; windows of the old one close.
@@ -127,7 +135,7 @@ func set_me(id: int) -> void:
 		b.me = id
 	_lines.clear()
 	_log.text = ""
-	for c: Control in [bag, loot_card, death]:
+	for c: Control in [summon, run_panel, bag, loot_card, death]:
 		c.set(&"me", id)
 	bag.close()
 	bag.call(&"_refresh")
@@ -175,7 +183,7 @@ func refresh() -> void:
 ## Draws the bag, the loot card, the death and summon panels once, nearly invisible, so their first real showing costs nothing
 ## (his report, Dec 20 18:48: one 65 ms frame as he died). Called behind the black veil, after the first layout.
 func warm() -> void:
-	for c: Control in [summon, bag, loot_card, death]:
+	for c: Control in [banner, summon, run_panel, bag, loot_card, death]:
 		c.call(&"warm")
 
 

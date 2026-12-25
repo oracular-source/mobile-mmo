@@ -14,6 +14,7 @@ var pics: SpriteSet
 var state: GameState
 var origin := Vector2.ZERO
 var gone := false                 # the rules removed it (a body): it plays its death out on its own clock, then fades
+var boss_look: BossLook           # a boss's own pictures (fx/bosses/): asked first, may leave it to the ordinary ones
 var hole := {}                    # the wall hole it is climbing out of (world_view.hole_near)
 var _d := "se"                    # the 8-way view showing now
 var _dead_t := -1.0               # real seconds since it fell (bodies outlive the model by a moment)
@@ -91,6 +92,11 @@ var act: String:
 	get: return _act
 var act_beat := 0
 var act_view := 0
+
+
+## A body goes to the floor, a boss's only once it is down (BossLook.falling).
+func lies() -> bool:
+	return boss_look == null or not boss_look.falling(self)
 
 
 func view_dir() -> String:
@@ -553,6 +559,8 @@ func _show_pet(q: PetModel) -> void:
 
 
 func _show_mob(m: MobModel) -> void:
+	if boss_look and boss_look.body(self):
+		return
 	if _climbing(m):
 		return
 	var side := "e" if m.dir >= 0 else "w"
@@ -610,6 +618,12 @@ func _show_mob(m: MobModel) -> void:
 
 
 func _show_dead(side: String) -> void:
+	if pics.moves.has("sink") and state.map.slow_at(model.x, model.y):     # a drowned monk goes back under where he stood
+		var mv: Dictionary = pics.moves.sink
+		_show_move(mv, _d, side, _dead_t, pics.dir(side))
+		_shadow.visible = false
+		modulate.a = 1.0 if _dead_t < float(mv.total) else 0.0
+		return
 	var frames: Array = pics.dead[side]
 	var i := mini(SpriteSet.frame_at(pics.dead_frame_s, _dead_t, false), frames.size() - 1)
 	_show(frames[i], pics.dir(side).anchor, pics.dead_shadow, pics.dead_shadow_off)

@@ -286,6 +286,9 @@
  "orbChest": 0.1,
  "pools": {
   "bard": {
+   "boss1": [
+    "b1rapier"
+   ],
    "common": [
     "cap",
     "legs",
@@ -296,6 +299,10 @@
     "lute",
     "doublet",
     "neckbead"
+   ],
+   "iris": [
+    "malrapier",
+    "malcoat"
    ],
    "rare": [
     "tcoat",
@@ -315,6 +322,9 @@
    ]
   },
   "cleric": {
+   "boss1": [
+    "b1mace"
+   ],
    "common": [
     "cap",
     "legs",
@@ -324,6 +334,10 @@
     "imace",
     "chainvest",
     "neckbead"
+   ],
+   "iris": [
+    "malmace",
+    "malvest"
    ],
    "rare": [
     "vigil",
@@ -343,6 +357,9 @@
    ]
   },
   "druid": {
+   "boss1": [
+    "b1crook"
+   ],
    "common": [
     "cap",
     "robe",
@@ -353,6 +370,10 @@
     "cring",
     "gcrook",
     "necktwine"
+   ],
+   "iris": [
+    "malcrook",
+    "malrobe"
    ],
    "rare": [
     "shroud",
@@ -373,6 +394,9 @@
    ]
   },
   "enchanter": {
+   "boss1": [
+    "b1scepter"
+   ],
    "common": [
     "cap",
     "robe",
@@ -383,6 +407,10 @@
     "cring",
     "tinscep",
     "necktwine"
+   ],
+   "iris": [
+    "malscepter",
+    "malrobe"
    ],
    "rare": [
     "shroud",
@@ -403,6 +431,9 @@
    ]
   },
   "magician": {
+   "boss1": [
+    "b1scepter"
+   ],
    "common": [
     "cap",
     "robe",
@@ -413,6 +444,10 @@
     "cring",
     "tinscep",
     "necktwine"
+   ],
+   "iris": [
+    "malscepter",
+    "malrobe"
    ],
    "rare": [
     "shroud",
@@ -433,6 +468,9 @@
    ]
   },
   "monk": {
+   "boss1": [
+    "b1fists"
+   ],
    "common": [
     "cap",
     "legs",
@@ -442,6 +480,10 @@
     "wraps",
     "gi",
     "neckbead"
+   ],
+   "iris": [
+    "malwraps",
+    "malgi"
    ],
    "rare": [
     "stillrobe",
@@ -461,6 +503,9 @@
    ]
   },
   "necro": {
+   "boss1": [
+    "b1staff"
+   ],
    "common": [
     "cap",
     "robe",
@@ -471,6 +516,10 @@
     "charm",
     "cring",
     "necktwine"
+   ],
+   "iris": [
+    "malstaff",
+    "malrobe"
    ],
    "rare": [
     "shroud",
@@ -491,6 +540,9 @@
    ]
   },
   "paladin": {
+   "boss1": [
+    "b1mace"
+   ],
    "common": [
     "cap",
     "legs",
@@ -502,6 +554,10 @@
     "imace",
     "tabard",
     "neckbead"
+   ],
+   "iris": [
+    "malmace",
+    "malplate"
    ],
    "rare": [
     "gravemail",
@@ -526,6 +582,9 @@
    ]
   },
   "ranger": {
+   "boss1": [
+    "b1bow"
+   ],
    "common": [
     "cap",
     "legs",
@@ -535,6 +594,10 @@
     "hbow",
     "rjerkin",
     "neckbead"
+   ],
+   "iris": [
+    "malbow",
+    "malcloak"
    ],
    "rare": [
     "gcloak",
@@ -554,6 +617,9 @@
    ]
   },
   "rogue": {
+   "boss1": [
+    "b1dagger"
+   ],
    "common": [
     "cap",
     "legs",
@@ -564,6 +630,10 @@
     "pdagger",
     "jerkin",
     "neckbead"
+   ],
+   "iris": [
+    "malknife",
+    "maljerkin"
    ],
    "rare": [
     "nightleather",
@@ -584,6 +654,9 @@
    ]
   },
   "shadowknight": {
+   "boss1": [
+    "b1blade"
+   ],
    "common": [
     "cap",
     "legs",
@@ -595,6 +668,10 @@
     "tunic",
     "tabard",
     "neckbead"
+   ],
+   "iris": [
+    "malaxe",
+    "malplate"
    ],
    "rare": [
     "gravemail",
@@ -619,6 +696,9 @@
    ]
   },
   "shaman": {
+   "boss1": [
+    "b1spear"
+   ],
    "common": [
     "cap",
     "robe",
@@ -630,6 +710,10 @@
     "fspear",
     "mantle",
     "necktwine"
+   ],
+   "iris": [
+    "malspear",
+    "malmantle"
    ],
    "rare": [
     "shroud",
@@ -654,6 +738,9 @@
    ]
   },
   "warrior": {
+   "boss1": [
+    "b1blade"
+   ],
    "common": [
     "cap",
     "legs",
@@ -664,6 +751,10 @@
     "ishield",
     "tunic",
     "neckbead"
+   ],
+   "iris": [
+    "malaxe",
+    "malplate"
    ],
    "rare": [
     "gravemail",
@@ -685,6 +776,9 @@
    ]
   },
   "wizard": {
+   "boss1": [
+    "b1staff"
+   ],
    "common": [
     "cap",
     "robe",
@@ -695,6 +789,10 @@
     "charm",
     "cring",
     "necktwine"
+   ],
+   "iris": [
+    "malstaff",
+    "malrobe"
    ],
    "rare": [
     "shroud",

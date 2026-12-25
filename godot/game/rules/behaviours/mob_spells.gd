@@ -114,10 +114,11 @@ static func check(s: GameState, m: MobModel) -> void:
 
 ## js/world.js mobSpellHit: a spell or a burn from a monster. No armour; the level gap, a chanter's song, the Warrior's
 ## passives. (Shields that soak: Defence.absorb of branch g-classes belongs right before the health goes.)
-static func hit(s: GameState, m: MobModel, p: PlayerModel, base: float, label: String) -> void:
+static func hit(s: GameState, m: MobModel, p: PlayerModel, base: float, label: String, gap := true) -> void:
 	var dmg := base * s.rng.rr(0.85, 1.15)
 	var ld := m.lv - p.lvl
-	dmg *= (1.0 + 0.15 * ld) if ld > 0 else maxf(0.7, 1.0 + 0.05 * ld)
+	if gap:                                       # the King's Bone Throw leaves the level gap out
+		dmg *= (1.0 + 0.15 * ld) if ld > 0 else maxf(0.7, 1.0 + 0.05 * ld)
 	if m.chant_t > 0.0:
 		dmg *= CampWays.CHANT_X
 	var n := maxi(1, Rules.js_round(Combat.tank_mods(s, p, dmg)))

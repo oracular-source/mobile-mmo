@@ -49,6 +49,11 @@ func died(_s: GameState, _m: MobModel, _p: PlayerModel) -> bool:
 	return false
 
 
+## Its fight keeps this spawn from coming back for now (the spawn's clock still runs).
+func holds_respawn(_m: MobModel, _sp: SpawnPoint) -> bool:
+	return false
+
+
 ## The fight is off (you died or got away) and it is home again at full health: everything as at the start.
 func reset(_s: GameState, _m: MobModel) -> void:
 	cast = {}

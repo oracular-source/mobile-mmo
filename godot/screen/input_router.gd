@@ -38,6 +38,7 @@ func setup(s: GameState, a: Authority, player_id: int, act: Node, h: Control, z:
 	h.slot_pressed.connect(cast_slot)
 	h.respawn_pressed.connect(func() -> void: _send(Intent.respawn()))
 	h.summon_pressed.connect(func() -> void: _send(Intent.summon()))
+	h.leave_run_pressed.connect(func() -> void: _send(Intent.leave_run()))
 	h.bag.wear_pressed.connect(func(square: int) -> void: _send(Intent.wear(square)))
 	h.bag.unwear_pressed.connect(func(slot: StringName) -> void: _send(Intent.unwear(slot)))
 	h.dev_pressed.connect(func(what: String) -> void: _send(Intent.dev(what)))

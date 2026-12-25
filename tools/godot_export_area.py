@@ -77,8 +77,12 @@ try{
   // 5b) Flames that are pictures now (OLD1 campfires and lanterns): every frame of each look, drawn by the game's own glowFlame at the
   //     moment that frame shows. FB x FB canvas with the flame's position at (FB/2, FB-12).
   const FB=48,t0=time;out.strips={};
-  A.flames.forEach(f=>{f._k='';const camp=f.camp&&typeof CAMPFIRE2!=='undefined',l2=f.l2&&typeof LANTERN2!=='undefined';if(!camp&&!l2)return;
-    const n=(camp?cf2Take(f.look):lamp2Take(f.look)).flame.length,fps=camp?9:6,ph=f.x*(camp?0.37:0.29),k=(camp?'campfire_':'lantern_')+(f.look||'A')+(f.lw?'_w':'');
+  //     Also the bowl fires and sconces (cp), candles (c2) and the cult's burning books (pyre: its two flames beat apart, so half steps).
+  A.flames.forEach(f=>{f._k='';const camp=f.camp&&typeof CAMPFIRE2!=='undefined',l2=f.l2&&typeof LANTERN2!=='undefined';let n,fps,ph,k;
+    if(camp||l2){n=(camp?cf2Take(f.look):lamp2Take(f.look)).flame.length;fps=camp?9:6;ph=f.x*(camp?0.37:0.29);k=(camp?'campfire_':'lantern_')+(f.look||'A')+(f.lw?'_w':'')}
+    else if(f.pyre){n=PYREFLAME.main.f.length*2;fps=18;ph=f.x*0.74;k='pyre'}
+    else if(f.cp){n=CRYPTPROPS.props[f.cp].flame.length;fps=8;ph=f.x*0.37;k='fire_'+f.cp}
+    else if(f.c2&&!f.eye){n=LOGCANDLE2.flame.length;fps=7;ph=f.x*0.37+f.c2*2.3;k='candle'}else return;
     f._k=k;f._ph=ph;if(out.strips[k])return;const S0=out.strips[k]={fps,n,pics:[]};
     for(let i=0;i<n;i++){const c=mk(FB,FB),g=c.getContext('2d');lx=g;g.setTransform(1,0,0,1,FB/2-f.x,FB-12-f.y);
       time=(((i-ph)%n+n)%n+0.01)/fps+n/fps*100;const h=f.hid;f.hid=false;glowFlame(f);f.hid=h;S0.pics.push(url(c))}});

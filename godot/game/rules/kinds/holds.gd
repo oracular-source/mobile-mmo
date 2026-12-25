@@ -31,6 +31,7 @@ class SnareKind:
 			t.aslow = t.snare
 			var x: float = a.params.get("defSlowX", 0.0) if in_stance else a.params.get("slowX", 0.0)
 			t.aslow_x = x if x > 0.0 else s.tuning.aslow_default
+			t.slow_cast = not a.params.has("swingOnly")   # Hamstring slows swings only
 			t.deep_slow = float(a.params.get("deepSlow", 0.0))
 			if a.params.has("drain"):                    # Mind Drain: mana back while it is slowed
 				p.mana_drain = {"mob": t.id, "x": float(a.params.drain)}

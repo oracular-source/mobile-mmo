@@ -25,6 +25,8 @@ var _black := 0                   # frames left fully black
 var _veil := ColorRect.new()
 var souls := SoulView.new()
 var sound := SoundBoard.new()
+var words := BossWords.new()       # what a boss fight says
+var cast_bars := CastBars.new()   # the spell over a caster's head
 var fx := FxHome.new()            # effects and small life (fx/)
 @onready var holder: Node2D = $World
 @onready var ring: Node2D = $World/Ring
@@ -67,6 +69,9 @@ func _ready() -> void:
 	router.setup(state, auth, me, actors, hud, zoom)
 	add_child(fx)
 	fx.setup(state, actors, me)
+	words.setup(state, hud, pops, fx)
+	pops.add_child(cast_bars)
+	cast_bars.setup(state, actors, hud)
 	add_child(sound)
 	sound.setup(state, me, actors.view)
 	_mute(bool(keeper.data.settings.get("mute", false)))
@@ -181,7 +186,7 @@ func _process(delta: float) -> void:
 	# so on some frames he sat a screen pixel or two off where the world was drawn, and he jittered while walking
 	# (his reports Dec 20 16:38 and 17:00: diagonals worst). One whole-screen-pixel offset for everything, every frame.
 	var vs := get_viewport().get_visible_rect().size
-	get_viewport().canvas_transform = Transform2D(Vector2(z, 0), Vector2(0, z), (vs / 2.0 - cam.position * z).round())
+	get_viewport().canvas_transform = Transform2D(Vector2(z, 0), Vector2(0, z), (vs / 2.0 - (cam.position + fx.shaken(delta)) * z).round())
 	world.animate(delta, cam.position)
 	fx.tick(delta)
 	sound.listener_at(state.player(me).pos())

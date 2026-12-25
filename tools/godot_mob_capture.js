@@ -4,7 +4,8 @@
 // One frame = {png, ax, ay}: (ax, ay) = the frame pixel that lands on (round(x), round(y)).
 //   drawDirFrame (render.js): left = round(x)-(sw>>1)+ox, top = round(y+1)-h+by.   drawPose: left = round(x)-ax.
 (arg) => {
-  const type = arg.type, def = TYPES[type], k = def.img, DIRS = arg.dirs, DV = DIR_IMG[k], S = IMG[k];
+  // 'drown' is no type of its own: the drowned monk, worn by Dungeon 1's corpses and skeletons (js/rise2.js drownDress).
+  const type = arg.type, monk = type === 'drown' && drownX(), def = monk ? Object.assign({}, TYPES.dead, { img: 'drown', name: 'a drowned monk', death: undefined }) : TYPES[type], k = def.img, DIRS = arg.dirs, DV = DIR_IMG[k], S = IMG[k];
   const F = {}, out = { look: k, frames: F, dirs: {}, moves: {}, casts: {}, errors: [], def, atk: MOBX.atk };
   const up = def.float ? 6 : 0;                                   // floating things are drawn 6 px higher (render.js, anim.js)
   const png = c => c.toDataURL('image/png');
@@ -31,7 +32,15 @@
   out.t = { wind: [t[0]], swing: [t[1], t[2], t[3]] };
   out.lunge = [0.5, 1, 0.35];                                     // how much of def.lunge each swing frame slides in
 
-  if (DV) {                                                       // ---- the 8-direction monsters (js/render.js DIR_IMG)
+  const KG = k === 'boss1' && typeof K8 !== 'undefined';           // ---- the Skeleton King (js/king8.js, KING2): whole, head on.
+  if (KG) { const M = K8.ms, W = K8.D.wind; out.keep = true;       // His other moves: tools/godot_export_king.py
+    out.t = { idle: durs(M.idle.end), walk: durs(M.walk.end), wind: durs(M.slam.end).slice(0, W), swing: durs(M.slam.end).slice(W) };
+    out.lunge = out.t.swing.map((_, i) => +b8Env({ wind: W, hit: K8.D.hit }, i + W, M.slam.end.length).toFixed(3)); out.lunge_px = B8_LUNGE;
+    for (const d of DIRS) { const L = n => M[n].end.map((_, i) => { const q = k8Im(d, n, i, 0); return boxed(d + '_' + n + '_' + i, q.im, q.box) }), st = k8Im(d, 'stand', 0, 0), slam = L('slam');
+      out.dirs[d] = { flip: false, sr: 9, bite_sr: 9, bite_view: d, stand: [boxed(d + '_stand_0', st.im, st.box)], idle: L('idle'), walk: L('walk'), wind: slam.slice(0, W), swing: slam.slice(W) } }
+    const X = M.death_on, fall = X.end.map((_, i) => { const q = k8F('death_on', i, 0); return boxed('dead_' + i, q.im, q.box) });
+    out.dead = { t: durs(X.end), hold: K8_LIE - 2, fade: 0.5, sr: 0, e: fall, w: fall };
+  } else if (DV) {                                                // ---- the 8-direction monsters (js/render.js DIR_IMG)
     const wh = DV.wh && DV.idl;
     const bites = Object.keys(DV.b); if (bites.indexOf('w') < 0) bites.push('w');
     const B0 = DV.b.e, tell = (MOB_POSES[k] && MOB_POSES[k].tell) || GF_TELL;
@@ -78,9 +87,10 @@
     for (const n of ['vanish', 'return']) { const D = MOB_DEATH_IMG[k + '_' + n]; if (D) out.moves[n] = { t: D.t, alpha: D.f.map(p => p.a === undefined ? 1 : p.a), views: { e: D.f.map((p, i) => pose('move_' + n + '_' + i, p, false)) } } }
   } else if (typeof BOARBOSS8 !== 'undefined' && k === 'boarboss') { // ---- the Boar boss (js/boarboss.js)
     out.keep = true; const ms = n => { const v = bbMs(n); return Array.isArray(v) ? v.map(x => x / 1000) : v / 1000 };
-    out.t = { idle: ms('idle'), walk: [0, 1, 2, 3].map(() => ms('walk')), wind: [0.3], swing: [0.0867, 0.0867, 0.0866] }; out.lunge = [1, 0.6, 0.2];
+    out.t = { idle: ms('idle'), walk: [0, 1, 2, 3].map(() => ms('walk')), wind: [BG.dip, BG.wind - BG.dip], swing: BG.t }; out.lunge = BG.lunge; // his tusk gore (js/boar2.js)
     for (const d of DIRS) { const v = bbDir(d), L = (n, a) => (a || []).map((im, i) => boxed(d + '_' + n + '_' + i, im, v.box)), wind = L('wind', v.wind);
-      out.dirs[d] = { flip: false, sr: 15, bite_sr: 15, bite_view: d, stand: [boxed(d + '_stand_0', v.stand, v.box)], idle: L('idle', v.idle), walk: L('walk', v.walk), wind: [wind[1]], swing: [wind[1], wind[1], wind[1]] };
+      const G = bgSet('g', d, BOARGORE8.gore[d]), gore = G.f.map((im, i) => boxed(d + '_gore_' + i, im, G.box));
+      out.dirs[d] = { flip: false, sr: 15, bite_sr: 15, bite_view: d, stand: [boxed(d + '_stand_0', v.stand, v.box)], idle: L('idle', v.idle), walk: L('walk', v.walk), wind: gore.slice(0, 2), swing: gore.slice(2) };
       // His charge, for the next job: each its own loop. charge_wind and charge_run loop, charge_skid plays once and holds.
       const put8 = (n, a, t0) => { const o = out.moves[n] || (out.moves[n] = { t: t0, views: {} }); o.views[d] = a };
       put8('charge_wind', wind, wind.map(() => ms('wind'))); put8('charge_run', L('run', v.run), v.run.map(() => BC.runMs / 1000)); put8('charge_skid', L('skid', v.skid), ms('skid'));
@@ -107,9 +117,9 @@
 
   // Deaths: frames of their own, or filmed.
   const D = MOB_DEATH_IMG[k] || MOB_DEATH_IMG[k + '_death'], dsr = def.float ? 3 : def.shadow || Math.max(4, Math.round(iw / 2.4));
-  if (def.bcharge) { out.dead = { t: [0.16, 0.3, 0.3, 0.3, 0.3], hold: 1.2, fade: 1, sr: 15, e: [], w: [] }; // bcDeath: the way he faced
-    for (const f of ['e', 'w']) { const v = bbDir(f); out.dead[f] = [v.stunhit[0]].concat(v.stun).map((im, i) => boxed('dead_' + f + '_' + i, im, v.box)) } }
-  else if (D) out.dead = { t: D.t, hold: D.hold || 0, fade: D.fade || 0, stay: D.stay || 0, sr: dsr, alpha: D.f.map(p => p.a === undefined ? 1 : p.a),
+  if (def.bcharge) { out.dead = { t: BOARGORE8.deathMs.map(x => x / 1000), hold: 1.2, fade: 1, sr: 15, e: [], w: [] }; // js/boar2.js bgDeath: he goes down on his belly
+    for (const f of ['e', 'w']) { const G = bgSet('d', f, BOARGORE8.death[f]); out.dead[f] = G.f.map((im, i) => boxed('dead_' + f + '_' + i, im, G.box)) } }
+  else if (D && !out.dead) out.dead = { t: D.t, hold: D.hold || 0, fade: D.fade || 0, stay: D.stay || 0, sr: dsr, alpha: D.f.map(p => p.a === undefined ? 1 : p.a),
     e: D.f.map((p, i) => pose('dead_e_' + i, p, false)), w: D.f.map((p, i) => pose('dead_w_' + i, p, !out.keep || !!DV || !!def.float)) };
   const strip = (name, secs, draw, keepShadow) => { const o = { t: [], e: [], w: [] }, FPS = 30; // film both sides at 30 a second; twins next to each other become one longer frame
     const take = dir => { const a = []; for (let i = 0; i < Math.round(secs * FPS); i++) a.push(film(name + '_' + (dir > 0 ? 'e' : 'w') + '_' + i, () => draw(i / FPS, dir), keepShadow)); return a };
@@ -130,8 +140,15 @@
     if (skel) { rise('rise', false, false); const m = [mob(), mob()]; m[1].dir = -1; out.lying = {}; withDice(() => ['e', 'w'].forEach((f, i) => { seed = 7; out.lying[f] = film('lying_' + f, () => { m[i].lying = 1; lieDraw(m[i]) }) })) }
     else { rise('rise', false, false); rise('rise_wet', true, false); rise('rise_grave', false, true) } }
 
+  if (monk) { // js/rise2.js: on stone he folds and lies a while (dead), in the pool he goes back under (sink); up out of the water, or of a puddle
+    const P = (n, p) => pose(n, p, false), up = rise2Set('monk', 'up'), ut = up.ms.map(x => x / 1000);
+    out.dead = { t: monk.fall.t, hold: 2, fade: 0.6, sr: 0, e: monk.fall.f.e.map((p, i) => P('dead_e_' + i, p)), w: monk.fall.f.w.map((p, i) => P('dead_w_' + i, p)) };
+    out.moves.sink = { t: monk.sink.t, views: {} }; for (const d of DIRS) out.moves.sink.views[d] = monk.sink.f[d].map((p, i) => P('sink_' + d + '_' + i, p));
+    let at = 0; const mids = ut.map(x => (at += x) - x / 2), pic = wet => up.f.map((p, i) => film('rise' + (wet ? '_wet_' : '_') + i, () => { const m = mob(); if (!wet) drawPose(monk.pud[Math.min(2, Math.floor(mids[i] * 1000 / 170))], m.x, m.y + 1, 1); rise2Pic(p, m) }));
+    out.moves.rise = { t: ut, views: { e: pic(false) } }; out.moves.rise_wet = { t: ut, views: { e: pic(true) } }; out.lying = { e: film('lying', () => {}), w: 'lying' } }
+
   // Head-on, climbing out of a wall hole (js/anim.js emergeDraw): x = hole middle - width/2, y = the bottom of the picture.
   const TF = IMG[k + 'front']; if (TF && TF.steps) out.climb = [TF, TF.steps[0]].map((im, i) => put('climb_' + i, im.c, 0, 0));
-  out.w_px = iw; out.h_px = DV ? DV.v.s.stand.h : S ? S.h : 16;
+  out.w_px = iw; out.h_px = DV && !KG ? DV.v.s.stand.h : S ? S.h : 16;
   return out
 }

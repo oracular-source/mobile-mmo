@@ -6,6 +6,7 @@ web game's own sounds (`assets/sounds`) by the web game's own rules and numbers.
 | File | Owns |
 | --- | --- |
 | `sound_board.gd` | `SoundBoard`, the one thing the screen talks to: which event makes which sound and when (bite on its picture, loot after the death cry), the sliders (`set_level`). |
+| `sound_bosses.gd` | The boss fights: which event or picture makes which sound, and whose song plays (the King's, Brother Iris's two parts). |
 | `sound_voices.gd` | Every sound and the fixed pool of players: random takes, the web's limits, distance, walls, left/right; gets files ready a little each frame. |
 | `sound_ambience.gd` | Scenery: birds, campfire, creek, rats' claws, the far squeak; the splash when someone steps into the creek. |
 | `sound_music.gd` | Each area's song: fetched when needed, fades, quiet gaps, carries on if you're back within 2 minutes. |
@@ -18,7 +19,7 @@ web game's own sounds (`assets/sounds`) by the web game's own rules and numbers.
   mixing. That mode ignores bus effects, so the web's treble cut with distance is only its loss in loudness. Music is
   decoded by the game as it plays; `audio/driver/output_latency.web` in project.godot must be about 200, or it drops out
   whenever a frame takes longer than ~45 ms (it doesn't delay the short sounds).
-- **Silent on purpose** (so is the web game): death, respawn, souls, sit, heal, taunt, stance, miss, footsteps, taps.
+- **Silent on purpose** (so is the web game): death, respawn, souls, sit, heal, taunt, stance, miss, footsteps, taps, the portcullis, gates, water rising and draining, chests (only their loot chimes).
 - **Waiting for their pictures:** moths, frogs, crows, songbirds that take off, campfire sparks, falling drips and dirt.
 
 Check: `godot --headless --path godot res://screen/tests/sound_check.tscn`

@@ -40,7 +40,8 @@ godot --headless --path godot res://screen/tests/input_check.tscn       # real t
 | `world_view.gd` | The area's pictures in the pilot's draw order: ground, fog, floor layer, y-sorted things and characters, darkness, glow, flicker, flames, overlay. See-through trees. |
 | `flames.gd` | Flames drawn after the darkness (copied from the pilot). |
 | `sprite_set.gd` | Loads one monster look's sheet and timing table (`assets/<look>/<look>.png` + `.json`, `tools/godot_export_mob.py`), once. Every frame is an AtlasTexture on one canvas, so all share one anchor and a crowd draws in few calls. |
-| `area_bits.gd` | What the web draws by code round the monsters: barred gates and seals, rings of fire, bolts, cast bars over casters, the townsfolk standing at their stations (`assets/folk/`, `tools/godot_export_folk.py`). |
+| `area_bits.gd` | What the web draws by code round the monsters: barred gates and seals, rings of fire, bolts, the townsfolk standing at their stations (`assets/folk/`, `tools/godot_export_folk.py`). |
+| `area_bits.gd` | What the web draws by code round the monsters: rings of fire, bolts, cast bars over casters, the townsfolk standing at their stations (`assets/folk/`, `tools/godot_export_folk.py`). |
 | `actor_view.gd` | One player or monster: picks the picture from the rules' facing, pose and clocks (walk, idle, wind-up, bite with lunge, stun, death, fade). Placeholder if no pictures. No names over heads. |
 | `sprite_set.gd` | Loads one character's or monster's exported pictures and timing table (`assets/<name>/<name>.json`), once. |
 | `actor_view.gd` | One player, pet or monster: a player's clips come from his class's data (casts follow the bar the way js/anim.js castHoldFrame does; leaps, Feign Death, a Bard's lute held while calm); picks the picture from the rules' facing, pose and clocks (walk, idle, wind-up, bite with lunge, stun, death, fade). Placeholder if no pictures. No names over heads. |
@@ -80,6 +81,38 @@ the frames) and an entry in `fx_kinds.gd`; weapon hit marks follow the class's w
 - **Warm-up:** warmup.gd also shows the fx sheet, the blades and the lights shader once.
 - **Check:** `python3 tools/godot_fx_compare.py --out /tmp/fx` (web above, Godot below, true light, 5x);
   draw calls: tests/draw_count.tscn (Dec 24: campfire 122 vs 119 hidden; 6-monster fight 158 vs 156).
+## Boss looks
+- `fx/bosses/boar_look.gd`: the Boar Boss's charge (every pose from his own sheet; the streak on his lane and the dust are live).
+  Checked with `tools/godot_boar_compare.py` (web above, Godot below).
+- `boss_words.gd`: everything a boss fight or a dungeon room says, one table: log line, word over a head or a spot, big line, shake.
+- `cast_bars.gd`: the spell over a caster's head, from `m.casting` or `m.boss.cast`; a boss's stays at the screen's edge.
+- `FxHome.shake(px, secs)`: the view rattles (slice.gd adds it to the camera). Only boss_words.gd calls it.
+- `boss_picker.gd` (Dev menu, Bosses) sends `boss:<type>` to `rules/dev_tools.gd`. Checks: `tests/boss_words_check.tscn` plays all six
+  fights headless and prints what was said and heard, `tests/boss_ui_shots.tscn` pictures it.
+`fx/bosses/`: one BossLook per boss (list: `boss_looks.gd`), made by FxHome while the boss lives and kept until its last picture is over.
+- **The two monks** (`monk_look.gd`, `prior_look.gd`, `bellringer_look.gd`): the swing's surge, cast and let-go, the wail and vanishing
+  (from `boss_vanished`), the finale's death. Floor bits: `assets/monks/` (`tools/godot_export_monks.py`). The Toll's wave is a shader
+  (`toll_wave.gdshader`): its line, its gaps behind cover and the walls depend on the moment. The fallen bell is a `SortBit`.
+- **Drowned monks** (`assets/drown/`, `tools/godot_export_mob.py drown`): Dungeon 1's corpses and skeletons where the web dresses them (`actors.gd _drowned`).
+- **Check:** `python3 tools/godot_monks_compare.py --out /tmp/monks [--fight]` (web above, Godot below; --fight runs both real fights and the finale).
+- **Brother Iris** (`fx/bosses/iris_look.gd`): his poses, the eye laid over the empty hood, fires (cut out where his body is in front), shots. Pictures: `assets/iris/iris_moves.png` (1024 px wide, one sheet for all of this) from `python3 tools/godot_export_iris.py`, read by `iris_sheet.gd`. His death stays in `iris.json`.
+- **The sanctum** (`sanctum_look.gd`, listed by area in `boss_looks.gd` AREAS): candles dark until he rises, flying, burning out and going home; the altar's eye; the candle a wisp tears free of. `finale_look.gd`: the two souls, the shapes they fill, the watching eye.
+- A look can carry lights (`BossLook.lights`, at most 14 on screen) and keep its body among the characters while it falls (`BossLook.falling`).
+- **Check:** `python3 tools/godot_iris_compare.py --out /tmp/iris` (web above, Godot below). `tests/boss_iris_shots.tscn` with `--headless` only plays the whole fight through: no errors may show. If Godot stops with "Illegal instruction" on a machine without a graphics card, set `GALLIUM_OVERRIDE_CPU_CAPS=sse4.1`.
+- **The Skeleton King** (`fx/bosses/king_look.gd`, his bats `king_bat_look.gd`, their shared sheet `king_pics.gd`): his ordinary pictures are
+  `assets/boss1/boss1.png` (`tools/godot_export_mob.py boss1`), all else is `king_moves.png` (`tools/godot_export_king.py`): the rib torn out
+  and thrown, his head coming off, headless, both deaths, the sword, his bats. A missing rib is a small patch over whatever picture shows.
+  By code: the spinning rib, glows, specks. Check: `python3 tools/godot_king_compare.py` (web above, Godot below).
+
+## Boss looks
+- **Rooms** (`fx/bosses/rooms_look.gd`, made for every area; parts in `fx/bosses/rooms/`): chests, gates, rising and draining water, the
+  Prior's fires, daylight through the vault, the stairs out and the last chest. All read `state.rooms` / `state.run`. Pictures: `python3 tools/godot_export_rooms.py`
+  (`assets/rooms/`, and `rooms.json` + `flood.png` + `fires.png` per dungeon floor; re-run it whenever that floor's pictures are re-exported).
+- Moving water is one shader rectangle (`water.gdshader`) only while it moves; the fires' two shaders are worn only while one is out.
+- What is said about rooms is in one place, `rooms/room_words.gd` (log lines, words over a spot, banners); `banner.gd` shows any title and
+  line (`hud.banner.show_words`), `run_panel.gd` is the summary on the stairs. Shaking the view: `FxHome.shake(px, secs)`.
+- Check: `python3 tools/godot_rooms_compare.py --out /tmp/rooms_cmp` (web above, Godot below, 3x).
+
 ## Player pictures: what isn't a picture
 Drawn live by the web game's code, so not in the exports (they come with the effects work): staff and hand glows, the
 light growing with a spell's cost, bolts, rings, sparks, Mana Shield's bubble, Bone Shield's bones, Divine Aura, Burnout's

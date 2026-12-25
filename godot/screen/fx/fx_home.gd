@@ -24,6 +24,7 @@ var lights := DarkLights.new()
 var specks := Specks.new()
 var sparks := Specks.new(true)
 var time := 0.0                   # seconds this has run: every loop's clock
+var _shake := Vector2.ZERO        # px, seconds left
 var view := Rect2()               # what is on screen, ground px
 var stone: Fx                     # the stone in the air whose size the hit decides
 var _kinds := FxKinds.kinds()
@@ -36,6 +37,7 @@ var _layers: Array[Layer] = []    # floor, over, lit
 var _blades: Array[SortBit] = []
 var _blade := {}                  # SortBit -> [BladeSet, picture, where he stands]
 var _wading := Wading.new()
+var _looks := {}                  # monster id -> its BossLook (bosses/); -1 = this area's rooms
 var _lives := {}                  # area id -> its WorldLife, kept as long as slice.gd keeps the area
 
 
@@ -86,6 +88,9 @@ func new_area(w: WorldView) -> void:
 	_blade.clear()
 	_wading.new_area()
 	life.leave()
+	for l: BossLook in _looks.values():
+		l.leave()
+	_looks.clear()
 	world = w
 	_put(_layers[0], 1)                                        # just over the ground picture
 	_put(_layers[1], world.sorted.get_index() + 1)             # over everyone, before the darkness
@@ -99,6 +104,10 @@ func new_area(w: WorldView) -> void:
 		_lives[w.area_id].build(w, state.map, sparks)
 	life = _lives[w.area_id]
 	lights.new_area(w.light, life.night)
+	if BossLooks.AREAS.has(w.area_id):
+		_looks[-2] = BossLooks.make(BossLooks.AREAS[w.area_id], self, null)
+	if state.rooms and BossLooks.ROOMS != "":
+		_looks[-1] = BossLooks.make(BossLooks.ROOMS, self, null)
 
 
 func _put(n: Node, i: int) -> void:
@@ -113,6 +122,9 @@ func _put(n: Node, i: int) -> void:
 func _heard(kind: StringName, d: Dictionary) -> void:
 	if world == null:
 		return
+	_boss_looks()
+	for l: BossLook in _looks.values():
+		l.heard(kind, d)
 	match kind:
 		&"cast":
 			var p := state.player(d.player)
@@ -200,16 +212,21 @@ func _size(p: PlayerModel, m: MobModel, dmg: float, crit: bool) -> int:
 
 ## A column of light for the best thing it dropped (js/combat.js lootPillar).
 func _good_drop(d: Dictionary) -> void:
+	var m := state.mob(d.mob)
+	if m:
+		pillar(d.get("items", []), spot(m))
+
+
+func pillar(items: Array, at: Vector2) -> void:
 	var best := &""
-	for id: StringName in d.get("items", []):
+	for id: StringName in items:
 		var it := Bags.item(id)
 		if it and PILLARS.has(it.rarity) and (best == &"" or PILLARS.keys().find(it.rarity) < PILLARS.keys().find(best)):
 			best = it.rarity
-	var m := state.mob(d.mob)
-	if best == &"" or m == null:
+	if best == &"":
 		return
 	var f := play(&"pillar", 0.0, PILLARS[best][1])
-	f.at = spot(m)
+	f.at = at
 	f.col = PILLARS[best][0]
 	specks.burst(f.at + Vector2(0, -6), f.col, 14, true)
 
@@ -252,6 +269,20 @@ func body_height(m: Actor) -> float:
 
 # ---------- Every frame ----------
 
+## js/fx.js shake: a boss's big moment rattles the view up to `px` game pixels, for `secs`.
+func shake(px: float, secs: float) -> void:
+	_shake = Vector2(px if _shake.y <= 0.0 else maxf(px, _shake.x), maxf(secs, _shake.y))
+
+
+## How far off the view is this frame, whole game pixels (slice.gd adds it to the camera).
+func shaken(dt: float) -> Vector2:
+	if _shake.y <= 0.0:
+		return Vector2.ZERO
+	var k := _shake.x * minf(1.0, _shake.y / 0.25)
+	_shake.y -= dt
+	return Vector2(randf_range(-k, k), randf_range(-k, k)).round()
+
+
 func tick(dt: float) -> void:
 	if world == null:
 		return
@@ -274,7 +305,14 @@ func tick(dt: float) -> void:
 			f.at = _drawn_at(f.who)
 		f.kind.tick(f, self)
 		i += 1
+	_boss_looks()
 	_people()
+	for id: int in _looks.keys():
+		var bl: BossLook = _looks[id]
+		bl.tick(dt)
+		if bl.gone and bl.done():
+			bl.leave()
+			_looks.erase(id)
 	var p := state.player(me)
 	if p:                                  # none for a moment while you switch class
 		life.tick(dt, time, view, _drawn_at(p), not p.dead)
@@ -283,6 +321,19 @@ func tick(dt: float) -> void:
 		if now or l.busy:
 			l.queue_redraw()
 		l.busy = now
+
+
+## A look for every boss there is; one whose boss has left plays on until it is done.
+func _boss_looks() -> void:
+	for l: BossLook in _looks.values():
+		l.gone = l.m != null and not state.mobs.has(l.m)
+	for m in state.mobs:
+		if m.boss and not _looks.has(m.id) and BossLooks.LOOKS.has(m.type):
+			_looks[m.id] = BossLooks.make(BossLooks.LOOKS[m.type], self, m)
+		if _looks.has(m.id):
+			var v: ActorView = actors.view(m.id)
+			if v:
+				v.boss_look = _looks[m.id]
 
 
 func _drawn_at(a: Actor) -> Vector2:
@@ -309,7 +360,10 @@ func _people() -> void:
 		var v: ActorView = actors.view(m.id)
 		if v == null or not view.has_point(v.position):
 			continue
-		_wading.show(m, v)
+		if v.visible and (v.boss_look == null or v.boss_look.wades):   # nor one still taking shape (the finale)
+			_wading.show(m, v)
+		else:
+			_wading.dry(m.id)
 		if not m.dots.is_empty() and randf() < 0.25 * often:
 			specks.add(v.position.x + randf_range(-4, 4), v.position.y - randf_range(4, 12), 0, -10, 0.5, POISON)
 		if m.def.rank == MonsterDef.Rank.RARE:
@@ -320,6 +374,8 @@ func _people() -> void:
 			lights.add(v.position + Vector2(-8 if m.dir < 0 else 8, -8), float(m.def.params.glow), 46, 0)
 		elif m.def.params.has("float"):
 			lights.add(v.position + Vector2(0, -10), 26, 26, 0)
+	for l: BossLook in _looks.values():
+		l.lights(lights)
 	lights.finish()
 
 
@@ -361,6 +417,9 @@ func _busy(layer: int) -> bool:
 	for f in _live:
 		if f.t >= 0.0 and f.kind.layers & layer:
 			return true
+	for l: BossLook in _looks.values():
+		if l.busy(layer):
+			return true
 	if layer == FxKind.FLOOR:
 		return state.player(me).has_goal()
 	if layer == FxKind.OVER:
@@ -400,6 +459,9 @@ func _draw_layer(on: Layer) -> void:
 	for f in _live:
 		if f.t >= 0.0 and f.kind.layers & on.id:
 			f.kind.draw(f, on, on.id)
+	for l: BossLook in _looks.values():
+		if l.busy(on.id):
+			l.draw(on, on.id)
 
 
 ## Everything to show once at load, so the first hit doesn't make the phone stop to get it ready (warmup.gd).
@@ -408,4 +470,6 @@ func warm() -> Array[Texture2D]:
 	for id: int in state.players:
 		BladeSet.of(state.players[id].cls.id)
 	out.append_array(BladeSet.warm())
+	for l: BossLook in _looks.values():        # this area's bosses
+		out.append_array((l.get_script() as GDScript).call(&"warm"))
 	return out

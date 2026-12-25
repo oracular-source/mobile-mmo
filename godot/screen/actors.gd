@@ -47,9 +47,9 @@ func sync(delta: float, alpha := 1.0) -> void:
 			_ensure(q, MOB_PICS % [q.look, q.look]).update_view(delta)
 	for m in state.mobs:
 		seen[m.id] = true
-		var look := String(m.def.look_id if m.def.look_id != &"" else m.type)
+		var look := "drown" if _drowned(m) else String(m.def.look_id if m.def.look_id != &"" else m.type)
 		var v := _ensure(m, MOB_PICS % [look, look])
-		if m.dead and v.get_parent() != world.floor_layer:
+		if m.dead and v.get_parent() != world.floor_layer and v.lies():
 			v.reparent(world.floor_layer)
 		v.update_view(delta)
 	for id: int in views.keys():
@@ -60,14 +60,19 @@ func sync(delta: float, alpha := 1.0) -> void:
 				v.queue_free()
 				continue
 			v.gone = true
-			if v.get_parent() != world.floor_layer:
-				v.reparent(world.floor_layer)
 			_bodies.append(v)
 	for b in _bodies.duplicate():
+		if b.get_parent() != world.floor_layer and b.lies():
+			b.reparent(world.floor_layer)
 		b.update_view(delta)
 		if b.modulate.a <= 0.0:
 			_bodies.erase(b)
 			b.queue_free()
+
+
+## js/rise2.js drownIs: Dungeon 1's corpses and skeletons down in the cistern, and the ones round the Prior, are drowned monks.
+func _drowned(m: MobModel) -> bool:
+	return m.type in [&"dead", &"cskel"] and (state.map.id == "dungeon1_f2" or state.map.id == "dungeon1" and m.sp and m.sp.group == "g_prior")
 
 
 func _ensure(m: Actor, pics: String) -> ActorView:

@@ -4,7 +4,7 @@ extends Node2D
 ## Each cuts a hole in the baked darkness (dark_lights.gdshader on the darkness picture) and adds a little colour. The shader
 ## is only put on while such a light is near, so the rest of the time the darkness costs what it always did.
 
-const MAX := 8
+const MAX := 14                   # Brother Iris's sanctum: 8 candles, 2 fires, a shot, his wisps (same number in the shader)
 const SHADER := preload("res://screen/fx/dark_lights.gdshader")
 const WARM := Color(1.0, 150.0 / 255.0, 60.0 / 255.0)
 const COOL := Color(170.0 / 255.0, 200.0 / 255.0, 215.0 / 255.0)

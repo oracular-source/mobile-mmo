@@ -82,6 +82,15 @@ func _lands(kind: StringName) -> float:
 	return 0.2 if not p.loadout.is_empty() and p.pose_ability == p.loadout[0] else 0.28
 
 
+## A word over someone's head right now, or over a spot on the ground picture (boss_words.gd).
+func over(id: int, text: String, col: Color, size: int) -> void:
+	_add(0.0, id, text, col, size)
+
+
+func at(spot: Vector2, text: String, col: Color, size: int) -> void:
+	_show(-1, spot, 6.0, text, col, size)
+
+
 func _add(delay: float, id: int, text: String, col: Color, size: int) -> void:
 	_wait.append([state.time + delay, id, text, col, size])
 
@@ -105,8 +114,11 @@ func _process(delta: float) -> void:
 
 func _spawn(id: int, text: String, col: Color, size: int) -> void:
 	var v: ActorView = actors.view(id)
-	if v == null:
-		return
+	if v:
+		_show(id, v.feet(), v.height(), text, col, size)
+
+
+func _show(id: int, feet: Vector2, high: float, text: String, col: Color, size: int) -> void:
 	var l := Label.new()
 	l.text = text
 	l.add_theme_font_size_override("font_size", int(size * ui))
@@ -120,4 +132,4 @@ func _spawn(id: int, text: String, col: Color, size: int) -> void:
 	for q in _live:
 		if q[4] == id and q[3] < 0.5:
 			lift += 9.0
-	_live.append([l, v.feet() - Vector2(0, lift), v.height(), 0.0, id])
+	_live.append([l, feet - Vector2(0, lift), high, 0.0, id])

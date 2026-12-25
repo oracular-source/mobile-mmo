@@ -41,10 +41,11 @@ def img(u):
     return Image.open(io.BytesIO(base64.b64decode(u.split(',', 1)[1]))).convert('RGBA')
 
 
-def capture(types, code=CAPTURE):
+def capture(types, code=None):
     from playwright.sync_api import sync_playwright
     chrome = '/usr/bin/google-chrome' if os.path.exists('/usr/bin/google-chrome') else None
-    code = open(os.path.join(ROOT, 'tools', 'godot_mob_capture.js')).read()
+    pets = code is not None
+    code = code or open(os.path.join(ROOT, 'tools', 'godot_mob_capture.js')).read()
     srv = serve()
     errors, out = [], {}
     try:
@@ -55,7 +56,7 @@ def capture(types, code=CAPTURE):
             pg.goto('http://127.0.0.1:%d/index.html?debug' % PORT, wait_until='load')
             pg.wait_for_function('window.__game', timeout=60000)
             for t in types:
-                out[t] = pg.evaluate(code, t if code is PET else {'dirs': DIRS, 'type': t})
+                out[t] = pg.evaluate(code, t if pets else {'dirs': DIRS, 'type': t})
             b.close()
     finally:
         srv.shutdown()

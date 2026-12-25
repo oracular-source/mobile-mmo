@@ -46,8 +46,9 @@ static func use_key(s: GameState, p: PlayerModel) -> void:
 	if why != &"":
 		s.events.emit(&"summon_refused", {"player": p.id, "type": n.type, "object": n.object, "why": why})
 		return
-	var m := s.spawn(sp)                             # idle at his spot, as in the web: he notices you like any monster
+	var m := s.spawn(sp)
 	sp.timer = 0.0
+	Combat.engage(s, m, p)                           # he comes out fighting, at whoever called him (owner, Dec 25)
 	s.events.emit(&"summoned", {"player": p.id, "mob": m.id, "type": n.type, "object": n.object, "key": n.key})
 
 

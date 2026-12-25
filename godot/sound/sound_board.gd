@@ -20,6 +20,7 @@ var view: Callable
 var voices := SoundVoices.new()
 var music := SoundMusic.new()
 var ambience := SoundAmbience.new()
+var bosses := SoundBosses.new()      # the boss fights' own sounds and music
 var web := WebAudio.new()
 var _levels := {}
 var _weapon := "blade"
@@ -39,6 +40,7 @@ class Later:
 	var type: StringName
 	var x := 0.0
 	var y := 0.0
+	var pitch := 1.0
 
 
 func setup(s: GameState, player_id: int, view_of: Callable) -> void:
@@ -52,6 +54,7 @@ func setup(s: GameState, player_id: int, view_of: Callable) -> void:
 	add_child(music)
 	music.setup(voices.board)
 	ambience.setup(s, voices)
+	bosses.setup(self)
 	for bus: String in voices.board.levels:
 		_levels[bus] = float(voices.board.levels[bus])
 	for i in 16:
@@ -89,12 +92,16 @@ func level(bus: String) -> float:
 func _process(delta: float) -> void:
 	if state == null or not web.awake:
 		return
+	bosses.tick()
+	music.fight(bosses.song())
 	music.tick(delta)
 	for l in _later:
 		if l.at >= 0.0 and voices.now >= l.at:
 			l.at = -1.0
 			if l.kind == &"bite":
 				_bite(l)
+			elif l.kind == &"place":
+				voices.at(l.id, l.x, l.y, 1.0, l.pitch)
 			else:
 				voices.at_you(l.id)
 	var vp := get_viewport()
@@ -107,15 +114,18 @@ func _enter(area: String) -> void:
 	var ids: Array = []
 	for type: String in a.get("mobs", []):
 		for w: String in ["notice", "attack", "die"]:
-			ids.append(voices.board.voices[type][w].s)
+			if voices.board.voices.get(type, {}).has(w):
+				ids.append(voices.board.voices[type][w].s)
 		if type == "gnaw":
 			ids.append("gnaw_squeal")
 	for s: Dictionary in a.get("spots", []):
 		ids.append(s.s)
 	ids.append_array(["chime_blue", "chime_pink", "loot_orb", "loot_key"])
+	ids.append_array(SoundBosses.READY.get(area, []))
 	voices.want(ids)
 	ambience.enter(area)
-	music.enter(area)
+	bosses.enter()
+	music.enter(area, bosses.songs_of(a.get("mobs", [])))
 	for l in _later:
 		l.at = -1.0
 
@@ -130,6 +140,7 @@ func _on_event(kind: StringName, d: Dictionary) -> void:
 		return
 	if not web.awake:                # nobody can hear it yet
 		return
+	bosses.heard(kind, d)
 	match kind:
 		&"cast":
 			if d.player == me:
@@ -144,13 +155,17 @@ func _on_event(kind: StringName, d: Dictionary) -> void:
 			if d.player == me:
 				_say(state.mob(d.mob), "notice")
 		&"mob_killed":
-			_say(state.mob(d.mob), "die")
+			if not SoundBosses.no_cry(d.type):
+				_say(state.mob(d.mob), "die")
 			if d.player == me:
 				_loot(d)
 		&"calls_adds":
 			var m := state.mob(d.mob)
 			if m and m.type == &"gnaw":
 				voices.at("gnaw_squeal", m.x, m.y)
+		&"chest_opened", &"final_chest_opened":
+			if d.player == me:
+				_chime(d.items, 0.0)
 		&"loot":
 			if d.player == me and d.full:
 				voices.at_you("nope")
@@ -170,7 +185,7 @@ func _say(m: MobModel, what: String) -> void:
 
 func _voice(type: StringName, what: String, x: float, y: float) -> bool:
 	var v: Dictionary = voices.board.voices.get(String(type), {})
-	if v.is_empty():
+	if not v.has(what):
 		return false
 	voices.at(v[what].s, x, y, v[what].get("v", 1.0), v[what].get("p", 1.0))
 	return true
@@ -197,9 +212,18 @@ func _bite(l: Later) -> void:
 
 ## Only drops that matter chime, best one only, once the death cry is over; soon after one, only a better drop does.
 func _loot(d: Dictionary) -> void:
+	var t: Dictionary = voices.board.loot
+	var wait: float = t.wait
+	var v: Dictionary = voices.board.voices.get(String(d.type), {})
+	if v.has("die") and not SoundBosses.no_cry(d.type):
+		wait = maxf(wait, voices.ring_of(v.die.s) / float(v.die.get("p", 1.0)) + float(t.beat))
+	_chime(d.get("items", []), maxf(wait, bosses.loot_after(d)))
+
+
+func _chime(items: Array, wait: float) -> void:
 	var best := ""
 	var rank := 0
-	for id: StringName in d.get("items", []):
+	for id: StringName in items:
 		var it := Bags.item(id)
 		var l: Array = LOOT.get(it.rarity, []) if it else []
 		if not l.is_empty() and l[1] > rank:
@@ -210,14 +234,19 @@ func _loot(d: Dictionary) -> void:
 		return
 	_loot_at = voices.now
 	_loot_rank = rank
-	var wait: float = t.wait
-	var v: Dictionary = voices.board.voices.get(String(d.type), {})
-	if not v.is_empty():
-		wait = maxf(wait, voices.ring_of(v.die.s) / float(v.die.get("p", 1.0)) + float(t.beat))
 	_book(wait, &"loot", best, null)
 
 
-func _book(wait: float, kind: StringName, id: String, m: MobModel) -> void:
+## A sound somewhere on the map in a moment (sound_bosses.gd).
+func later(wait: float, id: String, at: Vector2, pitch := 1.0) -> void:
+	var l := _book(wait, &"place", id, null)
+	if l:
+		l.x = at.x
+		l.y = at.y
+		l.pitch = pitch
+
+
+func _book(wait: float, kind: StringName, id: String, m: MobModel) -> Later:
 	for l in _later:
 		if l.at < 0.0:
 			l.at = voices.now + wait
@@ -228,7 +257,8 @@ func _book(wait: float, kind: StringName, id: String, m: MobModel) -> void:
 				l.type = m.type
 				l.x = m.x
 				l.y = m.y
-			return
+			return l
+	return null
 
 
 ## What you hit with (js/audio.js sfxWeaponKind): bare hands punch, staffs and maces thud, the rest cut.

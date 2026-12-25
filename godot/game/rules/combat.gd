@@ -72,7 +72,7 @@ static func in_combat(s: GameState, p: PlayerModel) -> bool:
 
 ## combat.js:93 engage: it turns on you (and its pack with it). pet: it was your pet that started it.
 static func engage(s: GameState, m: MobModel, p: PlayerModel, pet: PetModel = null) -> void:
-	if m.dead or p.dead:
+	if m.dead or p.dead or m.state == &"drift":      # a candle wisp never turns to fight (combat.js:95)
 		return
 	arrive_end(s, p)
 	var reach := CampWays.pull_reach(s, m)
@@ -168,11 +168,14 @@ static func heal(s: GameState, p: PlayerModel, amount: int, label: String, crit 
 
 
 ## combat.js:234 hurtPlayerNow: a monster's melee hit on you, the class's defences, armour, a chance to break a cast.
-static func hurt_player(s: GameState, m: MobModel, p: PlayerModel) -> void:
-	if Defence.avoids(s, p, m):
+## o: a special hit (the Boar Boss's charge): x times its swing, its own roll [low, high], no_dodge, what = its name.
+static func hurt_player(s: GameState, m: MobModel, p: PlayerModel, o: Dictionary = {}) -> void:
+	if not o.get("no_dodge", false) and Defence.avoids(s, p, m):
 		return
 	var t := s.tuning
-	var dmg := (m.def.damage + m.def.damage_per_level * m.lv) * s.rng.rr(0.7, 1.25)
+	var dmg := (m.def.damage + m.def.damage_per_level * m.lv) * float(o.get("x", 1.0))
+	var roll: Array = o.get("roll", [0.7, 1.25])
+	dmg *= s.rng.rr(roll[0], roll[1])
 	var ld := m.lv - p.lvl
 	dmg *= (1.0 + 0.15 * ld) if ld > 0 else maxf(0.7, 1.0 + 0.05 * ld)
 	if m.chant_t > 0.0:
@@ -195,7 +198,7 @@ static func hurt_player(s: GameState, m: MobModel, p: PlayerModel) -> void:
 	p.hp -= n
 	if n > 0:
 		p.set_pose(&"hurt", s.time)
-	s.events.emit(&"hurt", {"player": p.id, "mob": m.id, "dmg": n})
+	s.events.emit(&"hurt", {"player": p.id, "mob": m.id, "dmg": n, "what": o.get("what", "")})
 	Defence.strike_back(s, p, m)
 	unhide(s, p)
 	MobSpells.touch(s, m, p, n)

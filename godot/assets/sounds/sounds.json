@@ -33,6 +33,16 @@
    "mix": 0.7
   }
  },
+ "music_gain": {
+  "crossroads": 0.20524,
+  "tunnel": 0.20524,
+  "crypt": 0.20527,
+  "boarcave": 0.20524,
+  "dungeon": 0.20523,
+  "king": 0.20526,
+  "iris": 0.20523,
+  "iris2": 0.20523
+ },
  "game": {
   "mob_sfx": {
    "rat": {
@@ -3435,10 +3445,2707 @@
     "wall_db": 0.9
    },
    "ring": 0.136
+  },
+  {
+   "name": "notice_skel",
+   "what": "crypt skeleton: spots you",
+   "kind": "mob",
+   "recipe": "SOUNDS.notice_skel",
+   "variants": 3,
+   "files": [
+    "notice_skel_1.wav",
+    "notice_skel_2.wav",
+    "notice_skel_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -7.63,
+     "rms50_db": -27.73,
+     "pitch": 0.9733,
+     "len_s": 0.412
+    },
+    {
+     "peak_db": -7.65,
+     "rms50_db": -27.75,
+     "pitch": 1.0,
+     "len_s": 0.414
+    },
+    {
+     "peak_db": -7.79,
+     "rms50_db": -27.76,
+     "pitch": 1.0267,
+     "len_s": 0.419
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 1.3,
+   "baked_level": 0.468,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 1.3,
+     "jit": 0.04,
+     "max": 2,
+     "gap": 0.3,
+     "rev": 0.05
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.2,
+     0.5,
+     1.1,
+     0.4
+    ],
+    "wall_db": -2.6
+   },
+   "ring": 0.36
+  },
+  {
+   "name": "attack_skel",
+   "what": "crypt skeleton: hits you",
+   "kind": "mob",
+   "recipe": "SOUNDS.attack_skel",
+   "variants": 3,
+   "files": [
+    "attack_skel_1.wav",
+    "attack_skel_2.wav",
+    "attack_skel_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -10.06,
+     "rms50_db": -29.41,
+     "pitch": 0.9667,
+     "len_s": 0.168
+    },
+    {
+     "peak_db": -9.81,
+     "rms50_db": -29.97,
+     "pitch": 1.0,
+     "len_s": 0.167
+    },
+    {
+     "peak_db": -9.7,
+     "rms50_db": -29.86,
+     "pitch": 1.0333,
+     "len_s": 0.173
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.923,
+   "baked_level": 0.4154,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.923,
+     "jit": 0.05,
+     "max": 2,
+     "gap": 0.08,
+     "rev": 0.04
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.5,
+     0.3,
+     1.0,
+     -0.3
+    ],
+    "wall_db": -7.7
+   },
+   "ring": 0.135
+  },
+  {
+   "name": "die_skel",
+   "what": "crypt skeleton: dies",
+   "kind": "mob",
+   "recipe": "SOUNDS.die_skel",
+   "variants": 3,
+   "files": [
+    "die_skel_1.wav",
+    "die_skel_2.wav",
+    "die_skel_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -10.54,
+     "rms50_db": -28.8,
+     "pitch": 0.9733,
+     "len_s": 0.582
+    },
+    {
+     "peak_db": -9.3,
+     "rms50_db": -27.25,
+     "pitch": 1.0,
+     "len_s": 0.584
+    },
+    {
+     "peak_db": -10.17,
+     "rms50_db": -28.58,
+     "pitch": 1.0267,
+     "len_s": 0.583
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 1.1,
+   "baked_level": 0.396,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 1.1,
+     "jit": 0.04,
+     "max": 2,
+     "gap": 0.1,
+     "rev": 0.06
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.1,
+     0.2,
+     0.7,
+     0.9
+    ],
+    "wall_db": -1.7
+   },
+   "ring": 0.54
+  },
+  {
+   "name": "notice_boar",
+   "what": "thornback boar: spots you",
+   "kind": "mob",
+   "recipe": "SOUNDS.notice_boar",
+   "variants": 3,
+   "files": [
+    "notice_boar_1.wav",
+    "notice_boar_2.wav",
+    "notice_boar_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -7.64,
+     "rms50_db": -22.47,
+     "pitch": 0.9667,
+     "len_s": 0.536
+    },
+    {
+     "peak_db": -7.06,
+     "rms50_db": -22.3,
+     "pitch": 1.0,
+     "len_s": 0.536
+    },
+    {
+     "peak_db": -6.56,
+     "rms50_db": -22.17,
+     "pitch": 1.0333,
+     "len_s": 0.532
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 1.135,
+   "baked_level": 0.4086,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 1.135,
+     "jit": 0.05,
+     "max": 2,
+     "gap": 0.4,
+     "rev": 0.05
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.1,
+     0.4,
+     0.3,
+     0.8
+    ],
+    "wall_db": 1.1
+   },
+   "ring": 0.48
+  },
+  {
+   "name": "attack_boar",
+   "what": "thornback boar: hits you",
+   "kind": "mob",
+   "recipe": "SOUNDS.attack_boar",
+   "variants": 3,
+   "files": [
+    "attack_boar_1.wav",
+    "attack_boar_2.wav",
+    "attack_boar_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -9.16,
+     "rms50_db": -24.99,
+     "pitch": 0.9667,
+     "len_s": 0.186
+    },
+    {
+     "peak_db": -8.9,
+     "rms50_db": -24.87,
+     "pitch": 1.0,
+     "len_s": 0.181
+    },
+    {
+     "peak_db": -8.67,
+     "rms50_db": -24.75,
+     "pitch": 1.0333,
+     "len_s": 0.182
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.653,
+   "baked_level": 0.2939,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.653,
+     "jit": 0.05,
+     "max": 2,
+     "gap": 0.08,
+     "rev": 0.04
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.0,
+     0.1,
+     0.3,
+     0.6
+    ],
+    "wall_db": 1.0
+   },
+   "ring": 0.13
+  },
+  {
+   "name": "die_boar",
+   "what": "thornback boar: dies",
+   "kind": "mob",
+   "recipe": "SOUNDS.die_boar",
+   "variants": 3,
+   "files": [
+    "die_boar_1.wav",
+    "die_boar_2.wav",
+    "die_boar_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -16.99,
+     "rms50_db": -25.28,
+     "pitch": 0.9667,
+     "len_s": 0.651
+    },
+    {
+     "peak_db": -16.58,
+     "rms50_db": -25.26,
+     "pitch": 1.0,
+     "len_s": 0.65
+    },
+    {
+     "peak_db": -16.26,
+     "rms50_db": -25.25,
+     "pitch": 1.0333,
+     "len_s": 0.65
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.367,
+   "baked_level": 0.1321,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.367,
+     "jit": 0.05,
+     "max": 2,
+     "gap": 0.1,
+     "rev": 0.05
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.1,
+     0.3,
+     0.7,
+     1.5
+    ],
+    "wall_db": -1.6
+   },
+   "ring": 0.6
+  },
+  {
+   "name": "notice_dead",
+   "what": "shambling or drowned corpse: spots you",
+   "kind": "mob",
+   "recipe": "SOUNDS.notice_dead",
+   "variants": 3,
+   "files": [
+    "notice_dead_1.wav",
+    "notice_dead_2.wav",
+    "notice_dead_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -14.36,
+     "rms50_db": -24.35,
+     "pitch": 0.9667,
+     "len_s": 0.726
+    },
+    {
+     "peak_db": -14.0,
+     "rms50_db": -25.16,
+     "pitch": 1.0,
+     "len_s": 0.726
+    },
+    {
+     "peak_db": -14.08,
+     "rms50_db": -24.53,
+     "pitch": 1.0333,
+     "len_s": 0.721
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.66,
+   "baked_level": 0.2376,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.66,
+     "jit": 0.05,
+     "max": 1,
+     "gap": 0.9,
+     "rev": 0.06
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.0,
+     0.0,
+     0.2,
+     0.4
+    ],
+    "wall_db": 1.0
+   },
+   "ring": 0.67
+  },
+  {
+   "name": "attack_dead",
+   "what": "shambling or drowned corpse: hits you",
+   "kind": "mob",
+   "recipe": "SOUNDS.attack_dead",
+   "variants": 3,
+   "files": [
+    "attack_dead_1.wav",
+    "attack_dead_2.wav",
+    "attack_dead_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -10.0,
+     "rms50_db": -24.12,
+     "pitch": 0.96,
+     "len_s": 0.204
+    },
+    {
+     "peak_db": -10.78,
+     "rms50_db": -25.56,
+     "pitch": 1.0,
+     "len_s": 0.196
+    },
+    {
+     "peak_db": -9.93,
+     "rms50_db": -24.15,
+     "pitch": 1.04,
+     "len_s": 0.198
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.977,
+   "baked_level": 0.4396,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.977,
+     "jit": 0.06,
+     "max": 2,
+     "gap": 0.08,
+     "rev": 0.04
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.7,
+     -0.5,
+     -1.7,
+     -0.4
+    ],
+    "wall_db": -0.6
+   },
+   "ring": 0.15
+  },
+  {
+   "name": "die_dead",
+   "what": "shambling or drowned corpse: dies",
+   "kind": "mob",
+   "recipe": "SOUNDS.die_dead",
+   "variants": 3,
+   "files": [
+    "die_dead_1.wav",
+    "die_dead_2.wav",
+    "die_dead_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -14.19,
+     "rms50_db": -26.09,
+     "pitch": 0.9667,
+     "len_s": 0.856
+    },
+    {
+     "peak_db": -14.0,
+     "rms50_db": -25.9,
+     "pitch": 1.0,
+     "len_s": 0.85
+    },
+    {
+     "peak_db": -13.81,
+     "rms50_db": -26.11,
+     "pitch": 1.0333,
+     "len_s": 0.855
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.44,
+   "baked_level": 0.1584,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.44,
+     "jit": 0.05,
+     "max": 1,
+     "gap": 0.3,
+     "rev": 0.06
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.0,
+     0.1,
+     0.1,
+     0.3
+    ],
+    "wall_db": 0.9
+   },
+   "ring": 0.8
+  },
+  {
+   "name": "notice_cult",
+   "what": "cultist: spots you",
+   "kind": "mob",
+   "recipe": "SOUNDS.notice_cult",
+   "variants": 3,
+   "files": [
+    "notice_cult_1.wav",
+    "notice_cult_2.wav",
+    "notice_cult_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -4.45,
+     "rms50_db": -20.67,
+     "pitch": 0.9667,
+     "len_s": 0.288
+    },
+    {
+     "peak_db": -6.14,
+     "rms50_db": -20.93,
+     "pitch": 1.0,
+     "len_s": 0.289
+    },
+    {
+     "peak_db": -5.95,
+     "rms50_db": -21.09,
+     "pitch": 1.0333,
+     "len_s": 0.29
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 1.216,
+   "baked_level": 0.4378,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 1.216,
+     "jit": 0.05,
+     "max": 2,
+     "gap": 0.4,
+     "rev": 0.06
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.0,
+     0.1,
+     0.3,
+     0.8
+    ],
+    "wall_db": 1.1
+   },
+   "ring": 0.235
+  },
+  {
+   "name": "attack_cult",
+   "what": "cultist: hits you",
+   "kind": "mob",
+   "recipe": "SOUNDS.attack_cult",
+   "variants": 3,
+   "files": [
+    "attack_cult_1.wav",
+    "attack_cult_2.wav",
+    "attack_cult_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -9.69,
+     "rms50_db": -25.13,
+     "pitch": 0.96,
+     "len_s": 0.205
+    },
+    {
+     "peak_db": -9.3,
+     "rms50_db": -25.53,
+     "pitch": 1.0,
+     "len_s": 0.19
+    },
+    {
+     "peak_db": -8.95,
+     "rms50_db": -25.8,
+     "pitch": 1.04,
+     "len_s": 0.192
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.944,
+   "baked_level": 0.4248,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.944,
+     "jit": 0.06,
+     "max": 2,
+     "gap": 0.08,
+     "rev": 0.04
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.0,
+     0.1,
+     0.3,
+     0.6
+    ],
+    "wall_db": 0.9
+   },
+   "ring": 0.15
+  },
+  {
+   "name": "die_cult",
+   "what": "cultist: dies",
+   "kind": "mob",
+   "recipe": "SOUNDS.die_cult",
+   "variants": 3,
+   "files": [
+    "die_cult_1.wav",
+    "die_cult_2.wav",
+    "die_cult_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -11.3,
+     "rms50_db": -24.29,
+     "pitch": 0.9667,
+     "len_s": 0.627
+    },
+    {
+     "peak_db": -11.22,
+     "rms50_db": -24.66,
+     "pitch": 1.0,
+     "len_s": 0.62
+    },
+    {
+     "peak_db": -11.12,
+     "rms50_db": -24.81,
+     "pitch": 1.0333,
+     "len_s": 0.624
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.653,
+   "baked_level": 0.2351,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.653,
+     "jit": 0.05,
+     "max": 2,
+     "gap": 0.1,
+     "rev": 0.06
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.0,
+     0.1,
+     0.3,
+     0.8
+    ],
+    "wall_db": 1.3
+   },
+   "ring": 0.58
+  },
+  {
+   "name": "notice_boarboss",
+   "what": "the Boar Boss: notice",
+   "kind": "mob",
+   "recipe": "SOUNDS.notice_boar",
+   "variants": 2,
+   "files": [
+    "notice_boarboss_1.wav",
+    "notice_boarboss_2.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -4.44,
+     "rms50_db": -19.84,
+     "pitch": 0.7312,
+     "len_s": 0.536
+    },
+    {
+     "peak_db": -3.72,
+     "rms50_db": -19.22,
+     "pitch": 0.7687,
+     "len_s": 0.531
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 1.135,
+   "baked_level": 0.5312,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 1.135,
+     "jit": 0.05,
+     "max": 2,
+     "gap": 0.4,
+     "rev": 0.05
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     -0.0,
+     0.1,
+     0.2,
+     0.4
+    ],
+    "wall_db": 0.8
+   },
+   "type": "boarboss",
+   "family_sound": "notice_boar",
+   "ring": 0.64
+  },
+  {
+   "name": "attack_boarboss",
+   "what": "the Boar Boss: attack",
+   "kind": "mob",
+   "recipe": "SOUNDS.attack_boar",
+   "variants": 2,
+   "files": [
+    "attack_boarboss_1.wav",
+    "attack_boarboss_2.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -4.84,
+     "rms50_db": -20.7,
+     "pitch": 0.7312,
+     "len_s": 0.183
+    },
+    {
+     "peak_db": -6.84,
+     "rms50_db": -21.41,
+     "pitch": 0.7687,
+     "len_s": 0.186
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.653,
+   "baked_level": 0.382,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.653,
+     "jit": 0.05,
+     "max": 2,
+     "gap": 0.08,
+     "rev": 0.04
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.0,
+     0.0,
+     0.2,
+     0.4
+    ],
+    "wall_db": 0.9
+   },
+   "type": "boarboss",
+   "family_sound": "attack_boar",
+   "ring": 0.173
+  },
+  {
+   "name": "die_boarboss",
+   "what": "the Boar Boss: die",
+   "kind": "mob",
+   "recipe": "SOUNDS.die_boar",
+   "variants": 2,
+   "files": [
+    "die_boarboss_1.wav",
+    "die_boarboss_2.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -13.48,
+     "rms50_db": -23.09,
+     "pitch": 0.7312,
+     "len_s": 0.656
+    },
+    {
+     "peak_db": -13.05,
+     "rms50_db": -23.1,
+     "pitch": 0.7687,
+     "len_s": 0.656
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.367,
+   "baked_level": 0.1718,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.367,
+     "jit": 0.05,
+     "max": 2,
+     "gap": 0.1,
+     "rev": 0.05
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.1,
+     0.2,
+     0.4,
+     1.1
+    ],
+    "wall_db": 1.0
+   },
+   "type": "boarboss",
+   "family_sound": "die_boar",
+   "ring": 0.8
+  },
+  {
+   "name": "notice_prior",
+   "what": "the Drowned Prior: notice",
+   "kind": "mob",
+   "recipe": "SOUNDS.notice_cult",
+   "variants": 2,
+   "files": [
+    "notice_prior_1.wav",
+    "notice_prior_2.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -4.44,
+     "rms50_db": -19.93,
+     "pitch": 0.663,
+     "len_s": 0.288
+    },
+    {
+     "peak_db": -4.18,
+     "rms50_db": -19.91,
+     "pitch": 0.697,
+     "len_s": 0.29
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 1.216,
+   "baked_level": 0.5472,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 1.216,
+     "jit": 0.05,
+     "max": 2,
+     "gap": 0.4,
+     "rev": 0.06
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.0,
+     0.1,
+     0.2,
+     0.5
+    ],
+    "wall_db": 1.0
+   },
+   "type": "prior",
+   "family_sound": "notice_cult",
+   "ring": 0.346
+  },
+  {
+   "name": "attack_prior",
+   "what": "the Drowned Prior: attack",
+   "kind": "mob",
+   "recipe": "SOUNDS.attack_cult",
+   "variants": 2,
+   "files": [
+    "attack_prior_1.wav",
+    "attack_prior_2.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -5.5,
+     "rms50_db": -22.93,
+     "pitch": 0.6596,
+     "len_s": 0.171
+    },
+    {
+     "peak_db": -5.08,
+     "rms50_db": -22.65,
+     "pitch": 0.7004,
+     "len_s": 0.172
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.944,
+   "baked_level": 0.531,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.944,
+     "jit": 0.06,
+     "max": 2,
+     "gap": 0.08,
+     "rev": 0.04
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     -0.0,
+     0.1,
+     0.1,
+     0.3
+    ],
+    "wall_db": 0.8
+   },
+   "type": "prior",
+   "family_sound": "attack_cult",
+   "ring": 0.221
+  },
+  {
+   "name": "notice_bellringer",
+   "what": "the Bellringer: notice",
+   "kind": "mob",
+   "recipe": "SOUNDS.notice_cult",
+   "variants": 2,
+   "files": [
+    "notice_bellringer_1.wav",
+    "notice_bellringer_2.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -5.01,
+     "rms50_db": -19.99,
+     "pitch": 0.6045,
+     "len_s": 0.289
+    },
+    {
+     "peak_db": -4.65,
+     "rms50_db": -20.13,
+     "pitch": 0.6355,
+     "len_s": 0.291
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 1.216,
+   "baked_level": 0.5472,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 1.216,
+     "jit": 0.05,
+     "max": 2,
+     "gap": 0.4,
+     "rev": 0.06
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.0,
+     0.1,
+     0.2,
+     0.4
+    ],
+    "wall_db": 1.0
+   },
+   "type": "bellringer",
+   "family_sound": "notice_cult",
+   "ring": 0.379
+  },
+  {
+   "name": "attack_bellringer",
+   "what": "the Bellringer: attack",
+   "kind": "mob",
+   "recipe": "SOUNDS.attack_cult",
+   "variants": 2,
+   "files": [
+    "attack_bellringer_1.wav",
+    "attack_bellringer_2.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -6.2,
+     "rms50_db": -23.42,
+     "pitch": 0.6014,
+     "len_s": 0.174
+    },
+    {
+     "peak_db": -5.74,
+     "rms50_db": -23.1,
+     "pitch": 0.6386,
+     "len_s": 0.177
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.944,
+   "baked_level": 0.531,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.944,
+     "jit": 0.06,
+     "max": 2,
+     "gap": 0.08,
+     "rev": 0.04
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     -0.0,
+     0.1,
+     0.1,
+     0.4
+    ],
+    "wall_db": 0.8
+   },
+   "type": "bellringer",
+   "family_sound": "attack_cult",
+   "ring": 0.242
+  },
+  {
+   "name": "notice_malrec",
+   "what": "Brother Iris: notice",
+   "kind": "mob",
+   "recipe": "SOUNDS.notice_cult",
+   "variants": 2,
+   "files": [
+    "notice_malrec_1.wav",
+    "notice_malrec_2.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -3.66,
+     "rms50_db": -19.53,
+     "pitch": 0.7215,
+     "len_s": 0.288
+    },
+    {
+     "peak_db": -3.51,
+     "rms50_db": -19.46,
+     "pitch": 0.7585,
+     "len_s": 0.288
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 1.216,
+   "baked_level": 0.5691,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 1.216,
+     "jit": 0.05,
+     "max": 2,
+     "gap": 0.4,
+     "rev": 0.06
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.0,
+     0.1,
+     0.2,
+     0.5
+    ],
+    "wall_db": 1.1
+   },
+   "type": "malrec",
+   "family_sound": "notice_cult",
+   "ring": 0.318
+  },
+  {
+   "name": "attack_malrec",
+   "what": "Brother Iris: attack",
+   "kind": "mob",
+   "recipe": "SOUNDS.attack_cult",
+   "variants": 2,
+   "files": [
+    "attack_malrec_1.wav",
+    "attack_malrec_2.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -4.59,
+     "rms50_db": -22.24,
+     "pitch": 0.7178,
+     "len_s": 0.18
+    },
+    {
+     "peak_db": -4.21,
+     "rms50_db": -21.98,
+     "pitch": 0.7622,
+     "len_s": 0.171
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.944,
+   "baked_level": 0.5522,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.944,
+     "jit": 0.06,
+     "max": 2,
+     "gap": 0.08,
+     "rev": 0.04
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.0,
+     0.0,
+     0.2,
+     0.5
+    ],
+    "wall_db": 0.8
+   },
+   "type": "malrec",
+   "family_sound": "attack_cult",
+   "ring": 0.203
+  },
+  {
+   "name": "die_malrec",
+   "what": "Brother Iris: die",
+   "kind": "mob",
+   "recipe": "SOUNDS.die_cult",
+   "variants": 2,
+   "files": [
+    "die_malrec_1.wav",
+    "die_malrec_2.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -9.08,
+     "rms50_db": -22.04,
+     "pitch": 0.7215,
+     "len_s": 0.623
+    },
+    {
+     "peak_db": -8.94,
+     "rms50_db": -22.42,
+     "pitch": 0.7585,
+     "len_s": 0.628
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.653,
+   "baked_level": 0.3056,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.653,
+     "jit": 0.05,
+     "max": 2,
+     "gap": 0.1,
+     "rev": 0.06
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.0,
+     0.1,
+     0.2,
+     0.5
+    ],
+    "wall_db": 1.1
+   },
+   "type": "malrec",
+   "family_sound": "die_cult",
+   "ring": 0.784
+  },
+  {
+   "name": "notice_king",
+   "what": "the Skeleton King sees you",
+   "kind": "mob",
+   "recipe": "SOUNDS.notice_king",
+   "variants": 2,
+   "files": [
+    "notice_king_1.wav",
+    "notice_king_2.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -10.64,
+     "rms50_db": -22.73,
+     "pitch": 0.99,
+     "len_s": 1.074
+    },
+    {
+     "peak_db": -9.83,
+     "rms50_db": -22.6,
+     "pitch": 1.01,
+     "len_s": 1.073
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.878,
+   "baked_level": 0.3161,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.878,
+     "jit": 0.02,
+     "max": 1,
+     "gap": 1,
+     "rev": 0.16
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.0,
+     0.1,
+     0.2,
+     0.5
+    ],
+    "wall_db": 0.6
+   },
+   "ring": 1.05
+  },
+  {
+   "name": "attack_king",
+   "what": "the Skeleton King's sword",
+   "kind": "mob",
+   "recipe": "SOUNDS.attack_king",
+   "variants": 3,
+   "files": [
+    "attack_king_1.wav",
+    "attack_king_2.wav",
+    "attack_king_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -6.72,
+     "rms50_db": -21.65,
+     "pitch": 0.9733,
+     "len_s": 0.285
+    },
+    {
+     "peak_db": -8.71,
+     "rms50_db": -22.2,
+     "pitch": 1.0,
+     "len_s": 0.285
+    },
+    {
+     "peak_db": -8.66,
+     "rms50_db": -22.14,
+     "pitch": 1.0267,
+     "len_s": 0.285
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 1.01,
+   "baked_level": 0.4545,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 1.01,
+     "jit": 0.04,
+     "max": 2,
+     "gap": 0.08,
+     "rev": 0.07
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     -0.5,
+     0.1,
+     0.1,
+     0.4
+    ],
+    "wall_db": 0.5
+   },
+   "ring": 0.23
+  },
+  {
+   "name": "die_wisp",
+   "what": "a wisp goes out",
+   "kind": "mob",
+   "recipe": "SOUNDS.die_wisp",
+   "variants": 2,
+   "files": [
+    "die_wisp_1.wav",
+    "die_wisp_2.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -14.04,
+     "rms50_db": -24.99,
+     "pitch": 0.975,
+     "len_s": 0.466
+    },
+    {
+     "peak_db": -14.54,
+     "rms50_db": -24.94,
+     "pitch": 1.025,
+     "len_s": 0.466
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.589,
+   "baked_level": 0.212,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.589,
+     "jit": 0.05,
+     "max": 2,
+     "gap": 0.1,
+     "rev": 0.08
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.4,
+     0.6,
+     1.0,
+     1.5
+    ],
+    "wall_db": -4.2
+   },
+   "ring": 0.43
+  },
+  {
+   "name": "bone_fly",
+   "what": "Bone Throw leaves the King's hand",
+   "kind": "mob",
+   "recipe": "SOUNDS.bone_fly",
+   "variants": 2,
+   "files": [
+    "bone_fly_1.wav",
+    "bone_fly_2.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -10.74,
+     "rms50_db": -28.78,
+     "pitch": 0.985,
+     "len_s": 0.3
+    },
+    {
+     "peak_db": -13.13,
+     "rms50_db": -28.86,
+     "pitch": 1.015,
+     "len_s": 0.31
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 2.03,
+   "baked_level": 0.9135,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 2.03,
+     "jit": 0.03,
+     "max": 2,
+     "gap": 0.2,
+     "rev": 0.04
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.6,
+     -0.6,
+     1.2,
+     0.3
+    ],
+    "wall_db": 0.5
+   },
+   "ring": 0.265
+  },
+  {
+   "name": "bone_hit",
+   "what": "the bone cracks where it lands; a rib snapping out",
+   "kind": "mob",
+   "recipe": "SOUNDS.bone_hit",
+   "variants": 3,
+   "files": [
+    "bone_hit_1.wav",
+    "bone_hit_2.wav",
+    "bone_hit_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -1.15,
+     "rms50_db": -19.7,
+     "pitch": 0.98,
+     "len_s": 0.285
+    },
+    {
+     "peak_db": -1.33,
+     "rms50_db": -21.04,
+     "pitch": 1.0,
+     "len_s": 0.291
+    },
+    {
+     "peak_db": -2.99,
+     "rms50_db": -21.26,
+     "pitch": 1.02,
+     "len_s": 0.282
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 1.461,
+   "baked_level": 0.6575,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 1.461,
+     "jit": 0.03,
+     "max": 2,
+     "gap": 0.2,
+     "rev": 0.08
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.6,
+     0.1,
+     0.4,
+     -0.7
+    ],
+    "wall_db": -1.7
+   },
+   "ring": 0.24
+  },
+  {
+   "name": "king_rip",
+   "what": "he tears his skull off",
+   "kind": "mob",
+   "recipe": "SOUNDS.king_rip",
+   "variants": 1,
+   "files": [
+    "king_rip_1.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -4.1,
+     "rms50_db": -20.28,
+     "pitch": 1.0,
+     "len_s": 0.488
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "none: one fixed take",
+   "base_volume": 1.184,
+   "baked_level": 0.5328,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 1.184,
+     "jit": 0.03,
+     "max": 2,
+     "gap": 0.2,
+     "rev": 0.1
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     -0.1,
+     0.5,
+     0.9,
+     0.7
+    ],
+    "wall_db": 0.6
+   },
+   "ring": 0.46
+  },
+  {
+   "name": "king_bats",
+   "what": "bats burst out of his neck",
+   "kind": "mob",
+   "recipe": "SOUNDS.king_bats",
+   "variants": 1,
+   "files": [
+    "king_bats_1.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -13.41,
+     "rms50_db": -27.12,
+     "pitch": 1.0,
+     "len_s": 0.838
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "none: one fixed take",
+   "base_volume": 0.79,
+   "baked_level": 0.3555,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.79,
+     "jit": 0.03,
+     "max": 2,
+     "gap": 0.2,
+     "rev": 0.12
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.3,
+     0.9,
+     1.5,
+     -1.8
+    ],
+    "wall_db": -4.8
+   },
+   "ring": 0.79
+  },
+  {
+   "name": "king_crumble",
+   "what": "he falls apart",
+   "kind": "mob",
+   "recipe": "SOUNDS.king_crumble",
+   "variants": 1,
+   "files": [
+    "king_crumble_1.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -6.71,
+     "rms50_db": -23.4,
+     "pitch": 1.0,
+     "len_s": 1.111
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "none: one fixed take",
+   "base_volume": 1.629,
+   "baked_level": 0.733,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 1.629,
+     "jit": 0.03,
+     "max": 1,
+     "gap": 0.5,
+     "rev": 0.08
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.1,
+     0.2,
+     0.6,
+     0.7
+    ],
+    "wall_db": -0.3
+   },
+   "ring": 1.11
+  },
+  {
+   "name": "king_sword",
+   "what": "his sword hits the floor",
+   "kind": "mob",
+   "recipe": "SOUNDS.king_sword",
+   "variants": 1,
+   "files": [
+    "king_sword_1.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -4.69,
+     "rms50_db": -18.51,
+     "pitch": 1.0,
+     "len_s": 0.396
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "none: one fixed take",
+   "base_volume": 0.993,
+   "baked_level": 0.4469,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.993,
+     "jit": 0.02,
+     "max": 1,
+     "gap": 0.3,
+     "rev": 0.14
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     -0.1,
+     0.1,
+     0.2,
+     0.5
+    ],
+    "wall_db": -1.2
+   },
+   "ring": 0.34
+  },
+  {
+   "name": "king_crown",
+   "what": "and his crown",
+   "kind": "mob",
+   "recipe": "SOUNDS.king_crown",
+   "variants": 1,
+   "files": [
+    "king_crown_1.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -10.99,
+     "rms50_db": -24.11,
+     "pitch": 1.0,
+     "len_s": 0.356
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "none: one fixed take",
+   "base_volume": 0.799,
+   "baked_level": 0.3596,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.799,
+     "jit": 0.02,
+     "max": 1,
+     "gap": 0.3,
+     "rev": 0.14
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.3,
+     0.8,
+     1.6,
+     -0.7
+    ],
+    "wall_db": -9.6
+   },
+   "ring": 0.3
+  },
+  {
+   "name": "boar_hoof",
+   "what": "a hoofbeat of the boar's rush",
+   "kind": "mob",
+   "recipe": "SOUNDS.boar_hoof",
+   "variants": 3,
+   "files": [
+    "boar_hoof_1.wav",
+    "boar_hoof_2.wav",
+    "boar_hoof_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -14.39,
+     "rms50_db": -25.76,
+     "pitch": 0.9467,
+     "len_s": 0.139
+    },
+    {
+     "peak_db": -13.09,
+     "rms50_db": -25.61,
+     "pitch": 1.0,
+     "len_s": 0.139
+    },
+    {
+     "peak_db": -13.11,
+     "rms50_db": -25.58,
+     "pitch": 1.0533,
+     "len_s": 0.139
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.294,
+   "baked_level": 0.1323,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.294,
+     "jit": 0.08,
+     "max": 4,
+     "gap": 0.04,
+     "rev": 0.04
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.1,
+     0.0,
+     0.1,
+     0.2
+    ],
+    "wall_db": 0.5
+   },
+   "ring": 0.083
+  },
+  {
+   "name": "boar_ram",
+   "what": "a boar runs into you",
+   "kind": "mob",
+   "recipe": "SOUNDS.boar_ram",
+   "variants": 2,
+   "files": [
+    "boar_ram_1.wav",
+    "boar_ram_2.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -3.7,
+     "rms50_db": -18.29,
+     "pitch": 0.98,
+     "len_s": 0.196
+    },
+    {
+     "peak_db": -6.78,
+     "rms50_db": -18.66,
+     "pitch": 1.02,
+     "len_s": 0.196
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.489,
+   "baked_level": 0.22,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.489,
+     "jit": 0.04,
+     "max": 2,
+     "gap": 0.2,
+     "rev": 0.06
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     -0.1,
+     0.5,
+     -0.0,
+     0.3
+    ],
+    "wall_db": 0.6
+   },
+   "ring": 0.14
+  },
+  {
+   "name": "bb_scrape",
+   "what": "the Boar Boss paws the ground",
+   "kind": "mob",
+   "recipe": "SOUNDS.bb_scrape",
+   "variants": 3,
+   "files": [
+    "bb_scrape_1.wav",
+    "bb_scrape_2.wav",
+    "bb_scrape_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -13.34,
+     "rms50_db": -27.66,
+     "pitch": 0.9667,
+     "len_s": 0.298
+    },
+    {
+     "peak_db": -13.41,
+     "rms50_db": -26.72,
+     "pitch": 1.0,
+     "len_s": 0.303
+    },
+    {
+     "peak_db": -9.86,
+     "rms50_db": -27.71,
+     "pitch": 1.0333,
+     "len_s": 0.255
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.9,
+   "baked_level": 0.405,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.9,
+     "jit": 0.05,
+     "max": 2,
+     "gap": 0.1,
+     "rev": 0.04
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.8,
+     0.5,
+     0.4,
+     0.8
+    ],
+    "wall_db": -1.7
+   },
+   "ring": 0.27
+  },
+  {
+   "name": "bb_snort",
+   "what": "his charge is locked",
+   "kind": "mob",
+   "recipe": "SOUNDS.bb_snort",
+   "variants": 1,
+   "files": [
+    "bb_snort_1.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -10.17,
+     "rms50_db": -21.88,
+     "pitch": 1.0,
+     "len_s": 0.806
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "none: one fixed take",
+   "base_volume": 0.72,
+   "baked_level": 0.324,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.72,
+     "jit": 0.03,
+     "max": 1,
+     "gap": 0.5,
+     "rev": 0.08
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.1,
+     0.2,
+     0.3,
+     0.5
+    ],
+    "wall_db": 0.9
+   },
+   "ring": 0.75
+  },
+  {
+   "name": "bb_skid",
+   "what": "he skids",
+   "kind": "mob",
+   "recipe": "SOUNDS.bb_skid",
+   "variants": 1,
+   "files": [
+    "bb_skid_1.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -13.93,
+     "rms50_db": -25.8,
+     "pitch": 1.0,
+     "len_s": 0.444
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "none: one fixed take",
+   "base_volume": 1,
+   "baked_level": 0.45,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 1,
+     "jit": 0.04,
+     "max": 1,
+     "gap": 0.3,
+     "rev": 0.05
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.9,
+     0.9,
+     0.6,
+     -0.1
+    ],
+    "wall_db": -1.7
+   },
+   "ring": 0.44
+  },
+  {
+   "name": "bb_crash",
+   "what": "he runs into rock",
+   "kind": "mob",
+   "recipe": "SOUNDS.bb_crash",
+   "variants": 1,
+   "files": [
+    "bb_crash_1.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -5.92,
+     "rms50_db": -18.66,
+     "pitch": 1.0,
+     "len_s": 0.561
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "none: one fixed take",
+   "base_volume": 0.58,
+   "baked_level": 0.261,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.58,
+     "jit": 0.03,
+     "max": 1,
+     "gap": 0.4,
+     "rev": 0.1
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.4,
+     0.9,
+     0.2,
+     1.3
+    ],
+    "wall_db": 0.9
+   },
+   "ring": 0.55
+  },
+  {
+   "name": "bb_huff",
+   "what": "dazed",
+   "kind": "mob",
+   "recipe": "SOUNDS.bb_huff",
+   "variants": 2,
+   "files": [
+    "bb_huff_1.wav",
+    "bb_huff_2.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -15.59,
+     "rms50_db": -28.75,
+     "pitch": 0.98,
+     "len_s": 0.489
+    },
+    {
+     "peak_db": -17.21,
+     "rms50_db": -29.12,
+     "pitch": 1.02,
+     "len_s": 0.493
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.8,
+   "baked_level": 0.36,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.8,
+     "jit": 0.04,
+     "max": 1,
+     "gap": 0.5,
+     "rev": 0.06
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.2,
+     0.2,
+     0.2,
+     1.0
+    ],
+    "wall_db": 0.4
+   },
+   "ring": 0.44
+  },
+  {
+   "name": "prior_grasp",
+   "what": "pale hands come up",
+   "kind": "mob",
+   "recipe": "SOUNDS.prior_grasp",
+   "variants": 2,
+   "files": [
+    "prior_grasp_1.wav",
+    "prior_grasp_2.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -8.06,
+     "rms50_db": -20.24,
+     "pitch": 0.985,
+     "len_s": 1.147
+    },
+    {
+     "peak_db": -8.26,
+     "rms50_db": -20.19,
+     "pitch": 1.015,
+     "len_s": 1.148
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.896,
+   "baked_level": 0.4032,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.896,
+     "jit": 0.03,
+     "max": 1,
+     "gap": 0.08,
+     "rev": 0.24
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.1,
+     0.1,
+     0.1,
+     0.3
+    ],
+    "wall_db": 0.5
+   },
+   "ring": 1.1
+  },
+  {
+   "name": "prior_gone",
+   "what": "the Prior wails and sinks away",
+   "kind": "mob",
+   "recipe": "SOUNDS.prior_gone",
+   "variants": 1,
+   "files": [
+    "prior_gone_1.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -8.58,
+     "rms50_db": -17.06,
+     "pitch": 1.0,
+     "len_s": 1.161
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "none: one fixed take",
+   "base_volume": 1.021,
+   "baked_level": 0.4594,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 1.021,
+     "jit": 0.02,
+     "max": 1,
+     "gap": 0.3,
+     "rev": 0.28
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.1,
+     0.0,
+     0.2,
+     0.6
+    ],
+    "wall_db": 1.0
+   },
+   "ring": 1.23
+  },
+  {
+   "name": "boss_toll",
+   "what": "the Bellringer's toll",
+   "kind": "mob",
+   "recipe": "SOUNDS.boss_toll",
+   "variants": 2,
+   "files": [
+    "boss_toll_1.wav",
+    "boss_toll_2.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -8.85,
+     "rms50_db": -17.71,
+     "pitch": 0.99,
+     "len_s": 2.056
+    },
+    {
+     "peak_db": -7.72,
+     "rms50_db": -17.3,
+     "pitch": 1.01,
+     "len_s": 2.056
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.48,
+   "baked_level": 0.216,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.48,
+     "jit": 0.02,
+     "max": 2,
+     "gap": 0.3,
+     "rev": 0.22
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     -0.0,
+     0.1,
+     0.0,
+     0.2
+    ],
+    "wall_db": 0.8
+   },
+   "ring": 2.0
+  },
+  {
+   "name": "bell_gone",
+   "what": "the Bellringer howls and is gone",
+   "kind": "mob",
+   "recipe": "SOUNDS.bell_gone",
+   "variants": 1,
+   "files": [
+    "bell_gone_1.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -3.09,
+     "rms50_db": -19.02,
+     "pitch": 1.0,
+     "len_s": 1.297
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "none: one fixed take",
+   "base_volume": 1.241,
+   "baked_level": 0.5585,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 1.241,
+     "jit": 0.02,
+     "max": 1,
+     "gap": 0.3,
+     "rev": 0.2
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.1,
+     0.2,
+     0.3,
+     0.6
+    ],
+    "wall_db": 0.8
+   },
+   "ring": 1.38
+  },
+  {
+   "name": "candle_wake",
+   "what": "a candle flares for Brother Iris",
+   "kind": "mob",
+   "recipe": "SOUNDS.candle_wake",
+   "variants": 3,
+   "files": [
+    "candle_wake_1.wav",
+    "candle_wake_2.wav",
+    "candle_wake_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -11.27,
+     "rms50_db": -21.32,
+     "pitch": 0.98,
+     "len_s": 1.192
+    },
+    {
+     "peak_db": -11.14,
+     "rms50_db": -21.42,
+     "pitch": 1.0,
+     "len_s": 1.192
+    },
+    {
+     "peak_db": -11.05,
+     "rms50_db": -21.36,
+     "pitch": 1.02,
+     "len_s": 1.193
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.652,
+   "baked_level": 0.2934,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.652,
+     "jit": 0.03,
+     "max": 2,
+     "gap": 0.08,
+     "rev": 0.26
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.0,
+     0.2,
+     0.5,
+     1.4
+    ],
+    "wall_db": 0.5
+   },
+   "ring": 1.25
+  },
+  {
+   "name": "ash_bolt",
+   "what": "fire let loose",
+   "kind": "mob",
+   "recipe": "SOUNDS.ash_bolt",
+   "variants": 3,
+   "files": [
+    "ash_bolt_1.wav",
+    "ash_bolt_2.wav",
+    "ash_bolt_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -7.58,
+     "rms50_db": -22.98,
+     "pitch": 0.98,
+     "len_s": 0.248
+    },
+    {
+     "peak_db": -7.11,
+     "rms50_db": -22.86,
+     "pitch": 1.0,
+     "len_s": 0.249
+    },
+    {
+     "peak_db": -6.44,
+     "rms50_db": -23.17,
+     "pitch": 1.02,
+     "len_s": 0.245
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 1.084,
+   "baked_level": 0.4878,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 1.084,
+     "jit": 0.03,
+     "max": 3,
+     "gap": 0.08,
+     "rev": 0.06
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.4,
+     1.0,
+     0.6,
+     -1.1
+    ],
+    "wall_db": -6.5
+   },
+   "ring": 0.21
+  },
+  {
+   "name": "dead_rise",
+   "what": "his second arms tear out",
+   "kind": "mob",
+   "recipe": "SOUNDS.dead_rise",
+   "variants": 1,
+   "files": [
+    "dead_rise_1.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -14.92,
+     "rms50_db": -22.33,
+     "pitch": 1.0,
+     "len_s": 0.65
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "none: one fixed take",
+   "base_volume": 0.321,
+   "baked_level": 0.1444,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.321,
+     "jit": 0.03,
+     "max": 2,
+     "gap": 0.2,
+     "rev": 0.06
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     -0.1,
+     -0.1,
+     -0.1,
+     -0.0
+    ],
+    "wall_db": 0.3
+   },
+   "ring": 0.6
+  },
+  {
+   "name": "mob_mend",
+   "what": "a heal lands on a monster",
+   "kind": "mob",
+   "recipe": "SOUNDS.mob_mend",
+   "variants": 2,
+   "files": [
+    "mob_mend_1.wav",
+    "mob_mend_2.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -16.31,
+     "rms50_db": -23.7,
+     "pitch": 0.985,
+     "len_s": 0.864
+    },
+    {
+     "peak_db": -16.7,
+     "rms50_db": -23.64,
+     "pitch": 1.015,
+     "len_s": 0.864
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.629,
+   "baked_level": 0.2831,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.629,
+     "jit": 0.03,
+     "max": 2,
+     "gap": 0.08,
+     "rev": 0.26
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     -0.0,
+     0.1,
+     0.1,
+     0.5
+    ],
+    "wall_db": 1.0
+   },
+   "ring": 0.81
+  },
+  {
+   "name": "demon_chant",
+   "what": "the watching eye leaves the robes",
+   "kind": "mob",
+   "recipe": "SOUNDS.demon_chant",
+   "variants": 1,
+   "files": [
+    "demon_chant_1.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -15.52,
+     "rms50_db": -27.39,
+     "pitch": 1.0,
+     "len_s": 4.026
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "none: one fixed take",
+   "base_volume": 0.66,
+   "baked_level": 0.297,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.66,
+     "max": 1,
+     "gap": 3,
+     "rev": 0.32
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.1,
+     0.1,
+     0.3,
+     0.7
+    ],
+    "wall_db": 0.7
+   },
+   "ring": 3.835
   }
- ],
- "music_gain": {
-  "crossroads": 0.20524,
-  "tunnel": 0.20524
- }
+ ]
 }

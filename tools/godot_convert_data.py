@@ -504,7 +504,7 @@ def build(d):
         lp += [('orb_chance', float(orb)), ('orb_min_level', int(orb_lv))]
         item_ids.add('orb1')
         if mid in ('boss1', 'malrec'):
-            report['oddities'].append('%s: boss chest loot (namedOffer/malrecChest) not converted yet' % mid)
+            lp += [('pink_chance', float(L['namedPink'])), ('pink_step', float(L['pinkStep'])), ('named_blue_chance', float(L['namedBlue']))]   # their pinks differ per class: tuning.json pools
         write(files, 'loot/%s.tres' % nid, lt.text(lp))
 
         # Monster
@@ -589,6 +589,13 @@ def build(d):
         C = d['CLASSES'][cid]
         pools[cid] = {r: [new_id(i) for i in d['ITEM_ORDER'] if d['ITEMS'][i]['rar'] == r and in_pool(i, d['ITEMS'][i])
                           and for_me(d['ITEMS'][i], cid, C, d['WPN_OF'])] for r in ('common', 'uncommon', 'rare')}
+        # The big two's pinks for this class (state.js BOSS1, MALREC: your weapon type's, and one chest piece, your own group's first)
+        mine = [i for i in d['ITEM_ORDER'] if d['ITEMS'][i]['rar'] == 'named' and in_pool(i, d['ITEMS'][i]) and for_me(d['ITEMS'][i], cid, C, d['WPN_OF'])]
+        mal = [i for i in mine if i.startswith('mal')]
+        arm = [i for i in mal if d['ITEMS'][i]['slot'] != 'weapon']
+        own = [i for i in arm if d['ITEMS'][i].get('cls') == cid or d['ITEMS'][i].get('cls') in (C.get('gear') or [])]
+        pools[cid]['boss1'] = [new_id(i) for i in mine if i.startswith('b1')]
+        pools[cid]['iris'] = [new_id(i) for i in mal if d['ITEMS'][i]['slot'] == 'weapon'] + [new_id(i) for i in (own or arm)[:1]]
     tuning = {k: d[k] for k in ('XP_KILL', 'KILLS_PER_LEVEL', 'LEVEL_CAP', 'STD_MOB', 'TOUGH_RANGE', 'AREA_XP', 'AGGRO',
                                 'STATS', 'CRIT', 'MOBX', 'ROLL', 'LVGAP', 'CAST_PUSH', 'DOT_TICK', 'HOT_TICK',
                                 'ROOT_BREAK', 'HASTE', 'SONG_EVERY', 'PET_BURN', 'CHARM_X', 'FEIGN', 'XR', 'LIFETAP_HEAL',

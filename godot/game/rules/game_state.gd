@@ -21,18 +21,21 @@ var timers: Array[Dictionary] = []   # {at, kind, data}: game-time timers (no Ti
 var travel: Dictionary = {}          # a trip asked for this tick {player, to, at}; Travel.apply carries it out after it
 var _areas: Dictionary = {}          # area id -> [GameMap, Pathing]: areas already loaded, for walking back in
 var hazards: Array[Dictionary] = []  # rings of fire on the ground (behaviours/fire_ways.gd)
-var gates: Dictionary = {}           # gate id -> true: barred gates lifted for good
-var run: Dictionary = {}             # the dungeon run you are on (dungeon_run.gd), {} outside
 var world_reactions: Array[Callable] = []   # kill payout's last step: quest credit, seals, a finale (s, mob, player)
 var next_id: int = 1
+var run := DungeonRun.new()          # the dungeon trip, and what every area's rooms remember (rules/dungeon/)
+var rooms: AreaRooms                 # this area's doors, chests and water; null on a bare map (the sim's arena)
+var gates: Dictionary = {}           # gates unbarred for good, for every character (saved)
 
 
 func _init(t: RulesTuning) -> void:
 	tuning = t
+	world_reactions.append(AreaRooms.killed)
 
 
 func set_map(m: GameMap) -> void:
 	map = m
+	rooms = null
 	paths = Pathing.new(m, tuning.wade)
 	paths.warm()
 	mobs.clear()
@@ -41,7 +44,8 @@ func set_map(m: GameMap) -> void:
 	grounds.clear()
 
 
-## Swaps in an area (loaded once, then kept) with all its monsters fresh, as walking in always did (world.js enterZone).
+## Swaps in an area (loaded once, then kept) with all its monsters fresh, as walking in always did (world.js enterZone),
+## except those already killed on this dungeon run (DungeonRun keeps that).
 ## Players are placed by Travel. False if the area isn't there.
 func enter_area(id: String) -> bool:
 	if not _areas.has(id):
@@ -49,7 +53,8 @@ func enter_area(id: String) -> bool:
 		if m == null:
 			return false
 		_areas[id] = [m, AreaStore.load_paths(m, tuning)]
-	DungeonRun.entering(self, map.id if map else "", id)
+	if rooms:
+		run.leaving(self)
 	map = _areas[id][0]
 	paths = _areas[id][1]
 	mobs.clear()
@@ -57,10 +62,10 @@ func enter_area(id: String) -> bool:
 	timers.clear()
 	grounds.clear()
 	hazards.clear()
-	Gates.entered(self)
 	load_spawns()
+	run.enter(self)
 	for sp in spawns:
-		if not DungeonRun.gone(self, sp):
+		if sp.timer < INF:
 			spawn(sp)
 	return true
 
