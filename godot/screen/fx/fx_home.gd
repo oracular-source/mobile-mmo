@@ -36,6 +36,7 @@ var _layers: Array[Layer] = []    # floor, over, lit
 var _blades: Array[SortBit] = []
 var _blade := {}                  # SortBit -> [BladeSet, picture, where he stands]
 var _wading := Wading.new()
+var _looks := {}                  # monster id -> its BossLook (bosses/); -1 = this area's rooms
 var _lives := {}                  # area id -> its WorldLife, kept as long as slice.gd keeps the area
 
 
@@ -86,6 +87,9 @@ func new_area(w: WorldView) -> void:
 	_blade.clear()
 	_wading.new_area()
 	life.leave()
+	for l: BossLook in _looks.values():
+		l.leave()
+	_looks.clear()
 	world = w
 	_put(_layers[0], 1)                                        # just over the ground picture
 	_put(_layers[1], world.sorted.get_index() + 1)             # over everyone, before the darkness
@@ -99,6 +103,8 @@ func new_area(w: WorldView) -> void:
 		_lives[w.area_id].build(w, state.map, sparks)
 	life = _lives[w.area_id]
 	lights.new_area(w.light, life.night)
+	if state.rooms and BossLooks.ROOMS != "":
+		_looks[-1] = BossLooks.make(BossLooks.ROOMS, self, null)
 
 
 func _put(n: Node, i: int) -> void:
@@ -113,6 +119,9 @@ func _put(n: Node, i: int) -> void:
 func _heard(kind: StringName, d: Dictionary) -> void:
 	if world == null:
 		return
+	_boss_looks()
+	for l: BossLook in _looks.values():
+		l.heard(kind, d)
 	match kind:
 		&"cast":
 			var p := state.player(d.player)
@@ -275,6 +284,13 @@ func tick(dt: float) -> void:
 		f.kind.tick(f, self)
 		i += 1
 	_people()
+	_boss_looks()
+	for id: int in _looks.keys():
+		var bl: BossLook = _looks[id]
+		bl.tick(dt)
+		if bl.gone and bl.done():
+			bl.leave()
+			_looks.erase(id)
 	var p := state.player(me)
 	if p:                                  # none for a moment while you switch class
 		life.tick(dt, time, view, _drawn_at(p), not p.dead)
@@ -283,6 +299,19 @@ func tick(dt: float) -> void:
 		if now or l.busy:
 			l.queue_redraw()
 		l.busy = now
+
+
+## A look for every boss there is; one whose boss has left plays on until it is done.
+func _boss_looks() -> void:
+	for l: BossLook in _looks.values():
+		l.gone = l.m != null and not state.mobs.has(l.m)
+	for m in state.mobs:
+		if m.boss and not _looks.has(m.id) and BossLooks.LOOKS.has(m.type):
+			_looks[m.id] = BossLooks.make(BossLooks.LOOKS[m.type], self, m)
+		if _looks.has(m.id):
+			var v: ActorView = actors.view(m.id)
+			if v:
+				v.boss_look = _looks[m.id]
 
 
 func _drawn_at(a: Actor) -> Vector2:
@@ -361,6 +390,9 @@ func _busy(layer: int) -> bool:
 	for f in _live:
 		if f.t >= 0.0 and f.kind.layers & layer:
 			return true
+	for l: BossLook in _looks.values():
+		if l.busy(layer):
+			return true
 	if layer == FxKind.FLOOR:
 		return state.player(me).has_goal()
 	if layer == FxKind.OVER:
@@ -400,6 +432,9 @@ func _draw_layer(on: Layer) -> void:
 	for f in _live:
 		if f.t >= 0.0 and f.kind.layers & on.id:
 			f.kind.draw(f, on, on.id)
+	for l: BossLook in _looks.values():
+		if l.busy(on.id):
+			l.draw(on, on.id)
 
 
 ## Everything to show once at load, so the first hit doesn't make the phone stop to get it ready (warmup.gd).

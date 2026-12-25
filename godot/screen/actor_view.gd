@@ -14,6 +14,7 @@ var pics: SpriteSet
 var state: GameState
 var origin := Vector2.ZERO
 var gone := false                 # the rules removed it (a body): it plays its death out on its own clock, then fades
+var boss_look: BossLook           # a boss's own pictures (fx/bosses/): asked first, may leave it to the ordinary ones
 var hole := {}                    # the wall hole it is climbing out of (world_view.hole_near)
 var _d := "se"                    # the 8-way view showing now
 var _dead_t := -1.0               # real seconds since it fell (bodies outlive the model by a moment)
@@ -553,6 +554,8 @@ func _show_pet(q: PetModel) -> void:
 
 
 func _show_mob(m: MobModel) -> void:
+	if boss_look and boss_look.body(self):
+		return
 	if _climbing(m):
 		return
 	var side := "e" if m.dir >= 0 else "w"
