@@ -638,7 +638,7 @@ function authIn(d){if(net.role!=='host'||!net.shared)return false;const id=d.f,p
   if(d.t==='kb'){const m=netMob(d.i),x=+d.x,y=+d.y;if(!m||m.dead||m.def.boss||!p||p.z!==zoneId||!isFinite(x)||!isFinite(y))return true;
     if(Math.hypot(m.x-x,m.y-y)<=80&&!blocked(x,y)){m.x=x;m.y=y;m._ns={};burst(x,y-6,'#ffd27a',6)}return true} // a guest's knockback lands here too
   if(d.t==='sm'){const A=curArea(),n=A&&p&&p.z===zoneId&&A.named.find(o=>o.key&&o.sp.type===d.k); // a guest laid a paw or a crown shard (js/world.js doSummon)
-    if(n&&!summonUp(n))summonNamed(n);else netTo(id,{t:'sx',k:d.k});return true} // already up (or they've left): they get the key back
+    if(n&&!summonUp(n))summonNamed(n,id);else netTo(id,{t:'sx',k:d.k});return true} // already up (or they've left): they get the key back
   if(d.t==='cm'){charmTaken(d.i,id);return true}
   if(d.t==='cx'){charmBack(d,id);return true}
   if(d.t==='cd'){const c=hostCharmed.get(d.i);if(c&&c.by===id){hostCharmed.delete(d.i);const m=c.m;m.dead=true;if(m.sp){m.sp.mob=null;m.sp.timer=m.sp.noRespawn?Infinity:respawnTime(m)}}return true} // their charmed pet was slain: it respawns as usual

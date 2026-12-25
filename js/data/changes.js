@@ -3,6 +3,10 @@
 // Full history: the start screen shows the newest 4 days, changelog.html (linked from there) shows every day.
 // Never delete old days; add new ones at the top.
 const CHANGES=[
+  {date:'Dec 25',items:[
+    'Call Old Gnawbone, the Skeleton King or the Boar Boss with their key and they come out fighting, straight at you.',
+    'Brother Iris\'s two items now wait in the last chest. If you leave without opening it, you still get them.',
+  ]},
   {date:'Dec 24',items:[
     'Skill picks (levels 10-14) evened out: Warrior Shield Sweep stuns longer and Whirlwind hits harder (Sunder a bit softer); Paladin Divine Storm hits harder, Crusader Strike a bit softer; Cleric Radiant Renew burns harder, Warding Renew heals a bit less; Wizard Shatter Burst splashes more, Pyroblast casts faster and hits harder, Living Bomb burns and blows up harder.',
     'Warrior: Cleave hits a stunned enemy 30% harder in Battle Stance (was 20%), so Shield Bash into Cleave really pays.',

@@ -272,6 +272,8 @@ function enterZone(id,from,at,land){ // land (v0.172): [x,y] in tiles where you 
   const tgt=AREA_OF[id],fresh=!!(tgt&&MAPS[tgt].instance&&!(from&&MAPS[from]&&MAPS[from].instance));
   // v0.92: only floors you've already walked are thrown away; one built ahead of time (prebuildNext) is still untouched.
   if(fresh)Object.keys(MAPS).forEach(k=>{if(MAPS[k].instance&&AREAS[k]&&AREAS[k].used)delete AREAS[k]});
+  if(run.chest&&!run.chest.open&&run.chest.items&&from&&MAPS[from]&&MAPS[from].instance&&!(tgt&&MAPS[tgt].instance)){ // walked out past the last chest: what was in it comes with you
+    run.chest.open=true;log('You take what was left in the chest with you.','#c9a227','loot');run.chest.items.forEach((id,i)=>giveItem(id,1,i,run.chest.lv||15));saveInv()}
   herdLeave(AREAS[AREA_OF[zoneId]]||null,AREA_OF[id]); // ED1: what you leave over a joined border carries on (js/past.js)
   pathPark(AREAS[AREA_OF[zoneId]]); // NEW1: the area you leave keeps its walking maps (js/path.js)
   zoneId=id;const A=curArea();if(A)A.used=1;
@@ -336,7 +338,8 @@ function doSummon(n){
   summonNamed(n);
 }
 // The named comes out (solo, or on the host for whoever paid the key), and everyone in the area sees the burst and the line.
-function summonNamed(n){const m=spawn(n.sp);n.sp.timer=0;summonShow(n.sp.type,m.x,m.y);netZone({t:'sa',k:n.sp.type,x:Math.round(m.x),y:Math.round(m.y)})}
+function summonNamed(n,ally){const m=spawn(n.sp);n.sp.timer=0;engage(m,false,ally); // he comes out fighting, at whoever called him (owner, Dec 25)
+  summonShow(n.sp.type,m.x,m.y);netZone({t:'sa',k:n.sp.type,x:Math.round(m.x),y:Math.round(m.y)})}
 function summonShow(type,x,y){const def=TYPES[type];if(!def)return;
   burst(x,y-8,'#e8c060',18,true);floatText(x,y-34,def.name,'#ff9de2',true);log(def.name+' appears!','#ff8a80')}
 // Walking up to the object offers the summon once per approach; tapping it while you stand there offers it again.
@@ -961,6 +964,8 @@ function finaleTick(dt){const A=curArea();if(finale.done&&finale.L&&finale.L.ris
 function finishFinale(){finale.on=false;finale.done=true;finEyeFlee();const A=curArea(),L=finale.L;
   if(L&&L.rise&&L.rise.length){const now=time-L.t0,n=L.rise.length;L.rise.forEach((q,i)=>{q.at=Math.min(q.at,now+RISE.dur*(i+1)/n)})}
   log('The two of them break apart into water and ash, and the monastery falls quiet at last.'+(L?' The black water stays.':''),'#ffd27a');
+  // His two items wait in the last chest (owner, Dec 25: "you should give him a chest"): it has to be there before he pays out.
+  if(A&&A.instance&&finale.at)run.chest={x:finale.at.x,y:finale.at.y+14,open:false};
   if(finale.pay){const P=finale.pay;finale.pay=null;P.m.paidLater=1;mobPay(P.m,P.how)} // Malrec's death counts now (owner, Nov 30): XP, loot, quest
   if(A&&A.instance&&finale.at)dungeonCleared(finale.at.x,finale.at.y)}
 // No longer used for a win (v0.310: the water stays); kept for reuse. The finale won (v0.198): its flood drained away toward the ring of stone in the middle like the Prior's room, back to the
@@ -977,7 +982,7 @@ function finaleAbort(){if(!finale.on)return;finFxClear();finale.mobs.forEach(o=>
 // The end of the dungeon: Malrec's chest where he fell and the way out behind it (moved here from killMob in v0.79).
 function dungeonCleared(x,y){const A=curArea();if(net.role==='host'&&net.shared)netZone({t:'dc',x:Math.round(x),y:Math.round(y)}); // multiplayer: everyone gets their own chest and the stairs
   floatText(player.x,player.y-40,A.name+' cleared!','#ffd27a',true);log('A chest appears where Brother Iris fell.','#ffd27a');
-  run.chest={x:x,y:y+14,open:false};
+  run.chest={x:x,y:y+14,open:false,items:run.chest&&!run.chest.open?run.chest.items:undefined};
   // v0.140 (owner, Nov 27): no more glowing ring. If the map marks a spot (outstairs), the floor there splits and a stair
   // climbs out of it up to the daylight, a few seconds of grinding stone; walk onto it to leave. Otherwise the old ring.
   const S=A.outStairs;if(S){run.portal=null;run.stairs={tx:S.tx,ty:S.ty,x:(S.tx+1)*T,y:(S.ty+1)*T,t0:time};shake(2,STAIRS.form*0.8);
