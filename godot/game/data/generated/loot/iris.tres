@@ -14,3 +14,6 @@ cave_multiplier = 1.5
 blue_cooldown_min = 30.0
 orb_chance = 1.0
 orb_min_level = 0
+pink_chance = 0.1
+pink_step = 0.05
+named_blue_chance = 0.2

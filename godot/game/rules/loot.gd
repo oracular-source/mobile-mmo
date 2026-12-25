@@ -46,7 +46,9 @@ static func roll(s: GameState, m: MobModel, p: PlayerModel, zone: String) -> Arr
 		else:
 			got.append(StringName(rng.pick(rares if blue and not rares.is_empty() else uncommons)))
 	if not lt.named_pinks.is_empty():
-		got.append(_named_offer(s, p, m.type, lt, uncommons, rares))
+		got.append(_named_offer(s, p, m.type, lt.named_pinks, uncommons, rares))
+	if m.type == &"boss1":
+		got.append(_named_offer(s, p, m.type, pools.get("boss1", []), uncommons, rares))
 	if zone != "arena":                              # the arena never rolls orbs (combat.js:559)
 		var orb := false
 		if boss:
@@ -59,7 +61,7 @@ static func roll(s: GameState, m: MobModel, p: PlayerModel, zone: String) -> Arr
 
 
 ## combat.js:513 namedOffer for one item: its own pink (bad-luck protection grows the odds), else blue or green.
-static func _named_offer(s: GameState, p: PlayerModel, type: StringName, lt: LootTable, uncommons: Array, rares: Array) -> StringName:
+static func _named_offer(s: GameState, p: PlayerModel, type: StringName, pinks: Array, uncommons: Array, rares: Array) -> StringName:
 	var L := s.tuning.loot
 	var mem := p.loot_mem
 	var dry := int(mem.dry.get(type, 0))
@@ -70,7 +72,7 @@ static func _named_offer(s: GameState, p: PlayerModel, type: StringName, lt: Loo
 		if id != &"":
 			break
 		var left: Array = []
-		for x: String in lt.named_pinks:
+		for x: String in pinks:
 			if not _owned(p, StringName(x)):
 				left.append(x)
 		if not left.is_empty() and s.rng.next() < chance:
@@ -87,6 +89,26 @@ static func _named_offer(s: GameState, p: PlayerModel, type: StringName, lt: Loo
 	mem.first[type] = 1
 	mem.dry[type] = 0 if pink else dry + 1
 	return id
+
+
+## Brother Iris's two items (combat.js:525 malrecChest): a pink of his you don't have yet, the rest blues. They wait in the
+## last chest (owner, Dec 25), so opening it is the reward. His first one also lets the stable master sell you a horse.
+static func iris_chest(s: GameState, p: PlayerModel) -> Array[StringName]:
+	var pools: Dictionary = s.tuning.pools.get(String(p.cls.id), {})
+	var rares: Array = pools.get("rare", [])
+	var blues: Array = rares if not rares.is_empty() else pools.get("uncommon", [])
+	var left: Array = pools.get("iris", []).filter(func(x: String) -> bool: return not _owned(p, StringName(x)))
+	var out: Array[StringName] = []
+	if not left.is_empty():
+		out.append(StringName(s.rng.pick(left)))
+	for _tries in 12:
+		if out.size() >= 2 or blues.is_empty():
+			break
+		var id := StringName(s.rng.pick(blues))
+		if not out.has(id):
+			out.append(id)
+	p.loot_mem.first[&"malrec"] = 1
+	return out
 
 
 static func _blue_ready(s: GameState, p: PlayerModel, type: StringName) -> bool:

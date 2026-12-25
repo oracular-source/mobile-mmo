@@ -68,6 +68,10 @@ func _start(s: GameState) -> void:
 
 func _end(s: GameState) -> void:
 	on = false
+	for pid: int in chest.get("items", {}):   # walked out past the last chest: what was in it comes with you
+		if s.players.has(pid) and not chest.opened.has(pid):
+			for id: StringName in chest.items[pid]:
+				Bags.give(s, s.players[pid], id, 1, CHEST_LEVEL)
 	s.events.listeners.erase(_hear)
 	var floors: Array = rooms_of.keys().filter(func(id: String) -> bool: return rooms_of[id].map.instance)
 	for id: String in floors:

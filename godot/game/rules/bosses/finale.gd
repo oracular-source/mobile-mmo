@@ -186,7 +186,10 @@ func _won(s: GameState) -> void:
 	if p == null:
 		p = s.players.values()[0]
 	KillPayout.pay_later(s, _iris, p)
-	s.run.cleared(s, at)                             # the chest and the stairs out; it says dungeon_cleared
+	var chest := {}
+	for pid: int in s.players:
+		chest[pid] = LootRoller.iris_chest(s, s.players[pid])
+	s.run.cleared(s, at, chest)                       # the chest and the stairs out; it says dungeon_cleared
 
 
 ## Walking out, before the monsters are cleared (DungeonRun.leaving).
