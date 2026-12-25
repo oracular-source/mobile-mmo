@@ -15,5 +15,6 @@ var route: PackedVector2Array = []   # walks this loop
 var follow: SpawnPoint = null        # keeps beside this one's monster, at follow_at
 var follow_at: Vector2 = Vector2.ZERO
 var no_respawn: bool = false
+var no_loot: bool = false            # pays XP but no coin or items (world.js noLoot: the Prior's dead, the finale's two)
 var timer: float = 0.0               # seconds until it comes back (game time)
 var mob: MobModel = null

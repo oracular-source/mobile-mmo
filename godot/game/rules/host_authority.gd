@@ -26,14 +26,16 @@ func step(dt: float) -> void:
 	for sp in s.spawns:
 		if sp.mob == null and sp.timer < INF:
 			sp.timer -= dt
-			if sp.timer <= 0.0:
+			if sp.timer <= 0.0 and not Bosses.holds_respawn(s, sp):
 				s.spawn(sp)
 	for m: MobModel in s.mobs.duplicate():
 		if not m.dead:
 			MonsterBehaviours.tick_mob(s, m, dt)
 	FireWays.tick(s, dt)
-	Gates.tick(s)
+	if s.run.finale:
+		s.run.finale.tick(s, dt)
 	_run_timers()
+	AreaRooms.tick(s, dt)
 	s.time += dt
 	s.tick_n += 1
 	Travel.apply(s)
@@ -98,6 +100,8 @@ func _apply(p: PlayerModel, it: Intent) -> void:
 		Intent.Kind.RESPAWN:
 			if p.dead:
 				Combat.respawn(s, p)
+		Intent.Kind.LEAVE_RUN:
+			s.run.leave(s, p)
 		Intent.Kind.DEV:
 			if dev:
 				_dev(p, String(it.ability_id))
@@ -134,3 +138,5 @@ func _run_timers() -> void:
 			var m := s.mob(t.data.mob)
 			if m:
 				s.mobs.erase(m)
+		elif t.kind == &"call":                       # a boss script's own "a moment later": fn(state)
+			t.data.fn.call(s)

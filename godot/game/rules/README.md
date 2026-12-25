@@ -7,6 +7,7 @@ Monk's Feign Death) in the crossroads and the rat tunnel, solo.
 Checks: `godot --headless --path godot -s res://game/tests/step2_test.gd` (travel, bosses, bags, souls, saving; 1 s) and
 `.../pets_test.gd` (pets, charm, sleep, fear, feign, songs; 3 s).
 Checks: `godot --headless --path godot -s res://game/tests/step2_test.gd` (travel, bosses, bags, souls, saving; 1 s), `boss_summon_test.gd` (keys and Ironshell's shell; 1 s).
+Dungeon 1's rooms: `... -s res://game/tests/dungeon_rooms_test.gd` (doors, flood, seals, chests, the run; 8 s; needs both floors imported).
 
 ```
 godot --headless --path godot --import                                  # once (class names)
@@ -62,6 +63,7 @@ godot --headless --path godot -s res://game/tests/sim_class.gd -- --cls druid,mo
 | `gates.gd` | Barred gates (the chapel's east gate, lifted from inside, for good) and seals that open when a named falls (the Prior's flooded stairs, the Bellringer's gate). The walk grid is baked with them shut; opening one re-works only the tiles round it (`Pathing._patch`). |
 | `dungeon_run.gd` | One visit to Dungeon 1: fresh when you come in from outside, kept between its two floors (the dead stay dead, opened seals stay open). |
 | `bags.gd` | 16 squares, stacks, what waits when they're full. The only file that changes `PlayerModel.bags`. |
+| `dungeon/` | What rooms do. `dungeon_run.gd`: one trip through an instance (its dead, clock, last chest, stairs out), and the only place that keeps or resets what areas remember. `area_rooms.gd`: one area's doors, chests, water. `seal.gd`, `locked_room.gd`, `barred_gate.gd`, `room_chest.gd`, `flood.gd`: one job each. |
 | `../world/area_store.gd` | The one door to an area's map and its walk grid (worked out beforehand: `tools/godot_bake_areas.sh`). |
 | `../save/` | Saving, a listener: `save_schema.gd` owns every key and upgrade step, `save_file.gd` the file and its backup, `save_keeper.gd` when to write. |
 | `summon.gd` | Calling a named back with its key (`GameMap.summons`, from the map's `named` lines). |

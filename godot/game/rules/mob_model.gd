@@ -38,6 +38,7 @@ var deep_slow: float = 0.0           # Deep Slow (fork): Mind Rot ticks this muc
 var brawl: bool = false              # Evade with two or more on you: while lost, it swings at the others
 var on_death: Dictionary = {}        # Tiger Leap (fork): {t, by, ability}: that ability is ready again if it dies in time
 var cast_break: float = -1.0         # its spell was just broken; the next waits this much longer (a caster's behaviour reads it)
+var slow_cast: bool = false          # the attack slow on it slows its casting too (Hamstring's doesn't)
 var stun: float = 0.0
 var mez: float = 0.0
 var mez_deep: bool = false           # Deep Sleep: the first hit only stirs it
@@ -106,3 +107,8 @@ func reach() -> float:
 ## fx.js pad(m): how much farther than a standard 11 px monster this one stands; melee reaches add it.
 func pad() -> float:
 	return reach() - 11.0
+
+
+## fx.js:69: floating things (wisps) skim over the water.
+func wading(x: float) -> float:
+	return 1.0 if def.params.get("float", 0) else x

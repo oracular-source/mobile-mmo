@@ -22,7 +22,7 @@ static func load_map(id: String, tuning: RulesTuning) -> GameMap:
 	if not area.errors.is_empty():
 		return null
 	var m := GameMap.from_area(area, String(tuning.zone_of.get(id, id)))
-	Gates.shut_all(m)                             # part of the area as built: the walk grid is baked with its gates shut
+	AreaRooms.shut_as_built(m)                       # part of the area as built: the walk grid is baked with its gates shut
 	return m
 
 

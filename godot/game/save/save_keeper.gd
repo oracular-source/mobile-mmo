@@ -6,7 +6,7 @@ extends RefCounted
 
 const SOON := 1.0
 const EVERY := 10.0
-const KEEP := [&"mob_killed", &"loot", &"bags_changed", &"worn_changed", &"level_up", &"died", &"respawned", &"soul_back", &"area_changed"]
+const KEEP := [&"mob_killed", &"loot", &"bags_changed", &"worn_changed", &"level_up", &"died", &"respawned", &"soul_back", &"area_changed", &"bar_opened", &"souls_moved", &"chest_opened"]
 
 var file: SaveFile
 var data: Dictionary
@@ -29,6 +29,8 @@ func character(cls: StringName) -> Dictionary:
 func follow(s: GameState, player_id: int) -> void:
 	state = s
 	me = player_id
+	s.gates = data.gates if data.get("gates") is Dictionary else {}   # shared: a gate unbarred is in the next write
+	data.gates = s.gates
 	if not s.events.listeners.has(_on_event):   # a class switch follows the new character on the same game
 		s.events.listen(_on_event)
 

@@ -11,6 +11,7 @@ const LOOK := 4                      # path.js PATH_LOOK: tiles ahead it looks t
 const CACHE := 24
 const DIRS: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1),
 	Vector2i(1, 1), Vector2i(1, -1), Vector2i(-1, 1), Vector2i(-1, -1)]
+const FORWARD: Array[Vector2i] = [Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1), Vector2i(-1, 1)]   # each link once
 const SPOTS: Array[Vector2i] = [Vector2i(8, 8), Vector2i(3, 8), Vector2i(13, 8), Vector2i(8, 4), Vector2i(8, 13),
 	Vector2i(4, 4), Vector2i(12, 4), Vector2i(4, 13), Vector2i(12, 13)]   # path.js MOB_SPOTS
 
@@ -38,7 +39,7 @@ func step_toward(e: Actor, tx: float, ty: float, spd: float, dt: float) -> bool:
 	if d < 0.5:
 		return true
 	if map.slow_at(e.x, e.y):
-		spd *= slow_x
+		spd *= e.wading(slow_x)
 	var step := minf(d, spd * dt)
 	var vx := dx / d * step
 	var vy := dy / d * step
@@ -231,90 +232,86 @@ func steps_from(t: Vector2i) -> PackedInt32Array:
 func _sync() -> void:
 	if _built_version == map.version:
 		return
-	var known := _built_version >= 0
+	var behind := map.version - _built_version
+	var whole := _built_version < 0 or behind > map.changes.size()
 	_built_version = map.version
 	_fields.clear()
-	if known and map.changed.has_area():         # a gate opened: only the ground round it is worked out again
-		_patch(map.changed)
-		map.changed = Rect2i()
+	if not whole:
+		# A door shut or opened in play: only the tiles round it (a whole rebuild froze his phone, see warm()).
+		for r in map.changes.slice(map.changes.size() - behind):
+			_redo(r)
 		return
-	map.changed = Rect2i()
 	var n := map.w * map.h
 	_open.resize(n)
 	_open.fill(0)
 	_spot.resize(n * 2)
 	_no.resize(n)
 	_no.fill(0)
-	for y in map.h:
-		for x in map.w:
-			if map.is_water_tile(x, y):
-				continue
-			_find_spot(x, y)
-	for y in map.h:
-		for x in map.w:
-			if _open[y * map.w + x] == 0:
-				continue
-			for dd: Vector2i in [Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1), Vector2i(-1, 1)]:
-				if _ok(x + dd.x, y + dd.y) and not body_line(_sx(x, y), _sy(x, y), _sx(x + dd.x, y + dd.y), _sy(x + dd.x, y + dd.y)):
-					_no[y * map.w + x] |= _bit(dd.x, dd.y)
-					_no[(y + dd.y) * map.w + x + dd.x] |= _bit(-dd.x, -dd.y)
-	# Every step out of every tile, worked out once: a distance map is then plain array reads (was ~11 ms each on a PC,
-	# ~40-50 ms on his phone, every time a chased player crossed into a new tile: his Dec 20 18:02 report).
 	_nbr.resize(n * 8)
 	_nbr.fill(-1)
+	var all := Rect2i(0, 0, map.w, map.h)
+	_tiles(all)
 	for y in map.h:
 		for x in map.w:
-			if _open[y * map.w + x] == 0:
-				continue
-			for k in DIRS.size():
-				var dd: Vector2i = DIRS[k]
-				if _step(x, y, dd.x, dd.y):
-					_nbr[(y * map.w + x) * 8 + k] = (y + dd.y) * map.w + x + dd.x
+			for dd in FORWARD:
+				_edge(x, y, dd)
+	_steps(all)
 
 
-## Where a body fits in this tile, if it does.
-func _find_spot(x: int, y: int) -> void:
-	for s in SPOTS:
-		var px := x * T + s.x
-		var py := y * T + s.y
-		if not _wide(px, py) and not _wet3(px, py):
-			_open[y * map.w + x] = 1
-			_spot[(y * map.w + x) * 2] = s.x
-			_spot[(y * map.w + x) * 2 + 1] = s.y
-			return
-
-
-## The same work as _sync for the tiles round a change only (a whole area takes a phone about a second).
-func _patch(r: Rect2i) -> void:
+## The same three passes for the tiles a change can reach: a body is 3 px wide either side, so a tile's own spots and its
+## links reach one tile past the change, and a diagonal step reads the tiles beside it, one further.
+func _redo(r: Rect2i) -> void:
 	var all := Rect2i(0, 0, map.w, map.h)
-	for q in _tiles(r.grow(1).intersection(all)):
-		_open[q.y * map.w + q.x] = 0
-		if not map.is_water_tile(q.x, q.y):
-			_find_spot(q.x, q.y)
-	for q in _tiles(r.grow(2).intersection(all)):
-		var no := 0
-		if _ok(q.x, q.y):
-			for dd in DIRS:
-				if not _ok(q.x + dd.x, q.y + dd.y):
-					continue
-				var first := dd.y > 0 or dd == Vector2i(1, 0)      # always tried the same way round, as _sync does
-				var a := q if first else q + dd
-				var b := q + dd if first else q
-				if not body_line(_sx(a.x, a.y), _sy(a.x, a.y), _sx(b.x, b.y), _sy(b.x, b.y)):
-					no |= _bit(dd.x, dd.y)
-		_no[q.y * map.w + q.x] = no
-	for q in _tiles(r.grow(3).intersection(all)):
-		for k in DIRS.size():
-			var can := _ok(q.x, q.y) and _step(q.x, q.y, DIRS[k].x, DIRS[k].y)
-			_nbr[(q.y * map.w + q.x) * 8 + k] = (q.y + DIRS[k].y) * map.w + q.x + DIRS[k].x if can else -1
+	var near := r.grow(1).intersection(all)
+	_tiles(near)
+	for y in range(near.position.y, near.end.y):
+		for x in range(near.position.x, near.end.x):
+			for dd in FORWARD:
+				_edge(x, y, dd)
+				if not near.has_point(Vector2i(x, y) - dd):
+					_edge(x - dd.x, y - dd.y, dd)
+	_steps(near.grow(1).intersection(all))
 
 
-static func _tiles(r: Rect2i) -> Array[Vector2i]:
-	var out: Array[Vector2i] = []
+## Where in each tile a body fits, if anywhere.
+func _tiles(r: Rect2i) -> void:
 	for y in range(r.position.y, r.end.y):
 		for x in range(r.position.x, r.end.x):
-			out.append(Vector2i(x, y))
-	return out
+			_open[y * map.w + x] = 0
+			if map.is_water_tile(x, y):
+				continue
+			for s in SPOTS:
+				var px := x * T + s.x
+				var py := y * T + s.y
+				if not _wide(px, py) and not _wet3(px, py):
+					_open[y * map.w + x] = 1
+					_spot[(y * map.w + x) * 2] = s.x
+					_spot[(y * map.w + x) * 2 + 1] = s.y
+					break
+
+
+## Whether a body fits on the way between two neighbouring tiles.
+func _edge(x: int, y: int, dd: Vector2i) -> void:
+	var x2 := x + dd.x
+	var y2 := y + dd.y
+	if x < 0 or y < 0 or x >= map.w or x2 < 0 or x2 >= map.w or y2 >= map.h:
+		return
+	_no[y * map.w + x] &= ~_bit(dd.x, dd.y)
+	_no[y2 * map.w + x2] &= ~_bit(-dd.x, -dd.y)
+	if _ok(x, y) and _ok(x2, y2) and not body_line(_sx(x, y), _sy(x, y), _sx(x2, y2), _sy(x2, y2)):
+		_no[y * map.w + x] |= _bit(dd.x, dd.y)
+		_no[y2 * map.w + x2] |= _bit(-dd.x, -dd.y)
+
+
+## Every step out of every tile, worked out once: a distance map is then plain array reads (was ~11 ms each on a PC,
+## ~40-50 ms on his phone, every time a chased player crossed into a new tile: his Dec 20 18:02 report).
+func _steps(r: Rect2i) -> void:
+	for y in range(r.position.y, r.end.y):
+		for x in range(r.position.x, r.end.x):
+			var i := y * map.w + x
+			for k in DIRS.size():
+				var dd: Vector2i = DIRS[k]
+				_nbr[i * 8 + k] = (y + dd.y) * map.w + x + dd.x if _open[i] == 1 and _step(x, y, dd.x, dd.y) else -1
 
 
 ## The finished walk grid, for paths.bin.

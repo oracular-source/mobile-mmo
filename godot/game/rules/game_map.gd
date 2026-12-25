@@ -2,8 +2,9 @@ class_name GameMap
 extends RefCounted
 ## The one map API the rules use for collision, water, slow ground and sight. Built from an area's data
 ## (world/area_loader.gd, area.json) or as the web game's testing-grounds arena (js/map.js:104). Only map code changes
-## collision: a seal or a gate would call set_solid_rect here, never write the grid from elsewhere.
+## collision: a seal, a gate or a portcullis calls shut_tiles / open_tiles, rising water calls set_slow (rules/dungeon/).
 
+const HEAVY := {"fallen_bell": &"fallen bell", "bell_mold": &"bell mould"}   # world.js TOLL_COVER
 const T := 16                        # px per tile (core.js T)
 
 var id: String = ""
@@ -21,22 +22,34 @@ var wet_w: int = 0
 var water_tile := PackedByteArray()  # w * h, 1 = a water tile (walk code 2): never on a monster's path grid
 var wall_tile := PackedByteArray()   # w * h, 1 = blocks sight (tile tag "wall", path.js sightClear)
 var slow_tile := PackedByteArray()   # w * h, 1 = wading ground (fx.js moveToward)
+var pillar_tile := PackedByteArray()  # w * h, 1 = a wall tile that is a single pillar (heavy_at names it)
+var covers: Array[Dictionary] = []   # {rect, name}: heavy things that stop the Bellringer's toll (heavy_at)
 var display_name: String = ""
 var enter_text: String = ""          # what the log says when you walk in
 var holes: Array[Vector2] = []       # rat holes in the walls: the open floor just below each
 var exits: Array = []                # the ways out (area.json exits: to, at, trigger_tiles or pit_px, arrive_px)
 var exit_tiles: Dictionary = {}      # Vector2i tile -> index in exits
 var npcs: Array = []                 # townsfolk where they stand (area.json npcs_px), looks only for now
-var objects: Array = []              # buildings and props (area.json objects), for rules that ask what stands where
-var bars: Array = []                 # gates barred from one side (area.json bars)
-var seals: Array = []                # ways shut until a named falls (area.json seals)
 var joins: Array = []                # borders that meet the next area tile for tile (area.json join)
-var instance: bool = false           # a dungeon: a fresh run each time you come in from outside
 var fence_tile := PackedByteArray()  # w * h, 1 = a wall or fence: a shout does not carry past
 var spawns: Array = []               # the area's spawn lines (area.json), read by GameState.load_spawns
+var version: int = 0                 # bumps when collision changes, so path grids follow
+var changes: Array[Rect2i] = []      # the tiles of the last changes, one per version step: pathing redoes only those
+var open_tile := PackedByteArray()   # w * h, 1 = open floor as built (walk code 0): what a flood can cover
+# What the rooms are made of (area.json), read by rules/dungeon/.
+var instance: bool = false           # Dungeon 1's floors: a fresh run every time you walk in
+var start_exit: String = ""          # the exit you come in by when nothing else says so
+var objects: Array = []              # {kind, tile, size, blocks...}
+var named: Array = []                # {name, type, spawn (index in spawns)}
+var chests: Array = []
+var seals: Array = []
+var lockins: Array = []
+var bars: Array = []
+var finale: Dictionary = {}          # {x0, y0, x1, y1, ring} in tiles; empty = no finale here
+var out_stairs: Dictionary = {}      # {tx, ty}; empty = none
+var _under: Dictionary = {}          # shut tile -> its pixels as built, put back when it opens
+var _slow0 := PackedByteArray()      # wading ground as built
 var summons: Array[Dictionary] = []  # where a key calls a named back (summon.gd): {type, spawn, key, object, tiles: Rect2i}
-var changed := Rect2i()              # the tiles changed since the walk grid was last worked out
-var version: int = 0                 # bumps when collision changes, so path grids rebuild
 
 
 ## A Zone 1 area from its imported data. `area` is world/area_loader.gd's object.
@@ -64,7 +77,10 @@ static func from_area(area: RefCounted, zone_id: String) -> GameMap:
 	m.water_tile.resize(m.w * m.h)
 	m.wall_tile.resize(m.w * m.h)
 	m.fence_tile.resize(m.w * m.h)
+	m.pillar_tile.resize(m.w * m.h)
 	m.slow_tile = area.slow.duplicate()
+	m._slow0 = area.slow.duplicate()
+	m.open_tile.resize(m.w * m.h)
 	for ty in m.h:
 		var row: String = area.tiles[ty]
 		for tx in m.w:
@@ -73,6 +89,11 @@ static func from_area(area: RefCounted, zone_id: String) -> GameMap:
 			var tags: Array = lg.get("tags", [])
 			m.wall_tile[ty * m.w + tx] = 1 if tags.has("wall") else 0
 			m.fence_tile[ty * m.w + tx] = 1 if tags.has("wall") or tags.has("border") else 0
+			m.open_tile[ty * m.w + tx] = 1 if area.walk[ty * m.w + tx] == 0 and lg.get("walk", false) else 0
+			m.pillar_tile[ty * m.w + tx] = 1 if lg.get("name", "") == "pillar" else 0
+	for o: Dictionary in area.objects:
+		if HEAVY.has(o.kind):                        # its box, a little inside its tiles (world.js:822)
+			m.covers.append({"name": HEAVY[o.kind], "rect": Rect2(o.tile[0] * T + 3, o.tile[1] * T + 4, o.size[0] * T - 6, o.size[1] * T - 4)})
 	m.spawns = area.spawns
 	for n: Dictionary in area.named:
 		if n.summon == "" or n.key == "":
@@ -82,18 +103,24 @@ static func from_area(area: RefCounted, zone_id: String) -> GameMap:
 				m.summons.append({"type": StringName(n.type), "spawn": int(n.spawn), "key": StringName(n.key), "object": StringName(n.summon),
 					"tiles": Rect2i(int(o.tile[0]), int(o.tile[1]), int(o.size[0]), int(o.size[1]))})
 				break
-	m.objects = area.objects
 	m.npcs = area.npcs
-	m.bars = area.bars
-	m.seals = area.seals
 	m.joins = area.joins
-	m.instance = bool(area.info.get("instance"))
 	m.display_name = area.name
 	var enter: Variant = area.info.get("enter")
 	m.enter_text = enter if enter is String else ""
 	for h: Dictionary in area.rat_holes:
 		m.holes.append(Vector2(h.x, h.y))
 	m.exits = area.exits
+	m.instance = bool(area.info.get("instance"))
+	m.start_exit = str(area.info.get("start_exit"))
+	m.objects = area.objects
+	m.named = area.named
+	m.chests = area.chests
+	m.seals = area.seals
+	m.lockins = area.lockins
+	m.bars = area.bars
+	m.finale = area.finale if area.finale is Dictionary else {}
+	m.out_stairs = area.out_stairs if area.out_stairs is Dictionary else {}
 	for i in m.exits.size():
 		for t: Array in m.exits[i].get("trigger_tiles", []):
 			m.exit_tiles[Vector2i(int(t[0]), int(t[1]))] = i
@@ -123,39 +150,105 @@ static func arena() -> GameMap:
 	for b: Vector2i in [Vector2i(1, 1), Vector2i(24, 1), Vector2i(1, 18), Vector2i(24, 18), Vector2i(13, 1), Vector2i(13, 18)]:
 		m.set_solid_rect(b.x * T, b.y * T, T, T, 1)
 	m.version = 0
-	m.changed = Rect2i()
+	m.changes.clear()
 	return m
 
 
-## The only writer of collision (a seal shutting, a gate opening, a bell swinging would come through here).
+## The only writer of collision.
 func set_solid_rect(x0: int, y0: int, rw: int, rh: int, v: int) -> void:
 	for y in range(maxi(0, y0), mini(h_px, y0 + rh)):
 		for x in range(maxi(0, x0), mini(w_px, x0 + rw)):
 			solid[y * w_px + x] = v
-	_changed(x0, y0, rw, rh)
+	_changed(Rect2i(floori(x0 / float(T)), floori(y0 / float(T)), ceili(rw / float(T)) + 1, ceili(rh / float(T)) + 1))
 
 
-## A rectangle of the grid as it is now, and putting it back (a gate that shuts and opens again).
-func get_solid_rect(r: Rect2i) -> PackedByteArray:
-	var out := PackedByteArray()
+## Tiles shut whole: a slab, a gate, a portcullis (world.js setDoor). Sight still goes over them, as on the web.
+func shut_tiles(r: Rect2i) -> void:
+	var any := false
+	for ty in range(maxi(0, r.position.y), mini(h, r.end.y)):
+		for tx in range(maxi(0, r.position.x), mini(w, r.end.x)):
+			var t := Vector2i(tx, ty)
+			if _under.has(t):
+				continue
+			any = true
+			var was := PackedByteArray()
+			was.resize(T * T)
+			for j in T:
+				for i in T:
+					var k := (ty * T + j) * w_px + tx * T + i
+					was[j * T + i] = solid[k]
+					solid[k] = 1
+			_under[t] = was
+	if any:
+		_changed(r)
+
+
+## Shut tiles open again, exactly as they were built.
+func open_tiles(r: Rect2i) -> void:
+	var any := false
+	for ty in range(maxi(0, r.position.y), mini(h, r.end.y)):
+		for tx in range(maxi(0, r.position.x), mini(w, r.end.x)):
+			var t := Vector2i(tx, ty)
+			if not _under.has(t):
+				continue
+			any = true
+			var was: PackedByteArray = _under[t]
+			for j in T:
+				for i in T:
+					solid[(ty * T + j) * w_px + tx * T + i] = was[j * T + i]
+			_under.erase(t)
+	if any:
+		_changed(r)
+
+
+## Something solid comes to stand here (px): the Bellringer's fallen bell. Hands back what was there, for take_away.
+func stand_here(r: Rect2i) -> PackedByteArray:
+	var was := PackedByteArray()
 	for y in range(r.position.y, r.end.y):
-		out.append_array(solid.slice(y * w_px + r.position.x, y * w_px + r.end.x))
-	return out
+		was.append_array(solid.slice(y * w_px + r.position.x, y * w_px + r.end.x))
+	set_solid_rect(r.position.x, r.position.y, r.size.x, r.size.y, 1)
+	return was
 
 
-func put_solid_rect(r: Rect2i, was: PackedByteArray) -> void:
-	var i := 0
-	for y in range(r.position.y, r.end.y):
-		for x in range(r.position.x, r.end.x):
-			solid[y * w_px + x] = was[i]
-			i += 1
-	_changed(r.position.x, r.position.y, r.size.x, r.size.y)
+func take_away(r: Rect2i, was: PackedByteArray) -> void:
+	for y in r.size.y:
+		for x in r.size.x:
+			solid[(r.position.y + y) * w_px + r.position.x + x] = was[y * r.size.x + x]
+	_changed(Rect2i(r.position / T, r.size / T + Vector2i(2, 2)))
 
 
-func _changed(x0: int, y0: int, rw: int, rh: int) -> void:
+func is_shut(tx: int, ty: int) -> bool:
+	return _under.has(Vector2i(tx, ty))
+
+
+## Open floor right now: built open, nothing shut on it.
+func is_open(tx: int, ty: int) -> bool:
+	return tx >= 0 and ty >= 0 and tx < w and ty < h and open_tile[ty * w + tx] == 1 and not is_shut(tx, ty)
+
+
+## Wading ground on or off. Walk grids don't care (slow ground is still walked over), so nothing is worked out again.
+func set_slow(tx: int, ty: int, on: bool) -> void:
+	slow_tile[ty * w + tx] = 1 if on else 0
+
+
+## Water that was there from the start (the Prior's pool), as opposed to a flood.
+func slow_as_built(tx: int, ty: int) -> bool:
+	return _slow0[ty * w + tx] == 1
+
+
+## Everything as built again: every shut tile open, every flood gone. A dungeon run that is over ends here, so walking in
+## again needs no reload.
+func restore() -> void:
+	for t: Vector2i in _under.keys():
+		open_tiles(Rect2i(t, Vector2i.ONE))
+	slow_tile = _slow0.duplicate()
+
+
+func _changed(r: Rect2i) -> void:
 	version += 1
-	var t := Rect2i(floori(x0 / float(T)), floori(y0 / float(T)), 0, 0).expand(Vector2i(ceili((x0 + rw) / float(T)), ceili((y0 + rh) / float(T))))
-	changed = changed.merge(t) if changed.has_area() else t
+	changes.append(r)
+	if changes.size() > 64:              # a grid further behind than this is simply built again
+		changes.pop_front()
 
 
 ## map.js blocked(): off the map counts as solid.
@@ -185,6 +278,19 @@ func slow_at(px: float, py: float) -> bool:
 	if tx < 0 or ty < 0 or tx >= w or ty >= h:
 		return false
 	return slow_tile[ty * w + tx] == 1
+
+
+## Something heavy standing here that stops a wave rolling along the floor: "wall", "pillar", a cover's name, or "".
+func heavy_at(px: float, py: float) -> StringName:
+	var i := floori(py / T) * w + floori(px / T)
+	if px < 0.0 or py < 0.0 or px >= w_px or py >= h_px:
+		return &""
+	if wall_tile[i] == 1:
+		return &"pillar" if not pillar_tile.is_empty() and pillar_tile[i] == 1 else &"wall"
+	for c in covers:
+		if (c.rect as Rect2).has_point(Vector2(px, py)):
+			return c.name
+	return &""
 
 
 func is_water_tile(tx: int, ty: int) -> bool:
