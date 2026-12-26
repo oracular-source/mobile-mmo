@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://blur4x0p7co18"
-path="res://.godot/imported/6f1cc72456a8.png-397871008c6b9ead64c590de3957c015.ctex"
+uid="uid://bcgf3kf2ogcec"
+path="res://.godot/imported/38178e8c543e.png-21dfaa9243c504257937b19c541e40cb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/boar_cave/things/6f1cc72456a8.png"
-dest_files=["res://.godot/imported/6f1cc72456a8.png-397871008c6b9ead64c590de3957c015.ctex"]
+source_file="res://assets/boar_cave/things/38178e8c543e.png"
+dest_files=["res://.godot/imported/38178e8c543e.png-21dfaa9243c504257937b19c541e40cb.ctex"]
 
 [params]
 

@@ -1420,7 +1420,7 @@ Replaces every older Skeleton King note above. Scripts: `tools/king2/draw.py` (k
 - Same earths and darkness as before, only a hair warmer (redder clashed with the tan walls); tone in 2 px crumbs; the road's folds at the slide's foot, along the walls and in patches. Worn runs and damp spots stay smooth.
 - **Old bones down here are the gnawed heaps, never the black-boxed skull** (it read as an icon lying on the floor). Live.
 
-### The boar cave to match (BOAR4, DRAFT Dec 26, `js/boarcave4.js`, only with `?boar4=1`)
+### The boar cave to match (BOAR4, live in Godot Dec 26, owner: "Everything looks good"; `js/boarcave4.js`, `?boar4=1`)
 - **Floor:** the tunnel's earths and the road's folds, by reason: on the slope down from daylight, wallowed round the straw, rooted up along the walls (`BOAR4_ROOT`); trodden smooth between (`BOAR4_RUNS`), with split hoof prints: two short marks side by side, far edge lit, left and right of the path in turn.
 - **Walls:** the rat tunnel's broken faces (`tun2Walls`) without its own dressing. **Boulders, pillars and the mouth in Wolfwood:** black swapped for their own dark. Light, props, tiles and collision unchanged.
 
