@@ -3,25 +3,16 @@
  "title": "Art 2 lane",
  "clips": [
   {
-   "version": "v0.977",
+   "version": "v0.979",
    "date": "2026-12-26",
    "lane": "art2",
-   "tag": "Road",
-   "file": "v0.977-road-tunnel-dirt.gif",
-   "title": "DRAFT: the road to Gnawbone's hole: today on top, tunnel dirt below",
-   "note": "Darker and muddier the closer you get to the hole, paler back at the crossroads. The grass is unchanged; it looks right beside it.",
+   "tag": "Ground",
+   "file": "v0.979-road-mudslide-grass.gif",
+   "title": "DRAFT: the road like the mudslide, plus a small grass pass: today on top, new below",
+   "note": "Road: the mudslide's own clay colours, broken folds and clods, heaviest by the hole and calmer at the crossing. Grass: same patches and darkness, with softer edges, lit blades and shaded undersides; bare spots are the same dirt as the road.",
    "ask": [
-    "1. Use this dirt for every road and path in Zone 1? My pick: yes, and leave the grass as it is."
+    "1. Put this road and grass everywhere in Zone 1? My pick: yes to both, as a set."
    ]
-  },
-  {
-   "version": "v0.977",
-   "date": "2026-12-26",
-   "lane": "art2",
-   "tag": "Horses",
-   "file": "v0.977-horse-black.gif",
-   "title": "FIXED: the black horse has black legs",
-   "note": "A thin off-white ankle just above each hoof, and grey hooves so his feet still read."
   }
  ],
  "sub": "Only new work you haven't passed yet. Each question sits right under its clip. Once you pass something, it leaves this page."

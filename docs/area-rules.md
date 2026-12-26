@@ -1399,6 +1399,7 @@ Replaces every older Skeleton King note above. Scripts: `tools/king2/draw.py` (k
 - **Colours:** `COATS` in tools/horse_draft.py (base, light, shade, deep, mane, blaze, socks, nose). The black horse is blue-black, always lighter than the black outline so his shape reads at night, with off-white mane, tail and blaze; **legs black** with a 1-2 px off-white ankle right above a grey hoof (owner, Dec 26; colour `a`), the far pair's ankles darker.
 - **A walk goes by the ground covered, not the clock** (owner, Dec 24): one of the 8 pictures every 2 px, so hooves never slide.
 
-### DRAFT, the road in the tunnel's dirt (ROAD2, Dec 26; `g3Road`, js/area.js)
-- Four close browns in soft blobs, trodden paler in patches (never a line down the middle), damp hollows, short scrapes (a lit dab over a dark one), clods and pebbles in little groups mostly at the sides, each with a lit top and a dark underside. Grass creeps in at a ragged edge.
-- One colour range slides from road brown to the tunnel's own over about 9 tiles before the sinkhole, so there is no seam.
+### DRAFT, the road like the mudslide, and a small grass pass (ROAD2, Dec 26; `g3Road`, `g3Grass`, js/area.js)
+- **Road (his reference: the mudslide at the mouth of Gnawbone's hole):** its seven clays (#1f181e to #8a6e50), tone broken into 2 px crumbs, slumped folds about 7 px apart with a lit crest and a dark foot, clods with a lit top on them. Folds only in patches: by the hole, at the road's sides, here and there; trodden earth between. They bend and break off: straight ones read as planks, all over they would read as cobbles.
+- **Grass (small on purpose):** same patches, same places, same darkness. Patch colours pulled a quarter closer together (they read as camouflage); blades of the patch behind reach over its edge; each lush patch lit on its far edge and shaded on its near one; short blades in loose drifts (lit tip, dark foot) with calm ground between. Bare spots use the road's dirt.
+- **Rule: ground gets the same light as buildings and props: lit top, dark underside.**
