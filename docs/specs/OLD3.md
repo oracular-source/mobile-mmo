@@ -4,5 +4,5 @@ About 140 pictures: `tools/old3/{graveb,graves,camp,chapel,crypt,cross}.py` -> `
 **In Godot (Dec 26):** the exporters that draw areas (`godot_export_area/wind/life/map/rooms/portraits.py`) open the web game with `?old3=1`, so every later refresh keeps the new props. Refreshed: graveyard, wolfwood, chapel, crypt, rat_tunnel, crossroads, town1, dungeon1_f2 (only `collision` changed in area.json). After a prop's outline changes, also run `node tools/godot_slide_walks.js`. Look at spots with `screen/tests/spot_shots.tscn`.
 **Tied to the map:** bone-wall pieces, den bones, glow caps and banners are matched to their tiles; move one on a map and update its list in the .py.
 **Keep dark:** the bell tower's arch (x 17-30, y -11 to -2): the swinging bell paints that box.
-**Weak:** the fence running up the screen reads thin; the scratched-out eye on the shrine is a red scrawl; the crypt's webs are faint; the shrine's solid foot grew 14 -> 26 px; the paddock's west side is knobbly.
-**Left, still black-lined:** the chapel's cloister columns (tile `pillar`, `drawColumn`) and its barred east gate.
+**Weak:** the crypt's webs are faint; the shrine's solid foot grew 14 -> 26 px; the paddock's west side is knobbly.
+**Left:** nothing; the cloister's columns, the barred gate, the side fence and the shrine's eye were done Dec 26 (OLD4). The gate's pictures reach Godot through `godot_export_rooms.py shared`.

@@ -43,9 +43,7 @@ one('box_shut',chest({small:true}));one('box_open',chest({small:true,open:true})
 for(const k of['prior','foundry'])one('gate_'+k,()=>g.drawImage(d1GateImg(k),0,0));
 one('slot',f=>{f(-3,-3,38,4,'#2a2f39');f(-3,-3,38,1,'#626775');f(-3,1,38,1,'#14161d')});
 // A gate barred from one side (render.js renderFrame, BA.bars), from its tile's top left.
-const bar=open=>f=>{f(-1,-6,3,22,'#0b0a0f');f(14,-6,3,22,'#0b0a0f');f(0,-5,1,20,'#84848e');f(15,-5,1,20,'#5a5a64');
-  if(!open){f(1,-3,14,18,'#0b0a0f');f(2,-2,12,16,'#4a3222');[4,7,10].forEach(i=>f(2+i,-2,1,16,'#2a1a12'));f(1,4,14,3,'#0b0a0f');f(1,5,14,1,'#7a5a42');f(3,4,2,3,'#2b2738');f(11,4,2,3,'#2b2738')}
-  else{f(1,-3,3,18,'#0b0a0f');f(2,-2,1,16,'#4a3222');f(12,-3,3,18,'#0b0a0f');f(13,-2,1,16,'#4a3222');f(-4,13,8,2,'#0b0a0f');f(-3,13,6,1,'#7a5a42')}};
+const bar=open=>f=>o3Pic(f,0,0,'ch_bar_'+(open?'open':'shut')); // OLD4: pictures (tools/old3/chapel.py), the gate seen from its end
 one('bar_shut',bar(false));one('bar_open',bar(true));
 // The stairs out (render.js drawOutStairs), from the top left of their left tile, 30 a second until they stand still.
 const S={tx:0,ty:0,t0:0};for(let i=0;i<STEP_N;i++)S['p'+i]=1;

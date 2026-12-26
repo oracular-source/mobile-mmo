@@ -2324,3 +2324,8 @@ ROAD2. **The crossroads' dirt (and maybe grass) after the rat tunnel's dirt (own
 ## Moved Dec 26 (Godot 1, XPGODOT1)
 - **Godot 1 Dec 26** **Playing together in every area, together or apart, Dungeon 1 and its bosses too; monsters tougher for two** (MPGODOT1, build s2612260700).
 - Art 2 Dec 26: Godot: the black horse's legs are black, with a thin pale ankle and grey hooves
+
+## Lines moved Dec 26 (Art 1, OLD4)
+- Godot 2 Dec 25: Godot: the new start screen: your characters round the campfire, the stone title with the blinking eye, a page for new characters, names (build s2612260707)
+- Godot 1 Dec 26: Godot: tap a friend to heal them; Barkskin, Spirit Ward and a Bard's songs help friends beside you (build s2612260753)
+- **Godot 1 Dec 26** **Heal and buff a friend: tap them or their row** (MPGODOT1, build s2612260753); the kill speed gap explained, nothing changed (KILLSPEED1).

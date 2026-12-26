@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d2vehksamc2cl"
-path="res://.godot/imported/2bd6d52089e8.png-9ffc504d7127686c723d810a452c67a2.ctex"
+uid="uid://cbe57f0p8ice"
+path="res://.godot/imported/4876e593a98c.png-29b84bcf76d0e54176615f79f8b86eb0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/chapel/things/2bd6d52089e8.png"
-dest_files=["res://.godot/imported/2bd6d52089e8.png-9ffc504d7127686c723d810a452c67a2.ctex"]
+source_file="res://assets/chapel/things/4876e593a98c.png"
+dest_files=["res://.godot/imported/4876e593a98c.png-29b84bcf76d0e54176615f79f8b86eb0.ctex"]
 
 [params]
 

@@ -3,6 +3,57 @@
  "title": "Art lane",
  "clips": [
   {
+   "version": "v0.997",
+   "date": "2026-12-26",
+   "lane": "animation",
+   "tag": "live",
+   "file": "v0.997-old4-columns.gif",
+   "title": "IN GAME: the chapel's cloister columns, before and now",
+   "note": "Round stone columns with no black lines; broken ones stand where they always did. Filmed in the Godot build, true light.",
+   "ask": [
+    "Are all four done: the columns, the gate, the side fence and the shrine's eye? My pick: yes."
+   ]
+  },
+  {
+   "version": "v0.997",
+   "date": "2026-12-26",
+   "lane": "animation",
+   "tag": "live",
+   "file": "v0.997-old4-gate.gif",
+   "title": "IN GAME: the barred east gate, shut and open",
+   "note": "You see it from its end because that wall runs up the screen. Open, it swings back against its post and the bar lies on the ground. Filmed in the Godot build, true light."
+  },
+  {
+   "version": "v0.997",
+   "date": "2026-12-26",
+   "lane": "animation",
+   "tag": "live",
+   "file": "v0.997-old4-fence-west.gif",
+   "title": "IN GAME: the graveyard's west fence, before and now",
+   "note": "Wider, with slanted bars you see grass through, and a post every five steps. Filmed in the Godot build, true light.",
+   "ask": [
+    "Should the fence that runs across the screen get the same regular posts? My pick: no, it already reads."
+   ]
+  },
+  {
+   "version": "v0.997",
+   "date": "2026-12-26",
+   "lane": "animation",
+   "tag": "live",
+   "file": "v0.997-old4-fence-creek.gif",
+   "title": "IN GAME: the fence by the creek, before and now",
+   "note": "Filmed in the Godot build, true light."
+  },
+  {
+   "version": "v0.997",
+   "date": "2026-12-26",
+   "lane": "animation",
+   "tag": "live",
+   "file": "v0.997-old4-shrine.gif",
+   "title": "IN GAME: the shrine's scratched-out eye, before and now",
+   "note": "Same painted eye as the chapel well, with one gouge across it. Filmed in the Godot build, true light."
+  },
+  {
    "version": "v0.991",
    "date": "2026-12-26",
    "lane": "animation",

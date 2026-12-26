@@ -295,17 +295,22 @@ def hpanel(name,xs=(2,7,12),x0=0,x1=16,kind=''):
 def fence():
     for k in('','lean','bent','snap','gone','sag','rust','ivy'): hpanel('fh'+('_'+k if k else ''),kind=k)
     hpanel('fh_l',(2,),0,7);hpanel('fh_r',(12,),9,16)
-    def vert(name,y0,y1,kind=''): # end on: the rail runs up the picture, a spearhead stands on it every 8 px
-        g=G();sh=[]
-        for y in range(y0,y1): g.px(6,y,'t' if y%8<6 else 's');g.px(7,y,'s');g.px(8,y,'q')
+    def vert(name,y0,y1,kind=''): # end on (OLD4: a line of spearheads read as a thread): the top rail runs up at x 4-5, the foot rail at
+        g=G();sh=[]               # x 10-11, and each bar slants down from its spearhead to the foot rail, so grass shows between them
+        for y in range(y0,y1): g.px(10,y,'s');g.px(11,y,'q')
+        for b in(-8,0,8):
+            l=1 if kind=='lean' and b==8 else 0
+            for j,(x,c) in enumerate([(6,'t'),(7,'t'),(8,'t'),(9,'t'),(10,'u')]):
+                if y0<=b+3+j<y1: g.px(x,b+3+j,c)
+        for y in range(y0,y1): g.px(4,y,'t');g.px(5,y,'q')
         for b in(0,8):
             l=1 if kind=='lean' and b==8 else 0
-            for j,row in enumerate(['..u..','.uts.','uttsq','qtsrq','.srq.','.tsq.']):
+            for j,row in enumerate(['..u..','.uut.','uutts','.uts.','.tsq.']):
                 for i,c in enumerate(row):
-                    if c!='.' and y0<=b+j<y1: g.px(5+i+l,b+j,c)
-            if y0<=b+5<y1: sh+=[(9,b+5,3,1),(10,b+6,3,1)]
-        if kind=='rust': g.put(7,3,['S','S','R','R']);g.put(6,12,['SR','.S','.R'])
-        if kind=='ivy': g.put(5,2,['.hi','ihgh','.hih','hig.','.ihh','.hg'])
+                    if c!='.' and y0<=b+j<y1: g.px(3+i+l,b+j,c)
+            if y0<=b+5<y1: sh+=[(12,b+7,2,1)]
+        if kind=='rust': g.put(5,5,['S','S','R','R']);g.put(9,11,['SR','.S','.R'])
+        if kind=='ivy': g.put(4,2,['.hi....','ihgh.i.','.hihhih','hig.hig','.ihhihh','.hg..hg'])
         g.save(name,sh=sh)
     for k in('','rust','lean','ivy'): vert('fv'+('_'+k if k else ''),0,16,k)
     vert('fv_up',0,12);vert('fv_dn',5,16)
@@ -316,7 +321,7 @@ def fence():
     # in the creek: the same bars standing in the stream
     g=G();g.put(0,0,[]) 
     v=SET['o3_fv'];g.put(v['ox'],v['oy'],v['rows'])
-    for y in(2,7,12): g.put(1,y,['5555']);g.put(11,y+1,['5555'])
+    for y in(2,7,12): g.put(0,y,['5555']);g.put(12,y+1,['555'])
     g.save('fw_v');g=G();rails(g,0,16)
     for x in(2,7,12): bar(g,x,1,12);g.put(x-1,13,['5555'])
     g.save('fw_h')
@@ -330,8 +335,8 @@ def fence():
     g.save('fg_panel',sh=[(1,21,16,1)],floor=[(4,17,'g.h'),(8,22,'h'),(11,17,'h.g')])
     g=G();g.put(3,14,['tttttttuu','.qqqqqqqq']);g.save('fg_bar',sh=[(4,16,8,1)])
     v=SET['o3_fv']['rows']
-    g=G();g.put(7,0,['sq','sq','sq','tq','.u']);g.save('fg_up')
-    g=G();g.put(7,10,['u.','tq','sq','sq','sq','sq']);g.save('fg_dn')
+    g=G();g.put(4,0,['tq','tq','tq','.t']);g.put(10,0,['sq','sq','sq','sq','tq','.s']);g.save('fg_up')
+    g=G();g.put(4,10,['u.','tq','tq','tq','tq','tq']);g.put(10,11,['t.','sq','sq','sq','sq']);g.save('fg_dn')
     g=G()
     for x in(-2,3): g.run(x,-1,1,16,'t');g.run(x+1,-1,1,16,'q')
     for y in(1,11): g.run(-7,y,13,1,'s');g.run(-7,y+1,13,1,'q');g.put(-9,y,['ut'])
@@ -411,7 +416,7 @@ function o3Grave(R,bx,by,r,tx,ty){ // drawGrave with the new edge colours
   if(c>0.85){R(bx+4,by+13,1,1,'#7a5a62');R(bx+6,by+13,1,1,'#8a6a4a');R(bx+5,by+12,1,1,'#4a5a3a')}}
 function o3Fence(R,bx,by,l,rt,up,dn,grate,tx,ty){
   const vert=up||dn;if(grate){o3Pic(R,bx,by,vert?'fw_v':'fw_h');return}
-  const h=ah(tx,ty,90),post=!(l&&rt&&!vert)&&!(up&&dn&&!l&&!rt),P=(n)=>o3Pic(R,bx,by,n);
+  const h=ah(tx,ty,90),post=!(l&&rt&&!vert)&&!(up&&dn&&!l&&!rt&&ty%%5) /* OLD4: a run up the screen has a post every five tiles */,P=(n)=>o3Pic(R,bx,by,n);
   if(!post&&!vert){P(h<0.26?['fh_bent','fh_snap','fh_gone'][Math.floor(ah(tx,ty,92)*3)]:ah(tx,ty,91)<0.08?'fh_sag':ah(tx,ty,98)<0.12?'fh_ivy':ah(tx,ty,96)<0.35?'fh_rust':ah(tx,ty,95)<0.2?'fh_lean':'fh');return}
   if(!post){P(h<0.12?'fv_lean':ah(tx,ty,98)<0.12?'fv_ivy':ah(tx,ty,96)<0.3?'fv_rust':'fv');return}
   if(up)P('fv_up');if(l)P('fh_l');if(rt)P('fh_r');if(dn)P('fv_dn');P(ah(tx,ty,99)<0.5?'fpost1':'fpost0')}

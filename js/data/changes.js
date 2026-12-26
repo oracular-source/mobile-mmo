@@ -4,6 +4,8 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 26',items:[
+    'New version (Godot): the chapel\'s cloister has new stone columns, some snapped off, and its east gate is a proper barred gate that swings open against the wall. The graveyard\'s iron fence is sturdier along the sides, and you can make out the eye on the pilgrims\' shrine.',
+    'New version (Godot): small pools lie between the reeds in the marsh, by the creek and round the graveyard\'s pond, and the puddles in the rat tunnel and Dungeon 1 ripple now. In the crypt, about half the holes in the floor are loose dirt on the stones instead.',
     'Godot: sitting by a campfire, or the chapel shrine, rests you twice as fast. Crypt bats pay a little less experience, as they should.',
     'New version (Godot): small pools lie between the reeds in the marsh, by the creek and round the graveyard\'s pond, and the puddles in the rat tunnel and Dungeon 1 ripple now. In the crypt, about half the holes in the floor are loose dirt on the stones instead. The old skulls in its corners are proper bone piles.',
     'New version (Godot): the Drowned Prior and the Bellringer each have a pink of their own now, the Prior\'s Sodden Hood and the Bell-bronze Ring. Plain stats, any class, and easier to get than their purples.',

@@ -81,8 +81,9 @@ def shrine():
     # the post: a lit left arris, a dark right side
     c.r(11, -1, 9, 10, S[3]); c.r(11, -1, 1, 10, S[4]); c.r(12, -1, 1, 10, S[4]); c.r(17, -1, 2, 10, S[2]); c.r(19, -1, 1, 10, S[1]); c.r(11, -1, 9, 1, S[2])
     c.r(12, 8, 7, 1, S[2]); c.p(12, 8, M[1]); c.p(11, 8, M[2]); c.p(11, 7, M[1])
-    # the cult's eye daubed on it, run, then scratched out with a stone
-    c.art(12, 2, {'r': DAUB, 'd': DAUBD, 'k': PUP, 's': S[5]}, ['..rrr..', '.r.kr.s', 'r.rksr.', '.rrsrr.', '..s.d..', '.s..d..'])
+    # the cult's eye painted on it (OLD4: the same eye as on the well, whole enough to read), one long gouge of bare stone dragged across it
+    c.art(11, 1, {'p': PALE, 'q': PALED, 'r': IRIS, 'k': PUP, 'd': DAUB, 'e': DAUBD, 's': S[6], 't': S[1]},
+          ['..eeeee.s', '.eppppest', 'eqprrrste', 'epprkstpe', 'eqprrstqe', '.eppstpe.', '..estee..', '..std....'])
     # the box: moulded sill, side walls, an arched niche
     c.r(6, -14, 18, 13, S[3]); c.r(6, -14, 3, 12, S[5]); c.r(8, -14, 1, 12, S[4]); c.r(21, -14, 2, 12, S[2]); c.r(23, -14, 1, 12, S[1])
     c.r(5, -3, 20, 2, S[4]); c.r(5, -3, 19, 1, S[6]); c.r(5, -2, 20, 1, S[2]); c.r(23, -2, 2, 1, S[1])
@@ -476,6 +477,75 @@ def face(c, L, Rx, v, key):
             top = y < 10; js = j1 if top else j2; k = sum(x >= q for q in js); r0 = 6 if top else 11
             t = 2 + (h(k, key, 8 + top) > .45) if 0 < k < 2 else 2
             c.p(x, y, CO[1] if y == 10 or x in js else CO[0] if y == 14 else CO[t + 1] if y == r0 + (1 if top else 0) and h(x // 3, key, 9) > .25 else CO[1] if y == 6 else CO[t])
+
+
+# ------------------------------------------------------------------ OLD4 (Dec 26): the cloister's columns (1 tile; shaft x 4..11, foot x 3..12, y 10..14 as before)
+# Round shaft of stacked drums, lit left of centre; a cushion capital under a square slab; ring and plinth at the foot. Broken ones snap
+# along a slope with the pale fresh stone showing in the break, and a lump of drum lies by the foot (never solid).
+SH = [3, 5, 6, 5, 4, 3, 2, 1]
+def column(name, top=None, joints=(-7, 1), ivy=0, chip=0, fl=None):
+    c = C(); whole = top is None; tp = [-13] * 8 if whole else top
+    for i in range(8):
+        for y in range(tp[i], 10):
+            t = SH[i]
+            if y in joints: t = max(0, t - 2)
+            elif y - 1 in joints: t = min(6, t + (i in (1, 3)))
+            elif h(i // 2, y // 2, 40 + len(name)) < .1: t -= 1
+            c.p(4 + i, y, S[max(0, t)])
+        if not whole:
+            c.p(4 + i, tp[i], S[6 if i < 6 else 5]); c.p(4 + i, tp[i] + 1, S[5 if i % 3 else 4])
+    if whole:
+        c.r(2, -19, 12, 1, S[6]); c.r(2, -18, 12, 1, S[4]); c.r(2, -17, 12, 1, S[1]); c.p(2, -18, S[5]); c.p(13, -19, S[5]); c.p(13, -18, S[2])
+        for y, a, b in ((-16, 3, 12), (-15, 3, 12), (-14, 4, 11)):
+            for x in range(a, b + 1): k = (x - a) / (b - a); c.p(x, y, S[4 if k < .12 else 6 if k < .4 else 5 if k < .55 else 3 if k < .8 else 1])
+        c.p(6, -15, S[3]); c.p(7, -16, S[3]); c.p(8, -15, S[3]); c.p(10, -15, S[1])   # a worn leaf carved on the cushion
+        for i in range(8): c.p(4 + i, -13, S[max(0, SH[i] - 2)])
+    if chip == 1: c.cut(13, -19); c.cut(13, -18); c.cut(13, -17); c.p(12, -19, S[3]); c.p(12, -18, S[2]); c.p(11, -4, S[0]); c.p(10, -4, S[1]); c.p(10, -3, S[4])
+    if chip == 2: c.cut(2, -19); c.p(2, -18, S[3]); c.line(7, -11, 9, -8, S[2]); c.line(9, -7, 8, -4, S[2])
+    # foot: a rounded ring, then the square plinth
+    for x in range(3, 13): k = x - 3; c.p(x, 9, S[[4, 6, 6, 6, 5, 5, 4, 3, 2, 1][k]]); c.p(x, 10, S[[3, 4, 5, 4, 4, 3, 3, 2, 1, 1][k]])
+    c.r(3, 11, 10, 1, S[5]); c.r(3, 12, 10, 2, S[3]); c.r(3, 14, 10, 1, S[1]); c.r(12, 11, 1, 3, S[1]); c.p(3, 12, S[4]); c.p(3, 13, S[4]); c.p(8, 12, S[2]); c.p(8, 13, S[2])
+    c.p(3, 14, M[1]); c.p(4, 14, M[2]); c.p(4, 13, M[2]); c.p(5, 14, M[1]); c.p(10, 14, M[1])
+    if ivy:
+        c.art(3, 9 - 13, {'d': M[0], 'g': M[1], 'l': M[2], 'h': M[3]}, ['..hl....', '.hlg....', '..gdl...', '...lhl..', '..lhgd..', '.hlgd...', 'hlgdl...', '.gdlhl..', '..lhlgd.', '.hlgdd..', 'hlglhl..', 'lgdlggd.', 'gdgldgdd', 'dlhgdhld', '.gdgd.gd'])
+    add('col_' + name, c, [[5, 14, 11, 2], [8, 16, 6, 1]], fl)
+def drum(x, y):  # a lump of drum lying on its side
+    d = C(); d.art(x, y, {'0': S[0], '1': S[1], '2': S[2], '3': S[3], '4': S[4], '5': S[5], '6': S[6]}, ['.5665.', '455431', '434321', '332210', '.1000.'])
+    d.p(x - 2, y + 4, S[4]); d.p(x - 1, y + 5, S[2]); d.p(x + 7, y + 3, S[3]); return d
+column('a'); column('b', joints=(-5, 4), chip=1); column('c', joints=(-9, 0), chip=2); column('ivy', joints=(-6, 3), ivy=1)
+column('br_a', top=[-7, -7, -6, -6, -5, -5, -3, -3], joints=(3,), fl=drum(13, 11))
+column('br_b', top=[3, 2, 2, 0, 0, -1, -2, -2], joints=(5,), fl=drum(-4, 12))
+
+# ------------------------------------------------------------------ OLD4: the barred east gate, in a wall that runs up the screen (live in Godot: RoomGates)
+# Two raised gateposts end the wall. Shut, you see the gate from its end: the plank tops between the posts and the bar in its iron hooks on the
+# inside (left). Open, the leaf has swung in against the far post and turns its face to you, and the bar lies in the ash.
+def gatepost(c, y, face):
+    c.r(1, y, 14, 1, S[6]); c.r(1, y + 1, 14, 4, S[5]); c.r(1, y + 5, 14, 1, S[4]); c.r(14, y + 1, 1, 5, S[3]); c.r(1, y + 6, 14, 1, S[1])
+    c.line(6, y + 1, 5, y + 4, S[3]); c.p(11, y + 2, S[4]); c.p(10, y + 3, S[4]); c.p(3, y + 3, S[4])
+    for j in range(face):
+        for x in range(2, 14):
+            jo = j == 3 or (x == 7 and j < 3) or (x == 10 and j > 3); c.p(x, y + 7 + j, S[1] if jo or j == face - 1 else S[4] if x == 2 else S[2] if x == 13 else S[3])
+    c.p(2, y + 1, M[2]); c.p(1, y + 2, M[2]); c.p(2, y + 2, M[1])
+def bargate(o):
+    c = C(); gatepost(c, -13, 9)
+    if not o:
+        for x, t in ((5, 5), (6, 4), (7, 2), (8, 4), (9, 3), (10, 1)):   # three planks' tops
+            for y in range(-3, 14): c.p(x, y, W[t - ((y * 3 + x) % 11 == 0 and t > 1)])
+        for y in (0, 9): c.r(4, y, 8, 1, IR[3]); c.r(4, y + 1, 8, 1, IR[1]); c.p(6, y, '#abacb2'); c.p(9, y, IR[2])
+        for y in range(-2, 13): c.p(1, y, W[5]); c.p(2, y, W[4]); c.p(3, y, W[1])   # the bar
+        c.r(1, -2, 3, 1, W[5]); c.r(1, 12, 3, 1, W[1])
+        for y in (3, 7): c.r(0, y, 5, 1, IR[3]); c.r(0, y + 1, 5, 1, IR[0])
+        c.p(4, 5, IR[0])
+    gatepost(c, 12, 3)
+    if o:
+        for x in range(-13, 3):                                          # the leaf's face, boards uneven along the top
+            b = (x + 13) // 4; f = (x + 13) % 4; tpy = -10 + (1, 0, 1, 0)[b]
+            for y in range(tpy, 3): c.p(x, y, W[0] if y == 2 else W[1] if f == 3 else W[5] if y == tpy else W[(4, 3, 3)[f] - ((x * 5 + y * 3) % 9 == 0)])
+        for y in (-7, -1): c.r(-12, y, 15, 1, IR[3]); c.r(-12, y + 1, 15, 1, IR[0]); [c.p(x, y, '#abacb2') for x in (-11, -7, -3, 1)]
+        c.r(-12, -4, 2, 1, IR[2]); c.p(-12, -3, IR[1]); c.p(-11, -3, IR[2])
+        c.r(-14, 11, 13, 1, W[5]); c.r(-14, 12, 13, 1, W[3]); c.r(-14, 13, 13, 1, W[0]); c.p(-14, 11, W[4]); c.p(-9, 11, W[3]); c.p(-5, 12, W[2])
+    add('bar_' + ('open' if o else 'shut'), c, [[-13, 3, 14, 2]] if o else [[11, 2, 3, 10]])
+bargate(0); bargate(1)
 
 shrine(); censer(0); censer(1); well(); ring(); bell(); torn(); pack(); shovel()
 for v in range(3): banner(v); grave(v)
