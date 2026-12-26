@@ -2296,3 +2296,5 @@ ROAD2. **The crossroads' dirt (and maybe grass) after the rat tunnel's dirt (own
 - **v0.951** **You slide along slanted walls (SLIDE2); rat tunnel's small passages wider (TUN3); new hand lantern (LAMP3); LEFT4 live: altar eye and candles glow, foundry torches, new bedrolls and urns** (Art 1, his notes 02:42-02:47).
 - Godot 2 Dec 25: Gnawbone, the Skeleton King and the Boar Boss come out fighting when you call them; Brother Iris's two items wait in the last chest
 - **v0.953** (Dec 24, Art 2) The new horse live: 8 directions, 4 colours (new: black) picked at the stable master, saved and seen by other players; saddle colours ready for later; the paddock horses really walk (an old rule cancelled every step).
+- Godot 2 Dec 25: Godot: all five big boss fights and the finale, Dungeon 1's gate, flood, chests and way out, boss sounds and music, a Bosses list under Dev (build s2612252236)
+- **v0.955** **The Prior's drained room keeps one puddle; no stream down the stairs (PUDDLE1); the flowing water saved for a river (RIVER1)** (Art 1).

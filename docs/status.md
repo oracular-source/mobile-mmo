@@ -25,8 +25,7 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 
 ## Last shipped (newest first; last 15, older lines in `docs/archive.md`)
 - Godot 2 Dec 26: Godot: the special line on every pink item works, most did nothing before (build s2612260819)
-- Art 2 Dec 26: Godot: every road and path in Zone 1 has the mudslide's dirt, and the grass a small touch-up (build s2612260819)
-- Art 2 Dec 26: Godot: every road and path in Zone 1 has the mudslide's dirt, and the grass a small touch-up (build s2612260826)
+- Art 2 Dec 26: Godot: every road and path in Zone 1 has the mudslide's dirt, and the grass a small touch-up (build s2612260832)
 - Godot 1 Dec 26: Godot: hit numbers: big is a crit, orange is your main attack's extra, no "!"; small signs of a readied extra are back (build s2612260806)
 - Godot 2 Dec 26: Godot: a proper PC screen: one spell row with keys, windows on the right, hover cards, right-click and drag for gear, a UI size slider (build s2612260754)
 - Art 1 Dec 26: Godot: about 140 redrawn props, no black outlines: graveyard, hunter camp, chapel yard, crypt, Gnawbone's den, bridge, paddock (OLD3)
@@ -40,7 +39,6 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 - Godot 2 Dec 25: Godot: the minimap and the map, with a marker for your quest; Brother Iris's last chest is the oak one, in both games (build s2612260344)
 - Godot 1 Dec 25: Godot: wind in the trees, moving water, animals, horses and crypt bats with their sounds, every area up to today's web game, sliding along walls, the Rogue's see-through Hide, the Skeleton King's and Brother Iris's own weapons and armour really drop (build s2612260401, 4 helpers)
 - Godot 2 Dec 25: Godot: the wizard's tour, townsfolk who talk, shops, enchanting, the bank, quests and the Seeing Stone, the horse; Town 1, the graveyard, Wolfwood and the chapel got their music and scenery sounds, wolves their voices (build s2612260246, 5 helpers)
-- Godot 2 Dec 25: Godot: all five big boss fights and the finale, Dungeon 1's gate, flood, chests and way out, boss sounds and music, a Bosses list under Dev (build s2612252236)
 
 ## Showcases
 - Each area of work keeps its own showcase page (`tools/showcase/lane.py <lane>`, slugs in `tools/showcase/lanes.json`; Character, Mounts and Animation have one; Mounts' v0.223 round approved, others get one on their next clip). Send the owner that page's link.

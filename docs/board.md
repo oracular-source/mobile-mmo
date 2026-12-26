@@ -348,7 +348,7 @@ Older entries are in `docs/archive.md` (Desk trim, Dec 14).
 
 ## Changelog
 Last 15 entries, newest first; older ones are in `docs/archive.md`.
-- **Art 2 Dec 26** **Godot: roads like Gnawbone's mudslide and a small grass pass in all of Zone 1** (ROAD2, build s2612260826).
+- **Art 2 Dec 26** **Godot: roads like Gnawbone's mudslide and a small grass pass in all of Zone 1** (ROAD2, build s2612260832).
 - **v0.980** Draft: the creek's current as level ripples instead of long streaks (Art 1, WATER3, his note "looks like it's falling"; showcase only).
 - **Godot 2 Dec 26** **Every pink's trick works in Godot** (PINK1, build s2612260819).
 - **Godot 1 Dec 26** **Hit numbers by his rule: big = crit, orange = your main attack's extra, no "!"** (HITNUM3, build s2612260806).
@@ -363,4 +363,3 @@ Last 15 entries, newest first; older ones are in `docs/archive.md`.
 - **Godot 2 Dec 25** **The minimap and map in Godot; Brother Iris's oak chest in both games** (GODOTMAP, build s2612260344).
 - **v0.956** Draft: the last black-lined props of Zone 1 redrawn as pictures (Art 1, OLD3, 6 helpers, `?old3=1`).
 - **Code Dec 24** **SKBUG1 (passive marks gone), BAL3 skill picks (6 picks evened, Bash → Cleave 30%), PACE3 (curve, quest XP 0.5, Skeleton King 9, Wolfwood doors, horse 7,000)** (his go, 03:00).
-- **v0.955** **The Prior's drained room keeps one puddle; no stream down the stairs (PUDDLE1); the flowing water saved for a river (RIVER1)** (Art 1).
