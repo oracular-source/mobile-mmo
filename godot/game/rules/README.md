@@ -147,3 +147,5 @@ Buying, calling, what gets you off, climbing back on after 1.5 calm seconds. The
 changes one thing, `Rules.run_speed`. `Cast.try_cast` gets you off before anything else, as in the web. `p.horse.auto` (Intent.option
 `auto_mount`) is saved with the character. Events: `mounted dismounted mount_refused horse_refused horse_changed`. Numbers and colours:
 `data/town.json` `horse`. Check: `game/tests/mounts_test.gd`.
+
+**Next door (`next_door.gd`, Dec 26):** what you see over a joined border. `GameState.next` = area id -> a GameState with nobody in it; `NextDoor.cross` trades it with yours (`GameState.trade`) when you walk over. The screen reads `NextDoor.seen_from`.

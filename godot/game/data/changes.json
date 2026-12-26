@@ -2,6 +2,7 @@
  {
   "date": "Dec 26",
   "items": [
+   "Outdoors you now see the monsters and townsfolk of the next area before you walk over (Godot), and they are the very same ones when you get there. What you killed stays dead for its usual time when you step over a border and back, and walking straight back has no black screen.",
    "New version (Godot): the special line on every pink item works now. Longer stuns, sleeps and roots, small heals, quicker cooldowns, a Spike Trap that snaps twice: most of them did nothing before. Look for the pink sparks and numbers.",
    "New version (Godot): every road and path in Zone 1 is redrawn as worn, muddy earth, like the slide into Gnawbone's hole, and the grass got a small touch-up: softer patches, blades catching the light.",
    "Hit numbers say more with less (Godot): a crit is a big number, an orange one means your main attack's extra kicked in. No more exclamation marks. Poison, songs and your pet show smaller, in their own colours.",

@@ -2298,3 +2298,7 @@ ROAD2. **The crossroads' dirt (and maybe grass) after the rat tunnel's dirt (own
 - **v0.953** (Dec 24, Art 2) The new horse live: 8 directions, 4 colours (new: black) picked at the stable master, saved and seen by other players; saddle colours ready for later; the paddock horses really walk (an old rule cancelled every step).
 - Godot 2 Dec 25: Godot: all five big boss fights and the finale, Dungeon 1's gate, flood, chests and way out, boss sounds and music, a Bosses list under Dev (build s2612252236)
 - **v0.955** **The Prior's drained room keeps one puddle; no stream down the stairs (PUDDLE1); the flowing water saved for a river (RIVER1)** (Art 1).
+- **v0.955** **The Prior's drained room keeps one puddle; no stream down the stairs (PUDDLE1); the flowing water saved for a river (RIVER1)** (Art 1).
+- Godot 2 Dec 25: Godot: all five big boss fights and the finale, Dungeon 1's gate, flood, chests and way out, boss sounds and music, a Bosses list under Dev (build s2612252236)
+- **Code Dec 24** **SKBUG1 (passive marks gone), BAL3 skill picks (6 picks evened, Bash → Cleave 30%), PACE3 (curve, quest XP 0.5, Skeleton King 9, Wolfwood doors, horse 7,000)** (his go, 03:00).
+- Godot 2 Dec 25: Godot: the wizard's tour, townsfolk who talk, shops, enchanting, the bank, quests and the Seeing Stone, the horse; Town 1, the graveyard, Wolfwood and the chapel got their music and scenery sounds, wolves their voices (build s2612260246, 5 helpers)
