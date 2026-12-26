@@ -2330,3 +2330,8 @@ ROAD2. **The crossroads' dirt (and maybe grass) after the rat tunnel's dirt (own
 - Godot 2 Dec 25: Godot: the new start screen: your characters round the campfire, the stone title with the blinking eye, a page for new characters, names (build s2612260707)
 - Godot 1 Dec 26: Godot: tap a friend to heal them; Barkskin, Spirit Ward and a Bard's songs help friends beside you (build s2612260753)
 - **Godot 1 Dec 26** **Heal and buff a friend: tap them or their row** (MPGODOT1, build s2612260753); the kill speed gap explained, nothing changed (KILLSPEED1).
+
+## Lines moved Dec 26 (Art 1, OLD4 columns)
+- **Dec 26, Godot** OLD3 live: about 140 redrawn props in eight areas (Art 1).
+- Art 1 Dec 26: Godot: about 140 redrawn props, no black outlines: graveyard, hunter camp, chapel yard, crypt, Gnawbone's den, bridge, paddock (OLD3)
+- Godot 2 Dec 26: Godot: a proper PC screen: one spell row with keys, windows on the right, hover cards, right-click and drag for gear, a UI size slider (build s2612260754)
