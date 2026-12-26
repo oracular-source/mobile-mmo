@@ -18,10 +18,3 @@ gear_group = &"caster"
 weapon_type = &"crook"
 look_tier = 3
 usable_by = PackedStringArray("druid")
-tricks = {
-"druid": {
-"desc": "Rootgrip gives a little back: you heal 2% of your health.",
-"heal": 0.02,
-"on": "root"
-}
-}

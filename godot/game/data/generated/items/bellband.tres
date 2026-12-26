@@ -6,7 +6,7 @@
 script = ExtResource("1")
 id = &"bellband"
 display_name = "Bellringer's Band"
-rarity = &"named"
+rarity = &"purple"
 slot = &"ring"
 value = 150
 stackable = false

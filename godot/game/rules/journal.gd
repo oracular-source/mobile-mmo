@@ -10,17 +10,20 @@ static func areas() -> Array:
 	return TownData.all().journal
 
 
-## Its pinks, its own blue, a boss chest's pinks for your class.
+## Its pinks, its purple, its own blue, a boss chest's pinks for your class.
 static func drops_of(s: GameState, p: PlayerModel, type: StringName) -> Array[StringName]:
 	var out: Array[StringName] = []
 	var lt := s.monster_def(type).loot
 	if lt:
 		for id in lt.named_pinks:
 			out.append(StringName(id))
+		for id in lt.purples:
+			out.append(StringName(id))
 		if lt.own_item != &"" and not out.has(lt.own_item):
 			out.append(lt.own_item)
 	if type == &"boss1" or type == &"iris":
-		for id: String in s.tuning.pools.get(String(p.cls.id), {}).get(String(type), []):
+		var mine: Dictionary = s.tuning.pools.get(String(p.cls.id), {})
+		for id: String in mine.get(String(type), []) + mine.get(String(type) + "_purple", []):
 			out.append(StringName(id))
 	return out
 
@@ -33,6 +36,6 @@ static func got(p: PlayerModel, id: StringName) -> bool:
 
 static func found(s: GameState, p: PlayerModel, id: StringName) -> void:
 	var it := Bags.item(id)
-	if it and it.rarity in [&"named", &"rare"] and not p.loot_mem.got.has(id):
+	if it and it.rarity in [&"purple", &"named", &"rare"] and not p.loot_mem.got.has(id):
 		p.loot_mem.got[id] = 1
 		s.events.emit(&"journal_found", {"player": p.id, "id": id})

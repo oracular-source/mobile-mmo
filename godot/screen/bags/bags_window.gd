@@ -314,7 +314,7 @@ func _point() -> void:
 	var it := UiTheme.item(b.id)
 	var slot: StringName = Gear.SLOTS[from] if from < n else &""
 	if on >= 0:
-		_tip.look(state, p, b, slot, "Right-click: take off · Drag to your bags" if slot != &"" else "Right-click: sell" if Services.can_sell(state, p) and not p.keep.has(StringName(b.id)) \
+		_tip.look(state, p, b, slot, "Right-click: take off · Drag to your bags" if slot != &"" else "Right-click: sell" if _quick_sells(p, b) \
 			else "Right-click: equip · Drag onto its slot" if it and it.slot != &"" and Gear.can_wear(p, it.id) else "Click for options")
 		_tip.fit(CARD_W)
 		_tip.visible = true
@@ -350,13 +350,21 @@ func _quick_act(i: int) -> void:
 	if i < n:
 		_quick = true
 		unwear_pressed.emit(Gear.SLOTS[i])
-	elif Services.can_sell(state, p):
-		if not p.keep.has(StringName(b.id)):
-			service_pressed.emit(&"sell", i - n, &"")
+	elif _quick_sells(p, b):
+		service_pressed.emit(&"sell", i - n, &"")
 	elif UiTheme.item(b.id) and UiTheme.item(b.id).slot != &"" and Gear.can_wear(p, b.id):
 		_quick = true
 		wear_pressed.emit(i - n)
 	_fill(false)
+
+
+## At a shop: starred things and purples only go through the card's own Sell.
+static func _can_go(p: PlayerModel, b: Dictionary) -> bool:
+	return not p.keep.has(StringName(b.id)) and Bags.item(b.id).rarity != &"purple"
+
+
+func _quick_sells(p: PlayerModel, b: Dictionary) -> bool:
+	return Services.can_sell(state, p) and _can_go(p, b)
 
 
 ## PC: a piece dragged from your bags onto your gear, or off you onto the bags.

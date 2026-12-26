@@ -301,8 +301,10 @@
     "neckbead"
    ],
    "iris": [
-    "malrapier",
     "malcoat"
+   ],
+   "iris_purple": [
+    "malrapier"
    ],
    "rare": [
     "tcoat",
@@ -336,8 +338,10 @@
     "neckbead"
    ],
    "iris": [
-    "malmace",
     "malvest"
+   ],
+   "iris_purple": [
+    "malmace"
    ],
    "rare": [
     "vigil",
@@ -372,8 +376,10 @@
     "necktwine"
    ],
    "iris": [
-    "malcrook",
     "malrobe"
+   ],
+   "iris_purple": [
+    "malcrook"
    ],
    "rare": [
     "shroud",
@@ -409,8 +415,10 @@
     "necktwine"
    ],
    "iris": [
-    "malscepter",
     "malrobe"
+   ],
+   "iris_purple": [
+    "malscepter"
    ],
    "rare": [
     "shroud",
@@ -446,8 +454,10 @@
     "necktwine"
    ],
    "iris": [
-    "malscepter",
     "malrobe"
+   ],
+   "iris_purple": [
+    "malscepter"
    ],
    "rare": [
     "shroud",
@@ -482,8 +492,10 @@
     "neckbead"
    ],
    "iris": [
-    "malwraps",
     "malgi"
+   ],
+   "iris_purple": [
+    "malwraps"
    ],
    "rare": [
     "stillrobe",
@@ -518,8 +530,10 @@
     "necktwine"
    ],
    "iris": [
-    "malstaff",
     "malrobe"
+   ],
+   "iris_purple": [
+    "malstaff"
    ],
    "rare": [
     "shroud",
@@ -556,8 +570,10 @@
     "neckbead"
    ],
    "iris": [
-    "malmace",
     "malplate"
+   ],
+   "iris_purple": [
+    "malmace"
    ],
    "rare": [
     "gravemail",
@@ -596,8 +612,10 @@
     "neckbead"
    ],
    "iris": [
-    "malbow",
     "malcloak"
+   ],
+   "iris_purple": [
+    "malbow"
    ],
    "rare": [
     "gcloak",
@@ -632,8 +650,10 @@
     "neckbead"
    ],
    "iris": [
-    "malknife",
     "maljerkin"
+   ],
+   "iris_purple": [
+    "malknife"
    ],
    "rare": [
     "nightleather",
@@ -670,8 +690,10 @@
     "neckbead"
    ],
    "iris": [
-    "malaxe",
     "malplate"
+   ],
+   "iris_purple": [
+    "malaxe"
    ],
    "rare": [
     "gravemail",
@@ -712,8 +734,10 @@
     "necktwine"
    ],
    "iris": [
-    "malspear",
     "malmantle"
+   ],
+   "iris_purple": [
+    "malspear"
    ],
    "rare": [
     "shroud",
@@ -753,8 +777,10 @@
     "neckbead"
    ],
    "iris": [
-    "malaxe",
     "malplate"
+   ],
+   "iris_purple": [
+    "malaxe"
    ],
    "rare": [
     "gravemail",
@@ -791,8 +817,10 @@
     "necktwine"
    ],
    "iris": [
-    "malstaff",
     "malrobe"
+   ],
+   "iris_purple": [
+    "malstaff"
    ],
    "rare": [
     "shroud",

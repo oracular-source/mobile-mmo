@@ -58,10 +58,10 @@ func _on_event(kind: StringName, d: Dictionary) -> void:
 				_add(maxf(0.0, _flies(kind, d)), d.mob, "miss", Color("#b8b8b8"), 20)
 		&"healed":
 			if d.player == me or d.get("by", -1) == me:      # a friend you heal shows it too
-				_add(maxf(0.0, _flies(kind, d)) if d.player == me else 0.0, d.player, "+%d" % int(round(d.amount)), Color("#ff9de2") if d.get("pink", false) else GOOD, &"big" if d.get("crit", false) else &"num")
-		&"trick":                                    # a pink that gives mana back
+				_add(maxf(0.0, _flies(kind, d)) if d.player == me else 0.0, d.player, "+%d" % int(round(d.amount)), UiTheme.rarity_color(&"purple") if d.get("trick", false) else GOOD, &"big" if d.get("crit", false) else &"num")
+		&"trick":                                    # a purple that gives mana back
 			if d.player == me and d.has("mana"):
-				_add(0.0, me, "+%d mana" % d.mana, Color("#ff9de2"), &"num")
+				_add(0.0, me, "+%d mana" % d.mana, UiTheme.rarity_color(&"purple"), &"num")
 		&"guarded":                                  # the Paladin's three Strikes softened this one
 			if d.player == me:
 				_add(0.0, me, "GUARD", Color("#f2e6b0"), 16)

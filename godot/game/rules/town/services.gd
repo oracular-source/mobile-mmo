@@ -115,12 +115,16 @@ static func move_fee(p: PlayerModel, b: Dictionary) -> int:
 	return gain * int(TownData.shop().moveFee) if gain > 0 else -1
 
 
+const PURPLE_DUST := 60               # a pink gives 35
+
+
 ## Dust from breaking a piece down anywhere: by rarity, and half an orb back for every enchant step.
 static func dust_for(b: Dictionary) -> int:
-	return int(TownData.shop().dust.get(String(Bags.item(b.id).rarity), 1)) + _orbs_back(b)
+	var rar := Bags.item(b.id).rarity
+	return (PURPLE_DUST if rar == &"purple" else int(TownData.shop().dust.get(String(rar), 1))) + _orbs_back(b)
 
 
-## What the smith gives for a piece: {dust, copper}, or {} if he won't take it (blues and pinks only).
+## What the smith gives for a piece: {dust, copper}, or {} if he won't take it (blues and pinks only: a purple is never swept up with them).
 static func smith_for(b: Dictionary) -> Dictionary:
 	var it := Bags.item(b.id) if b.has("id") else null
 	var sh := TownData.shop()
@@ -157,7 +161,7 @@ static func junk_worth(p: PlayerModel) -> int:
 ## May the tap-to-break mode take it? Never blues, pinks, enchanted or starred gear.
 static func quick_safe(p: PlayerModel, b: Dictionary) -> bool:
 	var it := Bags.item(b.id)
-	return it.slot != &"" and not p.keep.has(b.id) and int(b.get("e", 0)) == 0 and it.rarity != &"rare" and it.rarity != &"named"
+	return it.slot != &"" and not p.keep.has(b.id) and int(b.get("e", 0)) == 0 and not it.rarity in [&"rare", &"named", &"purple"]
 
 
 ## The gem cutter walks you through your first enchant (the hint on your bags) until you have done one or said "Got it".

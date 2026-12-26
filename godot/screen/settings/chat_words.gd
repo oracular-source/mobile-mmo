@@ -170,11 +170,9 @@ func _heard(kind: StringName, d: Dictionary) -> void:
 			_fight(kind, d, p)
 		&"cast":
 			_note(d.target)
-		&"trick":                                  # a pink you wear
+		&"trick":                                  # a purple you wear
 			if d.what == &"mend":
-				_say("Your %s mends you for %d." % [d.item, d.amount], PINK, &"fight")
-			elif d.what == &"harden":
-				_say("Your %s hardens: you take less damage for a moment." % d.item, PINK, &"fight")
+				_say("Your %s mends you for %d." % [d.item, d.amount], CALL, &"fight")
 		&"notice":
 			if d.mob != _mine or state.time != _mine_at:
 				_say("%s notices %s!" % [_cap(_mob(d.mob)), "you" if d.pet < 0 else "your " + _pet(p, d.pet)], ALARM)

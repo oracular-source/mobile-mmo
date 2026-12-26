@@ -14,7 +14,7 @@ const NEXT := {"off": "Nothing is selected for you.",
 	"hit": "Selects the nearest monster already fighting you or your group and attacks it."}
 const KEYS := [["W A S D / arrows", "walk"], ["Spell keys", "cast the spell in that slot (1 - 8 unless changed below)"],
 	["Pet keys", "pick a pet, press again to send it (Shift+1 - 5, all of them Shift+6 unless changed below)"],
-	["Click", "target an enemy, talk, use (like a tap)"], ["Click and drag", "steer (Movement: Joystick or Hold)"],
+	["Click", "target an enemy, talk, use"], ["Click and drag", "steer (Movement: Joystick or Hold)"],
 	["Mouse wheel", "zoom in and out"], ["Tab / Shift+Tab", "next / previous target"], ["C or B", "character and bags"], ["M", "map"], ["X", "call your horse, or send it off"], ["Z", "sit / stand"],
 	["Esc", "close a window, or drop your target"],
 	["Mouse over a spell or item", "what it does (hold Shift for all of it)"], ["Right-click or double-click gear", "wear it, take it off, or sell it at a shop"], ["Drag gear", "onto its slot to wear it, onto your bags to take it off"]]
@@ -77,7 +77,7 @@ static func _more(window: UiWindow, pg: UiPage, g: GameSettings, w: SettingsWork
 	if g.at(&"scheme") == "pad" and not Pc.on:
 		_choice(window, pg, "Pad size", &"padSize", SIZES)
 		_choice(window, pg, "Flick distance", &"flick", [["short", "Short"], ["normal", "Normal"], ["long", "Long"]])
-	_choice(window, pg, "Movement", &"move", [["tap", "Tap to walk"], ["joy", "Joystick"], ["hold", "Hold to walk"]], true)
+	_choice(window, pg, "Movement", &"move", [["tap", Pc.words("Tap to walk")], ["joy", "Joystick"], ["hold", "Hold to walk"]], true)
 	if g.at(&"move") == "joy":
 		_choice(window, pg, "Drag stick", &"showJoy", [[false, "Hidden"], [true, "Visible"]])
 	if window.state.player(window.me).horse.own:

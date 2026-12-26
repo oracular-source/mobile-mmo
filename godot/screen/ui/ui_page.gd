@@ -36,7 +36,7 @@ func add(c: Control, h := -1.0, gap := GAP) -> Control:
 ## Words over the full width, as many lines as they need.
 func text(words: String, font_size := UiTheme.SMALL, color := UiTheme.DIM, gap := GAP) -> Label:
 	var l := UiTheme.label(scroll.content, font_size, color, true)
-	l.text = words
+	l.text = Pc.words(words)
 	y = UiTheme.stack([l] as Array[Label], Vector2(0, y), width, 0.0) + gap
 	return l
 
@@ -97,7 +97,7 @@ func note(words: String) -> void:
 	plate.add_theme_stylebox_override("panel", UiTheme.box(UiTheme.WELL_FULL, UiTheme.IRON))
 	scroll.content.add_child(plate)
 	var l := UiTheme.label(scroll.content, 24, UiTheme.INK, true)
-	l.text = words
+	l.text = Pc.words(words)
 	var end := UiTheme.stack([l] as Array[Label], Vector2(15, y + 12.0), width - 30.0, 0.0) + 12.0
 	plate.position = Vector2(0, y)
 	plate.size = Vector2(width, end - y)

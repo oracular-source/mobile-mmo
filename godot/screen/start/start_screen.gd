@@ -187,7 +187,7 @@ func _show() -> void:
 		_name.position = Vector2(_left + SIDE, size.y - 304)
 		_about.text = "Level %d%s%s" % [c.level, " " + _class_name(_picked) if c.name != "" else "", " · " + c.area if c.area != "" else ""]
 		_about.position = Vector2(_left + SIDE, size.y - 256)
-		_delete.text = "Tap again: gone for good" if _delete.armed else "Delete"
+		_delete.text = Pc.words("Tap again: gone for good") if _delete.armed else "Delete"
 		var dw := 300.0 if _delete.armed else 118.0
 		_about.visible = not _delete.armed or UiTheme.text_width(self, _about.text, 26) < w - dw
 		_put(_delete, Rect2(_left + _col - SIDE - dw, size.y - 298, dw, 60))

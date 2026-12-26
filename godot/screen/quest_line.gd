@@ -64,7 +64,7 @@ func read() -> void:
 	var p := state.player(me)
 	if p == null:
 		return
-	_text = Quests.goal(p, _flip)
+	_text = Pc.words(Quests.goal(p, _flip))
 	visible = _text != ""
 	var due := visible and Quests.glows(p)
 	if due and not _due:

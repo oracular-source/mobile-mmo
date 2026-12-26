@@ -17,10 +17,3 @@ gear_group = &"rogue"
 weapon_type = &"dagger"
 look_tier = 3
 usable_by = PackedStringArray("rogue")
-tricks = {
-"rogue": {
-"desc": "Gouge lasts half a second longer.",
-"dur": 0.5,
-"on": "gouge"
-}
-}

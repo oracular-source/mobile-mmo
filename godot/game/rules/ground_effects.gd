@@ -122,7 +122,7 @@ static func _tick_trap(s: GameState, p: PlayerModel, g: Dictionary) -> void:
 	for m in hit:
 		var roll := s.rng.rr(s.tuning.roll_soft.x, s.tuning.roll_soft.y)
 		Combat.hit_mob(s, m, g.dmg * roll * (1.0 - m.def.armor), &"direct", g.name, p)
-		if g.has("again"):                              # a Ranger's pink: a second, smaller spike
+		if g.has("again"):                              # a Ranger's purple: a second, smaller spike
 			var small := s.rng.rr(s.tuning.roll_soft.x, s.tuning.roll_soft.y)
 			Combat.hit_mob(s, m, g.dmg * g.again * small * (1.0 - m.def.armor), &"direct", g.name, p)
 		if not m.dead and g.knock > 0.0 and m.def.rank != MonsterDef.Rank.BOSS:

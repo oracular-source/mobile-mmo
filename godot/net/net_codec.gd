@@ -7,14 +7,14 @@ extends RefCounted
 # Never sent for a player: rebuilt from other fields, kept on their own phone, or the host's own notes.
 const HOME: Array[StringName] = [&"id", &"cls", &"abilities", &"bank", &"explored", &"seen_from", &"seen_in", &"tut", &"tour", &"pets", &"decoy",
 	&"tab_seen", &"tab_at", &"prev_id", &"goal", &"steer", &"wp", &"heading", &"stuck_t", &"walk", &"late_hits", &"exit_tap", &"exit_guard", &"exit_guard_t",
-	&"at_exit", &"at_summon", &"rim_t", &"folk_goal", &"ride_idle", &"ride_hp", &"ride_area", &"arrive_t", &"cast_for", &"wrath", &"mana_drain", &"hide_wait", &"x", &"y"]
+	&"at_exit", &"at_summon", &"rim_t", &"folk_goal", &"ride_idle", &"ride_hp", &"ride_area", &"arrive_t", &"cast_for", &"wrath", &"mana_drain", &"x", &"y"]
 # Only their own phone needs these.
 const OWN: Array[StringName] = [&"bags", &"over", &"copper", &"loot_mem", &"kills", &"first_kill", &"keep", &"stone", &"quest", &"dust", &"auto_dust",
 	&"souls", &"soul_told", &"talk", &"chatter", &"window", &"window_pick", &"cds", &"gcd", &"swing_t", &"queued", &"xp", &"death",
 	&"auto_attack", &"auto_always", &"auto_root", &"next_tgt", &"held_id", &"mez_nearest_add", &"pick_up", &"tricks", &"xp_frozen"]
 const MOB_HOME: Array[StringName] = [&"id", &"def", &"type", &"sp", &"boss", &"wt", &"wx", &"wy", &"atk", &"parked", &"mem", &"arr_calm", &"arr_d", &"flee_t",
-	&"flee_to", &"fear_t", &"fear_to", &"on_death", &"pdmg", &"odmg", &"calm", &"at_pull", &"was_held", &"wp", &"walk", &"x", &"y", &"cast_break", &"bitten"]
-const PET_HOME: Array[StringName] = [&"id", &"wp", &"walk", &"charmed", &"x", &"y", &"atk", &"bash_t", &"taunt_t", &"first_hit"]
+	&"flee_to", &"fear_t", &"fear_to", &"on_death", &"pdmg", &"odmg", &"calm", &"at_pull", &"was_held", &"wp", &"walk", &"x", &"y", &"cast_break"]
+const PET_HOME: Array[StringName] = [&"id", &"wp", &"walk", &"charmed", &"x", &"y", &"atk", &"bash_t", &"taunt_t"]
 # What happened to one player and concerns nobody else.
 const OWN_EVENTS: Array[StringName] = [&"loot", &"bags_changed", &"worn_changed", &"town_changed", &"quest_changed", &"quest_progress", &"quest_done", &"quest_step",
 	&"cast_failed", &"bar_changed", &"bar_refused", &"bar_opened", &"fork_picked", &"fork_refused", &"no_targets", &"unqueued", &"walk_stuck", &"explored",

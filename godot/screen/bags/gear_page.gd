@@ -112,8 +112,8 @@ func _gem_tip(s: GameState, p: PlayerModel, y: float, width: float) -> float:
 	_tip.text = ""
 	if on:
 		var sh := TownData.shop()
-		_tip.text = "Your first enchant\n1. Tap a piece of gear you are wearing (the squares around your picture).\n2. Tap Enchant to +1 below. It costs 1 Enchant Orb and %d copper, and it never fails.\nEach step makes the item %d%% stronger, up to +%d." % [
-			sh.enchFee[0], roundi(float(sh.enchStep) * 100.0), sh.enchMax]
+		_tip.text = Pc.words("Your first enchant\n1. Tap a piece of gear you are wearing (the squares around your picture).\n2. Tap Enchant to +1 below. It costs 1 Enchant Orb and %d copper, and it never fails.\nEach step makes the item %d%% stronger, up to +%d." % [
+			sh.enchFee[0], roundi(float(sh.enchStep) * 100.0), sh.enchMax])
 	var end := UiTheme.stack([_tip] as Array[Label], Vector2(15, y + 12), width - 30.0, 0.0)
 	if not on:
 		return y
@@ -148,7 +148,7 @@ func _buttons(s: GameState, p: PlayerModel, y: float, width: float, breaking: bo
 		smelt.text = "Smelt blues and pinks (%d) · %d dust + %d copper" % [got.n, got.dust, got.copper] if got.n > 0 else "No blues or pinks to smelt"
 	mode.visible = p.stone.orb > 0
 	mode.warn = breaking
-	mode.text = "Tap gear to break down · Done" if breaking else "Break down gear…"
+	mode.text = Pc.words("Tap gear to break down · Done") if breaking else "Break down gear…"
 	auto.visible = mode.visible
 	auto.text = "Auto: " + String(TownWords.AUTO[p.auto_dust]).to_lower()
 	make.visible = p.dust >= int(TownData.shop().dustPerOrb)

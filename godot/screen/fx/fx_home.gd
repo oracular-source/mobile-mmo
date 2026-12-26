@@ -13,7 +13,7 @@ const POISON := Color("#6aa84f")
 const PALE := Color("#e6dcff")
 const GOLD := Color("#ffd27a")
 const GOAL := Color("#c9a227")
-const PILLARS := {&"named": [Color("#ff9de2"), 4.0], &"rare": [Color("#5fa8ff"), 3.0], &"orb": [Color("#7fe0d8"), 2.2]}   # best first
+const PILLARS := {&"purple": [Color("#b57bff"), 5.0], &"named": [Color("#ff9de2"), 4.0], &"rare": [Color("#5fa8ff"), 3.0], &"orb": [Color("#7fe0d8"), 2.2]}   # best first
 const POOL := 24
 const GIFTS := {&"stone": [&"orb", 14], &"ring": [&"common", 10]}   # the sparkle: colour, how many
 

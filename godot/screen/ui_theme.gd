@@ -28,7 +28,7 @@ const SOUL := Color("#b0d8ff")
 
 ## js/data/items.js RAR.
 const RARITY := {&"junk": Color("#9a9a9a"), &"common": Color("#e8e2cf"), &"uncommon": Color("#5fdf6f"),
-	&"rare": Color("#5fa8ff"), &"named": Color("#ff9de2"), &"key": Color("#e8c060"), &"orb": Color("#7fe0d8")}
+	&"rare": Color("#5fa8ff"), &"named": Color("#ff9de2"), &"purple": Color("#b57bff"), &"key": Color("#e8c060"), &"orb": Color("#7fe0d8")}
 
 const CSS := 1.875                       # page px per css px of the web game: 384 css px across his phone
 const EDGE := 3                          # panel edge

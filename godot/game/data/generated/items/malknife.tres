@@ -6,7 +6,7 @@
 script = ExtResource("1")
 id = &"malknife"
 display_name = "Iris's Ritual Knife"
-rarity = &"named"
+rarity = &"purple"
 slot = &"weapon"
 value = 200
 stackable = false

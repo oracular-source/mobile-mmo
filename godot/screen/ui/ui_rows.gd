@@ -17,7 +17,7 @@ var _tall: PackedFloat32Array = []
 
 
 func _init(rows: Array = []) -> void:
-	_rows = rows
+	_rows = rows.map(func(r: Array) -> Array: return r.map(func(t: String) -> String: return Pc.words(t)))
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 

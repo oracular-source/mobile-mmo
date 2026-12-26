@@ -225,7 +225,7 @@ func _legend() -> void:
 	_sub.position = Vector2(SIDE + 6, y + (38 if _what.visible else 8))
 	_sub.size = Vector2(_w - SIDE * 2 - 12, 30)
 	if m.is_empty():
-		_sub.text = "Tap a mark to see what it is." if view.here() else "You are not in this area. Tap Here to go back to you."
+		_sub.text = Pc.words("Tap a mark to see what it is." if view.here() else "You are not in this area. Tap Here to go back to you.")
 		return
 	var to := Places.of(m.to) if m.to != "" else {}
 	_what.text = m.name if to.is_empty() else str(to.name)

@@ -65,7 +65,7 @@ func warm() -> void:
 
 
 func show_words(title: String, line: String, col: Color) -> void:
-	_queue.append([title, line, col])
+	_queue.append([title, Pc.words(line), col])
 	if not _card.visible:
 		_next()
 

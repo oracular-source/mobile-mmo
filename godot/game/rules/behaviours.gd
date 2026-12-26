@@ -57,7 +57,7 @@ class Flee:
 	const FLEE_TIME := 4.0
 
 	func think(s: GameState, m: MobModel, v: Actor, _d: float, spd: float, dt: float, b: BehaviourDef) -> bool:
-		if not m.fled and m.hp <= m.maxhp * float(b.params.get("at", 0.2)) and Tricks.worn(Combat.owner_of(s, v), "noFlee").is_empty():   # Greyfang's Ruff
+		if not m.fled and m.hp <= m.maxhp * float(b.params.get("at", 0.2)):
 			m.fled = true
 			m.flee_t = FLEE_TIME
 			s.events.emit(&"flees", {"mob": m.id})

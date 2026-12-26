@@ -10,7 +10,7 @@ extends Node
 ##
 ## Silent on purpose, as in the web game: death, respawn, souls, sitting, healing, taunt, stance, misses, footsteps, taps.
 
-const LOOT := {&"named": ["chime_pink", 6], &"rare": ["chime_blue", 5], &"orb": ["loot_orb", 4], &"key": ["loot_key", 3]}
+const LOOT := {&"purple": ["chime_pink", 7], &"named": ["chime_pink", 6], &"rare": ["chime_blue", 5], &"orb": ["loot_orb", 4], &"key": ["loot_key", 3]}
 const BLUNT: Array[StringName] = [&"staff", &"scepter", &"crook", &"mace"]
 const SMEAR := 0.05                  # a bite lands this long after its swing starts, if its pictures don't say
 

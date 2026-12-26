@@ -36,6 +36,13 @@ ID_RENAME = {'malrec': 'iris'}
 # Tables the JS doesn't have as data yet. Each one replaces branches spread across rules files; the source is named so
 # the port can check it. Keep them small and tell Code when a number here changes in the JS.
 
+# PURP1 (owner, Dec 20): purples are the tier above pink and the only gear with a trick; dungeon bosses drop them. In the frozen web
+# game these are still pinks, and its other pinks still have tricks, so the change is made here, for Godot only.
+PURPLES = {'prior': ['priorcowl'], 'bellringer': ['bellband']}      # Brother Iris's are his weapons, one a class
+def purple(iid, it):
+    return any(iid in v for v in PURPLES.values()) or iid.startswith('mal') and it.get('slot') == 'weapon'
+
+
 # One record per ability kind (candidate 1 of the architecture review). crit: spellinfo.js:292 canCrit + combat.js:851.
 # net: net.js netCast ('c') for every cast; 'h' hit reports on shared monsters; 'sh'/'hl' heals shown; 'bf' buffs on an
 # ally; 'tn' taunt on a host monster. look ids are the screen layer's effect names (to be registered in layer 4).
@@ -483,10 +490,13 @@ def build(d):
             lp.append(('own_item', Name(own_item[mid])))
             item_ids.add(own_item[mid])
         if mid in d['NAMED_PINKS']:
-            pinks = d['NAMED_PINKS'][mid]
+            pinks = [i for i in d['NAMED_PINKS'][mid] if not purple(i, d['ITEMS'][i])]
             lp += [('named_pinks', Packed('PackedStringArray', pinks)), ('pink_chance', float(L['namedPink'])),
                    ('pink_step', float(L['pinkStep'])), ('named_blue_chance', float(L['namedBlue']))]
             item_ids.update(pinks)
+            if mid in PURPLES:
+                lp.append(('purples', Packed('PackedStringArray', PURPLES[mid])))
+                item_ids.update(PURPLES[mid])
             for p in pinks:
                 if d['ITEMS'][p]['rar'] != 'named':
                     report['oddities'].append('%s\'s "pink" %s is %s, not a pink (combat.js:527 NAMED_PINKS)' %
@@ -555,7 +565,7 @@ def build(d):
         props = [('script', t.script('item_def')), ('id', Name(new_id(iid)))]
         if new_id(iid) != iid:
             props.append(('js_id', Name(iid)))
-        props += [('display_name', it['name']), ('rarity', Name(it['rar']))]
+        props += [('display_name', it['name']), ('rarity', Name('purple' if purple(iid, it) else it['rar']))]
         if it.get('slot'):
             props.append(('slot', Name(it['slot'])))
         props += [('value', int(it.get('value', 0))), ('stackable', bool(it.get('stack')))]
@@ -578,7 +588,7 @@ def build(d):
         if it.get('slot'):
             props.append(('usable_by', Packed('PackedStringArray',
                                               sorted(c for c in d['CLASSES'] if for_me(it, c, d['CLASSES'][c], d['WPN_OF'])))))
-        if iid in d['TRICKS']:
+        if iid in d['TRICKS'] and purple(iid, it):
             props.append(('tricks', d['TRICKS'][iid]))
         extra = sorted(set(it) - ITEM_FIELDS)
         if extra:
@@ -599,7 +609,8 @@ def build(d):
         arm = [i for i in mal if d['ITEMS'][i]['slot'] != 'weapon']
         own = [i for i in arm if d['ITEMS'][i].get('cls') == cid or d['ITEMS'][i].get('cls') in (C.get('gear') or [])]
         pools[cid]['boss1'] = [new_id(i) for i in mine if i.startswith('b1')]
-        pools[cid]['iris'] = [new_id(i) for i in mal if d['ITEMS'][i]['slot'] == 'weapon'] + [new_id(i) for i in (own or arm)[:1]]
+        pools[cid]['iris'] = [new_id(i) for i in (own or arm)[:1]]
+        pools[cid]['iris_purple'] = [new_id(i) for i in mal if purple(i, d['ITEMS'][i])]
     tuning = {k: d[k] for k in ('XP_KILL', 'KILLS_PER_LEVEL', 'LEVEL_CAP', 'STD_MOB', 'TOUGH_RANGE', 'AREA_XP', 'AGGRO',
                                 'STATS', 'CRIT', 'MOBX', 'ROLL', 'LVGAP', 'CAST_PUSH', 'DOT_TICK', 'HOT_TICK',
                                 'ROOT_BREAK', 'HASTE', 'SONG_EVERY', 'PET_BURN', 'CHARM_X', 'FEIGN', 'XR', 'LIFETAP_HEAL',

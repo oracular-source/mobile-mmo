@@ -17,10 +17,3 @@ gear_group = &"monk"
 weapon_type = &"wraps"
 look_tier = 3
 usable_by = PackedStringArray("monk")
-tricks = {
-"monk": {
-"desc": "Feign Death heals you 3% of your health.",
-"heal": 0.03,
-"on": "mfeign"
-}
-}

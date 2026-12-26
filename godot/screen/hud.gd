@@ -295,7 +295,7 @@ func _on_event(kind: StringName, d: Dictionary) -> void:
 
 ## A line in the chat. kind: &"main", &"loot", or &"fight" (only in the Chat log window). Words and colours: settings/chat_words.gd.
 func say(text: String, color := UiTheme.INK, kind := &"main") -> void:
-	chat.say(text, color, kind)
+	chat.say(Pc.words(text), color, kind)
 
 
 func _label(at: Vector2, fs: int, c: Color, parent: Control = self) -> Label:

@@ -6,7 +6,7 @@
 script = ExtResource("1")
 id = &"malmace"
 display_name = "Iris's Ember Mace"
-rarity = &"named"
+rarity = &"purple"
 slot = &"weapon"
 value = 200
 stackable = false

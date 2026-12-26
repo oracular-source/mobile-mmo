@@ -6,7 +6,7 @@
 script = ExtResource("1")
 id = &"malaxe"
 display_name = "Iris's Headsman Blade"
-rarity = &"named"
+rarity = &"purple"
 slot = &"weapon"
 value = 200
 stackable = false

@@ -18,15 +18,3 @@ gear_group = &"caster"
 weapon_type = &"staff"
 look_tier = 3
 usable_by = PackedStringArray("necro", "wizard")
-tricks = {
-"necro": {
-"cd": 0.1,
-"desc": "Raise Bones comes back 10% sooner.",
-"on": "raise"
-},
-"wizard": {
-"desc": "Freeze lasts half a second longer.",
-"dur": 0.5,
-"on": "freeze"
-}
-}

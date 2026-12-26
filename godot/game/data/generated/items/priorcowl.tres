@@ -6,7 +6,7 @@
 script = ExtResource("1")
 id = &"priorcowl"
 display_name = "Drowned Prior's Cowl"
-rarity = &"named"
+rarity = &"purple"
 slot = &"head"
 value = 150
 stackable = false

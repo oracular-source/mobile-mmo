@@ -3,7 +3,7 @@ extends Control
 ## The test buttons, folded behind one small "Dev" button at the right, under the minimap: the FPS report, a level up, a trip, a
 ## death, a fresh start. They ask the rules through the same door as every tap (Intent.dev), so nothing is faked here.
 
-const ITEMS := [["report", "Copy FPS report"], ["class", "Class"], ["level", "+1 level"], ["gear", "Give me gear"], ["pinks", "Give me pinks"], ["horse", "Horse"], ["bosses", "Bosses"], ["quest", "Finish quest step"], ["tour", "Wizard's tour"], ["trip", "Tunnel / crossroads"], ["die", "Die here"], ["over", "Start over"]]
+const ITEMS := [["report", "Copy FPS report"], ["class", "Class"], ["level", "+1 level"], ["gear", "Give me gear"], ["purples", "Give me purples"], ["horse", "Horse"], ["bosses", "Bosses"], ["quest", "Finish quest step"], ["tour", "Wizard's tour"], ["trip", "Tunnel / crossroads"], ["die", "Die here"], ["over", "Start over"]]
 const SIZE := Vector2(250, 54)
 const BTN := Vector2(66, 46)
 const TOP := Vector2(720 - Minimap.RIGHT - BTN.x, Minimap.AT_Y + Minimap.SIZE.y + 24.0)   # under the minimap and the build id
@@ -63,7 +63,7 @@ func _press(what: String, b: Button) -> void:
 			if hud.perf:
 				DisplayServer.clipboard_set(hud.perf.text())
 				b.text = "Copied! Paste it in chat"
-		"level", "die", "gear", "pinks", "quest", "tour", "horse":
+		"level", "die", "gear", "purples", "quest", "tour", "horse":
 			hud.dev_pressed.emit(what)
 			if what in ["die", "tour"]:
 				_open(false)

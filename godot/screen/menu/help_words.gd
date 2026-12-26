@@ -15,3 +15,20 @@ const LINES := [
 	["Spells on your bar:", "Menu > Spells. Tap a spell, then tap a slot (or drag it across)."],
 	["Where to go:", "the crossroads (levels 1–3), the rat tunnel under the sinkhole, then the Sunken Graveyard to the west and its crypt."],
 ]
+# On a computer these stand elsewhere: line number -> what it says there.
+const ON_PC := {
+	0: ["Move:", "W A S D or the arrow keys, or drag with the mouse. Settings > Movement also has Tap to walk and Hold to walk."],
+	1: ["Fight:", "tap an enemy to target it, or press Tab. Your 8 spells are along the bottom, on keys 1 to 8; the first is your main attack. Point at one to see what it does."],
+	2: ["Pick next and Auto", "(the sword left of your spells): Pick next selects the next monster fighting you when your target dies (tap again for Pick + hit, which also attacks it; again for off); Auto keeps casting your main attack."],
+	4: ["Rest:", "no potions. Health and mana come back fast out of combat, faster with Sit (Z). Pet classes also get Attack and Back off beside it."],
+	7: ["Your frame", "(top left, or B) opens gear, bags and the journal. Loot goes straight to your bags. Right-click gear to wear it."],
+	8: ["Chat log", "(the sword left of your spells) shows the full chat history. Menu (the three lines by the minimap) has your spells, bags, map, quests, group and settings."],
+}
+
+
+static func lines() -> Array:
+	var out := LINES.duplicate()
+	if Pc.on:
+		for i: int in ON_PC:
+			out[i] = ON_PC[i]
+	return out

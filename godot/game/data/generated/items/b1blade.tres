@@ -17,15 +17,3 @@ gear_group = &"warrior"
 weapon_type = &"sword"
 look_tier = 3
 usable_by = PackedStringArray("shadowknight", "warrior")
-tricks = {
-"shadowknight": {
-"desc": "Siphon also heals your minion for a quarter of what it heals you.",
-"on": "siphon",
-"share": 0.25
-},
-"warrior": {
-"desc": "Shield Bash also taunts: the mob turns to you.",
-"on": "bash",
-"taunt": 1
-}
-}

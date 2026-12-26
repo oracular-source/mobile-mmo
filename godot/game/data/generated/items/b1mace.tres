@@ -18,16 +18,3 @@ gear_group = &"cleric"
 weapon_type = &"mace"
 look_tier = 3
 usable_by = PackedStringArray("cleric", "paladin")
-tricks = {
-"cleric": {
-"desc": "Your heals spark 3 holy damage onto undead near you.",
-"holy": 3,
-"on": ["mheal", "gheal", "renew"]
-},
-"paladin": {
-"desc": "Holy Bash stuns undead half a second longer.",
-"dur": 0.5,
-"on": "hbash",
-"undead": 1
-}
-}

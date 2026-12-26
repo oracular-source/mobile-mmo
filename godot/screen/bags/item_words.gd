@@ -4,7 +4,7 @@ extends RefCounted
 
 const NAMES := {&"armor_class": "AC", &"stamina": "STA", &"strength": "STR", &"dexterity": "DEX", &"wisdom": "WIS", &"intelligence": "INT"}
 const SLOT_NAMES := {&"offhand": "Off-hand"}
-const PINK := Color("#ff9de2")
+const TRICK := Color("#b57bff")
 
 
 ## One decimal at most, none when it's whole (state.js r1).

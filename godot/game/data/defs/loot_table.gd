@@ -23,6 +23,7 @@ extends Resource
 @export var rare_blue_chance: float = 0.0
 @export var own_item: StringName           ## rare's own blue (items.js src)
 @export var named_pinks: PackedStringArray ## its own pinks (combat.js NAMED_PINKS)
+@export var purples: PackedStringArray    ## a dungeon boss's purple (loot.gd PURPLE), on top of the pink
 @export var pink_chance: float = 0.0
 @export var pink_step: float = 0.0         ## + this per kill without one
 @export var named_blue_chance: float = 0.0

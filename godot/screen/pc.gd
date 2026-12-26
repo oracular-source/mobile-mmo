@@ -17,6 +17,7 @@ const NOTE_Y := 200.0                    # good drops, banners and questions, to
 const LEAST := Vector2(900, 560)         # css px the layout needs; a smaller window makes everything smaller instead
 
 static var on := false
+static var _taps: Array = []
 static var force := 0                    # tests: 1 = always, -1 = never
 
 
@@ -27,6 +28,18 @@ static func has_mouse() -> bool:
 	if OS.has_feature("web"):
 		return bool(JavaScriptBridge.eval("matchMedia('(pointer: fine)').matches&&!matchMedia('(pointer: coarse)').matches", true))
 	return true
+
+
+## The game's words are a phone's; with a mouse you click. (Bone Tap and Twin Tap are a Necromancer's spells.)
+static func words(t: String) -> String:
+	if not on:
+		return t
+	if _taps.is_empty():
+		for q: Array in [["(?<!Bone )(?<!Twin )\\bTap\\b", "Click"], ["\\btap\\b", "click"], ["\\btapped\\b", "clicked"]]:
+			_taps.append([RegEx.create_from_string(q[0]), q[1]])
+	for q: Array in _taps:
+		t = (q[0] as RegEx).sub(t, q[1], true)
+	return t
 
 
 ## Screen px per page px for this window. size: the player's own UI size, percent.

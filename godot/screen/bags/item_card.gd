@@ -36,7 +36,7 @@ func _init() -> void:
 	add_child(_body)
 	_body.content.add_child(_stats)
 	_body.content.add_child(_vs)
-	_trick = UiTheme.label(_body.content, UiTheme.BODY, ItemWords.PINK, true)
+	_trick = UiTheme.label(_body.content, UiTheme.BODY, ItemWords.TRICK, true)
 	_note = UiTheme.label(_body.content, UiTheme.BODY, UiTheme.DIM, true)
 	why = UiTheme.label(_body.content, UiTheme.BODY, UiTheme.WARN, true)
 	enchant.main = true

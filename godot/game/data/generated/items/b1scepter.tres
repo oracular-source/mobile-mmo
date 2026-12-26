@@ -18,15 +18,3 @@ gear_group = &"caster"
 weapon_type = &"scepter"
 look_tier = 3
 usable_by = PackedStringArray("enchanter", "magician")
-tricks = {
-"enchanter": {
-"desc": "Mesmerize lasts 1 second longer.",
-"dur": 1,
-"on": "mez"
-},
-"magician": {
-"desc": "Your elemental's first hit after you summon it lands 25% harder.",
-"on": ["earth", "fire"],
-"petFirst": 1.25
-}
-}

@@ -4,6 +4,11 @@ extends RefCounted
 ## Gear pools are the class's own (state.js forMe/pool), in the web game's item order (tuning.json pools).
 
 
+## How often a dungeon boss's purple drops, on top of what else he pays (owner, Dec 26: "1/5 for the lowest tier"). Dungeon 1 as it
+## is now is the lowest; harder tiers bring their own number.
+const PURPLE := 0.2
+
+
 static func roll(s: GameState, m: MobModel, p: PlayerModel, zone: String) -> Array[StringName]:
 	var lt := m.def.loot
 	var got: Array[StringName] = []
@@ -22,7 +27,7 @@ static func roll(s: GameState, m: MobModel, p: PlayerModel, zone: String) -> Arr
 		if rng.next() < float(lt.extra_junk[id]):
 			got.append(StringName(id))
 	var cave := lt.cave_multiplier if lt.cave_areas.has(zone) else 1.0
-	var boss := m.def.rank == MonsterDef.Rank.NAMED or m.def.rank == MonsterDef.Rank.BOSS or not lt.named_pinks.is_empty()
+	var boss := m.def.rank == MonsterDef.Rank.NAMED or m.def.rank == MonsterDef.Rank.BOSS or not lt.named_pinks.is_empty() or not lt.purples.is_empty()
 	if not boss and not lt.rare_mob and lt.gear_roll:
 		var r := rng.next()
 		var pc := lt.common_chance + lt.common_per_level * m.lv
@@ -45,8 +50,9 @@ static func roll(s: GameState, m: MobModel, p: PlayerModel, zone: String) -> Arr
 			got.append(lt.own_item)
 		else:
 			got.append(StringName(rng.pick(rares if blue and not rares.is_empty() else uncommons)))
-	if not lt.named_pinks.is_empty():
+	if not lt.named_pinks.is_empty() or not lt.purples.is_empty():
 		got.append(_named_offer(s, p, m.type, lt.named_pinks, uncommons, rares))
+	got.append_array(_purple(s, p, lt.purples))
 	if m.type == &"boss1":
 		got.append(_named_offer(s, p, m.type, pools.get("boss1", []), uncommons, rares))
 	if zone != "arena":                              # the arena never rolls orbs (combat.js:559)
@@ -91,7 +97,17 @@ static func _named_offer(s: GameState, p: PlayerModel, type: StringName, pinks: 
 	return id
 
 
-## Brother Iris's two items (combat.js:525 malrecChest): a pink of his you don't have yet, the rest blues. They wait in the
+## A purple you don't have yet, now and then; [] = not this time.
+static func _purple(s: GameState, p: PlayerModel, all: Array) -> Array[StringName]:
+	var out: Array[StringName] = []
+	var left := all.filter(func(x: String) -> bool: return not _owned(p, StringName(x)))
+	if not left.is_empty() and s.rng.next() < PURPLE:
+		out.append(StringName(s.rng.pick(left)))
+	return out
+
+
+## Brother Iris's two items (combat.js:525 malrecChest): his pink while you don't have it, the rest blues; now and then his purple
+## on top. They wait in the
 ## last chest (owner, Dec 25), so opening it is the reward. His first one also lets the stable master sell you a horse.
 static func iris_chest(s: GameState, p: PlayerModel) -> Array[StringName]:
 	var pools: Dictionary = s.tuning.pools.get(String(p.cls.id), {})
@@ -107,6 +123,7 @@ static func iris_chest(s: GameState, p: PlayerModel) -> Array[StringName]:
 		var id := StringName(s.rng.pick(blues))
 		if not out.has(id):
 			out.append(id)
+	out.append_array(_purple(s, p, pools.get("iris_purple", [])))
 	p.loot_mem.first[&"malrec"] = 1
 	return out
 

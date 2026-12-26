@@ -6,7 +6,7 @@
 script = ExtResource("1")
 id = &"malrapier"
 display_name = "Iris's Vesper Rapier"
-rarity = &"named"
+rarity = &"purple"
 slot = &"weapon"
 value = 200
 stackable = false

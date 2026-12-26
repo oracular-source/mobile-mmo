@@ -115,7 +115,8 @@ func refresh() -> void:
 
 
 func _say(text: String, act: bool, hint: bool, buttons: Array) -> void:
-	_text.text = text
+	_text.text = Pc.words(text)
+	_hint.text = Pc.words("Tap to go on")
 	if act:
 		_text.add_theme_font_override("font", _slant)
 	else:

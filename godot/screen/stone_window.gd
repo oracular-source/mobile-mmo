@@ -10,7 +10,7 @@ signal auto_pressed(level: int)
 
 const STONE_PX := 4.0
 const SHARE := 0.47                       # of the page's height, at most (css max-height 47vh)
-const AUTO_NEVER := " Only gear as you pick it up. Never what you wear, starred items, pinks or enchanted items."
+const AUTO_NEVER := " Only gear as you pick it up. Never what you wear, starred items, pinks, purples or enchanted items."
 const ALL_DONE := "Brother Iris is gone. The wizard will call you when he needs you again."
 const BOTH := "Both parts count at the same time; turn each in here as soon as it's done."
 const GEM_TIP := "First time?\nTake your Enchant Orb to the gem cutter in Town 1 and tap them. They will walk you through your first enchant."

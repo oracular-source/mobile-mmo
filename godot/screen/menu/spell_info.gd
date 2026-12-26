@@ -675,7 +675,7 @@ func _shared() -> void:
 	var mana := Rules.mana_cost(_t, _p.cls, _a, _lv)
 	var cool := "None"
 	if _a.has_cooldown:
-		cool = _secs(Tricks.cooldown(_p, _a, _lv) if _lv == _p.lvl else _a.cooldown_at(_lv))      # a pink you wear may cut it
+		cool = _secs(Tricks.cooldown(_p, _a, _lv) if _lv == _p.lvl else _a.cooldown_at(_lv))      # a purple you wear may cut it
 		if _a.cooldown[2] > 0.0:
 			cool += " (−%ss a level, to %ss)" % [_n(_a.cooldown[2]), _n(_a.cooldown[1])]
 	var reach := "—" if id == &"blink" else "Self"

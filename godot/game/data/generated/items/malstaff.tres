@@ -6,7 +6,7 @@
 script = ExtResource("1")
 id = &"malstaff"
 display_name = "Iris's Censer-staff"
-rarity = &"named"
+rarity = &"purple"
 slot = &"weapon"
 value = 200
 stackable = false

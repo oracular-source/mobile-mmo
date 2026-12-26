@@ -17,10 +17,3 @@ gear_group = &"ranger"
 weapon_type = &"bow"
 look_tier = 3
 usable_by = PackedStringArray("ranger")
-tricks = {
-"ranger": {
-"desc": "Ensnaring Shot lasts 1 second longer.",
-"dur": 1,
-"on": "ensnare"
-}
-}

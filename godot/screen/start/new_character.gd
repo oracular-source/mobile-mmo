@@ -163,7 +163,7 @@ func _done() -> void:
 		return
 	var words := CharName.clean(_field.text())
 	if words == "":
-		_note.text = "Type a name first, or tap Random."
+		_note.text = Pc.words("Type a name first, or tap Random.")
 		return
 	create.emit(pick, words)
 

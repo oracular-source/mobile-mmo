@@ -168,8 +168,8 @@ func _dev(p: PlayerModel, what: String) -> void:
 		for id: StringName in [&"rsword", &"ishield", &"gwblade", &"kite", &"gravemail", &"gwhelm", &"barrowgreaves"]:
 			Bags.give(s, p, id, 1, 5)
 		Bags.give(s, p, &"severed_paw", 2, 1)          # to try calling Gnawbone
-	elif what == "pinks":
-		DevTools.pinks(s, p)
+	elif what == "purples":
+		DevTools.purples(s, p)
 	elif what == "horse":
 		DevTools.horse(s, p)
 	elif what == "die":

@@ -9,6 +9,7 @@ const ON_IT := {&"root": [0, 8, false], &"dot": [-6, 8, true], &"slow": [-6, 8, 
 const OWN: Array[StringName] = [&"stance", &"mshield", &"bones", &"bark", &"aura", &"elink", &"bandage"]
 const ICE := Color("#e6f6ff")
 const HELD := Color("#c8f08a")
+const PURPLE := Color("#b57bff")
 const PINK := Color("#ff9de2")
 const GREEN := Color("#7dffa6")
 const RED := Color("#ff4d4d")
@@ -38,11 +39,11 @@ func heard(kind: StringName, d: Dictionary) -> void:
 			_built[d.player] = d.n
 		&"taunted":
 			_on(state.mob(d.mob), -8, state.player(d.player).ability(state.player(d.player).pose_ability).color, 8, false)
-		&"trick":                                # a pink did its small thing
+		&"trick":                                # a purple did its small thing
 			if d.has("x"):
 				_at(Vector2(d.x, d.y - 6.0), ICE, 10, true)
 			else:
-				_on(state.mob(d.mob) if d.has("mob") else state.player(d.player), -8, PINK, 6, true)
+				_on(state.mob(d.mob) if d.has("mob") else state.player(d.player), -8, PURPLE, 6, true)
 		&"shattered":
 			_on(state.mob(d.mob), -6, ICE, 16, true, _late(state.player(d.get("player", home.me))))
 		&"charmed":

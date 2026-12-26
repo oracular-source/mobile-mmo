@@ -10,7 +10,6 @@ var lv: int = 1                      # the level it was called at; it doesn't gr
 var hp: float = 1.0
 var maxhp: float = 1.0
 var dmg: float = 1.0
-var first_hit: float = 1.0           # its next hit lands this many times as hard, once (a Magician's pink)
 var ac: float = 0.0
 var atk: float = 0.0                 # seconds to its next swing
 var rate: float = 1.8                # seconds between swings

@@ -199,7 +199,7 @@ func _fill(top: bool) -> void:
 		&"group": GroupPage.fill(self, pg)
 		&"settings": _settings(pg)
 		&"help":
-			var words := UiRows.points(HelpWords.LINES, Color("#cfcac0"))
+			var words := UiRows.points(HelpWords.lines(), Color("#cfcac0"))
 			words.font_size = 25
 			pg.add(words.fit(pg.width))
 		_: _home(pg, p)
@@ -284,7 +284,7 @@ func _spells(pg: UiPage, p: PlayerModel) -> void:
 
 func _say_hint(p: PlayerModel) -> void:
 	var a := p.ability(_picked)
-	_hint.text = "Now tap a slot for %s." % a.display_name if a else "Tap a spell, then tap a slot. Or drag it across."
+	_hint.text = Pc.words("Now tap a slot for %s." % a.display_name if a else "Tap a spell, then tap a slot. Or drag it across.")
 	_hint.add_theme_color_override("font_color", UiTheme.FRESH if a else UiTheme.DIM)
 
 

@@ -18,10 +18,3 @@ gear_group = &"bard"
 weapon_type = &"rapier"
 look_tier = 3
 usable_by = PackedStringArray("bard")
-tricks = {
-"bard": {
-"desc": "Lullaby lasts 1 second longer.",
-"dur": 1,
-"on": "lullaby"
-}
-}

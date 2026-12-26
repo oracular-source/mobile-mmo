@@ -199,10 +199,11 @@ func gear() -> void:
 	p.bags[3] = {"id": &"gnawring", "n": 1, "lv": 0}
 	a.submit(p.id, Intent.wear(3))
 	run(a, 0.1)
-	p.hp = 50.0
-	var rat := s.spawn(s.spawns[0])
-	Combat.hit_mob(s, rat, 9999.0, &"direct", "test", p)
-	ok(p.hp > 50.0, "the Gnawed Ring heals on a rat kill")
+	ok(p.worn.has(&"ring") and p.tricks.is_empty(), "a pink is stats only: the Gnawed Ring has no trick")
+	p.bags[3] = {"id": &"bellband", "n": 1, "lv": 0}
+	a.submit(p.id, Intent.wear(3))
+	run(a, 0.1)
+	ok(p.tricks.size() == 1, "a purple in the same slot brings its trick")
 	var q := SaveSchema.unpack(GameState.new(t), warrior, SaveSchema.upgrade(JSON.parse_string(JSON.stringify({"version": 2, "characters": {"warrior": SaveSchema.pack(s, p)}}))).characters.warrior)
 	ok(q.worn == p.worn and q.stats == p.stats and q.tricks.size() == 1, "worn gear is saved")
 	ok(SaveSchema.upgrade({"version": 1, "characters": {"warrior": {"level": 3}}}).characters.warrior.worn == {}, "a save from step 2 still loads")

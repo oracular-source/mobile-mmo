@@ -58,6 +58,6 @@ func _tap(i: int) -> void:
 func _draw() -> void:
 	var font := get_theme_default_font()
 	draw_string(font, Vector2(0, 26), "Bank %d/%d" % [_used, Bags.BANK_SIZE], HORIZONTAL_ALIGNMENT_LEFT, -1, 24, UiTheme.INK)
-	draw_string(font, Vector2(0, 26), why if why != "" else "Tap to move items" if _here else "Visit the banker in Town 1",
+	draw_string(font, Vector2(0, 26), why if why != "" else Pc.words("Tap to move items") if _here else "Visit the banker in Town 1",
 		HORIZONTAL_ALIGNMENT_RIGHT, size.x, 24, UiTheme.WARN if why != "" else UiTheme.DIM)
 	draw_string(font, Vector2(0, _bags_y + 26), "Your bags", HORIZONTAL_ALIGNMENT_LEFT, -1, 24, UiTheme.INK)

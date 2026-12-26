@@ -6,7 +6,7 @@
 script = ExtResource("1")
 id = &"malwraps"
 display_name = "Iris's Penitent Wraps"
-rarity = &"named"
+rarity = &"purple"
 slot = &"weapon"
 value = 200
 stackable = false

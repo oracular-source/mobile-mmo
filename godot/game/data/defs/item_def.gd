@@ -5,7 +5,7 @@ extends Resource
 @export var id: StringName
 @export var js_id: StringName
 @export var display_name: String
-@export var rarity: StringName         ## junk, common, uncommon, rare, named (pink), key, orb
+@export var rarity: StringName         ## junk, common, uncommon, rare, named (pink), purple, key, orb
 @export var slot: StringName           ## empty for junk, keys, orbs
 @export var value: int = 0             ## sell price, copper
 @export var stackable: bool = false
@@ -25,4 +25,4 @@ extends Resource
 @export var retired: bool = false      ## kept for owners, never drops again
 @export var description: String
 @export var usable_by: PackedStringArray  ## classes that get it as personal loot (state.js forMe), worked out by the converter
-@export var tricks: Dictionary = {}    ## pink tricks (items.js TRICKS): class id (or "all") -> JS fields
+@export var tricks: Dictionary = {}    ## a purple's trick (items.js TRICKS): class id (or "all") -> JS fields

@@ -25,11 +25,11 @@ static func horse(s: GameState, p: PlayerModel) -> void:
 	Mounts.give(s, p, &"dev")
 
 
-## Every pink with a trick for your class, into your bags.
-static func pinks(s: GameState, p: PlayerModel) -> void:
+## Every purple your class can use, into your bags.
+static func purples(s: GameState, p: PlayerModel) -> void:
 	for f in ResourceLoader.list_directory("res://game/data/generated/items"):
 		var it := load("res://game/data/generated/items/" + f) as ItemDef
-		if it and Gear.can_wear(p, it.id) and (it.tricks.has(String(p.cls.id)) or it.tricks.has("all")):
+		if it and it.rarity == &"purple" and Gear.can_wear(p, it.id):
 			Bags.give(s, p, it.id, 1, 12)
 
 

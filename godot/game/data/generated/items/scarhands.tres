@@ -16,9 +16,3 @@ strength = 2
 dexterity = 1
 from_monster = &"oldscar"
 usable_by = PackedStringArray("bard", "cleric", "druid", "enchanter", "magician", "monk", "necro", "paladin", "ranger", "rogue", "shadowknight", "shaman", "warrior", "wizard")
-tricks = {
-"all": {
-"desc": "Thick hide: once a minute, a hit that drops you under a quarter health makes you take 10% less damage for 5 seconds.",
-"hide": 0.1
-}
-}

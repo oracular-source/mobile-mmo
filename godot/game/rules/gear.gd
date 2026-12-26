@@ -42,7 +42,7 @@ static func score(p: PlayerModel, b: Dictionary) -> float:
 	var n: float = st.get(&"armor_class", 0.0) * 0.5 + st.get(&"stamina", 0.0) + st.get(&"dexterity", 0.0) * 0.8
 	n += st.get(&"strength", 0.0) * (0.3 if caster else 1.3) + st.get(&"intelligence", 0.0) * (1.3 if caster else 0.3)
 	n += st.get(&"wisdom", 0.0) * (1.0 if caster else 0.5 if p.cls.has_mana else 0.0)
-	return n + (2.0 * (1.0 + int(b.get("e", 0)) * float(TownData.shop().enchStep)) if Bags.item(b.id).rarity == &"named" else 0.0)
+	return n + (2.0 * (1.0 + int(b.get("e", 0)) * float(TownData.shop().enchStep)) if Bags.item(b.id).rarity in [&"named", &"purple"] else 0.0)
 
 
 ## "up", "down", "same", or "" when it can't be worn.
