@@ -2,7 +2,7 @@ extends Node
 ## Walks over each joined border on screen and straight back, with a picture on both sides (rules/next_door.gd; not exported). The same monsters and
 ## townsfolk must stand in the same place of the picture before and after.
 ##   godot --headless --path godot res://screen/tests/next_door_shots.tscn
-##   xvfb-run ... --fixed-fps 30 res://screen/tests/next_door_shots.tscn -- --out DIR
+##   xvfb-run ... --fixed-fps 30 res://screen/tests/next_door_shots.tscn -- --out DIR      (the real check: without a window too little is in view)
 
 const FILE := "user://next_door_shots.json"
 ## from, the way out, where to stand on it (tile along the border)

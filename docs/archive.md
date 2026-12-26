@@ -2305,5 +2305,9 @@ ROAD2. **The crossroads' dirt (and maybe grass) after the rat tunnel's dirt (own
 - Godot 1 Dec 25: Godot: wind in the trees, moving water, animals, horses and crypt bats with their sounds, every area up to today's web game, sliding along walls, the Rogue's see-through Hide, the Skeleton King's and Brother Iris's own weapons and armour really drop (build s2612260401, 4 helpers)
 - **v0.956** Draft: the last black-lined props of Zone 1 redrawn as pictures (Art 1, OLD3, 6 helpers, `?old3=1`).
 - **Godot 2 Dec 25** **The minimap and map in Godot; Brother Iris's oak chest in both games** (GODOTMAP, build s2612260344).
+
+## Moved Dec 26 (Godot 1, BORDER2)
 - **Godot 1 Dec 25** **Every spell and thrown weapon has its look in Godot; a breeze you can hear** (SPELLFX1, GUSTSND1, build s2612260511, 3 helpers).
 - Godot 2 Dec 25: Godot: the minimap and the map, with a marker for your quest; Brother Iris's last chest is the oak one, in both games (build s2612260344)
+- **Godot 2 Dec 25** **The web game's whole interface in Godot: start screen, top frames, spell grid, Menu, Settings, chat log, bags, bank, Journal** (GODOTUI, build s2612260541, 5 helpers).
+- Godot 1 Dec 25: Godot: every spell and thrown weapon has its look (staff light, bolts, bubble, bones, Flame Wall, ice, holy ground, arrows, knives, a Bard's notes), your number lands with it, a breeze you can hear (build s2612260511, 3 helpers)

@@ -114,6 +114,11 @@ static func line_of(_m: GameMap, j: Dictionary) -> float:
 	return -float(j.dy) * T if j.side == "south" else -float(j.dx) * T if j.side == "east" else 0.0
 
 
+## How far a spot is from a joined border, px.
+static func how_far(m: GameMap, j: Dictionary, at: Vector2) -> float:
+	return absf(_along(j, at) - line_of(m, j))
+
+
 ## This map's px to theirs.
 static func shift_of(j: Dictionary) -> Vector2:
 	return Vector2(j.dx, j.dy) * T

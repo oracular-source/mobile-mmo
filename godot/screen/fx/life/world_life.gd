@@ -14,6 +14,7 @@ const FOX := Color("#b8ffc8")
 const FOX_MOTE := Color("#9af0b0")
 const FOX_AT := [Vector2(5, 8), Vector2(9, 7), Vector2(6, 11), Vector2(10, 10), Vector2(8, 12), Vector2(3, 12), Vector2(12, 12)]
 const RINGS := 16
+const NAV_A_STEP := 8192
 
 var world: WorldView
 var state: GameState                 # read only: who chants round the Ring of Ash
@@ -45,6 +46,7 @@ var _smoke: Array[Vector3] = []      # x, y, seconds
 var _smoke_in := 0.0
 var _ember_in := 0.0
 var _kindled := false
+var _steps: Array[Callable] = []
 
 
 ## The families: the map's name for an animal -> its class.
@@ -68,11 +70,29 @@ static func _make(kind: String) -> Critter:
 
 
 func build(w: WorldView, m: GameMap, sparks: Specks) -> void:
+	begin(w, m, sparks)
+	while step():
+		pass
+
+
+## Or in small pieces (ahead.gd): begin, then step until it says false.
+func begin(w: WorldView, m: GameMap, sparks: Specks) -> void:
 	world = w
 	map = m
 	_sparks = sparks
+	_steps = [_read, _place]
+
+
+func step() -> bool:
+	(_steps.pop_front() as Callable).call()
+	return not _steps.is_empty()
+
+
+func _read() -> void:
+	var w := world
 	var dir := "res://assets/%s/" % w.area_id
 	if not FileAccess.file_exists(dir + "life.json"):
+		_steps.clear()
 		return
 	_d = JSON.parse_string(FileAccess.get_file_as_string(dir + "life.json"))
 	_tint = Color8(int(_d.dark[0]), int(_d.dark[1]), int(_d.dark[2]))
@@ -86,6 +106,9 @@ func build(w: WorldView, m: GameMap, sparks: Specks) -> void:
 		_wet = _bytes(dir + "water.png")
 	if ResourceLoader.exists(dir + "nav.png"):
 		_build_nav(dir + "nav.png")
+
+
+func _place() -> void:
 	for list: String in ["critters", "past"]:
 		var count := {}
 		for c: Dictionary in _d[list]:
@@ -163,15 +186,23 @@ func _build_nav(path: String) -> void:
 		g.update()
 		var part := PackedByteArray()
 		part.resize(b.size())
-		for i in b.size():
-			var v := roundi(b[i] / 28.0)
-			part[i] = v % 3 if who == "rabbit" else v / 3
-			if part[i] == 0:
-				g.set_point_solid(Vector2i(i % w, i / w))
-			elif part[i] == 2:
-				g.set_point_weight_scale(Vector2i(i % w, i / w), 2.2)
 		_navs[who] = g
 		_covered[who] = part
+		for from in range(0, b.size(), NAV_A_STEP):
+			_steps.insert(_steps.size() - 1, _nav_some.bind(who, b, w, from))
+
+
+func _nav_some(who: String, b: PackedByteArray, w: int, from: int) -> void:
+	var g: AStarGrid2D = _navs[who]
+	var part: PackedByteArray = _covered[who]
+	for i in range(from, mini(from + NAV_A_STEP, b.size())):
+		var v := roundi(b[i] / 28.0)
+		part[i] = v % 3 if who == "rabbit" else v / 3
+		if part[i] == 0:
+			g.set_point_solid(Vector2i(i % w, i / w))
+		elif part[i] == 2:
+			g.set_point_weight_scale(Vector2i(i % w, i / w), 2.2)
+	_covered[who] = part
 
 
 func critters_of(what: String) -> bool:

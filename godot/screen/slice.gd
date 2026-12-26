@@ -22,6 +22,7 @@ var me := -1
 var world: WorldView              # the area on screen
 var _acc := 0.0
 var perf := PerfReport.new()
+var ahead := Ahead.new()           # gets the next area ready while you walk
 var _areas: Array[WorldView] = [] # built areas, the one on screen last
 var _swap := false                # the rules changed area: build its pictures next frame
 var _no_cut := false               # ...and it needs no black: straight over a joined border
@@ -102,13 +103,15 @@ func _ready() -> void:
 	work.setup(self)
 	add_child(party)
 	party.setup(self)
+	add_child(ahead)
+	ahead.setup(self)
 	_layout()
 	get_viewport().size_changed.connect(_layout)
 	state.events.listen(func(kind: StringName, d: Dictionary) -> void:
 		if kind == &"area_changed" and d.player == me:
 			_swap = true
 			# Over a joined border into an area whose pictures are still ready: the ground is one piece, so no black in between.
-			_no_cut = d.joined and _areas.any(func(v: WorldView) -> bool: return v.area_id == d.area))
+			_no_cut = d.joined and has_ready(d.area))
 	show_area()
 	hud.warm()
 	if PlayerSwitch.tours:                     # not in the test scenes: they start in the game
@@ -141,14 +144,13 @@ func show_area() -> void:
 			world = v
 	if world:
 		_areas.erase(world)
+		ahead.drop()
 	else:
+		world = ahead.take(state.map.id)         # half made: finished here, behind the black
+	if world == null:
 		world = WorldView.new()
-		holder.add_child(world)
 		world.build(state.map.id)
-		var bits := AreaBits.new()               # gates, rings of fire, bolts, cast bars, townsfolk
-		world.add_child(bits)
-		bits.setup(world, state, actors)
-		StoneStand.add_to(world)
+		dress(world)
 	_areas.append(world)
 	while _areas.size() > KEEP_AREAS:
 		(_areas.pop_front() as WorldView).queue_free()
@@ -162,21 +164,59 @@ func show_area() -> void:
 	bars.reparent(world.overlay, false)
 	souls.reparent(world.overlay, false)
 	souls.new_area(world.origin)
+	# This area's pixels count from another corner: look at the right spot before anyone asks what is in view, or whoever is over
+	# the line blinks out for a frame.
+	cam.position = state.player(me).pos() + world.origin
+	_place_view(Vector2.ZERO)
 	actors.sync(0.0)
 	fx.new_area(world)
 	if world.wind:
 		world.wind.start(state)
 	sound.ambience.breeze_from(world.wind, world.origin)
 	# Shows every fight picture and number size once, nearly invisible, so the first swing doesn't freeze (warmup.gd).
-	# (Not on a walk back without black: it would show, and all of it was shown already.)
+	# (Not on a walk over a border without black: it would show. What is new there, ahead.gd has shown.)
 	if not _no_cut:
 		var w := preload("res://screen/warmup.gd").new()
 		pops.add_child(w)
 		w.setup(hud.ui, fx)
+		for id in state.neighbours_of(state.map.id):   # and the maps two borders away: they are your neighbours after the next crossing
+			for far in state.neighbours_of(id):
+				state.ready_area(far)
 	_black = 0 if _no_cut else VEIL_FRAMES
 	_veil.color.a = 0.0 if _no_cut else 1.0
 	_veil.visible = not _no_cut
 	_no_cut = false
+
+
+## What stands in an area besides its pictures: gates, rings of fire, bolts, cast bars, townsfolk.
+func dress(w: WorldView) -> void:
+	var bits := AreaBits.new()
+	w.add_child(bits)
+	bits.setup(w, state, actors)
+	StoneStand.add_to(w)
+
+
+## Is this area ready to be walked into without a black screen?
+func has_ready(id: String) -> bool:
+	return _areas.any(func(v: WorldView) -> bool: return v.area_id == id)
+
+
+## Lets go of every area but the one on screen.
+func let_go_kept() -> void:
+	for v in _areas:
+		if v != world:
+			v.free()
+	_areas.assign([world])
+
+
+func keep_ready(v: WorldView) -> void:
+	_areas.push_front(v)
+
+
+func _place_view(off: Vector2) -> void:
+	var z := zoom.now
+	var vs := get_viewport().get_visible_rect().size
+	get_viewport().canvas_transform = Transform2D(Vector2(z, 0), Vector2(0, z), (vs / 2.0 - (cam.position + off) * z).round())
 
 
 func _layout() -> void:
@@ -221,8 +261,7 @@ func _process(delta: float) -> void:
 	# We place the view ourselves instead of letting Camera2D do it: the camera applied its move on its own clock,
 	# so on some frames he sat a screen pixel or two off where the world was drawn, and he jittered while walking
 	# (his reports Dec 20 16:38 and 17:00: diagonals worst). One whole-screen-pixel offset for everything, every frame.
-	var vs := get_viewport().get_visible_rect().size
-	get_viewport().canvas_transform = Transform2D(Vector2(z, 0), Vector2(0, z), (vs / 2.0 - (cam.position + fx.shaken(delta)) * z).round())
+	_place_view(fx.shaken(delta))
 	var foe := state.mob(state.player(me).target_id)
 	world.animate(delta, cam.position, foe.pos() + world.origin if foe and not foe.dead else Vector2.INF)
 	if world.wind:
@@ -232,6 +271,8 @@ func _process(delta: float) -> void:
 	ring.follow()
 	friend_ring.follow()
 	hud.refresh()
+	if _black == 0 and not hud.start.visible:
+		ahead.tick()
 	perf.frame((t1 - t0) / 1000.0, (Time.get_ticks_usec() - t1) / 1000.0)
 
 

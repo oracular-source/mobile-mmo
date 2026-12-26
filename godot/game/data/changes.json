@@ -2,6 +2,7 @@
  {
   "date": "Dec 26",
   "items": [
+   "Outdoors (Godot): no more black screen when you walk into the next area for the first time. It gets ready while you walk toward it. Monsters behind the line no longer blink as you step over.",
    "Outdoors you now see the monsters and townsfolk of the next area before you walk over (Godot), and they are the very same ones when you get there. What you killed stays dead for its usual time when you step over a border and back, and walking straight back has no black screen.",
    "New version (Godot): the rat tunnel's floor is churned, folded mud like the slide you come in by, and its old skulls are proper heaps of gnawed bones.",
    "New version (Godot): purple items, a tier above pink and the only ones with a special trick. The Drowned Prior, the Bellringer and Brother Iris each have a 1 in 5 chance to leave one: the Prior's Cowl, the Bellringer's Band, or Brother Iris's weapon for your class. Their tricks all work now. Pink items are for their stats: the ones that had a trick keep everything else.",

@@ -21,6 +21,12 @@ func setup(scale_ui: float, effects: FxHome) -> void:
 	dark.position = Vector2(0, 300)
 	fx.lights.warm(dark)
 	add_child(dark)
+	for m: Material in _outdoors():              # an area without water may lead to one with it, and no black in between
+		var r := ColorRect.new()
+		r.size = Vector2(4, 4)
+		r.position = Vector2(20, 300)
+		r.material = m
+		add_child(r)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	modulate.a = 0.02
 	for s: Variant in SIZES:
@@ -53,6 +59,15 @@ func _draw() -> void:
 		for t in _textures(s):
 			draw_texture(t, Vector2(x, 200))
 			x = fmod(x + 4.0, 200.0)
+
+
+## The ways of drawing that only some areas have: moving water, daylight in a cave.
+func _outdoors() -> Array[Material]:
+	var water := ShaderMaterial.new()
+	water.shader = AreaWater.SHADER
+	var day := CanvasItemMaterial.new()
+	day.blend_mode = CanvasItemMaterial.BLEND_MODE_PREMULT_ALPHA
+	return [water, day]
 
 
 ## The Warrior's own sheets (body, weapons, shields) count as fight pictures too.

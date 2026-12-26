@@ -6,6 +6,7 @@ extends Node2D
 ## map pixels + origin = ground pixels. Reads nothing from the rules but where the player stands (see-through trees).
 
 const FlamesScript := preload("res://screen/flames.gd")
+const THINGS_A_STEP := 40
 
 var meta: Dictionary
 var area_id := ""
@@ -20,14 +21,64 @@ var _fog: Node2D
 var _flick: Array = []             # [Sprite2D, light weight]
 var _fade_cells := {}              # 64 px cell -> [[Sprite2D, box, sort_y]]
 var _fading: Array = []
+var _pics: AreaPics                # the big pictures, while it is being built
+var _steps: Array[Callable] = []   # what is left to build
+var _todo: Array = []              # things still to stand up
+var _cuts := {}                    # picture name -> its Texture2D (things)
 
 
+## The whole area at once, for when the screen is black anyway.
 func build(id: String) -> void:
+	begin(id)
+	while step():
+		pass
+
+
+## Or in small pieces, while you walk toward it (ahead.gd): begin, then step until it says false.
+func begin(id: String) -> void:
 	area_id = id
-	var dir := "res://assets/%s/" % id
-	meta = JSON.parse_string(FileAccess.get_file_as_string(dir + "meta.json"))
+	_pics = AreaPics.new(id)
+	_steps = _pics.steps()
+	_steps.append_array([_lay_ground, _open_wind, _read_things, _stand_things, _light_up, _set_fires])
+
+
+func step() -> bool:
+	(_steps.pop_front() as Callable).call()
+	return not _steps.is_empty()
+
+
+## One of its big pictures (AreaPics.NAMES), null if it has none. Only while it is being built.
+func pic(name: String) -> Texture2D:
+	return _pics.pic(name)
+
+
+## How many of its big pictures are there so far, and the last of them (ahead.gd shows each once).
+func made() -> int:
+	return _pics._made.size() if _pics else 0
+
+
+func newest() -> Texture2D:
+	return _pics._made.values()[-1]
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE:                  # let go half built: what has no parent yet goes too
+		for n: Node in [flames, wind.over if wind else null]:
+			if is_instance_valid(n) and n.get_parent() == null:
+				n.free()
+
+
+func _dir() -> String:
+	return "res://assets/%s/" % area_id
+
+
+func _lay_ground() -> void:
+	meta = JSON.parse_string(FileAccess.get_file_as_string(_dir() + "meta.json"))
 	origin = Vector2(meta["origin"][0], meta["origin"][1])
-	AreaWater.lay(_sprite(load(dir + "ground.png")), dir)
+	AreaWater.lay(_sprite(pic("ground")), _dir(), pic("water_loops"))
+
+
+func _open_wind() -> void:
 	wind = WorldWind.open(self)
 	_fog = Node2D.new()
 	add_child(_fog)
@@ -37,24 +88,31 @@ func build(id: String) -> void:
 	sorted = Node2D.new()
 	sorted.y_sort_enabled = true
 	add_child(sorted)
-	_add_things(dir)
+
+
+func _light_up() -> void:
 	if wind:
 		add_child(wind.over)
-	light = _sprite(load(dir + "light.png"))
+	light = _sprite(pic("light"))
 	var add := CanvasItemMaterial.new()
 	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	_sprite(load(dir + "glow.png")).material = add
+	_sprite(pic("glow")).material = add
 	var flicker := Node2D.new()
 	add_child(flicker)
 	_add_flicker(flicker, add)
+
+
+func _set_fires() -> void:
 	flames.set_script(FlamesScript)
 	add_child(flames)
-	flames.setup(meta, id, sorted)
+	flames.setup(meta, area_id, sorted)
 	var area_glow := AreaGlow.new()
 	add_child(area_glow)
-	area_glow.setup(meta, id)
+	area_glow.setup(meta, area_id)
 	overlay = Node2D.new()
 	add_child(overlay)
+	_pics = null
+	_cuts = {}
 
 
 ## The rat hole in the wall just above a spot (meta.json rat_holes), {} if none is close.
@@ -85,20 +143,25 @@ func _sprite(tex: Texture2D) -> Sprite2D:
 	return s
 
 
-func _add_things(dir: String) -> void:
-	var cache := {}
+func _read_things() -> void:
+	_todo = JSON.parse_string(FileAccess.get_file_as_string(_dir() + "things.json"))
+	_todo.reverse()                    # taken from the end
+
+
+## THINGS_A_STEP of them; comes back for the rest.
+func _stand_things() -> void:
+	var dir := _dir()
+	var cache := _cuts
 	# One sheet for every thing picture (tools/godot_pack_atlas.py): trees next to each other then share one draw call.
 	# Where the wind blows, that sheet is wind.png (it holds the resting pictures too); a thing it doesn't know uses this one.
-	var packed := ResourceLoader.exists(dir + "things_atlas.png")
-	var sheet: Texture2D = null
-	for t: Dictionary in JSON.parse_string(FileAccess.get_file_as_string(dir + "things.json")):
+	var sheet := pic("things_atlas")
+	for i in mini(THINGS_A_STEP, _todo.size()):
+		var t: Dictionary = _todo.pop_back()
 		var s := Sprite2D.new()
 		var img: String = t["img"]
 		var dressed := wind != null and wind.dress(s, t)
 		if not dressed and not cache.has(img):
-			if packed and t.has("atlas"):
-				if sheet == null:
-					sheet = load(dir + "things_atlas.png")
+			if sheet and t.has("atlas"):
 				var at := AtlasTexture.new()
 				at.atlas = sheet
 				var r: Array = t["atlas"]
@@ -122,6 +185,8 @@ func _add_things(dir: String) -> void:
 					if not _fade_cells.has(k):
 						_fade_cells[k] = []
 					_fade_cells[k].append([s, b, float(t["sort_y"])])
+	if not _todo.is_empty():
+		_steps.push_front(_stand_things)
 
 
 ## Live mist (web game drawAreaFog): soft white-green blobs drifting sideways on the ground.

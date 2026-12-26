@@ -123,8 +123,8 @@ static func open(w: WorldView) -> WorldWind:
 func _load(w: WorldView, dir: String) -> void:
 	_world = w
 	_origin = w.origin
-	_sheet = load(dir + "wind.png")
-	_ground = load(dir + "ground.png")
+	_sheet = w.pic("wind")
+	_ground = w.pic("ground")
 	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(dir + "wind.json"))
 	_speed = d.speed
 	_every = Vector2(d.gust.every[0], d.gust.every[1])

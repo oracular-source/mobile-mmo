@@ -28,11 +28,11 @@ var _warm := true
 
 
 ## The water of the area whose pictures lie in `dir`, on its ground picture. Nothing where no water moves.
-static func lay(ground: Node2D, dir: String) -> void:
-	if not ResourceLoader.exists(dir + "water_loops.png"):
+static func lay(ground: Node2D, dir: String, sheet: Texture2D) -> void:
+	if sheet == null:
 		return
 	var w := AreaWater.new()
-	w._setup(load(dir + "water_loops.png"), JSON.parse_string(FileAccess.get_file_as_string(dir + "water_loops.json")))
+	w._setup(sheet, JSON.parse_string(FileAccess.get_file_as_string(dir + "water_loops.json")))
 	ground.add_child(w)
 
 

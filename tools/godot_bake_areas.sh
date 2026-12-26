@@ -4,3 +4,4 @@
 set -e
 cd "$(dirname "$0")/.."
 godot --headless --path godot -s res://game/world/bake_areas.gd
+godot --headless --path godot -s res://screen/bake_pics.gd

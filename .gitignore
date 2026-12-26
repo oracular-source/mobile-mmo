@@ -9,3 +9,5 @@ __pycache__/
 
 # Python packages pulled in by a chat (Desk, Dec 15: 44 of them, 74 MB, got committed by accident)
 *.whl
+# Cut fresh from the areas' pictures by every build (tools/godot_bake_areas.sh)
+pics.slabs

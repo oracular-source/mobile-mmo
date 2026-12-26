@@ -120,9 +120,7 @@ func new_area(w: WorldView) -> void:
 		if not is_instance_valid(_lives[id].world):
 			_lives.erase(id)
 	if not _lives.has(w.area_id) or _lives[w.area_id].world != w:
-		_lives[w.area_id] = WorldLife.new()
-		_lives[w.area_id].state = state
-		_lives[w.area_id].noise = noise
+		_lives[w.area_id] = new_life()
 		_lives[w.area_id].build(w, state.map, sparks)
 	life = _lives[w.area_id]
 	lights.new_area(w.light, life.night)
@@ -130,6 +128,19 @@ func new_area(w: WorldView) -> void:
 		_looks[-2] = BossLooks.make(BossLooks.AREAS[w.area_id], self, null)
 	if state.rooms and BossLooks.ROOMS != "":
 		_looks[-1] = BossLooks.make(BossLooks.ROOMS, self, null)
+
+
+func new_life() -> WorldLife:
+	var l := WorldLife.new()
+	l.state = state
+	l.noise = noise
+	return l
+
+
+## The small life of an area made ready ahead of time (ahead.gd).
+func keep(id: String, l: WorldLife) -> void:
+	if l:
+		_lives[id] = l
 
 
 func _put(n: Node, i: int) -> void:

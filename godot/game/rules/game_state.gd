@@ -54,11 +54,8 @@ func set_map(m: GameMap) -> void:
 ## except those already killed on this dungeon run (DungeonRun keeps that).
 ## Players are placed by Travel. False if the area isn't there.
 func enter_area(id: String) -> bool:
-	if not _areas.has(id):
-		var m := AreaStore.load_map(id, tuning)
-		if m == null:
-			return false
-		_areas[id] = [m, AreaStore.load_paths(m, tuning)]
+	if not ready_area(id):
+		return false
 	if rooms:
 		run.leaving(self)
 	next.clear()
@@ -137,12 +134,32 @@ func forget_areas() -> void:
 
 ## Is that area a floor of the dungeon?
 func has_instance(id: String) -> bool:
+	return ready_area(id) and (_areas[id][0] as GameMap).instance
+
+
+## Loads an area's map and walk grid if they aren't yet (then they are kept). False if the area isn't there.
+func ready_area(id: String) -> bool:
 	if not _areas.has(id):
 		var m := AreaStore.load_map(id, tuning)
 		if m == null:
 			return false
 		_areas[id] = [m, AreaStore.load_paths(m, tuning)]
-	return (_areas[id][0] as GameMap).instance
+	return true
+
+
+## A loaded area's map, null if it isn't loaded.
+func map_of(id: String) -> GameMap:
+	return _areas[id][0] if _areas.has(id) else null
+
+
+## The areas over an area's joined borders.
+func neighbours_of(id: String) -> Array[String]:
+	var out: Array[String] = []
+	if ready_area(id):
+		for j: Dictionary in map_of(id).joins:
+			if AreaStore.has(j.map) and not out.has(j.map):
+				out.append(j.map)
+	return out
 
 
 func new_id() -> int:

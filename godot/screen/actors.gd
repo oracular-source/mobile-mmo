@@ -92,9 +92,19 @@ func sync(delta: float, alpha := 1.0) -> void:
 ## Their pictures, ready before the first one comes into view (slice.gd asks while the screen is black; warmup.gd then shows them once).
 func ready_next_door() -> void:
 	for n: Array in NextDoor.seen_from(state):
-		for m in (n[0] as GameState).mobs:
-			var look := String(m.def.look_id if m.def.look_id != &"" else m.type)
-			SpriteSet.get_set(MOB_PICS % [look, look])
+		for path in looks_of((n[0] as GameState).map):
+			SpriteSet.get_set(path)
+
+
+## The picture sets of every monster that lives on a map.
+func looks_of(m: GameMap) -> Array[String]:
+	var out: Array[String] = []
+	for s: Dictionary in m.spawns:
+		var def := state.monster_def(StringName(s.type))
+		var look := String(def.look_id if def.look_id != &"" else StringName(s.type))
+		if not out.has(MOB_PICS % [look, look]):
+			out.append(MOB_PICS % [look, look])
+	return out
 
 
 ## Monsters over a joined border, in their own area's state, drawn where our ground picture has that spot. Only those near the screen

@@ -88,6 +88,7 @@ and shot_game.png. The export holds everything still: no gust, no moving water (
 - Walls: `game/tests/slide_test.gd` holds `Pathing.step_toward` to the web's own `moveToward`.
 
 ## Changing area
+`ahead.gd` makes the area over the border you are nearing ready in small pieces (`WorldView.begin/step`, `WorldLife.begin/step`; big pictures by the slab, `area_pics.gd`), then hands it to slice.gd's kept areas: a crossing on foot then needs no black. Anything new an area needs goes into one of those step lists, or it lands in the crossing frame. After re-exporting an area's pictures run `bash tools/godot_bake_areas.sh` (every build does); without it the PNGs are used, whole.
 The rules move the player and say `area_changed`; `slice.gd` goes black for a frame, builds that area's `WorldView` (or takes back a kept one), moves ring, souls and bars into it, warms up its pictures behind the veil, then fades in. The rules stand still meanwhile (solo).
 
 ## Effects (fx/)
