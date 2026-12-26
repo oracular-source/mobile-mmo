@@ -57,12 +57,16 @@ func _heard(kind: StringName, d: Dictionary) -> void:
 func _sync_folk() -> void:
 	if state.map.id != _world.area_id:       # the rules have left already; this picture waits for the veil
 		return
+	var here := state.folk.map(func(f: FolkModel) -> Array: return [f, Vector2.ZERO])
+	for n: Array in NextDoor.seen_from(state):       # and those over a joined border, looks only
+		for f: FolkModel in (n[0] as GameState).folk:
+			here.append([f, n[1]])
 	for f: FolkModel in _folk.keys():
-		if not state.folk.has(f):
+		if not here.any(func(q: Array) -> bool: return q[0] == f):
 			(_folk[f][0] as Node2D).queue_free()
 			_folk.erase(f)
-	for i in state.folk.size():
-		var f: FolkModel = state.folk[i]
+	for i in here.size():
+		var f: FolkModel = here[i][0]
 		if not _folk.has(f):
 			if not _pics.kinds.has(String(f.kind)):
 				continue
@@ -77,7 +81,7 @@ func _sync_folk() -> void:
 		var foot: Array = walk.get("anchor", k.anchor)
 		s.region_rect = Rect2(r[0], r[1], r[2], r[3])
 		s.offset = -Vector2(foot[0], foot[1])
-		var at: Vector2 = actors.folk_spot(f) + origin
+		var at: Vector2 = actors.folk_spot(f) + origin + here[i][1]
 		(v[0] as Node2D).position = (at / ActorView.step).round() * ActorView.step if on_way else at.round()
 
 

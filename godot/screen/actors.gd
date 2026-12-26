@@ -3,11 +3,13 @@ extends Node
 ## when they fall, lets a removed body finish its death and fade. Answers "which monster is under this spot?" for the
 ## input router. Reads the state only.
 
+const SEEN := 60.0                 # px past the screen's edge a monster next door keeps its body (js/past.js PAST.pad)
 const MOB_PICS := "res://assets/%s/%s.json"
 
 var state: GameState
 var world: Node2D                 # world_view.gd
 var views := {}                   # model id -> ActorView
+var _past := {}                   # model id -> true: seen over a joined border (rules/next_door.gd), looks only
 var _bodies: Array[ActorView] = []
 var _folk_was := {}               # FolkModel -> where they stood before this tick
 var _alpha := 1.0
@@ -23,6 +25,7 @@ func clear(w: Node2D) -> void:
 	for v: ActorView in views.values() + _bodies:
 		v.queue_free()
 	views.clear()
+	_past.clear()
 	_bodies.clear()
 	world = w
 
@@ -64,10 +67,14 @@ func sync(delta: float, alpha := 1.0) -> void:
 		if m.dead and v.get_parent() != world.floor_layer and v.lies():
 			v.reparent(world.floor_layer)
 		v.update_view(delta)
+	_next_door(seen, delta)
 	for id: int in views.keys():
 		if not seen.has(id):
 			var v: ActorView = views[id]
 			views.erase(id)
+			if _past.erase(id):                 # out of sight over there
+				v.queue_free()
+				continue
 			if v.model is PlayerModel:          # a player who left (a class switch): gone at once, no body
 				v.queue_free()
 				continue
@@ -80,6 +87,39 @@ func sync(delta: float, alpha := 1.0) -> void:
 		if b.modulate.a <= 0.0:
 			_bodies.erase(b)
 			b.queue_free()
+
+
+## Their pictures, ready before the first one comes into view (slice.gd asks while the screen is black; warmup.gd then shows them once).
+func ready_next_door() -> void:
+	for n: Array in NextDoor.seen_from(state):
+		for m in (n[0] as GameState).mobs:
+			var look := String(m.def.look_id if m.def.look_id != &"" else m.type)
+			SpriteSet.get_set(MOB_PICS % [look, look])
+
+
+## Monsters over a joined border, in their own area's state, drawn where our ground picture has that spot. Only those near the screen
+## have a body; the wider margin to lose it keeps one at the edge from coming and going.
+func _next_door(seen: Dictionary, delta: float) -> void:
+	if state.next.is_empty():
+		return
+	var ct := get_viewport().get_canvas_transform()
+	var view := ct.affine_inverse() * get_viewport().get_visible_rect()
+	for n: Array in NextDoor.seen_from(state):
+		var w: GameState = n[0]
+		var to: Vector2 = world.origin + n[1]
+		for m in w.mobs:
+			if m.dead or not view.grow(SEEN + (40.0 if _past.has(m.id) else 0.0)).has_point(m.pos() + to):
+				continue
+			seen[m.id] = true
+			if not views.has(m.id):
+				var look := String(m.def.look_id if m.def.look_id != &"" else m.type)
+				var v := ActorView.new()
+				world.sorted.add_child(v)
+				v.setup(m, w, to, SpriteSet.get_set(MOB_PICS % [look, look]))
+				v.alpha = _alpha
+				views[m.id] = v
+				_past[m.id] = true
+			views[m.id].update_view(delta)
 
 
 ## js/rise2.js drownIs: Dungeon 1's corpses and skeletons down in the cistern, and the ones round the Prior, are drowned monks.

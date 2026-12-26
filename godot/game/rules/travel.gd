@@ -113,7 +113,7 @@ static func apply(s: GameState) -> void:
 ## Puts the player into an area. `by`: the exit there you come out of ("" = the way back to where you were, or its start).
 static func go(s: GameState, p: PlayerModel, to: String, by := "", how := {}) -> bool:
 	var was := leaving(s, p)
-	if not s.enter_area(to):
+	if not (how.has("shift") and NextDoor.cross(s, to)) and not s.enter_area(to):   # on foot over a joined border: who you saw is there
 		return false
 	land(s, p, was, to, by, how)
 	return true

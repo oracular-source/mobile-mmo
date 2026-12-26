@@ -41,6 +41,7 @@ func step(dt: float) -> void:
 		s.run.finale.tick(s, dt)
 	_run_timers()
 	AreaRooms.tick(s, dt)
+	NextDoor.tick(s, dt)
 	s.time += dt
 	s.tick_n += 1
 	Travel.apply(s)

@@ -24,6 +24,7 @@ var _acc := 0.0
 var perf := PerfReport.new()
 var _areas: Array[WorldView] = [] # built areas, the one on screen last
 var _swap := false                # the rules changed area: build its pictures next frame
+var _no_cut := false               # ...and it needs no black: straight over a joined border
 var _black := 0                   # frames left fully black
 var _veil := ColorRect.new()
 var souls := SoulView.new()
@@ -105,7 +106,9 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_layout)
 	state.events.listen(func(kind: StringName, d: Dictionary) -> void:
 		if kind == &"area_changed" and d.player == me:
-			_swap = true)
+			_swap = true
+			# Over a joined border into an area whose pictures are still ready: the ground is one piece, so no black in between.
+			_no_cut = d.joined and _areas.any(func(v: WorldView) -> bool: return v.area_id == d.area))
 	show_area()
 	hud.warm()
 	if PlayerSwitch.tours:                     # not in the test scenes: they start in the game
@@ -126,6 +129,8 @@ func _add_veil() -> void:
 ## Puts the area the state is in on screen: built once, kept while it's one of the last few.
 func show_area() -> void:
 	_swap = false
+	NextDoor.open(state)                       # who stands over a joined border: made while the screen is black
+	actors.ready_next_door()
 	for n: Node2D in [ring, friend_ring, bars, souls]:
 		n.reparent(holder, false)              # they live inside an area's layers; take them out before it goes
 	if world:
@@ -163,12 +168,15 @@ func show_area() -> void:
 		world.wind.start(state)
 	sound.ambience.breeze_from(world.wind, world.origin)
 	# Shows every fight picture and number size once, nearly invisible, so the first swing doesn't freeze (warmup.gd).
-	var w := preload("res://screen/warmup.gd").new()
-	pops.add_child(w)
-	w.setup(hud.ui, fx)
-	_black = VEIL_FRAMES
-	_veil.color.a = 1.0
-	_veil.visible = true
+	# (Not on a walk back without black: it would show, and all of it was shown already.)
+	if not _no_cut:
+		var w := preload("res://screen/warmup.gd").new()
+		pops.add_child(w)
+		w.setup(hud.ui, fx)
+	_black = 0 if _no_cut else VEIL_FRAMES
+	_veil.color.a = 0.0 if _no_cut else 1.0
+	_veil.visible = not _no_cut
+	_no_cut = false
 
 
 func _layout() -> void:
@@ -180,7 +188,7 @@ func _layout() -> void:
 
 func _process(delta: float) -> void:
 	if _swap:
-		if _veil.color.a < 1.0 or not _veil.visible:   # one black frame first, so the cut shows before the work
+		if not _no_cut and (_veil.color.a < 1.0 or not _veil.visible):   # one black frame first, so the cut shows before the work
 			_veil.color.a = 1.0
 			_veil.visible = true
 			return

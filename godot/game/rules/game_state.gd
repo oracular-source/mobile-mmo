@@ -23,6 +23,7 @@ var _areas: Dictionary = {}          # area id -> [GameMap, Pathing]: areas alre
 var folk: Array[FolkModel] = []      # townsfolk in this area (town/folk.gd)
 var hazards: Array[Dictionary] = []  # rings of fire on the ground (behaviours/fire_ways.gd)
 var world_reactions: Array[Callable] = []   # kill payout's last step: quest credit, seals, a finale (s, mob, player)
+var next: Dictionary = {}            # area id -> GameState with nobody in it: what you see over a joined border (next_door.gd)
 var worlds: Worlds                    # playing together: every area somebody is in (worlds.gd); null = alone
 var group_n: int = 1                 # how many players the monsters here are tuned for (group_size.gd)
 var ids: Array[int] = [1]            # the last id given out; worlds share one count, so nobody's id is anybody else's
@@ -60,6 +61,7 @@ func enter_area(id: String) -> bool:
 		_areas[id] = [m, AreaStore.load_paths(m, tuning)]
 	if rooms:
 		run.leaving(self)
+	next.clear()
 	map = _areas[id][0]
 	paths = _areas[id][1]
 	mobs.clear()
@@ -115,11 +117,20 @@ func take_all(o: GameState) -> void:
 	o.run.rooms_of = run.rooms_of
 
 
+## Two areas trade GameStates (next_door.gd): map, monsters, townsfolk and rooms; the players, the clock and the dungeon trip stay.
+func trade(o: GameState) -> void:
+	for f: StringName in [&"map", &"paths", &"mobs", &"spawns", &"timers", &"grounds", &"hazards", &"folk", &"rooms"]:
+		var mine: Variant = get(f)
+		set(f, o.get(f))
+		o.set(f, mine)
+
+
 ## Every area as if never walked into: coming into a friend's game, and home again.
 func forget_areas() -> void:
 	if run.on:
 		events.listeners.erase(run._hear)
 	_areas = {}
+	next.clear()
 	rooms = null
 	run = DungeonRun.new()
 
