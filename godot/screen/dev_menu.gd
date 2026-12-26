@@ -3,7 +3,7 @@ extends Control
 ## The test buttons, folded behind one small "Dev" button at the right, under the minimap: the FPS report, a level up, a trip, a
 ## death, a fresh start. They ask the rules through the same door as every tap (Intent.dev), so nothing is faked here.
 
-const ITEMS := [["report", "Copy FPS report"], ["class", "Class"], ["level", "+1 level"], ["gear", "Give me gear"], ["purples", "Give me purples"], ["horse", "Horse"], ["bosses", "Bosses"], ["quest", "Finish quest step"], ["tour", "Wizard's tour"], ["trip", "Tunnel / crossroads"], ["die", "Die here"], ["over", "Start over"]]
+const ITEMS := [["report", "Copy FPS report"], ["class", "Class"], ["level", "+1 level"], ["gear", "Give me gear"], ["purples", "Give me dungeon loot"], ["horse", "Horse"], ["bosses", "Bosses"], ["quest", "Finish quest step"], ["tour", "Wizard's tour"], ["trip", "Tunnel / crossroads"], ["die", "Die here"], ["over", "Start over"]]
 const SIZE := Vector2(250, 54)
 const BTN := Vector2(66, 46)
 const TOP := Vector2(720 - Minimap.RIGHT - BTN.x, Minimap.AT_Y + Minimap.SIZE.y + 24.0)   # under the minimap and the build id

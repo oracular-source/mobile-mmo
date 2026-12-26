@@ -369,6 +369,9 @@ add('gnawring', {'R': '#ff6a5a', 'r': '#e02a20', 'q': '#7a1410'},
 # Bellringer's Band (pink, the Bellringer): gold band, a small furnace-orange stone (his eyes).
 add('bellband', {'E': '#ffc070', 'e': '#ff6a30', 'a': '#a8321a'}, band(stone('E', 'e')))
 
+# Bell-bronze Ring (his stats-only pink): a dull bronze band with a rivet, no stone.
+add('bellring', {'G': '#c89a5a', 'g': '#96683a', 'o': '#583a20', 'E': '#d8c8a0', 'e': '#8a7a5a'}, band(stone('E', 'e')))
+
 # ======================= NECKLACES =======================
 # The loop: a cord from the top corners down to a point near the bottom middle.
 LOOP = [

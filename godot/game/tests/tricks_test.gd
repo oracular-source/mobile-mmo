@@ -195,6 +195,19 @@ func _drops() -> void:
 		for i in 200:
 			n += LootRoller.roll(st[0], st[0].mobs[0], st[2], "dungeon1").count(q[1])
 		ok(n == 0, "...and never when you have it")
+	# Their pinks: stats only, for every class, never twice.
+	for q: Array in [[&"prior", &"priorhood"], [&"bellringer", &"bellring"]]:
+		var st := _stage("druid", &"", q[0])
+		var n := 0
+		for i in N:
+			n += LootRoller.roll(st[0], st[0].mobs[0], st[2], "dungeon1").count(q[1])
+		var it := Bags.item(q[1])
+		ok(n > N / 8 and n < N / 2 and it.rarity == &"named" and it.usable_by.size() == 14, "%s drops %s %.1f%% of the time, any class wears it" % [q[0], q[1], 100.0 * n / N])
+		st[2].worn[it.slot] = {"id": q[1], "n": 1, "lv": 1}
+		n = 0
+		for i in 200:
+			n += LootRoller.roll(st[0], st[0].mobs[0], st[2], "dungeon1").count(q[1])
+		ok(n == 0, "...and never when you have it")
 	for cls in ["warrior", "necro", "bard", "monk"]:
 		var st := _stage(cls, &"")
 		var n := 0

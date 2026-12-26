@@ -39,6 +39,7 @@ ID_RENAME = {'malrec': 'iris'}
 # PURP1 (owner, Dec 20): purples are the tier above pink and the only gear with a trick; dungeon bosses drop them. In the frozen web
 # game these are still pinks, and its other pinks still have tricks, so the change is made here, for Godot only.
 PURPLES = {'prior': ['priorcowl'], 'bellringer': ['bellband']}      # Brother Iris's are his weapons, one a class
+PINKS = {'prior': ['priorhood'], 'bellringer': ['bellring']}        # their pinks, Godot only too (Iris's is his chest piece)
 def purple(iid, it):
     return any(iid in v for v in PURPLES.values()) or iid.startswith('mal') and it.get('slot') == 'weapon'
 
@@ -490,7 +491,7 @@ def build(d):
             lp.append(('own_item', Name(own_item[mid])))
             item_ids.add(own_item[mid])
         if mid in d['NAMED_PINKS']:
-            pinks = [i for i in d['NAMED_PINKS'][mid] if not purple(i, d['ITEMS'][i])]
+            pinks = [i for i in d['NAMED_PINKS'][mid] if not purple(i, d['ITEMS'][i])] + PINKS.get(mid, [])
             lp += [('named_pinks', Packed('PackedStringArray', pinks)), ('pink_chance', float(L['namedPink'])),
                    ('pink_step', float(L['pinkStep'])), ('named_blue_chance', float(L['namedBlue']))]
             item_ids.update(pinks)

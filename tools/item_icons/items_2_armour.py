@@ -849,6 +849,8 @@ def build(G):
     item('priorcowl', 'cowl', {'c': PRIOR, 'g': PRIOR_GLOW, 't': PRIOR_GLOW},
          marks=[(3, 13, 'g'), (4, 13, 'g'), (7, 13, 'g'), (8, 13, 'g'), (11, 13, 'g'), (12, 13, 'g'), (8, 11, 'T'),
                 (4, 14, 't'), (11, 14, 't')])
+    item('priorhood', 'cowl', {'c': ('#5e7a6a', '#46604f', '#2a3c33'), 'g': ('#6a8a7a', '#4a6a5a', '#33493f')},   # his pink: the same hood, no glow
+         marks=[(4, 14, 'g'), (11, 14, 'g')])
     item('coif', 'coif', {}, tex='i')
     item('gwhelm', 'crest_helm', {'r': chest('warrior'), 'g': chest('warrior')})
     item('oathhelm', 'great_helm', {'g': HIDE})

@@ -190,6 +190,9 @@ const ITEMS={
   // Math: Old Scar's grips (11) and the Prior's cowl (15) are both armour plus 6 points; at 13 he sits between, so the cowl's
   // ac 4 and 6 points (item levels already make a level 13 drop about 95% of these).
   wallowboots:{name:'Wallowed Boots',slot:'feet',rar:'named',dex:1,ac:4,sta:3,str:1,wis:1,value:130},
+  // The Prior's and the Bellringer's pinks (PURP1, owner's yes Dec 26): stats only, a point under their purples. Only Godot drops them.
+  priorhood:{name:"Prior's Sodden Hood",slot:'head',rar:'named',dex:1,ac:4,sta:2,wis:2,value:130},
+  bellring:{name:'Bell-bronze Ring',slot:'ring',rar:'named',dex:1,sta:3,str:2,value:130},
   priorcowl:{name:"Drowned Prior's Cowl",slot:'head',rar:'named',dex:1,ac:4,sta:3,wis:2,value:150},
   bellband:{name:"Bellringer's Band",slot:'ring',rar:'named',dex:1,sta:3,str:2,int:1,value:150},
   malstaff:{name:"Iris's Censer-staff",slot:'weapon',rar:'named',dex:1,int:7,wis:3,sta:1,value:200,cls:'caster',wt:'staff',look:4},
