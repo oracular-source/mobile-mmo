@@ -349,26 +349,26 @@
   {
    "x": 312,
    "y": 748,
-   "sort_y": 747,
+   "sort_y": 763.99,
    "big": 0,
    "tiny": 0,
    "lamp": 0,
    "camp": 0,
    "hidden": false,
    "kind": "torch",
-   "front_y": 764
+   "front_y": null
   },
   {
    "x": 312,
    "y": 828,
-   "sort_y": 827,
+   "sort_y": 843.99,
    "big": 0,
    "tiny": 0,
    "lamp": 0,
    "camp": 0,
    "hidden": false,
    "kind": "torch",
-   "front_y": 844
+   "front_y": null
   },
   {
    "x": 188,
@@ -380,7 +380,7 @@
    "camp": 0,
    "hidden": false,
    "kind": "flowers",
-   "front_y": 839
+   "front_y": 842
   },
   {
    "x": 712,
