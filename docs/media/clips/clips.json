@@ -1,5 +1,79 @@
 [
  {
+  "version": "v0.980",
+  "date": "2026-12-26",
+  "lane": "animation",
+  "tag": "Water",
+  "title": "DRAFT: the creek lies flat: questions",
+  "note": "Flat water seen from above shows level ripples, whichever way it runs. The ponds already did; the creek did not.",
+  "ask": [
+   "1. Which creek: A (livelier), B (calmer), or neither? My pick: A, it still looks like it is going somewhere.",
+   "2. Was the creek the water you meant? My pick: yes. The ponds and Dungeon 1 already have level ripples, so I left them alone."
+  ],
+  "for": [
+   "v0.980-water-slope-now.gif",
+   "v0.980-water-slope-a.gif",
+   "v0.980-water-slope-b.gif",
+   "v0.980-water-bend-now.gif",
+   "v0.980-water-bend-a.gif",
+   "v0.980-water-bend-b.gif"
+  ]
+ },
+ {
+  "version": "v0.980",
+  "date": "2026-12-26",
+  "lane": "animation",
+  "tag": "Water",
+  "file": "v0.980-water-slope-now.gif",
+  "title": "DRAFT: the creek by the bridge: today",
+  "note": "East of the crossroads bridge, where the creek slants. Long lines pointing along the current. Filmed in the Godot build, true light, 3x."
+ },
+ {
+  "version": "v0.980",
+  "date": "2026-12-26",
+  "lane": "animation",
+  "tag": "Water",
+  "file": "v0.980-water-slope-a.gif",
+  "title": "DRAFT: the creek by the bridge: draft A, livelier",
+  "note": "East of the crossroads bridge, where the creek slants. Short level ripples riding along at most of the old speed. Filmed in the Godot build, true light, 3x."
+ },
+ {
+  "version": "v0.980",
+  "date": "2026-12-26",
+  "lane": "animation",
+  "tag": "Water",
+  "file": "v0.980-water-slope-b.gif",
+  "title": "DRAFT: the creek by the bridge: draft B, calmer",
+  "note": "East of the crossroads bridge, where the creek slants. The same ripples, fewer and slower. Filmed in the Godot build, true light, 3x."
+ },
+ {
+  "version": "v0.980",
+  "date": "2026-12-26",
+  "lane": "animation",
+  "tag": "Water",
+  "file": "v0.980-water-bend-now.gif",
+  "title": "DRAFT: the creek by the graveyard fence: today",
+  "note": "The bend by the graveyard fence, where it runs straight up the screen. This is where today's lines look most like a waterfall. Long lines pointing along the current. Filmed in the Godot build, true light, 3x."
+ },
+ {
+  "version": "v0.980",
+  "date": "2026-12-26",
+  "lane": "animation",
+  "tag": "Water",
+  "file": "v0.980-water-bend-a.gif",
+  "title": "DRAFT: the creek by the graveyard fence: draft A, livelier",
+  "note": "The bend by the graveyard fence, where it runs straight up the screen. This is where today's lines look most like a waterfall. Short level ripples riding along at most of the old speed. Filmed in the Godot build, true light, 3x."
+ },
+ {
+  "version": "v0.980",
+  "date": "2026-12-26",
+  "lane": "animation",
+  "tag": "Water",
+  "file": "v0.980-water-bend-b.gif",
+  "title": "DRAFT: the creek by the graveyard fence: draft B, calmer",
+  "note": "The bend by the graveyard fence, where it runs straight up the screen. This is where today's lines look most like a waterfall. The same ripples, fewer and slower. Filmed in the Godot build, true light, 3x."
+ },
+ {
   "version": "v0.979",
   "date": "2026-12-26",
   "lane": "art2",

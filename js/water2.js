@@ -8,6 +8,11 @@
 // All pictures are made while the area is built and packed on one sheet per loop. A frame of the game only copies the few pieces in view.
 'use strict';
 const WATER2=!/[?&]water2=0/.test(location.search); // ?water2=0 = the old still water, to compare
+// WATER3 (owner, Dec 26: "the water looks like it's falling"): long streaks along the current read as water running down a wall. Flat
+// water seen from above shows level lines, whichever way it runs, so the current is short level ripples that ride along on it.
+// ?water3=a (or b, calmer) shows it; the web game keeps the streaks, the Godot exporters choose (w2Ripples).
+const WATER3=(/[?&]water3=([ab])/.exec(location.search)||[])[1]||'';
+const W3={a:{ride:0.8,many:0.046,fast:0.0022,bright:0.3},b:{ride:0.5,many:0.02,fast:0.0014,bright:0.16}}[WATER3]; // ride: how fast they go, of the current; many, fast: how many a wet cell, more where it's quick; bright: how many shine
 const W2={
   C:64,         // size of one piece of water picture
   east:320,     // how much water leaves east (px of width x px a second): about 14 px a second mid-stream
@@ -24,6 +29,7 @@ const W2={
   gyx:45*T,gyy:5*T, // the crossroads' corner on the graveyard's grid (their `join` lines)
   // Small round stones in the crossroads creek: x, y of the foot, which picture. Ankle high; you wade over them.
   stones:[[523,162,0],[541,152,1],[533,170,2],[655,128,1],[372,196,0],[388,187,2],[196,240,1]]};
+if(W3)W2.flow.step=0.1125; // 3.6 s, in step with the creek's shore
 const W2_STONES=[ // light from the top left, wet and dark at the waterline, no outline
   ['..hhhb..','.hhHHbb.','hHHbbbbd','bbbbbddd','.wwwwww.'],
   ['..hhb.','.hHbbd','bbbbdd','.wwww.'],
@@ -79,7 +85,8 @@ function* w2CurrentGen(){
   // the loop closes without a jump at any speed. Kept as [picture, x, y, tone] on the crossroads' grid; each map takes its own side.
   const N=W2.flow.n,st=W2.flow.step,out=[],sub=3,walk=(x,y,t,dir)=>{const L=[];for(let k=0;k<t*sub;k++){const v=vel(x,y);if(!v)break;x+=v[0]*st/sub*dir;y+=v[1]*st/sub*dir;L.push(x,y)}return L};
   let made=0;
-  for(let j=1;j<h-1;j++)for(let i=1;i<w-1;i++){const k=j*w+i;if(!wet[k])continue;const sp=Math.hypot(ux[k],uy[k]);if(sp<1.1)continue;
+  if(W3)yield* w2Ripples(out,wet,w,h,ux,uy,cx,cy,vel);
+  else for(let j=1;j<h-1;j++)for(let i=1;i<w-1;i++){const k=j*w+i;if(!wet[k])continue;const sp=Math.hypot(ux[k],uy[k]);if(sp<1.1)continue;
     const r=ah(i,j,1201);if(r>0.028+0.0022*Math.min(12,sp))continue;
     const life=16+Math.floor(ah(i,j,1202)*13),b0=Math.floor(ah(i,j,1203)*N),kind=ah(i,j,1204),len=Math.min(15,2.5+sp*(0.35+0.6*ah(i,j,1205))),tail=len/sp/st; // px, and how many pictures of travel that is
     const back=walk(cx(i),cy(j),tail,-1),fw=walk(cx(i),cy(j),life,1),path=[];for(let q=back.length-2;q>=0;q-=2)path.push(back[q],back[q+1]);const o=path.length/2;for(const q of fw)path.push(q);
@@ -93,10 +100,24 @@ function* w2CurrentGen(){
       let last=-1;for(let q=0;q<far*3;q++){const v=vel(px,py);if(!v)break;const m=Math.hypot(v[0],v[1])||1;px+=v[0]/m/3;py+=v[1]/m/3+side*0.075;const i=Math.floor(q/3);if(i===last)continue;last=i;
         for(let f=0;f<N;f++){const z=((i-f+s+side)%8+8)%8;if(z<(i<far*0.5?5:3))out.push(f,Math.round(px),Math.round(py),i<far*0.35&&z<3?2:1)}}}};
   W2.stones.forEach(([x,y,k],n)=>{const r=W2_STONES[k][0].length/2,v=vel(x-r-3,y-1)||vel(x+r+3,y-1)||[1,0],d=v[0]>=0?-1:1,sp=Math.min(1,Math.hypot(v[0],v[1])/8); // d: the upstream side
-    wake(x,y-2,r+1,Math.round(5+11*sp),n*3);
+    wake(x,y-2,r+1,Math.round((5+11*sp)*(W3?0.45:1)),n*3);
     for(let f=0;f<N;f++){const p=Math.sin(f/N*Math.PI*4+n)*0.5+0.5;for(let a=-2;a<=1;a++)if(ah(a,f>>2,1210+n)<0.8)out.push(f,Math.round(x+d*(r+1+(p>0.6?1:0)-(Math.abs(a+0.5)>1?1:0))),y-2+a,p>0.45&&Math.abs(a+0.5)<1?2:1)}});
-  for(const y of [10.35*T,11.35*T])wake(27*T+4,y,2,13,y);
+  for(const y of [10.35*T,11.35*T])wake(27*T+4,y,2,W3?6:13,y);
   w2Cur=out}
+// WATER3's current: a ripple is a level line that opens, rides downstream and closes, all inside one loop. A wide one sags a pixel
+// in the middle, has a dark trough under it, and often a shorter one follows two rows below, so they sit in small broken patches.
+function* w2Ripples(out,wet,w,h,ux,uy,cx,cy,vel){const N=W2.flow.n,st=W2.flow.step;let made=0;
+  for(let j=1;j<h-1;j++)for(let i=1;i<w-1;i++){const k=j*w+i;if(!wet[k])continue;const sp=Math.hypot(ux[k],uy[k]);if(sp<0.4)continue;
+    const patch=w2Noise(cx(i),cy(j),19,1301);if(ah(i,j,1302)>(W3.many+W3.fast*Math.min(12,sp))*w2Sm(Math.min(1,Math.max(0,(patch-0.22)*1.9))))continue;
+    const life=15+Math.floor(ah(i,j,1303)*14),b0=Math.floor(ah(i,j,1304)*N),full=3+ah(i,j,1305)*(4+Math.min(4,sp*0.35)),hi=ah(i,j,1306)<W3.bright,two=ah(i,j,1307)<0.45,side=ah(i,j,1308)<0.5?-1:1;
+    let x=cx(i),y=cy(j);
+    for(let f=0;f<life;f++){const v=vel(x,y);if(!v)break;x+=v[0]*st*W3.ride;y+=v[1]*st*W3.ride;
+      const e=Math.sin((f+0.5)/life*Math.PI),p=(b0+f)%N,line=(mx,my,len,tone,deep)=>{const a=Math.round(mx-len/2),b=Math.round(mx+len/2),n=b-a;
+        for(let q=a;q<b;q++){const m=q-a,end=m===0||m===n-1,yy=Math.round(my)+(n>=6&&m>0&&m<n-1&&!(m===1&&n>8)?1:0);if(!vel(q,yy))continue;
+          if(deep&&!end)out.push(p,q,yy+1,0);out.push(p,q,yy,end||e<0.45?1:tone===3&&Math.abs(m-n/2)>1.2?2:tone)}};
+      if(two&&e>0.5)line(x+side*full*0.4,y+3,full*0.55*e,1,false);
+      line(x,y,Math.max(1,full*e),hi?(e>0.85&&full>6?3:2):1,full>4.5)}
+    if(++made%40===0)yield}}
 // Past the zone's east edge the picture is the last two tiles, back and forth, following the bend (closeEdgeGen): the same rule for its water.
 function w2East(A,V){const W=A.w*T,R=(edgeRoads(A)[3]||[]).find(r=>r.kind==='water');
   return (x,y)=>{if(x<W)return V(x,y);if(!R)return -1;const d=Math.floor(x-W),j=Math.round(y-roadBend(R,d));return j<R.a-12||j>=R.b+12?-1:V(W-1-(d%64<32?d%32:31-d%32),j)}}
