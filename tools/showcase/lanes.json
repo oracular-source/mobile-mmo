@@ -38,5 +38,10 @@
   "title": "Art 2 pixel notes",
   "page": "tools/pixelnotes/index.html",
   "pictures": "tools/art2notes/"
+ },
+ "godot1": {
+  "slug": "8970ce3e-8f56-4633-8a96-a34b58992c74",
+  "title": "Godot 1 showcase",
+  "page": "tools/showcase/godot/index.html"
  }
 }
