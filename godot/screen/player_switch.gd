@@ -68,13 +68,29 @@ static func switch(slice: Node, cls_id: StringName) -> void:
 	var area := s.map.id
 	if old:
 		slice.keeper.save_now()
-		s.players.erase(old.id)                # its pets and decoy live on it, so they go with it
-		for m in s.mobs:                       # nothing keeps fighting someone who isn't there
-			m.threat.erase(old.id)
-			m.pet_threat.erase(old.id)
-			if m.state == &"chase" and not Combat.hated(m):
-				m.state = &"return"
+		take_out(s, old)
 	var id := load_player(s, slice.keeper, cls_id)
+	follow(slice, id)
+	if s.map.id != area or old == null:
+		slice.show_area()                      # the other character was elsewhere: its area, behind the veil
+	else:
+		slice.actors.sync(0.0)
+
+
+## Someone leaves the game: nothing keeps fighting them. Their pets and decoy live on them, so they go too.
+static func take_out(s: GameState, p: PlayerModel) -> void:
+	s.players.erase(p.id)
+	GroundEffects.remove_all(s, p.id)
+	for m in s.mobs:
+		m.threat.erase(p.id)
+		m.pet_threat.erase(p.id)
+		if m.state == &"chase" and not Combat.hated(m):
+			m.state = &"return"
+
+
+## Every listener that holds "me" hears who that is now.
+static func follow(slice: Node, id: int) -> void:
+	var s: GameState = slice.state
 	slice.me = id
 	slice.keeper.follow(s, id)
 	slice.ring.me = id
@@ -87,7 +103,3 @@ static func switch(slice: Node, cls_id: StringName) -> void:
 	slice.router.let_go()
 	slice.router.send_options()
 	slice.sound.set_me(id)
-	if s.map.id != area or old == null:
-		slice.show_area()                      # the other character was elsewhere: its area, behind the veil
-	else:
-		slice.actors.sync(0.0)

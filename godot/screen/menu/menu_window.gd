@@ -18,6 +18,7 @@ const LIST_W := 443.0                                   # the spell list and its
 const SETTINGS_PAGE := "res://screen/settings/settings_page.gd"
 
 var page := &"home"
+var party: Party                                        # playing together (net/party.gd); slice.gd hands it over
 var card := SpellCard.new()
 var _tabs := UiSeg.new(TABS, &"spells")
 var _hint: Label
@@ -30,6 +31,10 @@ var _by_fire := false
 
 func _build() -> void:
 	fits = true
+	if party:
+		party.changed.connect(func() -> void:
+			if page in [&"group", &"home"]:
+				stale())
 	_tabs.position = Vector2(SIDE, HEAD)
 	_tabs.size = Vector2(panel_w - SIDE - RIGHT, UiSeg.H)
 	_tabs.picked.connect(func(to: StringName) -> void: go(to))
@@ -178,7 +183,7 @@ func _fill(top: bool) -> void:
 		&"spells": _spells(pg, p)
 		&"skills": _skills(pg, p)
 		&"maps": _maps(pg, p)
-		&"group": _group(pg)
+		&"group": GroupPage.fill(self, pg)
 		&"settings": _settings(pg)
 		&"help":
 			var words := UiRows.points(HelpWords.LINES, Color("#cfcac0"))
@@ -215,9 +220,15 @@ func _home(pg: UiPage, p: PlayerModel) -> void:
 		_tile("Bags & Gear", "m_bag", "#8f6c48", go_out.emit.bind(&"bags", &"home")),
 		_tile("Map & Quests", "m_map", "#a08f66", func() -> void: go(&"maps")),
 		_tile("Settings", "m_gear", "#85858f", func() -> void: go(&"settings"))])
-	var group := MenuTile.new("Group", "", Color.WHITE, "Not in this version yet")
+	var group := MenuTile.new("Group", "", Color.WHITE, _group_words())
 	group.pressed.connect(func() -> void: go(&"group"))
 	pg.add(group, MenuTile.SLIM, 0.0)
+
+
+func _group_words() -> String:
+	if party == null or party.now == Party.OFF:
+		return "Test: two phones"
+	return "Playing together" if party.now == Party.ON else "Code %s" % party.code if party.now == Party.WAITING else "Linking..."
 
 
 func _maps(pg: UiPage, p: PlayerModel) -> void:
@@ -225,11 +236,6 @@ func _maps(pg: UiPage, p: PlayerModel) -> void:
 	var quest := Quests.goal(p)
 	_tiles(pg, [_tile("Map", "m_map", "#a08f66", go_out.emit.bind(&"map", &"maps"), state.map.display_name if here else "No map here", not here),
 		_tile("Quests", "m_scroll", "#a89a7c", go_out.emit.bind(&"stone", &"maps"), quest if quest != "" else "The wizard in town gives you one", quest == "")])
-
-
-func _group(pg: UiPage) -> void:
-	pg.text("Playing together isn't in the Godot version yet. The web game has it.", 25, UiTheme.INK, 14.0)
-	pg.text("Play with up to 7 others on their phones. In the same area you fight the same monsters (tuned for the group) and everyone gets the XP. Tap a player, or their row under your health, and your heals go to them.", 22)
 
 
 func _settings(pg: UiPage) -> void:

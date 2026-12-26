@@ -37,6 +37,7 @@ The cast is one module (one gate for pad, keys and auto-cast); the kill payout r
 ## Decisions
 - **Rebuild, not translate** (round 1, Q1): keep the data, formulas, art and maps; give each job one home.
 - **Solo first** (Q2): multiplayer switched on after solo works, on the seam built from day one. Elijah keeps the web game for group play, bug fixes only.
+- **Multiplayer pilot built Dec 25** (MPGODOT1): the host's phone runs every hit for everyone; guests run only their own walking. `godot/net/README.md`.
 - **Fresh saves** (Q3).
 - **Balance drift allowed within ~5% per class** (Q4), checked by the sim old vs new; bigger gets fixed.
 - **Maps stay text** (Q5), with an importer that builds Godot scenes; the map checker stays.

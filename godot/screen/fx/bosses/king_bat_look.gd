@@ -30,7 +30,7 @@ func heard(kind: StringName, d: Dictionary) -> void:
 			v = Combat.victim(state, m)
 		_bit_at = state.time
 		_bite = (v.pos() - m.pos()).normalized() if v else Vector2.ZERO
-	elif kind == &"mob_killed":   # gone with him or with the fight is mob_gone: no dust
+	elif kind == &"mob_killed" and not d.has("shared"):   # gone with him or with the fight is mob_gone: no dust
 		home.specks.bits(home.spot(m) + Vector2(0, -LIFT - 3), DUST, 9, 22, 4, 0.7)
 
 

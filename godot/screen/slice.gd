@@ -12,7 +12,8 @@ const VEIL_FRAMES := 6            # frames spent black after a swap while the ph
 const VEIL_OUT_S := 0.3
 
 var state: GameState
-var auth: HostAuthority
+var auth: Authority               # HostAuthority; in a friend's game GuestAuthority (net/party.gd swaps it)
+var party := Party.new()          # playing together
 var keeper: SaveKeeper
 var settings: GameSettings
 var work := SettingsWork.new()     # makes them do their thing
@@ -43,8 +44,9 @@ var fx := FxHome.new()            # effects and small life (fx/)
 func _ready() -> void:
 	state = GameState.new(RulesTuning.load_default())
 	state.rng.seed_to(int(Time.get_unix_time_from_system()) & 0x7fffffff)
-	auth = HostAuthority.new(state)
-	auth.dev = true                            # the Dev button, until friends play
+	var rules := HostAuthority.new(state)
+	rules.dev = true                           # the Dev button, until friends play
+	auth = rules
 	if keeper == null:                         # a test may hand in its own save file first
 		keeper = SaveKeeper.new(SaveFile.new())
 	me = PlayerSwitch.load_player(state, keeper, PlayerSwitch.start_class(keeper))
@@ -60,6 +62,7 @@ func _ready() -> void:
 	holder.add_child(souls)
 	settings = GameSettings.new(keeper)
 	hud.settings = settings
+	hud.menu.party = party
 	hud.setup(state, me)
 	hud.start_over.connect(_start_over)
 	hud._saved_levels = func() -> Dictionary:
@@ -92,6 +95,8 @@ func _ready() -> void:
 	zoom.settled.connect(func(step: int) -> void: keeper.set_setting("zoom", step))
 	add_child(work)
 	work.setup(self)
+	add_child(party)
+	party.setup(self)
 	_layout()
 	get_viewport().size_changed.connect(_layout)
 	state.events.listen(func(kind: StringName, d: Dictionary) -> void:
@@ -186,7 +191,7 @@ func _process(delta: float) -> void:
 	while _acc >= GameState.TICK and not _swap:
 		router.before_step()
 		actors.remember()
-		auth.step(GameState.TICK)
+		party.step(GameState.TICK)
 		_acc -= GameState.TICK
 	if _swap:                                  # he left on this tick: the old picture stays until the veil
 		return
@@ -218,12 +223,15 @@ func _process(delta: float) -> void:
 
 ## Play, on the start screen: as who you are, or as another class.
 func _play_as(id: StringName) -> void:
+	if id != state.player(me).cls.id:
+		party.leave("You left the group to change class.")
 	PlayerSwitch.switch(self, id)              # (does nothing if that's who you are)
 	keeper.hold = false
 
 
 ## The start screen's Delete: that class starts over at level 1 the next time it is played.
 func _delete_character(id: StringName) -> void:
+	party.leave()
 	keeper.forget(id)
 	if state.player(me).cls.id == id:
 		get_tree().reload_current_scene()
@@ -232,6 +240,7 @@ func _delete_character(id: StringName) -> void:
 
 
 func _start_over() -> void:
+	party.leave()
 	keeper.forget(state.player(me).cls.id)
 	get_tree().reload_current_scene()
 

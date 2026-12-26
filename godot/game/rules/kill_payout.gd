@@ -25,6 +25,18 @@ static func pay_later(s: GameState, m: MobModel, p: PlayerModel) -> void:
 	var pay := _payout(s, m, p)
 	_notice(s, m, p, pay)
 	_world_reactions(s, m, p)
+	for pid: int in s.players:                       # playing together: every friend here is paid too, with their own loot
+		if pid != p.id:
+			_friend(s, m, s.players[pid])
+
+
+## The same kill for a friend: XP, coin, loot, journal and quest, but the monster falls (and the world hears of it) once.
+static func _friend(s: GameState, m: MobModel, p: PlayerModel) -> void:
+	var pay := _payout(s, m, p)
+	pay["shared"] = true
+	_notice(s, m, p, pay)
+	_tally(s, m, p)
+	Quests.killed(s, m, p)
 
 
 static func _fall(s: GameState, m: MobModel) -> void:
@@ -78,8 +90,12 @@ static func _world_reactions(s: GameState, m: MobModel, p: PlayerModel) -> void:
 			var h := maxi(1, Rules.js_round(p.max_hp() * float(t.rats)))
 			p.hp = minf(p.max_hp(), p.hp + h)
 			s.events.emit(&"healed", {"player": p.id, "amount": h})
+	_tally(s, m, p)
+	for f in s.world_reactions:
+		f.call(s, m, p)
+
+
+static func _tally(_s: GameState, m: MobModel, p: PlayerModel) -> void:
 	p.kills[m.type] = int(p.kills.get(m.type, 0)) + 1
 	if not p.first_kill.has(m.type):
 		p.first_kill[m.type] = Time.get_date_string_from_system(true)
-	for f in s.world_reactions:
-		f.call(s, m, p)

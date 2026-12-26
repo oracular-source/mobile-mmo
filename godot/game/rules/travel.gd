@@ -28,6 +28,9 @@ static func tick(s: GameState, p: PlayerModel, dt: float) -> void:
 	p.at_exit = ex
 	if ex < 0 or ex == p.exit_guard:
 		return
+	if s.held:
+		s.events.emit(&"together_stay", {"player": p.id})
+		return
 	var e: Dictionary = s.map.exits[ex]
 	if AreaStore.has(e.to):
 		s.travel = {"player": p.id, "to": e.to, "at": e.get("at", "")}

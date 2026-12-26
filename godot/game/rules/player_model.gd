@@ -4,6 +4,7 @@ extends Actor
 ## and switching class is swapping cls and rebuilding the abilities.
 
 var cls: ClassDef
+var visitor: bool = false            # a friend playing in this game (net/host_session.gd): their save and tour live on their phone
 var abilities: Dictionary = {}       # id -> AbilityDef as it is now (forks laid on top; the base record never changes)
 var loadout: Array[StringName] = []  # the 8 buttons; slot 0 is the main attack
 var fork_pick: Dictionary = {}       # fork level -> "a" / "b"

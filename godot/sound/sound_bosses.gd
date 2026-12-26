@@ -75,7 +75,8 @@ func heard(kind: StringName, d: Dictionary) -> void:
 			board._voice(&"iris", "die", d.body_x, d.body_y)
 			board.voices.at("demon_chant", d.body_x, d.body_y)
 		&"mob_killed":
-			_killed(d, m)
+			if not d.has("shared"):
+				_killed(d, m)
 
 
 func _killed(d: Dictionary, m: MobModel) -> void:

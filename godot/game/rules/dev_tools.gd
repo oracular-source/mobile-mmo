@@ -27,7 +27,7 @@ static func horse(s: GameState, p: PlayerModel) -> void:
 
 static func boss(s: GameState, p: PlayerModel, type: StringName) -> void:
 	var b: Dictionary = BOSSES.get(type, {})
-	if b.is_empty() or not AreaStore.has(b.area) or not s.travel.is_empty():
+	if b.is_empty() or not AreaStore.has(b.area) or not s.travel.is_empty() or s.held:
 		return
 	if s.run.on:                                     # a fresh run each time
 		Travel.go(s, p, OUTSIDE)

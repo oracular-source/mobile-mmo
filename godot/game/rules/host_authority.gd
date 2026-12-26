@@ -23,7 +23,8 @@ func step(dt: float) -> void:
 	for pid: int in s.players:
 		PlayerTick.tick(s, s.players[pid], dt)
 		Talk.tick(s, s.players[pid])
-		Tutorial.tick(s, s.players[pid], dt)
+		if not s.players[pid].visitor:                # a friend's own tour goes on at home
+			Tutorial.tick(s, s.players[pid], dt)
 		Quests.tick(s, s.players[pid])
 	Folk.tick(s, dt)
 	GroundEffects.tick(s, dt)
@@ -51,26 +52,10 @@ func _apply(p: PlayerModel, it: Intent) -> void:
 	if p.dead and it.kind != Intent.Kind.RESPAWN:
 		return
 	match it.kind:
-		Intent.Kind.MOVE_TO:
-			if it.on and Summon.tapped(s, p, it.at):
+		Intent.Kind.MOVE_TO, Intent.Kind.STEER, Intent.Kind.STOP:
+			if it.kind == Intent.Kind.MOVE_TO and it.on and Summon.tapped(s, p, it.at):
 				return
-			if p.stun_t <= 0.0:
-				p.exit_tap = Travel.tapped_pit(s.map, it.at) if it.on else -1
-				p.goal = s.paths.nearest_open(p, it.at) if it.on else it.at
-				p.folk_goal = &""
-				p.sit = false
-				p.stuck_t = 0.0
-		Intent.Kind.STEER:
-			p.steer = it.at
-			if it.at != Vector2.ZERO:
-				p.heading = it.at
-			if it.at != Vector2.ZERO:
-				p.goal = Vector2.INF
-				p.exit_tap = -1
-				p.sit = false
-		Intent.Kind.STOP:
-			p.goal = Vector2.INF
-			p.steer = Vector2.ZERO
+			walk_intent(s, p, it)
 		Intent.Kind.SET_TARGET:
 			var m := s.mob(it.target_id)
 			if m == null:
@@ -147,6 +132,28 @@ func _apply(p: PlayerModel, it: Intent) -> void:
 				_dev(p, String(it.ability_id))
 
 
+## Where to walk. Also run by a guest's phone for its own player (net/guest_authority.gd).
+static func walk_intent(s: GameState, p: PlayerModel, it: Intent) -> void:
+	match it.kind:
+		Intent.Kind.MOVE_TO:
+			if p.stun_t <= 0.0:
+				p.exit_tap = Travel.tapped_pit(s.map, it.at) if it.on else -1
+				p.goal = s.paths.nearest_open(p, it.at) if it.on else it.at
+				p.folk_goal = &""
+				p.sit = false
+				p.stuck_t = 0.0
+		Intent.Kind.STEER:
+			p.steer = it.at
+			if it.at != Vector2.ZERO:
+				p.heading = it.at
+				p.goal = Vector2.INF
+				p.exit_tap = -1
+				p.sit = false
+		Intent.Kind.STOP:
+			p.goal = Vector2.INF
+			p.steer = Vector2.ZERO
+
+
 ## The developer panel, through the real rules functions so a test here tests the game.
 func _dev(p: PlayerModel, what: String) -> void:
 	var s := state
@@ -169,6 +176,9 @@ func _dev(p: PlayerModel, what: String) -> void:
 	elif what.begins_with("boss:"):
 		DevTools.boss(s, p, StringName(what.trim_prefix("boss:")))
 	elif what.begins_with("goto:"):
+		if s.held:
+			s.events.emit(&"together_stay", {"player": p.id})
+			return
 		s.travel = {"player": p.id, "to": what.trim_prefix("goto:"), "at": ""}
 
 

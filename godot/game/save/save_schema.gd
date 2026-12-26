@@ -80,6 +80,24 @@ static func pack(s: GameState, p: PlayerModel) -> Dictionary:
 ## out rather than breaking the load.
 static func unpack(s: GameState, cls: ClassDef, d: Dictionary) -> PlayerModel:
 	s.time = maxf(s.time, float(d.get("clock", 0.0)))
+	var p := _read(s, cls, d)
+	_stand(s, p, d)
+	return p
+
+
+## A friend's character coming into a game that is already running: the area and the clock stay as they are.
+## later: how much further this game's clock is than theirs, for what counts in game time.
+static func unpack_here(s: GameState, cls: ClassDef, d: Dictionary, later: float) -> PlayerModel:
+	var p := _read(s, cls, d)
+	p.visitor = true
+	for k: StringName in p.loot_mem.blue_at:
+		p.loot_mem.blue_at[k] += later
+	p.hp = clampf(float(d.get("hp", p.hp)), 1.0, p.max_hp())
+	p.mp = clampf(float(d.get("mp", p.mp)), 0.0, p.max_mp())
+	return p
+
+
+static func _read(s: GameState, cls: ClassDef, d: Dictionary) -> PlayerModel:
 	var p := Progress.new_player(s, cls, clampi(int(d.get("level", 1)), 1, s.tuning.level_cap), Vector2.ZERO)
 	p.xp = maxi(0, int(d.get("xp", 0)))
 	var forks: Dictionary = _dict(d, "forks")
@@ -125,7 +143,6 @@ static func unpack(s: GameState, cls: ClassDef, d: Dictionary) -> PlayerModel:
 	p.loot_mem = {"first": _counts(_dict(mem, "first")), "dry": _counts(_dict(mem, "dry")), "blue_at": {}, "got": _counts(_dict(mem, "got"))}
 	for k: String in _dict(mem, "blue_at"):
 		p.loot_mem.blue_at[StringName(k)] = float(mem.blue_at[k])
-	_stand(s, p, d)
 	return p
 
 

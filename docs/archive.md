@@ -635,6 +635,8 @@ Done in v0.21 (Paladin starter, Enchanter/Shaman early kills), the class picker 
 
 
 ## Changelog moved from the board (Nov 30, Code chat)
+- **Art 2 Dec 20** **Trees spread out in Wolfwood, round the graveyard and on the crossroads' north side; the borders open to walk across; a ring of trees round Ironshell's pond** (THIN1 done).
+- Art 2 Dec 24: every tree sways in the wind, the Skeleton King's sword lies in full view, the Boar Boss drops to his belly
 - **v0.745** **The Prior's stray water box gone** (Art 1, PB8, his note).
 - **v0.285** **Skeleton King touch-ups** (Art 1 chat, owner Nov 30): K2 the held-up head 3 px lower with a shorter arm; K3 at his death the living bats still fly back into him, then he falls headless and his head drops beside the bones (no head back on). Looks only, sim unchanged.
 - **v0.286** **Loot sounds** (Sound chat, 1 helper agent): soft coins on every kill, a coin pile for chests and selling, the best drop's own ping by type (weapon, armour, off hand, jewellery, key, orb, dust), a rising chime for blue and a grander one for pink; sim unchanged.

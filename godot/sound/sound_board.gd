@@ -170,7 +170,7 @@ func _on_event(kind: StringName, d: Dictionary) -> void:
 			if d.player == me:
 				_say(state.mob(d.mob), "notice")
 		&"mob_killed":
-			if not SoundBosses.no_cry(d.type):
+			if not SoundBosses.no_cry(d.type) and not d.has("shared"):   # shared: a friend's pay for the same kill
 				_say(state.mob(d.mob), "die")
 			if d.player == me:
 				_loot(d)

@@ -22,6 +22,7 @@ var foe := UnitFrame.new(false)
 var your_fx := FxRow.new()
 var foe_fx := FxRow.new()
 var pet := PetRow.new()
+var friend := FriendRow.new()            # who you play together with, under your pet
 var casting := OwnCast.new()
 var quest_shown := false                 # the quest line stands between the effects and the pet's row
 var _fx_t := 0.0
@@ -41,7 +42,7 @@ func setup(s: GameState, player_id: int) -> void:
 	foe.position = RIGHT
 	your_fx.position = Vector2(LEFT.x + 2.0, FX_Y)
 	foe_fx.position = Vector2(RIGHT.x + 2.0, FX_Y)
-	for c: Control in [you, foe, pet, casting, foe_fx, your_fx]:
+	for c: Control in [you, foe, pet, friend, casting, foe_fx, your_fx]:
 		add_child(c)
 	foe.visible = false
 	foe_fx.visible = false
@@ -76,7 +77,9 @@ func left_bottom() -> float:
 	var y := FX_Y + your_fx.size.y
 	if quest_shown:
 		y = quest_y() + QUEST_H
-	return y + 7.0 + PetRow.SIZE.y if pet.visible else y
+	if pet.visible:
+		y += 7.0 + PetRow.SIZE.y
+	return y + 7.0 + FriendRow.HIGH if friend.visible else y
 
 
 func right_bottom() -> float:
@@ -90,6 +93,7 @@ func quest_y() -> float:
 ## below: nothing may start above this (someone is talking).
 func arrange(below: float) -> void:
 	pet.position = Vector2(LEFT.x, (quest_y() + QUEST_H if quest_shown else FX_Y + your_fx.size.y) + 7.0)
+	friend.position = pet.position + Vector2(0, PetRow.SIZE.y + 7.0 if pet.visible else 0.0)
 	casting.position.y = maxf(maxf(OwnCast.TOP, left_bottom() + 7.0), below)
 
 
@@ -112,6 +116,7 @@ func refresh() -> void:
 	you.sync()
 	casting.show_player(p)
 	pet.show_pet(state, p.pets[0] if not p.pets.is_empty() else null)
+	friend.show_friend(_friend())
 	var t := state.mob(p.target_id)
 	var has := t != null and not t.dead
 	if has != foe.visible:
@@ -206,3 +211,11 @@ func _touched(e: InputEvent) -> void:
 func _on_event(kind: StringName, d: Dictionary) -> void:
 	if d.get("player", -1) == me and (kind == &"loot" or kind == &"tut_gift" and d.what in [&"ring", &"orbs", &"bag_mark"]):
 		you.set_loot(true)
+
+
+## The other one in the game (two phones for now).
+func _friend() -> PlayerModel:
+	for id: int in state.players:
+		if id != me:
+			return state.players[id]
+	return null

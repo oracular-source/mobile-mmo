@@ -15,34 +15,11 @@ static func tick(s: GameState, p: PlayerModel, dt: float) -> void:
 		p.stun_t = maxf(0.0, p.stun_t - dt)
 		p.goal = Vector2.INF
 		p.steer = Vector2.ZERO
-	var pace := s.tuning.player_speed
-	if p.slow_t > 0.0:
-		p.slow_t -= dt
-		pace *= p.slow_x
-	var steering := p.steer != Vector2.ZERO
-	var run := Rules.run_speed(s.tuning, p) * Songs.run_speed(s, p)
-	run *= pace / s.tuning.player_speed            # a boss's slow (the Prior's water) on top
-	if steering:
-		s.paths.step_toward(p, p.x + p.steer.x * 32.0, p.y + p.steer.y * 32.0, run, dt)
-		p.face = p.steer
-		p.heading = p.steer
+	var run := run_speed(s, p, dt)
+	var steering := steer_step(s, p, run, dt)
 	var walking := p.has_goal() or steering
 	Feign.tick(s, p, dt, walking)
-	if p.has_goal():
-		var ox := p.x
-		var oy := p.y
-		if s.paths.path_to(p, p.goal.x, p.goal.y, run, dt):
-			p.goal = Vector2.INF
-		else:
-			var went := Vector2(p.x - ox, p.y - oy)
-			var md := went.length()
-			if md > 0.01:
-				p.heading = went / md
-			p.stuck_t = p.stuck_t + dt if md < run * dt * 0.2 else 0.0
-			if p.stuck_t > STUCK_END:
-				p.goal = Vector2.INF
-				p.stuck_t = 0.0
-				s.events.emit(&"walk_stuck", {"player": p.id})
+	goal_step(s, p, run, dt)
 	HitKinds.tick_late(s, p, dt)
 	Cast.tick(s, p, dt, walking)
 	if not walking:
@@ -80,6 +57,47 @@ static func tick(s: GameState, p: PlayerModel, dt: float) -> void:
 		p.settle_pose(s.time, MonsterBehaviours.POSE_HOLD)
 	if p.sit and not p.moved and p.pose == &"idle":
 		p.pose = &"sit"
+
+
+## The three steps of a walk. A guest's phone runs the same three for its own player, so walking never waits for the host
+## (net/guest_authority.gd).
+static func run_speed(s: GameState, p: PlayerModel, dt: float) -> float:
+	var pace := s.tuning.player_speed
+	if p.slow_t > 0.0:
+		p.slow_t -= dt
+		pace *= p.slow_x
+	var run := Rules.run_speed(s.tuning, p) * Songs.run_speed(s, p)
+	return run * pace / s.tuning.player_speed      # a boss's slow (the Prior's water) on top
+
+
+## A held direction: straight that way. True while one is held.
+static func steer_step(s: GameState, p: PlayerModel, run: float, dt: float) -> bool:
+	if p.steer == Vector2.ZERO:
+		return false
+	s.paths.step_toward(p, p.x + p.steer.x * 32.0, p.y + p.steer.y * 32.0, run, dt)
+	p.face = p.steer
+	p.heading = p.steer
+	return true
+
+
+## A walk to a spot, round what is in the way.
+static func goal_step(s: GameState, p: PlayerModel, run: float, dt: float) -> void:
+	if not p.has_goal():
+		return
+	var ox := p.x
+	var oy := p.y
+	if s.paths.path_to(p, p.goal.x, p.goal.y, run, dt):
+		p.goal = Vector2.INF
+	else:
+		var went := Vector2(p.x - ox, p.y - oy)
+		var md := went.length()
+		if md > 0.01:
+			p.heading = went / md
+		p.stuck_t = p.stuck_t + dt if md < run * dt * 0.2 else 0.0
+		if p.stuck_t > STUCK_END:
+			p.goal = Vector2.INF
+			p.stuck_t = 0.0
+			s.events.emit(&"walk_stuck", {"player": p.id})
 
 
 ## Shields and fork charges running out (update.js:78-89).

@@ -23,6 +23,7 @@ var _areas: Dictionary = {}          # area id -> [GameMap, Pathing]: areas alre
 var folk: Array[FolkModel] = []      # townsfolk in this area (town/folk.gd)
 var hazards: Array[Dictionary] = []  # rings of fire on the ground (behaviours/fire_ways.gd)
 var world_reactions: Array[Callable] = []   # kill payout's last step: quest credit, seals, a finale (s, mob, player)
+var held: bool = false               # playing together: the ways out are shut, everyone stays in this area (the MPGODOT1 pilot)
 var next_id: int = 1
 var run := DungeonRun.new()          # the dungeon trip, and what every area's rooms remember (rules/dungeon/)
 var rooms: AreaRooms                 # this area's doors, chests and water; null on a bare map (the sim's arena)

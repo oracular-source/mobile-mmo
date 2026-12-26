@@ -128,6 +128,8 @@ static func goal(p: PlayerModel) -> String:
 ## What to tap next, for the glow: portrait, bag:<item id>, wear, worn:ring, enchant, close, or empty. It works the way out
 ## from wherever you are, so a wrong tap or a closed window only moves the glow.
 static func hint(p: PlayerModel) -> StringName:
+	if p.visitor:                                    # in a friend's game: the tour waits at home
+		return &""
 	var l := _line(p)
 	if l.has("bag"):
 		return &"portrait"
