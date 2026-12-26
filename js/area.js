@@ -701,7 +701,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
             const n=Math.min(len,16-p);if(along==='h')R(bx+p,by+o+w,n,1,AP.rut);else R(bx+o+w,by+p,1,n,AP.rut);p+=n+gap}})}}
       else if(gname==='mud'){if(i<2)R(x,y,3,1,AP.mudDk);if(i===2&&r1<0.3)R(x,y,1,1,'#3a4a50')}
       else if(gname==='marsh'){const dead=A.tint==='moonlit'; // reeds inside the graveyard are dead and tan, with a few seed heads (v0.49)
-        if(i<3){R(x,y-2,1,3,dead?'#5e5638':AP.reed);R(x,y-2,1,1,dead?'#8a7d52':AP.reedHi);if(dead&&i===0&&r1<0.5)R(x,y-4,1,2,'#3b2a1e');if(WINDY)windTuft(A,dead?i===0&&r1<0.5?'r2':'r1':'r0',x,y,(a,b)=>egAt(a,b)==='marsh')}else if(i===3)R(x,y,3,1,AP.water)}
+        if(i<3){R(x,y-2,1,3,dead?'#5e5638':AP.reed);R(x,y-2,1,1,dead?'#8a7d52':AP.reedHi);if(dead&&i===0&&r1<0.5)R(x,y-4,1,2,'#3b2a1e');if(WINDY)windTuft(A,dead?i===0&&r1<0.5?'r2':'r1':'r0',x,y,(a,b)=>egAt(a,b)==='marsh')}else if(i===3&&!WATER4)R(x,y,3,1,AP.water)}
       else if(gname==='water'){if(WATER2&&!d1On(A)){}else{if(i<2)R(x,y,3,1,AP.waterHi);if(i===2&&r1<0.15)R(x,y,1,1,AP.glint)}}
       else if(gname==='floor'&&(crypt3On(A)||d1On(A))||(gname==='flood'||gname==='drained')&&d1On(A)){}
       else if(gname==='steps'&&d1On(A)){if(i===0)(ty<10?d1Steps:d1StepsUp)(R,A,tx,ty,bx,by)}
@@ -3686,7 +3686,7 @@ function d1Px(A,types,at,d32,W,H){
         const q=slab(x+Math.round((sml(x>>1,y)-0.5)*2.5),y);c=mix(q[0],SEA[1],0.62);if(dE[i]<4+mid(x,y)*4)c=shade(c,0.86);
         if(!prior){const b=ah(Math.floor((x+y*5)/11),y,951),z=(x+y*5)%11;if(b<0.075&&z<3+b*50)c=mix(RIP,c,0.25)} // (the Prior's room has moving ripples: d1Lap)
         d32[i]=up<8?shade(c,up<3?0.62:up<5?0.78:0.9):c;continue}
-      if(wet&&!lived&&mid(x,y+9)>0.32){c=mix(SEA[1],c,0.25);if(ah(x>>2,y,952)<0.12)c=RIP}
+      if(wet&&!lived&&mid(x,y+9)>0.32){c=mix(SEA[1],c,0.25);if(!w4Thin(A,x,y)&&ah(x>>2,y,952)<0.12)c=RIP}
       else if(big(x+20,y+9)+0.25*mid(x,y+40)>(lived?0.8:0.72))c=joint?c:shade(c,0.87);             // damp patches
       if(dE[i]<3.5*mid(x+7,y+3)+1.5*sml(x,y))c=mix(c,SILT2,0.6);                        // grime gathered along the walls
       const o=dO[i];if(o<4+mid(x+3,y)*5)c=mix(shade(c,0.8),SEA[1],0.16);                // wet where the water laps

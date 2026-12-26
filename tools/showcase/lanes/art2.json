@@ -1,6 +1,49 @@
 {
  "lane": "art2",
  "title": "Art 2 lane",
- "clips": [],
+ "clips": [
+  {
+   "version": "v0.992",
+   "date": "2026-12-26",
+   "lane": "art2",
+   "tag": "Water",
+   "file": "v0.992-water-marsh.gif",
+   "title": "DRAFT: marsh by the creek (crossroads): today on top, new below",
+   "note": "Left of the Warrior: a shallow pool between the reeds, where there were only small blue dashes. Its edge creeps in and out, ripples open and close, and now and then a bubble comes up. Five along the creek.",
+   "ask": [
+    "1. Put these small pools in the marsh ground, crossroads and graveyard? My pick: yes, it finally reads as wet ground."
+   ]
+  },
+  {
+   "version": "v0.992",
+   "date": "2026-12-26",
+   "lane": "art2",
+   "tag": "Water",
+   "file": "v0.992-water-gravemarsh.gif",
+   "title": "DRAFT: marsh by the graveyard pond: today on top, new below",
+   "note": "The same pools, darker and heavier like the graveyard's own water. Eight round the pond. Part of question 1."
+  },
+  {
+   "version": "v0.992",
+   "date": "2026-12-26",
+   "lane": "art2",
+   "tag": "Water",
+   "file": "v0.992-water-tunnel.gif",
+   "title": "DRAFT: the rat tunnel's puddles: today on top, new below",
+   "note": "Same puddles in the same places. The light on them shifts a little, and a drip from the roof rings half of them once every 8 seconds.",
+   "ask": [
+    "2. Let the puddles in the rat tunnel and Dungeon 1 move like this? My pick: yes to both, it stays quiet."
+   ]
+  },
+  {
+   "version": "v0.992",
+   "date": "2026-12-26",
+   "lane": "art2",
+   "tag": "Water",
+   "file": "v0.992-water-slabs.gif",
+   "title": "DRAFT: Dungeon 1's thin puddles on sunken slabs: today on top, new below",
+   "note": "The painted white dashes are gone; soft level ripples open and close instead. Nothing slides. Part of question 2."
+  }
+ ],
  "sub": "Only new work you haven't passed yet. Each question sits right under its clip. Once you pass something, it leaves this page."
 }
