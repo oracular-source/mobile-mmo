@@ -73,8 +73,8 @@ function* mmZoneGen(id){
     let r=0,g=0,b=0,n=0;
     if(pix)for(let y=ty*T;y<ty*T+T;y+=2)for(let x=tx*T;x<tx*T+T;x+=2){const o=(y*w*T+x)*4;r+=pix[o];g+=pix[o+1];b+=pix[o+2];n++}
     if(n){r/=n;g/=n;b/=n}
-    const t=src.map[ty][tx];let k;
-    if(t===3)k='tree';else if(t===2)k='water';else if(t===7)k='rock';else if(t===5)k='wall';else if(t===10||t===8)k='door';
+    const t=src.map[ty][tx];let k; // CREEK2 (Godot's map only): water you can wade shows too, so the creek and the ponds are on it
+    if(t===3)k='tree';else if(t===2||CREEK2&&src.rows&&(AREA_TILES[src.rows[ty][tx]]||{}).name==='water')k='water';else if(t===7)k='rock';else if(t===5)k='wall';else if(t===10||t===8)k='door';
     else k=(!under&&isPath(tx,ty,r,g))?'path':'grass';   // underground floors are all 'grass' (one floor colour)
     kind.push(k);if(sum[k]&&n){sum[k][0]+=r;sum[k][1]+=g;sum[k][2]+=b;sum[k][3]++}
   }}
