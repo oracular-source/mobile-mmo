@@ -2257,3 +2257,13 @@ ORB1. ✅ **The Seeing Stone with the eye, live v0.620** (owner's pick B): the q
 - Art 1 Dec 23: the Drowned Prior's room redrawn: wet stone, lapping water, a rusty gate, stairs with two stone monks and a stream; his fires gutter out as the water rises; the crypt's pillars and lights in Dungeon 1 (D1PASS)
 - Art 1 Dec 23: all of Dungeon 1 in new stone: wet slabs, mossy walls, moving water, stairs with two stone monks and a stream, a rusty gate; the Prior's fires gutter out as the water rises; the crypt's pillars and lights (D1PASS)
 - Art 2 Dec 24: live after his OK: moving water, wind, a new rat tunnel and chapel yard, crypt bats, the dead climbing out, a garden gate that swings, livelier stable horses, Ironshell's hide, the Boar Boss's swing and death (NIGHT1)
+
+## Changelog lines moved Dec 25 (Godot 2)
+- **Code Dec 20** **Mana pass: in-fight mana comes back slower so casters run dry after about a minute; Druid and Wizard spells +12%** (BAL2 step 3, his 4 yeses).
+- **Code Dec 20** **WAR2: Warrior stance toggle (Battle vs Defensive), Bash and the stance fire mid-swing, Hamstring slows swings and bleeds, Bash → Cleave combo** (his 5 picks).
+- **Code Dec 20** **Enchanter: Animate Blade at level 2 (was 3)** (his note).
+- **Code Dec 20** **Skill order: hit first, then alternate (9 classes, his picks); Monk B; Dirge -10%; Mind Lash slows a little** (SKILLFLOW1).
+- **Code Dec 20** **Rule for every chat (owner): questions numbered 1, 2, 3 at the top of each page with your pick, details below** (CLAUDE.md).
+
+## Status: Last shipped lines moved Dec 25 (Godot 2, GODOTMAP)
+- Art 1 Dec 24: Dungeon 1's props all redrawn, oak chests in every area, daylight indoors from its real source (D1PASS, LIGHT2)
