@@ -31,6 +31,8 @@ Moved out of `docs/board.md` on Nov 24 to keep the board short (every chat reads
 | ~~**Settings cleanup**~~ (built v0.35, owner picked A: one Menu window with Spells and Settings tabs; Settings in four groups: Controls, Combat, Display, Game) | H | S | done |
 
 ## Older changelog
+- Godot 1 Dec 26: Godot: playing together in every area, together or apart, Dungeon 1 and its bosses too, monsters tuned for two (build s2612260700)
+- Godot 1 Dec 25: Godot: playing together, first test: two phones at the crossroads, Host / Join with 4 letters, same monsters, both paid (build s2612260628)
 - Art 1 Dec 24: you slide along slanted walls; rat tunnel passages wider; new hand lantern; altar eye and candles glow; broken urn (SLIDE2, TUN3, LAMP3, LEFT4, v0.951)
 
 - **v0.939** **The Skeleton King's second look: 8 directions, two-handed chop, his own rib thrown, crypt bats, new death with sword and crown sounds** (Art 2, KING2, 1 helper).

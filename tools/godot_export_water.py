@@ -9,7 +9,7 @@ Writes godot/assets/<area>/
   water_loops.png    all loops' pieces on one sheet, one byte a pixel: 0 = nothing, else a number in the palette
   water_loops.json   palette (r, g, b, see-through), loops in drawing order {frames, step (s), pieces}; a piece = [x, y on ground.png,
                      w, h, its spot on the sheet x, y, pictures in a row]: picture f is f % row to the right, f / row down
-An area without moving water gets neither file (old ones are removed). Dungeon 1's own water is in rooms.json (godot_export_rooms.py).
+An area without moving water gets neither file (old ones are removed). Dungeon 1's pools are in rooms.json (godot_export_rooms.py), its wet slabs here.
 Lies on ground.png as godot_export_area.py makes it (with the creek's stones, without the old still dashes): re-export both together."""
 import base64, json, os, sys
 import numpy as np
@@ -22,7 +22,7 @@ import godot_export_rooms as rooms
 
 area.PORT = 8785
 ASSETS = os.path.join(area.ROOT, 'godot', 'assets')
-AREAS = ['crossroads', 'graveyard', 'rat_tunnel', 'chapel', 'wolfwood', 'town1', 'crypt', 'boar_cave']
+AREAS = ['crossroads', 'graveyard', 'rat_tunnel', 'chapel', 'wolfwood', 'town1', 'crypt', 'boar_cave', 'dungeon1', 'dungeon1_f2']
 C, SW = 64, 2048      # one piece's side; the sheet's width (2048 since CREEK2: the crossroads' sheet grew past 4096 tall)
 MAX_COLOURS = 255
 

@@ -3430,6 +3430,7 @@ function g2Cob(A,types,at,d32,W,H){
    spots, spread out, the floor has given way to bare earth. The King's rooms (flagstone) in a finer, better kept cut (owner: "use those floors in the Skeleton King's room"). */
 const CRYPT3=!(typeof location!=='undefined'&&/[?&]crypt3=0\b/.test(location.search));
 const crypt3On=A=>CRYPT3&&A.id==='crypt';
+const CRYPT4=typeof location!=='undefined'&&/[?&]crypt4=1\b/.test(location.search); // Godot only: about half the holes are loose dirt instead (owner, Dec 26)
 const CRYPT3_WALK=[[22,20,22,31],[10,27,33,27],[22,31,22,43],[6,38,37,38]].map(l=>l.map(v=>v*T)); // the aisles, tiles
 function crypt3Px(A,types,at,d32,W,H){
   if(!crypt3On(A))return;const fi=types.indexOf('floor');if(fi<0)return;const ki=types.indexOf('flagstone');
@@ -3445,15 +3446,24 @@ function crypt3Px(A,types,at,d32,W,H){
   const rowsY=[];for(let y=0,r=0;y<H;r++){const h=10+Math.floor(ah(r,3,904)*5);const cuts=[];let x=-Math.floor(ah(r,7,905)*20);while(x<W+40){cuts.push(x);x+=15+Math.floor(ah(r,x,906)*15)}rowsY.push([y,h,cuts]);y+=h}
   // Where the floor has given way: small spots, spread out, one or two a room (owner, Dec 20 20:08: "less for sure. Like a third
   // of what we have now ... spread it out. You can make it at the entrance too"): tile x, tile y, size.
-  const PITS=[[26.2,37.6,13],[17.6,40.4,11],[12.6,38.6,8],[34.4,38.9,9],[13.6,28.8,15],[24.6,29.4,12],[31.2,24.9,13],[28.6,31.0,9],[20.0,23.0,8],
+  // Owner, Dec 26 10:49: "Some crypt ground holes should just be dirt as a mixture": these spots (numbers in PITS) are loose earth
+  // lying ON the floor: no dark rim, a crumbling edge, the joints fill first, stones show through where it's thin.
+  const DIRT=[1,3,4,6,8,10,12,14,16,18],SOIL=['#4b3f35','#43382f','#3b312a','#54473a'].map(pack);
+  const dirt=(x,y,e,c,joint)=>{if(!CRYPT4)return c;let v=0;for(const n of DIRT){const [a,b,r]=SPOTS[n],pr=r*1.75,dx=x-a*T,dy=(y-b*T)*1.45;if(Math.abs(dx)<pr*2&&Math.abs(dy)<pr*2)v=Math.max(v,1.25-0.75*Math.hypot(dx,dy)/pr)}
+    if(v<=0)return c;v+=(mid(x+90,y+30)-0.5)*0.8+(sml(x+11,y+5)-0.5)*0.3;const thin=v-0.5;if(thin<(joint?-0.2:0))return c;
+    if(!joint&&thin<0.16&&ah(x>>1,y,922)>0.25+thin*4.5)return thin>0.05?shade(c,0.93):c; // the edge: crumbs, then bare stone
+    const q=mid(x+3,y*1.6+60)*0.65+sml(x+40,y)*0.35,p=ah(x,y,923);
+    if(p<0.012)return pack('#6a5c4d');if(ah(x,y-1,923)<0.012)return pack('#2c2520'); // a pebble and its shadow
+    return SOIL[q>0.62?3:q>0.46?0:q>0.34?1:2]};
+  const SPOTS=[[26.2,37.6,13],[17.6,40.4,11],[12.6,38.6,8],[34.4,38.9,9],[13.6,28.8,15],[24.6,29.4,12],[31.2,24.9,13],[28.6,31.0,9],[20.0,23.0,8],
     [4.0,26.2,11],[8.2,30.2,12],[5.2,34.0,8],[36.9,30.0,13],[40.4,25.6,10],[38.4,34.0,8],[35.2,3.6,9],
-    [29.4,10.9,11],[14.2,6.6,7],[24.9,18.9,8]].map(([a,b,r])=>[a*T,b*T,r*1.45]); // the last three are the King's rooms
+    [29.4,10.9,11],[14.2,6.6,7],[24.9,18.9,8]],PITS=SPOTS.map(([a,b,r])=>[a*T,b*T,r*1.45]).filter((p,i)=>!CRYPT4||!DIRT.includes(i)); // the last three are the King's rooms
   const pit=(x,y,e)=>{let v=0;for(const [px,py,pr] of PITS){const dx=x-px,dy=(y-py)*1.45;if(dx>pr*2||dx<-pr*2||dy>pr*2||dy<-pr*2)continue;v=Math.max(v,1.25-0.75*Math.hypot(dx,dy)/pr)}
     return v<=0?0:v+(mid(x+50,y)-0.5)*0.7+(sml(x,y)-0.5)*0.35-(e<4?0.25:0)};
   let ri=0;
   for(let y=0;y<H;y++){while(rowsY[ri+1]&&rowsY[ri+1][0]<=y)ri++;const [y0,RH,cuts]=rowsY[ri],ry=y-y0;let ci=0;
     for(let x=0;x<W;x++){const i=y*W+x;while(cuts[ci+1]<=x)ci++;if(at[i]===ki){let c=crypt3King(x,y,dE[i],mid,big,sml,pack,shade,wall,W);const v=pit(x,y,dE[i]); // a dirt spot or two here too (owner 20:10: "a dirt patch in there somewhere ... don't make it perfect")
-        if(v>0.5)c=pit(x,y-2,dE[i])<=0.5?CRK:EARTH[Math.floor(ah(x>>1,y>>1,914)*4)];else if(v>0.45)c=shade(c,1.08);d32[i]=c;continue}if(at[i]!==fi)continue;
+        if(v>0.5)c=pit(x,y-2,dE[i])<=0.5?CRK:EARTH[Math.floor(ah(x>>1,y>>1,914)*4)];else{if(v>0.45)c=shade(c,1.08);c=dirt(x,y,dE[i],c,false)}d32[i]=c;continue}if(at[i]!==fi)continue;
       const x0=cuts[ci],w=cuts[ci+1]-x0-1,sx=x-x0,id=ri*1000+ci,e=dE[i],h1=ah(id,3,907),h2=ah(id,5,908),h3=ah(id,9,909);let c;
       const wd=walk(x0+w/2,y0+RH/2),worn=wd<20+h2*12,drop=h1>0.9; // drop = a slab sunk a little
       const corner=(sx===0||sx===w-1)&&(ry===0||ry===RH-2),t=h3>0.9?DARKT:TONE[Math.floor(h2*5)],body=worn&&mid(x,y)>0.3?WORN:t;
@@ -3473,7 +3483,7 @@ function crypt3Px(A,types,at,d32,W,H){
         const left=ah(id,21,920)<0.3&&ry>1&&ry<RH-2&&sx>1&&sx<w*0.62;
         if(v>th){if(left)c=ry===2?shade(t[0],0.98):shade(t[1],0.86);
           else{c=EARTH[Math.floor(ah(x>>1,y>>1,914)*4)];if(up3<=th)c=CRK;else if(ah(x,y,921)<0.035)c=pack('#423a38')}} // the pit's north rim is in shadow
-        else if(v>th-0.05)c=shade(c,1.1)}
+        else{if(v>th-0.05)c=shade(c,1.1);c=dirt(x,y,e,c,ry===RH-1||sx===w)}}
       // Dust and grit drifted along the walls, thicker in the corners; damp patches; the wall's own shadow on the north side.
       const dr=7*mid(x+7,y+3)+4*sml(x,y)-1.5;
       if(e<dr){c=DUST[e<dr-3?0:e<dr-1.5?1:2];if(ah(x,y,918)<0.02)c=GRIT}

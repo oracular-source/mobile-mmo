@@ -1,5 +1,59 @@
 [
  {
+  "version": "v0.995",
+  "date": "2026-12-26",
+  "lane": "art2",
+  "tag": "Ground",
+  "file": "v0.995-crypt-dirt-king.gif",
+  "title": "IN GAME: the crypt's floor, the Skeleton King's room, before and now",
+  "note": "It switches back and forth: the hole with the dark rim, then the same spot as loose dirt on the stones. 10 of the crypt's 19 holes are dirt now, 9 are still holes."
+ },
+ {
+  "version": "v0.995",
+  "date": "2026-12-26",
+  "lane": "art2",
+  "tag": "Ground",
+  "file": "v0.995-crypt-dirt-hall.gif",
+  "title": "IN GAME: the coffin hall, before and now",
+  "note": "Dirt round the dead robber. It runs into the cracks between the stones and crumbles at the edge."
+ },
+ {
+  "version": "v0.995",
+  "date": "2026-12-26",
+  "lane": "art2",
+  "tag": "Water",
+  "file": "v0.995-water-live-marsh.gif",
+  "title": "IN GAME: marsh pool by the creek",
+  "note": "Filmed in the Godot build at true light. The pool is left of him."
+ },
+ {
+  "version": "v0.995",
+  "date": "2026-12-26",
+  "lane": "art2",
+  "tag": "Water",
+  "file": "v0.995-water-live-gravemarsh.gif",
+  "title": "IN GAME: marsh pools by the graveyard's pond",
+  "note": "Filmed in the Godot build at true light."
+ },
+ {
+  "version": "v0.995",
+  "date": "2026-12-26",
+  "lane": "art2",
+  "tag": "Water",
+  "file": "v0.995-water-live-tunnel.gif",
+  "title": "IN GAME: a puddle in the rat tunnel",
+  "note": "A drip rings it once every 8 seconds."
+ },
+ {
+  "version": "v0.995",
+  "date": "2026-12-26",
+  "lane": "art2",
+  "tag": "Water",
+  "file": "v0.995-water-live-slabs.gif",
+  "title": "IN GAME: Dungeon 1's wet slabs",
+  "note": "Ripples open and close in place of the painted dashes."
+ },
+ {
   "version": "v0.991",
   "date": "2026-12-26",
   "lane": "animation",
@@ -36,7 +90,9 @@
   "note": "Left of the Warrior: a shallow pool between the reeds, where there were only small blue dashes. Its edge creeps in and out, ripples open and close, and now and then a bubble comes up. Five along the creek.",
   "ask": [
    "1. Put these small pools in the marsh ground, crossroads and graveyard? My pick: yes, it finally reads as wet ground."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.992",
@@ -45,7 +101,9 @@
   "tag": "Water",
   "file": "v0.992-water-gravemarsh.gif",
   "title": "DRAFT: marsh by the graveyard pond: today on top, new below",
-  "note": "The same pools, darker and heavier like the graveyard's own water. Eight round the pond. Part of question 1."
+  "note": "The same pools, darker and heavier like the graveyard's own water. Eight round the pond. Part of question 1.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.992",
@@ -57,7 +115,9 @@
   "note": "Same puddles in the same places. The light on them shifts a little, and a drip from the roof rings half of them once every 8 seconds.",
   "ask": [
    "2. Let the puddles in the rat tunnel and Dungeon 1 move like this? My pick: yes to both, it stays quiet."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.992",
@@ -66,7 +126,9 @@
   "tag": "Water",
   "file": "v0.992-water-slabs.gif",
   "title": "DRAFT: Dungeon 1's thin puddles on sunken slabs: today on top, new below",
-  "note": "The painted white dashes are gone; soft level ripples open and close instead. Nothing slides. Part of question 2."
+  "note": "The painted white dashes are gone; soft level ripples open and close instead. Nothing slides. Part of question 2.",
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.987",
