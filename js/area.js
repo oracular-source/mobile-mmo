@@ -637,6 +637,7 @@ function* paintGroundGen(A,g,groundOf){ // pauses after each row of tiles (see B
   g2Cob(A,types,at,d32,W,H); // COB1 draft, ?cob2 only (Town 1)
   crypt3Px(A,types,at,d32,W,H); // CRYPT3: the crypt's broken slabs
   d1Px(A,types,at,d32,W,H); // D1PASS: Dungeon 1's stone and water
+  if(boar4On(A))boar4Px(A,types,at,d32,W,H); // js/boarcave4.js
   if(tun2On(A))tun2Px(A,types,at,d32,W,H); // TUN1 draft, ?tun2=1 only: the rat tunnel's packed earth
   chap3Px(A,types,at,d32,W,H); // CHAP3 draft, ?chap3=1 only (js/chap3.js)
   yield* tun1PxGen(A,types,at,d32,W,H); // TUN1
@@ -706,7 +707,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
       else if(gname==='floor'&&(crypt3On(A)||d1On(A))||(gname==='flood'||gname==='drained')&&d1On(A)){}
       else if(gname==='steps'&&d1On(A)){if(i===0)(ty<10?d1Steps:d1StepsUp)(R,A,tx,ty,bx,by)}
       else if(gname==='floor'){if(i===0){R(bx,by+15,16,1,AP.flrLine);R(bx+((ty%2)?7:15),by,1,16,AP.flrLine)}else if(i===1&&r1<0.3)R(x,y,3,1,AP.flrLine);else if(i===2&&r1<0.2)R(x,y,1,1,AP.boneDk)}
-      else if((gname==='cave_dirt'||gname==='dirt_slope')&&tun2On(A)){}
+      else if((gname==='cave_dirt'||gname==='dirt_slope')&&(tun2On(A)||boar4On(A))){}
       else if(gname==='cave_dirt'&&tun1On(A)){}
       else if(gname==='cave_dirt'){
         if(i<2)R(x,y,1,1,AP.caveHi);else if(i===2)R(x,y,2,1,AP.caveDk);
@@ -834,6 +835,7 @@ function* paintAreaGen(A){ // pauses between rows (see Build in slices)
       else if(n==='rock'){const rk=(x,y)=>{const m=name(x,y);return m==='rock'||m==='stairs'&&y===ty-1||m==='bone_niche'&&(d1Built(A)||name(x,y+1)==='rock'||name(x,y+1)==='bone_niche')};
         drawRock(R,bx,by,!rk(tx,ty+1)&&ty+1<A.h,!rk(tx,ty-1)&&ty>0,ah(tx,ty,9));if(crypt3On(A)&&!rk(tx,ty+1)&&ty+1<A.h)crypt3Wall(R,bx,by);if(d1On(A)&&!rk(tx,ty+1)&&ty+1<A.h){d1Wall(R,bx,by);if(ty<10){const l=name(tx+1,ty)==='steps',q=name(tx-1,ty)==='steps';if((l||q)&&!rk(tx,ty+1)){if(D1STAIR==='C')d1Monk(R,bx,by,q);else cpPic(R,bx,by,'sconce')}}}}
       else if(n==='bones'&&OLD3&&tun2On(A))d1PropPic(R,bx,by,D1SET[tx<40?'o3_heap_d':'o3_heap_a'],(x,y,w,h)=>{g.fillStyle='rgba(0,0,0,0.35)';g.fillRect(x,y,w,h)}); // the tunnel's own gnawed heaps, not the crypt's black-boxed skull
+      else if(n==='bones'&&CRYPT4&&crypt3On(A))d1PropPic(R,bx,by,D1SET[{11:'bones_a',17:'bones_b',32:'skulls_a',41:'bones_a'}[tx]||'bones_a'],(x,y,w,h)=>{g.fillStyle='rgba(0,0,0,0.35)';g.fillRect(x,y,w,h)}); // Dec 26: no more skulls on a black square
       else if(n==='bones'){if(D1PROPS_ON&&IN_D1(A)&&D1USE.bones)d1PropPic(R,bx,by,D1SET[D1USE.bones[(tx+ty)%2]],(x,y,w,h)=>{g.fillStyle='rgba(0,0,0,0.35)';g.fillRect(x,y,w,h)});else drawBones(R,bx,by,ah(tx,ty,11))}
       else if(n==='stairs'){const W_=m=>m==='rock'||m==='bone_niche';drawCutStairs(R,bx,by,W_(name(tx-1,ty)),W_(name(tx+1,ty)),name(tx,ty-1)==='stairs')}
       else if(n==='stone_wall'){const isW=(x,y)=>{const m=name(x,y)||joinName(A,x,y);return m==='stone_wall'||m==='gate'||A.objs.some(o=>o.kind==='town_gate'&&x>=o.x&&x<o.x+o.w&&y>=o.y+o.h-1&&y<o.y+o.h)}; /* v0.172: runs on under the gatehouse's towers */ (OLD3&&A.id==='chapel'?o3Wall:IN_D1(A)&&D1LOOK&&GATE2_TAKE?d1StoneWall:GATE2_TAKE&&GATE2_AREAS[A.id]?gate2Wall:drawStoneWall)(R,g,bx,by,isW(tx,ty-1),isW(tx,ty+1),isW(tx+1,ty),isW(tx-1,ty),tx,ty,A)}
@@ -1577,7 +1579,7 @@ function* paintEarthWallsGen(A,g,name){ // pauses after each row of pixels
     else if(py>1&&!wall(px,py-2))put(px,py,AP.out);
     else if(!wall(px-1,py)||!wall(px+1,py))put(px,py,'#1f1913'); // a thin rim on the sides
     else put(px,py,ah(px,py,44)<0.02?'#211b15':AP.earth)}yield}
-  yield* putOverGen(g,img);const t2=tun2On(A);if(t2)yield* tun2Walls(A,g,M,W,H); // TUN1 draft: broken earth-and-rock walls over the old ones
+  yield* putOverGen(g,img);const t2=tun2On(A)||boar4On(A);if(t2)yield* tun2Walls(A,g,M,W,H); // TUN1 draft: broken earth-and-rock walls over the old ones
   const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};if(tun1On(A)){tun1Foot(A,R,wall,W,H,name);A.tunG=A.tunM=null}
   // Where a face column ends: the last wall pixel above the floor, searched down from y0. -1 if there's no full face there.
   const footAt=(x,y0,y1)=>{for(let y=y0;y<y1&&y<H-1;y++)if(wall(x,y)&&!wall(x,y+1)){for(let s=1;s<EARTH_FACE;s++)if(!wall(x,y-s))return -1;return y}return -1};
@@ -1602,7 +1604,7 @@ function* paintEarthWallsGen(A,g,name){ // pauses after each row of pixels
       const len=3+Math.floor(ah(tx,ty,18+i)*8),top=f-EARTH_FACE+2;for(let s=0;s<len;s++)R(x+(s>len/2&&i%2?1:0),top+s,1,1,s<len-1?AP.root:AP.rootHi)}
     // pale mushrooms in the damp at the foot
     if(ah(tx,ty,20)<0.4){const x=bx+1+Math.floor(ah(tx,ty,21)*11),f=footAt(x,by,by+22);if(f>=0&&!wall(x+3,f+2)){R(x,f+2,2,1,AP.fungus);R(x,f+3,1,1,AP.fungusDk);R(x+3,f+3,1,1,AP.fungus)}}}
-  if(t2)tun2Dress(A,R,wall);
+  if(t2)if(!boar4On(A))tun2Dress(A,R,wall);
 }
 // A heap of dug-out dirt, kicked out of a burrow.
 function drawDirtPile(R,bx,by,r){

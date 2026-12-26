@@ -1152,6 +1152,8 @@ Pictures by tools/d1props/*.py -> js/data/d1p_*.js, picked by kind in `D1USE` (`
 
 **Holes and dirt, mixed (owner, Dec 26 10:49: "Some crypt ground holes should just be dirt as a mixture"; Godot only, `?crypt4=1`):** 10 of the 19 spots (`DIRT` picks them out of `SPOTS`, every room has both kinds) are loose earth lying ON the floor. How it's drawn: warmer and paler than a hole's earth (#4b3f35, #43382f, #3b312a, #54473a in soft patches), **no dark north rim** (that rim is what says "hole"), the joints between stones fill first, the edge breaks into 2 px crumbs with bare stone between, a pale pebble with its shadow about one pixel in 80.
 
+**Corner bones (Dec 26, live in Godot):** never the old skull on a black square (it reads as an icon). The crypt's four `B` corners use Dungeon 1's bone pictures (`bones_a`, `bones_b`, `skulls_a`), which already match the stone.
+
 **The King's rooms (live, owner 20:02: "use those floors in the Skeleton King's room"):** `crypt3King`: long squared slabs (30 x 16 px, laid like brick), a shade colder, a dark border course along every wall and round each pillar: better kept, because he still holds court there (owner: "King's crypt more clean", then "a little bit broken ... maybe like a dirt patch in there somewhere ... don't make it perfect, just less beat"): about one slab in five cracked or chipped, the odd one sunk, one or two small earth spots a room; his pillars stand on the same stone.
 **Lights and coffins (live, `tools/cryptprops/draw.py`; owner: "the torches and lights look so much better", "the coffins look way better too"):** fire bowl = iron bowl on three bent legs with live coals; wall torch = wrapped charred head on a stave in an iron strap; both with six drop-shaped flame pictures after the light. Wooden coffin = three boards of different shades, two nailed iron straps; stone coffin = raised worn cross, chipped shoulder, moss at the foot. Own-colour edges, thickness shown at the foot.
 
@@ -1416,6 +1418,10 @@ Replaces every older Skeleton King note above. Scripts: `tools/king2/draw.py` (k
 ### The rat tunnel's floor beside that road (TUN4, live in Godot Dec 26, owner: "New ground looks good"; `tun4Floor`, js/tunnel2.js)
 - Same earths and darkness as before, only a hair warmer (redder clashed with the tan walls); tone in 2 px crumbs; the road's folds at the slide's foot, along the walls and in patches. Worn runs and damp spots stay smooth.
 - **Old bones down here are the gnawed heaps, never the black-boxed skull** (it read as an icon lying on the floor). Live.
+
+### The boar cave to match (BOAR4, DRAFT Dec 26, `js/boarcave4.js`, only with `?boar4=1`)
+- **Floor:** the tunnel's earths and the road's folds, by reason: on the slope down from daylight, wallowed round the straw, rooted up along the walls (`BOAR4_ROOT`); trodden smooth between (`BOAR4_RUNS`), with split hoof prints: two short marks side by side, far edge lit, left and right of the path in turn.
+- **Walls:** the rat tunnel's broken faces (`tun2Walls`) without its own dressing. **Boulders, pillars and the mouth in Wolfwood:** black swapped for their own dark. Light, props, tiles and collision unchanged.
 
 ### The road like the mudslide, and a small grass pass (ROAD2, live in Godot Dec 26, owner: "Yes, both"; `g3Road`, `g3Grass`, `g3Needles`, js/area.js)
 **Every road, path and gateway in Zone 1 is this dirt; bare spots in grass and needles are the same dirt.** Replaces "Roads: plain dirt" above for the look (its don'ts still hold: no ruts, no cobbles, no rock scatter).

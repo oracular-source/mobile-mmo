@@ -36,7 +36,7 @@ const sb={console:{log(){},warn(){},error(){},info(){}},document:black(),navigat
 sb.window=sb;sb.self=sb;vm.createContext(sb);
 // The same files, in the same order, as index.html loads them (data, then the parts of the game the area build uses).
 const html=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
-const KEEP=['js/core.js','js/rng.js','js/save.js','js/map.js','js/path.js','js/world.js','js/critters.js','js/tunnel2.js','js/town3.js','js/creek2.js','js/area.js','js/chap3.js','js/water2.js','js/water4.js','js/cryptbats.js','js/join.js'];
+const KEEP=['js/core.js','js/rng.js','js/save.js','js/map.js','js/path.js','js/world.js','js/critters.js','js/tunnel2.js','js/boarcave4.js','js/town3.js','js/creek2.js','js/area.js','js/chap3.js','js/water2.js','js/water4.js','js/cryptbats.js','js/join.js'];
 const files=[];for(const m of html.matchAll(/<script src="([^"?]+)/g))if(m[1].startsWith('js/data/')||KEEP.includes(m[1]))files.push(m[1]);
 const loadErr=[];
 for(const f of files){try{vm.runInContext(fs.readFileSync(path.join(ROOT,f),'utf8'),sb,{filename:f})}catch(e){loadErr.push(f+': '+String(e))}}

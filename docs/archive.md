@@ -31,6 +31,7 @@ Moved out of `docs/board.md` on Nov 24 to keep the board short (every chat reads
 | ~~**Settings cleanup**~~ (built v0.35, owner picked A: one Menu window with Spells and Settings tabs; Settings in four groups: Controls, Combat, Display, Game) | H | S | done |
 
 ## Older changelog
+- Godot 2 Dec 25: Godot: the new start screen: your characters round the campfire, the stone title with the blinking eye, a page for new characters, names (build s2612260707)
 - Godot 1 Dec 26: Godot: playing together in every area, together or apart, Dungeon 1 and its bosses too, monsters tuned for two (build s2612260700)
 - Godot 1 Dec 25: Godot: playing together, first test: two phones at the crossroads, Host / Join with 4 letters, same monsters, both paid (build s2612260628)
 - Art 1 Dec 24: you slide along slanted walls; rat tunnel passages wider; new hand lantern; altar eye and candles glow; broken urn (SLIDE2, TUN3, LAMP3, LEFT4, v0.951)

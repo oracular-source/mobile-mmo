@@ -1,12 +1,52 @@
 [
  {
+  "version": "v0.997",
+  "date": "2026-12-26",
+  "lane": "art2",
+  "tag": "Ground",
+  "file": "v0.997-boarcave-way.gif",
+  "title": "DRAFT: the way into the boar cave, today and new",
+  "note": "It switches back and forth. Same room, same light: the road's folds on the slope down, split hoof prints where the boars walk, broken earth walls like the rat tunnel's.",
+  "ask": [
+   "1. Use this look in the boar cave, floor, walls and boulders? My pick: yes, it was the last floor still in the old style."
+  ]
+ },
+ {
+  "version": "v0.997",
+  "date": "2026-12-26",
+  "lane": "art2",
+  "tag": "Ground",
+  "file": "v0.997-boarcave-back.gif",
+  "title": "DRAFT: the back of the boar cave, today and new",
+  "note": "Still as dark as you asked for. Earth is rooted up round the straw and by the walls; boulders and pillars have no black line. Part of question 1."
+ },
+ {
+  "version": "v0.997",
+  "date": "2026-12-26",
+  "lane": "art2",
+  "tag": "Ground",
+  "file": "v0.997-boarcave-mouth.gif",
+  "title": "DRAFT: the cave's mouth in Wolfwood, today and new",
+  "note": "Only the black lines round its rocks change. Part of question 1."
+ },
+ {
+  "version": "v0.997",
+  "date": "2026-12-26",
+  "lane": "art2",
+  "tag": "Ground",
+  "file": "v0.997-crypt-bones.gif",
+  "title": "IN GAME: the crypt's corner bones, before and now",
+  "note": "The old skulls sat on little black squares. All four corners have proper bones now."
+ },
+ {
   "version": "v0.995",
   "date": "2026-12-26",
   "lane": "art2",
   "tag": "Ground",
   "file": "v0.995-crypt-dirt-king.gif",
   "title": "IN GAME: the crypt's floor, the Skeleton King's room, before and now",
-  "note": "It switches back and forth: the hole with the dark rim, then the same spot as loose dirt on the stones. 10 of the crypt's 19 holes are dirt now, 9 are still holes."
+  "note": "It switches back and forth: the hole with the dark rim, then the same spot as loose dirt on the stones. 10 of the crypt's 19 holes are dirt now, 9 are still holes.",
+  "passed": true
  },
  {
   "version": "v0.995",
@@ -15,7 +55,8 @@
   "tag": "Ground",
   "file": "v0.995-crypt-dirt-hall.gif",
   "title": "IN GAME: the coffin hall, before and now",
-  "note": "Dirt round the dead robber. It runs into the cracks between the stones and crumbles at the edge."
+  "note": "Dirt round the dead robber. It runs into the cracks between the stones and crumbles at the edge.",
+  "passed": true
  },
  {
   "version": "v0.995",
@@ -24,7 +65,8 @@
   "tag": "Water",
   "file": "v0.995-water-live-marsh.gif",
   "title": "IN GAME: marsh pool by the creek",
-  "note": "Filmed in the Godot build at true light. The pool is left of him."
+  "note": "Filmed in the Godot build at true light. The pool is left of him.",
+  "passed": true
  },
  {
   "version": "v0.995",
@@ -33,7 +75,8 @@
   "tag": "Water",
   "file": "v0.995-water-live-gravemarsh.gif",
   "title": "IN GAME: marsh pools by the graveyard's pond",
-  "note": "Filmed in the Godot build at true light."
+  "note": "Filmed in the Godot build at true light.",
+  "passed": true
  },
  {
   "version": "v0.995",
@@ -42,7 +85,8 @@
   "tag": "Water",
   "file": "v0.995-water-live-tunnel.gif",
   "title": "IN GAME: a puddle in the rat tunnel",
-  "note": "A drip rings it once every 8 seconds."
+  "note": "A drip rings it once every 8 seconds.",
+  "passed": true
  },
  {
   "version": "v0.995",
@@ -51,7 +95,8 @@
   "tag": "Water",
   "file": "v0.995-water-live-slabs.gif",
   "title": "IN GAME: Dungeon 1's wet slabs",
-  "note": "Ripples open and close in place of the painted dashes."
+  "note": "Ripples open and close in place of the painted dashes.",
+  "passed": true
  },
  {
   "version": "v0.991",
