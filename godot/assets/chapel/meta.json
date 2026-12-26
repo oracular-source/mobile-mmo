@@ -236,7 +236,9 @@
    "camp": 0,
    "hidden": false,
    "kind": "book_pyre",
-   "front_y": null
+   "front_y": null,
+   "strip": "pyre",
+   "phase": 266.4
   },
   {
    "x": 535,
@@ -248,7 +250,9 @@
    "camp": 0,
    "hidden": false,
    "kind": "candle",
-   "front_y": null
+   "front_y": null,
+   "strip": "candle",
+   "phase": 70.00999999999999
   },
   {
    "x": 539,
@@ -260,7 +264,9 @@
    "camp": 0,
    "hidden": false,
    "kind": "candle",
-   "front_y": null
+   "front_y": null,
+   "strip": "candle",
+   "phase": 73.78999999999999
   },
   {
    "x": 531,
@@ -272,7 +278,9 @@
    "camp": 0,
    "hidden": false,
    "kind": "candle",
-   "front_y": null
+   "front_y": null,
+   "strip": "candle",
+   "phase": 73.13000000000001
   },
   {
    "x": 535,
@@ -284,7 +292,9 @@
    "camp": 0,
    "hidden": false,
    "kind": "candle",
-   "front_y": 797
+   "front_y": 797,
+   "strip": "candle",
+   "phase": 70.00999999999999
   },
   {
    "x": 539,
@@ -296,7 +306,9 @@
    "camp": 0,
    "hidden": false,
    "kind": "candle",
-   "front_y": 797
+   "front_y": 797,
+   "strip": "candle",
+   "phase": 73.78999999999999
   },
   {
    "x": 531,
@@ -308,7 +320,9 @@
    "camp": 0,
    "hidden": false,
    "kind": "candle",
-   "front_y": null
+   "front_y": null,
+   "strip": "candle",
+   "phase": 73.13000000000001
   },
   {
    "x": 759,
@@ -320,7 +334,9 @@
    "camp": 0,
    "hidden": false,
    "kind": "candle",
-   "front_y": null
+   "front_y": null,
+   "strip": "candle",
+   "phase": 152.89000000000001
   },
   {
    "x": 763,
@@ -332,7 +348,9 @@
    "camp": 0,
    "hidden": false,
    "kind": "candle",
-   "front_y": null
+   "front_y": null,
+   "strip": "candle",
+   "phase": 156.67
   },
   {
    "x": 755,
@@ -344,7 +362,9 @@
    "camp": 0,
    "hidden": false,
    "kind": "candle",
-   "front_y": null
+   "front_y": null,
+   "strip": "candle",
+   "phase": 156.01
   },
   {
    "x": 823,
@@ -356,7 +376,9 @@
    "camp": 0,
    "hidden": false,
    "kind": "candle",
-   "front_y": null
+   "front_y": null,
+   "strip": "candle",
+   "phase": 176.57000000000002
   },
   {
    "x": 827,
@@ -368,7 +390,9 @@
    "camp": 0,
    "hidden": false,
    "kind": "candle",
-   "front_y": null
+   "front_y": null,
+   "strip": "candle",
+   "phase": 180.35
   },
   {
    "x": 819,
@@ -380,7 +404,9 @@
    "camp": 0,
    "hidden": false,
    "kind": "candle",
-   "front_y": null
+   "front_y": null,
+   "strip": "candle",
+   "phase": 179.69
   },
   {
    "x": 903,
@@ -392,7 +418,9 @@
    "camp": 0,
    "hidden": false,
    "kind": "candle",
-   "front_y": null
+   "front_y": null,
+   "strip": "candle",
+   "phase": 206.17000000000002
   },
   {
    "x": 967,
@@ -404,7 +432,9 @@
    "camp": 0,
    "hidden": false,
    "kind": "candle",
-   "front_y": null
+   "front_y": null,
+   "strip": "candle",
+   "phase": 229.85000000000002
   },
   {
    "x": 903,
@@ -416,7 +446,9 @@
    "camp": 0,
    "hidden": false,
    "kind": "candle",
-   "front_y": null
+   "front_y": null,
+   "strip": "candle",
+   "phase": 206.17000000000002
   },
   {
    "x": 967,
@@ -428,7 +460,9 @@
    "camp": 0,
    "hidden": false,
    "kind": "candle",
-   "front_y": null
+   "front_y": null,
+   "strip": "candle",
+   "phase": 229.85000000000002
   },
   {
    "x": 925,
@@ -511,8 +545,21 @@
     -8
    ]
   },
-  "lantern_C": {
+  "candle": {
    "y": 11,
+   "frames": 6,
+   "fps": 7,
+   "frame_size": [
+    3,
+    5
+   ],
+   "offset": [
+    -1,
+    -4
+   ]
+  },
+  "lantern_C": {
+   "y": 17,
    "frames": 5,
    "fps": 6,
    "frame_size": [
@@ -523,6 +570,19 @@
     -1,
     -4
    ]
+  },
+  "pyre": {
+   "y": 22,
+   "frames": 12,
+   "fps": 18,
+   "frame_size": [
+    9,
+    14
+   ],
+   "offset": [
+    -3,
+    -12
+   ]
   }
  },
  "flame_strips_note": "A flame with `strip` is a row of pictures in flames.png (top `y`, frames side by side; pixel 0,0 is white), not the drawn flame below: frame = floor(t * fps + phase) mod frames, its top-left at (x, y) + offset.",
@@ -530,8 +590,10 @@
  "rat_holes_note": "Where Gnawbone's rats climb out (js/anim.js emergeDraw): mouth = [left, top, width] of the dark hole, floor_y = the floor line under it; x, y = where the rat really stands (same order and spots as rat_holes in area.json).",
  "shafts": [],
  "motes": [],
+ "day": null,
+ "spills": [],
  "glow_caps": [],
- "live_glow_note": "Drawn live after the light, not in any picture here: shafts and motes = daylight beams and their dust (js/world.js drawGlows, A.shafts / A.motes), glow_caps = the breathing cap tops (glowCap; spots are offsets from x, y).",
+ "live_glow_note": "Drawn live after the light, not in any picture here: shafts and motes = daylight beams and their dust (js/world.js drawGlows, A.shafts / A.motes), day = the foot of the hole daylight falls through (day.png, tun2Day), spills = dust in light spilling in by a doorway, glow_caps = the breathing cap tops (glowCap; spots are offsets from x, y).",
  "flames_note": "Flames are drawn after the light, unlit, animated (world.js glowFlame / flame): tiny = 1x2 px candle #ffb347 with a #ffe9a8 top pixel, flickering 6 fps; lamp = a 2x3 px #ffd27a/#ffb347 at (x+4, y-4); otherwise the flame() sprite (big for campfires and braziers). hidden = behind a tree crown, never drawn. sort_y: a character whose feet are south of it (y > sort_y) and overlaps it covers the flame: it is then drawn in the depth sort, before the darkness. front_y: the sort line of the first tree or building that always does so, or null.",
  "fogs": [
   {

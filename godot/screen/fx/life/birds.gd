@@ -13,6 +13,8 @@ const SHADOW := Color("#050607")
 
 var sheet: FxSheet
 var on_ground := false            # else it sits up on something, over everyone
+var song := false                 # a songbird: it chirps on its perch now and then
+var chirp := some(2, 10)
 var spook := 0.0                  # its neighbour left: it goes in a moment
 var peck_in := 0.0
 var peck := 0.0
@@ -30,6 +32,7 @@ var way := PackedVector2Array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
 
 func setup(d: Dictionary, i: int) -> void:
 	on_ground = not d.has("high")
+	song = d.has("song")
 	sheet = FxSheet.of("bird_%d" % (1 + i % 3 if d.has("song") else 0))
 	peck_in = some(1, 4)
 
@@ -49,7 +52,7 @@ func scare(with_neighbour: bool) -> void:
 	again = false
 	lead = with_neighbour
 	dir = 1 if at.x > life.you.x + 4 else -1 if at.x < life.you.x - 4 else [1, -1][randi() % 2]
-	life.sound("crow", at)
+	life.sound(["songbird_a", "songbird_b"][randi() % 2] if song else "crow", at)
 	var a := some(0.62, 0.85) if with_neighbour else some(0.3, 0.5)
 	aim = Vector2(cos(a) * dir, -sin(a))
 	if not with_neighbour:
@@ -102,6 +105,11 @@ func tick(dt: float, near: float, from_home: float) -> void:
 				else:
 					peck = 0.25
 			peck = maxf(0.0, peck - dt)
+			if song:
+				chirp -= dt
+				if chirp <= 0.0:
+					chirp = some(6, 16)
+					life.sound(["songsit_a", "songsit_b"][randi() % 2], at)
 			if spook > 0.0:
 				spook -= dt
 				if spook <= 0.0:

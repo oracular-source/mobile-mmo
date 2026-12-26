@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"malplate"
+display_name = "Iris's Ashen Plate"
+rarity = &"named"
+slot = &"chest"
+value = 200
+stackable = false
+armor_class = 8
+stamina = 4
+strength = 3
+dexterity = 1
+gear_group = &"warrior"
+usable_by = PackedStringArray("paladin", "shadowknight", "warrior")

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"b1scepter"
+display_name = "Skeleton King's Scepter"
+rarity = &"named"
+slot = &"weapon"
+value = 120
+stackable = false
+stamina = 1
+dexterity = 1
+wisdom = 2
+intelligence = 6
+gear_group = &"caster"
+weapon_type = &"scepter"
+look_tier = 3
+usable_by = PackedStringArray("enchanter", "magician")
+tricks = {
+"enchanter": {
+"desc": "Mesmerize lasts 1 second longer.",
+"dur": 1,
+"on": "mez"
+},
+"magician": {
+"desc": "Your elemental's first hit after you summon it lands 25% harder.",
+"on": ["earth", "fire"],
+"petFirst": 1.25
+}
+}

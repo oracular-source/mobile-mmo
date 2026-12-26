@@ -229,7 +229,9 @@
    "camp": 0,
    "hidden": false,
    "kind": "gem_table",
-   "front_y": null
+   "front_y": null,
+   "strip": "gemlamp",
+   "phase": 0
   },
   {
    "x": 580,
@@ -241,7 +243,11 @@
    "camp": 0,
    "hidden": false,
    "kind": "gem_table",
-   "front_y": null
+   "front_y": null,
+   "strip": "glint",
+   "phase": 0,
+   "glint": 1,
+   "glints": 8
   },
   {
    "x": 586,
@@ -253,7 +259,11 @@
    "camp": 0,
    "hidden": false,
    "kind": "gem_table",
-   "front_y": null
+   "front_y": null,
+   "strip": "glint",
+   "phase": 0,
+   "glint": 2,
+   "glints": 8
   },
   {
    "x": 592,
@@ -265,7 +275,11 @@
    "camp": 0,
    "hidden": false,
    "kind": "gem_table",
-   "front_y": null
+   "front_y": null,
+   "strip": "glint",
+   "phase": 0,
+   "glint": 3,
+   "glints": 8
   },
   {
    "x": 598,
@@ -277,7 +291,11 @@
    "camp": 0,
    "hidden": false,
    "kind": "gem_table",
-   "front_y": null
+   "front_y": null,
+   "strip": "glint",
+   "phase": 0,
+   "glint": 4,
+   "glints": 8
   },
   {
    "x": 604,
@@ -289,7 +307,11 @@
    "camp": 0,
    "hidden": false,
    "kind": "gem_table",
-   "front_y": null
+   "front_y": null,
+   "strip": "glint",
+   "phase": 0,
+   "glint": 5,
+   "glints": 8
   },
   {
    "x": 608,
@@ -301,7 +323,11 @@
    "camp": 0,
    "hidden": false,
    "kind": "gem_table",
-   "front_y": null
+   "front_y": null,
+   "strip": "glint",
+   "phase": 0,
+   "glint": 6,
+   "glints": 8
   },
   {
    "x": 585,
@@ -313,7 +339,11 @@
    "camp": 0,
    "hidden": false,
    "kind": "gem_table",
-   "front_y": null
+   "front_y": null,
+   "strip": "glint",
+   "phase": 0,
+   "glint": 7,
+   "glints": 8
   },
   {
    "x": 596,
@@ -325,7 +355,11 @@
    "camp": 0,
    "hidden": false,
    "kind": "gem_table",
-   "front_y": null
+   "front_y": null,
+   "strip": "glint",
+   "phase": 0,
+   "glint": 8,
+   "glints": 8
   },
   {
    "x": 562,
@@ -432,8 +466,34 @@
     -7
    ]
   },
-  "lantern_A": {
+  "gemlamp": {
    "y": 10,
+   "frames": 24,
+   "fps": 6,
+   "frame_size": [
+    3,
+    4
+   ],
+   "offset": [
+    -1,
+    -4
+   ]
+  },
+  "glint": {
+   "y": 15,
+   "frames": 3,
+   "fps": 10,
+   "frame_size": [
+    5,
+    5
+   ],
+   "offset": [
+    -2,
+    -2
+   ]
+  },
+  "lantern_A": {
+   "y": 21,
    "frames": 5,
    "fps": 6,
    "frame_size": [
@@ -446,7 +506,7 @@
    ]
   },
   "lantern_A_w": {
-   "y": 15,
+   "y": 26,
    "frames": 5,
    "fps": 6,
    "frame_size": [
@@ -459,7 +519,7 @@
    ]
   },
   "lantern_B": {
-   "y": 20,
+   "y": 31,
    "frames": 5,
    "fps": 6,
    "frame_size": [
@@ -472,7 +532,7 @@
    ]
   },
   "lantern_C": {
-   "y": 26,
+   "y": 37,
    "frames": 5,
    "fps": 6,
    "frame_size": [
@@ -490,22 +550,24 @@
  "rat_holes_note": "Where Gnawbone's rats climb out (js/anim.js emergeDraw): mouth = [left, top, width] of the dark hole, floor_y = the floor line under it; x, y = where the rat really stands (same order and spots as rat_holes in area.json).",
  "shafts": [],
  "motes": [],
+ "day": null,
+ "spills": [],
  "glow_caps": [],
- "live_glow_note": "Drawn live after the light, not in any picture here: shafts and motes = daylight beams and their dust (js/world.js drawGlows, A.shafts / A.motes), glow_caps = the breathing cap tops (glowCap; spots are offsets from x, y).",
+ "live_glow_note": "Drawn live after the light, not in any picture here: shafts and motes = daylight beams and their dust (js/world.js drawGlows, A.shafts / A.motes), day = the foot of the hole daylight falls through (day.png, tun2Day), spills = dust in light spilling in by a doorway, glow_caps = the breathing cap tops (glowCap; spots are offsets from x, y).",
  "flames_note": "Flames are drawn after the light, unlit, animated (world.js glowFlame / flame): tiny = 1x2 px candle #ffb347 with a #ffe9a8 top pixel, flickering 6 fps; lamp = a 2x3 px #ffd27a/#ffb347 at (x+4, y-4); otherwise the flame() sprite (big for campfires and braziers). hidden = behind a tree crown, never drawn. sort_y: a character whose feet are south of it (y > sort_y) and overlaps it covers the flame: it is then drawn in the depth sort, before the darkness. front_y: the sort line of the first tree or building that always does so, or null.",
  "fogs": [],
  "fogs_note": "Live mist (area.js drawAreaFog): per fog rect, round(w*h/2600)+2 blobs 96x48, radial white-green rgba(190,210,205,0.55 -> 0) squashed to half height, at alpha 0.22, drifting sideways 18 px on a slow sine. Drawn on the ground under the things. Not in ground.png.",
  "critters": [
   {
    "kind": "horse",
-   "x": 841.6,
-   "y": 507.2,
+   "x": 851.2,
+   "y": 502.4,
    "n": 1
   },
   {
    "kind": "horse",
-   "x": 809.6,
-   "y": 526.4,
+   "x": 819.2,
+   "y": 532.8,
    "n": 1
   },
   {

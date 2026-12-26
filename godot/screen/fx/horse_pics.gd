@@ -22,9 +22,7 @@ static func ready_up() -> void:
 static func of(name: String) -> FxSheet:
 	ready_up()
 	if not _all.has(name):
-		var s := FxSheet.new(info.sheets[name])
-		s.from = tex
-		_all[name] = s
+		_all[name] = FxSheet.new(info.sheets[name], tex)
 	return _all[name]
 
 

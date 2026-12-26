@@ -50,14 +50,14 @@ func step_toward(e: Actor, tx: float, ty: float, spd: float, dt: float) -> bool:
 	if not bk.call(e.x + vx, e.y):
 		e.x += vx
 	elif absf(vx) > 0.01:
-		for n: float in _side(vy, 3.0):
+		for n: float in _side(vy):
 			if not bk.call(e.x + vx, e.y + n):
 				e.y += signf(n) * absf(vx)
 				break
 	if not bk.call(e.x, e.y + vy):
 		e.y += vy
 	elif absf(vy) > 0.01:
-		for n: float in _side(vx, 3.0):
+		for n: float in _side(vx):
 			if not bk.call(e.x + n, e.y + vy):
 				e.x += signf(n) * absf(vy)
 				break
@@ -73,12 +73,14 @@ func step_toward(e: Actor, tx: float, ty: float, spd: float, dt: float) -> bool:
 	return d <= step + 0.01
 
 
-static func _side(lean: float, k: float) -> Array[float]:
-	if lean > 0.01:
-		return [k, -k]
-	if lean < -0.01:
-		return [-k, k]
-	return [k, -k]
+## Blocked on one axis, which way round to try, nearest the side it leans to first (fx.js side: SLIDE1, SLIDE2). Walls are solid
+## in 4 px steps, so the second reach gets feet 3 px wide each side over one step: you slide along a slanted wall instead of
+## stopping dead. A flat wall still stops you.
+const LEAN_ON: Array[float] = [3.0, 6.0, -3.0, -6.0]
+const LEAN_BACK: Array[float] = [-3.0, -6.0, 3.0, 6.0]
+
+static func _side(lean: float) -> Array[float]:
+	return LEAN_BACK if lean < -0.01 else LEAN_ON
 
 
 func _wide(px: float, py: float) -> bool:

@@ -30,6 +30,11 @@ func _run() -> void:
 		if s.map.id != q.area:
 			slice.router._send(Intent.dev("goto:" + q.area))
 			await _frames(60)
+		var cls := StringName(q.get("cls", "warrior"))
+		if p.cls.id != cls:
+			PlayerSwitch.switch(slice, cls)
+			await _frames(8)
+			p = s.player(slice.me)
 		await _scene(q, int(job.cell) * int(job.zoom), out.path_join("godot_%s.png" % name))
 	SaveFile.new(FILE).erase()
 	slice.keeper.state = null
@@ -51,7 +56,10 @@ func _scene(q: Dictionary, size: int, path: String) -> void:
 	p.rebuild_abilities()
 	p.sync_bar()
 	p.hp = p.max_hp()
+	p.mp = p.max_mp()
 	p.buffs.clear()
+	p.decoy = null
+	p.pets.clear()
 	p.cds.clear()
 	p.goal = Vector2.INF
 	p.auto_attack = false
@@ -76,8 +84,17 @@ func _scene(q: Dictionary, size: int, path: String) -> void:
 	await _frames(3)
 	p.gcd = 0.0
 	p.swing_t = 0.0
-	if q.has("ab"):
+	if q.get("ab", "") == "charm":                 # no cast bar here: only what it looks like once it holds
+		Pets.charm(s, p, s.mobs[0], 30.0, 0.0)
+	elif q.has("ab"):
 		Cast.try_cast(s, p, p.ability(StringName(q.ab)), Cast.Source.AUTO)
+	if q.get("bite"):
+		var m: MobModel = s.mobs[0]
+		m.stun = 0.0
+		m.atk = 9.0
+		Combat.engage(s, m, p)
+		m.face = (p.pos() - m.pos()).normalized()
+		m.set_pose(&"swing", s.time)
 	if q.get("do", "") == "level":
 		s.events.emit(&"level_up", {"player": p.id, "lv": 2, "learned": []})
 	var look: Array = q.get("look", [0, 0])

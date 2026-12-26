@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"malrapier"
+display_name = "Iris's Vesper Rapier"
+rarity = &"named"
+slot = &"weapon"
+value = 200
+stackable = false
+stamina = 3
+strength = 7
+dexterity = 3
+wisdom = 1
+gear_group = &"bard"
+weapon_type = &"rapier"
+look_tier = 4
+usable_by = PackedStringArray("bard")
+tricks = {
+"bard": {
+"desc": "Crescendo gives back 3% of your mana.",
+"mana": 0.03,
+"on": "crescendo"
+}
+}

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"malmace"
+display_name = "Iris's Ember Mace"
+rarity = &"named"
+slot = &"weapon"
+value = 200
+stackable = false
+stamina = 2
+strength = 5
+dexterity = 1
+wisdom = 4
+gear_group = &"cleric"
+weapon_type = &"mace"
+look_tier = 4
+usable_by = PackedStringArray("cleric", "paladin")
+tricks = {
+"cleric": {
+"desc": "Undead fleeing your Turn Undead smoulder: a tiny burn for 3 seconds.",
+"dot": [1.5, 0.15, 3],
+"on": "turn"
+},
+"paladin": {
+"desc": "Consecrate burns 1 second longer.",
+"dur": 1,
+"on": "consec"
+}
+}

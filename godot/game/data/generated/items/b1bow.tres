@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"b1bow"
+display_name = "Skeleton King's Bow"
+rarity = &"named"
+slot = &"weapon"
+value = 120
+stackable = false
+stamina = 2
+strength = 7
+dexterity = 3
+gear_group = &"ranger"
+weapon_type = &"bow"
+look_tier = 3
+usable_by = PackedStringArray("ranger")
+tricks = {
+"ranger": {
+"desc": "Ensnaring Shot lasts 1 second longer.",
+"dur": 1,
+"on": "ensnare"
+}
+}

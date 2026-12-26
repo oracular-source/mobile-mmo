@@ -38,6 +38,9 @@ static func chanting(m: MobModel) -> bool:
 static func waking(s: GameState, m: MobModel, dt: float) -> bool:
 	if m.lying > 0.0 and m.state != &"idle":         # someone came close, or it or its pack was hit
 		m.lying = 0.0
+		if BatWays.is_bat(m):
+			BatWays.wake(s, m)
+			return true
 		m.get_up = GET_UP
 		var at := Vector2i(int(m.x / T), int(m.y / T))
 		var how := &"rise_wet" if s.map.slow_tile[at.y * s.map.w + at.x] == 1 else &"rise_grave" if _by_grave(s, m) else &"rise"
@@ -64,6 +67,8 @@ static func _by_grave(s: GameState, m: MobModel) -> bool:
 static func tick(s: GameState, m: MobModel, dt: float) -> bool:
 	if m.lying > 0.0:
 		return true
+	if BatWays.is_bat(m):
+		return BatWays.idle(s, m, dt)
 	if chanting(m):
 		if m.pos().distance_to(Vector2(m.hx, m.hy)) > 2.0:
 			s.paths.step_toward(m, m.hx, m.hy, m.speed() * 0.35, dt)

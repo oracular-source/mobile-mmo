@@ -38,7 +38,8 @@ static func some(a: float, b: float) -> float:
 
 
 ## Shows its picture i among the characters. up: px off the ground; rows: only its top rows (FxSheet.put).
-func stand(sheet: FxSheet, i: int, up := 0.0, rows := 0) -> void:
+## one_sided: never mirrored (a horse from the front or behind).
+func stand(sheet: FxSheet, i: int, up := 0.0, rows := 0, one_sided := false) -> void:
 	if bit == null:
 		bit = SortBit.new()
 		bit.picture = _stand
@@ -47,16 +48,18 @@ func stand(sheet: FxSheet, i: int, up := 0.0, rows := 0) -> void:
 	_pic = i
 	_up = up
 	_rows = rows
-	bit.place(FxSheet.rv(at), FxSheet.r(at.y), i * 2 + (1 if dir < 0 else 0) + (int(up * 4.0) + 64) * 64 + rows * 65536)
+	_flip = dir < 0 and not one_sided
+	bit.place(FxSheet.rv(at), FxSheet.r(at.y), i * 2 + (1 if _flip else 0) + (int(up * 4.0) + 64) * 1024 + rows * 1048576)
 
 
 var _sheet: FxSheet
 var _pic := 0
 var _up := 0.0
 var _rows := 0
+var _flip := false
 
 func _stand(on: SortBit) -> void:
-	_sheet.put(on, Vector2(0, -FxSheet.r(_up)), _pic, dir < 0, Color.WHITE, _rows)
+	_sheet.put(on, Vector2(0, -FxSheet.r(_up)), _pic, _flip, Color.WHITE, _rows)
 
 
 func hide() -> void:

@@ -45,9 +45,13 @@ class Voice:
 	var until := -1.0
 	var clock: Clock
 	var scenery := false
+	var hum: Def                     # a long quiet hum: its loudness follows you while it plays
+	var spot := Vector2.ZERO
+	var vol := 0.0
 
 
 var board := {}
+var awake := false                   # anybody can hear us (the page was touched and is on screen)
 var now := 0.0                       # this node's own clock (s)
 var ear := Vector2.ZERO              # where you stand on the map
 var map: GameMap                     # for walls between you and a sound
@@ -144,6 +148,12 @@ func _get_ready(d: Def) -> bool:
 
 func _process(delta: float) -> void:
 	now += minf(delta, 0.25)
+	for v in _placed:
+		if v.hum:
+			if v.until > now:
+				v.node.volume_linear = v.vol * _carry(v.hum.reach, v.spot.distance_to(ear))
+			else:
+				v.hum = null
 	var t0 := Time.get_ticks_usec()
 	while not _todo.is_empty() and Time.get_ticks_usec() - t0 < WARM_MS * 1000.0:
 		if _get_ready(_todo[0]):
@@ -162,16 +172,16 @@ func at_you(id: String, vol := 1.0, pitch := 1.0) -> bool:
 	return true
 
 
-## A sound from a spot on the map: distance, walls, left/right.
-func at(id: String, x: float, y: float, vol := 1.0, pitch := 1.0) -> bool:
+## A sound from a spot on the map: distance, walls, left/right. reach: where it carries differently than usual.
+func at(id: String, x: float, y: float, vol := 1.0, pitch := 1.0, reach := {}) -> bool:
 	var d := _allowed(id)
 	if d == null:
 		return false
 	var dx := x - ear.x
 	var dist := Vector2(dx, y - ear.y).length()
-	var tile: float = board.tile
-	var far: float = float(d.reach.get("range", 12.0)) * tile
-	var k := fall(dist, far, float(d.reach.get("ref", board.dist.ref)) * tile, float(d.reach.get("roll", board.dist.roll)))
+	var carries: Dictionary = reach if not reach.is_empty() else d.reach
+	var far: float = float(carries.get("range", 12.0)) * float(board.tile)
+	var k := _carry(carries, dist)
 	if k < 0.01:
 		return false
 	if d.scenery and k < 0.5 and _scenery_ringing() >= int(board.dist.voices):
@@ -183,6 +193,22 @@ func at(id: String, x: float, y: float, vol := 1.0, pitch := 1.0) -> bool:
 		var i := mini(int(q), 3)
 		k *= db_to_linear(lerpf(d.dull[i], d.dull[i + 1], q - i))
 	return _start_placed(d, _wobbled(d, vol) * k, pitch, dx / maxf(dist, ref_px) * float(board.dist.pan))
+
+
+func _carry(reach: Dictionary, dist: float) -> float:
+	var tile: float = board.tile
+	return fall(dist, float(reach.get("range", 12.0)) * tile, float(reach.get("ref", board.dist.ref)) * tile, float(reach.get("roll", board.dist.roll)))
+
+
+## A hum of a few seconds (the wizard's orb): walk off while it swells and it fades with you.
+func hum(id: String, x: float, y: float) -> void:
+	if not at(id, x, y):
+		return
+	for v in _placed:
+		if v.node.stream in _defs[id].takes and v.hum == null and v.until > now:
+			v.hum = _defs[id]
+			v.spot = Vector2(x, y)
+			v.vol = v.node.volume_linear / _carry(v.hum.reach, v.spot.distance_to(ear))
 
 
 ## A faint far-off sound with no place of its own. pan: -1 left .. 1 right.
@@ -275,6 +301,7 @@ func _start(v: Voice, d: Def, vol: float, pitch: float) -> void:
 	d.clock.at = now
 	v.clock = d.clock
 	v.scenery = d.scenery
+	v.hum = null
 	v.until = now + d.takes[i].get_length() / pitch + 0.06
 	v.node.stream = d.takes[i]
 	v.node.bus = d.bus

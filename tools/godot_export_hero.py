@@ -41,8 +41,7 @@ CLASSES = ['druid', 'warrior', 'rogue', 'necro', 'cleric', 'enchanter', 'paladin
            'shaman', 'bard']
 # A class wears everything it can use (GEAR below). The Warrior keeps the first slice's list: what he can find in the crossroads and
 # the rat tunnel. Take his line out to give him the bosses' swords too.
-ONLY = {'warrior': [['rsword', 'axe', 'gwblade'], ['ishield', 'kite'],
-                    ['tunic', 'ringmail', 'gravemail', 'cap', 'coif', 'mosscap', 'gwhelm', 'legs', 'gdbreeches', 'barrowgreaves']]}
+ONLY = {}  # class -> [weapons, off hands, worn] to limit an export while testing; empty = everything the class can wear
 # In the page: what this class can use that shows on it. Weapons and off hands with a picture; chest, head and legs with a look.
 GEAR = r"""()=>{const mine=s=>Object.keys(ITEMS).filter(i=>ITEMS[i].slot===s&&forMe(i));
 return[mine('weapon').filter(i=>WEAPON_LOOKS[ITEMS[i].wt]&&ITEMS[i].look&&CLASS_WEAPON[CLS]),mine('offhand').filter(i=>offLook(CLS,i)),

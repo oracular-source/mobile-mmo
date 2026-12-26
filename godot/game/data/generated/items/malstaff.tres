@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"malstaff"
+display_name = "Iris's Censer-staff"
+rarity = &"named"
+slot = &"weapon"
+value = 200
+stackable = false
+stamina = 1
+dexterity = 1
+wisdom = 3
+intelligence = 7
+gear_group = &"caster"
+weapon_type = &"staff"
+look_tier = 4
+usable_by = PackedStringArray("necro", "wizard")
+tricks = {
+"necro": {
+"desc": "Lifetap also heals your skeleton for a quarter of what it heals you.",
+"on": "tap",
+"share": 0.25
+},
+"wizard": {
+"desc": "Blink leaves a puff of frost where you stood: mobs in it are slowed for a moment.",
+"frost": 1.5,
+"on": "blink"
+}
+}

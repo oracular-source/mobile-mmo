@@ -12,7 +12,7 @@
  "keeps_views": true,
  "keeps_views_note": "true: stunned or casting it stays in its 8-way views; false: it shows its old side picture (stun)",
  "timing": {"note": "THE one timing table for this look, in seconds. wind = the last beats before the hit lands (m.atk counts down through it), swing = from the hit tick on.", "wind_s": [0.11, 0.1, 0.1, 0.1, 0.11], "swing_s": [0.05, 0.1, 0.11, 0.12, 0.15], "walk_s": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15], "idle_s": [0.17, 0.16, 0.15, 0.11, 0.15, 0.16, 0.15, 0.11, 0.15, 0.16]},
- "lunge_px": 12,
+ "lunge_px": 17,
  "lunge": [1, 1, 0.75, 0.5, 0.25],
  "dirs": {
   "s": {"stand":["s_stand_0"],"walk":["s_walk_0","s_walk_1","s_walk_2","s_walk_3","s_walk_4","s_walk_5"],"idle":["s_idle_0","s_idle_1","s_idle_2","s_idle_3","s_idle_4","s_idle_5","s_idle_6","s_idle_7","s_idle_8","s_idle_9"],"wind":["s_slam_0","s_slam_1","s_slam_2","s_slam_3","s_slam_4"],"swing":["s_slam_5","s_slam_6","s_slam_7","s_slam_8","s_slam_9"],"bite_view":"s","shadow_r":9,"bite_shadow_r":9,"mirrored":false},
@@ -238,7 +238,7 @@
   "move_vanish_18": [455,1095,33,24,16,28],
   "move_vanish_19": [455,1095,33,24,16,28],
   "move_vanish_2": [193,0,36,51,14,1],
-  "move_vanish_20": [83,1131,1,1,16,5],
+  "move_vanish_20": [83,1131,1,1,32,49],
   "move_vanish_3": [373,0,36,50,14,2],
   "move_vanish_4": [446,0,35,50,14,2],
   "move_vanish_5": [266,0,35,51,14,1],

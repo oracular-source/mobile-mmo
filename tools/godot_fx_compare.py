@@ -32,12 +32,20 @@ SCENES = {
     'fire': {'area': 'crossroads', 'at': [328, 430], 'frames': [2, 30, 60, 90, 120, 150], 'look': [0, -20]},
     'hole': {'area': 'crossroads', 'at': [616, 420], 'frames': [2, 12, 22, 32, 42, 52], 'look': [40, -44]},
     'pond': {'area': 'crossroads', 'at': [150, 120], 'frames': [2, 60, 120, 180, 240, 300], 'look': [0, -20]},
+    'hide': dict(MOVE, cls='rogue', gear={}, ab='hide', frames=[2, 10, 16, 22, 28, 60]),
+    'hide_armed': dict(MOVE, cls='rogue', gear={'weapon': 'dagger'}, ab='hide', frames=[2, 10, 16, 22, 28, 60]),
+    'phantasm': dict(MOVE, cls='enchanter', gear={}, ab='phantasm', frames=[6, 15, 20, 26, 34, 44, 60], look=[6, 0]),
+    'charm': dict(MOVE, cls='enchanter', gear={}, ab='charm', mob=['beetle', 26, 4], frames=[2, 20, 30, 40, 50, 60], look=[12, 0]),
+    'bitten': dict(MOVE, mob=['beetle', 6, -4], bite=1, frames=[1, 3, 6, 9, 12, 15]),
+    'lantern': {'area': 'rat_tunnel', 'at': [440, 478], 'frames': [2, 12, 22, 32, 42, 52]},
+    'sink_day': {'area': 'rat_tunnel', 'at': [136, 80], 'frames': [2, 30, 60, 90, 120, 150]},
+    'gems': {'area': 'town1', 'at': [244, 184], 'frames': [2, 30, 60, 90, 120, 150]},
     'drips': {'area': 'rat_tunnel', 'at': [216, 350], 'frames': [2, 60, 120, 180, 240, 300], 'look': [0, 20]},
 }
 STEP = """window.__cbs=[];window.requestAnimationFrame=cb=>{window.__cbs.push(cb);return 1};window.__ts=1000;
 window.__step=n=>{for(let i=0;i<n;i++){window.__ts+=1000/60;const L=window.__cbs;window.__cbs=[];L.forEach(f=>f(window.__ts))}}"""
 SETUP = """q=>{for(const s of['weapon','offhand','chest','head','legs']){delete inv.equip[s];if((q.gear||{})[s])inv.equip[s]=q.gear[s]}player.lvl=q.lvl||12;player.hp=maxHP(player.lvl);player.x=q.at[0];player.y=q.at[1];player.tx=null;
-  player.target=null;player.pose=null;player.buffs={};player.cds={};player.gcd=0;player.dir=1;player.p8v='se';settings.tutorial=false;
+  player.target=null;player.pose=null;decoy=null;pet=null;player.buffs={};player.cds={};player.gcd=0;player.dir=1;player.p8v='se';settings.tutorial=false;
   mobs.length=0;parts.length=0;fxo.length=0;floatText=()=>{};
   document.querySelectorAll('body *').forEach(e=>{if(e.tagName!=='CANVAS'&&!e.querySelector('canvas#c')&&e.id!=='view'&&!e.contains(cv))e.style.visibility='hidden'})}"""
 MOB = """q=>{mobs.length=0;if(!q.mob)return;const n=mobs.length;let m=spawn({type:q.mob[0],lv:[9,9],x:player.x+q.mob[1],y:player.y+q.mob[2],timer:0,mob:null,group:null});if(!mobs.includes(m))mobs.push(m);
@@ -49,11 +57,11 @@ def web(scenes, out):
     try:
         with sync_playwright() as p:
             b = p.chromium.launch(executable_path=area.CHROME)
-            for id in sorted({s['area'] for s in scenes.values()}):
+            for id, cls in sorted({(s['area'], s.get('cls', 'warrior')) for s in scenes.values()}):
                 pg = b.new_page(viewport={'width': 720, 'height': 1280})
                 pg.set_default_timeout(120000)
                 pg.on('pageerror', lambda e: errors.append(str(e)))
-                pg.add_init_script("try{localStorage.setItem('ashfen-class','\"warrior\"')}catch(e){}" + STEP)
+                pg.add_init_script("try{localStorage.setItem('ashfen-class','\"%s\"')}catch(e){}" % cls + STEP)
                 pg.goto('http://127.0.0.1:%d/index.html?debug&film&area=%s' % (area.PORT, id), wait_until='load')
                 pg.wait_for_function('window.__game')
                 pg.evaluate('startGame()')
@@ -63,7 +71,7 @@ def web(scenes, out):
                         break
                 pg.evaluate('n=>{zoomTo(n);zoomEase=null;zoomLive(n)}', Z)
                 for name, q in scenes.items():
-                    if q['area'] != id:
+                    if (q['area'], q.get('cls', 'warrior')) != (id, cls):
                         continue
                     pg.evaluate(SETUP, q)
                     pg.evaluate('__step(30)')
@@ -71,6 +79,8 @@ def web(scenes, out):
                     pg.evaluate('__step(3)')
                     if 'ab' in q:
                         ok = pg.evaluate("a=>{const s=BASE_AB[a];player.gcd=0;const n=player.target;applyAbility(s,n)}", q['ab'])
+                    if q.get('bite'):
+                        pg.evaluate("()=>{const m=mobs[0];m.stun=0;m.atk=9;m.threat.p=99;m.state='chase';player.hp=1e6;animSwing(m,player)}")
                     if q.get('do') == 'level':
                         pg.evaluate('confetti(null)')
                     if q.get('walk'):

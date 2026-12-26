@@ -92,7 +92,8 @@ func level(bus: String) -> float:
 
 
 func _process(delta: float) -> void:
-	if state == null or not web.awake:
+	voices.awake = state != null and web.awake
+	if not voices.awake:
 		return
 	bosses.tick()
 	talk.tick()
@@ -123,6 +124,12 @@ func _enter(area: String) -> void:
 			ids.append("gnaw_squeal")
 	for s: Dictionary in a.get("spots", []):
 		ids.append(s.s)
+	ids.append_array(a.get("heard", []))
+	if a.has("steps"):
+		ids.append(a.steps.s)
+	for n in state.folk:
+		for e: Dictionary in voices.board.folk.get(String(n.kind), {}).get("at", []):
+			ids.append(e.s)
 	ids.append_array(["chime_blue", "chime_pink", "loot_orb", "loot_key", "loot_dust"])
 	if state.folk.size() > 0:
 		ids.append("coins")

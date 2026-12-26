@@ -2,6 +2,7 @@
 """Effect pictures for Godot (godot/screen/fx): hits, the thrown stone, dust, ripples, small animals. No drawing code is
 ported: the real game runs in headless Chrome, its own draw functions paint every frame, and this packs them.
 
+  python3 tools/godot_export_fx.py --sheet   -> only the first of these (no class's blades changed)
   python3 tools/godot_export_fx.py           -> godot/assets/fx/fx.png + fx.json (one sheet for everything)
                                              -> godot/assets/<class>/blades.png + blades.json for every class with a hero.json
 A new effect = one `rec(...)` line in SHEETS below, then one entry in godot/screen/fx/fx_kinds.gd.
@@ -61,10 +62,13 @@ pics('fish',[FISH_UP,FISH_LEVEL,FISH_DOWN].map(pix));
 grids('frog',[FROG,FROG_JUMP,FROG_CLIMB,FROG_CLIMB2]);
 const bird=L=>[L.sit,L.peck,L.up,L.level,L.down,L.glide,L.flare];
 grids('bird_0',bird(CROW_LOOK));SONG_LOOKS.forEach((L,i)=>grids('bird_'+(i+1),bird(L)));
-grids('rabbit',[RABBIT,RABBIT_NIB,RAB_UP,RAB_KICK,RAB_STRETCH,RAB_LAND]);
-grids('deer',[DEER,DEER_GRAZE,DEER_GATHER,DEER_KICK,DEER_FLY,DEER_LAND,...DEER_WALK]);
+grids('rabbit',[RABBIT,RABBIT_NIB,RAB_UP,RAB_KICK,RAB_STRETCH,RAB_LAND,R2_EAR,R2_UPEAR,R2_WASH,R2_WASH2]);
+grids('deer',[DEER,DEER_GRAZE,DEER_GATHER,DEER_KICK,DEER_FLY,DEER_LAND,...DEER_WALK,D2_EAR,D2_LOOK,D2_TAIL,D2_MID,D2_TUG,D2_GEAR,...D2_GWALK]);
 grids('dog',[DOG_SLEEP,DOG_SLEEP2,DOG_RISE1,DOG_RISE2,DOG_UP,DOG_WAG,DOG_BARK,DOG_BARK2]);
 pics('owl',[-1,0,1].flatMap(look=>[1,-1].map(blink=>()=>drawOwl({x:0,y:0,look,blink})))); // looking left, ahead, right; open, shut
+// the bell tower's bell mid-swing (js/area.js bellPic): tilts -3 -2 -1 1 2 3, the 14 x 10 px inside of its arch, top-left on the spot
+{const tilt=bellTilt,cv2=document.createElement('canvas');cv2.width=cv2.height=80;try{pics('bell',[-3,-2,-1,1,2,3].map(n=>()=>{bellTilt=()=>n;
+  lx.drawImage(bellPic({obj:{x:2,y:4},tree:{c:cv2,px:0,py:0}}),2*T+17,4*T-34+23,14,10,0,0,14,10)}))}finally{bellTilt=tilt}}
 // where dust rises on each class's stamp: [x, y, 1 = only with a shield] from his feet, per view
 const stomp={};for(const k in PLAYER_DIRS){const s=PLAYER_DIRS[k].arm&&PLAYER_DIRS[k].arm.sk&&PLAYER_DIRS[k].arm.sk.stance;if(s&&s.dust)stomp[k]={wait:s.T[0],at:P8_KEYS.map(v=>s.dust[v])}}
 return{sheets:out,stomp,weapon:Object.fromEntries(Object.entries(CLASS_WEAPON).map(([k,v])=>[k,v[0]]))}}"""
@@ -164,7 +168,7 @@ def main():
             pg.wait_for_function('window.__game')
             pg.evaluate('startGame()')
             sheets(pg)
-            for cls in sorted(os.listdir(os.path.join(ROOT, 'godot', 'assets'))):
+            for cls in [] if '--sheet' in sys.argv else sorted(os.listdir(os.path.join(ROOT, 'godot', 'assets'))):
                 if os.path.exists(os.path.join(ROOT, 'godot', 'assets', cls, 'hero.json')):
                     blades(pg, cls)
             b.close()

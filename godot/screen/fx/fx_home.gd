@@ -21,6 +21,7 @@ var actors: Node
 var me := -1
 var world: WorldView
 var life := WorldLife.new()
+var noise: Callable               # (what, map spot): the sound layer hears the small life here
 var lights := DarkLights.new()
 var specks := Specks.new()
 var sparks := Specks.new(true)
@@ -38,6 +39,7 @@ var _layers: Array[Layer] = []    # floor, over, lit
 var _blades: Array[SortBit] = []
 var _blade := {}                  # SortBit -> [BladeSet, picture, where he stands]
 var _wading := Wading.new()
+var _phantasm := Phantasm.new()
 var _looks := {}                  # monster id -> its BossLook (bosses/); -1 = this area's rooms
 var _lives := {}                  # area id -> its WorldLife, kept as long as slice.gd keeps the area
 
@@ -66,6 +68,7 @@ func setup(s: GameState, a: Node, player_id: int) -> void:
 		l.id = id
 		_layers.append(l)
 	_wading.home = self
+	_phantasm.home = self
 	s.events.listen(_heard)
 
 
@@ -88,6 +91,7 @@ func new_area(w: WorldView) -> void:
 	_blades.clear()
 	_blade.clear()
 	_wading.new_area()
+	_phantasm.new_area()
 	life.leave()
 	for l: BossLook in _looks.values():
 		l.leave()
@@ -102,6 +106,8 @@ func new_area(w: WorldView) -> void:
 			_lives.erase(id)
 	if not _lives.has(w.area_id) or _lives[w.area_id].world != w:
 		_lives[w.area_id] = WorldLife.new()
+		_lives[w.area_id].state = state
+		_lives[w.area_id].noise = noise
 		_lives[w.area_id].build(w, state.map, sparks)
 	life = _lives[w.area_id]
 	lights.new_area(w.light, life.night)
@@ -369,6 +375,8 @@ func _boss_looks() -> void:
 	for m in state.mobs:
 		if m.boss and not _looks.has(m.id) and BossLooks.LOOKS.has(m.type):
 			_looks[m.id] = BossLooks.make(BossLooks.LOOKS[m.type], self, m)
+		elif BossLooks.PLAIN.has(m.type) and not _looks.has(m.id):
+			_looks[m.id] = BossLooks.make(BossLooks.PLAIN[m.type], self, m)
 		if _looks.has(m.id):
 			var v: ActorView = actors.view(m.id)
 			if v:
@@ -390,6 +398,7 @@ func _people() -> void:
 		var v: ActorView = actors.view(id)
 		if v:
 			_wading.show(p, v)
+			_phantasm.show(p, v)
 			n = _blade_over(p, v, n)
 	lights.begin()
 	var often := minf(1.0, get_process_delta_time() * 60.0)          # the web game's chances are per 1/60 s
@@ -466,6 +475,9 @@ func _busy(layer: int) -> bool:
 			for b: StringName in _buffs:
 				if state.players[id].buff(b) > 0.0:
 					return true
+			for q: PetModel in state.players[id].pets:
+				if q.is_charm():
+					return true
 		for m in state.mobs:
 			if m.snare > 0.0 or m.root > 0.0:
 				return true
@@ -487,6 +499,9 @@ func _draw_layer(on: Layer) -> void:
 				for b: StringName in _buffs:
 					if p.buff(b) > 0.0 and not p.dead:
 						_buffs[b].call(on, _drawn_at(p), time)
+				for q: PetModel in p.pets:
+					if q.is_charm() and view.has_point(spot(q)):
+						FxKinds.heart(on, FxSheet.rv(_drawn_at(q)) - Vector2(0, actors.view(q.id).side_height() + 3.0), time)
 			for m in state.mobs:
 				if not m.dead and view.has_point(spot(m)):
 					for k: Array in _marks:
@@ -505,7 +520,8 @@ func _draw_layer(on: Layer) -> void:
 
 ## Everything to show once at load, so the first hit doesn't make the phone stop to get it ready (warmup.gd).
 func warm() -> Array[Texture2D]:
-	var out: Array[Texture2D] = [FxSheet.tex, DarkLights._stamp]
+	var out: Array[Texture2D] = [DarkLights._stamp]
+	out.append_array(FxSheet.warm())
 	for id: int in state.players:
 		BladeSet.of(state.players[id].cls.id)
 	out.append_array(BladeSet.warm())

@@ -10,6 +10,9 @@ const LOOKS := {
 	&"bellringer": "res://screen/fx/bosses/bellringer_look.gd",
 	&"iris": "res://screen/fx/bosses/iris_look.gd",
 }
+const PLAIN := {                   # monsters that aren't bosses but draw themselves
+	&"cbat": "res://screen/fx/bosses/crypt_bat_look.gd",
+}
 const AREAS := {                   # what one area shows whether its boss stands there or not
 	"dungeon1_f2": "res://screen/fx/bosses/sanctum_look.gd",
 }

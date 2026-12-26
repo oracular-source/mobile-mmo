@@ -26,22 +26,22 @@
   "0000001111000111111111111110000000000000000000",
   "0000001110000001111111111110000000000000000000",
   "0000011110000000111111111110000000000000000000",
-  "0000011110000000000111111011000000000000000000",
-  "0000011100000000000011110001100000000000000000",
-  "0000011110000000000111000000100000000000000000",
-  "0000011110000000001111000000100000000000000000",
-  "0000011110000000001111000000100000000000000000",
+  "0000011110000000000111111111000000000000000000",
+  "0000011100000000000011110011100000000000000000",
+  "0000011110000000000111000001100000000000000000",
+  "0000011110000000001111000001100000000000000000",
+  "0000011110000000001111000001100000000000000000",
   "0000001110000000001111000000110000000000000000",
-  "0000000111001110011110000000010000000000000000",
-  "0000000111111111111100000000010000000000000000",
-  "0000000011111111111110000000010000000000000000",
-  "0000000011111111111110000000010000000000000000",
+  "0000000111001110011110000000110000000000000000",
+  "0000000111111111111100000000110000000000000000",
+  "0000000011111111111110000000110000000000000000",
+  "0000000011111111111110000000110000000000000000",
   "0000000001111111111111000000011000000000000000",
-  "0000000011111111111111000000001000000000000000",
-  "0000000011111111111111000000001000000000000000",
+  "0000000011111111111111000000011000000000000000",
+  "0000000011111111111111000000011000000000000000",
   "0000000001111111111111100000011111000000000000",
   "0000000000111111111111111000111011111110000000",
-  "0000000000111111111001111101111111011111110000",
+  "0000000000111111111111111111111111011111110000",
   "0000000000011100000000011111111111111111100000",
   "0000000000000000000000001111111111001111110000",
   "0000000000000000000000001111111111001111110000",
@@ -133,17 +133,33 @@
   {
    "x": 775,
    "y": 810,
-   "sort_y": 814.99,
+   "sort_y": 816.99,
    "big": 0,
    "tiny": 1,
    "lamp": 0,
    "camp": 0,
    "hidden": false,
    "kind": "ground_lantern",
-   "front_y": null
+   "front_y": null,
+   "strip": "handlamp423",
+   "phase": 0
   }
  ],
- "flame_strips": {},
+ "flame_strips": {
+  "handlamp423": {
+   "y": 2,
+   "frames": 28,
+   "fps": 7,
+   "frame_size": [
+    7,
+    5
+   ],
+   "offset": [
+    -3,
+    -4
+   ]
+  }
+ },
  "flame_strips_note": "A flame with `strip` is a row of pictures in flames.png (top `y`, frames side by side; pixel 0,0 is white), not the drawn flame below: frame = floor(t * fps + phase) mod frames, its top-left at (x, y) + offset.",
  "rat_holes": [
   {
@@ -250,6 +266,11 @@
  "rat_holes_note": "Where Gnawbone's rats climb out (js/anim.js emergeDraw): mouth = [left, top, width] of the dark hole, floor_y = the floor line under it; x, y = where the rat really stands (same order and spots as rat_holes in area.json).",
  "shafts": [],
  "motes": [],
+ "day": [
+  480,
+  382
+ ],
+ "spills": [],
  "glow_caps": [
   {
    "x": 496,
@@ -352,7 +373,7 @@
    ]
   }
  ],
- "live_glow_note": "Drawn live after the light, not in any picture here: shafts and motes = daylight beams and their dust (js/world.js drawGlows, A.shafts / A.motes), glow_caps = the breathing cap tops (glowCap; spots are offsets from x, y).",
+ "live_glow_note": "Drawn live after the light, not in any picture here: shafts and motes = daylight beams and their dust (js/world.js drawGlows, A.shafts / A.motes), day = the foot of the hole daylight falls through (day.png, tun2Day), spills = dust in light spilling in by a doorway, glow_caps = the breathing cap tops (glowCap; spots are offsets from x, y).",
  "flames_note": "Flames are drawn after the light, unlit, animated (world.js glowFlame / flame): tiny = 1x2 px candle #ffb347 with a #ffe9a8 top pixel, flickering 6 fps; lamp = a 2x3 px #ffd27a/#ffb347 at (x+4, y-4); otherwise the flame() sprite (big for campfires and braziers). hidden = behind a tree crown, never drawn. sort_y: a character whose feet are south of it (y > sort_y) and overlaps it covers the flame: it is then drawn in the depth sort, before the darkness. front_y: the sort line of the first tree or building that always does so, or null.",
  "fogs": [
   {

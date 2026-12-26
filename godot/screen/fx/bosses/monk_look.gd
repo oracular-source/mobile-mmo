@@ -6,7 +6,6 @@ extends BossLook
 ## Leaving and dying are played here, not by his ActorView: he is out of GameState.mobs the same tick.
 
 const DIR := "res://assets/monks/"
-const NEARER := 6.0
 
 static var tex: Texture2D           # the floor bits' sheet (tools/godot_export_monks.py)
 static var info := {}
@@ -72,7 +71,6 @@ func body(v: ActorView) -> bool:
 		return false
 	var hide := v.gone or _gone_at != Vector2.INF or m.dead or m.climb > 0.0       # climb: still taking shape in the finale
 	v._body.visible = not hide
-	v.y_sort_enabled = false
 	if hide:
 		v._shadow.visible = false
 		if v.gone:
@@ -99,9 +97,6 @@ func body(v: ActorView) -> bool:
 		if foe and since < 0.04:
 			_aim = foe.pos() - m.pos()
 		_strike(v, e.swing, SpriteSet.frame_at(pics.swing_s, since, false), e.wind.size())
-		v.y_sort_enabled = true          # over whoever he hits (render.js sortY): only his body sorts as if 6 px nearer
-		v._body.position.y += NEARER
-		v._body.offset.y -= NEARER
 		return true
 	if m.state == &"chase" and not m.moved and m.near and m.atk < pics.wind_total:
 		if foe:

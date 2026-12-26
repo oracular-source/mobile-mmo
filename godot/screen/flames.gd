@@ -27,7 +27,8 @@ class Glow:
 	var front: float              # the first tree or building always in front, INF if none
 	var box: Rect2                # what has to be overlapped to cover it
 	var cap := false
-	var kind := 0                 # STRIP, TINY, LAMP, FIRE
+	var kind := 0                 # STRIP, TINY, LAMP, FIRE, GLINT
+	var nth := 0                  # GLINT: which of the stall's stones this is
 	var big := false
 	var phase := 0.0
 	var spots: PackedVector2Array
@@ -43,13 +44,17 @@ class Glow:
 	var low := 0.0                # guttering: how much of its top is gone, 0-1 (fx/bosses/rooms/fires.gd)
 
 
-enum { STRIP, TINY, LAMP, FIRE }
+enum { STRIP, TINY, LAMP, FIRE, GLINT }
 
 const HOT := Color("#ffb347")
 const PALE := Color("#ffe9a8")
 const RED := Color("#e0611f")
 const LAMP_ON := Color("#ffd27a")
 const CAP := Color("#b8fff0")
+# The gem stall (js/world.js gemGlint): every 3 s there is a chance that one stone, picked at random, sparkles (the star's sizes in GLINT_SEQ).
+const GLINT_EVERY := 3.0
+const GLINT_CHANCE := 0.6
+const GLINT_SEQ: Array[int] = [0, 1, 2, 1, 0]
 const SPORE := Color("#9af0e0")
 
 var _flames: Array[Glow] = []
@@ -58,6 +63,10 @@ var _near: Array[ActorView] = []  # everyone in the depth sort
 var _sheet: Texture2D
 var _cap_layer := Node2D.new()
 var _t := 0.0
+var _stones := 0
+var _glint_n := -1                # the 3 s stretch its dice were rolled for: which stone, and when in it
+var _glint_on := -1
+var _glint_at := 0.0
 
 
 ## sorted: the world's depth sort (things and characters).
@@ -82,6 +91,10 @@ func setup(meta: Dictionary, area_id: String, sorted: Node2D) -> void:
 			g.strip_y = s.y
 			g.size = Vector2(s.frame_size[0], s.frame_size[1])
 			g.off = Vector2(s.offset[0], s.offset[1])
+			if f.has("glint"):
+				g.kind = GLINT
+				g.nth = int(f.glint) - 1
+				_stones = int(f.glints)
 		elif f.tiny:
 			g.kind = TINY
 			g.fps = 6.0
@@ -149,7 +162,7 @@ func _process(_d: float) -> void:
 		redraw = redraw or was != g.home and (was == 1 or g.home == 1)
 		if g.home == 0:
 			continue
-		var k := posmod(floori(_t * g.fps + g.phase), g.frames)
+		var k := posmod(floori(_t * g.fps + g.phase), g.frames) if g.kind != GLINT else _glint(g)
 		if g.kind == LAMP:
 			k = mini(k, 1)        # one beat in four is darker
 		if k != g.frame:
@@ -169,6 +182,19 @@ func _process(_d: float) -> void:
 			g.node.queue_redraw()
 	if caps:
 		_cap_layer.queue_redraw()
+
+
+## Which star shows on this stone now, -1 = none.
+func _glint(g: Glow) -> int:
+	var n := floori(_t / GLINT_EVERY)
+	if n != _glint_n:
+		_glint_n = n
+		_glint_on = randi() % maxi(1, _stones) if randf() < GLINT_CHANCE else -1
+		_glint_at = randf() * (GLINT_EVERY - 0.6)
+	if g.nth != _glint_on:
+		return -1
+	var i := floori((_t - n * GLINT_EVERY - _glint_at) * g.fps)
+	return GLINT_SEQ[i] if i >= 0 and i < GLINT_SEQ.size() else -1
 
 
 ## Off screen, over the darkness, or in the sort just before the first thing or character in front of it.
@@ -235,8 +261,10 @@ func draw_flame(on: Node2D, g: Glow) -> void:
 	var x := g.pos.x
 	var y := g.pos.y
 	var k := g.frame
+	if g.kind == GLINT and k < 0:
+		return
 	match g.kind:
-		STRIP:
+		STRIP, GLINT:
 			var cut := roundf(g.low * g.size.y)
 			on.draw_texture_rect_region(_sheet, Rect2(g.pos + g.off + Vector2(0, cut), g.size - Vector2(0, cut)),
 				Rect2(k * g.size.x, g.strip_y + cut, g.size.x, g.size.y - cut))

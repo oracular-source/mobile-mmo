@@ -4,6 +4,12 @@
 [ext_resource type="Script" path="res://game/data/defs/behaviour_def.gd" id="2"]
 [ext_resource type="Resource" path="res://game/data/generated/loot/cbat.tres" id="3"]
 
+[sub_resource type="Resource" id="beh_flit"]
+script = ExtResource("2")
+kind = &"flit"
+can_end_tick = true
+params = {}
+
 [sub_resource type="Resource" id="beh_chase_and_swing"]
 script = ExtResource("2")
 kind = &"chase_and_swing"
@@ -32,8 +38,7 @@ death = &"flip"
 zone_name = ""
 params = {
 "atkX": 2,
-"flit": 1,
 "shadow": 3
 }
-behaviours = Array[ExtResource("2")]([SubResource("beh_chase_and_swing")])
+behaviours = Array[ExtResource("2")]([SubResource("beh_flit"), SubResource("beh_chase_and_swing")])
 loot = ExtResource("3")

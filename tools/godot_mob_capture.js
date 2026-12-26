@@ -69,7 +69,7 @@
     if (!DV.idl && I && I.d8) { const sw = DV.v.e.stand.w; out.t.idle = durs(I.end);
       out.dirs.e.idle = I.f.map((im, i) => dfr('idle_e_' + i, im, sw, 0, 0, false));
       out.dirs.w.idle = (I.w || I.f).map((im, i) => dfr('idle_w_' + i, im, DV.v.w ? DV.v.w.stand.w : sw, 0, 0, !I.w)) }
-    if (DV.c) { const kinds = Object.keys(DV.c.s); for (const n of kinds) { const C = MOB_CAST_IMG[k][n], o = out.casts[n] = { hold: {}, release: {}, release_s: C.rt };
+    if (DV.c) { const kinds = Object.keys(DV.c.s || {}).filter(n => DIRS.every(d => DV.c[d] && DV.c[d][n])); for (const n of kinds) { const C = MOB_CAST_IMG[k][n], o = out.casts[n] = { hold: {}, release: {}, release_s: C.rt };
         for (const d of DIRS) { const q = DV.c[d][n], sw = DV.v[d].stand.w; o.hold[d] = q.h.map((f, i) => dfr('cast_' + n + '_' + d + '_h' + i, f.im, sw, f.ox, f.by, false));
           o.release[d] = q.r.map((f, i) => dfr('cast_' + n + '_' + d + '_r' + i, f.im, sw, f.ox, f.by, false)) } } }
     if (DV.ho) out.bolt_from = DV.ho;
@@ -112,7 +112,10 @@
 
   // Side-on moves of its own (castPlay in js/anim.js): Gnawbone's squeal, the Bride's wail, a wisp's flare.
   const K = MOB_CAST_IMG[k] || {}; for (const n of Object.keys(K)) { const C = K[n]; if (!C.r.length || out.casts[n]) continue; if (C.h.length) out.errors.push('cast ' + n + ' has hold frames with no views');
-    out.moves[n] = { t: C.rt, views: { e: C.r.map((p, i) => pose('move_' + n + '_e_' + i, p, false)), w: C.r.map((p, i) => pose('move_' + n + '_w_' + i, p, true)) } } }
+    out.moves[n] = { t: C.rt, views: { e: C.r.map((p, i) => pose('move_' + n + '_e_' + i, p, false)), w: C.r.map((p, i) => pose('move_' + n + '_w_' + i, p, true)) } };
+    // Drawn from some of the other views too (Ironshell's pull-in, js/ironhide.js): the same beats, each with that view's picture (render.js dirCast).
+    if (DV && DV.c) for (const d of DIRS) { const L = DV.c[d] && DV.c[d][n] && DV.c[d][n].r; if (!L || !L.length || d === 'e' || d === 'w') continue; const p = dirPick(DV, d), N = C.r.length;
+      const names = L.map((f, i) => dfr('move_' + n + '_' + d + '_' + i, f.im, p.v.stand.w, f.ox, f.by, p.flip)); out.moves[n].views[d] = C.r.map((_, i) => names[Math.min(L.length - 1, Math.floor(i * L.length / N))]) } }
   if (IMG[k + 'howl']) { const H = IMG[k + 'howl'], one = (n, im) => put(n, im, H.w >> 1, H.h - 1); out.moves.howl = { t: [HOWL.time - 0.12], views: { e: [one('move_howl_e_0', H.c)], w: [one('move_howl_w_0', H.f)] } } }
 
   // Deaths: frames of their own, or filmed.

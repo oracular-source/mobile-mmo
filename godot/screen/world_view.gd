@@ -13,6 +13,7 @@ var origin := Vector2.ZERO
 var sorted: Node2D                 # things + actors, y-sorted
 var floor_layer: Node2D            # on the ground, under everything standing (target ring, bodies)
 var light: Sprite2D                # the darkness picture (moving lights cut holes in it, fx/dark_lights.gd)
+var wind: WorldWind                # gusts through the trees and the grass (wind/), null where it never blows
 var overlay: Node2D                # over the darkness (health bars)
 var flames := Node2D.new()
 var _fog: Node2D
@@ -26,7 +27,8 @@ func build(id: String) -> void:
 	var dir := "res://assets/%s/" % id
 	meta = JSON.parse_string(FileAccess.get_file_as_string(dir + "meta.json"))
 	origin = Vector2(meta["origin"][0], meta["origin"][1])
-	_sprite(load(dir + "ground.png"))
+	AreaWater.lay(_sprite(load(dir + "ground.png")), dir)
+	wind = WorldWind.open(self)
 	_fog = Node2D.new()
 	add_child(_fog)
 	_add_fog()
@@ -36,6 +38,8 @@ func build(id: String) -> void:
 	sorted.y_sort_enabled = true
 	add_child(sorted)
 	_add_things(dir)
+	if wind:
+		add_child(wind.over)
 	light = _sprite(load(dir + "light.png"))
 	var add := CanvasItemMaterial.new()
 	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
@@ -84,12 +88,17 @@ func _sprite(tex: Texture2D) -> Sprite2D:
 func _add_things(dir: String) -> void:
 	var cache := {}
 	# One sheet for every thing picture (tools/godot_pack_atlas.py): trees next to each other then share one draw call.
-	var sheet: Texture2D = load(dir + "things_atlas.png") if ResourceLoader.exists(dir + "things_atlas.png") else null
+	# Where the wind blows, that sheet is wind.png (it holds the resting pictures too); a thing it doesn't know uses this one.
+	var packed := ResourceLoader.exists(dir + "things_atlas.png")
+	var sheet: Texture2D = null
 	for t: Dictionary in JSON.parse_string(FileAccess.get_file_as_string(dir + "things.json")):
 		var s := Sprite2D.new()
 		var img: String = t["img"]
-		if not cache.has(img):
-			if sheet and t.has("atlas"):
+		var dressed := wind != null and wind.dress(s, t)
+		if not dressed and not cache.has(img):
+			if packed and t.has("atlas"):
+				if sheet == null:
+					sheet = load(dir + "things_atlas.png")
 				var at := AtlasTexture.new()
 				at.atlas = sheet
 				var r: Array = t["atlas"]
@@ -97,7 +106,8 @@ func _add_things(dir: String) -> void:
 				cache[img] = at
 			else:
 				cache[img] = load(dir + img)
-		s.texture = cache[img]
+		if not dressed:
+			s.texture = cache[img]
 		s.centered = false
 		# Sorted by sort_y; +0.5 so a character standing exactly on sort_y is drawn behind it (the web game's tie rule).
 		var sy: float = float(t["sort_y"]) + 0.5

@@ -48,6 +48,7 @@ godot --headless --path godot res://screen/tests/input_check.tscn       # real t
 | `dev_menu.gd` | The test buttons (FPS report, +1 level, finish quest step, tunnel/crossroads, die, start over); they send `Intent.dev`. |
 | `input_router.gd` | All input -> Intents: drag = joystick, quick tap = walk there, tap a townsperson = `Intent.tap_folk` (they win over a monster at the same spot, as in the web), tap a monster = target + auto-attack, bar buttons and keys 1-8 = cast_slot, WASD / arrows, respawn. |
 | `world_view.gd` | The area's pictures in the pilot's draw order: ground, fog, floor layer, y-sorted things and characters, darkness, glow, flicker, flames, overlay. See-through trees. |
+| `area_water.gd`, `area_water.gdshader` | The water that always moves (see "Moving water" below); a child of the ground picture. |
 | `flames.gd` | Flames drawn after the darkness (copied from the pilot). |
 | `sprite_set.gd` | Loads one monster look's sheet and timing table (`assets/<look>/<look>.png` + `.json`, `tools/godot_export_mob.py`), once. Every frame is an AtlasTexture on one canvas, so all share one anchor and a crowd draws in few calls. |
 | `area_bits.gd` | What the web draws by code round the monsters: rings of fire, bolts, and the townsfolk: `GameState.folk` as it is now, idle or walking, whoever comes or goes (`assets/folk/`, `tools/godot_export_folk.py`). |
@@ -71,6 +72,16 @@ godot --headless --path godot res://screen/tests/input_check.tscn       # real t
 | `tests/shots.gd` | Screenshot driver (not exported): plays the slice through the router and saves pictures. |
 | `tests/input_check.gd` | Headless check (not exported): ground tap walks, drag steers, monster tap targets + auto-attack. |
 
+## Bringing an area up to today's web game
+Whenever Art changes one: `python3 tools/godot_export_area.py <area>`, `godot_pack_atlas.py <area>`, `godot_import_map.py <area>`, `godot --headless --path godot
+--import`, `bash tools/godot_bake_areas.sh`; a dungeon floor also `godot_export_rooms.py <floor>`; then `godot_export_life.py <area>`. A second run changes only preview.png
+and shot_game.png. The export holds everything still: no gust, no moving water (past a joined border neither: live water has to draw the neighbour's side too).
+- `flames.gd` also plays the hand lantern and the gem stall's lamp (strips) and the stones' sparkle (`glint`).
+- `area_glow.gd`: daylight shafts, the rat tunnel's one daylight (`day.png`, ready-multiplied: its import must keep `fix_alpha_border=false`), dust in light by a doorway (`spills`).
+- Monsters: re-run `godot_export_mob.py <type>` one type at a time and look at git status. It deletes other files in the look's folder: put back `king_moves.png` and `iris_moves.png`.
+- A swinging monster is drawn over whoever it hits: `actor_view.gd _nearer`, for all of them, bosses too.
+- Walls: `game/tests/slide_test.gd` holds `Pathing.step_toward` to the web's own `moveToward`.
+
 ## Changing area
 The rules move the player and say `area_changed`; `slice.gd` goes black for a frame, builds that area's `WorldView` (or takes back a kept one), moves ring, souls and bars into it, warms up its pictures behind the veil, then fades in. The rules stand still meanwhile (solo).
 
@@ -87,10 +98,33 @@ the frames) and an entry in `fx_kinds.gd`; weapon hit marks follow the class's w
 - **Small life** (`fx/life/`): `WorldLife` per area from `assets/<area>/life.json` (+ `water.png`, `nav.png`), written by
   `python3 tools/godot_export_life.py <area>...`. Birds, rabbits and deer (real cover, AStarGrid2D paths), frogs, leaping fish,
   marsh bubbles, cave fish, moths, fireflies, owl, bats, wolf eyes, the farm dog; drips and ripples, crumbs off tunnel walls,
-  campfire sparks, sinkhole dust, crypt motes, chimney smoke, foxfire. An area without life.json is still. Town 1's horses: `horses.gd` (paddock and stable stalls).
+  campfire sparks, sinkhole dust, crypt motes, chimney smoke, foxfire, earth off the boar cave's pillars, embers off the Ring of Ash while they chant.
+  All ten areas have one; re-run the tool after a map change. Rabbits and deer go round trunks, live in pairs and have calm habits (js/critters2.js).
+- **Crypt bats** (`fx/bosses/crypt_bat_look.gd`, rules `behaviours/bat_ways.gd`): not a boss, listed in `BossLooks.PLAIN`.
+  Town 1's horses: `horses.gd` (paddock and stable stalls). `bell.gd`: the graveyard bell, swung by the sound layer. What an animal does is
+  heard: `WorldLife.sound` -> `FxHome.noise`.
 - **Warm-up:** warmup.gd also shows the fx sheet, the blades and the lights shader once.
 - **Check:** `python3 tools/godot_fx_compare.py --out /tmp/fx` (web above, Godot below, true light, 5x);
+  the areas' small life: `python3 tools/godot_life_compare.py --out /tmp/life`; films for a GIF: tests/life_shots.tscn;
   draw calls: tests/draw_count.tscn (Dec 24: campfire 122 vs 119 hidden; 6-monster fight 158 vs 156).
+## Wind (wind/)
+`WorldWind` (made by `WorldView`, ticked by slice.gd) is js/wind.js for one area: gusts now and then, trees and bushes answering, grass
+leaning, leaves, bushes rustling when somebody walks through. `WindTree` is one tree. Areas without `wind.json` are still.
+- **Pictures:** `assets/<area>/wind.png` + `wind.json`, painted by the web game itself: `python3 tools/godot_export_wind.py <area>...` (no name:
+  all five). **Run it after re-exporting an area** (export_area, then pack_atlas, then this). Trees are matched by the picture's name in things.json, so moved
+  trees need nothing; a new picture stands still (drawn from things_atlas.png) until it is run.
+- **Cheap:** the sheet holds the resting pictures too, so an area's trees stay in one sheet, swaying or not; a sway only swaps the piece shown.
+  A windy area doesn't load things_atlas.png unless a picture is missing from the wind's sheet. See-through trees use the sprite's colour, untouched by a sway.
+- **For sound:** `world.wind` (null = no wind here): `blowing()`, `near(you)` 0-1 = how loud, `pan(you)` -1..1, `strength`, `at(x, y)`; ground px.
+- **Check:** `python3 tools/godot_wind_compare.py --out /tmp/wind [--clip]` (web above, Godot below; draw calls, time, a bush walked through).
+
+## Moving water
+The creek's current, creeping shores, ripples and rings (js/water2.js): `python3 tools/godot_export_water.py <area>...` lets the web game draw its own
+loops (neighbours' water past joined borders included) onto one sheet of numbers plus a palette, `assets/<area>/water_loops.png` + `.json`; no file, no moving
+water. `area_water.gd` draws the pieces in view: one draw call, redrawn only when a picture turns. Lies on `ground.png`, so re-run it whenever that area is
+re-exported after its water, borders or `js/water2.js` changed. Dungeon 1's pools, flood and puddle are `fx/bosses/rooms/water.gd` instead.
+Check: `python3 tools/godot_water_compare.py --out /tmp/water_cmp` (web above, Godot below, same moment of the loops).
+
 ## Boss looks
 - `fx/bosses/boar_look.gd`: the Boar Boss's charge (every pose from his own sheet; the streak on his lane and the dust are live).
   Checked with `tools/godot_boar_compare.py` (web above, Godot below).
@@ -126,12 +160,12 @@ the frames) and an entry in `fx_kinds.gd`; weapon hit marks follow the class's w
 ## Player pictures: what isn't a picture
 Drawn live by the web game's code, so not in the exports (they come with the effects work): staff and hand glows, the
 light growing with a spell's cost, bolts, rings, sparks, Mana Shield's bubble, Bone Shield's bones, Divine Aura, Burnout's
-fire round a pet, the stance's dust, the blade drawn again over a monster in front of you, the Rogue's see-through Hide,
-the Enchanter's Phantasm copy, a charmed monster's heart. Pets (`assets/pet, minion, earth, fire, blade`) come from
+fire round a pet, the wisps off a Rogue's Hide. In already: the Warrior's looks, see-through Hide (`actor_view.gd _hide`), the
+Phantasm double (`fx/phantasm.gd`), a charmed monster's heart (`fx_kinds.gd heart`). Pets (`assets/pet, minion, earth, fire, blade`) come from
 `tools/godot_export_mob.py --pets`.
 
 ## Not in yet
-The Grave-iron UI look (MENU1); the minimap and map; critter sounds (`WorldLife.sound` is the hook, nothing recorded yet). `tests/area_shots.tscn` shoots every Zone 1 area from the exporter's spot, to lay beside `shot_game.png`.
+The Grave-iron UI look (MENU1); the minimap and map; Town 1's garden gate that swings and the orb's eye that looks round (js/town3.js, js/area.js orbLook); cast glows, spell bolts and shields round you (above). `tests/area_shots.tscn` shoots every Zone 1 area from the exporter's spot, to lay beside `shot_game.png`.
 
 `perf_report.gd`: the copyable FPS report. Each frame is filed as fight / walking / calm / dead; each second becomes a sample (fps, slowest frame, draw calls, objects, our own work, monsters near, spot). The HUD's "Copy FPS report" button puts the last 2 minutes on the clipboard as text.
 

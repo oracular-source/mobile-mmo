@@ -71,6 +71,8 @@ func _down(l: LockedRoom) -> float:
 
 
 func _draw_all() -> void:
+	if _drawn.is_empty():                # shown before its first tick (the game opened in this very area)
+		return
 	var i := 0
 	for b in rooms.bars:
 		RoomSheet.put(_on, "bar_open" if b.open else "bar_shut", Vector2(b.tile * GameMap.T))

@@ -8,6 +8,7 @@ const LOOK_SLOTS: Array[StringName] = [&"weapon", &"offhand", &"chest", &"head",
 const SADDLE := 12.0               # how much higher his head is on a horse
 const CALM_AFTER := 4.0            # seconds after his last blow a Bard takes his lute in hand again
 const SHEATH := 0.1               # ...with one quick beat as the rapier goes away or comes out
+const NEARER := 6.0                # px nearer a swinging monster is sorted, so it is drawn over whoever it hits (render.js sortY)
 const PLACEHOLDER := {&"rat": Color("#7a5a44"), &"beetle": Color("#3f5a3a"), &"ironshell": Color("#6d7076")}
 
 var model: Actor
@@ -23,6 +24,7 @@ var _tuck_at := -INF               # game time he last pulled into his shell
 var _phase := 0.0                 # idle loop phase (from the spawn spot, so a camp doesn't breathe in step)
 var _swings := 0                  # how many swings it has shown
 var _swung_at := -1.0
+var _near_now := false            # sorted nearer right now
 var _shadow := Sprite2D.new()
 var _body := Sprite2D.new()
 # A player: his body (painted by his palette) and the gear over it (hero_set.gd).
@@ -169,11 +171,38 @@ func update_view(delta: float) -> void:
 		return
 	_pick_dir()
 	if model is MobModel:
+		_nearer(false)
 		_show_mob(model as MobModel)
+		_nearer(_swinging(model as MobModel))
 	elif model is PetModel:
 		_show_pet(model as PetModel)
 	else:
 		_show_player(model as PlayerModel)
+
+
+## Is it in the middle of its swing? Old Scar's rend lasts longer than his ordinary bite.
+func _swinging(m: MobModel) -> bool:
+	if m.pose != &"swing" or _dead_t >= 0.0:
+		return false
+	var secs := pics.swing_total
+	if pics.moves.has("rend") and _swings % 3 == 0 and _swung_at == m.pose_at:
+		secs = pics.moves.rend.total
+	return state.time - m.pose_at < secs
+
+
+## Only its body sorts nearer: the picture stays exactly where it was.
+func _nearer(on: bool) -> void:
+	if on == _near_now:
+		return
+	_near_now = on
+	y_sort_enabled = on
+	_body.position.y += NEARER if on else -NEARER
+	_body.offset.y += -NEARER if on else NEARER
+	for c in get_children():                  # what a boss's look laid over him (an eye, missing ribs) stays over him
+		if c is Sprite2D and c != _body and c != _shadow:
+			var up: float = _body.position.y + 0.01 - c.position.y if on else c.offset.y
+			c.position.y += up
+			c.offset.y -= up
 
 
 ## 8 equal sectors on the rules' facing, staying in a sector until 6 degrees past its edge (no flicker).
@@ -300,6 +329,7 @@ func _hold_frame(at: float, secs: float, kind: String) -> int:
 func _show_hero(p: PlayerModel) -> void:
 	act_beat = 0
 	_dress(p)
+	_hide(p)
 	_carry(p)
 	var side := 0 if p.dir >= 0 else 1
 	if p.dead:
@@ -392,6 +422,18 @@ func _show_hero(p: PlayerModel) -> void:
 	_pick_dir()
 	vi = SpriteSet.ORDER.find(_d)
 	_pose(_hero.clips.stand.f[_mode][vi][step if p.moved else 0], Vector2(_hero.clips.stand.fo["l" if _mode.contains("l") else "w" if _mode.contains("w") else ""][vi], 5))
+
+
+## A hidden Rogue is see-through (render.js hideFade): he fades as the move's shimmer passes, his shadow stays.
+const HIDDEN := 0.4
+
+func _hide(p: PlayerModel) -> void:
+	var a := 1.0
+	if p.buff(&"hide") > 0.0 and not p.dead:
+		a = maxf(HIDDEN, 1.0 - 0.6 * maxf(0.0, state.time - _act_at - 0.14) / 0.3) if _act == "hide" else HIDDEN
+	if _body.modulate.a != a:
+		_body.modulate.a = a
+		_gear.modulate.a = a
 
 
 func riding() -> bool:

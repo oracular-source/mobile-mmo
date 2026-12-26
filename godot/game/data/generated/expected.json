@@ -1576,7 +1576,7 @@
    ]
   }
  },
- "items": 122,
+ "items": 150,
  "loot_junk_chance": 0.7,
  "monsters": {
   "acolyte": {
@@ -1661,6 +1661,7 @@
   },
   "cbat": {
    "behaviours": [
+    "flit",
     "chase_and_swing"
    ],
    "dmg": 3.6,

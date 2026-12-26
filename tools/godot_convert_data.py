@@ -119,7 +119,7 @@ BEHAVIOUR_CHAIN = [
     ('wake', 'candle_wake', False), ('end', 'iris_think', True), ('heal', 'heal_cast', True), ('grasp', 'grasp', True),
     ('toll', 'toll', True), ('birth', 'birth', True), ('cast', 'cast', True), ('chant', 'chant', False),
     ('brand', 'brand', False), ('burn', 'burn', False), ('blink', 'blink', False), ('flee', 'flee', True),
-    ('charge', 'charge', True), ('swoop', 'swoop', True),
+    ('charge', 'charge', True), ('flit', 'flit', True), ('swoop', 'swoop', True),
 ]
 # Corpses' Grave Rag is a literal in combat.js:547 (lootIds), not in items.js.
 EXTRA_JUNK = {'dead': {'rag': 0.3}}
@@ -544,6 +544,9 @@ def build(d):
         C = d['CLASSES'][cid]
         for iid, it in d['ITEMS'].items():
             if it['rar'] in ('common', 'uncommon', 'rare') and in_pool(iid, it) and for_me(it, cid, C, d['WPN_OF']):
+                item_ids.add(iid)
+            # The Skeleton King's and Brother Iris's pinks: only named in tuning.json's pools (below), so they need adding here
+            if it['rar'] == 'named' and iid.startswith(('b1', 'mal')) and in_pool(iid, it) and for_me(it, cid, C, d['WPN_OF']):
                 item_ids.add(iid)
     item_ids.update(i for i in d['ITEMS'] if i.startswith('tring_'))   # the wizard's ring (his tour)
     for iid in sorted(item_ids):

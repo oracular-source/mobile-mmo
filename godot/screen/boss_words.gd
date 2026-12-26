@@ -44,6 +44,7 @@ const SAY := {
 	# the Drowned Prior
 	"grasp_lands:caught": {"log": "Pale hands rise out of the water and drag at your legs!", "pop": ["SLOWED", WATER, BIG], "over": "you"},
 	"grasp_lands:missed": {"log": "Pale hands rise all round you and close on nothing."},
+	"bat_drops": {"log": "{Name} drops off the wall!"},
 	"rises:prior": {"log": "The water churns, and one of the drowned dead claws its way up!"},
 	"boss_vanished:prior": {"log": "{Name} lets out a drowned wail and sinks into the black water. He is not gone.", "shake": [2, 0.3]},
 	# the Bellringer

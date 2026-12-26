@@ -18,7 +18,7 @@ set of sounds is the `PILOT` list at the top of the tool.
 ## What's in a file
 - **Format:** 16-bit mono WAV, 44.1 kHz. That's the left speaker of the game's stereo mix with the sound straight in front of you.
   WAV, not Ogg: Godot (4.3 and up) imports WAV as **QOA** (Import tab → Compress: QOA; check it's set), which is about 1/5 the size, costs almost nothing to decode and starts
-  sample-exact (Ogg has to be decoded while it plays and can start a little late, which suits music better than short hits). All of it is 7.6 MB as WAV, 1.6 MB after import (QOA is 3.2 bits per sample).
+  sample-exact (Ogg has to be decoded while it plays and can start a little late, which suits music better than short hits). All of it is 22.2 MB as WAV, 4.7 MB after import (QOA is 3.2 bits per sample).
 - **Loudness is the game's at default settings, not normalised:** the recipe level × the call's level (MOB_CRY for cries) × the
   mix (`SOUND_MIX` in js/data/music.js, every slider at its default; today's is SNDMIX1, Dec 20) → the compressor → the
   Master boost (SFX_MASTER 2.4) → the limiter. In Godot, a slider at its default is 0 dB. **When SOUND_MIX changes, record again.**

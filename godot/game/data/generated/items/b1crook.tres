@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"b1crook"
+display_name = "Skeleton King's Crook"
+rarity = &"named"
+slot = &"weapon"
+value = 120
+stackable = false
+stamina = 1
+dexterity = 1
+wisdom = 3
+intelligence = 5
+gear_group = &"caster"
+weapon_type = &"crook"
+look_tier = 3
+usable_by = PackedStringArray("druid")
+tricks = {
+"druid": {
+"desc": "Rootgrip gives a little back: you heal 2% of your health.",
+"heal": 0.02,
+"on": "root"
+}
+}

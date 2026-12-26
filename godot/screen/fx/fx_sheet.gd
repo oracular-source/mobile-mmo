@@ -9,8 +9,9 @@ const DOT := Rect2(0, 0, 1, 1)
 static var tex: Texture2D
 static var info := {}             # fx.json: `weapon` (class -> what its hits look like), `stomp` (class -> where dust rises)
 static var _all := {}
+static var _more := {}            # other sheets by path: [picture, its json]
 
-var from: Texture2D            # another picture than the shared one (horse_pics.gd)
+var pic: Texture2D                # the sheet its pictures are on
 var fps := 0.0
 var life := 0.0
 var _src: Array[Rect2] = []       # empty size = nothing drawn on that frame
@@ -23,11 +24,31 @@ static func of(name: String) -> FxSheet:
 		tex = load(DIR + "fx.png")
 		info = JSON.parse_string(FileAccess.get_file_as_string(DIR + "fx.json"))
 	if not _all.has(name):
-		_all[name] = FxSheet.new(info.sheets[name])
+		_all[name] = FxSheet.new(info.sheets[name], tex)
 	return _all[name]
 
 
-func _init(d: Dictionary) -> void:
+## Pictures on a sheet of their own (assets/<path>.png + .json, tools/godot_export_life_pics.py): animals only one area has.
+static func from(path: String, name: String) -> FxSheet:
+	var key := path + ":" + name
+	if not _all.has(key):
+		_all[key] = FxSheet.new(about(path).sheets[name], _more[path][0])
+	return _all[key]
+
+
+static func about(path: String) -> Dictionary:
+	if not _more.has(path):
+		_more[path] = [load("res://assets/%s.png" % path), JSON.parse_string(FileAccess.get_file_as_string("res://assets/%s.json" % path))]
+	return _more[path][1]
+
+
+## Every sheet in use, for the warm-up.
+static func warm() -> Array:
+	return [tex] + _more.values().map(func(m: Array) -> Texture2D: return m[0])
+
+
+func _init(d: Dictionary, sheet: Texture2D) -> void:
+	pic = sheet
 	fps = d.fps
 	for f: Variant in d.frames:
 		if f is Array:
@@ -55,7 +76,7 @@ func put(on: CanvasItem, at: Vector2, i: int, flip := false, tint := Color.WHITE
 		to.position.y = at.y - rows
 	if flip:
 		to.size.x = -to.size.x        # Godot's way to draw a piece mirrored
-	on.draw_texture_rect_region(from if from else tex, to, src, tint)
+	on.draw_texture_rect_region(pic, to, src, tint)
 
 
 func size() -> int:

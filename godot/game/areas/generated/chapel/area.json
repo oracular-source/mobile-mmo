@@ -1157,7 +1157,7 @@
   {"kind":"campfire","tile":[16,31],"size":[1,1],"blocks":true,"look":"E","light_tiles":4,"footprint":[[16,31]],"hitbox_px":[[258,501,270,511]]},
   {"kind":"cart","tile":[19,29],"size":[2,1],"blocks":true,"look":"A","footprint":[[19,29],[20,29]],"hitbox_px":[[304,468,332,480]]},
   {"kind":"bedroll","tile":[17,33],"size":[1,1],"blocks":false},
-  {"kind":"bedroll","tile":[14,30],"size":[1,1],"blocks":false},
+  {"kind":"bedroll","tile":[14,30],"size":[1,1],"blocks":false,"opt":"open"},
   {"kind":"stump","tile":[12,36],"size":[1,1],"blocks":true,"footprint":[[12,36]],"hitbox_px":[[195,584,205,592]]},
   {"kind":"campfire","tile":[2,6],"size":[1,1],"blocks":true,"look":"E","light_tiles":4,"footprint":[[2,6]],"hitbox_px":[[34,101,46,111]]},
   {"kind":"bedroll","tile":[2,4],"size":[1,1],"blocks":false}

@@ -1,5 +1,7 @@
 # Monster behaviours
 
+`bat_ways.gd`: the crypt's own bats (`flit`): asleep on the wall, drop awake, weave in, bite, flit off, home and asleep again. Look: `screen/fx/bosses/crypt_bat_look.gd`.
+
 One theme a file; each class extends `MonsterBehaviours.Behaviour` and is registered with one line in `../behaviours.gd`
 `_build()`, with its flag in `tools/godot_convert_data.py` `BEHAVIOUR_CHAIN`. Keep per-monster clocks in `m.mem`.
 
@@ -25,8 +27,6 @@ melee. What each needs, from the web game:
   his fires and orbs, Ring of Fire / Four Fires, Candle Wake (candle wisps `cwisp` drift to him and heal him), the thrown
   Ash Bolt (`far`), the break at half health (four sleeves), death and the finale (Prior and Bellringer back, the room
   floods over 60 s), the run's chest and the stairs out, the run summary. His heal and bolt already run as ordinary casts.
-- **Crypt bats (`cbat`, crypt; js/cryptbats.js, new Dec 24):** hang asleep on the walls, drop awake, weave in, bite and
-  flit off (`flit`). Now: they wait lying and fight as plain melee, with the King's-bat picture as a stand-in look.
 
 Not ported here (drawn live by code in the web game, listed for later): wind sway on trees and grass (js/wind2), moving
-water (js/water2.js ripples, the creek's flow), critters, the Grasp/Toll rings, the lock-in portcullis, drain whirlpool.
+water (js/water2.js ripples, the creek's flow), the Grasp/Toll rings, the lock-in portcullis, drain whirlpool.

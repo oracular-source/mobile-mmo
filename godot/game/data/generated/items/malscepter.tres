@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"malscepter"
+display_name = "Iris's Thurible"
+rarity = &"named"
+slot = &"weapon"
+value = 200
+stackable = false
+stamina = 2
+dexterity = 1
+wisdom = 2
+intelligence = 7
+gear_group = &"caster"
+weapon_type = &"scepter"
+look_tier = 4
+usable_by = PackedStringArray("enchanter", "magician")
+tricks = {
+"enchanter": {
+"desc": "Phantasm lasts 1 second longer.",
+"dur": 1,
+"on": "phantasm"
+},
+"magician": {
+"desc": "Detonate leaves embers that burn mobs it hit for 2 seconds.",
+"embers": [1.5, 0.15, 2],
+"on": "detonate"
+}
+}

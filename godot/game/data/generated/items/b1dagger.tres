@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"b1dagger"
+display_name = "Skeleton King's Dagger"
+rarity = &"named"
+slot = &"weapon"
+value = 120
+stackable = false
+stamina = 2
+strength = 7
+dexterity = 3
+gear_group = &"rogue"
+weapon_type = &"dagger"
+look_tier = 3
+usable_by = PackedStringArray("rogue")
+tricks = {
+"rogue": {
+"desc": "Gouge lasts half a second longer.",
+"dur": 0.5,
+"on": "gouge"
+}
+}

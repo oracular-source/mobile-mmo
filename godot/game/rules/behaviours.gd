@@ -32,20 +32,22 @@ class ChaseAndSwing:
 		m.face = (v.pos() - m.pos()).normalized() if d > 0.0 else m.face
 		m.atk -= dt
 		if m.atk <= 0.0:
-			m.atk = s.tuning.mob_swing * (m.aslow_x if m.aslow > 0.0 and m.aslow_x > 0.0 else 1.0) \
-				* (float(s.tuning.raw.MOBX.discord) if m.discord > 0.0 else 1.0)
-			m.set_pose(&"swing", s.time)
-			s.events.emit(&"mob_swing", {"mob": m.id, "player": v.id})
-			_land(s, m, v)
+			MonsterBehaviours.swing(s, m, v)
 		return true
 
-	func _land(s: GameState, m: MobModel, v: Actor) -> void:
-		if v is PlayerModel:
-			Combat.hurt_player(s, m, v as PlayerModel)
-		elif v is PetModel:
-			Pets.hit_by_mob(s, m, v as PetModel)
-		else:
-			s.events.emit(&"decoy_missed", {"mob": m.id, "decoy": v.id})
+
+## One blow at whoever it is after, and the wait for the next, `slower` times a normal swing.
+static func swing(s: GameState, m: MobModel, v: Actor, slower := 1.0) -> void:
+	m.atk = s.tuning.mob_swing * slower * (m.aslow_x if m.aslow > 0.0 and m.aslow_x > 0.0 else 1.0) \
+		* (float(s.tuning.raw.MOBX.discord) if m.discord > 0.0 else 1.0)
+	m.set_pose(&"swing", s.time)
+	s.events.emit(&"mob_swing", {"mob": m.id, "player": v.id})
+	if v is PlayerModel:
+		Combat.hurt_player(s, m, v as PlayerModel)
+	elif v is PetModel:
+		Pets.hit_by_mob(s, m, v as PetModel)
+	else:
+		s.events.emit(&"decoy_missed", {"mob": m.id, "decoy": v.id})
 
 
 ## world.js:446 wolfFlee: at its share of health it turns tail for a few seconds and runs for open ground; anything idle it
@@ -162,6 +164,7 @@ static func _build() -> void:
 		&"burn": FireWays.FireRing.new(),
 		&"blink": FireWays.Blink.new(),
 		&"birth": FireWays.Birth.new(),
+		&"flit": BatWays.Flit.new(),
 	}
 	# The bosses' own fights are the next job (README, "Boss scripts"): until then they walk up and swing.
 	for kind: StringName in [&"boss_think", &"candle_wake", &"iris_think", &"grasp", &"toll", &"swoop"]:

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"malcoat"
+display_name = "Iris's Choir Coat"
+rarity = &"named"
+slot = &"chest"
+value = 200
+stackable = false
+armor_class = 6
+stamina = 4
+strength = 2
+dexterity = 3
+wisdom = 2
+gear_group = &"bard"
+usable_by = PackedStringArray("bard")

@@ -226,7 +226,9 @@
    "camp": 0,
    "hidden": false,
    "kind": "sconce",
-   "front_y": null
+   "front_y": null,
+   "strip": "fire_sconce",
+   "phase": 62.16
   },
   {
    "x": 888,
@@ -238,7 +240,9 @@
    "camp": 0,
    "hidden": false,
    "kind": "sconce",
-   "front_y": null
+   "front_y": null,
+   "strip": "fire_sconce",
+   "phase": 198.32
   },
   {
    "x": 444,
@@ -286,7 +290,9 @@
    "camp": 0,
    "hidden": false,
    "kind": "sconce",
-   "front_y": null
+   "front_y": null,
+   "strip": "fire_sconce",
+   "phase": 210.16
   },
   {
    "x": 1000,
@@ -298,7 +304,9 @@
    "camp": 0,
    "hidden": false,
    "kind": "sconce",
-   "front_y": null
+   "front_y": null,
+   "strip": "fire_sconce",
+   "phase": 239.76
   },
   {
    "x": 680,
@@ -310,7 +318,9 @@
    "camp": 0,
    "hidden": false,
    "kind": "brazier",
-   "front_y": null
+   "front_y": null,
+   "strip": "fire_brazier",
+   "phase": 121.36
   },
   {
    "x": 728,
@@ -322,7 +332,9 @@
    "camp": 0,
    "hidden": false,
    "kind": "brazier",
-   "front_y": null
+   "front_y": null,
+   "strip": "fire_brazier",
+   "phase": 139.12
   },
   {
    "x": 584,
@@ -334,7 +346,9 @@
    "camp": 0,
    "hidden": false,
    "kind": "sconce",
-   "front_y": null
+   "front_y": null,
+   "strip": "fire_sconce",
+   "phase": 85.84
   },
   {
    "x": 824,
@@ -346,7 +360,9 @@
    "camp": 0,
    "hidden": false,
    "kind": "sconce",
-   "front_y": null
+   "front_y": null,
+   "strip": "fire_sconce",
+   "phase": 174.64
   },
   {
    "x": 680,
@@ -358,7 +374,9 @@
    "camp": 0,
    "hidden": false,
    "kind": "brazier",
-   "front_y": null
+   "front_y": null,
+   "strip": "fire_brazier",
+   "phase": 121.36
   },
   {
    "x": 728,
@@ -370,7 +388,9 @@
    "camp": 0,
    "hidden": false,
    "kind": "brazier",
-   "front_y": null
+   "front_y": null,
+   "strip": "fire_brazier",
+   "phase": 139.12
   },
   {
    "x": 648,
@@ -382,7 +402,9 @@
    "camp": 0,
    "hidden": false,
    "kind": "brazier",
-   "front_y": null
+   "front_y": null,
+   "strip": "fire_brazier",
+   "phase": 109.52
   },
   {
    "x": 760,
@@ -394,7 +416,9 @@
    "camp": 0,
    "hidden": false,
    "kind": "brazier",
-   "front_y": null
+   "front_y": null,
+   "strip": "fire_brazier",
+   "phase": 150.96
   },
   {
    "x": 628,
@@ -445,14 +469,64 @@
    "front_y": null
   }
  ],
- "flame_strips": {},
+ "flame_strips": {
+  "fire_brazier": {
+   "y": 2,
+   "frames": 6,
+   "fps": 8,
+   "frame_size": [
+    8,
+    10
+   ],
+   "offset": [
+    -4,
+    -7
+   ]
+  },
+  "fire_sconce": {
+   "y": 13,
+   "frames": 6,
+   "fps": 8,
+   "frame_size": [
+    5,
+    8
+   ],
+   "offset": [
+    -3,
+    -7
+   ]
+  }
+ },
  "flame_strips_note": "A flame with `strip` is a row of pictures in flames.png (top `y`, frames side by side; pixel 0,0 is white), not the drawn flame below: frame = floor(t * fps + phase) mod frames, its top-left at (x, y) + offset.",
  "rat_holes": [],
  "rat_holes_note": "Where Gnawbone's rats climb out (js/anim.js emergeDraw): mouth = [left, top, width] of the dark hole, floor_y = the floor line under it; x, y = where the rat really stands (same order and spots as rat_holes in area.json).",
  "shafts": [],
  "motes": [],
+ "day": null,
+ "spills": [
+  {
+   "x": 704,
+   "y": 1040,
+   "len": 125,
+   "dust": 10,
+   "hw": 15,
+   "sp": 0.24,
+   "ux": 0,
+   "uy": -1
+  },
+  {
+   "x": 1008,
+   "y": 416,
+   "len": 62,
+   "dust": 6,
+   "hw": 15,
+   "sp": 0.5,
+   "ux": 0,
+   "uy": -1
+  }
+ ],
  "glow_caps": [],
- "live_glow_note": "Drawn live after the light, not in any picture here: shafts and motes = daylight beams and their dust (js/world.js drawGlows, A.shafts / A.motes), glow_caps = the breathing cap tops (glowCap; spots are offsets from x, y).",
+ "live_glow_note": "Drawn live after the light, not in any picture here: shafts and motes = daylight beams and their dust (js/world.js drawGlows, A.shafts / A.motes), day = the foot of the hole daylight falls through (day.png, tun2Day), spills = dust in light spilling in by a doorway, glow_caps = the breathing cap tops (glowCap; spots are offsets from x, y).",
  "flames_note": "Flames are drawn after the light, unlit, animated (world.js glowFlame / flame): tiny = 1x2 px candle #ffb347 with a #ffe9a8 top pixel, flickering 6 fps; lamp = a 2x3 px #ffd27a/#ffb347 at (x+4, y-4); otherwise the flame() sprite (big for campfires and braziers). hidden = behind a tree crown, never drawn. sort_y: a character whose feet are south of it (y > sort_y) and overlaps it covers the flame: it is then drawn in the depth sort, before the darkness. front_y: the sort line of the first tree or building that always does so, or null.",
  "fogs": [
   {

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"malaxe"
+display_name = "Iris's Headsman Blade"
+rarity = &"named"
+slot = &"weapon"
+value = 200
+stackable = false
+stamina = 4
+strength = 7
+dexterity = 1
+gear_group = &"warrior"
+weapon_type = &"sword"
+look_tier = 4
+usable_by = PackedStringArray("shadowknight", "warrior")
+tricks = {
+"shadowknight": {
+"cd": 0.1,
+"desc": "Harm Touch comes back 10% sooner.",
+"on": "harm"
+},
+"warrior": {
+"desc": "Cleave heals you 1% of your health for each mob it hits.",
+"healPer": 0.01,
+"on": "cleave"
+}
+}

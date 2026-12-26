@@ -35,8 +35,9 @@ const url=c=>c.toDataURL('image/png').split(',')[1];
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 // Draw with the game's own functions into a canvas covering the whole area plus M pixels of edge on every side.
 const save={lx,camX,camY,VW,VH};
-const out={};
+const out={},w2=typeof w2Draw==='function'?w2Draw:null;
 try{
+  if(w2)w2Draw=()=>{}; // the moving water is live in Godot: past a joined border joinGround would paint one frame of it into the picture
   camX=-M;camY=-M;VW=GW;VH=GH;
   // 1) Ground: the painted map, its mirrored edge strips (drawGround) and the neighbours' ground past joined borders (joinGround).
   const gc=mk(GW,GH),gg=gc.getContext('2d');gg.imageSmoothingEnabled=false;lx=gg;
@@ -78,32 +79,40 @@ try{
   //     moment that frame shows. FB x FB canvas with the flame's position at (FB/2, FB-12).
   const FB=48,t0=time;out.strips={};
   //     Also the bowl fires and sconces (cp), candles (c2) and the cult's burning books (pyre: its two flames beat apart, so half steps).
-  A.flames.forEach(f=>{f._k='';const camp=f.camp&&typeof CAMPFIRE2!=='undefined',l2=f.l2&&typeof LANTERN2!=='undefined';let n,fps,ph,k;
+  //     The hand lantern (hl) and the gem stall's lamp (gl) flicker by chance: a run of their own pictures long enough not to notice.
+  A.flames.forEach(f=>{f._k='';if(f.gs){f._k='glint';f._ph=0;if(!out.strips.glint)out.strips.glint={fps:1/GEM_GLINT.step,n:GEMSTALL2.star.length,pics:GEMSTALL2.star.map(im=>{
+      const c=mk(FB,FB),g=c.getContext('2d');lx=g;gemPic(im,FB/2-2,FB-12-2);return url(c)})};return}
+    const camp=f.camp&&typeof CAMPFIRE2!=='undefined',l2=f.l2&&typeof LANTERN2!=='undefined';let n,fps,ph,k;
     if(camp||l2){n=(camp?cf2Take(f.look):lamp2Take(f.look)).flame.length;fps=camp?9:6;ph=f.x*(camp?0.37:0.29);k=(camp?'campfire_':'lantern_')+(f.look||'A')+(f.lw?'_w':'')}
+    else if(f.hl){n=28;fps=7;ph=0;k='handlamp'+f.x}
+    else if(f.gl){n=24;fps=6;ph=0;k='gemlamp'}
     else if(f.pyre){n=PYREFLAME.main.f.length*2;fps=18;ph=f.x*0.74;k='pyre'}
     else if(f.cp){n=CRYPTPROPS.props[f.cp].flame.length;fps=8;ph=f.x*0.37;k='fire_'+f.cp}
     else if(f.c2&&!f.eye){n=LOGCANDLE2.flame.length;fps=7;ph=f.x*0.37+f.c2*2.3;k='candle'}else return;
     f._k=k;f._ph=ph;if(out.strips[k])return;const S0=out.strips[k]={fps,n,pics:[]};
     for(let i=0;i<n;i++){const c=mk(FB,FB),g=c.getContext('2d');lx=g;g.setTransform(1,0,0,1,FB/2-f.x,FB-12-f.y);
-      time=(((i-ph)%n+n)%n+0.01)/fps+n/fps*100;const h=f.hid;f.hid=false;glowFlame(f);f.hid=h;S0.pics.push(url(c))}});
+      time=(((i-ph)%n+n)%n+0.01)/fps+(f.hl||f.gl?0:n/fps*100);const h=f.hid;f.hid=false;glowFlame(f);f.hid=h;S0.pics.push(url(c))}});
   time=t0;lx=pg;
   // 5c) FL1's rule (js/render.js flmDraw): a flame or cap that something in front of overlaps is drawn in the depth sort, just before it.
   //     Here the still part, trees and buildings: the sort line of the first one, or null. Characters are checked live.
   const front=(by,x0,y0,x1,y1)=>{let m=null;A.trees.forEach(e=>{const y=e.prop?e.y-5:e.y;if(y>by&&x1>e.b[0]&&x0<e.b[2]+1&&y1>e.b[1]&&y0<e.b[3]+1&&(m===null||e.y<m))m=e.y});return m===null?null:m+M};
   A.flames.forEach(f=>{f._fr=front(f.by,f.x-3,f.y-7,f.x+7,f.y+3)});(A.caps||[]).forEach(c=>{c._fr=front(c.by,c.x-2,c.y-10,c.x+18,c.y+16)});
+  // 5d) The rat tunnel's one daylight (tun2Day, js/tunnel2.js): its wedge as the game draws it, without the breathing and the dust.
+  if(A.tunDay&&typeof tun2Wedge!=='undefined'){if(!tun2Wedge){lx=mk(4,4).getContext('2d');camX=camY=0;tun2Day(A);camX=camY=-M;lx=pg}out.day=url(tun2Wedge)}
   // 6) Collision: the fine hit grid blocked() reads (1 = solid), as a picture, one pixel per cell.
   const mp=A.map,C=mp.hitCell||HIT_CELL,hw=mp.hitW,hh=mp.hit.length/hw,hc=mk(hw,hh),hg=hc.getContext('2d'),hi=hg.createImageData(hw,hh);
   for(let k=0;k<mp.hit.length;k++){const v=mp.hit[k]===1?0:255;hi.data[k*4]=hi.data[k*4+1]=hi.data[k*4+2]=v;hi.data[k*4+3]=255}
   hg.putImageData(hi,0,0);out.hit=url(hc);out.hitCell=C;out.hitW=hw;out.hitH=hh;
-}finally{lx=save.lx;camX=save.camX;camY=save.camY;VW=save.VW;VH=save.VH}
+}finally{if(w2)w2Draw=w2;lx=save.lx;camX=save.camX;camY=save.camY;VW=save.VW;VH=save.VH}
 // Data
 out.meta={tile:T,margin:M,map_w_px:W,map_h_px:H,w_tiles:A.w,h_tiles:A.h,
   walk:A.map.map(r=>r.map(v=>v===0?'1':'0').join('')),
   start:[A.start.x+M,A.start.y+M],start_map:[A.start.x,A.start.y],
   tint_name:A.tint,tint:AT,blend:A.blend||[],
   lights:A.lights.map(l=>({x:l.x+M,y:l.y+M,r:l.r,w:l.w||0,c:l.c||0})),
-  flames:A.flames.map(f=>({x:f.x+M,y:f.y+M,sort_y:f.by+M,big:f.big?1:0,tiny:f.tiny?1:0,lamp:f.lamp?1:0,camp:f.camp?1:0,hidden:!!f.hid,kind:f.k||'',front_y:f._fr,...(f._k?{strip:f._k,phase:f._ph}:{})})),
+  flames:A.flames.map(f=>({x:f.x+M,y:f.y+M,sort_y:f.by+M,big:f.big?1:0,tiny:f.tiny?1:0,lamp:f.lamp?1:0,camp:f.camp?1:0,hidden:!!f.hid,kind:f.k||'',front_y:f._fr,...(f._k?{strip:f._k,phase:f._ph}:{}),...(f.gs?{glint:f.gs,glints:f.gn}:{})})),
   shafts:(A.shafts||[]).map(s=>({x:s.x+M,y:s.y+M,phase:s.ph})),motes:(A.motes||[]).map(m=>({x:m.x+M,y:m.y+M})),
+  day:out.day?[TUN2_DAY.x+M,TUN2_DAY.y+M]:null,spills:(A.spills||[]).map(F=>({x:F.x+M,y:F.y+M,len:F.len,dust:F.dust,hw:F.hw,sp:F.sp,ux:F.ux,uy:F.uy})),
   glow_caps:(A.caps||[]).map(c=>({x:c.x+M,y:c.y+M,sort_y:c.by+M,front_y:c._fr,phase:c.ph,spots:c.spots.map(q=>[q[0],q[1]-2])})),
   rat_holes:A.holes.filter(h=>h.mx!==undefined).map(h=>({x:h.x+M,y:h.y+M,mouth:[h.mx+M,h.my+M,h.mw],floor_y:h.f+M})),
   fogs:A.fogs.map(z=>({x:z.x+M,y:z.y+M,w:z.w,h:z.h})),
@@ -131,9 +140,10 @@ def main(area):
             ctx.add_init_script("try{localStorage.setItem('ashfen-class',JSON.stringify(%s))}catch(e){}" % json.dumps(CLS))
             pg = ctx.new_page()
             pg.on('pageerror', lambda e: errors.append(str(e)))
-            pg.goto(url + 'index.html?debug&film&area=' + area, wait_until='load')
+            pg.goto(url + 'index.html?debug&film&wind2=0&area=' + area, wait_until='load')
             pg.wait_for_function('window.__game', timeout=20000)
             pg.evaluate('startGame()')
+            # wind2=0: a gust passing during the export would leave a leaning tree in the pictures (the wind is live in Godot).
             # Let the game build the area and its neighbours on its own (joined borders need both sides built).
             t0 = time.time()
             while not pg.evaluate(WAIT_JS, area):
@@ -169,6 +179,12 @@ def main(area):
             buf[i * 3 + 2] = (raw[i * 4 + 2] * a + 127) // 255
     Image.frombytes('RGB', g.size, bytes(buf)).save(os.path.join(out, 'glow.png'))
     b64img(r['preview']).save(os.path.join(out, 'preview.png'))
+    if r.get('day'):
+        # Ready-multiplied for a premultiplied blend, as area_glow.gd draws 'screen' light; its empty corner is the white pixel for the dust.
+        d = b64img(r['day'])
+        d.putdata([(p[0] * p[3] // 255, p[1] * p[3] // 255, p[2] * p[3] // 255, round(p[3] * sum(p[:3]) / 765)) for p in d.getdata()])
+        d.putpixel((0, 0), (255, 255, 255, 255))
+        d.save(os.path.join(out, 'day.png'))
     b64img(r['hit']).convert('L').save(os.path.join(out, 'hit.png'))
 
     # Flame strips: one row of equal frames per look, trimmed together, with where the flame's position sits in a frame.
@@ -256,9 +272,9 @@ def main(area):
         'rat_holes': m['rat_holes'],
         'rat_holes_note': ('Where Gnawbone\'s rats climb out (js/anim.js emergeDraw): mouth = [left, top, width] of the dark hole, floor_y = '
                            'the floor line under it; x, y = where the rat really stands (same order and spots as rat_holes in area.json).'),
-        'shafts': m['shafts'], 'motes': m['motes'], 'glow_caps': m['glow_caps'],
+        'shafts': m['shafts'], 'motes': m['motes'], 'day': m['day'], 'spills': m['spills'], 'glow_caps': m['glow_caps'],
         'live_glow_note': ('Drawn live after the light, not in any picture here: shafts and motes = daylight beams and their dust '
-                           '(js/world.js drawGlows, A.shafts / A.motes), glow_caps = the breathing cap tops (glowCap; spots are offsets from x, y).'),
+                           '(js/world.js drawGlows, A.shafts / A.motes), day = the foot of the hole daylight falls through (day.png, tun2Day), spills = dust in light spilling in by a doorway, glow_caps = the breathing cap tops (glowCap; spots are offsets from x, y).'),
         'flames_note': ('Flames are drawn after the light, unlit, animated (world.js glowFlame / flame): tiny = 1x2 px candle '
                         '#ffb347 with a #ffe9a8 top pixel, flickering 6 fps; lamp = a 2x3 px #ffd27a/#ffb347 at (x+4, y-4); otherwise '
                         'the flame() sprite (big for campfires and braziers). hidden = behind a tree crown, never drawn. sort_y: '

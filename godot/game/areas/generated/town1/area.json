@@ -966,8 +966,8 @@
  ],
  "flames_note": "This area's own lights and flames (the neighbours' come from their own files). A flame's sort_y here is its object's foot; the game moves it onto the thing it burns on once the pictures exist (flameLines), so the screen takes sort_y and hidden from the export (godot/assets/<area>/meta.json).",
  "critters_px": [
-  {"kind":"horse","x":489.6,"y":155.2,"n":1,"high":false,"tied":false,"rock":false},
-  {"kind":"horse","x":457.6,"y":174.4,"n":1,"high":false,"tied":false,"rock":false},
+  {"kind":"horse","x":499.2,"y":150.4,"n":1,"high":false,"tied":false,"rock":false},
+  {"kind":"horse","x":467.2,"y":180.8,"n":1,"high":false,"tied":false,"rock":false},
   {"kind":"crow","x":403.2,"y":233.6,"n":1,"high":true,"tied":false,"rock":false},
   {"kind":"crow","x":244.8,"y":198.4,"n":1,"high":true,"tied":false,"rock":false},
   {"kind":"moth","x":209.6,"y":144,"n":2,"high":false,"tied":false,"rock":false},

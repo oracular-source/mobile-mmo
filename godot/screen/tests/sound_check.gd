@@ -10,7 +10,9 @@ const SPOTS := [["hit_blade", 0, 0], ["crit_blade", 0, 0], ["level_up", 0, 0], [
 	["bite:rat", 12, 0], ["bite:beetle", 12, 0], ["bite:gnaw", 14, 0], ["bite:ironshell", -14, 0],
 	["notice:rat", 70, 30], ["notice:beetle", -80, 0], ["notice:trat", 60, 0], ["notice:palerat", 60, 0], ["notice:brat", 60, 0],
 	["die:rat", 12, 0], ["die:gnaw", 14, 0], ["die:ironshell", 14, 0], ["gnaw_squeal", 40, 0],
-	["amb_chirp", 60, -60], ["amb_tw_crackle", 30, 0], ["brook_d", 12, 0], ["amb_rt_scurry", 40, 0], ["splash_in", 0.01, 0]]
+	["amb_chirp", 60, -60], ["amb_tw_crackle", 30, 0], ["brook_d", 12, 0], ["amb_rt_scurry", 40, 0], ["splash_in", 0.01, 0],
+	["crit_caw", 0.01, 0], ["dog_bark", 0.01, 0], ["crit_clop", 0.01, 0], ["amb_tw_horse", 0.01, 0], ["amb_rt_drip", 0.01, 0], ["crit_bat", 0.01, 0],
+	["amb_gy_bell", 0.01, 0], ["amb_ch_finch", 0.01, 0], ["amb_gy_lap", 0.01, 0], ["amb_tw_anvil", 0.01, 0], ["notice:wolf", 0.01, 0], ["dog_bark", 120, 0], ["amb_gy_bell", 200, 0]]
 
 var state := GameState.new(RulesTuning.load_default())
 var auth := HostAuthority.new(state)
@@ -111,8 +113,7 @@ func _run() -> void:
 	for area: String in v.board.areas:
 		var info: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://game/areas/generated/%s/area.json" % area))
 		for type: String in info.mob_types:
-			if type != "cbat":                      # crypt bats are silent in the web game too
-				_check(v.board.voices.has(type), "%s: a %s has a voice" % [area, type])
+			_check(v.board.voices.has(type), "%s: a %s has a voice" % [area, type])
 	_check(true, "%d sounds, every file loads" % v.board.sounds.size())
 
 	v.map = null

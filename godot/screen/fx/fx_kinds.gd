@@ -103,6 +103,16 @@ static func _rooted(on: CanvasItem, at: Vector2, t: float) -> void:
 	FxSheet.px(on, at.x + 4, at.y - 2, 1, 1, LEAF)
 
 
+const CHARMED := Color("#ff9de2")
+
+## A little heart over a charmed monster (js/render.js), `top` = just above its head.
+static func heart(on: CanvasItem, top: Vector2, t: float) -> void:
+	if int(t * 3.0) % 2 == 0:
+		FxSheet.px(on, top.x - 1, top.y, 1, 1, CHARMED)
+		FxSheet.px(on, top.x + 1, top.y, 1, 1, CHARMED)
+		FxSheet.px(on, top.x, top.y + 1, 1, 1, CHARMED)
+
+
 # ---------- Kinds ----------
 
 ## Any one animation from the sheet (f.sheet), at a spot or riding on someone.

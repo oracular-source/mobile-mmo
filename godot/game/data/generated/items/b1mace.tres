@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"b1mace"
+display_name = "Skeleton King's Mace"
+rarity = &"named"
+slot = &"weapon"
+value = 120
+stackable = false
+stamina = 2
+strength = 4
+dexterity = 1
+wisdom = 3
+gear_group = &"cleric"
+weapon_type = &"mace"
+look_tier = 3
+usable_by = PackedStringArray("cleric", "paladin")
+tricks = {
+"cleric": {
+"desc": "Your heals spark 3 holy damage onto undead near you.",
+"holy": 3,
+"on": ["mheal", "gheal", "renew"]
+},
+"paladin": {
+"desc": "Holy Bash stuns undead half a second longer.",
+"dur": 0.5,
+"on": "hbash",
+"undead": 1
+}
+}

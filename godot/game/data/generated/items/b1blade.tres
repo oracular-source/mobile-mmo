@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"b1blade"
+display_name = "Skeleton King's Blade"
+rarity = &"named"
+slot = &"weapon"
+value = 120
+stackable = false
+stamina = 3
+strength = 6
+dexterity = 1
+gear_group = &"warrior"
+weapon_type = &"sword"
+look_tier = 3
+usable_by = PackedStringArray("shadowknight", "warrior")
+tricks = {
+"shadowknight": {
+"desc": "Siphon also heals your minion for a quarter of what it heals you.",
+"on": "siphon",
+"share": 0.25
+},
+"warrior": {
+"desc": "Shield Bash also taunts: the mob turns to you.",
+"on": "bash",
+"taunt": 1
+}
+}

@@ -2256,3 +2256,4 @@ ORB1. ✅ **The Seeing Stone with the eye, live v0.620** (owner's pick B): the q
 - Art 1 Dec 23: walk behind fallen logs; the hunter's hide-tanning rack in Wolfwood is solid (HB4)
 - Art 1 Dec 23: the Drowned Prior's room redrawn: wet stone, lapping water, a rusty gate, stairs with two stone monks and a stream; his fires gutter out as the water rises; the crypt's pillars and lights in Dungeon 1 (D1PASS)
 - Art 1 Dec 23: all of Dungeon 1 in new stone: wet slabs, mossy walls, moving water, stairs with two stone monks and a stream, a rusty gate; the Prior's fires gutter out as the water rises; the crypt's pillars and lights (D1PASS)
+- Art 2 Dec 24: live after his OK: moving water, wind, a new rat tunnel and chapel yard, crypt bats, the dead climbing out, a garden gate that swings, livelier stable horses, Ironshell's hide, the Boar Boss's swing and death (NIGHT1)

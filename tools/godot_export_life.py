@@ -4,7 +4,8 @@ falling dirt, chimneys, sparks, dust. The real game builds the area in headless 
 
   python3 tools/godot_export_life.py crossroads rat_tunnel ...
 Writes godot/assets/<area>/life.json, water.png (how deep the drawn water is, 1 px per game px; only where there is some) and
-nav.png (where a rabbit or deer can stand, 1 px per 4 px cell; only where there are some). An area without life.json is still.
+nav.png (1 px per 4 px cell, only where rabbits or deer live: 28 x (r + 3d), r for a rabbit and d for a deer: 0 = can't stand there or would pass
+through a trunk, 1 = open ground, 2 = partly behind leaves, js/critters2.js fur2Cell). An area without life.json is still.
 Positions are in ground.png pixels, like meta.json."""
 import base64, io, json, os, sys, time
 from PIL import Image
@@ -33,6 +34,11 @@ const out={under:A.tint==='earth'||A.tint==='vault'?A.tint:'',dark:[...AT.col.sp
   drips:A.waterSpots.map(w=>[w.x+M,w.y+M]),chimneys:A.chimneys.map(c=>[c.x+M,c.y+M]),
   fires:A.flames.filter(f=>f.camp&&!f.hid).map(f=>[f.x+M,f.y+M]),
   holes:A.objs.filter(o=>o.kind==='sinkhole').map(o=>[o.x*T+o.w*T/2+M,o.y*T+o.h*T/2+M]),
+  // The boar cave: loose earth trickles down the face of a pillar (js/world.js, tint burrow). [x, y, how far to either side]
+  pillars:A.tint==='burrow'?A.objs.filter(o=>o.kind==='earth_pillar').map(o=>[(o.x+o.w/2)*T+M,(o.y+o.h)*T-11+M,o.w*T/2-4]):[],
+  // The Ring of Ash's embers, the bell tower (js/world.js riteEmbers, js/area.js bellPic)
+  rings:A.objs.filter(o=>o.kind==='ash_circle').map(o=>[o.x*T+(o.w||3)*T/2+M,o.y*T+(o.h||3)*T/2+2+M]),
+  bells:A.objs.filter(o=>o.kind==='bell_tower').map(o=>{const e=A.trees.find(t=>t.obj===o);return{x:o.x*T+(o.ox||0)+17+M,y:o.y*T-34+23+M,at:[(o.x+(o.w||1)/2)*T+M,(o.y+(o.h||1)/2)*T+M],sort:e.y+M}}),
   mouths:A.objs.filter(o=>o.kind==='crypt_mouth').map(o=>[o.x*T+o.w*T/2+M,(o.y+o.h)*T-8+M]),
   pots:A.objs.filter(o=>o.kind==='campfire'&&o.opt==='pot').map(o=>[o.x*T+8+M,o.y*T-9+M]),
   foxfire:(A.fox||[]).map(f=>[f.x+M,f.y+M,f.ph]),dirt:[],
@@ -43,7 +49,9 @@ const out={under:A.tint==='earth'||A.tint==='vault'?A.tint:'',dark:[...AT.col.sp
 if(A.tint==='earth')for(let y=1;y<A.h;y++)for(let x=0;x<A.w;x++){const up=A.rows[y-1][x];if((up==='E'||up==='h')&&!blocked(x*T+8,y*T+4))out.dirt.push([x*T+8+M,y*T+4+M])}
 const pics={};
 if(A.wetV&&A.rows.some(r=>r.includes('~')))pics.water=png(W,H,(x,y)=>{const t=A.rows[y>>4][x>>4],v=A.wetV(x,y);return t==='~'?Math.max(0,Math.min(255,Math.round(v*255))):0});
-if(critters.some(c=>c.spots))pics.nav=png(W/FUR_C,H/FUR_C,(x,y)=>furOpen(A,x,y)?255:0);
+if(critters.some(c=>c.spots)){const N={};for(const k of ['rabbit','deer']){fur2K=k;const a=N[k]=new Uint8Array(W/FUR_C*H/FUR_C);
+  if(critters.some(c=>c.kind===k))for(let y=0,i=0;y<H/FUR_C;y++)for(let x=0;x<W/FUR_C;x++,i++)a[i]=!furOpen(A,x,y)?0:fur2Cell(A,x,y)===3?2:1}
+  pics.nav=png(W/FUR_C,H/FUR_C,(x,y)=>28*(N.rabbit[y*W/FUR_C+x]+3*N.deer[y*W/FUR_C+x]))}
 return{out,pics}}"""
 
 
@@ -89,4 +97,4 @@ def main(areas):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1:] or ['crossroads', 'rat_tunnel'])
+    main(sys.argv[1:] or ['crossroads', 'rat_tunnel', 'graveyard', 'crypt', 'wolfwood', 'boar_cave', 'chapel', 'town1', 'dungeon1', 'dungeon1_f2'])

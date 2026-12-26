@@ -77,6 +77,8 @@ func _ready() -> void:
 	eye.setup(pops)
 	add_child(sound)
 	sound.setup(state, me, actors.view)
+	fx.noise = sound.ambience.critter          # what the small life does is heard, and the bell you hear is the one that swings
+	sound.ambience.bell = func(wait: float, gap: float, strokes: int) -> void: fx.life.toll(wait, gap, strokes)
 	_mute(bool(keeper.data.settings.get("mute", false)))
 	hud.mute_pressed.connect(func() -> void: _mute(not bool(keeper.data.settings.get("mute", false))))
 	perf.state = state
@@ -138,6 +140,8 @@ func show_area() -> void:
 	souls.new_area(world.origin)
 	actors.sync(0.0)
 	fx.new_area(world)
+	if world.wind:
+		world.wind.start(state)
 	# Shows every fight picture and number size once, nearly invisible, so the first swing doesn't freeze (warmup.gd).
 	var w := preload("res://screen/warmup.gd").new()
 	pops.add_child(w)
@@ -192,6 +196,8 @@ func _process(delta: float) -> void:
 	var vs := get_viewport().get_visible_rect().size
 	get_viewport().canvas_transform = Transform2D(Vector2(z, 0), Vector2(0, z), (vs / 2.0 - (cam.position + fx.shaken(delta)) * z).round())
 	world.animate(delta, cam.position)
+	if world.wind:
+		world.wind.tick(delta)
 	fx.tick(delta)
 	sound.listener_at(state.player(me).pos())
 	ring.follow()

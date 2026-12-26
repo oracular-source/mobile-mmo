@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"malcrook"
+display_name = "Iris's Briar Crook"
+rarity = &"named"
+slot = &"weapon"
+value = 200
+stackable = false
+stamina = 1
+dexterity = 1
+wisdom = 4
+intelligence = 6
+gear_group = &"caster"
+weapon_type = &"crook"
+look_tier = 4
+usable_by = PackedStringArray("druid")
+tricks = {
+"druid": {
+"desc": "Tanglefoot also pricks: a tiny thorn tick each second for 4 seconds.",
+"dot": [1.5, 0.15, 4],
+"on": "snare"
+}
+}

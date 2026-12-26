@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"malknife"
+display_name = "Iris's Ritual Knife"
+rarity = &"named"
+slot = &"weapon"
+value = 200
+stackable = false
+stamina = 3
+strength = 8
+dexterity = 3
+gear_group = &"rogue"
+weapon_type = &"dagger"
+look_tier = 4
+usable_by = PackedStringArray("rogue")
+tricks = {
+"rogue": {
+"desc": "Evade heals you 3% of your health.",
+"heal": 0.03,
+"on": "evade"
+}
+}

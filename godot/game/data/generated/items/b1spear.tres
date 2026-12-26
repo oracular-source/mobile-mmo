@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"b1spear"
+display_name = "Skeleton King's Spear"
+rarity = &"named"
+slot = &"weapon"
+value = 120
+stackable = false
+stamina = 1
+dexterity = 1
+wisdom = 2
+intelligence = 6
+gear_group = &"shaman"
+weapon_type = &"spear"
+look_tier = 3
+usable_by = PackedStringArray("shaman")
+tricks = {
+"shaman": {
+"desc": "Drowsy lasts 1 second longer.",
+"dur": 1,
+"on": "drowsy"
+}
+}

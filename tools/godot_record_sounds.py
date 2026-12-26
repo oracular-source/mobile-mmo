@@ -5,6 +5,7 @@
   python3 tools/godot_record_sounds.py --new      record only sounds that have no files yet; the others stay as they are
   python3 tools/godot_record_sounds.py --check    also play 3 sounds live (real-time AudioContext) and compare levels
   python3 tools/godot_record_sounds.py --board    only rewrite board.json (a map or a number changed, no sound did)
+  python3 tools/godot_record_sounds.py --compare FILE   levels at the speaker, web game against Godot (FILE: see sound_check.gd)
   python3 tools/godot_record_sounds.py --list FILE   also write a listening list (absolute path + one line per file)
 
 Why recorded and not rebuilt: every sound effect and scenery sound is built live by js/audio.js from the recipes in
@@ -111,31 +112,55 @@ PILOT = [
         ('boss_toll', 2, "the Bellringer's toll"), ('bell_gone', 1, 'the Bellringer howls and is gone'),
         ('candle_wake', 3, "a candle flares for Brother Iris"), ('ash_bolt', 3, 'fire let loose'), ('dead_rise', 1, 'his second arms tear out'),
         ('mob_mend', 2, 'a heal lands on a monster'), ('demon_chant', 1, 'the watching eye leaves the robes'))],
-    # the wolves, and the Weeping Bride (greyfang and oldscar play the wolf's files at their own pitch)
-    *[dict(name='%s_%s' % (w, f), kind='mob', vol=None if w == 'attack' else 'MOB_CRY', takes=3, what='%s: %s' % (n, d))
-      for f, n in (('wolf', 'blight wolf'), ('bride', 'the Weeping Bride')) for w, d in (('notice', 'spots you'), ('attack', 'hits you'), ('die', 'dies'))],
-    # scenery of the other areas (AMBIENCE): what each spot plays
-    *[dict(name=n, kind='amb', area=a, far=x, takes=3, what=d) for n, a, x, d in (
-        ('amb_ww_howl', 'wolfwood', True, 'a howl far off'), ('amb_ww_twig', 'wolfwood', False, 'a twig snaps'), ('tree_rustle', 'wolfwood', False, 'leaves rustle'),
-        ('crit_cricket', 'graveyard', False, 'crickets by the water'), ('amb_gy_lap', 'graveyard', False, 'water laps'), ('amb_gy_raven', 'graveyard', False, 'a raven in the dead oak'),
-        ('amb_gy_bell', 'graveyard', False, 'the bell tower'), ('amb_ch_finch', 'chapel', False, 'a finch'), ('amb_ch_bell', 'chapel', False, 'the fallen bell hums'),
-        ('amb_cy_bones', 'crypt', False, 'bones shift, from the nearest skeleton'),
-        ('amb_d1_lap', 'dungeon1', False, 'the cistern laps'), ('amb_d1_bell', 'dungeon1', True, 'a bell far below'), ('amb_d2_whisper', 'dungeon1', False, 'a cultist whispers'),
-        ('amb_d2_tick', 'dungeon1_f2', False, 'the bell mould ticks'), ('amb_d2_ember', 'dungeon1_f2', False, 'embers'), ('amb_d2_hiss', 'dungeon1_f2', False, 'metal hisses'),
-        ('amb_d2_swell', 'dungeon1_f2', True, 'a low swell far off'), ('amb_bc_snuffle', 'boar_cave', False, 'a boar snuffles'), ('amb_bc_bird', 'boar_cave', False, 'a bird outside'))],
-    dict(name='amb_tw_anvil', kind='amb', takes=3, what="the smith's hammer, as he smelts your gear"),
+    # the graveyard's, Wolfwood's, the chapel's and the crypt's own voices
+    *[dict(name='%s_%s' % (w, f), kind='mob', vol=None if w == 'attack' else 'MOB_CRY', takes=3 if f != 'bride' else 2, what='%s: %s' % (n, d))
+      for f, n, ws in (('wolf', 'blight wolf', 'notice attack die'), ('bride', 'the Weeping Bride', 'notice attack die'), ('wisp', 'ash wisp', 'notice attack'))
+      for w, d in (('notice', 'spots you'), ('attack', 'hits you'), ('die', 'dies')) if w in ws.split()],
+    *[dict(name='%s_%s' % (w, t), of='%s_%s' % (w, f), type=t, kind='mob', vol=None if w == 'attack' else 'MOB_CRY', takes=2, what='%s: %s' % (n, w))
+      for t, f, n in (('greyfang', 'wolf', 'Greyfang'), ('cbat', 'rat', 'a crypt bat')) for w in ('notice', 'attack', 'die')],
+    # what the small life does (AMB_CRITTER; godot/screen/fx/life says when)
+    *[dict(name=n, kind='crit', takes=k, what=d) for n, k, d in (
+        ('crit_bubble', 4, 'a marsh gas bubble pops'), ('crit_rustle', 4, 'a rabbit bolts through the leaves, and each hop'),
+        ('crit_brush', 4, 'a deer pushes into the bushes'), ('crit_hoof', 4, "a deer's hoof comes down as it bounds"), ('crit_clop', 4, "a paddock horse's hoof"), ('amb_tw_horse', 3, 'a horse snorts'),
+        ('amb_rt_drip', 4, 'a drop lands in a tunnel pool'), ('amb_d1_drip', 4, "a drop lands in the dungeon's flood"),
+        ('amb_rt_trickle', 3, 'crumbs of earth land'), ('amb_rt_clod', 3, 'a clod of earth lands'), ('fish_swirl', 3, 'a cave fish darts'),
+        ('fish_out', 3, 'a fish leaps out of the pond'), ('amb_ch_plop', 3, 'and lands back in'), ('crit_bat', 4, 'a bat chitters'),
+        ('dog_bark', 4, 'the farm dog barks'), ('dog_huff', 3, 'the farm dog lifts its head'))],
+    # scenery of the other areas (their spots in AMBIENCE)
+    *[dict(name=n, kind='amb', area=a, takes=k, far=f, what=d) for n, a, k, f, d in (
+        ('amb_ww_howl', 'wolfwood', 2, True, 'a wolf howls far off (not placed)'), ('amb_ww_twig', 'wolfwood', 4, False, 'a twig snaps in the trees'),
+        ('tree_rustle', 'wolfwood', 4, False, 'leaves rustle in a tree'), ('crit_cricket', 'graveyard', 4, False, 'crickets by the pool'),
+        ('amb_gy_lap', 'graveyard', 4, False, 'the pool laps'), ('amb_gy_raven', 'graveyard', 3, False, 'a raven in the dead oak'),
+        ('amb_gy_bell', 'graveyard', 1, False, 'the graveyard bell, one stroke'), ('amb_ch_finch', 'chapel', 4, False, 'a finch in the chapel trees'),
+        ('amb_ch_bell', 'chapel', 2, False, 'the fallen bell hums'), ('amb_cy_bones', 'crypt', 4, False, 'bones rattle on the nearest skeleton'),
+        ('amb_cy_pebble', 'crypt', 3, False, 'a pebble bounces somewhere close'), ('amb_d1_lap', 'dungeon1', 4, False, 'the flood laps'),
+        ('amb_d1_bell', 'dungeon1', 2, True, 'a muffled bell, far off (not placed)'), ('amb_d2_whisper', 'dungeon1_f2', 3, False, 'the nearest cultist whispers'),
+        ('amb_d2_tick', 'dungeon1_f2', 4, False, 'the bell mold ticks as it cools'), ('amb_d2_ember', 'dungeon1_f2', 4, False, 'embers crackle'),
+        ('amb_d2_hiss', 'dungeon1_f2', 3, False, 'the ember pit hisses'), ('amb_d2_swell', 'dungeon1_f2', 2, True, 'the ritual swells, far off (not placed)'),
+        ('amb_bc_snuffle', 'boar_cave', 4, False, 'a resting boar snuffles'))],
+    dict(name='amb_bc_snuffle_low', of='amb_bc_snuffle', at='mob:boarboss', kind='amb', area='boar_cave', takes=2, what='the Boar Boss breathes in his sleep'),
+    dict(name='amb_bc_straw', kind='amb', area='boar_cave', steps=1, what='straw under a foot'),
+    # Town 1's folk, on the frame you see (AMB_FOLK), and the wizard's orb: one swell of its hum (AMB_BEDS.bed_orbhum, pulse)
+    dict(name='amb_tw_anvil', kind='amb', folk='smith', takes=3, what="the smith's hammer lands"),
+    dict(name='coin_flip', kind='amb', folk='bank', takes=3, what='the banker flips a coin'),
+    dict(name='orb_twinkle', kind='amb', folk='wizard', takes=3, what="a spark off the wizard's orb"),
     # townsfolk talking: one mumbled syllable each at their own pitch (TALK_VOICE); sound_talk.gd strings them into a line's mumble
     *[dict(name='talk_' + k, of='talk_' + v, type=k, kind='talk', takes=3, what='%s: one syllable' % n) for k, v, n in (
         ('smith', 'gravel', 'the smith'), ('gems', 'clear', 'the gem cutter'), ('bank', 'clear', 'the banker'), ('marrow', 'clear', 'Marrow'),
         ('wizard', 'breath', 'the wizard'), ('fisher', 'breath', 'Old Wick'), ('stable', 'gravel', 'the stable master'), ('digger', 'gravel', 'the gravedigger'))],
+    dict(name='orb_hum', kind='amb', area='town1', bed='bed_orbhum', takes=2, what="the wizard's orb hums: one swell"),
 ]
 
-AREAS = ['crossroads', 'rat_tunnel', 'town1', 'graveyard', 'crypt', 'wolfwood', 'boar_cave', 'chapel', 'dungeon1', 'dungeon1_f2']   # the areas whose spots and music go into board.json
+AREAS = ['crossroads', 'rat_tunnel', 'crypt', 'boar_cave', 'dungeon1', 'dungeon1_f2', 'graveyard', 'wolfwood', 'chapel', 'town1']   # the areas whose spots and music go into board.json
+
+# The crypt bats' voice is one line inside js/cryptbats.js, which needs the whole game: only that line is taken.
+CBAT = re.search(r'MOB_SFX\.cbat=\{[^}]*\}', open(os.path.join(ROOT, 'js', 'cryptbats.js')).read()).group(0)
 
 PAGE = """<!DOCTYPE html><html><body><script>var settings={sound:true},player={x:0,y:0};</script>
 <script src="js/data/sounds.js"></script><script src="js/data/chant_takes.js"></script><script src="js/data/music.js"></script><script src="js/audio.js"></script>
 <script src="js/data/ambience.js"></script><script src="js/ambience.js"></script>
 <script>
+%(cbat)s;
 // Real-time tap (the --check): every node the game connects to the speakers is also fed to a recorder.
 const _conn=AudioNode.prototype.connect;window._toDest=[];
 AudioNode.prototype.connect=function(d,...a){if(d instanceof AudioDestinationNode)_toDest.push(this);return _conn.call(this,d,...a)};
@@ -153,6 +178,12 @@ async function take(name,kind,pitch,vol,secs,far){const R=recipe(name,kind),wall
   else{const lp=wall?AMB_DIST.wallLp:far>0.1?Math.round(AMB_DIST.lpNear*Math.pow(AMB_DIST.lpFar/AMB_DIST.lpNear,far)):0; // sndSpace
     sfxBuildSound(ctx,b.nb,b.rv,b.m,R,%(lead)s,pitch,vol,lp,0)}
   const buf=await ctx.startRendering();return Array.from(buf.getChannelData(0))}
+// One swell of a bed that comes and goes (js/ambience.js ambBedBuild, `pulse`): the orb's hum. Its distance is only loudness.
+async function takeBed(name,pitch,vol,secs){const ctx=new OfflineAudioContext(2,Math.ceil(44100*secs),44100);
+  const AC=window.AudioContext;window.AudioContext=OfflineAudioContext;let b;try{b=sfxBuild(ctx)}finally{window.AudioContext=AC}
+  const g=ctx.createGain();g.gain.value=ambVolume();g.connect(b.m);const pan=ctx.createStereoPanner();pan.connect(g);
+  const B=ambBedBuild(ctx,b.nb,AMB_BEDS[name],pan,0,vol,0.01);B.pt=%(lead)s;ambBedDrift(B,0,%(lead)s+0.01);
+  const buf=await ctx.startRendering();return Array.from(buf.getChannelData(0))}
 // Music joins after the compressor (js/music.js musGet): file -> its level -> Master boost -> limiter. Returns the level that
 // chain gives the file, so Godot can play the mp3 straight at it.
 async function musicGain(file){const mp3=await (await fetch(file)).arrayBuffer(),probe=new OfflineAudioContext(2,44100,44100),A=await probe.decodeAudioData(mp3);
@@ -167,7 +198,7 @@ async function live(name,o,secs){audioWake();await actx.resume();
   _toDest.forEach(n=>_conn.call(n,rec));const z=actx.createGain();z.gain.value=0;_conn.call(rec,z);_conn.call(z,actx.destination);
   await new Promise(r=>setTimeout(r,300));sfx(name,o);await new Promise(r=>setTimeout(r,secs*1000));
   rec.disconnect();return {sr:actx.sampleRate,x:[].concat(...got)}}
-</script></body></html>""" % {'lead': LEAD}
+</script></body></html>""" % {'lead': LEAD, 'cbat': CBAT}
 
 
 def db(x):
@@ -211,9 +242,15 @@ def open_page(p, live=False):
 
 INFO_JS = """([P,AR])=>{const out={};
  const KEEP=['vol','jit','max','gap','cd','rev'];
- P.forEach(s=>{const R=recipe(s.of||s.name,s.kind),A=AMBIENCE[s.area||'crossroads'];if(!R){out[s.name]=null;return}
+ P.forEach(s=>{const A=AMBIENCE[s.area||'crossroads'];
+  if(s.bed){const B=AMB_BEDS[s.bed],Z=A.loops.find(Z=>Z.bed===s.bed),v=SFX_BASE*AMB_LEVEL*(Z.vol||1),P=B.pulse;
+   out[s.name]={recipe_vol:1,len:P.on[1]+P.fall,dice:true,limits:{},callVol:v,bakedLevel:v*ambVolume(),reach:ambReach(s.bed,Z),
+    spot:{every:[P.on[0]+P.off[0],P.on[1]+P.off[1]],at:Z.at}};return}
+  const R=recipe(s.of||s.name,s.kind);if(!R){out[s.name]=null;return}
   const o={recipe_vol:R.vol||1,len:sfxLen(R),dice:dice(R),limits:{}};KEEP.forEach(k=>{if(R[k]!=null)o.limits[k]=R[k]});
-  if(s.kind==='amb'){const S=A.spots.find(S=>S.s===s.name)||{};o.spot={every:S.every,pitch:S.pitch||null,vol:S.vol||null,burst:S.burst||null,burstGap:S.burstGap||null,at:S.at};
+  if(s.folk||s.steps){const E=s.steps?A.steps:AMB_FOLK[s.folk].find(E=>E.s===s.name);o.callVol=SFX_BASE*AMB_LEVEL;
+   o.pitchRoll=s.steps?E.pitch:[0.97,1.03];o.volRoll=s.steps?E.vol:null;o.reach=ambReach(s.name,E);o.tier=AMB_TIER[s.name]||null}
+  else if(s.kind==='amb'){const S=A.spots.find(S=>S.s===(s.of||s.name)&&(!s.at||S.at===s.at));o.spot={every:S.every,pitch:S.pitch||null,vol:S.vol||null,burst:S.burst||null,burstGap:S.burstGap||null,at:S.at};
    o.callVol=SFX_BASE*AMB_LEVEL*(A.spotVol||1);o.pitchRoll=S.pitch||null;o.volRoll=S.vol||null;o.reach=ambReach(s.name,S);o.tier=AMB_TIER[s.name]||null}
   else if(s.kind==='crit'){const ks=Object.keys(AMB_CRITTER).filter(k=>AMB_CRITTER[k].s.indexOf(s.name)>=0),C=AMB_CRITTER[ks[0]];
    o.critters=ks;o.callVol=SFX_BASE*AMB_LEVEL;o.pitchRoll=C.pitch||null;o.volRoll=C.vol||null;o.reach=ambReach(C.s[0],C);o.tier=AMB_TIER[s.name]||null;
@@ -224,7 +261,7 @@ INFO_JS = """([P,AR])=>{const out={};
   o.bakedLevel=s.kind==='amb'||s.kind==='crit'?o.callVol*(R.vol||1)*ambVolume():o.callVol; // everything multiplied into the layers' level
   out[s.name]=o});
  return {sounds:out,mob_sfx:MOB_SFX,amb_reach:AMB_REACH,amb_dist:AMB_DIST,amb_far:AMB_FAR,talk:{voices:TALK_VOICE,tune:TALK_TUNE},hurt_under:HURT_UNDER,mob_cry:MOB_CRY,
-  areas:Object.fromEntries(AR.map(a=>[a,{spots:(AMBIENCE[a]||{}).spots||[],music:MUSIC[a]}])),pieces:MUSIC_PIECES,boss_music:BOSS_MUSIC,music_back:MUSIC_BACK,mix:SOUND_MIX,
+  areas:Object.fromEntries(AR.map(a=>[a,{spots:(AMBIENCE[a]||{}).spots||[],steps:(AMBIENCE[a]||{}).steps||null,music:MUSIC[a]}])),pieces:MUSIC_PIECES,boss_music:BOSS_MUSIC,critters:AMB_CRITTER,folk:AMB_FOLK,music_back:MUSIC_BACK,mix:SOUND_MIX,
   others:OTHERS,limit:SFX_LIMIT,sfx_master:SFX_MASTER,loot:{wait:LOOT_WAIT,beat:LOOT_BEAT,cd:LOOT_CD}}}"""
 
 
@@ -252,7 +289,8 @@ def record(listfile=None, new_only=False):
             rname, far = s.get('of', s['name']), bool(s.get('far'))
             files, st = [], []
             for i, pt in enumerate(pitches):
-                y = trim(pg.evaluate('([n,k,p,v,s,f])=>take(n,k,p,v,s,f)', [rname, s['kind'], pt, I['callVol'], secs, far]))
+                y = trim(pg.evaluate('([n,p,v,s])=>takeBed(n,p,v,s)', [s['bed'], pt, I['callVol'], secs]) if s.get('bed') else
+                         pg.evaluate('([n,k,p,v,s,f])=>take(n,k,p,v,s,f)', [rname, s['kind'], pt, I['callVol'], secs, far]))
                 fn = '%s_%d.wav' % (s['name'], i + 1)
                 write_wav(os.path.join(OUT, fn), y)
                 files.append(fn); st.append(dict(stats(y), pitch=pt, len_s=round(len(y) / SR, 3)))
@@ -265,7 +303,8 @@ def record(listfile=None, new_only=False):
             if s['kind'] in ('sfx', 'mob', 'talk'): e['play']['slider'] = I['slider']
             for k in ('reach', 'tier', 'volRoll', 'spot', 'critters', 'critter'):
                 if I.get(k) is not None: e['play'][{'volRoll': 'vol_roll'}.get(k, k)] = I[k]
-            if I.get('reach') and not far:  # what the treble cut costs in level at 0, 1/4, 1/2, 3/4 and all of its reach, and behind a wall
+            if s.get('bed'): e['play']['dull_db'], e['play']['wall_db'] = [0.0] * 5, 0.0
+            elif I.get('reach') and not far:  # what the treble cut costs in level at 0, 1/4, 1/2, 3/4 and all of its reach, and behind a wall
                 pw = [max(1e-20, sum(float(np.sum(np.square(pg.evaluate('([n,k,p,v,s,f])=>take(n,k,p,v,s,f)', [rname, s['kind'], tp, I['callVol'], secs, f])))) for _ in range(3)))
                       for f in (0, 0.25, 0.5, 0.75, 1, 'wall')]
                 L = [round(10 * math.log10(x / pw[0]), 1) for x in pw]
@@ -294,13 +333,48 @@ def record(listfile=None, new_only=False):
 
 def sources(area, at, skip):
     """js/ambience.js ambSources: the middles (px) of every tile or object a spot can come from."""
-    A = json.load(open(os.path.join(ROOT, 'godot', 'game', 'areas', 'generated', area, 'area.json')))
+    A = area_json(area)
     T, out = A['tile_px'], []
     for part in at.split(' '):
         kind, ks = part.split(':'); ks = ks.split(',')
         if kind == 'obj': out += [((o['tile'][0] + o['size'][0] / 2) * T, (o['tile'][1] + o['size'][1] / 2) * T) for o in A['objects'] if o['kind'] in ks]
         if kind == 'tile': out += [(x * T + T / 2, y * T + T / 2) for y, r in enumerate(A['tiles']) for x, c in enumerate(r) if c in ks]
     return [int(v) for x, y in out if not any(b[0] <= x / T <= b[2] + 1 and b[1] <= y / T <= b[3] + 1 for b in skip or []) for v in (x, y)]
+
+
+def area_json(area):
+    return json.load(open(os.path.join(ROOT, 'godot', 'game', 'areas', 'generated', area, 'area.json')))
+
+
+def moths(area):
+    """js/ambience.js ambCrits: a moth buzzes from the light it circles."""
+    d = os.path.join(ROOT, 'godot', 'assets', area)
+    L, (ox, oy) = json.load(open(os.path.join(d, 'life.json'))), json.load(open(os.path.join(d, 'meta.json')))['origin']
+    return [int(v) for c in L['critters'] if c['kind'] == 'moth' for v in (c['x'] - ox, c['y'] - oy - 6)]
+
+
+def boxes(area, at, pad):
+    """js/ambience.js ambSteps: the px boxes round the objects that sound under a foot."""
+    A = area_json(area); T, ks = A['tile_px'], at.split(':')[1].split(',')
+    return [[(o['tile'][0] - pad) * T, (o['tile'][1] - pad) * T, (o['tile'][0] + o['size'][0] + pad) * T, (o['tile'][1] + o['size'][1] + pad) * T] for o in A['objects'] if o['kind'] in ks]
+
+
+def shift(sounds, name, roll):
+    """How much higher (or lower) than its recorded takes a place rolls this sound's pitch; 1 when it's about the same."""
+    e = next(e for e in sounds if e['name'] == name)
+    mid = sum(t['pitch'] for t in e['takes']) / len(e['takes'])
+    k = round((sum(roll) / 2 if roll else 1) / mid, 3)
+    return k if abs(k - 1) > 0.02 else 1
+
+
+def heard(area, crit):
+    """The animals' sounds an area needs ready."""
+    L = json.load(open(os.path.join(ROOT, 'godot', 'assets', area, 'life.json')))
+    of = dict(crow=['crow'], frog=['frog', 'frog_plop'], rabbit=['rabbit', 'rabbit_hop'], deer=['deer_hoof', 'deer_cover'], horse=['horse', 'horse_clop'], cavefish=['fish_swirl'], owl=['owl'],
+              bat=['bat'], dog=['dog_bark', 'dog_huff'], bubbles=['bubble_pop'], fishjump=['fish', 'fish_out'])
+    ks = [k for c in L['critters'] for k in (['songbird_a', 'songbird_b'] if c.get('song') else of.get(c['kind'], []))]
+    ks += ['spark'] * bool(L['fires'] or L['rings']) + ['drip_earth' if L['under'] == 'earth' else 'drip_vault'] * bool(L['drips'] and L['under']) + ['dirt_trickle', 'dirt_clod'] * bool(L['dirt'] or L['pillars'])
+    return sorted({s for k in ks if k in crit for s in crit[k]['s']})
 
 
 def piece(info, gains, name):
@@ -341,23 +415,48 @@ def write_board(info, sounds, gains):
         for w in words:
             f = '%s_%s' % (w, v['fam'])
             voices[t][w] = dict(s=own[(t, f)]) if (t, f) in own else dict(s=f, p=v.get('p', 1), v=v.get('v', 1))
+    crit = {}
+    for k, C in info['critters'].items():          # what an animal does -> its sounds (js/ambience.js ambCritter)
+        if all(n in S for n in C['s']):
+            crit[k] = dict(s=C['s'], at=C.get('at') or [0] * len(C['s']), chance=C.get('p') or [1] * len(C['s']), delay=C.get('delay') or [0, 0], max=C.get('max', 2), window=C.get('win', 1),
+                           roll=C.get('vol') or [1, 1], pitch=[shift(sounds, n, C.get('pitch')) for n in C['s']])
+        else: print('  no recording for critter', k)
+    seqs = json.load(open(os.path.join(ROOT, 'godot', 'assets', 'folk', 'folk.json')))['kinds']
+    folk = {k: dict(loop=round(sum(q[1] for q in seqs[k]['seq']), 3), at=[dict(t=e['at'] / 1000, s=e['s'], vol=e.get('vol', 1), chance=e.get('p', 1)) for e in L if e['s'] in S])
+            for k, L in info['folk'].items()}
     areas = {}
     for a in AREAS:
         A, spots = info['areas'][a], []
         for sp in A['spots']:
-            if sp['s'] not in S or sp['at'].startswith('crit:'): continue    # critters (moths) aren't drawn in Godot yet
-            o = dict(s=sp['s'], every=sp['every'], burst=sp.get('burst') or [1, 1], burst_gap=sp.get('burstGap') or [0.3, 0.3], roll=sp.get('vol') or [1, 1], first=sp.get('first', 0))
+            name = {'amb_bc_bird': 'amb_chirp'}.get(sp['s'], sp['s'])        # the same recipe under a second name
+            if sp['at'] == 'mob:boarboss': name += '_low'
+            if name not in S: continue
+            o = dict(s=name, every=sp['every'], burst=sp.get('burst') or [1, 1], burst_gap=sp.get('burstGap') or [0.3, 0.3], roll=sp.get('vol') or [1, 1], first=sp.get('first', 0))
+            k = shift(sounds, name, sp.get('pitch'))
+            if k != 1: o['pitch'] = k                                          # this area rolls it higher or lower than it was recorded
+            if name != sp['s'] and sp.get('range') and '_low' not in name: o['reach'] = dict(range=sp['range'])
+            if sp.get('offscreen'): o['anywhere'] = True
+            if sp.get('rest'): o['rest'] = True
+            if sp.get('lead'): o['lead'] = sp['lead']
             if sp['at'] == 'far': o['far'] = True
-            elif sp['at'].startswith('mob:'): o['mobs'], o['nearest'] = sp['at'][4:].split(','), bool(sp.get('nearest'))
+            elif sp['at'] == 'room': o['room'] = True
+            elif sp['at'] == 'crit:moth': o['src'] = moths(a)
+            elif sp['at'].startswith('mob:'): o['mobs'] = [RENAME.get(t, t) for t in sp['at'][4:].split(',')]
             else: o['src'] = sources(a, sp['at'], sp.get('skip'))
             spots.append(o)
+        for e in sounds:                                                       # a bed that comes and goes: each swell is a spot
+            if e['name'] == 'orb_hum' and a == 'town1':
+                spots.append(dict(s='orb_hum', every=e['play']['spot']['every'], burst=[1, 1], burst_gap=[0.3, 0.3], roll=[1, 1], first=0, src=sources(a, e['play']['spot']['at'], None)))
         M = A['music']
         mobs = list(json.load(open(os.path.join(ROOT, 'godot', 'game', 'areas', 'generated', a, 'area.json')))['mob_types'])
-        areas[a] = dict(mobs=mobs, spots=spots, music=piece(info, gains, M))
+        areas[a] = dict(mobs=mobs, spots=spots, music=piece(info, gains, M), heard=heard(a, crit))
+        St = A['steps']
+        if St:
+            areas[a]['steps'] = dict(s=St['s'], every=St['every'], stride=St.get('stride', 5), roll=St['vol'], boxes=boxes(a, St['at'], St.get('pad', 0)))
     D = info['amb_dist']
     X = info['mix']   # each bus = one web slider; its level at the slider's default is what's in the files
     levels = {bus: X[k]['def'] / 100 for bus, k in (('Master', 'allVol'), ('Music', 'musVol'), ('You', 'sfxVol'), ('Monsters', 'mobVol'), ('Ambience', 'ambVol'), ('Talk', 'talkVol'))}
-    board = dict(made_by='tools/godot_record_sounds.py', tile=16, sounds=S, voices=voices, areas=areas, music_back=info['music_back'],
+    board = dict(made_by='tools/godot_record_sounds.py', tile=16, sounds=S, voices=voices, critters=crit, folk=folk, areas=areas, music_back=info['music_back'],
                  dist=dict(ref=D['ref'], roll=D['roll'], pan=D['pan'], edge=D['edge'], voices=D['voices'], wall=D['wallVol']),
                  levels=levels, songs={k: piece(info, gains, k) for k in ('king', 'iris', 'iris2')},
                  boss_music={RENAME.get(k, k): v for k, v in info['boss_music'].items()}, hurt_under=info['hurt_under'], limit=info['limit'], loot=info['loot'],
@@ -386,6 +485,33 @@ def check(meta):
         br.close()
 
 
+def compare(measured):
+    """--compare FILE (from sound_check.tscn -- --measure FILE): the same scenery and critter sounds played live by the web game's own
+    ambPlay / sfx at the same spots, loudest 50 ms at the speaker, next to what Godot's speaker got."""
+    G = json.load(open(measured))
+    with sync_playwright() as p:
+        br, pg, errs = open_page(p)
+        for key, got in G.items():
+            name, at = key.split('@') if '@' in key else (key, '')
+            if not (name.startswith(('amb_', 'crit_', 'dog_', 'splash')) or name.startswith('notice:')) or name == 'crit_blade': continue
+            x, y = (float(v) or 0.01 for v in at.split(','))   # dead centre the web leaves its panner out: never in play
+            js = """async([n,x,y,s])=>{audioWake();await actx.resume();const rec=actx.createScriptProcessor(4096,2,2),got=[[],[]];
+              rec.onaudioprocess=e=>{for(const c of[0,1])got[c].push(Array.from(e.inputBuffer.getChannelData(c)))};_toDest.forEach(q=>_conn.call(q,rec));
+              const z=actx.createGain();z.gain.value=0;_conn.call(rec,z);_conn.call(z,actx.destination);await new Promise(r=>setTimeout(r,300));
+              if(n[6]===':'){const V=MOB_SFX[n.slice(7)];sfx('notice_'+V.fam,{cat:'mob',pitch:V.p||1,vol:(V.v||1)*MOB_CRY,x:x,y:y,range:MOB_SFX_FAR*2,ref:3,roll:0.4})}else{const C=ambReach(n,{range:12}),d=Math.hypot(x,y),k=ambFall(d,C.range*16,C.ref,C.roll);ambBusN||ambBus();ambBusN.gain.value=ambVolume();
+                ambPlay(actx,anoise,arev,ambBus(),n,actx.currentTime+0.02,SFX_BASE*AMB_LEVEL*k,ambPan(x,d),d/(C.range*16),1)}
+              await new Promise(r=>setTimeout(r,s*1000));rec.disconnect();return{sr:actx.sampleRate,l:[].concat(...got[0]),r:[].concat(...got[1])}}"""
+            L = []
+            for _ in range(3):
+                r = pg.evaluate(js, [name, x, y, 1.8]); a, b = np.asarray(r['l']), np.asarray(r['r'])
+                w = int(r['sr'] * 0.05); c = np.concatenate([[0], np.cumsum(a * a + b * b)])
+                L.append(db(math.sqrt(float(np.max(c[w:] - c[:-w])) / w / 2)))
+            g = [q['rms50'] for q in got]
+            print('  %-24s web %6.1f dB   Godot %6.1f dB   difference %+.1f' % (key, sum(L) / len(L), sum(g) / len(g), sum(g) / len(g) - sum(L) / len(L)), flush=True)
+        if errs: print('  page errors:', errs)
+        br.close()
+
+
 def board_only():
     """--board: numbers only (limits, spots, distances) from today's web game; the recorded files and their measurements stay."""
     m = json.load(open(os.path.join(OUT, 'sounds.json')))
@@ -395,6 +521,7 @@ def board_only():
 
 
 if __name__ == '__main__':
+    if '--compare' in sys.argv: sys.exit(compare(sys.argv[sys.argv.index('--compare') + 1]))
     if '--board' in sys.argv: sys.exit(board_only())
     lf = sys.argv[sys.argv.index('--list') + 1] if '--list' in sys.argv else None
     m = record(lf, '--new' in sys.argv)

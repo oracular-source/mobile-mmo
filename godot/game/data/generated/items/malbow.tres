@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://game/data/defs/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"malbow"
+display_name = "Iris's Pyre Bow"
+rarity = &"named"
+slot = &"weapon"
+value = 200
+stackable = false
+stamina = 3
+strength = 8
+dexterity = 3
+gear_group = &"ranger"
+weapon_type = &"bow"
+look_tier = 4
+usable_by = PackedStringArray("ranger")
+tricks = {
+"ranger": {
+"desc": "Spike Trap snaps twice: a second, smaller spike.",
+"on": "trap",
+"trap2": 0.5
+}
+}
