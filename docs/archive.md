@@ -2278,7 +2278,6 @@ ORB1. ✅ **The Seeing Stone with the eye, live v0.620** (owner's pick B): the q
 
 ## Status: Last shipped lines moved Dec 25 (Godot 2, GODOTMAP)
 - Art 1 Dec 24: Dungeon 1's props all redrawn, oak chests in every area, daylight indoors from its real source (D1PASS, LIGHT2)
-- **Code Dec 20** **BAL3 tiers: one damage dial per class (Ranger +55%, SK +32%, Warrior -12%, Bard and Shaman -15%...); Wizard mana bar +25%** (his yes to all 4).
 - Godot Dec 24: the Boar Boss, the Prior, the Bellringer and Brother Iris stop a stride off you with a ring round their whole body, like Gnawbone (RING1); Godot: the death panel waits for his fall
 - Godot 2 Dec 24: Godot: call Gnawbone back with a severed paw at his bone pile, Ironshell pulls into his shell (build s2612240956)
 
@@ -2287,3 +2286,4 @@ ORB1. ✅ **The Seeing Stone with the eye, live v0.620** (owner's pick B): the q
 - Art 2 Dec 24: new horses in 8 directions and 4 colours, picked at the stable master; the paddock horses walk (HR1)
 - **v0.947** **Torches and candles stay bright when anyone stands near them** (Art 1; `flmNear`); LEFT4 drafted: five small Dungeon 1 leftovers (`?left4=1`).
 - Sound Dec 24: the boar cave got its own song, ambience and the Boar boss's charge sounds; three darker music box voices to pick from (MUS15)
+- Code Dec 24: the passive's little marks beside the Shadow Knight, Cleric, Paladin and Bard are gone; skill picks evened out (Warrior, Paladin, Cleric, Wizard; Bash into Cleave pays 30%); levelling slower in levels 4-9, quests give less XP, Skeleton King level 9, horse 7,000 gold (SKBUG1, BAL3, PACE3)

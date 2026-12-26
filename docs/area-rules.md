@@ -969,6 +969,7 @@ Every live flame and glow (fires, candles, torches, braziers, censers, lamps, th
 Anything you can see on yourself or your target shows on a teammate's phone with the same drawing: stealth (40% see-through), shield specks (`buffLook`), arrows and thrown rocks, song notes, sparks on the monster a spell lands on, poison specks. Someone else's effect on your target is the same icon, dimmed. A main attack never floats its name, for casters either. New abilities: check both phones with `tools/mp_audit.py <class>`.
 
 ## PC layout (UI3, live v0.628, owner OK'd Dec 16)
+**In Godot since Dec 26 (PCUI1): the same places and sizes, all in `godot/screen/pc.gd`; page px = web px x 1.875.** A new window or panel must read `Pc.on` for its place; check with `screen/tests/pc_shots`.
 Same iron pieces as the phone, only moved: nothing is redrawn for the PC. Middle of the screen stays clear.
 - **Bottom centre:** 8 spell buttons 58x54, 5 px gaps, 10 px off the edge; sword 10 px to the left, Sit and pet orders 10 px to the right. Your cast bar sits right above.
 - **Corners:** frames + quest line top left, minimap 132 px top right with Menu on its left, chat bottom left (outlined text, no box).
