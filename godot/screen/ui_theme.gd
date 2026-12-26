@@ -2,7 +2,7 @@ class_name UiTheme
 extends RefCounted
 ## The one home for the HUD windows' colours, sizes and boxes, so the full Grave-iron look (MENU1) later changes here
 ## only. Values are the web game's (css/menu.css, css/bags.css): blackened iron, charcoal, plain text; gold only for
-## coin and things that wait for you. Sizes are page px (the 720-wide page), about 1.85 x the web game's.
+## coin and things that wait for you. Sizes are page px (the 720-wide page), 1.875 x the web game's.
 
 const INK := Color("#e8e4da")            # normal text
 const DIM := Color("#a19d93")            # side notes
@@ -30,6 +30,7 @@ const SOUL := Color("#b0d8ff")
 const RARITY := {&"junk": Color("#9a9a9a"), &"common": Color("#e8e2cf"), &"uncommon": Color("#5fdf6f"),
 	&"rare": Color("#5fa8ff"), &"named": Color("#ff9de2"), &"key": Color("#e8c060"), &"orb": Color("#7fe0d8")}
 
+const CSS := 1.875                       # page px per css px of the web game: 384 css px across his phone
 const EDGE := 3                          # panel edge
 const TITLE := 30
 const HEAD := 26

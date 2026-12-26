@@ -124,6 +124,16 @@ func _apply(p: PlayerModel, it: Intent) -> void:
 			Quests.stone_tapped(s, p)
 		Intent.Kind.MOUNT:
 			Mounts.toggle(s, p)
+		Intent.Kind.TARGET_STEP:
+			Targeting.step(s, p, it.slot)
+		Intent.Kind.SET_SLOT:
+			Loadout.assign(s, p, it.slot, it.ability_id)
+		Intent.Kind.SWAP_SLOTS:
+			Loadout.swap(s, p, it.slot, it.target_id)
+		Intent.Kind.PICK_FORK:
+			Loadout.pick_fork(s, p, it.slot, it.ability_id)
+		Intent.Kind.OPTION_VALUE:
+			Targeting.option(s, p, it.ability_id, String(it.gear_slot))
 		Intent.Kind.STABLE:
 			Mounts.act(s, p, it.ability_id, it.gear_slot)
 		Intent.Kind.DEV:

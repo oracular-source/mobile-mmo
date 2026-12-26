@@ -4,7 +4,8 @@ extends RefCounted
 ## which checks and applies them inside the tick. Nothing else changes a player.
 
 enum Kind { MOVE_TO, STEER, STOP, SET_TARGET, CAST_SLOT, CAST_ABILITY, AUTO_ATTACK, SIT, RESPAWN, WEAR, UNWEAR, PET, OPTION, DEV, SUMMON, LEAVE_RUN,
-	TAP_FOLK, TALK, WINDOW, SERVICE, TURN_IN, STONE, MOUNT, STABLE }
+	TAP_FOLK, TALK, WINDOW, SERVICE, TURN_IN, STONE, MOUNT, STABLE,
+	TARGET_STEP, SET_SLOT, SWAP_SLOTS, PICK_FORK, OPTION_VALUE }
 
 var kind: Kind
 var at: Vector2 = Vector2.ZERO
@@ -43,6 +44,33 @@ static func turn_in(part: StringName) -> Intent:
 ## Tap the Seeing Stone (or the quest line under your health).
 static func stone() -> Intent:
 	return _named(Kind.STONE, &"")
+
+
+## Next (1) or Back (-1): the next monster nearby, nearest first (targeting.gd).
+static func target_step(dir: int) -> Intent:
+	return _named(Kind.TARGET_STEP, &"", dir)
+
+
+## The Spells page: put a learned ability on a bar slot (loadout.gd). "" empties it.
+static func set_slot(bar_slot: int, ab_id: StringName) -> Intent:
+	return _named(Kind.SET_SLOT, ab_id, bar_slot)
+
+
+## Arranging the buttons: two slots trade places.
+static func swap_slots(a: int, b: int) -> Intent:
+	var i := _named(Kind.SWAP_SLOTS, &"", a)
+	i.target_id = b
+	return i
+
+
+## A skill choice: the level it opened at and the side ("a" / "b") (loadout.gd).
+static func pick_fork(level: int, side: StringName) -> Intent:
+	return _named(Kind.PICK_FORK, side, level)
+
+
+## A setting the rules must know (GameSettings.FOR_RULES), by its name, as text: "nextTgt" "pick", "autoCast" "true".
+static func option_value(what: StringName, value: String) -> Intent:
+	return _named(Kind.OPTION_VALUE, what, 0, StringName(value))
 
 
 ## The Mount button: call your horse, or send it off.

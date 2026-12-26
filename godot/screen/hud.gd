@@ -23,6 +23,7 @@ const LOG_ROWS := 5                # rows of text that fit; long lines wrap
 const LOG_ROW_H := 31.0
 
 var state: GameState
+var settings: GameSettings         # set before setup (slice.gd)
 var me := -1
 var ui := 1.0                     # page px -> screen px
 var _fps: Label

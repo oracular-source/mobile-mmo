@@ -14,6 +14,7 @@ const VEIL_OUT_S := 0.3
 var state: GameState
 var auth: HostAuthority
 var keeper: SaveKeeper
+var settings: GameSettings
 var zoom := ViewZoom.new()
 var me := -1
 var world: WorldView              # the area on screen
@@ -56,6 +57,8 @@ func _ready() -> void:
 	bars.actors = actors
 	souls.setup(state, actors, me)
 	holder.add_child(souls)
+	settings = GameSettings.new(keeper)
+	hud.settings = settings
 	hud.setup(state, me)
 	hud.start_over.connect(_start_over)
 	hud._saved_levels = func() -> Dictionary:
