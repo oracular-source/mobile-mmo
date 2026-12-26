@@ -10,10 +10,10 @@
 ## Pinks and purples (owner, Dec 20, Desk: replaces "every pink has a trick")
 - **Pinks = stats and boss colours only, no trick.** Open-world nameds drop pinks (Gnawbone, Greyfang, Old Scar, the Skeleton King, the Boar boss, the named rares). Owner: "this is only Zone 1 and we're already giving a lot out"; a trick per pink, never repeated, would pile up every zone.
 - **Purples = a tier above pink, the only gear with a trick.** **Dungeon bosses** drop them (Zone 1: the Drowned Prior, the Bellringer, Brother Iris), each boss a pink *and* a purple. **The purple is the real reason to farm** a dungeon, later at its harder tiers too.
-- **Purple drop rate: flat, the same at every tier** (placeholder; balance work sets it). Owner: higher levels need more XP anyway, so running a dungeon again is already the treadmill; don't raise the odds or go overboard.
+- **Purple drop rate: 1 in 5 a kill at the lowest tier** (owner, Dec 26: "Let's do 1/5 for the lowest tier. Higher d1/d2/d3 will be harder."). Whether higher tiers also change the rate is open; until he says, his Dec 20 note stands: flat, the same at every tier. Owner: higher levels need more XP anyway, so running a dungeon again is already the treadmill; don't raise the odds or go overboard.
 - **A trick is still one of a kind and never shrinks** (now for purples only). Later items never repeat it, and situational tricks (water, stuns, wolves) become real picks in later zones built around those things. An old purple can still earn its slot years later.
 - **Ring = the trick piece, necklace = the power piece.** Rings are where old purples with great tricks live on.
-- **Live tricks today:** Gnawbone's ring, Greyfang's Tooth, Old Scar's Grips and the Skeleton King's class weapons lose theirs (stats only); the Prior's Cowl, the Bellringer's Band and Iris's class weapons become purples (card PURP1).
+- **Live tricks today (Godot, PURP1, Dec 26):** only the Prior's Cowl, the Bellringer's Band and Iris's class weapons, all purple. Gnawbone's ring, Greyfang's Tooth, Old Scar's Grips and the Skeleton King's class weapons are stats only.
 - **Dungeon tiers (harder Dungeon 1 for higher levels, bigger, more packs) are after Zone 1**, not now (owner). Backlog.
 
 ## Looks
@@ -38,6 +38,25 @@
 - You take a little less damage from fire and burning.
 - You get health and mana back a little faster out of a fight (tiny: the mana pass).
 - Never: "monsters give up the chase sooner" (no leashing, on purpose).
+
+**Freed from the pinks Dec 26, first in line for the next purples (owner, Dec 26 00:20, "Yes go with that": move those tricks onto the dungeon bosses' purples).** Zone 1's three bosses already have a purple with its own trick each, so these have no home yet; he picks where each one goes on DTIER1's boss-purple page. The numbers are still in `TRICKS` in js/data/items.js and the working code for every one is in commit 7232fd2b (`godot/game/rules/tricks.gd`).
+  - Druid: Rootgrip gives a little back: you heal 2% of your health.
+  - Warrior: Shield Bash also taunts: the mob turns to you.
+  - Shadow Knight: Siphon also heals your minion for a quarter of what it heals you.
+  - Rogue: Gouge lasts half a second longer.
+  - Necromancer: Raise Bones comes back 10% sooner.
+  - Wizard: Freeze lasts half a second longer.
+  - Cleric: Your heals spark 3 holy damage onto undead near you.
+  - Paladin: Holy Bash stuns undead half a second longer.
+  - Enchanter: Mesmerize lasts 1 second longer.
+  - Magician: Your elemental's first hit after you summon it lands 25% harder.
+  - Ranger: Ensnaring Shot lasts 1 second longer.
+  - Monk: Feign Death heals you 3% of your health.
+  - Shaman: Drowsy lasts 1 second longer.
+  - Bard: Lullaby lasts 1 second longer.
+  - Anyone: Killing a rat heals you 2% of your health.
+  - Anyone: Your first spell or strike on a mob bites for 3 extra damage.
+  - Anyone: Thick hide: once a minute, a hit that drops you under a quarter health makes you take 10% less damage for 5 seconds.
 
 ## Ideas parked for later
 - Recolouring gear and hard-to-get colour palettes. **Open:** does this override "pinks wear their boss's colours"?

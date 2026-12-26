@@ -195,7 +195,7 @@ The **Boar boss**'s pink (feet), stats only.
 A named's item: stats and its boss's colours, no trick.
 
 **Purple**:
-The tier above **Pink**, dropped rarely by dungeon bosses; the only gear with a trick (card PURP1).
+The tier above **Pink**, dropped by dungeon bosses (1 in 5 at the lowest tier); the only gear with a trick (card PURP1). Colour `#b57bff`.
 
 **Full kit**:
 One Zone 1 pink in every gear slot, one per named (card KIT1).
