@@ -35,6 +35,7 @@ const W2_STONES=[ // light from the top left, wet and dark at the waterline, no 
   ['..hhb.','.hHbbd','bbbbdd','.wwww.'],
   ['.hb.','hbbd','www.']];
 const W2_COL={h:'#7d7f78',H:'#696b68',b:'#4b5050',d:'#33393a',w:'#1a2529'};
+if(CREEK2)W2.west=45; // a trickle, not half the creek
 const w2Px=(h,a)=>{const v=parseInt(h.slice(1),16);return ((a<<24)|((v&255)<<16)|(v&0xff00)|(v>>16))>>>0}; // colour and see-through (0-255) as one number (little-endian: every phone)
 const w2Sm=v=>v*v*(3-2*v);
 function w2Noise(x,y,p,s){const u=x/p,v=y/p,i=Math.floor(u),j=Math.floor(v),a=w2Sm(u-i),b=w2Sm(v-j);return (ah(i,j,s)*(1-a)+ah(i+1,j,s)*a)*(1-b)+(ah(i,j+1,s)*(1-a)+ah(i+1,j+1,s)*a)*b}
@@ -58,17 +59,18 @@ function* w2CurrentGen(){
   const mk=id=>{const rows=cobRows(id,MAPS[id].tiles),A={id,rows,w:rows[0].length,h:rows.length,tint:MAPS[id].tint};A.gr=areaGroundOf(A);A.V=waterField(A,A.gr);return A},X=mk('crossroads'),G=mk('graveyard'),VX=w2East(X,X.V);
   const wetT=(A,x,y)=>{const a=Math.floor(x/T),b=Math.floor(y/T);for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)if(a+i>=0&&b+j>=0&&a+i<A.w&&b+j<A.h&&A.gr(a+i,b+j)==='water')return true;return false};
   const V=(x,y)=>{if(x<0){const a=x+W2.gyx,b=y+W2.gyy;return wetT(G,a,b)?G.V(a,b):-1}return x<X.w*T&&!wetT(X,x,y)?-1:w2Creek(X,x,y)||x>=X.w*T?VX(x,y):-1};
-  const S=2,x0=-15*T,y0=4*T,w=(X.w*T+W2.edge-x0)/S,h=15*T/S,wet=new Uint8Array(w*h),cx=i=>x0+i*S+1,cy=j=>y0+j*S+1;
+  const S=2,x0=-15*T,y0=4*T,w=(X.w*T+W2.edge-x0)/S,h=(CREEK2?41:15)*T/S,wet=new Uint8Array(w*h),cx=i=>x0+i*S+1,cy=j=>y0+j*S+1;
   for(let j=0;j<h;j++){for(let i=0;i<w;i++){const x=cx(i),y=cy(j);let v=V(x,y)>0.02?1:0;
       if(v)for(const [sx,sy,k] of W2.stones){const r=W2_STONES[k][0].length/2+0.5;if(Math.hypot(x-sx,(y-sy+2)*1.5)<r)v=0}
       wet[j*w+i]=v}if(j%6===5)yield}
-  const src=(x,n)=>x>=7*T&&x<15*T?(W2.east+W2.west)/n.a:x<-5*T?-W2.west/n.b:0; // springs along the marsh meadow; the graveyard's pond soaks it up
+  // CREEK2: it comes in at the far east, some soaks away in the graveyard's pond, the rest leaves at the bottom of the map.
+  const east=x=>x>X.w*T+W2.edge-T,src=(x,n)=>CREEK2?east(x)?(W2.east+W2.west)/n.a:x<-5*T?-W2.west/n.b:0:x>=7*T&&x<15*T?(W2.east+W2.west)/n.a:x<-5*T?-W2.west/n.b:0; // springs along the marsh meadow; the graveyard's pond soaks it up
   // Pressure on a grid: every wet cell settles to the average of its wet neighbours, plus what wells up in it. First coarse, then fine.
   const solve=function*(w,h,wet,cell,P,om,times){const L=[],n={a:0,b:0};for(let i=0;i<w*h;i++)if(wet[i])L.push(i);
-    const at=i=>x0+(i%w+0.5)*cell;L.forEach(i=>{const x=at(i);if(x>=7*T&&x<15*T)n.a++;else if(x<-5*T)n.b++});
+    const at=i=>x0+(i%w+0.5)*cell;L.forEach(i=>{const x=at(i);if(CREEK2?east(x):x>=7*T&&x<15*T)n.a++;else if(x<-5*T)n.b++});
     const Q=new Float64Array(w*h);L.forEach(i=>{Q[i]=src(at(i),n)});
-    for(let t=0;t<times;t++){for(const i of L){const x=i%w;if(x===w-1){P[i]=0;continue}let s=Q[i],m=0;
-        if(x>0&&wet[i-1]){s+=P[i-1];m++}if(wet[i+1]){s+=P[i+1];m++}if(i>=w&&wet[i-w]){s+=P[i-w];m++}if(i+w<w*h&&wet[i+w]){s+=P[i+w];m++}
+    for(let t=0;t<times;t++){for(const i of L){const x=i%w;if(CREEK2?i>=w*(h-1):x===w-1){P[i]=0;continue}let s=Q[i],m=0;
+        if(x>0&&wet[i-1]){s+=P[i-1];m++}if(x<w-1&&wet[i+1]){s+=P[i+1];m++}if(i>=w&&wet[i-w]){s+=P[i-w];m++}if(i+w<w*h&&wet[i+w]){s+=P[i+w];m++}
         if(m)P[i]+=om*(s/m-P[i])}if(t%8===7)yield}};
   const K=4,W=Math.floor(w/K),H=Math.floor(h/K),wc=new Uint8Array(W*H),Pc=new Float64Array(W*H),P=new Float64Array(w*h);
   for(let j=0;j<H;j++)for(let i=0;i<W;i++){let c=0;for(let b=0;b<K;b++)for(let a=0;a<K;a++)c+=wet[(j*K+b)*w+i*K+a];wc[j*W+i]=c>5?1:0}
@@ -102,7 +104,7 @@ function* w2CurrentGen(){
   W2.stones.forEach(([x,y,k],n)=>{const r=W2_STONES[k][0].length/2,v=vel(x-r-3,y-1)||vel(x+r+3,y-1)||[1,0],d=v[0]>=0?-1:1,sp=Math.min(1,Math.hypot(v[0],v[1])/8); // d: the upstream side
     wake(x,y-2,r+1,Math.round((5+11*sp)*(W3?0.45:1)),n*3);
     for(let f=0;f<N;f++){const p=Math.sin(f/N*Math.PI*4+n)*0.5+0.5;for(let a=-2;a<=1;a++)if(ah(a,f>>2,1210+n)<0.8)out.push(f,Math.round(x+d*(r+1+(p>0.6?1:0)-(Math.abs(a+0.5)>1?1:0))),y-2+a,p>0.45&&Math.abs(a+0.5)<1?2:1)}});
-  for(const y of [10.35*T,11.35*T])wake(27*T+4,y,2,W3?6:13,y);
+  for(const y of [10.35*T,11.35*T])wake(CREEK2?25*T-4:27*T+4,y,2,W3?6:13,y);
   w2Cur=out}
 // WATER3's current: a ripple is a level line that opens, rides downstream and closes, all inside one loop. A wide one sags a pixel
 // in the middle, has a dark trough under it, and often a shorter one follows two rows below, so they sit in small broken patches.
@@ -121,6 +123,10 @@ function* w2Ripples(out,wet,w,h,ux,uy,cx,cy,vel){const N=W2.flow.n,st=W2.flow.st
 // Past the zone's east edge the picture is the last two tiles, back and forth, following the bend (closeEdgeGen): the same rule for its water.
 function w2East(A,V){const W=A.w*T,R=(edgeRoads(A)[3]||[]).find(r=>r.kind==='water');
   return (x,y)=>{if(x<W)return V(x,y);if(!R)return -1;const d=Math.floor(x-W),j=Math.round(y-roadBend(R,d));return j<R.a-12||j>=R.b+12?-1:V(W-1-(d%64<32?d%32:31-d%32),j)}}
+// CREEK2: the arm to the graveyard's pond is a leak, so its banks close in (tiles alone can't draw a run thinner than one tile).
+if(CREEK2){const of=waterField;waterField=(A,g)=>{const V=of(A,g);return A.id!=='graveyard'?V:(x,y)=>{const v=V(x,y);
+  return v<0||x<40*T||x>=45*T||y<12*T?v:v-0.24*w2Sm(Math.min(1,Math.max(0,(45*T-x)/(2.2*T))))*w2Sm(Math.min(1,Math.max(0,(x-40*T)/T)))}}}
+if(CREEK2){const old=drawBridge;drawBridge=(R,bx,by,t,b,l,r)=>bx>8*T?old(R,bx,by,t,b,l,r):b&&r&&creek2Bridge(R,bx-16,by-16)}
 /* ---------- One area ---------- */
 function* w2Gen(A){
   if(!WATER2||!readsPixels()||d1On(A))return;

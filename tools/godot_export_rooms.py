@@ -92,7 +92,7 @@ PAST = r"""id=>{const A=AREAS[id];return(A.chestPast||[]).map(e=>{const c=Object
   return[e.x,e.y,!!c.small,(c.tx+c.ty)%2?1:0,j.to,AREAS[j.to].chests.indexOf(c)]})}"""
 
 
-WATER3 = '&water3=' + os.environ['WATER3'] if os.environ.get('WATER3') else ''      # the creek's level ripples, a or b (js/water2.js); a draft until his yes
+WATER3 = ('&water3=' + os.environ['WATER3'] if os.environ.get('WATER3') else '') + ('&creek2=1' if os.environ.get('CREEK2') else '')      # the creek's level ripples, a or b (js/water2.js); a draft until his yes
 
 
 def open_area(b, id, errors):
