@@ -96,6 +96,6 @@ static func refresh(p: PlayerModel) -> void:
 		var tr: Dictionary = Bags.item(p.worn[slot].id).tricks
 		var mine: Variant = tr.get(String(p.cls.id), tr.get("all"))
 		if mine is Dictionary:
-			p.tricks.append(mine)
+			p.tricks.append((mine as Dictionary).merged({"item": Bags.item(p.worn[slot].id).display_name}))
 	p.hp = minf(p.hp, p.max_hp())
 	p.mp = minf(p.mp, p.max_mp())

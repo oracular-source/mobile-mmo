@@ -87,9 +87,7 @@ static func _notice(s: GameState, m: MobModel, p: PlayerModel, pay: Dictionary) 
 static func _world_reactions(s: GameState, m: MobModel, p: PlayerModel) -> void:
 	for t: Dictionary in p.tricks:                   # the Gnawed Ring (combat.js:203): a rat killed heals a little
 		if t.has("rats") and String(m.type) in RATS and not p.dead:
-			var h := maxi(1, Rules.js_round(p.max_hp() * float(t.rats)))
-			p.hp = minf(p.max_hp(), p.hp + h)
-			s.events.emit(&"healed", {"player": p.id, "amount": h})
+			Tricks.mend(s, p, t, float(t.rats))
 	_tally(s, m, p)
 	for f in s.world_reactions:
 		f.call(s, m, p)

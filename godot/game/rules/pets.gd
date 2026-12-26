@@ -358,7 +358,8 @@ static func _fight(s: GameState, p: PlayerModel, q: PetModel, t: MobModel, dt: f
 	q.set_pose(&"swing", s.time)
 	s.events.emit(&"pet_swing", {"player": p.id, "pet": q.id, "mob": t.id})
 	var roll: Array = s.tuning.raw.ROLL.pet
-	var hit := q.dmg * s.rng.rr(roll[0], roll[1]) * (1.0 + p.stat(&"intelligence") * DAMAGE_PER_INT)
+	var hit := q.dmg * s.rng.rr(roll[0], roll[1]) * (1.0 + p.stat(&"intelligence") * DAMAGE_PER_INT) * q.first_hit
+	q.first_hit = 1.0
 	var near_it: Array[MobModel] = []
 	if p.buff(&"burnout") > 0.0 and p.pet_splash > 0.0:
 		near_it = s.mobs_within(t.pos(), SPLASH_REACH, false, t)

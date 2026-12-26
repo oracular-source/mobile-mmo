@@ -62,6 +62,19 @@ static func weaken(s: GameState, m: MobModel, x: float, secs: float) -> void:
 	s.events.emit(&"weakened", {"mob": m.id, "secs": m.weak_t})
 
 
+## It turns to you: your threat goes above everyone else's, your own pets' too.
+static func turn_to(s: GameState, p: PlayerModel, m: MobModel) -> void:
+	var top := 0.0
+	for pid: int in m.threat:
+		if pid != p.id:
+			top = maxf(top, m.threat[pid])
+	for pid: int in m.pet_threat:
+		top = maxf(top, m.pet_threat[pid])
+	m.threat[p.id] = maxf(m.threat.get(p.id, 0.0), top + 40.0)
+	Combat.engage(s, m, p)
+	s.events.emit(&"taunted", {"mob": m.id, "player": p.id})
+
+
 ## A monster's own spell breaks off, and its next one waits `push` seconds longer.
 static func break_cast(s: GameState, m: MobModel, push: float) -> void:
 	m.cast_break = push
@@ -126,15 +139,7 @@ class TauntKind:
 				if m.state == &"chase":
 					hit.append(m)
 		for m in hit:
-			var top := 0.0
-			for pid: int in m.threat:
-				if pid != p.id:
-					top = maxf(top, m.threat[pid])
-			for pid: int in m.pet_threat:                 # your own pets too
-				top = maxf(top, m.pet_threat[pid])
-			m.threat[p.id] = maxf(m.threat.get(p.id, 0.0), top + 40.0)
-			Combat.engage(s, m, p)
-			s.events.emit(&"taunted", {"mob": m.id, "player": p.id})
+			AbilityKinds.turn_to(s, p, m)
 			if a.params.has("weak"):
 				AbilityKinds.weaken(s, m, float(a.params.weak), float(a.params.get("weakT", 0.0)))
 

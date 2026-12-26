@@ -257,7 +257,7 @@ func _slot_look(p: PlayerModel, b: BarButton) -> int:
 func _shade_of(p: PlayerModel, b: BarButton) -> int:
 	if b.ab == null or p.lvl < b.ab.level:
 		return 0
-	var full := b.ab.cooldown_at(p.lvl)
+	var full := Tricks.cooldown(p, b.ab)
 	var part: float = p.cds.get(b.ab.id, 0.0) / full if full > 0.0 else 0.0
 	if Cast.is_main(p, b.ab):
 		part = maxf(part, p.swing_t / state.tuning.gcd)

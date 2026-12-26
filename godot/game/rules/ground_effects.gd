@@ -15,7 +15,7 @@ static func lay(s: GameState, p: PlayerModel, a: AbilityDef, at: Vector2, mult: 
 	remove_all(s, p.id, &"circle")
 	var every := float(a.params.get("tick", 1.0))
 	return _add(s, p, a, &"circle", at, {
-		"r": a.radius, "t": Rules.at(a, a.duration, p.lvl), "next": every, "every": every,
+		"r": a.radius, "t": Rules.at(a, a.duration, p.lvl) + Tricks.ground_longer(p, a), "next": every, "every": every,
 		"heal": Rules.ab_val(a, &"heal", p.lvl) * mult, "dmg": Rules.ab_val(a, &"damage", p.lvl) * mult,
 		"all": a.params.has("all"),                          # hurts any monster, not just the undead
 		"team": float(a.params.get("team", 0.0)),            # the share of the heal friends get
@@ -122,6 +122,9 @@ static func _tick_trap(s: GameState, p: PlayerModel, g: Dictionary) -> void:
 	for m in hit:
 		var roll := s.rng.rr(s.tuning.roll_soft.x, s.tuning.roll_soft.y)
 		Combat.hit_mob(s, m, g.dmg * roll * (1.0 - m.def.armor), &"direct", g.name, p)
+		if g.has("again"):                              # a Ranger's pink: a second, smaller spike
+			var small := s.rng.rr(s.tuning.roll_soft.x, s.tuning.roll_soft.y)
+			Combat.hit_mob(s, m, g.dmg * g.again * small * (1.0 - m.def.armor), &"direct", g.name, p)
 		if not m.dead and g.knock > 0.0 and m.def.rank != MonsterDef.Rank.BOSS:
 			MoveKinds.knock_back(s, m, g.knock, at)
 	if not first.dead:

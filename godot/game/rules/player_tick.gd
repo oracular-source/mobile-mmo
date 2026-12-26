@@ -106,6 +106,8 @@ static func goal_step(s: GameState, p: PlayerModel, run: float, dt: float) -> vo
 ## Shields and fork charges running out (update.js:78-89).
 static func _timers(s: GameState, p: PlayerModel, dt: float) -> void:
 	p.ward_t = maxf(0.0, p.ward_t - dt)
+	p.hide_t = maxf(0.0, p.hide_t - dt)
+	p.hide_wait = maxf(0.0, p.hide_wait - dt)
 	p.spare_t = maxf(0.0, p.spare_t - dt)
 	if p.over_shield_t > 0.0:
 		p.over_shield_t -= dt

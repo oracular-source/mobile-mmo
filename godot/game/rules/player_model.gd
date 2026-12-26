@@ -100,7 +100,9 @@ var copper: int = 0
 var bags: Array[Dictionary] = Bags.empty()   # 16 squares: {} or {id, n, lv}; only bags.gd changes them
 var worn: Dictionary = {}            # slot -> {id, n, lv, e}; only gear.gd and town/services.gd change it
 var stats: Dictionary = {}           # stat -> the sum of what is worn (gear.gd refresh)
-var tricks: Array = []               # the tricks of worn pinks that work for this class
+var tricks: Array = []               # the tricks of worn pinks that work for this class (tricks.gd)
+var hide_t: float = 0.0              # Old Scar's Hide Grips: hardened for this long, and seconds until they can again
+var hide_wait: float = 0.0
 var over: Array[Dictionary] = []     # items waiting for a free square
 var loot_mem: Dictionary = {"first": {}, "dry": {}, "blue_at": {}, "got": {}}   # got: blues and pinks that ever reached you (journal.gd)
 # --- town life (rules/town/) ---

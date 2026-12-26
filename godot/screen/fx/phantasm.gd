@@ -110,6 +110,10 @@ func new_area() -> void:
 
 
 func show(p: PlayerModel, v: ActorView) -> void:
+	for id: int in _doubles.keys():                       # whoever cast it is someone else now (a class switch)
+		if home.state.player(id) == null:
+			_doubles[id].queue_free()
+			_doubles.erase(id)
 	var d: Double = _doubles.get(p.id)
 	if p.decoy == null:
 		if d and d.visible:

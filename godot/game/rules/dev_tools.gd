@@ -25,6 +25,14 @@ static func horse(s: GameState, p: PlayerModel) -> void:
 	Mounts.give(s, p, &"dev")
 
 
+## Every pink with a trick for your class, into your bags.
+static func pinks(s: GameState, p: PlayerModel) -> void:
+	for f in ResourceLoader.list_directory("res://game/data/generated/items"):
+		var it := load("res://game/data/generated/items/" + f) as ItemDef
+		if it and Gear.can_wear(p, it.id) and (it.tricks.has(String(p.cls.id)) or it.tricks.has("all")):
+			Bags.give(s, p, it.id, 1, 12)
+
+
 static func boss(s: GameState, p: PlayerModel, type: StringName) -> void:
 	var b: Dictionary = BOSSES.get(type, {})
 	if b.is_empty() or not AreaStore.has(b.area) or not s.travel.is_empty():

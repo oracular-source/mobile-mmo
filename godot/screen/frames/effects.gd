@@ -8,7 +8,7 @@ extends RefCounted
 const LONG := 3600.0                     # a stance or Hide: no clock
 const PRIOR_GRIP := preload("res://game/rules/bosses/prior.gd").MIRE_SLOW
 const OWN := {&"sprint": ["speed", "#7dbbd0", "Sprint"], &"laststand": ["heart", "#ffd27a", "Last Stand"]}
-const PLAIN_DOT := {&"bleed": ["dagger", "#ff8a80"], &"burn": ["flame", "#ff9a4a"]}
+const PLAIN_DOT := {&"bleed": ["dagger", "#ff8a80"], &"burn": ["flame", "#ff9a4a"], &"trick": ["drip", "#ff9de2"]}
 
 static var _buffs := {}                  # buff id -> [icon, colour, name], learned from the classes in play
 
@@ -30,6 +30,8 @@ static func on_you(s: GameState, p: PlayerModel) -> Array[Dictionary]:
 	for h in p.hots:                                      # Renew and its kind: the web game never showed these
 		var a := _any(s, p, h.id)
 		_add(out, "hot%s%d" % [h.id, h.get("by", p.id)], a.icon if a else &"renew", a.color if a else Color("#7dffa6"), h.name, h.t)
+	if p.hide_t > 0.0:                                    # Old Scar's Hide Grips
+		_add(out, "thick", "shield", Color("#ff9de2"), "Thick hide", p.hide_t)
 	if p.over_shield > 0.0:
 		_add(out, "over", "shield", Color("#9be37a"), "Shielded", p.over_shield_t)
 	var hold: float = p.cls.params.get("holdLine", 0.0)     # Warrior: how much Hold the Line is saving you

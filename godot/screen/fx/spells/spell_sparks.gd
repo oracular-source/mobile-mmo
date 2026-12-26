@@ -38,6 +38,11 @@ func heard(kind: StringName, d: Dictionary) -> void:
 			_built[d.player] = d.n
 		&"taunted":
 			_on(state.mob(d.mob), -8, state.player(d.player).ability(state.player(d.player).pose_ability).color, 8, false)
+		&"trick":                                # a pink did its small thing
+			if d.has("x"):
+				_at(Vector2(d.x, d.y - 6.0), ICE, 10, true)
+			else:
+				_on(state.mob(d.mob) if d.has("mob") else state.player(d.player), -8, PINK, 6, true)
 		&"shattered":
 			_on(state.mob(d.mob), -6, ICE, 16, true, _late(state.player(d.get("player", home.me))))
 		&"charmed":

@@ -73,7 +73,7 @@ static func try_cast(s: GameState, p: PlayerModel, a: AbilityDef, source: Source
 	var why := check(s, p, a)
 	if why == &"" and a.toggle and p.buff(a.buff) > 0.0:
 		p.buffs[a.buff] = 0.0                          # WAR2: back to Battle Stance
-		p.cds[a.id] = a.cooldown_at(p.lvl)
+		p.cds[a.id] = Tricks.cooldown(p, a)
 		s.events.emit(&"buff_off", {"player": p.id, "buff": a.buff})
 		return &""
 	var kind := AbilityKinds.of(a.kind.id) if a else null
@@ -137,9 +137,9 @@ static func try_cast(s: GameState, p: PlayerModel, a: AbilityDef, source: Source
 	var cost := Rules.mana_cost(s.tuning, p.cls, a, p.lvl) * grace.y
 	if a.cast_time <= 0.0:
 		p.mp -= cost
-		p.cds[a.id] = a.cooldown_at(p.lvl)
+		p.cds[a.id] = Tricks.cooldown(p, a)
 		if a.params.has("charges") and p.spare_t <= 0.0:   # Double Hop: a second one waits in store
-			p.spare_t = a.cooldown_at(p.lvl)
+			p.spare_t = Tricks.cooldown(p, a)
 			p.cds[a.id] = SPARE_WAIT
 		land(s, p, a, t)
 	else:
@@ -188,6 +188,7 @@ static func land(s: GameState, p: PlayerModel, a: AbilityDef, t: MobModel) -> vo
 	p.pose_ability = a.id
 	p.set_pose(&"swing" if a.melee else &"cast", s.time)
 	s.events.emit(&"cast", {"player": p.id, "ability": a.id, "target": t.id if t else -1, "friend": p.cast_for if Friends.can_give(a) else -1})
+	var was := Tricks.before(s, p, a)
 	var mult := Rules.power(p, a)
 	if a.melee and p.buff(&"stance") > 0.0 and p.stance_hit > 0.0:
 		mult *= p.stance_hit
@@ -201,6 +202,7 @@ static func land(s: GameState, p: PlayerModel, a: AbilityDef, t: MobModel) -> vo
 		return
 	Passives.landed(s, p, a, t)
 	AbilityKinds.of(a.kind.id).apply(s, p, a, t, mult)
+	Tricks.landed(s, p, a, t, was)
 
 
 ## One roll for the whole ability, except: taunts and sure hits never miss, a Backstab they didn't see coming neither, and
@@ -239,7 +241,7 @@ static func tick(s: GameState, p: PlayerModel, dt: float, moving: bool) -> void:
 					s.events.emit(&"cast_failed", {"player": p.id, "ability": a.id, "why": &"no_mana"})
 				else:
 					p.mp -= cost
-					p.cds[a.id] = a.cooldown_at(p.lvl)
+					p.cds[a.id] = Tricks.cooldown(p, a)
 					p.from_hide = false
 					land(s, p, a, t)
 	p.gcd = maxf(0.0, p.gcd - dt)

@@ -190,6 +190,7 @@ static func hurt_player(s: GameState, m: MobModel, p: PlayerModel, o: Dictionary
 	if p.sit:
 		dmg *= 1.25
 		p.sit = false
+	dmg = Tricks.harden(s, p, dmg)
 	var n := maxi(1, Rules.js_round(dmg))
 	if p.ward_t > 0.0 and n >= p.max_hp() * Defence.BIG_HIT:   # Warding Renew
 		p.ward_t = 0.0

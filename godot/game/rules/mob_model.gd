@@ -57,6 +57,7 @@ var waves_done: int = 0              # how many of its calls for adds it has mad
 var called: bool = false             # the Pale Rat has called its friends
 var friend_id: int = -1              # who it runs to
 var glanced: Dictionary = {}         # player id -> true: told that hits glance off this one's shell
+var bitten: Dictionary = {}          # player id -> true: Greyfang's Tooth has had its bite (tricks.gd)
 var crack: float = 0.0
 var lost: float = 0.0
 var fled: bool = false
