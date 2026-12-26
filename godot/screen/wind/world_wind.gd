@@ -70,6 +70,7 @@ var _tuft_x := PackedFloat32Array()
 var _lean := PackedInt32Array()          # tuft, lean: those bent this frame
 var _bent: Array = []                    # [top, height, [Rect2, Rect2], [Vector2, Vector2]] per kind
 var _flats: Array[Flat] = []
+var _touch: WindTouch                   # ruffled water (null while that is a draft)
 
 
 class Over:
@@ -116,6 +117,7 @@ static func open(w: WorldView) -> WorldWind:
 		return null
 	var n := WorldWind.new()
 	n._load(w, dir)
+	n._touch = WindTouch.under(n, dir)
 	w.add_child(n)
 	return n
 
@@ -321,6 +323,8 @@ func tick(dt: float) -> void:
 		_loose = _time + _roll(6, 13) * (1.0 if steady else 2.0)
 		_one_leaf()
 	_brushes()
+	if _touch:
+		_touch.tick()
 	var i := _act.size()
 	while i > 0:
 		i -= 1

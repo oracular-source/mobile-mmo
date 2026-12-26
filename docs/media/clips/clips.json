@@ -1,5 +1,35 @@
 [
  {
+  "version": "v1.002",
+  "date": "2026-12-26",
+  "lane": "art2",
+  "tag": "Wind",
+  "file": "v1.002-wind-creek.gif",
+  "title": "DRAFT: a gust over the creek, today on top, new below",
+  "note": "Short lines open and run with the gust, only where it is passing, then the water goes back to its own current.",
+  "ask": [
+   "1. Let the wind touch the water and the fires like this, in every outdoor area? My pick: yes, it is small and only happens during a gust."
+  ]
+ },
+ {
+  "version": "v1.002",
+  "date": "2026-12-26",
+  "lane": "art2",
+  "tag": "Wind",
+  "file": "v1.002-wind-pond.gif",
+  "title": "DRAFT: a gust over the graveyard's pond, today on top, new below",
+  "note": "The still pond shows it best. The wind is weaker here than at the crossroads. Part of question 1."
+ },
+ {
+  "version": "v1.002",
+  "date": "2026-12-26",
+  "lane": "art2",
+  "tag": "Wind",
+  "file": "v1.002-wind-fire.gif",
+  "title": "DRAFT: a gust over the crossroads campfire, today on top, new below",
+  "note": "The flame's tip leans a pixel or two and a few embers fly off, hot, then red, then gone. Lanterns stay as they are, they have glass. Part of question 1."
+ },
+ {
   "version": "v1.000",
   "date": "2026-12-26",
   "lane": "animation",

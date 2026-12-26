@@ -1433,3 +1433,8 @@ Replaces every older Skeleton King note above. Scripts: `tools/king2/draw.py` (k
 - **Folds bend but never close into a ring** (it read as a target): their waviness changes slowly from top to bottom.
 - **Dead grass** (graveyard) is pulled to its own dead brown, never greener. **Needles** stay as passed; only their worn earth changes.
 - **Past the map's edge** the dark woods leave out the road's worn rim along with the road, or thin brown lines show.
+
+### The wind touches things (ENV1a, DRAFT Dec 26, Godot only: `wind_touch.gd`, `flames.gd`)
+- **Water:** only where the gust's front is passing: one short level line at most per 11 x 5 px of water, in four patches of ten; it opens to 3-9 px, runs about 6 px with the wind and closes within a second (#3f6670, a brighter #6f9aa3 middle on some). Never over the bank.
+- **Fires:** the flame's top third leans 1-2 px, its foot stays; six embers off a campfire, up and downwind, pale, orange, red, gone in 0.9 s. Lanterns don't lean (glass). Indoors nothing: no wind there.
+- **Has to be seen at the game's size:** grass bending underfoot was built and dropped for that.

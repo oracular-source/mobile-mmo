@@ -41,6 +41,8 @@ class Glow:
 	var home := 0                 # 0 off screen, 1 over the darkness, 2 in the sort
 	var node: InSort
 	var out := false              # not burning now (put_out)
+	var lean := 0                 # px its tip leans in a gust, 0-2
+	var gust := 0.0               # seconds since the gust got here (its embers)
 	var low := 0.0                # guttering: how much of its top is gone, 0-1 (fx/bosses/rooms/fires.gd)
 
 
@@ -63,6 +65,7 @@ var _near: Array[ActorView] = []  # everyone in the depth sort
 var _sheet: Texture2D
 var _cap_layer := Node2D.new()
 var _t := 0.0
+var wind: WorldWind                # the area's wind, null = none (ENV1: a gust leans the open flames and takes embers off a campfire)
 var _stones := 0
 var _glint_n := -1                # the 3 s stretch its dice were rolled for: which stone, and when in it
 var _glint_on := -1
@@ -165,7 +168,8 @@ func _process(_d: float) -> void:
 		var k := posmod(floori(_t * g.fps + g.phase), g.frames) if g.kind != GLINT else _glint(g)
 		if g.kind == LAMP:
 			k = mini(k, 1)        # one beat in four is darker
-		if k != g.frame:
+		var blown := _blow(g) if wind and WindTouch.on else false
+		if k != g.frame or blown:
 			g.frame = k
 			if g.home == 2:
 				g.node.queue_redraw()
@@ -182,6 +186,44 @@ func _process(_d: float) -> void:
 			g.node.queue_redraw()
 	if caps:
 		_cap_layer.queue_redraw()
+
+
+## Does the gust lean this flame now? True: draw it again. Lamps have glass, the stall's stones don't burn.
+func _blow(g: Glow) -> bool:
+	if g.kind == LAMP or g.kind == GLINT:
+		return false
+	var a := wind.at(g.pos.x, g.pos.y) * wind.strength
+	var was := g.lean
+	g.lean = 2 if a > 0.6 and g.big else 1 if a > 0.25 else 0
+	var blew := g.gust > 0.0
+	g.gust = maxf(0.0, _gust_age(g)) if wind.blowing() else 0.0
+	return g.lean != was or g.big and (g.gust > 0.0 or blew)
+
+
+func _gust_age(g: Glow) -> float:
+	return wind._time - wind._arrives(g.pos.x, g.pos.y)
+
+
+## A few embers off a campfire while the gust passes: up and away with it, hot, then red, then gone.
+func _embers(on: Node2D, g: Glow) -> void:
+	for i in 6:
+		var t := g.gust - 0.1 - i * 0.17
+		if t <= 0.0 or t >= 0.9:
+			continue
+		var x := g.pos.x + (i * 7) % 4 - 1 + t * (26.0 + (i * 5) % 9) + sin(t * 9.0 + i * 2.1)
+		var y := g.pos.y - 6.0 - t * (17.0 - (i * 3) % 7) + t * t * 6.0
+		var c := PALE if t < 0.15 else HOT if t < 0.45 else RED
+		_px(on, floorf(x), floorf(y), 1, 1, Color(c, 1.0 if t < 0.6 else (0.9 - t) / 0.3))
+
+
+## A picture with its top blown over: the upper part one or two pixels along, the foot where it was.
+func _strip(on: Node2D, g: Glow, k: int, cut: float) -> void:
+	var h := g.size.y - cut
+	var bands: Array = [[0.0, h, 0]] if g.lean == 0 else [[0.0, ceilf(h * 0.35), g.lean], [ceilf(h * 0.35), ceilf(h * 0.7), 1 if g.lean > 1 else 0], [ceilf(h * 0.7), h, 0]]
+	for b: Array in bands:
+		if b[1] > b[0]:
+			on.draw_texture_rect_region(_sheet, Rect2(g.pos + g.off + Vector2(b[2], cut + b[0]), Vector2(g.size.x, b[1] - b[0])),
+				Rect2(k * g.size.x, g.strip_y + cut + b[0], g.size.x, b[1] - b[0]))
 
 
 ## Which star shows on this stone now, -1 = none.
@@ -263,18 +305,19 @@ func draw_flame(on: Node2D, g: Glow) -> void:
 	var k := g.frame
 	if g.kind == GLINT and k < 0:
 		return
+	if g.big and g.gust > 0.0:
+		_embers(on, g)
 	match g.kind:
 		STRIP, GLINT:
 			var cut := roundf(g.low * g.size.y)
-			on.draw_texture_rect_region(_sheet, Rect2(g.pos + g.off + Vector2(0, cut), g.size - Vector2(0, cut)),
-				Rect2(k * g.size.x, g.strip_y + cut, g.size.x, g.size.y - cut))
+			_strip(on, g, k, cut)
 		TINY:
-			_px(on, x, y - 2 - (1 if k == 1 else 0), 1, 2, HOT)
+			_px(on, x + g.lean, y - 2 - (1 if k == 1 else 0), 1, 2, HOT)
 			_px(on, x, y - 1, 1, 1, PALE)
 		LAMP:
 			_px(on, x + 4, y - 4, 2, 3, LAMP_ON if k else HOT)
 		FIRE:
-			_px(on, x - 1, y - 4 - (1 if k == 1 else 0), 3, 4, RED)
+			_px(on, x - 1 + (1 if g.lean else 0), y - 4 - (1 if k == 1 else 0), 3, 4, RED)
 			if g.big:
 				_px(on, x - 2, y - 2, 5, 2, RED)
 			_px(on, x, y - 3, 1, 2, HOT)

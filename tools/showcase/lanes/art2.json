@@ -3,43 +3,34 @@
  "title": "Art 2 lane",
  "clips": [
   {
-   "version": "v0.997",
+   "version": "v1.002",
    "date": "2026-12-26",
    "lane": "art2",
-   "tag": "Ground",
-   "file": "v0.997-boarcave-way.gif",
-   "title": "DRAFT: the way into the boar cave, today and new",
-   "note": "It switches back and forth. Same room, same light: the road's folds on the slope down, split hoof prints where the boars walk, broken earth walls like the rat tunnel's.",
+   "tag": "Wind",
+   "file": "v1.002-wind-creek.gif",
+   "title": "DRAFT: a gust over the creek, today on top, new below",
+   "note": "Short lines open and run with the gust, only where it is passing, then the water goes back to its own current.",
    "ask": [
-    "1. Use this look in the boar cave, floor, walls and boulders? My pick: yes, it was the last floor still in the old style."
+    "1. Let the wind touch the water and the fires like this, in every outdoor area? My pick: yes, it is small and only happens during a gust."
    ]
   },
   {
-   "version": "v0.997",
+   "version": "v1.002",
    "date": "2026-12-26",
    "lane": "art2",
-   "tag": "Ground",
-   "file": "v0.997-boarcave-back.gif",
-   "title": "DRAFT: the back of the boar cave, today and new",
-   "note": "Still as dark as you asked for. Earth is rooted up round the straw and by the walls; boulders and pillars have no black line. Part of question 1."
+   "tag": "Wind",
+   "file": "v1.002-wind-pond.gif",
+   "title": "DRAFT: a gust over the graveyard's pond, today on top, new below",
+   "note": "The still pond shows it best. The wind is weaker here than at the crossroads. Part of question 1."
   },
   {
-   "version": "v0.997",
+   "version": "v1.002",
    "date": "2026-12-26",
    "lane": "art2",
-   "tag": "Ground",
-   "file": "v0.997-boarcave-mouth.gif",
-   "title": "DRAFT: the cave's mouth in Wolfwood, today and new",
-   "note": "Only the black lines round its rocks change. Part of question 1."
-  },
-  {
-   "version": "v0.997",
-   "date": "2026-12-26",
-   "lane": "art2",
-   "tag": "Ground",
-   "file": "v0.997-crypt-bones.gif",
-   "title": "IN GAME: the crypt's corner bones, before and now",
-   "note": "The old skulls sat on little black squares. All four corners have proper bones now."
+   "tag": "Wind",
+   "file": "v1.002-wind-fire.gif",
+   "title": "DRAFT: a gust over the crossroads campfire, today on top, new below",
+   "note": "The flame's tip leans a pixel or two and a few embers fly off, hot, then red, then gone. Lanterns stay as they are, they have glass. Part of question 1."
   }
  ],
  "sub": "Only new work you haven't passed yet. Each question sits right under its clip. Once you pass something, it leaves this page."

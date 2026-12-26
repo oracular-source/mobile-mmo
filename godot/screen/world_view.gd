@@ -106,6 +106,7 @@ func _set_fires() -> void:
 	flames.set_script(FlamesScript)
 	add_child(flames)
 	flames.setup(meta, area_id, sorted)
+	flames.wind = wind
 	var area_glow := AreaGlow.new()
 	add_child(area_glow)
 	area_glow.setup(meta, area_id)
