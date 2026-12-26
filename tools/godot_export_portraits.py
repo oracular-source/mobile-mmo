@@ -34,7 +34,7 @@ def main() -> None:
         b = p.chromium.launch(executable_path=area.CHROME)
         pg = b.new_page()
         pg.set_default_timeout(120000)
-        pg.goto(f'http://127.0.0.1:{area.PORT}/index.html?debug&old3=1&road3=1&grass3=1&film&area=crossroads', wait_until='load')
+        pg.goto(f'http://127.0.0.1:{area.PORT}/index.html?debug&old3=1&road3=1&grass3=1&tun4=1&film&area=crossroads', wait_until='load')
         pg.wait_for_function('window.__game')
         got = pg.evaluate(JS, [types, FRESH])
         b.close()

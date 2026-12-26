@@ -99,7 +99,7 @@ def open_area(b, id, errors):
     pg = b.new_page(viewport={'width': 390, 'height': 844})
     pg.set_default_timeout(300000)
     pg.on('pageerror', lambda e: errors.append(str(e)))
-    pg.goto('http://127.0.0.1:%d/index.html?debug&old3=1&road3=1&grass3=1&film&area=%s%s' % (area.PORT, id, WATER3), wait_until='load')
+    pg.goto('http://127.0.0.1:%d/index.html?debug&old3=1&road3=1&grass3=1&tun4=1&film&area=%s%s' % (area.PORT, id, WATER3), wait_until='load')
     pg.wait_for_function('window.__game')
     pg.evaluate('startGame()')
     t0 = time.time()

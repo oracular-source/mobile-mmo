@@ -9,7 +9,9 @@
   "note": "First the way in, then Gnawbone's den. The mudslide's folds run on into the room, along the walls and in patches; the worn paths stay smooth. Same darkness, a hair warmer.",
   "ask": [
    "1. Use this floor in the rat tunnel? My pick: yes, the slide you come down now runs into the ground it lands on."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.986",
