@@ -9,7 +9,9 @@
   "note": "Road: the mudslide's own clay colours, broken folds and clods, heaviest by the hole and calmer at the crossing. Grass: same patches and darkness, with softer edges, lit blades and shaded undersides; bare spots are the same dirt as the road.",
   "ask": [
    "1. Put this road and grass everywhere in Zone 1? My pick: yes to both, as a set."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.977",
