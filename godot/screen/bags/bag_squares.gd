@@ -5,6 +5,8 @@ extends TapArea
 ## left, better / worse / the same top right, star bottom left, count or +N bottom right.
 
 signal chosen(i: int)
+signal quick(i: int)                     # PC: right-click or double-click
+signal dropped(from: int, to: int)       # PC: dragged from one square onto another
 
 const COLS := 6
 const GAP := 9.4
@@ -23,12 +25,56 @@ var items: Array[Dictionary] = []
 var marks: Array[String] = []            # against what's worn: up, down, same or nothing
 var stars: Dictionary = {}               # item kinds with a star
 var picked := -1
+var hover := -1                          # PC: the mouse is over it
+var can_drag := false
+var _carry := -1
+var _carry_at := Vector2.ZERO
+
+
+func index_at(p: Vector2) -> int:
+	for i in rects.size():
+		if rects[i].grow(GAP / 2.0).has_point(p):
+			return i
+	return -1
+
+
+## The mouse's own ways, on a PC; the rest is TapArea's.
+func _gui_input(e: InputEvent) -> void:
+	if Pc.on:
+		if e is InputEventMouseButton and e.pressed and (e.button_index == MOUSE_BUTTON_RIGHT or e.button_index == MOUSE_BUTTON_LEFT and e.double_click):
+			accept_event()
+			_finger = -1                         # the second click of two isn't a tap too
+			var i := index_at(e.position)
+			if i >= 0:
+				quick.emit(i)
+			return
+		if can_drag and e is InputEventScreenDrag and e.index == _finger:
+			accept_event()
+			if _carry < 0 and e.position.distance_to(_from) > UiScroll.SLOP:
+				var i := index_at(_from)
+				if i >= 0 and i < items.size() and not items[i].is_empty():
+					_carry = i
+			_carry_at = e.position
+			if _carry >= 0:
+				queue_redraw()
+			return
+		if e is InputEventScreenTouch and not e.pressed and _carry >= 0:
+			accept_event()
+			var from := _carry
+			_carry = -1
+			_finger = -1
+			queue_redraw()
+			var to := index_at(e.position)
+			if to >= 0 and to != from:
+				dropped.emit(from, to)
+			return
+	super(e)
 
 
 func _init() -> void:
-	tapped.connect(func(at: Vector2) -> void:
+	tapped.connect(func(spot: Vector2) -> void:
 		for i in rects.size():
-			if rects[i].grow(GAP / 2.0).has_point(at):
+			if rects[i].grow(GAP / 2.0).has_point(spot):
 				chosen.emit(i)
 				return)
 
@@ -69,7 +115,7 @@ func _draw() -> void:
 		var it := UiTheme.item(items[i].id) if full else null
 		var edge := UiTheme.IRON_DIM if not full else UiTheme.rarity_color(it.rarity if it else &"common")
 		draw_rect(rects[i], edge)
-		draw_rect(rects[i].grow(-2), UiTheme.WELL_FULL if full else UiTheme.WELL)
+		draw_rect(rects[i].grow(-2), UiTheme.WELL_PICKED if full and i == hover else UiTheme.WELL_FULL if full else UiTheme.WELL)
 		if i == picked:
 			draw_rect(rects[i].grow(-2), UiTheme.PICKED)
 			draw_rect(rects[i].grow(-6), UiTheme.WELL_PICKED)
@@ -102,6 +148,8 @@ func _draw() -> void:
 	for i in bare:
 		draw_multiline_string(font, rects[i].position + Vector2(5, 34), UiTheme.item_name(items[i].id),
 			HORIZONTAL_ALIGNMENT_CENTER, rects[i].size.x - 10, 18, 3, UiTheme.INK)
+	if _carry >= 0 and _carry < items.size() and not items[_carry].is_empty():
+		UiTheme.draw_icon(self, items[_carry].id, _carry_at, ICON)
 
 
 ## A star by hand: Godot's font has none. full = filled in.

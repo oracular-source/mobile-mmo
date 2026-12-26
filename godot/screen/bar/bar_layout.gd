@@ -1,7 +1,7 @@
 class_name BarLayout
 extends RefCounted
 ## Where every button under your thumbs stands (js/ui.js buildControls, sideBar, autoPill), in page px, for each size, hand and
-## layout. Numbers are the web game's css px; `U` turns them into page px. Only places: action_bar.gd draws and hears them.
+## layout; on a PC one row along the bottom (js/pc.js pcLay). Numbers are the web game's css px; `U` turns them into page px. Only places: action_bar.gd draws and hears them.
 
 const U := UiTheme.CSS
 const GRID := {"S": [44, 38, 5, 10], "M": [54, 50, 6, 11], "L": [62, 56, 6, 12]}   # width, height, gap, letters
@@ -33,12 +33,51 @@ func build(page: Vector2, settings: GameSettings, pets: Array[int], has_pet: boo
 	var g: Array = GRID.get(size, GRID.S)
 	letters = roundi(g[3] * U)
 	pad = Rect2()
+	if Pc.on:
+		_pc(pets, has_pet, breaking, horse)
+		return
 	if settings.at(&"scheme") == "pad":
 		_round(PAD.get(settings.at(&"padSize"), PAD.M), BTN.get(size, BTN.S), map_foot, horse)
 		_side(g, SIDE.get(size, SIDE.S), BASE + 168.0, pets, has_pet, breaking)
 	else:
 		_grid(g, BTN.get(size, BTN.S), horse)
 		_side(g, SIDE.get(size, SIDE.S), -1.0, pets, has_pet, breaking)
+
+
+## One row of eight in the bottom centre; the sword on its left, Sit and the pets' orders on its right, their pictures over those.
+## Menu and Mount stand left of the minimap. No Back and Next: Tab does that.
+func _pc(pets: Array[int], has_pet: bool, breaking: bool, horse: bool) -> void:
+	const BW := 58.0
+	const BH := 54.0
+	const G := 5.0
+	const UP := 10.0
+	letters = 22
+	var mid := _page.x / U / 2.0
+	var y := _page.y / U - UP - BH
+	var put := func(what: StringName, x: float, w: float, n := 0, row := 0, h := BH) -> void:
+		_add(what, Rect2(roundf((mid + x) * U), roundf((y - row * (BH + G)) * U), roundf(w * U), roundf(h * U)), n)
+	var half := (8.0 * BW + 7.0 * G) / 2.0
+	for i in 8:
+		put.call(&"slot", -half + i * (BW + G), BW, i)
+	put.call(&"sword", -half - 2.0 * G - 50.0, 50.0)
+	var x := half + 2.0 * G
+	put.call(&"sit", x, 50.0)
+	if has_pet:
+		put.call(&"pet_attack", x + 50.0 + G, 56.0)
+		put.call(&"pet_back", x + 111.0 + G, 64.0)
+		var at := x
+		if pets.size() > 1:
+			put.call(&"pet_all", at, 40.0, 0, 1)
+			at += 40.0 + G
+		for id in pets:
+			put.call(&"pet", at, 44.0, id, 1)
+			at += 44.0 + G
+		if breaking:
+			put.call(&"pet_break", at, 50.0, 0, 1)
+	_add(&"menu", Rect2(_page.x - Pc.MENU_X - 79.0, Pc.EDGE, 79.0, 68.0))
+	if horse:
+		_add(&"mount", Rect2(_page.x - Pc.MENU_X - 79.0, Pc.EDGE + 77.0, 79.0, 60.0))
+	panel = Rect2(Vector2((mid - half - 2.0 * G - 50.0) * U, (y - 8.0 - PANEL.y) * U), PANEL * U)
 
 
 ## A box `off` css px from the edge your spell hand is on (other: from the opposite edge), `up` from the bottom.

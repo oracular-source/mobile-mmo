@@ -60,8 +60,8 @@ func setup(s: GameState, player_id: int) -> void:
 
 func layout(page_size: Vector2) -> void:
 	size = page_size
-	_panel.size.x = page_size.x - SIDE - (Minimap.SIZE.x + Minimap.RIGHT * 2 if _narrow else SIDE)
-	_panel.position.x = SIDE
+	_panel.size.x = Pc.TALK_W if Pc.on else page_size.x - SIDE - (Minimap.SIZE.x + Minimap.RIGHT * 2 if _narrow else SIDE)
+	_panel.position.x = Pc.EDGE if Pc.on else SIDE
 	if _panel.visible:
 		_fit()
 

@@ -3,6 +3,8 @@ extends UiWindow
 ## Gear & bags, Bank and Journal in one window (js/ui.js renderChar, css/bags.css): it fills the screen under the top frames, so your
 ## health stays in sight while you sort your gear. This file owns the tabs, what is picked, the card at the foot and every request to
 ## the rules; the pages are gear_page.gd, bank_page.gd and journal_page.gd. hud_windows.gd knows it under its three tabs' names.
+## On a PC it's a panel under the minimap, only as tall as what's in it; the card stands beside it, never over the bags, and the item
+## under the mouse shows its own with what you wear in that place under it (js/pc.js).
 ## Opened from your portrait; the townsfolk open the tab they need. The wizard's tour asks it `spot(what)`.
 
 signal wear_pressed(square: int)
@@ -14,6 +16,8 @@ const TABS := [[&"bags", "Gear & bags"], [&"bank", "Bank"], [&"journal", "Journa
 const TOP := 217.0                       # page px: under the frames and the quest line
 const TWICE_MS := 500                    # buttons change under your thumb, so a quick double tap must not press the next one
 const FOOT := 18.0
+const CARD_W := 506.0                    # PC: css #cdet, 270 wide
+const CARD_GAP := 11.0
 
 var tab := &"bags"
 var card := ItemCard.new()
@@ -30,6 +34,10 @@ var _news := ["", UiTheme.INK]           # what just happened, shown where the c
 var _breaking := false                   # tap gear to break it down
 var _near := -1                          # who is in reach, as last drawn
 var _acted := -TWICE_MS
+var _tip := ItemCard.new()               # PC: the item under the mouse...
+var _worn := ItemCard.new()              # ...and what you wear in its place
+var _hover := -1
+var _quick := false                      # done with a right-click: don't open its card after
 
 
 func _build() -> void:
@@ -42,10 +50,16 @@ func _build() -> void:
 	_tabs.picked.connect(func(v: Variant) -> void: turn_to(v))
 	_panel.add_child(_tabs)
 	_panel.add_child(card)
+	for c: ItemCard in [_tip, _worn]:
+		c.visible = false
+		c.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
+		_panel.add_child(c)
 	for c: Control in [gear, bank, journal]:
 		scroll.content.add_child(c)
 	gear.chosen.connect(_pick)
 	gear.asked.connect(_ask_all)
+	gear.squares.quick.connect(_quick_act)
+	gear.squares.dropped.connect(_dropped)
 	card.act.connect(_act)
 	bank.moved.connect(func(what: StringName, square: int) -> void: service_pressed.emit(what, square, &""))
 	journal.changed.connect(stale)
@@ -124,6 +138,8 @@ func toggle() -> void:
 
 
 func covers(p: Vector2) -> bool:
+	if Pc.on and is_open() and card.visible and Rect2(_panel.position + card.position, card.size).has_point(p):
+		return true
 	return super(p) or not is_open() and _button != null and Rect2(_button.position, _button.size).has_point(p)
 
 
@@ -176,7 +192,8 @@ func _heard(kind: StringName, d: Dictionary) -> void:
 				_news = [TownWords.line(kind, d), UiTheme.INK if kind == &"service" else UiTheme.WARN]
 			stale()
 		&"worn_changed":                   # the card follows the piece you just put on; taking one off leaves nothing to look at
-			_picked = Gear.SLOTS.find(d.slot) if d.id != &"" and tab == &"bags" else -1
+			_picked = Gear.SLOTS.find(d.slot) if d.id != &"" and tab == &"bags" and not _quick else -1
+			_quick = false
 			_entry = state.player(me).worn.get(d.slot, {})
 			_news[0] = ""
 			stale()
@@ -184,6 +201,9 @@ func _heard(kind: StringName, d: Dictionary) -> void:
 			if d.get("why", &"") == &"bags_full" and _picked >= 0:
 				card.why.text = "Your bags are full, so it has nowhere to go."
 				_place_card(false)
+			elif d.get("why", &"") == &"bags_full" and tab == &"bags":      # a right-click, no card open
+				_news = ["Your bags are full, so it has nowhere to go.", UiTheme.WARN]
+				stale()
 
 
 ## You stepped up to a townsperson, or away: other buttons.
@@ -191,6 +211,8 @@ func _watch(_delta: float) -> void:
 	var p := state.player(me)
 	if p and _in_reach(p) != _near:
 		stale()
+	if Pc.on:
+		_point()
 
 
 func _in_reach(p: PlayerModel) -> int:
@@ -230,10 +252,14 @@ func _fill(top_again: bool) -> void:
 		card.visible = true
 	_place_card(top_again)
 	_tell()
+	_hover = -2                              # read again what is under the mouse
 
 
 ## The card stands on the foot of the window and the page above it makes room; the picked square stays in sight.
 func _place_card(top_again: bool) -> void:
+	if Pc.on:
+		_place_pc(top_again)
+		return
 	var bottom := _panel_h() - FOOT
 	var full := bottom - _top_h
 	if card.visible:
@@ -245,6 +271,105 @@ func _place_card(top_again: bool) -> void:
 	if tab == &"bags" and _picked >= 0:
 		var r := gear.squares.rects[_picked]
 		scroll.show_part(r.position.y, r.size.y)
+
+
+## PC: the panel as tall as its page, up to the spell bar; the card to its left.
+func _place_pc(top_again: bool) -> void:
+	_panel.size.y = minf(_panel_h(), _top_h + scroll.tall + FOOT)
+	scroll.size.y = _panel.size.y - FOOT - _top_h
+	scroll.fit(scroll.tall, top_again)
+	if card.visible:
+		card.fit(CARD_W, size.y - Pc.WIN_Y - Pc.WIN_FLOOR)
+		card.position = Vector2(-CARD_GAP - CARD_W, 0)
+	_panel.queue_redraw()
+
+
+func _stand(room: float) -> void:
+	super(room)
+	if Pc.on:
+		_place_pc(false)
+
+
+## PC: which item the mouse is on, and its card.
+func _point() -> void:
+	var i := -1
+	if tab == &"bags" and get_viewport().gui_get_hovered_control() == gear.squares and gear.squares._carry < 0:
+		i = gear.squares.index_at(gear.squares.get_local_mouse_position())
+		if i >= 0 and gear.squares.items[i].is_empty():
+			i = -1
+	if i == _hover:
+		return
+	_hover = i
+	gear.squares.hover = i
+	gear.squares.queue_redraw()
+	_tip.visible = false
+	_worn.visible = false
+	var p := state.player(me)
+	var on := i if i != _picked else -1          # the one you clicked already shows its card, with the buttons
+	var from := on if on >= 0 else _picked
+	if from < 0 or p == null or tab != &"bags":
+		return
+	var n := Gear.SLOTS.size()
+	var b := gear.squares.items[from]
+	var it := UiTheme.item(b.id)
+	var slot: StringName = Gear.SLOTS[from] if from < n else &""
+	if on >= 0:
+		_tip.look(state, p, b, slot, "Right-click: take off · Drag to your bags" if slot != &"" else "Right-click: sell" if Services.can_sell(state, p) and not p.keep.has(StringName(b.id)) \
+			else "Right-click: equip · Drag onto its slot" if it and it.slot != &"" and Gear.can_wear(p, it.id) else "Click for options")
+		_tip.fit(CARD_W)
+		_tip.visible = true
+	if slot == &"" and it and it.slot != &"" and p.worn.has(it.slot):
+		_worn.look(state, p, p.worn[it.slot], it.slot, "", true)
+		_worn.fit(CARD_W)
+		_worn.visible = true
+	# Under the clicked card if there is one, else level with the square; what you wear right under it.
+	var tall := (_tip.size.y + CARD_GAP if _tip.visible else 0.0) + (_worn.size.y if _worn.visible else 0.0)
+	var room := size.y - _panel.position.y - 8.0
+	var x := -CARD_GAP - CARD_W
+	var y := card.position.y + card.size.y + CARD_GAP if card.visible else (_panel.get_global_transform().affine_inverse() * (gear.squares.get_global_transform() * gear.squares.rects[from].position)).y
+	if y + tall > room:
+		if card.visible:                         # no room under it: a column further out
+			x -= CARD_GAP + CARD_W
+			y = 0.0
+		else:
+			y = maxf(8.0 - _panel.position.y, room - tall)
+	_tip.position = Vector2(x, y)
+	_worn.position = Vector2(x, y + (_tip.size.y + CARD_GAP if _tip.visible else 0.0))
+
+
+## PC: right-click or double-click: wear it, take it off, or sell it while a shop is near.
+func _quick_act(i: int) -> void:
+	var p := state.player(me)
+	var b := gear.squares.items[i]
+	if p == null or b.is_empty() or _breaking or _twice():
+		return
+	var n := Gear.SLOTS.size()
+	_picked = -1
+	_entry = {}
+	_news[0] = ""
+	if i < n:
+		_quick = true
+		unwear_pressed.emit(Gear.SLOTS[i])
+	elif Services.can_sell(state, p):
+		if not p.keep.has(StringName(b.id)):
+			service_pressed.emit(&"sell", i - n, &"")
+	elif UiTheme.item(b.id) and UiTheme.item(b.id).slot != &"" and Gear.can_wear(p, b.id):
+		_quick = true
+		wear_pressed.emit(i - n)
+	_fill(false)
+
+
+## PC: a piece dragged from your bags onto your gear, or off you onto the bags.
+func _dropped(from: int, to: int) -> void:
+	var n := Gear.SLOTS.size()
+	if (from < n) == (to < n) or _breaking or _twice():
+		return
+	var p := state.player(me)
+	var b := gear.squares.items[from]
+	if from < n:
+		unwear_pressed.emit(Gear.SLOTS[from])
+	elif p and UiTheme.item(b.id) and UiTheme.item(b.id).slot != &"" and Gear.can_wear(p, b.id):
+		wear_pressed.emit(from - n)
 
 
 func _pick(i: int) -> void:
@@ -274,6 +399,7 @@ func _twice() -> bool:
 func _act(what: StringName) -> void:
 	if _picked < 0 or _twice():
 		return
+	_quick = false
 	var worn := _picked < Gear.SLOTS.size()
 	var slot: StringName = Gear.SLOTS[_picked] if worn else &""
 	var square := -1 if worn else _picked - Gear.SLOTS.size()

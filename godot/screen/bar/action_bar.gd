@@ -27,8 +27,8 @@ var me := -1
 var minimap: Control                 # with the round pad, sword and Menu stand under it
 var arranging := false
 var panel := SwordPanel.new()
-## Key names on the buttons: only where there is no touch screen.
-var show_keys := not DisplayServer.is_touchscreen_available()
+## Key names on the buttons: only with a keyboard. (Not Godot's own touch screen question: with a mouse acting as a finger it says yes.)
+var show_keys := false
 
 var _lay := BarLayout.new()
 var _faces := Control.new()          # plates and pictures
@@ -71,6 +71,8 @@ func setup(s: GameState, player_id: int) -> void:
 		log_pressed.emit())
 	panel.said.connect(func(t: String, c: Color) -> void: said.emit(t, c))
 	settings.changed.connect(func(key: StringName) -> void:
+		if key in [&"spellKeys", &"petKeys"]:
+			_words.queue_redraw()
 		if key in LAID_BY:
 			_made_of = [])
 	s.events.listen(_on_event)
@@ -79,6 +81,7 @@ func setup(s: GameState, player_id: int) -> void:
 func layout(page: Vector2) -> void:
 	_page = page
 	size = page
+	show_keys = Pc.on
 	for layer: Control in [_faces, _shades, _words, _glow]:
 		layer.size = page
 	_made_of = []
@@ -318,7 +321,7 @@ func _draw_faces() -> void:
 				if not arranging:
 					UiIcons.draw(_faces, "h_menu", Color.WHITE, b.box.get_center(), 44)
 			&"mount":
-				UiIcons.draw(_faces, "h_horse", Color.WHITE, b.box.get_center() - Vector2(32, 0), 40)
+				UiIcons.draw(_faces, "h_horse", Color.WHITE, b.box.get_center() - Vector2(0 if Pc.on else 32, 0), 40)
 			&"pet":
 				_pet_picture(b)
 			&"back", &"next":
@@ -469,7 +472,10 @@ func _draw_words() -> void:
 				if arranging:
 					w.put("Done", mid, 24, BarPaint.GOLD)
 			&"mount":
-				w.put("Mount", mid + Vector2(18, 0), 19, ink)
+				if Pc.on:
+					w.put("X", b.box.position + Vector2(13, 14), 19, UiTheme.DIM)
+				else:
+					w.put("Mount", mid + Vector2(18, 0), 19, ink)
 	w.draw(_words)
 	if _warm > 0:
 		_words.draw_string_outline(get_theme_default_font(), Vector2(40, 60), "0123456789", HORIZONTAL_ALIGNMENT_LEFT, -1, SECS, 4, Color(0, 0, 0, 0.02))
@@ -487,9 +493,15 @@ func _slot_words(w: BarPaint.Words, b: BarButton) -> void:
 	if b.cost > 0 and not b.round_one:
 		w.put(str(b.cost), Vector2(b.box.end.x - 7, b.box.position.y + 15), 19, Color(BarPaint.NO_MANA if b.look & BarButton.NO_MANA else BarPaint.MANA, alpha), INF, true)
 	if show_keys and not b.round_one:
-		w.put(str(b.n + 1), b.box.position + Vector2(13, 15), 19, UiTheme.DIM)
+		var key := _short(KeyBinds.label(settings, KeyBinds.SPELLS, b.n))
+		w.put(key, b.box.position + Vector2(8.0 + UiTheme.text_width(self, key, 19) / 2.0, 15), 19, UiTheme.DIM)
 	if b.secs > 0:
 		w.put(str(b.secs), mid - Vector2(0, 7), SECS if not b.round_one else 28, Color.WHITE)
+
+
+## A key's name in the corner of a button: Shift+Q reads s-Q.
+static func _short(key: String) -> String:
+	return key.replace("Shift+", "s-").replace("Alt+", "a-").left(6)
 
 
 ## Only what moves, and only while something does.

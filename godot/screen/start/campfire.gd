@@ -18,6 +18,7 @@ const NAMES := 6                         # more than this many characters: only 
 const SPOTS: Array[Vector2] = [Vector2(-25, 10), Vector2(25, 10), Vector2(-20, -13), Vector2(21, -13), Vector2(-46, 2), Vector2(43, 0),
 	Vector2(1, -27), Vector2(-42, -21), Vector2(-17, 29), Vector2(9, 29), Vector2(-22, -36), Vector2(24, -36), Vector2(-43, 22), Vector2(33, 27)]
 const WARM := Color(0.92, 0.86, 0.78)    # what the night and the firelight make of someone here
+const NIGHT := Color("#0d120d")
 const FAR := Color(0.70, 0.68, 0.64)
 
 var fire_y := 690.0                      # page px: where the fire stands
@@ -71,7 +72,8 @@ func turn_to(pick: StringName) -> void:
 
 func place() -> void:
 	var ui := maxf(0.01, get_global_transform_with_canvas().get_scale().x)
-	_k = maxf(1.0, floorf(ZOOM * ui)) / ui
+	# On a PC the picture stands between dark sides, so it may be larger: as tall as the window.
+	_k = maxf(1.0, ceilf(size.y / CELL.y * 1.2 * ui) if Pc.on else floorf(ZOOM * ui)) / ui
 	for w in _who:
 		w.fig.scale = Vector2(_k, _k)
 		w.fig.position = _snap(Vector2(size.x / 2.0, fire_y) + w.spot * _k)
@@ -113,9 +115,17 @@ func _gui_input(e: InputEvent) -> void:
 func _draw() -> void:
 	if _sheet == null:
 		return
-	draw_rect(Rect2(Vector2.ZERO, size), Color("#0d120d"))
+	draw_rect(Rect2(Vector2.ZERO, size), NIGHT)
 	var src := Rect2(Vector2(_frame % ACROSS, _frame / ACROSS) * CELL, CELL)
 	draw_texture_rect_region(_sheet, Rect2(_snap(Vector2(size.x / 2.0, fire_y) - FIRE * _k), CELL * _k), src)
+	if Pc.on:                                 # its sides fade into the night instead of ending in a line
+		var half := CELL.x * _k / 2.0
+		var fade := 14.0 * _k
+		for s: float in [-1.0, 1.0]:
+			var out := size.x / 2.0 + s * (half + 2.0)
+			var inner := out - s * fade
+			draw_polygon(PackedVector2Array([Vector2(out, 0), Vector2(inner, 0), Vector2(inner, size.y), Vector2(out, size.y)]),
+				PackedColorArray([NIGHT, Color(NIGHT, 0), Color(NIGHT, 0), NIGHT]))
 
 
 func _draw_names() -> void:

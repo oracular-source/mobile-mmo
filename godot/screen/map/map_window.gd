@@ -46,6 +46,9 @@ var _size: UiTheme.TouchButton
 var _warming := false
 var _t := 0.0
 var _outside := OutsideTap.new()
+var _w := PANEL_W                        # wider on a PC
+var _shut: UiTheme.TouchButton
+var _side: Array[UiTheme.TouchButton] = []       # +, -, pins
 
 
 func setup(s: GameState, player_id: int) -> void:
@@ -69,9 +72,8 @@ func setup(s: GameState, player_id: int) -> void:
 	_share = UiTheme.label(_panel, UiTheme.SMALL, UiTheme.DIM)
 	var shut := _button("Close", close)
 	shut.size = Vector2(130, 72)
-	shut.position = Vector2(PANEL_W - 130 - 8, 8)
+	_shut = shut
 	_tabs.position = Vector2(SIDE, HEAD)
-	_tabs.size = Vector2(PANEL_W - SIDE * 2, MapTabs.H)
 	_tabs.picked.connect(func(id: String) -> void:
 		view.open_area(state.map.id if id == "" else id)
 		_refresh())
@@ -79,20 +81,18 @@ func setup(s: GameState, player_id: int) -> void:
 	view.position = Vector2(SIDE, HEAD + MapTabs.H + 8)
 	view.tapped.connect(func(_m: Dictionary) -> void: _legend())
 	_panel.add_child(view)
-	var y := view.position.y + 8
 	for b: Array in [["+", func() -> void: view.step(1)], ["−", func() -> void: view.step(-1)]]:
 		var z := _button(b[0], b[1])
 		z.font_size = 40
 		z.size = BUTTON
-		z.position = Vector2(PANEL_W - SIDE - 8 - BUTTON.x, y)
-		y += BUTTON.y + 8
+		_side.append(z)
 	_size = _button("Pins S", func() -> void:
 		pin_size = {"S": "M", "M": "L", "L": "S"}.get(pin_size, "S")
 		pins_sized.emit(pin_size)
 		view.look())
 	_size.font_size = UiTheme.SMALL
 	_size.size = BUTTON
-	_size.position = Vector2(PANEL_W - SIDE - 8 - BUTTON.x, y)
+	_side.append(_size)
 	_what = UiTheme.label(_panel, UiTheme.HEAD, UiTheme.INK)
 	_level = UiTheme.label(_panel, UiTheme.BODY, UiTheme.INK)
 	_sub = UiTheme.label(_panel, UiTheme.SMALL, UiTheme.DIM, true)
@@ -119,9 +119,18 @@ func _button(text: String, press: Callable) -> UiTheme.TouchButton:
 func layout(page_size: Vector2) -> void:
 	size = page_size
 	var rest := view.position.y + LEGEND
-	view.size = Vector2(PANEL_W - SIDE * 2, roundf(minf(page_size.y * SHARE, minf(MOST, page_size.y - FLOOR - 8.0) - rest)))
-	_panel.size = Vector2(PANEL_W, view.size.y + rest)
-	_panel.position = Vector2(roundf((page_size.x - PANEL_W) / 2.0), page_size.y - FLOOR - _panel.size.y)
+	var tall := minf(page_size.y * SHARE, minf(MOST, page_size.y - FLOOR - 8.0) - rest)
+	_w = PANEL_W
+	if Pc.on:                                # in the middle and larger, between the frames and the minimap when there's room
+		_w = clampf(page_size.x - 2.0 * (Pc.MENU_X + 100.0), PANEL_W, 1400.0)
+		tall = page_size.y - Pc.WIN_FLOOR - Pc.EDGE - rest
+	view.size = Vector2(_w - SIDE * 2, roundf(tall))
+	_panel.size = Vector2(_w, view.size.y + rest)
+	_panel.position = Vector2(roundf((page_size.x - _w) / 2.0), page_size.y - (Pc.WIN_FLOOR if Pc.on else FLOOR) - _panel.size.y)
+	_tabs.size = Vector2(_w - SIDE * 2, MapTabs.H)
+	_shut.position = Vector2(_w - 130 - 8, 8)
+	for i in _side.size():
+		_side[i].position = Vector2(_w - SIDE - 8 - BUTTON.x, view.position.y + 8 + i * (BUTTON.y + 8))
 	_panel.queue_redraw()
 	if is_open():
 		view.refresh()
@@ -157,7 +166,7 @@ func close() -> void:
 
 ## A quick tap on the world closes it; steering leaves it open (as the bags do).
 func _unhandled_input(e: InputEvent) -> void:
-	if is_open() and e is InputEventScreenTouch:
+	if not Pc.on and is_open() and e is InputEventScreenTouch:
 		var at: Vector2 = get_global_transform_with_canvas().affine_inverse() * e.position
 		if _outside.heard(e, at, covers(at)):
 			close()
@@ -214,7 +223,7 @@ func _legend() -> void:
 	_what.visible = not m.is_empty()
 	_level.visible = _what.visible
 	_sub.position = Vector2(SIDE + 6, y + (38 if _what.visible else 8))
-	_sub.size = Vector2(PANEL_W - SIDE * 2 - 12, 30)
+	_sub.size = Vector2(_w - SIDE * 2 - 12, 30)
 	if m.is_empty():
 		_sub.text = "Tap a mark to see what it is." if view.here() else "You are not in this area. Tap Here to go back to you."
 		return

@@ -101,6 +101,18 @@ func show_item(s: GameState, p: PlayerModel, b: Dictionary, slot: StringName) ->
 		destroy.visible = true
 
 
+## PC: the same card to look at while the mouse is on an item: no buttons, and what the mouse can do with it.
+func look(s: GameState, p: PlayerModel, b: Dictionary, slot: StringName, keys: String, worn := false) -> void:
+	show_item(s, p, b, slot)
+	for a in _all:
+		a.visible = false
+	if worn:
+		_sub.text = "You wear · " + _sub.text.trim_suffix(" · worn")
+		_note.text = ""
+	if keys != "":
+		_note.text += ("\n" if _note.text != "" else "") + keys
+
+
 func _in_bags(s: GameState, p: PlayerModel, b: Dictionary, it: ItemDef, starred: bool) -> void:
 	wear.main = true
 	wear.text = "Equip"

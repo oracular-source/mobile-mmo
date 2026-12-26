@@ -12,11 +12,14 @@ signal dropped(n: int)                    # the oldest n lines were let go
 const KEEP := 300
 const SPARE := 50                         # dropped this many at a time
 const SHOWN := 5
+const SHOWN_PC := 8
 const FONT := 22
 const W := 317.0                          # up to the spell grid (web 44%)
 const H := 165.0
 const SIDE := 11.0
 
+var _w := W                               # wider on a PC
+var _h := H
 var floor_y := 15.0                       # page px free under it
 var lines: Array[Line] = []
 var _shown: Array[Line] = []
@@ -42,7 +45,19 @@ func _init() -> void:
 
 ## left: left-handed, the spells stand on the left, so this moves right.
 func layout(page: Vector2, left := false) -> void:
-	position = Vector2(page.x - W - SIDE if left else SIDE, page.y - floor_y - H)
+	_w = W
+	_h = H
+	var up := floor_y
+	if Pc.on:                                 # bottom left beside the bar; in a narrow window over it (css/pc.css #log)
+		left = false
+		_h = 247.0
+		_w = minf(787.0, page.x / 2.0 - 626.0)
+		if page.x < 1120.0 * UiTheme.CSS:
+			_w = minf(page.x * 0.44, page.x / 2.0 - 170.0)     # clear of your cast bar
+			up = Pc.WIN_FLOOR
+	size = Vector2(_w, _h)
+	position = Vector2(page.x - _w - SIDE if left else SIDE, page.y - up - _h)
+	queue_redraw()
 
 
 func say(text: String, color := UiTheme.INK, kind := &"main") -> void:
@@ -64,7 +79,7 @@ func say(text: String, color := UiTheme.INK, kind := &"main") -> void:
 		_shown[-1] = l
 	else:
 		_shown.append(l)
-		if _shown.size() > SHOWN:
+		if _shown.size() > (SHOWN_PC if Pc.on else SHOWN):
 			_shown.pop_front()
 	queue_redraw()
 
@@ -81,13 +96,13 @@ func clear() -> void:
 ## From the bottom up; a line that doesn't fit whole is left out.
 func _draw() -> void:
 	var font := get_theme_default_font()
-	var y := H
+	var y := _h
 	for i in range(_shown.size() - 1, -1, -1):
 		var l := _shown[i]
-		var h := font.get_multiline_string_size(l.words(), HORIZONTAL_ALIGNMENT_LEFT, W - 6.0, FONT).y
+		var h := font.get_multiline_string_size(l.words(), HORIZONTAL_ALIGNMENT_LEFT, _w - 6.0, FONT).y
 		if y - h < 0.0 and i < _shown.size() - 1:
 			return
 		y -= h
 		var at := Vector2(3.0, y + font.get_ascent(FONT))
-		draw_multiline_string_outline(font, at, l.words(), HORIZONTAL_ALIGNMENT_LEFT, W - 6.0, FONT, -1, 6, Color(0, 0, 0, 0.85))
-		draw_multiline_string(font, at, l.words(), HORIZONTAL_ALIGNMENT_LEFT, W - 6.0, FONT, -1, l.color)
+		draw_multiline_string_outline(font, at, l.words(), HORIZONTAL_ALIGNMENT_LEFT, _w - 6.0, FONT, -1, 6, Color(0, 0, 0, 0.85))
+		draw_multiline_string(font, at, l.words(), HORIZONTAL_ALIGNMENT_LEFT, _w - 6.0, FONT, -1, l.color)

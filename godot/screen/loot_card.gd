@@ -102,6 +102,9 @@ func _place() -> void:
 		return
 	var text := maxf(UiTheme.text_width(self, _name.text, UiTheme.HEAD), UiTheme.text_width(self, _head.text, UiTheme.SMALL))
 	_card.size = Vector2(SQUARE + 26 + text + 24, H)
+	if Pc.on:
+		_card.position = Vector2(roundf((size.x - _card.size.x) / 2.0), Pc.NOTE_Y)
+		return
 	_card.position = Vector2(roundf(maxf(12.0, (size.x - Minimap.SIZE.x - Minimap.RIGHT - _card.size.x) / 2.0)), TOP)
 
 

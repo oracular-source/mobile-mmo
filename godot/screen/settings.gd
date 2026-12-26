@@ -9,7 +9,7 @@ signal changed(key: StringName)
 const DEFAULTS := {&"scheme": "grid", &"left": false, &"gridSize": "S", &"padSize": "M", &"flick": "normal", &"nextTgt": "pick",
 	&"autoCast": true, &"autoRoot": true, &"mezPick": "target", &"move": "joy", &"showJoy": false, &"minimap": true, &"pins": "S",
 	&"mobNames": true, &"fps": true, &"fxRows": 1, &"pickUp": "all", &"autoMount": true, &"sound": true, &"allVol": 70, &"sfxVol": 70,
-	&"mobVol": 70, &"othVol": 70, &"ambVol": 80, &"talkVol": 70, &"musVol": 80, &"music": true, &"spellKeys": [], &"petKeys": []}     # no keys = the usual ones (settings/key_binds.gd)
+	&"mobVol": 70, &"othVol": 70, &"ambVol": 80, &"talkVol": 70, &"musVol": 80, &"music": true, &"spellKeys": [], &"petKeys": [], &"uiSize": 100}     # no keys = the usual ones (settings/key_binds.gd)
 const FOR_RULES: Array[StringName] = [&"nextTgt", &"autoCast", &"autoRoot", &"mezPick", &"pickUp", &"autoMount"]
 
 var work: SettingsWork                    # who makes them do their thing (settings/settings_work.gd)

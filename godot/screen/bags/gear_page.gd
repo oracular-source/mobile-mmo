@@ -43,6 +43,7 @@ func _init() -> void:
 	buy.text = "Buy orb · %d copper" % TownData.shop().orbPrice
 	for s in Gear.SLOTS:
 		squares.names.append(ItemWords.slot_name(s))
+	squares.can_drag = true
 	squares.chosen.connect(func(i: int) -> void: chosen.emit(i))
 
 
@@ -50,6 +51,8 @@ func _init() -> void:
 func refresh(s: GameState, p: PlayerModel, width: float, screen_h: float, breaking: bool) -> float:
 	var css := screen_h / UiTheme.CSS
 	var slot := 112.0 if css >= 820.0 else 105.0 if css > 760.0 else 94.0
+	if Pc.on:
+		slot = 97.0
 	var rects: Array[Rect2] = []
 	rects.resize(Gear.SLOTS.size())
 	for i in LEFT.size():
@@ -64,7 +67,7 @@ func refresh(s: GameState, p: PlayerModel, width: float, screen_h: float, breaki
 	_numbers_y = doll.size.y + 12.0
 	var y := _numbers_y + ceilf(_numbers.size() / 3.0) * ROW + 20.0
 	y = _gem_tip(s, p, y, width)
-	y = BagSquares.rows(rects, Bags.SIZE, Vector2(0, y), width, 105.0 if css >= 820.0 else 94.0)
+	y = BagSquares.rows(rects, Bags.SIZE, Vector2(0, y), width, 105.0 if css >= 820.0 and not Pc.on else 94.0)
 	squares.rects = rects
 	squares.size = Vector2(width, y)
 	squares.stars = p.keep

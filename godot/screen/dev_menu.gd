@@ -14,6 +14,11 @@ var _list: Array[Button] = []
 var _sure := false                # "Start over" was pressed once
 
 
+## On a PC: in the column left of the minimap, under Menu and Mount.
+static func pc_place(page: Vector2) -> Vector2:
+	return Vector2(page.x - Pc.MENU_X, 168.0) - Vector2(TOP.x + BTN.x, TOP.y)
+
+
 func setup(h: Control) -> void:
 	hud = h
 	mouse_filter = Control.MOUSE_FILTER_IGNORE

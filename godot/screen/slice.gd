@@ -72,6 +72,7 @@ func _ready() -> void:
 	hud.menu.party = party
 	hud.frames.party = party
 	hud.setup(state, me)
+	hud.scale_changed.connect(func() -> void: _layout.call_deferred())
 	hud.start_over.connect(_start_over)
 	hud._characters = _characters
 	hud.class_picked.connect(_play_as)

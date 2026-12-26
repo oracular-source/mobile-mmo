@@ -106,8 +106,12 @@ func _sees() -> Vector2:
 
 ## The Esc key, one thing at a time (js/input.js escKey): the open window, the sword's panel, arranging, your target.
 func _escape() -> void:
-	if hud.windows.is_open():
+	if hud.menu.card.is_open():
+		hud.menu.card.close()
+	elif hud.windows.is_open():
 		hud.windows.close()
+	elif Pc.on and hud.chat_log.is_open():
+		hud.chat_log.close()
 	elif hud.bar.fold():
 		pass
 	elif hud.bar.arranging:
@@ -190,7 +194,7 @@ func _unhandled_input(e: InputEvent) -> void:
 			if hud.covers(e.position):
 				return
 			_joy = e.index
-			_eat = hud.windows.is_open()
+			_eat = hud.windows.is_open() and not Pc.on     # on a PC windows stand to the side and stay
 			_start = e.position
 			_at = e.position
 			_t0 = Time.get_ticks_msec()

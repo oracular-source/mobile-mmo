@@ -120,6 +120,8 @@ func layout(page_size: Vector2) -> void:
 
 
 func _panel_h() -> float:
+	if Pc.on:                            # under the minimap, above the spell bar
+		return size.y - Pc.WIN_FLOOR - Pc.WIN_Y
 	return size.y - floor_y - maxf(top_y, _start) if top_y > 0.0 else minf(panel_h, size.y - floor_y - 8.0)
 
 
@@ -141,7 +143,7 @@ func _stand(room: float) -> void:
 	if fits:
 		scroll.size.y = h - _top_h - 14.0
 	_panel.size = Vector2(panel_w, h)
-	_panel.position = Vector2(roundf((size.x - panel_w) / 2.0), size.y - floor_y - h)
+	_panel.position = Vector2(size.x - panel_w - Pc.EDGE, Pc.WIN_Y) if Pc.on else Vector2(roundf((size.x - panel_w) / 2.0), size.y - floor_y - h)
 	_panel.queue_redraw()
 
 
@@ -224,6 +226,8 @@ func _process(delta: float) -> void:
 
 ## A quick tap on the world closes it; steering leaves it open.
 func _unhandled_input(e: InputEvent) -> void:
+	if Pc.on:                            # beside it the game goes on: clicks out there are the game's
+		return
 	if is_open() and e is InputEventScreenTouch:
 		var at: Vector2 = get_global_transform_with_canvas().affine_inverse() * e.position
 		if _outside.heard(e, at, covers(at)):

@@ -19,14 +19,21 @@ func show_spell(id: StringName) -> void:
 	_id = id
 	_fork = null
 	_side = null
-	open()
+	_show()
 
 
 func show_side(f: ForkDef, o: ForkOptionDef) -> void:
 	_id = f.ability_id
 	_fork = f
 	_side = o
+	_show()
+
+
+func _show() -> void:
+	var was := is_open()
 	open()
+	if was:                              # another spell, another height
+		layout(size)
 
 
 func layout(page_size: Vector2) -> void:
@@ -37,6 +44,9 @@ func layout(page_size: Vector2) -> void:
 ## In the middle of what is left under the frames.
 func _stand(room: float) -> void:
 	super(room)
+	if Pc.on:                            # beside the Menu, which stays in use
+		_panel.position = Vector2(size.x - Pc.EDGE - 697.0 - 11.0 - panel_w, Pc.WIN_Y)
+		return
 	_panel.position.y = roundf(TOP + (size.y - 11.0 - TOP - _panel.size.y) / 2.0)
 
 

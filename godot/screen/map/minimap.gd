@@ -74,7 +74,12 @@ func setup(s: GameState, player_id: int) -> void:
 
 
 func layout(page_size: Vector2) -> void:
-	position = Vector2(page_size.x - SIZE.x - RIGHT, AT_Y)
+	size = Pc.MAP if Pc.on else SIZE
+	_clip.size = size - Vector2(EDGE * 2.0, EDGE * 2.0 + STRIP)
+	_name.position = Vector2(EDGE, size.y - EDGE - STRIP)
+	_name.size = Vector2(size.x - EDGE * 2.0, STRIP)
+	queue_redraw()
+	position = Vector2(page_size.x - size.x - (Pc.EDGE if Pc.on else RIGHT), Pc.EDGE if Pc.on else AT_Y)
 	refresh()
 
 

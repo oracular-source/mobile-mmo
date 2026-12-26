@@ -37,12 +37,12 @@ func setup(c: Chat) -> void:
 		_read())
 	add_child(_tabs)
 	_shut.mark = &"x"
-	_shut.position = Vector2(SIZE.x - 98 - 13, 13)
+	_shut.position = Vector2(size.x - 98 - 13, 13)
 	_shut.size = Vector2(98, 72)
 	_shut.pressed.connect(close)
 	add_child(_shut)
 	_scroll.position = Vector2(PAD, HEAD + 6)
-	_scroll.size = Vector2(SIZE.x - PAD - 8, SIZE.y - HEAD - 14)
+	_scroll.size = Vector2(size.x - PAD - 8, size.y - HEAD - 14)
 	add_child(_scroll)
 	_page.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_page.draw.connect(_draw_lines)
@@ -57,8 +57,22 @@ func setup(c: Chat) -> void:
 
 
 ## top: where it may start (page px): under your frames and the quest line.
-func layout(_page_size: Vector2, top := AT.y) -> void:
-	position = Vector2(AT.x, top)
+func layout(page_size: Vector2, top := AT.y) -> void:
+	var was := size
+	size = Vector2(637, maxf(420.0, roundf(page_size.y * 0.32))) if Pc.on else SIZE
+	position = Vector2(Pc.EDGE, page_size.y - size.y - (Pc.WIN_FLOOR if page_size.x < 1360.0 * UiTheme.CSS else Pc.EDGE)) if Pc.on else Vector2(AT.x, top)
+	if size == was:
+		return
+	_place()
+	for l in chat.lines:
+		l.tall = 0.0
+	if visible:
+		_read()
+
+
+func _place() -> void:
+	_shut.position = Vector2(size.x - 98 - 13, 13)
+	_scroll.size = Vector2(size.x - PAD - 8, size.y - HEAD - 14)
 
 
 func toggle() -> void:
@@ -127,7 +141,7 @@ func _count(n: int) -> void:
 	if n > 0:
 		_jump.text = "%d new message%s" % [n, "s" if n > 1 else ""]
 		_jump.size = Vector2(UiTheme.text_width(self, _jump.text, _jump.font_size) + 84.0, 68)
-		_jump.position = Vector2((SIZE.x - _jump.size.x) / 2.0, SIZE.y - 83.0)
+		_jump.position = Vector2((size.x - _jump.size.x) / 2.0, size.y - 83.0)
 
 
 func _added(l: Chat.Line) -> void:
@@ -173,7 +187,7 @@ func _process(_d: float) -> void:
 
 func _draw() -> void:
 	UiTheme.draw_panel(self)
-	draw_line(Vector2(4, HEAD), Vector2(SIZE.x - 4, HEAD), UiTheme.IRON_DIM, 2.0)
+	draw_line(Vector2(4, HEAD), Vector2(size.x - 4, HEAD), UiTheme.IRON_DIM, 2.0)
 
 
 func _draw_lines() -> void:

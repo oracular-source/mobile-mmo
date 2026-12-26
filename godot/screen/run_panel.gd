@@ -48,7 +48,7 @@ func setup(s: GameState, player_id: int) -> void:
 
 func layout(page_size: Vector2) -> void:
 	size = page_size
-	_panel.position = Vector2(roundf((page_size.x - PANEL_W) / 2.0), TOP)
+	_panel.position = Vector2(roundf((page_size.x - PANEL_W) / 2.0), Pc.NOTE_Y + 220.0 if Pc.on else TOP)
 
 
 func covers(page_pos: Vector2) -> bool:

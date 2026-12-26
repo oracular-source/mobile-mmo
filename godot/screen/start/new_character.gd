@@ -15,6 +15,7 @@ const SIDE := 32.0
 const GAP := 8.0
 const COLS := 5
 const FIELD_H := 72.0
+const PC_COL := 860.0                    # PC: a column in the middle
 
 var pick := &"warrior"
 var naming := false
@@ -99,7 +100,10 @@ func turn_to(id: StringName) -> void:
 func place() -> void:
 	if not visible or _defs.is_empty():
 		return
-	var w := size.x - SIDE * 2.0
+	var left := roundf((size.x - PC_COL) / 2.0) + SIDE if Pc.on else SIDE
+	var w := (PC_COL if Pc.on else size.x) - SIDE * 2.0
+	_back.position.x = left - 8.0
+	_title.position.x = left + 92.0
 	var d: ClassDef = _defs[pick]
 	var has := _levels.has(pick) and not naming
 	var low := minf(size.y, 1500.0)                      # on a very tall page it all stays within a thumb's reach
@@ -112,7 +116,7 @@ func place() -> void:
 		var t := _tiles[i]
 		t.visible = not naming
 		@warning_ignore("integer_division")
-		t.position = Vector2(SIDE + (i % COLS) * (tw + GAP), y + (i / COLS) * (tile_h + GAP))
+		t.position = Vector2(left + (i % COLS) * (tw + GAP), y + (i / COLS) * (tile_h + GAP))
 		t.size = Vector2(tw, tile_h)
 		t.on = t.id == pick
 		t.level = int(_levels.get(t.id, 0))
@@ -120,24 +124,24 @@ func place() -> void:
 	if naming:
 		y = minf(y, 880.0)
 	y -= 36.0
-	_note.position = Vector2(SIDE, y)
+	_note.position = Vector2(left, y)
 	y -= FIELD_H + 6.0
 	_field.visible = not has
 	_dice.visible = not has
-	_field.position = Vector2(SIDE, y)
+	_field.position = Vector2(left, y)
 	_field.size = Vector2(w - 150.0, FIELD_H)
-	_dice.position = Vector2(SIDE + w - 142.0, y)
+	_dice.position = Vector2(left + w - 142.0, y)
 	_dice.size = Vector2(142, FIELD_H)
 	y -= 80.0
-	_about.position = Vector2(SIDE, y)
+	_about.position = Vector2(left, y)
 	_about.size = Vector2(w, 70)
 	_about.text = d.blurb
 	y -= 58.0
-	_name.position = Vector2(SIDE, y)
+	_name.position = Vector2(left, y)
 	_name.text = d.display_name
 	_who.text = "Level %d" % _levels[pick] if naming else "%s · Solo: %s" % [d.role, d.solo]
-	_who.position = Vector2(SIDE + w - UiTheme.text_width(self, _who.text, 24), y + 13)
-	_well = Rect2(SIDE, 112, w, y - 128)
+	_who.position = Vector2(left + w - UiTheme.text_width(self, _who.text, 24), y + 13)
+	_well = Rect2(left, 112, w, y - 128)
 	_title.text = "Name your %s" % d.display_name if naming else "New character"
 	if has:
 		_note.text = "You already have a %s." % d.display_name
@@ -146,9 +150,9 @@ func place() -> void:
 	_go.text = "Save and play" if naming else "Play your %s (level %d)" % [d.display_name, _levels[pick]] if has else "Create " + d.display_name
 	_later.visible = naming
 	var half := (w - GAP) * 0.34 if naming else 0.0
-	_later.position = Vector2(SIDE, foot)
+	_later.position = Vector2(left, foot)
 	_later.size = Vector2(half, 92)
-	_go.position = Vector2(SIDE + (half + GAP if naming else 0.0), foot)
+	_go.position = Vector2(left + (half + GAP if naming else 0.0), foot)
 	_go.size = Vector2(w - (half + GAP if naming else 0.0), 92)
 	queue_redraw()
 

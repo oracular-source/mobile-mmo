@@ -95,7 +95,10 @@ func quest_y() -> float:
 func arrange(below: float) -> void:
 	pet.position = Vector2(LEFT.x, (quest_y() + QUEST_H if quest_shown else FX_Y + your_fx.size.y) + 7.0)
 	friend.position = pet.position + Vector2(0, PetRow.SIZE.y + 7.0 if pet.visible else 0.0)
-	casting.position.y = maxf(maxf(OwnCast.TOP, left_bottom() + 7.0), below)
+	if Pc.on:                                                # right over the spell bar (web 82 px up)
+		casting.position = Vector2(roundf(size.x / 2.0), size.y - 224.0)
+	else:
+		casting.position = Vector2(OwnCast.MIDDLE, maxf(maxf(OwnCast.TOP, left_bottom() + 7.0), below))
 
 
 ## The bags were opened: nothing in them is new any more.

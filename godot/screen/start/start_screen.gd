@@ -12,6 +12,7 @@ const CHANGES := "res://game/data/changes.json"
 const SIDE := 32.0
 const FOOT := 322.0                      # the panel with Play, from the bottom of the page
 const FOOT_EMPTY := 236.0
+const PC_COL := 820.0                    # PC: the words and buttons keep to a column in the middle
 const DARK := Color(0.03, 0.03, 0.04)
 
 var fire := Campfire.new()
@@ -28,6 +29,9 @@ var _settings := UiTheme.TouchButton.new()
 var _delete := DeleteButton.new()
 var _rename := UiTheme.TouchButton.new()
 var _news := Control.new()
+var _news_head: Label
+var _left := 0.0                         # where the column begins, and how wide it is: the whole page on a phone
+var _col := 720.0
 var _news_page := UiScroll.new()
 var _news_shut := UiTheme.TouchButton.new()
 var _picked := &""
@@ -85,9 +89,9 @@ func _ready() -> void:
 	_news.draw.connect(func() -> void:
 		_news.draw_rect(Rect2(Vector2.ZERO, _news.size), Color(0.02, 0.02, 0.027, 0.95)))
 	add_child(_news)
-	var head := UiTheme.label(_news, 36, UiTheme.INK)
-	head.text = "What's new"
-	head.position = Vector2(124, 34)
+	_news_head = UiTheme.label(_news, 36, UiTheme.INK)
+	_news_head.text = "What's new"
+	_news_head.position = Vector2(124, 34)
 	_news_shut.mark = &"back"
 	_news_shut.position = Vector2(24, 20)
 	_news_shut.size = Vector2(76, 76)
@@ -136,12 +140,16 @@ func layout(page: Vector2) -> void:
 		return
 	for c: Control in [fire, _shade, maker, _news]:
 		c.size = page
+	_left = roundf((page.x - PC_COL) / 2.0) if Pc.on else 0.0
+	_col = PC_COL if Pc.on else page.x
 	title.position = Vector2((page.x - title.size.x) / 2.0, clampf((page.y - 1100.0) * 0.35, 24.0, 110.0))
 	var under := title.position.y + title.size.y
 	fire.fire_y = under + (_foot() - under) * 0.5 + 10.0
 	fire.place()
-	_news_page.position = Vector2(SIDE, 124)
-	_news_page.size = page - Vector2(SIDE * 2.0, 150)
+	_news_page.position = Vector2(_left + SIDE, 124)
+	_news_page.size = Vector2(_col - SIDE * 2.0, page.y - 150)
+	_news_shut.position.x = _left + 24
+	_news_head.position.x = _left + 124
 	maker.place()
 	title.queue_redraw()
 	_show()
@@ -167,7 +175,7 @@ func _called(id: StringName) -> String:
 
 
 func _show() -> void:
-	var w := size.x - SIDE * 2.0
+	var w := _col - SIDE * 2.0
 	var some := _picked != &""
 	for c: Control in [_name, _about, _new, _delete]:
 		c.visible = some
@@ -176,24 +184,24 @@ func _show() -> void:
 	if some:
 		var c: Dictionary = _chars[_picked]
 		_name.text = _called(_picked)
-		_name.position = Vector2(SIDE, size.y - 304)
+		_name.position = Vector2(_left + SIDE, size.y - 304)
 		_about.text = "Level %d%s%s" % [c.level, " " + _class_name(_picked) if c.name != "" else "", " · " + c.area if c.area != "" else ""]
-		_about.position = Vector2(SIDE, size.y - 256)
+		_about.position = Vector2(_left + SIDE, size.y - 256)
 		_delete.text = "Tap again: gone for good" if _delete.armed else "Delete"
 		var dw := 300.0 if _delete.armed else 118.0
 		_about.visible = not _delete.armed or UiTheme.text_width(self, _about.text, 26) < w - dw
-		_put(_delete, Rect2(size.x - SIDE - dw, size.y - 298, dw, 60))
-		_put(_rename, Rect2(size.x - SIDE - dw - 118, size.y - 298, 110, 60))
+		_put(_delete, Rect2(_left + _col - SIDE - dw, size.y - 298, dw, 60))
+		_put(_rename, Rect2(_left + _col - SIDE - dw - 118, size.y - 298, 110, 60))
 	_go.text = "New character" if not some else "Back to game" if _picked == _playing else "Play"
-	_put(_go, Rect2(SIDE, size.y - 208, w, 96))
+	_put(_go, Rect2(_left + SIDE, size.y - 208, w, 96))
 	var y := size.y - 100.0
 	if some:
-		_put(_new, Rect2(SIDE, y, w * 0.42, 68))
-		_put(_news_button, Rect2(SIDE + w * 0.42 + 8, y, w * 0.32, 68))
-		_put(_settings, Rect2(SIDE + w * 0.74 + 16, y, w * 0.26 - 16, 68))
+		_put(_new, Rect2(_left + SIDE, y, w * 0.42, 68))
+		_put(_news_button, Rect2(_left + SIDE + w * 0.42 + 8, y, w * 0.32, 68))
+		_put(_settings, Rect2(_left + SIDE + w * 0.74 + 16, y, w * 0.26 - 16, 68))
 	else:
-		_put(_news_button, Rect2(SIDE, y, w / 2 - 4, 68))
-		_put(_settings, Rect2(SIDE + w / 2 + 4, y, w / 2 - 4, 68))
+		_put(_news_button, Rect2(_left + SIDE, y, w / 2 - 4, 68))
+		_put(_settings, Rect2(_left + SIDE + w / 2 + 4, y, w / 2 - 4, 68))
 	_shade.queue_redraw()
 
 

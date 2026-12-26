@@ -49,7 +49,9 @@ func _build() -> void:
 	card.settings = settings
 	add_child(card)
 	card.setup(state, me)
-	card.opened.connect(func() -> void: _panel.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED)   # it covers the page, as on the web
+	card.opened.connect(func() -> void:
+		if not Pc.on:
+			_panel.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED)   # it covers the page, as on the web
 	card.closed.connect(func() -> void: _panel.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_INHERITED)
 	_ghost.size = Vector2(94, 79)
 	_ghost.visible = false
@@ -81,6 +83,8 @@ func open_at(to: StringName) -> void:
 
 func go(to: StringName) -> void:
 	page = to if PAGES.has(to) else &"home"
+	if Pc.on:
+		card.close()
 	_dress()
 	_fill(true)
 	layout(size)

@@ -8,6 +8,7 @@ const EVERY := 0.5
 const FONT := 20
 const BUILD := 15
 
+var map_size := Minimap.SIZE
 var show_fps := true
 var _t := 0.0
 var _frames := 0
@@ -41,6 +42,6 @@ func _draw() -> void:
 		draw_rect(r, Color(0.043, 0.043, 0.055, 0.8))
 		draw_string(font, Vector2(r.get_center().x - w / 2.0, 28), t, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT,
 			Color("#ff6b5e") if _fps < 30 else Color("#ffb347") if _fps < 45 else Color("#d8d4ca"))
-	var at := Vector2(Minimap.SIZE.x - UiTheme.text_width(self, BuildStamp.ID, BUILD), Minimap.SIZE.y + 17.0)
+	var at := Vector2(map_size.x - UiTheme.text_width(self, BuildStamp.ID, BUILD), map_size.y + 17.0)
 	draw_string_outline(font, at, BuildStamp.ID, HORIZONTAL_ALIGNMENT_LEFT, -1, BUILD, 4, Color(0, 0, 0, 0.8))
 	draw_string(font, at, BuildStamp.ID, HORIZONTAL_ALIGNMENT_LEFT, -1, BUILD, UiTheme.DIM)

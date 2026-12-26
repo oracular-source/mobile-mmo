@@ -20,11 +20,12 @@ func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(squares)
 	squares.chosen.connect(_tap)
+	squares.quick.connect(_tap)              # right-click moves it too
 
 
 func refresh(s: GameState, p: PlayerModel, width: float, screen_h: float) -> float:
 	_here = Services.at_bank(s, p)
-	var cell := 105.0 if screen_h / UiTheme.CSS >= 820.0 else 94.0
+	var cell := 105.0 if screen_h / UiTheme.CSS >= 820.0 and not Pc.on else 94.0
 	var rects: Array[Rect2] = []
 	var y := BagSquares.rows(rects, Bags.BANK_SIZE, Vector2(0, 42), width, cell)
 	_bags_y = y + 19.0

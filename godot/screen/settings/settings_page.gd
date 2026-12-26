@@ -3,7 +3,8 @@ extends RefCounted
 ## The Settings page of the Menu (js/ui.js renderSettings): the web game's rows in its order and words, the everyday ones first and
 ## the rest behind "More settings". Rows that only matter for one choice show only with that choice. What a value does is in
 ## settings_work.gd (and with whoever owns that part of the screen).
-## Left out, as nothing in Godot backs them: Detail, Copy crash report, UI size (the PC layout), Other players' volume and Teammate jump
+## On a PC the rows about thumbs (hand, button size, spell pad) make way for UI size.
+## Left out, as nothing in Godot backs them: Detail, Copy crash report, Other players' volume and Teammate jump
 ## (playing together), the Developer tools switch.
 
 const ON_OFF := [[true, "On"], [false, "Off"]]
@@ -15,7 +16,8 @@ const KEYS := [["W A S D / arrows", "walk"], ["Spell keys", "cast the spell in t
 	["Pet keys", "pick a pet, press again to send it (Shift+1 - 5, all of them Shift+6 unless changed below)"],
 	["Click", "target an enemy, talk, use (like a tap)"], ["Click and drag", "steer (Movement: Joystick or Hold)"],
 	["Mouse wheel", "zoom in and out"], ["Tab / Shift+Tab", "next / previous target"], ["C or B", "character and bags"], ["M", "map"], ["X", "call your horse, or send it off"], ["Z", "sit / stand"],
-	["Esc", "close a window, or drop your target"]]
+	["Esc", "close a window, or drop your target"],
+	["Mouse over a spell or item", "what it does (hold Shift for all of it)"], ["Right-click or double-click gear", "wear it, take it off, or sell it at a shop"], ["Drag gear", "onto its slot to wear it, onto your bags to take it off"]]
 const LABEL := 26
 
 
@@ -40,8 +42,11 @@ static func fill(window: UiWindow, pg: UiPage) -> void:
 	_volume(pg, g, "Master volume", &"allVol")
 	_choice(window, pg, "Music (being tested)", &"music", ON_OFF)
 	_zoom(pg, w)
-	_choice(window, pg, "Hand", &"left", [[false, "Right"], [true, "Left"]])
-	_choice(window, pg, "Button size", &"gridSize", SIZES)
+	if Pc.on:
+		_ui_size(pg, g)
+	else:
+		_choice(window, pg, "Hand", &"left", [[false, "Right"], [true, "Left"]])
+		_choice(window, pg, "Button size", &"gridSize", SIZES)
 	_choice(window, pg, "Auto (keep casting)", &"autoCast", ON_OFF)
 	_choice(window, pg, "Enemy names", &"mobNames", ON_OFF)
 	_group(pg, "Game")
@@ -67,8 +72,9 @@ static func fill(window: UiWindow, pg: UiPage) -> void:
 
 static func _more(window: UiWindow, pg: UiPage, g: GameSettings, w: SettingsWork) -> void:
 	_group(pg, "Controls")
-	_choice(window, pg, "Layout", &"scheme", [["grid", "Grid"], ["pad", "Spell pad"]], true)
-	if g.at(&"scheme") == "pad":
+	if not Pc.on:
+		_choice(window, pg, "Layout", &"scheme", [["grid", "Grid"], ["pad", "Spell pad"]], true)
+	if g.at(&"scheme") == "pad" and not Pc.on:
 		_choice(window, pg, "Pad size", &"padSize", SIZES)
 		_choice(window, pg, "Flick distance", &"flick", [["short", "Short"], ["normal", "Normal"], ["long", "Long"]])
 	_choice(window, pg, "Movement", &"move", [["tap", "Tap to walk"], ["joy", "Joystick"], ["hold", "Hold to walk"]], true)
@@ -126,6 +132,13 @@ static func _volume(pg: UiPage, g: GameSettings, words: String, key: StringName)
 	pg.slider(0, 100, 5, g.at(key), func(v: float) -> void:
 		g.put(key, int(v))
 		l.text = "%s %d%%" % [words, v], func(_v: float) -> void: g.work.sample(key))
+	pg.y += 10.0
+
+
+## How big everything on a PC's screen is. Counts when you let go: resizing under the mouse would pull the slider away from it.
+static func _ui_size(pg: UiPage, g: GameSettings) -> void:
+	var l := pg.text("UI size %d%%" % g.at(&"uiSize"), LABEL, UiTheme.INK, 2.0)
+	pg.slider(70, 140, 5, g.at(&"uiSize"), func(v: float) -> void: l.text = "UI size %d%%" % v, func(v: float) -> void: g.put(&"uiSize", int(v)))
 	pg.y += 10.0
 
 

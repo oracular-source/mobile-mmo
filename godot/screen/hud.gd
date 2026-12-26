@@ -1,6 +1,7 @@
 extends Control
 ## The portrait HUD (layer 5 listener): makes and places everything on the screen that isn't the world: the top frames, the
-## minimap, the buttons under the thumbs, the chat, every window. Laid out on a 720-wide page and scaled to the screen. Reads
+## minimap, the buttons under the thumbs, the chat, every window. Laid out on a 720-wide page and scaled to the screen; with a mouse
+## on a wide window the page is as wide as the window and everything has its PC place (pc.gd). Reads
 ## the state and hears GameState.events; never writes the game. Presses go out as signals for the input router.
 
 signal respawn_pressed
@@ -11,6 +12,7 @@ signal start_over
 signal stone_pressed                  # the quest line's stone
 signal class_picked(id: StringName, words: String)    # the start screen: play that class now
 signal delete_character(id: StringName)
+signal scale_changed                  # the UI size changed: slice.gd lays everything out again
 
 const W := 720.0
 const PLACE_Y := 600.0              # the area's name as you arrive: under the banner's place
@@ -45,6 +47,7 @@ var stone := StoneWindow.new()
 var stable := StableWindow.new()
 var map := MapWindow.new()
 var start := StartScreen.new()    # over everything: pick a class and play (start/start_screen.gd)
+var spell_tip := SpellTip.new()   # PC: what the spell under the mouse does
 var bosses := BossPicker.new()    # Dev menu: straight to a boss
 var _dev: DevMenu
 var _parts: Array[Control] = []   # all that share setup, layout and set_me, back to front
@@ -79,6 +82,8 @@ func setup(s: GameState, player_id: int) -> void:
 	move_child(chat_log, bag.get_index())            # under the windows and the talk
 	_words.setup(s, self)
 	_setup_windows()
+	add_child(spell_tip)
+	spell_tip.setup(s, self)
 	add_child(glow)
 	glow.setup(s, player_id, self)
 	add_child(start)
@@ -142,7 +147,9 @@ func _wire() -> void:
 			fps_badge.show_fps = settings.at(key)
 			fps_badge.queue_redraw()
 		elif key == &"left":
-			chat.layout(size, settings.at(key)))
+			chat.layout(size, settings.at(key))
+		elif key == &"uiSize" and Pc.on:
+			scale_changed.emit())
 
 
 ## Screen px this page covers with something you can press (the input router doesn't treat these as world taps).
@@ -156,10 +163,13 @@ func covers(screen_pos: Vector2) -> bool:
 
 
 func layout(view: Vector2) -> void:
-	ui = view.x / W
+	ui = Pc.update(view, settings.at(&"uiSize"))
 	scale = Vector2(ui, ui)
-	size = Vector2(W, view.y / ui)
+	size = Vector2(view.x / ui, view.y / ui)
+	_place.size.x = size.x
+	spell_tip.hide_now()
 	chat.layout(size, settings.at(&"left"))
+	chat_log.layout(size)
 	for c in _parts:
 		c.call(&"layout", size)
 	start.layout(size)
@@ -243,9 +253,13 @@ func refresh() -> void:
 	frames.refresh()
 	bar.refresh()
 	windows.arrange(size)
+	chat.visible = not (Pc.on and chat_log.is_open())        # the log stands where the lines do
 	fps_badge.position = minimap.position
-	_place.position.y = maxf(PLACE_Y, windows.below)
-	_dev.position.x = -246.0 if bar.round_pad() else 0.0      # sword and Menu stand where Dev does
+	if fps_badge.map_size != minimap.size:
+		fps_badge.map_size = minimap.size
+		fps_badge.queue_redraw()
+	_place.position.y = 330.0 if Pc.on else maxf(PLACE_Y, windows.below)
+	_dev.position = DevMenu.pc_place(size) if Pc.on else Vector2(-246.0 if bar.round_pad() else 0.0, 0)      # sword and Menu stand where Dev does
 
 
 ## Draws the windows and panels once, nearly invisible, so their first real showing costs nothing

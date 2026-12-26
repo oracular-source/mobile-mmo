@@ -127,6 +127,9 @@ func box() -> Rect2:
 ## Each frame, cheap: nothing moves unless something changed. The talk stays under the bars if the window leaves it room; else
 ## it sits right on top of the window, over the bars if it must; else at the very top, and the window makes room (talkPlace).
 func arrange(page: Vector2) -> void:
+	if Pc.on:
+		_arrange_pc()
+		return
 	var push := 0.0
 	below = 0.0
 	var map_on: bool = settings == null or settings.at(&"minimap")
@@ -165,6 +168,24 @@ func arrange(page: Vector2) -> void:
 		minimap.visible = map_on and not (_talk.is_open() and current != &"")
 	if frames:
 		frames.arrange(below)
+
+
+## On a PC nothing gets in each other's way: frames, quest line and talk on the left, windows on the right, drops in the middle.
+func _arrange_pc() -> void:
+	below = 0.0
+	if frames:
+		frames.quest_shown = quest_line.visible
+		quest_line.position.y = frames.quest_y()
+		quest_line.room = QuestLine.MAX_W
+		minimap.position.y = Pc.EDGE
+		minimap.visible = settings == null or settings.at(&"minimap")
+		frames.arrange(0.0)
+		_talk.top = frames.left_bottom() + GAP
+	_talk.beside_map(false)
+	if _talk.is_open() and _talk.box().position.y != _talk.top:
+		_talk.place(_talk.top)
+	for w: Control in _all.values() + _tops:
+		_slide(w, 0.0)
 
 
 func _slide(c: Control, y: float) -> void:

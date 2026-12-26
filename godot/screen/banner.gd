@@ -93,5 +93,5 @@ func _fit() -> void:
 	var w := clampf(wide + SIDE * 2 + 2.0, LEAST, MOST)
 	var y := UiTheme.stack([_title, _line] as Array[Label], Vector2(SIDE, 8), w - SIDE * 2, 0.0)
 	_card.size = Vector2(w, y + 9.0)
-	_card.position = Vector2(roundf((size.x - w) / 2.0), TOP)
+	_card.position = Vector2(roundf((size.x - w) / 2.0), Pc.NOTE_Y + 110.0 if Pc.on else TOP)
 	_card.queue_redraw()
