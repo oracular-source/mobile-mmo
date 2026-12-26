@@ -92,14 +92,11 @@ PAST = r"""id=>{const A=AREAS[id];return(A.chestPast||[]).map(e=>{const c=Object
   return[e.x,e.y,!!c.small,(c.tx+c.ty)%2?1:0,j.to,AREAS[j.to].chests.indexOf(c)]})}"""
 
 
-WATER3 = ('&water3=' + os.environ['WATER3'] if os.environ.get('WATER3') else '') + ('&creek2=1' if os.environ.get('CREEK2') else '')      # the creek's level ripples, a or b (js/water2.js); a draft until his yes
-
-
 def open_area(b, id, errors):
     pg = b.new_page(viewport={'width': 390, 'height': 844})
     pg.set_default_timeout(300000)
     pg.on('pageerror', lambda e: errors.append(str(e)))
-    pg.goto('http://127.0.0.1:%d/index.html?debug&old3=1&road3=1&grass3=1&tun4=1&film&area=%s%s' % (area.PORT, id, WATER3), wait_until='load')
+    pg.goto('http://127.0.0.1:%d/index.html?debug&old3=1&road3=1&grass3=1&tun4=1&creek2=1&film&area=%s%s' % (area.PORT, id, WATER3), wait_until='load')
     pg.wait_for_function('window.__game')
     pg.evaluate('startGame()')
     t0 = time.time()

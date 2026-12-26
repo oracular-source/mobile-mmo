@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b7io67rs6picr"
-path="res://.godot/imported/f0a2c47df43c.png-eb2e2cbaf689a7de677a47ba643e324e.ctex"
+uid="uid://w25gkkub4gps"
+path="res://.godot/imported/ec9d913dc31d.png-945f1836710642657e0763e452242c09.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/town1/things/f0a2c47df43c.png"
-dest_files=["res://.godot/imported/f0a2c47df43c.png-eb2e2cbaf689a7de677a47ba643e324e.ctex"]
+source_file="res://assets/crossroads/things/ec9d913dc31d.png"
+dest_files=["res://.godot/imported/ec9d913dc31d.png-945f1836710642657e0763e452242c09.ctex"]
 
 [params]
 

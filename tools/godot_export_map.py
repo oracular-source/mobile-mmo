@@ -83,7 +83,7 @@ def main() -> None:
             pg = b.new_page(viewport={'width': 390, 'height': 844})
             pg.set_default_timeout(300000)
             pg.on('pageerror', lambda e: errors.append(str(e)))
-            pg.goto('http://127.0.0.1:%d/index.html?debug&old3=1&road3=1&grass3=1&tun4=1&film&area=crossroads' % area.PORT, wait_until='load')
+            pg.goto('http://127.0.0.1:%d/index.html?debug&old3=1&road3=1&grass3=1&tun4=1&creek2=1&film&area=crossroads' % area.PORT, wait_until='load')
             pg.wait_for_function('window.__game')
             pg.evaluate('startGame()')
             for id, zone in zones.items():

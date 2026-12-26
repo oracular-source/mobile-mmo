@@ -30,13 +30,13 @@ const ROOT=process.argv[2],AREA=process.argv[3];
 function black(){const f=function(){};return new Proxy(f,{get:(t,k)=>k===Symbol.toPrimitive?(()=>0):k==='length'?0:
   k===Symbol.iterator?function*(){}:black(),apply:()=>black(),construct:()=>black(),set:()=>true})}
 const sb={console:{log(){},warn(){},error(){},info(){}},document:black(),navigator:{userAgent:'node'},
-  location:{search:'',hash:'',href:'',pathname:'/'},localStorage:{getItem:()=>null,setItem(){},removeItem(){}},
+  location:{search:'?creek2=1&rules=1',hash:'',href:'',pathname:'/'},localStorage:{getItem:()=>null,setItem(){},removeItem(){}},
   performance:{now:()=>0},requestAnimationFrame(){},setTimeout(){},setInterval(){},addEventListener(){},
   Image:function(){return black()},Audio:function(){return black()}};
 sb.window=sb;sb.self=sb;vm.createContext(sb);
 // The same files, in the same order, as index.html loads them (data, then the parts of the game the area build uses).
 const html=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
-const KEEP=['js/core.js','js/rng.js','js/save.js','js/map.js','js/path.js','js/world.js','js/critters.js','js/tunnel2.js','js/town3.js','js/area.js','js/chap3.js','js/water2.js','js/cryptbats.js','js/join.js'];
+const KEEP=['js/core.js','js/rng.js','js/save.js','js/map.js','js/path.js','js/world.js','js/critters.js','js/tunnel2.js','js/town3.js','js/creek2.js','js/area.js','js/chap3.js','js/water2.js','js/cryptbats.js','js/join.js'];
 const files=[];for(const m of html.matchAll(/<script src="([^"?]+)/g))if(m[1].startsWith('js/data/')||KEEP.includes(m[1]))files.push(m[1]);
 const loadErr=[];
 for(const f of files){try{vm.runInContext(fs.readFileSync(path.join(ROOT,f),'utf8'),sb,{filename:f})}catch(e){loadErr.push(f+': '+String(e))}}

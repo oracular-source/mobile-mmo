@@ -609,6 +609,12 @@
    "to": "crossroads",
    "dx": 5,
    "dy": 42
+  },
+  {
+   "side": "west",
+   "to": "crossroads",
+   "dx": 5,
+   "dy": 42
   }
  ],
  "sort_rule": "Things and characters are drawn north to south by their sort y (a thing: sort_y; a character: its feet y). Ties: characters first, then things, so a player at exactly sort_y is drawn behind the thing. So the player is behind a thing when player_feet_y <= sort_y. things.json is already in draw order (sort_y, then the game's list order).",

@@ -1,5 +1,6 @@
 // CREEK2 (owner, Dec 26: "it's going the wrong way and wouldn't make sense for it to end at the graveyard. Maybe we should have it pass
-// the graveyard and it's leaking into the graveyard?"). Draft, off unless the address has ?creek2=1.
+// the graveyard and it's leaking into the graveyard?"). Web game: off unless the address has ?creek2=1.
+// LIVE in Godot since his yes (Dec 26): the exporters and tools/godot_import_map.py always switch it on. The web game keeps the old creek.
 // The creek comes in from the east, goes under the road bridge, turns south at the graveyard, passes under the west road by a small
 // bridge and leaves south of the graveyard. A trickle breaks off at the bend and soaks through the broken fence into its pond.
 // Loaded after the maps and before anything builds them; js/water2.js works the current out again for the new shape.
@@ -14,6 +15,10 @@ if(CREEK2){
   for(let y=5;y<G.tiles.length;y++)G.tiles[y]=put(G.tiles[y],45,X.tiles[y-5].slice(0,3)); // the three columns both maps share
   X.edge.push(['south',2,3,'water']);
   X.join=X.join.map(j=>j[0]==='south'?['south','town1',-5,-42,5]:j); // left of Town 1's fence the picture is the creek's own way out, not the town's woods
+  // Left of Town 1's map the picture is the crossroads' too, or the creek stops dead at the town's corner (you can walk up to it).
+  // Looks only: the rules importer (tools/godot_import_map.py, &rules=1) leaves it out, so nothing lives on that side twice.
+  if(!/[?&]rules=1/.test(location.search))MAPS.town1.join.push(['west','crossroads',5,42,0]);
+  G.things=G.things.replace('exit east_creek 47 24','exit east_creek 47 27');       // the old spot is mid-creek now; this one is on the marshy bank
   X.things=X.things.replace('critter deer 3.4 36.6','critter deer 5.6 36.6');
 }
 // The small bridge on the west road: you walk across the screen, so the boards run up and down, with a low rail along either side.

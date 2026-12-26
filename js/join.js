@@ -27,7 +27,7 @@ function joinLink(A){finishGen(joinLinkGen(A))}
 // NEW1 (owner, Dec 18: a 117-567 ms freeze walking into the crossroads): the same work a step at a time (js/area.js buildTick runs
 // it in slices). Every area's new tree list is worked out with the new borders switched on only while a step runs, so between
 // steps the screen still shows the old edge exactly; all of them switch over together at the end, as one picture.
-function* joinLinkGen(A){const add=[];(A.joins||[]).forEach(j=>{const B=AREAS[j.to],k=B&&B.joins&&B.joins.find(q=>q.to===A.id);if(k)add.push(j,k)});
+function* joinLinkGen(A){const add=[];(A.joins||[]).forEach(j=>{const B=AREAS[j.to],ks=(B&&B.joins||[]).filter(q=>q.to===A.id);if(ks.length)add.push(j,...ks)}); // all of its borders to us: Town 1 has two to the crossroads (CREEK2)
   if(!add.length)return;const was=add.map(j=>j.on),on=()=>add.forEach(j=>{j.on=true}),off=()=>add.forEach((j,i)=>{j.on=was[i]});
   on();const list=Object.keys(AREAS).filter(id=>(AREAS[id].joins||[]).some(j=>j.on)).map(id=>AREAS[id]);off(); // all of them: a third area can show in the corner of the second
   const done=[];for(const X of list){const g=joinFillGen(X);for(;;){let r;on();try{r=g.next()}finally{off()}if(r.done){done.push([X,r.value]);break}yield}}

@@ -23,7 +23,7 @@ import godot_export_rooms as rooms
 area.PORT = 8785
 ASSETS = os.path.join(area.ROOT, 'godot', 'assets')
 AREAS = ['crossroads', 'graveyard', 'rat_tunnel', 'chapel', 'wolfwood', 'town1', 'crypt', 'boar_cave']
-C, SW = 64, 1024      # one piece's side; the sheet's width
+C, SW = 64, 2048      # one piece's side; the sheet's width (2048 since CREEK2: the crossroads' sheet grew past 4096 tall)
 MAX_COLOURS = 255
 
 # Which loops this area shows: [kind, pictures, seconds a picture], still water and shores first, the current last (as w2Gen lists them).

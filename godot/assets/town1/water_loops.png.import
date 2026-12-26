@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bppffjsuo35i4"
-path="res://.godot/imported/5a64fb1f81df.png-f6ad5ab66a84912164d30d1a35a207fd.ctex"
+uid="uid://drd5rfuw2bewy"
+path="res://.godot/imported/water_loops.png-700f5fec9f89b554b6cc49c65e0d7637.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/graveyard/things/5a64fb1f81df.png"
-dest_files=["res://.godot/imported/5a64fb1f81df.png-f6ad5ab66a84912164d30d1a35a207fd.ctex"]
+source_file="res://assets/town1/water_loops.png"
+dest_files=["res://.godot/imported/water_loops.png-700f5fec9f89b554b6cc49c65e0d7637.ctex"]
 
 [params]
 

@@ -35,7 +35,7 @@ const W2_STONES=[ // light from the top left, wet and dark at the waterline, no 
   ['..hhb.','.hHbbd','bbbbdd','.wwww.'],
   ['.hb.','hbbd','www.']];
 const W2_COL={h:'#7d7f78',H:'#696b68',b:'#4b5050',d:'#33393a',w:'#1a2529'};
-if(CREEK2)W2.west=45; // a trickle, not half the creek
+if(CREEK2){W2.west=45;W2.east=275} // a trickle, not half the creek; together what ran under the bridge before, so the water keeps its pace there
 const w2Px=(h,a)=>{const v=parseInt(h.slice(1),16);return ((a<<24)|((v&255)<<16)|(v&0xff00)|(v>>16))>>>0}; // colour and see-through (0-255) as one number (little-endian: every phone)
 const w2Sm=v=>v*v*(3-2*v);
 function w2Noise(x,y,p,s){const u=x/p,v=y/p,i=Math.floor(u),j=Math.floor(v),a=w2Sm(u-i),b=w2Sm(v-j);return (ah(i,j,s)*(1-a)+ah(i+1,j,s)*a)*(1-b)+(ah(i,j+1,s)*(1-a)+ah(i+1,j+1,s)*a)*b}
@@ -56,10 +56,11 @@ function w2Loop(n,step){const X=[],F=[],P=[];
 /* ---------- The creek's current, once for both maps, on the crossroads' grid ---------- */
 let w2Cur=null;
 function* w2CurrentGen(){
-  const mk=id=>{const rows=cobRows(id,MAPS[id].tiles),A={id,rows,w:rows[0].length,h:rows.length,tint:MAPS[id].tint};A.gr=areaGroundOf(A);A.V=waterField(A,A.gr);return A},X=mk('crossroads'),G=mk('graveyard'),VX=w2East(X,X.V);
+  const mk=id=>{const rows=cobRows(id,MAPS[id].tiles),A={id,rows,w:rows[0].length,h:rows.length,tint:MAPS[id].tint};A.gr=areaGroundOf(A);A.V=waterField(A,A.gr);return A},X=mk('crossroads'),G=mk('graveyard');let VX=w2East(X,X.V);
+  if(CREEK2)X.V=VX=w2South(X,VX);
   const wetT=(A,x,y)=>{const a=Math.floor(x/T),b=Math.floor(y/T);for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)if(a+i>=0&&b+j>=0&&a+i<A.w&&b+j<A.h&&A.gr(a+i,b+j)==='water')return true;return false};
-  const V=(x,y)=>{if(x<0){const a=x+W2.gyx,b=y+W2.gyy;return wetT(G,a,b)?G.V(a,b):-1}return x<X.w*T&&!wetT(X,x,y)?-1:w2Creek(X,x,y)||x>=X.w*T?VX(x,y):-1};
-  const S=2,x0=-15*T,y0=4*T,w=(X.w*T+W2.edge-x0)/S,h=(CREEK2?41:15)*T/S,wet=new Uint8Array(w*h),cx=i=>x0+i*S+1,cy=j=>y0+j*S+1;
+  const V=(x,y)=>{if(x<0){const a=x+W2.gyx,b=y+W2.gyy;return wetT(G,a,b)?G.V(a,b):-1}return x<X.w*T&&!wetT(X,x,w2Down(X,y))?-1:w2Creek(X,x,y)||x>=X.w*T?VX(x,y):-1};
+  const S=2,x0=-15*T,y0=4*T,w=(X.w*T+W2.edge-x0)/S,h=(CREEK2?55:15)*T/S,wet=new Uint8Array(w*h),cx=i=>x0+i*S+1,cy=j=>y0+j*S+1;
   for(let j=0;j<h;j++){for(let i=0;i<w;i++){const x=cx(i),y=cy(j);let v=V(x,y)>0.02?1:0;
       if(v)for(const [sx,sy,k] of W2.stones){const r=W2_STONES[k][0].length/2+0.5;if(Math.hypot(x-sx,(y-sy+2)*1.5)<r)v=0}
       wet[j*w+i]=v}if(j%6===5)yield}
@@ -127,6 +128,8 @@ function w2East(A,V){const W=A.w*T,R=(edgeRoads(A)[3]||[]).find(r=>r.kind==='wat
 if(CREEK2){const of=waterField;waterField=(A,g)=>{const V=of(A,g);return A.id!=='graveyard'?V:(x,y)=>{const v=V(x,y);
   return v<0||x<40*T||x>=45*T||y<12*T?v:v-0.24*w2Sm(Math.min(1,Math.max(0,(45*T-x)/(2.2*T))))*w2Sm(Math.min(1,Math.max(0,(x-40*T)/T)))}}}
 if(CREEK2){const old=drawBridge;drawBridge=(R,bx,by,t,b,l,r)=>bx>8*T?old(R,bx,by,t,b,l,r):b&&r&&creek2Bridge(R,bx-16,by-16)}
+// CREEK2: the same past the south edge, where the creek leaves: the last two tiles, back and forth.
+const w2Down=(A,y)=>{const H=A.h*T,d=Math.floor(y-H);return y<H?y:H-1-(d%64<32?d%32:31-d%32)},w2South=(A,V)=>(x,y)=>V(x,w2Down(A,y));
 /* ---------- One area ---------- */
 function* w2Gen(A){
   if(!WATER2||!readsPixels()||d1On(A))return;
@@ -136,15 +139,17 @@ function* w2Gen(A){
       for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const p=a+i,q=c+j;if(p>=0&&q>=0&&p<A.w&&q<A.h&&!seen[q*A.w+p]&&gr(p,q)==='water'){seen[q*A.w+p]=1;Q.push([p,q])}}}
     bodies.push(b)}
   if(!bodies.length)return;
-  const g=A.world.getContext('2d'),W=A.w*T,H=A.h*T,cross=A.id==='crossroads',gy=A.id==='graveyard',V=w2East(A,A.wetV),L={},ox=gy?-W2.gyx:0,oy=gy?-W2.gyy:0; // ox, oy: this map's corner on the shared grid
+  const g=A.world.getContext('2d'),W=A.w*T,H=A.h*T,cross=A.id==='crossroads',gy=A.id==='graveyard',V=CREEK2&&cross?w2South(A,w2East(A,A.wetV)):w2East(A,A.wetV),L={},ox=gy?-W2.gyx:0,oy=gy?-W2.gyy:0; // ox, oy: this map's corner on the shared grid
   const loop=(k,K)=>L[k]||(L[k]=w2Loop(K.n,K.step));A.w2=[];
   if(cross)W2.stones.forEach(([x,y,k])=>W2_STONES[k].forEach((r,j)=>{for(let i=0;i<r.length;i++)if(r[i]!=='.'){g.fillStyle=W2_COL[r[i]];g.fillRect(x-(r.length>>1)+i,y+j-W2_STONES[k].length+1,1,1)}}));
   const MUD=new Set([AP.mud,AP.mudDk,'#2c2820','#2a231b','#241e17'].map(h=>w2Px(h,255)));
-  for(const b of bodies){const X0=Math.max(0,b[0]*T-8),Y0=Math.max(0,b[1]*T-8),X1=Math.min(W,(b[2]+1)*T+8),Y1=Math.min(H,(b[3]+1)*T+8),out=cross&&b[2]===A.w-1?W2.edge:0,w=X1-X0+out,h=Y1-Y0+(out?3*T:0),win=X1-X0;
+  for(const b of bodies){const X0=Math.max(0,b[0]*T-8),Y0=Math.max(0,b[1]*T-8),X1=Math.min(W,(b[2]+1)*T+8),Y1=Math.min(H,(b[3]+1)*T+8),out=cross&&b[2]===A.w-1?W2.edge:0,w=X1-X0+out,down=CREEK2&&cross&&b[3]===A.h-1?W2.edge:0,h=Y1-Y0+(down||(out?3*T:0)),win=X1-X0;
     // What's drawn there now: the water itself (so nothing goes over reeds, lily pads, the bridge, a fallen fence) and bare mud.
     const im=g.getImageData(X0,Y0,win,h),p=new Uint32Array(im.data.buffer),cl=new Uint8Array(w*h),cls=c=>{const r=c&255,gg=c>>8&255,bb=c>>16&255;return MUD.has(c)?2:bb>=r*1.5&&gg>=r&&bb>=gg&&bb<80?1:0};
     for(let y=0;y<h;y++)for(let x=0;x<win;x++)cl[y*w+x]=cls(p[y*win+x]);
     if(out){const e=A.world.edgeRight,ei=new Uint32Array(e.getContext('2d').getImageData(e.width-out,Y0,out,h).data.buffer);for(let y=0;y<h;y++)for(let d=0;d<out;d++){const c=ei[y*out+out-1-d],r=c&255,bb=c>>16&255;cl[y*w+win+d]=bb>=r*1.4&&bb>18?1:0}}
+    if(down){const e=A.world.edgeBot,ew=Math.min(win,e.width-X0),eh=Math.min(down,e.height),ei=new Uint32Array(e.getContext('2d').getImageData(X0,0,ew,eh).data.buffer);
+      for(let y=0;y<eh;y++)for(let x=0;x<ew;x++){const c=ei[y*ew+x],r=c&255,bb=c>>16&255;cl[(H-Y0+y)*w+x]=bb>=r*1.4&&bb>18?1:0}}
     yield;
     if(gy){for(let i=0;i<p.length;i++)if(cl[i]===1){const x=X0+i%win,t=Math.min(1,Math.max(0,(45*T-x)/(6*T))),k=1-(1-W2.dark)*w2Sm(t),c=p[i];p[i]=((255<<24)|((c>>16&255)*k<<16)|((c>>8&255)*k<<8)|((c&255)*k))>>>0} // heavier and darker the deeper into the graveyard
       g.putImageData(im,X0,Y0);yield}
@@ -152,7 +157,7 @@ function* w2Gen(A){
     const dI=g2Dist(land,w,h,8),dU=g2Dist(wat,w,h,8);yield;
     // The shore
     for(let y=0;y<h;y++){for(let x=0;x<w;x++){const i=y*w+x,s=wat[i]?-dI[i]+0.5:dU[i]-0.5;if(s<-1.9||s>2.4||!cl[i])continue;
-        const gx=x+X0,yy=y+Y0,sx=gx+ox,sy=yy+oy,kn=w2Kind(A,gx,yy),K=W2.kinds[kn],l=loop('s'+kn,K),dim=x>=win?1-0.45*Math.min(1,(x-win)/130):1;
+        const gx=x+X0,yy=y+Y0,sx=gx+ox,sy=yy+oy,kn=w2Kind(A,gx,yy),K=W2.kinds[kn],l=loop('s'+kn,K),dim=x>=win?1-0.45*Math.min(1,(x-win)/130):yy>=H?1-0.45*Math.min(1,(yy-H)/130):1;
         const ph=w2Noise(sx,sy,30,1220)*9+w2Noise(sx+11,sy,11,1221)*2,rg=(w2Noise(sx,sy,4,1222)-0.5)*0.9,on=w2Noise(sx,sy,9,1223)<0.54&&ah(sx>>1,sy>>1,1223)<0.8,hi=ah(sx>>2,sy>>1,1224)<0.35,FI=w2Px(K.film,255*dim),LI=w2Px(hi?K.line:K.line2,225*dim);
         for(let f=0;f<K.n;f++){const e=0.3+K.reach*Math.sin(f/K.n*6.2832+ph)+rg;
           if(Math.abs(s-e)<0.55&&on)l.put(f,gx,yy,LI);else if(s<e&&s>0)l.put(f,gx,yy,FI)}}if(y%8===7)yield}
@@ -169,7 +174,7 @@ function* w2Gen(A){
     if(cross&&out||gy&&b[2]===A.w-1){if(!w2Cur)yield* w2CurrentGen();const l=loop('flow',W2.flow),
         TN=[w2Px('#0e1d27',200),w2Px('#2c5163',230),w2Px('#4a7887',240),w2Px('#94b5b6',240)],q=w2Cur;
       for(let k=0;k<q.length;k+=4){const x=q[k+1]-ox,y=q[k+2]-oy,i=(y-Y0)*w+x-X0;if(x<X0||y<Y0||x>=X0+w||y>=Y0+h||cl[i]!==1||(gy&&x>=W2.gyx))continue;
-        let c=TN[q[k+3]];if(gy||x>=W){const d=gy?1-0.25*Math.min(1,(45*T-x)/(6*T)):1-0.45*Math.min(1,(x-W)/130);c=((c&0xff000000)|((c>>16&255)*d<<16)|((c>>8&255)*d<<8)|((c&255)*d))>>>0}
+        let c=TN[q[k+3]];if(gy||x>=W||y>=H){const d=gy?1-0.25*Math.min(1,(45*T-x)/(6*T)):x<W?1-0.45*Math.min(1,(y-H)/130):1-0.45*Math.min(1,(x-W)/130);c=((c&0xff000000)|((c>>16&255)*d<<16)|((c>>8&255)*d<<8)|((c&255)*d))>>>0}
         l.put(q[k],x,y,c);if(k%40000===0)yield}}
     yield}
   for(const k in L){const s=yield* L[k].pack();if(s)A.w2.push(s)}}
