@@ -67,6 +67,7 @@ godot --headless --path godot -s res://game/tests/sim_class.gd -- --cls druid,mo
 | `dungeon/` | What rooms do. `dungeon_run.gd`: one trip through an instance (its dead, clock, last chest, stairs out), and the only place that keeps or resets what areas remember. `area_rooms.gd`: one area's doors, chests, water. `seal.gd`, `locked_room.gd`, `barred_gate.gd`, `room_chest.gd`, `flood.gd`: one job each. |
 | `../world/area_store.gd` | The one door to an area's map and its walk grid (worked out beforehand: `tools/godot_bake_areas.sh`). |
 | `../save/` | Saving, a listener: `save_schema.gd` owns every key and upgrade step, `save_file.gd` the file and its backup, `save_keeper.gd` when to write. |
+| `explored.gd`, `places.gd` | What each player has seen of every area (one byte a tile, a circle round you as you step onto a new tile; saved as text, a map of another size starts dark), and what the map knows of each area. Test: `tests/explored_test.gd`. |
 | `town/quests.gd` | The wizard's quest line and the Seeing Stone: kill credit, turning in, his gift, the level 10 call. `goal(p)` is the quest line's text, `marks(p)` where the map should point (map px), `glows(p)` when the stone pulses. Steps and numbers: `data/town.json`. Test: `tests/quests_test.gd`. |
 | `summon.gd` | Calling a named back with its key (`GameMap.summons`, from the map's `named` lines). |
 | `progress.gd` | Level-ups, a new character, souls coming back. |

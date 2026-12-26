@@ -27,7 +27,7 @@ SCENES = {
     'sanctum': dict(area='dungeon1_f2', at=[272, 130], do='sanctum', frames=[20, 60, 110, 200], size=[230, 230], look=[0, -10]),
     'sink': dict(area='dungeon1_f2', keep=1, at=[272, 130], do='sink', frames=[60, 130, 230, 300], size=[230, 230], look=[0, -10]),
     'clear': dict(area='dungeon1_f2', keep=1, at=[272, 90], do='clear', frames=[20, 60, 100, 150, 210, 260], size=[90, 110], look=[0, -30]),
-    'last': dict(area='dungeon1_f2', keep=1, at=[272, 126], do='last', frames=[2, 20], size=[60, 60], look=[0, -10]),
+    'last': dict(area='dungeon1_f2', keep=1, at=[272, 126], do='last', frames=[2, 20, 100], size=[60, 60], look=[0, -10]),
     'chest': dict(area='crossroads', **{'from': [88, 640]}, at=[88, 622], do='open', frames=[1, 10, 80], size=[60, 60], look=[0, -10]),
     'box': dict(area='graveyard', **{'from': [104, 200]}, at=[104, 174], do='open', frames=[1, 10], size=[60, 60], look=[0, -10]),
     'bar': dict(area='chapel', **{'from': [660, 296]}, at=[694, 296], do='bar', frames=[1, 10], size=[80, 80], look=[20, -8]),

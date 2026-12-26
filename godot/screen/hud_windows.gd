@@ -15,6 +15,7 @@ var state: GameState
 var me := -1
 var current := &""
 var below := 0.0                         # page px: nothing at the top may start above this (0 = nobody talks)
+var minimap: Control                     # steps aside while a talk and a window are both up there
 var _all := {}                           # name -> Control
 var _picked := &""
 var _talk: TalkPanel
@@ -95,6 +96,7 @@ func arrange(page: Vector2) -> void:
 	var push := 0.0
 	below = 0.0
 	if _talk.is_open():
+		_talk.beside_map(minimap != null and current == &"")
 		var y := _talk.top
 		var h := _talk.box().size.y
 		if current != &"":
@@ -107,8 +109,11 @@ func arrange(page: Vector2) -> void:
 		below = y + h + GAP
 	for id: StringName in _all:
 		_slide(_all[id], push if id == current else 0.0)
+	var card := maxf(LootCard.TOP, below)                    # the good-drop card, and the rest under it
 	for c in _tops:
-		_slide(c, maxf(0.0, below - LootCard.TOP))
+		_slide(c, card - LootCard.TOP if c is LootCard else maxf(0.0, card + LootCard.ROOM - Banner.TOP) if below > 0.0 else 0.0)
+	if minimap:
+		minimap.visible = not (_talk.is_open() and current != &"")
 
 
 func _slide(c: Control, y: float) -> void:

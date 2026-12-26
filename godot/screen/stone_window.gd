@@ -26,7 +26,7 @@ const AUTO := [["Off", "Keep everything you pick up."], ["White", "White gear br
 	["Up to green", "White and green gear break into dust."], ["Up to blue", "White, green and blue gear break into dust."]]
 const AUTO_NEVER := " Only gear as you pick it up. Never what you wear, starred items, pinks or enchanted items."
 const ALL_DONE := "Brother Iris is gone. The wizard will call you when he needs you again."
-const BOTH := "Both parts count at the same time; turn each in here as soon as it's done."
+const BOTH := "Both parts count at the same time; turn each in here as soon as it's done. The map marks where to go."
 const GEM_TIP := "First time? Take your Enchant Orb to the gem cutter in Town 1 and tap them. They will walk you through your first enchant."
 const DUST_TIP := "Break down gear you don't need (tap it in your bags) to get dust. Enchanting itself happens at the gem cutter."
 
@@ -126,6 +126,7 @@ func open() -> void:
 		return
 	_panel.visible = true
 	_refresh()
+	get_tree().process_frame.connect(_place, CONNECT_ONE_SHOT)   # wrapped words only know their height a frame after they get a width
 	opened.emit()
 
 

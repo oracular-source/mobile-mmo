@@ -19,6 +19,7 @@ const FOLK := "res://assets/folk/folk.json"
 var state: GameState
 var me := -1
 var top := TOP
+var _narrow := false                     # the minimap is up there too: it takes the space left of it
 var _panel := Control.new()
 var _name: Label
 var _text: Label
@@ -59,7 +60,7 @@ func setup(s: GameState, player_id: int) -> void:
 
 func layout(page_size: Vector2) -> void:
 	size = page_size
-	_panel.size.x = page_size.x - SIDE * 2
+	_panel.size.x = page_size.x - SIDE - (Minimap.SIZE.x + Minimap.RIGHT * 2 if _narrow else SIDE)
 	_panel.position.x = SIDE
 	if _panel.visible:
 		_fit()
@@ -76,6 +77,13 @@ func is_open() -> bool:
 ## Where it is, page px.
 func box() -> Rect2:
 	return Rect2(_panel.position, _panel.size)
+
+
+## Left of the minimap, or the full width when that has stepped aside (hud_windows.gd).
+func beside_map(on: bool) -> void:
+	if on != _narrow:
+		_narrow = on
+		layout(size)
 
 
 func place(y: float) -> void:

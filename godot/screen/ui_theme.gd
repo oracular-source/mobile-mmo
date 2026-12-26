@@ -49,6 +49,13 @@ static var _defs: Dictionary = {}        # item id -> ItemDef or null
 static var _styles: Dictionary = {}
 
 
+## Level-gap colour (EverQuest "con"): grey well below you, then green, blue, white (even), yellow, red.
+static func con(gap: int) -> Color:
+	if gap <= -3:
+		return Color("#9a9a9a")
+	return [Color("#7ee081"), Color("#8fb8ff"), Color.WHITE, Color("#ffe066"), Color("#ff6b5b")][clampi(gap + 2, 0, 4)]
+
+
 static func rarity_color(rarity: StringName) -> Color:
 	return RARITY.get(rarity, INK)
 

@@ -16,6 +16,7 @@ signal class_picked(id: StringName)    # the class picker: play that class now
 const W := 720.0
 const SlotScript := preload("res://screen/action_slot.gd")
 const BarScript := preload("res://screen/hud_bar.gd")
+const PLACE_Y := 480.0              # the area's name as you arrive: under the banner's place
 const LOG_LINES := 4
 const LOG_LIFE := 7.0
 const LOG_ROWS := 5                # rows of text that fit; long lines wrap
@@ -57,6 +58,8 @@ var picker := ClassPicker.new()
 var stone := StoneWindow.new()
 var quest_line := QuestLine.new()
 var bosses := BossPicker.new()    # Dev menu: straight to a boss
+var minimap := Minimap.new()
+var map := MapWindow.new()
 var glow := TourGlow.new()        # what the wizard wants tapped next
 var _place: Label                 # the area's name, shown for a moment as you arrive
 var perf: PerfReport
@@ -94,12 +97,12 @@ func setup(s: GameState, player_id: int) -> void:
 	_dev = DevMenu.new()
 	add_child(_dev)
 	_dev.setup(self)
-	_place = _label(Vector2(0, 220), 44, Color("#e8e2cf"))
+	_place = _label(Vector2(0, PLACE_Y), 44, Color("#e8e2cf"))
 	_place.size = Vector2(W, 60)
 	_place.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_place.add_theme_constant_override("outline_size", 10)
 	_place.modulate.a = 0.0
-	for c: Control in [quest_line, banner, mount, summon, run_panel, bag, bank, stone, stable, loot_card, talk_panel, death]:       # death last: it sits on top
+	for c: Control in [minimap, quest_line, banner, mount, summon, run_panel, bag, bank, stone, stable, map, loot_card, talk_panel, death]:       # death last: it sits on top
 		add_child(c)
 		c.call(&"setup", s, player_id)
 	add_child(windows)
@@ -108,6 +111,9 @@ func setup(s: GameState, player_id: int) -> void:
 	windows.add(&"bank", bank)
 	windows.add(&"stone", stone)
 	windows.add(&"stable", stable)
+	windows.add(&"map", map)
+	windows.minimap = minimap
+	minimap.pressed.connect(toggle_map)
 	add_child(glow)
 	glow.setup(s, player_id, self)
 	add_child(picker)                                # over everything while it's open
@@ -134,7 +140,7 @@ func covers(screen_pos: Vector2) -> bool:
 	for b in _slots:
 		if Rect2(b.position, b.size).has_point(p):
 			return true
-	for c: Control in [talk_panel, bag, bank, stone, stable, death, summon, run_panel]:       # some slide down under a talk
+	for c: Control in [talk_panel, bag, bank, stone, stable, map, minimap, death, summon, run_panel]:       # some slide down under a talk
 		if c.call(&"covers", p - c.position):
 			return true
 	return quest_line.covers(p) or mount.covers(p) or picker.visible or bosses.visible or _dev.covers(p)
@@ -151,7 +157,7 @@ func layout(view: Vector2) -> void:
 	_xp.position = Vector2(11, y - 28)
 	_log.position = Vector2(14, y - 40 - LOG_ROWS * LOG_ROW_H)
 	_log.size = Vector2(590, LOG_ROWS * LOG_ROW_H)                 # the bag button stands to its right
-	for c: Control in [quest_line, banner, mount, summon, run_panel, bag, bank, stone, stable, loot_card, talk_panel, death]:
+	for c: Control in [minimap, quest_line, banner, mount, summon, run_panel, bag, bank, stone, stable, map, loot_card, talk_panel, death]:
 		c.call(&"layout", size)
 	picker.layout(size)
 	bosses.layout(size)
@@ -164,15 +170,31 @@ func set_me(id: int) -> void:
 		b.me = id
 	_lines.clear()
 	_log.text = ""
-	for c: Control in [mount, summon, run_panel, bag, bank, stone, stable, loot_card, death, glow]:
+	for c: Control in [mount, summon, run_panel, bag, bank, stone, stable, map, loot_card, death, glow]:
 		c.set(&"me", id)
 	windows.close()
 	windows.me = id
 	talk_panel.set_me(id)
 	_said.clear()
 	quest_line.set_me(id)
+	minimap.set_me(id)
 	bag.call(&"_refresh")
 	death.call(&"hide_panel")
+
+
+## The minimap was tapped, or M pressed.
+func toggle_map() -> void:
+	if windows.is_open(&"map"):
+		windows.close()
+	else:
+		windows.open(&"map")
+
+
+## How big the pins are on both maps (a setting, changed on the map).
+func set_pins(pin_size: String) -> void:
+	map.pin_size = pin_size
+	minimap.pin_size = pin_size
+	minimap.refresh()
 
 
 ## The class picker (Dev menu): shows each class with its saved level.
@@ -197,7 +219,7 @@ func refresh() -> void:
 	_tg_box.visible = t != null and not t.dead
 	if _tg_box.visible:
 		_tg_name.text = "%s   Lv %d" % [t.def.display_name.capitalize() if t.def.display_name.begins_with("a ") else t.def.display_name, t.lv]
-		var c := _con(t.lv - p.lvl)
+		var c := UiTheme.con(t.lv - p.lvl)
 		if c != _tg_col:                     # only on change: a theme override every frame re-lays out the label
 			_tg_col = c
 			_tg_name.add_theme_color_override("font_color", c)
@@ -205,7 +227,7 @@ func refresh() -> void:
 	for b in _slots:
 		b.refresh()
 	windows.arrange(size)
-	_place.position.y = maxf(220.0, windows.below)
+	_place.position.y = maxf(PLACE_Y, windows.below)
 	while not _lines.is_empty() and state.time - _lines[0][1] > LOG_LIFE:
 		_lines.pop_front()
 	var text := "\n".join(_lines.map(func(l: Array) -> String: return l[0]))
@@ -218,7 +240,7 @@ func refresh() -> void:
 ## Draws the bag, the loot card, the death and summon panels once, nearly invisible, so their first real showing costs nothing
 ## (his report, Dec 20 18:48: one 65 ms frame as he died). Called behind the black veil, after the first layout.
 func warm() -> void:
-	for c: Control in [banner, summon, run_panel, bag, bank, stone, stable, loot_card, talk_panel, death]:
+	for c: Control in [banner, summon, run_panel, bag, bank, stone, stable, map, loot_card, talk_panel, death]:
 		c.call(&"warm")
 
 
@@ -243,13 +265,6 @@ func _perf_line() -> void:
 		_fps.text = "%d fps  slowest %d ms  draws %d  objects %d  build %s" % [Engine.get_frames_per_second(),
 			roundi(_shown_worst), Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
 			Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME), BuildStamp.ID]
-
-
-## Level-gap colour (EverQuest "con"): grey well below you, then green, blue, white (even), yellow, red.
-static func _con(gap: int) -> Color:
-	if gap <= -3:
-		return Color("#9a9a9a")
-	return [Color("#7ee081"), Color("#8fb8ff"), Color.WHITE, Color("#ffe066"), Color("#ff6b5b")][clampi(gap + 2, 0, 4)]
 
 
 func _on_event(kind: StringName, d: Dictionary) -> void:
@@ -309,6 +324,8 @@ func _on_event(kind: StringName, d: Dictionary) -> void:
 			_say("You have been slain by %s." % d.by_name if d.by_name != "" else "You have died.")
 		&"respawned":
 			_say({"crossroads": "You wake on the road by Town 1.", "rat_tunnel": "You wake under the sinkhole."}.get(state.map.id, "You wake in the %s." % state.map.display_name))
+		&"place_found":
+			_say("Added to your map: %s." % d.name)
 		&"soul_back":
 			_say("You take back your soul. %d experience returns." % d.xp)
 		&"loot":

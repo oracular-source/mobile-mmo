@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 25',items:[
+    'Brother Iris leaves behind a proper oak chest now, like every other chest, with the gold showing when you open it.',
     'Call Old Gnawbone, the Skeleton King or the Boar Boss with their key and they come out fighting, straight at you.',
     'Brother Iris\'s two items now wait in the last chest. If you leave without opening it, you still get them.',
   ]},

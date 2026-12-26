@@ -6,7 +6,7 @@ extends Control
 const ITEMS := [["report", "Copy FPS report"], ["class", "Class"], ["level", "+1 level"], ["gear", "Give me gear"], ["horse", "Horse"], ["bosses", "Bosses"], ["quest", "Finish quest step"], ["tour", "Wizard's tour"], ["trip", "Tunnel / crossroads"], ["die", "Die here"], ["mute", "Sound on / off"],
 	["over", "Start over"]]
 const SIZE := Vector2(250, 54)
-const TOP := Vector2(632, 96)          # the left side belongs to the quest line
+const TOP := Vector2(636, MountButton.TOP)   # under the minimap, right of Mount
 
 var hud: Control
 var _toggle: Button
@@ -17,11 +17,11 @@ var _sure := false                # "Start over" was pressed once
 func setup(h: Control) -> void:
 	hud = h
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_toggle = _button("Dev", TOP, Vector2(76, 44))
+	_toggle = _button("Dev", TOP, Vector2(76, 64))
 	_toggle.modulate.a = 0.7
 	_toggle.pressed.connect(func() -> void: _open(not _list[0].visible))
 	for i in ITEMS.size():
-		var b := _button(ITEMS[i][1], TOP + Vector2(76 - SIZE.x, 52 + i * (SIZE.y + 6)), SIZE)
+		var b := _button(ITEMS[i][1], TOP + Vector2(76 - SIZE.x, 70 + i * (SIZE.y + 6)), SIZE)
 		b.pressed.connect(_press.bind(String(ITEMS[i][0]), b))
 		_list.append(b)
 	_open(false)

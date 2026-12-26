@@ -2,7 +2,7 @@ extends Node
 ## The one input router: touch, mouse and keys become Intents for the Authority. Nothing else on the screen writes the
 ## game. Drag anywhere = an invisible joystick; a quick tap on the ground = walk there; a tap on a monster = target it
 ## and switch auto-attack on (web input.js: the monster under the press is picked when the press lands); action-bar
-## buttons and keys 1-8 = cast that slot; a tap on a townsperson = talk to them; X = your horse; WASD / arrows walk; two fingers spread or squeezed (or the mouse wheel) = zoom.
+## buttons and keys 1-8 = cast that slot; a tap on a townsperson = talk to them; X = your horse; M = the map; WASD / arrows walk; two fingers spread or squeezed (or the mouse wheel) = zoom.
 
 const TAP_MS := 400
 const TAP_SLOP := 20.0            # screen px a tap may slide
@@ -178,6 +178,8 @@ func _unhandled_input(e: InputEvent) -> void:
 		var k: int = e.physical_keycode
 		if k >= KEY_1 and k <= KEY_8:
 			cast_slot(k - KEY_1)
+		elif k == KEY_M:
+			hud.toggle_map()
 		elif k == KEY_X:
 			_send(Intent.mount())
 

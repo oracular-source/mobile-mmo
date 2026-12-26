@@ -3,7 +3,7 @@ extends Control
 ## The panel near the top for a moment that changes the room (js/fx.js banner): a title and a line under it; more than one waits
 ## its turn. Never takes a touch. Today it hears the rooms (RoomWords.banner); anything else can call show_words.
 
-const TOP := 250.0                       # under the good-drop card, which can show at the same time
+const TOP := 388.0                       # under the good-drop card, which can show at the same time
 const HOLD := 2.6                        # seconds, the web game's; shorter while others wait
 const HOLD_BUSY := 1.8
 const SIDE := 26.0

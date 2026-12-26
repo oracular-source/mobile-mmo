@@ -351,7 +351,7 @@ function tapSummon(wx,wy){const A=curArea();if(!A)return false;
 // Step onto the crypt door or the exit circle to get a prompt (once per step onto it).
 function checkPortals(){
   const inst=zoneId==='dun'||(curArea()&&curArea().instance);
-  if(inst&&run.chest&&!run.chest.open&&dist(player,run.chest)<12){run.chest.open=true;burst(run.chest.x,run.chest.y-4,'#ffd27a',16,true);
+  if(inst&&run.chest&&!run.chest.open&&dist(player,run.chest)<12){run.chest.open=true;run.chest.at=time;burst(run.chest.x,run.chest.y-4,'#ffd27a',16,true);
     const c=20+Math.floor(rr(0,15));inv.copper+=c;log('You open the chest: '+c+' copper.','#c9a227','loot');const ids=run.chest.items||[pick(UNCOMMONS)];ids.forEach((id,i)=>giveItem(id,1,i,run.chest.lv||15));
     sfxLoot(run.chest.offer?[]:ids); // sound: the best item (a pick-one chest chimes when you take your pick)
     if(run.chest.offer){renderChestPick();log('Some things lie in the chest. Take one.','#ffd27a')}else lootPillar(run.chest.x,run.chest.y,run.chest.items||[]);saveInv();}

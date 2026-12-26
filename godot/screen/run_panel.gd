@@ -8,7 +8,7 @@ signal leave_pressed
 
 const PANEL_W := 680.0
 const SIDE := 22.0
-const TOP := 250.0
+const TOP := Banner.TOP
 const BUTTON_H := 80.0
 
 var state: GameState

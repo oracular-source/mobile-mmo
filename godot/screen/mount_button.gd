@@ -3,8 +3,8 @@ extends UiTheme.TouchButton
 ## The Mount button, top right under your target (js/mount.js mountBtnSync): there once you own a horse, lit while you ride.
 ## Tap it (or press X) to call your horse or send it off.
 
-const SIZE := Vector2(150, 80)
-const TOP := 100.0                       # page px: just under the target's bar
+const SIZE := Vector2(126, 64)
+const TOP := Minimap.AT_Y + Minimap.SIZE.y + 6.0   # page px: under the minimap
 
 var state: GameState
 var me := -1:
@@ -16,7 +16,7 @@ var me := -1:
 func setup(s: GameState, player_id: int) -> void:
 	state = s
 	text = "Mount"
-	font_size = UiTheme.HEAD
+	font_size = UiTheme.BODY
 	size = SIZE
 	me = player_id
 	s.events.listen(func(kind: StringName, d: Dictionary) -> void:
@@ -25,7 +25,7 @@ func setup(s: GameState, player_id: int) -> void:
 
 
 func layout(page_size: Vector2) -> void:
-	position = Vector2(page_size.x - SIZE.x - 100, TOP)   # left of Dev until that button goes
+	position = Vector2(page_size.x - Minimap.SIZE.x - Minimap.RIGHT, TOP)   # left of Dev until that button goes
 
 
 func covers(p: Vector2) -> bool:

@@ -165,9 +165,18 @@ Phantasm double (`fx/phantasm.gd`), a charmed monster's heart (`fx_kinds.gd hear
 `tools/godot_export_mob.py --pets`.
 
 ## Not in yet
-The Grave-iron UI look (MENU1); the minimap and map; Town 1's garden gate that swings and the orb's eye that looks round (js/town3.js, js/area.js orbLook); cast glows, spell bolts and shields round you (above). `tests/area_shots.tscn` shoots every Zone 1 area from the exporter's spot, to lay beside `shot_game.png`.
+The Grave-iron UI look (MENU1); Town 1's garden gate that swings and the orb's eye that looks round (js/town3.js, js/area.js orbLook); cast glows, spell bolts and shields round you (above). `tests/area_shots.tscn` shoots every Zone 1 area from the exporter's spot, to lay beside `shot_game.png`.
 
 `perf_report.gd`: the copyable FPS report. Each frame is filed as fight / walking / calm / dead; each second becomes a sample (fps, slowest frame, draw calls, objects, our own work, monsters near, spot). The HUD's "Copy FPS report" button puts the last 2 minutes on the clipboard as text.
+
+## Minimap and map (`screen/map/`)
+- **Pictures and places:** `python3 tools/godot_export_map.py` writes `assets/map/<area>.png` (the web map's own ground, 16 px a tile), `marks.png`
+  (pins in white, tinted when drawn) and `game/data/places.json` (names, sizes, levels, pins). Run it again after an area's map changes;
+  `game/tests/explored_test.gd` fails if a size no longer fits. New `assets/map/*.png` need `mipmaps/generate=true` in their .import.
+- `area_map.gd` one area under its fog (a shader over `PlayerModel.explored`; moving it costs nothing), `map_marks.gd` what is marked and how it's
+  drawn, `minimap.gd` top right (steps aside while a talk and a window are both open), `map_view.gd` drag, flick, pinch, wheel, tap,
+  `map_tabs.gd` the areas, `map_window.gd` the window (key M). Pin size is the setting `pins` (S / M / L).
+- **Check:** `tests/map_shots.tscn` plays it with touches.
 
 ## Horses
 - **Pictures:** `python3 tools/godot_export_horse.py` writes `assets/horse/` (every coat and view, reins, the poof, the stalls; read by
@@ -176,5 +185,5 @@ The Grave-iron UI look (MENU1); the minimap and map; Town 1's garden gate that s
   a weapon look or the horse changes. Only the class being played is loaded, and only once it owns a horse.
 - **Riding:** `actor_view.gd` `_show_rider`: the horse under him, him, then its neck and the reins. Same facing as on foot; side-on in a fight.
 - **`stable_window.gd`** the stable master's window, and every word the log, banner and pops say about horses. **`mount_button.gd`** the
-  button under your target (key X). The poof is `PoofKind` in `fx/fx_kinds.gd`, started by FxHome from `mounted` / `dismounted`.
+  button under the minimap (key X). The poof is `PoofKind` in `fx/fx_kinds.gd`, started by FxHome from `mounted` / `dismounted`.
 - **Check:** `tests/ride_shots.tscn` (`--classes all` for every class).

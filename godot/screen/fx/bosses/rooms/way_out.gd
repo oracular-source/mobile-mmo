@@ -4,6 +4,7 @@ extends RoomPart
 ## altar the floor cracks and steps grind up one at a time until daylight pours down them. The panel that asks: screen/run_panel.gd.
 
 const DUST: Array[Color] = [Color("#5c5866"), Color("#7a7368")]
+const CHEST := ["chest_shut2", "chest_full", "chest_open"]
 const SHAFT := Color("#f0ecd8")
 const MOTE := Color("#fff8e0")
 
@@ -37,10 +38,13 @@ func heard(kind: StringName, d: Dictionary) -> void:
 func tick(_dt: float) -> void:
 	if not _here():
 		return
-	var look := 1 if run.chest.opened.has(home.me) else 0
+	# The chest: shut, the gold showing for a moment, then open; the oak one, like every other (chests.gd).
+	var look := 0
+	if run.chest.opened.has(home.me):
+		look = 1 if state.time - run.chest.opened[home.me] < RoomChests.GOLD_S else 2
 	if not run.stairs.is_empty():
 		var t: float = state.time - run.stairs.t0
-		look += 2 * mini(floori(t * RoomSheet.info.stairs_fps), RoomSheet.frames("stairs") - 1)
+		look += 3 * mini(floori(t * RoomSheet.info.stairs_fps), RoomSheet.frames("stairs") - 1)
 		var steps: Array = RoomSheet.info.steps
 		while _step < steps.size() and t > steps[_step]:                     # each step comes up with a thump of dust
 			for j in 10:
@@ -63,8 +67,8 @@ func _draw_all() -> void:
 	if not _here():
 		return
 	if not run.stairs.is_empty():
-		RoomSheet.put(_on, "stairs", Vector2(run.stairs.tx, run.stairs.ty) * GameMap.T, _look / 2)
-	RoomSheet.put(_on, "last_open" if _look % 2 else "last_shut", FxSheet.rv(Vector2(run.chest.x, run.chest.y)))
+		RoomSheet.put(_on, "stairs", Vector2(run.stairs.tx, run.stairs.ty) * GameMap.T, _look / 3)
+	RoomSheet.put(_on, CHEST[_look % 3], FxSheet.rv(Vector2(run.chest.x, run.chest.y)))
 
 
 ## How much daylight comes down the steps, 0-1.

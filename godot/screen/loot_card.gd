@@ -3,7 +3,8 @@ extends Control
 ## The good-drop card near the top: an item better than common shows its picture and name for a moment; more than one
 ## waits its turn (fx.js banner). Never takes a touch. Hears events only; nothing runs per frame.
 
-const TOP := 150.0                        # under the health bars and the FPS buttons
+const TOP := 180.0                        # under the quest line, left of the minimap
+const ROOM := 100.0                       # what it takes up: the next thing starts this much lower
 const HOLD := 2.6                         # seconds, the web game's; shorter while others wait
 const HOLD_BUSY := 1.8
 const H := 92.0
@@ -101,7 +102,7 @@ func _place() -> void:
 		return
 	var text := maxf(UiTheme.text_width(self, _name.text, UiTheme.HEAD), UiTheme.text_width(self, _head.text, UiTheme.SMALL))
 	_card.size = Vector2(SQUARE + 26 + text + 24, H)
-	_card.position = Vector2(roundf((size.x - _card.size.x) / 2.0), TOP)
+	_card.position = Vector2(roundf(maxf(12.0, (size.x - Minimap.SIZE.x - Minimap.RIGHT - _card.size.x) / 2.0)), TOP)
 
 
 func _draw_card() -> void:

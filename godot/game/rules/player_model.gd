@@ -108,7 +108,10 @@ var ride_area: String = ""
 var talk: Dictionary = {}            # who is talking to you (town/talk.gd)
 var chatter: int = 0                 # whose turn it is among a townsperson's usual lines
 var folk_goal: StringName            # the townsperson you tapped and are walking up to
-var window: StringName               # the window you have open: bags, bank, stone, stable; empty = none (Intent.window)
+var explored: Dictionary = {}        # area id -> one byte a tile, 255 = seen (explored.gd)
+var seen_from := Vector2i(-1, -1)    # the tile you last looked around from, and its area (not saved)
+var seen_in: String = ""
+var window: StringName               # the window you have open: bags, bank, stone, stable, map; empty = none (Intent.window)
 var window_pick: StringName          # what is picked in it: a worn slot, or the id of a bag item
 
 

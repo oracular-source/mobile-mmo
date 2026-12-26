@@ -85,7 +85,7 @@ func _run() -> void:
 	await _shot("5_dev")
 	p.quest.b = 0
 	p.dust = 44
-	await _tap(_on(hud._dev._list[5]))
+	await _tap(_on(hud._dev._list[6]))
 	await _tap(_on(hud._dev._toggle))
 	s.events.emit(&"quest_done", {"player": p.id, "part": &"boss", "text": "Kill Old Gnawbone"})
 	await _wait(0.7)

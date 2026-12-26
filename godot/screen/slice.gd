@@ -80,6 +80,10 @@ func _ready() -> void:
 	fx.noise = sound.ambience.critter          # what the small life does is heard, and the bell you hear is the one that swings
 	sound.ambience.bell = func(wait: float, gap: float, strokes: int) -> void: fx.life.toll(wait, gap, strokes)
 	_mute(bool(keeper.data.settings.get("mute", false)))
+	hud.set_pins(str(keeper.data.settings.get("pins", "S")))
+	hud.map.pins_sized.connect(func(to: String) -> void:
+		keeper.set_setting("pins", to)
+		hud.set_pins(to))
 	hud.mute_pressed.connect(func() -> void: _mute(not bool(keeper.data.settings.get("mute", false))))
 	perf.state = state
 	perf.me = me

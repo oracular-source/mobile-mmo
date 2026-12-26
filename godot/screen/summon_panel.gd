@@ -8,7 +8,7 @@ signal summon_pressed
 
 const PANEL_W := 680.0
 const SIDE := 22.0
-const TOP := 250.0                       # page px: under the bars and the loot card, over the pile
+const TOP := Banner.TOP                       # page px: under the bars and the loot card, over the pile
 const BUTTON_H := 80.0
 const WALK_OFF := 32.0                   # map px from where it was asked (world.js:238 promptWatch: 2 tiles)
 

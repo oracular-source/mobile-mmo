@@ -16,7 +16,7 @@ const PX_CALL := 5.5
 const FONT := 24
 const FLASH := 1.6                        # 8 quick steps (css stoneflash)
 const TEAL := Color("#8fe6de")
-const MAX_W := 610.0                      # clear of the Dev button
+const MAX_W := 496.0                      # clear of the minimap
 
 var state: GameState
 var me := -1

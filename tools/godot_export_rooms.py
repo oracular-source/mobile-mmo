@@ -47,9 +47,6 @@ const bar=open=>f=>{f(-1,-6,3,22,'#0b0a0f');f(14,-6,3,22,'#0b0a0f');f(0,-5,1,20,
   if(!open){f(1,-3,14,18,'#0b0a0f');f(2,-2,12,16,'#4a3222');[4,7,10].forEach(i=>f(2+i,-2,1,16,'#2a1a12'));f(1,4,14,3,'#0b0a0f');f(1,5,14,1,'#7a5a42');f(3,4,2,3,'#2b2738');f(11,4,2,3,'#2b2738')}
   else{f(1,-3,3,18,'#0b0a0f');f(2,-2,1,16,'#4a3222');f(12,-3,3,18,'#0b0a0f');f(13,-2,1,16,'#4a3222');f(-4,13,8,2,'#0b0a0f');f(-3,13,6,1,'#7a5a42')}};
 one('bar_shut',bar(false));one('bar_open',bar(true));
-// The last chest (render.js renderFrame, run.chest).
-const last=open=>f=>{f(-6,-8,12,9,'#0b0a0f');f(-5,-7,10,7,open?'#3b2a1d':'#6e4a2a');f(-5,-5,10,1,'#c9a227');f(-1,-6,2,3,'#c9a227')};
-one('last_shut',last(false));one('last_open',last(true));
 // The stairs out (render.js drawOutStairs), from the top left of their left tile, 30 a second until they stand still.
 const S={tx:0,ty:0,t0:0};for(let i=0;i<STEP_N;i++)S['p'+i]=1;
 out.stairs=[];for(let i=0;i<=Math.ceil((STAIRS.form+0.25)*30);i++){time=(i+0.5)/30;out.stairs.push(shot(()=>drawOutStairs(S)))}

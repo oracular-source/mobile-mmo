@@ -75,6 +75,7 @@ static func tick(s: GameState, p: PlayerModel, dt: float) -> void:
 	Mounts.tick(s, p, dt)
 	Pets.tick(s, p, dt)
 	Travel.tick(s, p, dt)
+	Explored.tick(s, p)
 	if not p.casting() and not p.lying:
 		p.settle_pose(s.time, MonsterBehaviours.POSE_HOLD)
 	if p.sit and not p.moved and p.pose == &"idle":

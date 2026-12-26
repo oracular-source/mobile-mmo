@@ -8,7 +8,7 @@ extends RefCounted
 ##
 ##   { version, build, last: "warrior", settings: {zoom}, gates: {id: 1}, bank: [24 squares], characters: { warrior: {level, xp, ...} } }
 
-const VERSION := 3
+const VERSION := 4
 
 
 static func fresh() -> Dictionary:
@@ -17,7 +17,12 @@ static func fresh() -> Dictionary:
 
 ## version -> the step that makes the next version out of it. Runs oldest first.
 static func _steps() -> Dictionary:
-	return {1: _v1_to_v2, 2: _v2_to_v3}
+	return {1: _v1_to_v2, 2: _v2_to_v3, 3: _v3_to_v4}
+
+
+## 4 (Dec 25): what you have explored of each area. Starts empty: older characters uncover the map again as they walk.
+static func _v3_to_v4(d: Dictionary) -> Dictionary:
+	return d
 
 
 ## 3 (Dec 25): town life: the bank, dust, starred items, the stone, quests, the wizard's tour, the horse, enchants (`e` on an item).
@@ -65,7 +70,7 @@ static func pack(s: GameState, p: PlayerModel) -> Dictionary:
 		"soul_told": p.soul_told,
 		"dust": p.dust, "keep": _text_keys(p.keep), "auto_dust": p.auto_dust,
 		"stone": p.stone.duplicate(), "quest": p.quest.duplicate(), "tut": p.tut.duplicate(true), "horse": p.horse.duplicate(),
-		"kills": _text_keys(p.kills),
+		"kills": _text_keys(p.kills), "explored": Explored.pack(p),
 		"loot_mem": {"first": _text_keys(p.loot_mem.first), "dry": _text_keys(p.loot_mem.dry), "blue_at": _text_keys(p.loot_mem.blue_at)},
 	}
 
@@ -111,6 +116,7 @@ static func unpack(s: GameState, cls: ClassDef, d: Dictionary) -> PlayerModel:
 	_fill(p.tut, _dict(d, "tut"))
 	_fill(p.horse, _dict(d, "horse"))
 	p.kills = _counts(_dict(d, "kills"))
+	Explored.unpack(p, _dict(d, "explored"))
 	var mem := _dict(d, "loot_mem")
 	p.loot_mem = {"first": _counts(_dict(mem, "first")), "dry": _counts(_dict(mem, "dry")), "blue_at": {}}
 	for k: String in _dict(mem, "blue_at"):
