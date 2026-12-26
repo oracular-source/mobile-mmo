@@ -4,8 +4,8 @@ extends RefCounted
 ## Gear pools are the class's own (state.js forMe/pool), in the web game's item order (tuning.json pools).
 
 
-## How often a dungeon boss's purple drops, on top of what else he pays (owner, Dec 26: "1/5 for the lowest tier"). Dungeon 1 as it
-## is now is the lowest; harder tiers bring their own number.
+## How often a dungeon boss's purple drops, on top of what else he pays (owner, Dec 26). The same at every
+## dungeon tier: only the dungeon gets harder ("Only dungeon").
 const PURPLE := 0.2
 
 
