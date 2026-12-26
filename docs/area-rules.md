@@ -1405,7 +1405,12 @@ Replaces every older Skeleton King note above. Scripts: `tools/king2/draw.py` (k
 - **Colours:** `COATS` in tools/horse_draft.py (base, light, shade, deep, mane, blaze, socks, nose). The black horse is blue-black, always lighter than the black outline so his shape reads at night, with off-white mane, tail and blaze; **legs black** with a 1-2 px off-white ankle right above a grey hoof (owner, Dec 26; colour `a`), the far pair's ankles darker.
 - **A walk goes by the ground covered, not the clock** (owner, Dec 24): one of the 8 pictures every 2 px, so hooves never slide.
 
-### DRAFT, the road like the mudslide, and a small grass pass (ROAD2, Dec 26; `g3Road`, `g3Grass`, js/area.js)
+### The road like the mudslide, and a small grass pass (ROAD2, live in Godot Dec 26, owner: "Yes, both"; `g3Road`, `g3Grass`, `g3Needles`, js/area.js)
+**Every road, path and gateway in Zone 1 is this dirt; bare spots in grass and needles are the same dirt.** Replaces "Roads: plain dirt" above for the look (its don'ts still hold: no ruts, no cobbles, no rock scatter).
 - **Road (his reference: the mudslide at the mouth of Gnawbone's hole):** its seven clays (#1f181e to #8a6e50), tone broken into 2 px crumbs, slumped folds about 7 px apart with a lit crest and a dark foot, clods with a lit top on them. Folds only in patches: by the hole, at the road's sides, here and there; trodden earth between. They bend and break off: straight ones read as planks, all over they would read as cobbles.
 - **Grass (small on purpose):** same patches, same places, same darkness. Patch colours pulled a quarter closer together (they read as camouflage); blades of the patch behind reach over its edge; each lush patch lit on its far edge and shaded on its near one; short blades in loose drifts (lit tip, dark foot) with calm ground between. Bare spots use the road's dirt.
 - **Rule: ground gets the same light as buildings and props: lit top, dark underside.**
+- **One pattern across the whole zone:** folds and patches are worked out on one shared grid (`G3AT`), so a road carries straight on over a border. A new area next to these gets its place there.
+- **Folds bend but never close into a ring** (it read as a target): their waviness changes slowly from top to bottom.
+- **Dead grass** (graveyard) is pulled to its own dead brown, never greener. **Needles** stay as passed; only their worn earth changes.
+- **Past the map's edge** the dark woods leave out the road's worn rim along with the road, or thin brown lines show.

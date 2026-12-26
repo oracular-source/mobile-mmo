@@ -3,16 +3,13 @@
  "title": "Art 2 lane",
  "clips": [
   {
-   "version": "v0.979",
+   "version": "v0.984",
    "date": "2026-12-26",
    "lane": "art2",
    "tag": "Ground",
-   "file": "v0.979-road-mudslide-grass.gif",
-   "title": "DRAFT: the road like the mudslide, plus a small grass pass: today on top, new below",
-   "note": "Road: the mudslide's own clay colours, broken folds and clods, heaviest by the hole and calmer at the crossing. Grass: same patches and darkness, with softer edges, lit blades and shaded undersides; bare spots are the same dirt as the road.",
-   "ask": [
-    "1. Put this road and grass everywhere in Zone 1? My pick: yes to both, as a set."
-   ]
+   "file": "v0.984-road-grass-zone1.gif",
+   "title": "IN GODOT: the new road and grass in all of Zone 1: before on top, now below",
+   "note": "A walk along three roads: the graveyard's east gate, Wolfwood, and Town 1 by the smithy. The mud carries straight on across every border. Wolfwood's needles and the chapel's paving are as you passed them."
   }
  ],
  "sub": "Only new work you haven't passed yet. Each question sits right under its clip. Once you pass something, it leaves this page."
