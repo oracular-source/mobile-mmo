@@ -23,7 +23,19 @@ const tun2Shade=(c,k)=>{const f=v=>Math.max(0,Math.min(255,Math.round(v*k)));ret
 /* The floor. Four close earths in soft uneven blobs (never squares), then what happened to it: runs worn smooth and paler by feet and
    claws, crumbs and pebbles kicked to their sides and gathered at the walls, dark damp where water gets in. */
 const TUN2_DAMP=[[12.5,18.4,26],[19.4,12.2,22],[7.7,14.4,18],[21.6,9.2,22],[28.4,17.5,16],[30.2,33,30],[39,29.6,20],[13,23.5,78],[24.5,27.2,16],[5.4,7.6,20],[34.6,27.4,18],[30.2,22,12]]; // x, y (tiles), size
-function tun2Px(A,types,at,d32,W,H){
+/* TUN4 (Art 2, Dec 26; DRAFT, ?tun4=1). Owner, Dec 26 01:42, after the mudslide road went everywhere: "rat tunnels should get a double check
+   too". Beside that road the floor read grey and plain. So: the same earths and darkness, a hair warmer (more read as red beside the tan walls), tone broken
+   into 2 px crumbs, and the road's slumped folds at the slide's foot, along the walls and in patches. The worn runs stay smooth. */
+const TUN4=typeof location!=='undefined'&&/[?&]tun4=1\b/.test(location.search);
+function tun4Floor(){
+  const O=96*T,p=(q,s)=>g3Noise(O,O,46*T,37*T,q,s),pat=p(28,1205),bend=p(22,1204),mid=p(15,1202),sml=p(5,1203),X=8*T,Y=4.6*T; // the slide's foot
+  const clay=c=>{const r=c&255,g=(c>>8)&255,b=(c>>16)&255;return((255<<24)|(Math.round(b*0.97)<<16)|(Math.round(g*1.01)<<8)|Math.min(255,Math.round(r*1.06)))>>>0};
+  return (c,px,py,run,wet,e)=>{const x=px+O,y=py+O,d=Math.hypot(px-X,(py-Y)*1.1)/T/5,n=d>=1?0:1-d*d*(3-2*d);let k=1+(ah(x>>1,y>>1,1207)-0.5)*0.14;
+    const w=pat(x,y*1.4)+n*0.3+(e<7?0.14:0)-(run?0.3:0)-(wet>0.32?0.25:0)+(sml(x,y)-0.5)*0.2;
+    if(w>0.52){const q=(y+(bend(x,y*0.32)-0.5)*46+(mid(x+17,y*0.5)-0.5)*12+(sml(x,y)-0.5)*5)/7,f=q-Math.floor(q);
+      if(ah(Math.floor(q),(x+Math.floor(q)*5)/9|0,1208)>0.3){const s=Math.min(1,(w-0.52)*6);k*=f<0.24?1+0.3*s:f>0.8?1-0.32*s:1}}
+    return tun2Shade(clay(c),k)}}
+function tun2Px(A,types,at,d32,W,H){const g4=TUN4?tun4Floor():null;
   const base=['#2c2319','#32281d','#382d21','#3e3225'].map(tun2Pack),worn=['#3c3022','#433526','#47392a'].map(tun2Pack),damp=['#1f1912','#241d15','#292118'].map(tun2Pack);
   const big=noiseGrid(W+64,H+64,37,951),mid=noiseGrid(W+64,H+64,13,952),sml=noiseGrid(W+64,H+64,4.5,953),wob=noiseGrid(W+64,H+64,21,954);
   const wall=new Uint8Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(!AREA_TILES[A.rows[y>>4][x>>4]].walk&&A.rows[y>>4][x>>4]!=='~'&&A.rows[y>>4][x>>4]!=='p')wall[y*W+x]=1;
@@ -40,6 +52,7 @@ function tun2Px(A,types,at,d32,W,H){
     if(r<8&&e>2)c=worn[r<3&&s>0.45?2:r<5.5&&s>0.25?0:1];else if(r<9.5&&s<0.5)c=base[0]; // a run's soft edge, a hair darker just outside
     let w=0;for(const [px,py,pr] of TUN2_DAMP){const dx=x-px*T-8,dy=(y-py*T-8)*1.4;if(Math.abs(dx)<pr*1.5&&Math.abs(dy)<pr*1.5)w=Math.max(w,1.2-Math.hypot(dx,dy)/pr)}
     if(w>0){w+=(m-0.5)*0.8+(s-0.5)*0.3;if(w>0.32)c=damp[w>0.75?0:w>0.5?1:2]}
+    if(g4)c=g4(c,x,y,r<8&&e>2,w,e);
     if(e<3+m*7)c=tun2Shade(c,e<1.5+m*3?0.72:0.86);                 // loose dark crumbs drifted at the foot of the walls
     d32[i]=c}
   // scrapes and lumps in the packed earth: short flat dabs, a lit one over a dark one, so the ground has a grain without noise

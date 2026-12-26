@@ -1405,6 +1405,10 @@ Replaces every older Skeleton King note above. Scripts: `tools/king2/draw.py` (k
 - **Colours:** `COATS` in tools/horse_draft.py (base, light, shade, deep, mane, blaze, socks, nose). The black horse is blue-black, always lighter than the black outline so his shape reads at night, with off-white mane, tail and blaze; **legs black** with a 1-2 px off-white ankle right above a grey hoof (owner, Dec 26; colour `a`), the far pair's ankles darker.
 - **A walk goes by the ground covered, not the clock** (owner, Dec 24): one of the 8 pictures every 2 px, so hooves never slide.
 
+### DRAFT, the rat tunnel's floor beside that road (TUN4, Dec 26; `tun4Floor`, js/tunnel2.js)
+- Same earths and darkness as before, only a hair warmer (redder clashed with the tan walls); tone in 2 px crumbs; the road's folds at the slide's foot, along the walls and in patches. Worn runs and damp spots stay smooth.
+- **Old bones down here are the gnawed heaps, never the black-boxed skull** (it read as an icon lying on the floor). Live.
+
 ### The road like the mudslide, and a small grass pass (ROAD2, live in Godot Dec 26, owner: "Yes, both"; `g3Road`, `g3Grass`, `g3Needles`, js/area.js)
 **Every road, path and gateway in Zone 1 is this dirt; bare spots in grass and needles are the same dirt.** Replaces "Roads: plain dirt" above for the look (its don'ts still hold: no ruts, no cobbles, no rock scatter).
 - **Road (his reference: the mudslide at the mouth of Gnawbone's hole):** its seven clays (#1f181e to #8a6e50), tone broken into 2 px crumbs, slumped folds about 7 px apart with a lit crest and a dark foot, clods with a lit top on them. Folds only in patches: by the hole, at the road's sides, here and there; trodden earth between. They bend and break off: straight ones read as planks, all over they would read as cobbles.

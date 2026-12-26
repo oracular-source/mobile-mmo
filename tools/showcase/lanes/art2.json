@@ -3,13 +3,16 @@
  "title": "Art 2 lane",
  "clips": [
   {
-   "version": "v0.984",
+   "version": "v0.987",
    "date": "2026-12-26",
    "lane": "art2",
    "tag": "Ground",
-   "file": "v0.984-road-grass-zone1.gif",
-   "title": "IN GODOT: the new road and grass in all of Zone 1: before on top, now below",
-   "note": "A walk along three roads: the graveyard's east gate, Wolfwood, and Town 1 by the smithy. The mud carries straight on across every border. Wolfwood's needles and the chapel's paving are as you passed them."
+   "file": "v0.987-tunnel-floor.gif",
+   "title": "DRAFT: the rat tunnel's floor: today on top, new below",
+   "note": "First the way in, then Gnawbone's den. The mudslide's folds run on into the room, along the walls and in patches; the worn paths stay smooth. Same darkness, a hair warmer.",
+   "ask": [
+    "1. Use this floor in the rat tunnel? My pick: yes, the slide you come down now runs into the ground it lands on."
+   ]
   }
  ],
  "sub": "Only new work you haven't passed yet. Each question sits right under its clip. Once you pass something, it leaves this page."

@@ -2302,3 +2302,6 @@ ROAD2. **The crossroads' dirt (and maybe grass) after the rat tunnel's dirt (own
 - Godot 2 Dec 25: Godot: all five big boss fights and the finale, Dungeon 1's gate, flood, chests and way out, boss sounds and music, a Bosses list under Dev (build s2612252236)
 - **Code Dec 24** **SKBUG1 (passive marks gone), BAL3 skill picks (6 picks evened, Bash → Cleave 30%), PACE3 (curve, quest XP 0.5, Skeleton King 9, Wolfwood doors, horse 7,000)** (his go, 03:00).
 - Godot 2 Dec 25: Godot: the wizard's tour, townsfolk who talk, shops, enchanting, the bank, quests and the Seeing Stone, the horse; Town 1, the graveyard, Wolfwood and the chapel got their music and scenery sounds, wolves their voices (build s2612260246, 5 helpers)
+- Godot 1 Dec 25: Godot: wind in the trees, moving water, animals, horses and crypt bats with their sounds, every area up to today's web game, sliding along walls, the Rogue's see-through Hide, the Skeleton King's and Brother Iris's own weapons and armour really drop (build s2612260401, 4 helpers)
+- **v0.956** Draft: the last black-lined props of Zone 1 redrawn as pictures (Art 1, OLD3, 6 helpers, `?old3=1`).
+- **Godot 2 Dec 25** **The minimap and map in Godot; Brother Iris's oak chest in both games** (GODOTMAP, build s2612260344).

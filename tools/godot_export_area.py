@@ -13,6 +13,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = 8771
+# EXTRA_QS='&tun4=1' python3 tools/godot_export_area.py rat_tunnel  -> looks at a draft (it overwrites the live pictures: git checkout them after)
 CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
 CLS = 'warrior'  # any class; the area doesn't depend on it
 
@@ -140,7 +141,7 @@ def main(area):
             ctx.add_init_script("try{localStorage.setItem('ashfen-class',JSON.stringify(%s))}catch(e){}" % json.dumps(CLS))
             pg = ctx.new_page()
             pg.on('pageerror', lambda e: errors.append(str(e)))
-            pg.goto(url + 'index.html?debug&old3=1&road3=1&grass3=1&film&wind2=0&area=' + area, wait_until='load')
+            pg.goto(url + 'index.html?debug&old3=1&road3=1&grass3=1&film&wind2=0' + os.environ.get('EXTRA_QS', '') + '&area=' + area, wait_until='load')
             pg.wait_for_function('window.__game', timeout=20000)
             pg.evaluate('startGame()')
             # wind2=0: a gust passing during the export would leave a leaning tree in the pictures (the wind is live in Godot).
