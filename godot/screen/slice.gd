@@ -15,6 +15,7 @@ var state: GameState
 var auth: HostAuthority
 var keeper: SaveKeeper
 var settings: GameSettings
+var work := SettingsWork.new()     # makes them do their thing
 var zoom := ViewZoom.new()
 var me := -1
 var world: WorldView              # the area on screen
@@ -67,7 +68,8 @@ func _ready() -> void:
 			if keeper.data.characters[c] is Dictionary:
 				out[StringName(c)] = int(keeper.data.characters[c].get("level", 1))
 		return out
-	hud.class_picked.connect(func(id: StringName) -> void: PlayerSwitch.switch(self, id))
+	hud.class_picked.connect(_play_as)
+	hud.delete_character.connect(_delete_character)
 	add_child(fx)
 	fx.setup(state, actors, me)                # before the numbers: they ask it how long a hit is on its way
 	pops.setup(state, actors, me)
@@ -83,17 +85,13 @@ func _ready() -> void:
 	sound.setup(state, me, actors.view)
 	fx.noise = sound.ambience.critter          # what the small life does is heard, and the bell you hear is the one that swings
 	sound.ambience.bell = func(wait: float, gap: float, strokes: int) -> void: fx.life.toll(wait, gap, strokes)
-	_mute(bool(keeper.data.settings.get("mute", false)))
-	hud.set_pins(str(keeper.data.settings.get("pins", "S")))
-	hud.map.pins_sized.connect(func(to: String) -> void:
-		keeper.set_setting("pins", to)
-		hud.set_pins(to))
-	hud.mute_pressed.connect(func() -> void: _mute(not bool(keeper.data.settings.get("mute", false))))
 	perf.state = state
 	perf.me = me
 	hud.perf = perf
 	zoom.setup(get_viewport().get_visible_rect().size, int(keeper.data.settings.get("zoom", 0)))
 	zoom.settled.connect(func(step: int) -> void: keeper.set_setting("zoom", step))
+	add_child(work)
+	work.setup(self)
 	_layout()
 	get_viewport().size_changed.connect(_layout)
 	state.events.listen(func(kind: StringName, d: Dictionary) -> void:
@@ -101,6 +99,9 @@ func _ready() -> void:
 			_swap = true)
 	show_area()
 	hud.warm()
+	if PlayerSwitch.tours:                     # not in the test scenes: they start in the game
+		keeper.hold = true                     # nobody plays yet, so nothing is saved
+		hud.open_start(true)
 
 
 func _add_veil() -> void:
@@ -181,7 +182,7 @@ func _process(delta: float) -> void:
 		_veil.color.a -= minf(delta, 0.05) / VEIL_OUT_S
 		_veil.visible = _veil.color.a > 0.0
 	var t0 := Time.get_ticks_usec()
-	_acc = minf(_acc + delta, GameState.TICK * MAX_STEPS) if _black == 0 else 0.0
+	_acc = minf(_acc + delta, GameState.TICK * MAX_STEPS) if _black == 0 and not hud.start.visible else 0.0   # the start screen holds the world still
 	while _acc >= GameState.TICK and not _swap:
 		router.before_step()
 		actors.remember()
@@ -215,11 +216,19 @@ func _process(delta: float) -> void:
 	perf.frame((t1 - t0) / 1000.0, (Time.get_ticks_usec() - t1) / 1000.0)
 
 
-## Everything quiet, or the usual mix (SNDMIX1: Master 70 on the web's slider). Kept with the save.
-func _mute(on: bool) -> void:
-	keeper.set_setting("mute", on)
-	sound.set_level("Master", 0.0 if on else 0.7)
-	hud.muted = on
+## Play, on the start screen: as who you are, or as another class.
+func _play_as(id: StringName) -> void:
+	PlayerSwitch.switch(self, id)              # (does nothing if that's who you are)
+	keeper.hold = false
+
+
+## The start screen's Delete: that class starts over at level 1 the next time it is played.
+func _delete_character(id: StringName) -> void:
+	keeper.forget(id)
+	if state.player(me).cls.id == id:
+		get_tree().reload_current_scene()
+	else:
+		hud.start.set_levels(hud._saved_levels.call())
 
 
 func _start_over() -> void:

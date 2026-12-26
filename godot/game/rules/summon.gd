@@ -24,14 +24,19 @@ static func tick(s: GameState, p: PlayerModel) -> void:
 
 ## A tap on the object while you stand at it offers it again, and doesn't walk (world.js:334 tapSummon).
 static func tapped(s: GameState, p: PlayerModel, at: Vector2) -> bool:
+	if not over(s, p, at):
+		return false
+	_offer(s, p, p.at_summon)
+	return true
+
+
+## Is this spot on the object you stand at? (The screen asks too: such a tap counts whatever way you walk.)
+static func over(s: GameState, p: PlayerModel, at: Vector2) -> bool:
 	if p.at_summon < 0 or p.at_summon >= s.map.summons.size():
 		return false
 	var r: Rect2i = s.map.summons[p.at_summon].tiles
 	var box := Rect2(r.position * GameMap.T, r.size * GameMap.T).grow_side(SIDE_TOP, TAP_ABOVE)
-	if not box.has_point(at):
-		return false
-	_offer(s, p, p.at_summon)
-	return true
+	return box.has_point(at)
 
 
 ## Lays the key and calls him (world.js:316 doSummon). Refused, with the key kept, when he is up or you have none.

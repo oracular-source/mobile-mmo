@@ -143,11 +143,11 @@ func _run() -> void:
 	await _wait(0.2)
 	_check(not talk.is_open() and p.window == &"", "closing the bags ends the talk")
 	# A tall window makes room.
-	slice.hud.bag._panel.position.y = 60.0
-	slice.hud.bag.open()
+	slice.hud.bag.open_tab(&"journal")
 	Talk.open(s, p, &"wizard", ["A voice from the stone."])
 	await _wait(0.2)
-	_check(slice.hud.bag.position.y > 0.0 and talk.box().end.y <= 60.0 + slice.hud.bag.position.y, "a tall window slides down under a talk")
+	_check(talk.box().position.y >= BagsWindow.TOP and talk.box().end.y <= slice.hud.bag.top(), "a tall window starts lower under a talk")
+	await _shot("6_tall_window")
 	Talk.close(s, p)
 	win.close()
 	slice.hud.layout(get_viewport().get_visible_rect().size)

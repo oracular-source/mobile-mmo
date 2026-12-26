@@ -3,6 +3,7 @@ extends Node
 ##   godot --headless --path godot res://screen/tests/input_check.tscn
 ## 1. a quick tap on the ground walks there; 2. a drag steers; 3. a tap on a monster targets it with auto-attack on.
 
+const FILE := "user://input_check_save.json"
 var slice: Node
 var t := 0.0
 var step := 0
@@ -11,8 +12,11 @@ var fails := 0
 
 
 func _ready() -> void:
+	SaveFile.new(FILE).erase()
 	slice = load("res://screen/slice.tscn").instantiate()
+	slice.keeper = SaveKeeper.new(SaveFile.new(FILE))
 	add_child(slice)
+	slice.settings.put(&"move", "tap")          # a tap on the ground walks
 
 
 func _touch(at: Vector2, down: bool) -> void:
@@ -53,6 +57,7 @@ func _process(delta: float) -> void:
 			if t > 2.0:
 				_check(p.x < p0.x - 10.0, "tap on the ground walks there (moved %.0f px west)" % (p0.x - p.x))
 				p0 = p.pos()
+				slice.settings.put(&"move", "joy")
 				var c := _screen(p.pos())
 				_touch(c, true)
 				_drag(c + Vector2(0, -60))

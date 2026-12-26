@@ -3,10 +3,12 @@ extends Control
 ## The panel near the top for a moment that changes the room (js/fx.js banner): a title and a line under it; more than one waits
 ## its turn. Never takes a touch. Today it hears the rooms (RoomWords.banner); anything else can call show_words.
 
-const TOP := 388.0                       # under the good-drop card, which can show at the same time
+const TOP := 465.0                       # the web game's place: under the minimap, over your head; the good-drop card is above it
 const HOLD := 2.6                        # seconds, the web game's; shorter while others wait
 const HOLD_BUSY := 1.8
-const SIDE := 26.0
+const SIDE := 20.0
+const LEAST := 262.0                     # css #banner: 140 to 260 wide, the line wraps inside
+const MOST := 488.0
 
 var state: GameState
 var me := -1
@@ -25,8 +27,10 @@ func setup(s: GameState, player_id: int) -> void:
 	_card.visible = false
 	_card.draw.connect(func() -> void: UiTheme.draw_panel(_card))
 	add_child(_card)
-	_title = UiTheme.label(_card, UiTheme.HEAD, UiTheme.FRESH)
-	_line = UiTheme.label(_card, UiTheme.SMALL, UiTheme.INK)
+	_title = UiTheme.label(_card, 24, UiTheme.FRESH, true)
+	_line = UiTheme.label(_card, UiTheme.SMALL, UiTheme.INK, true)
+	for l: Label in [_title, _line]:
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_timer.one_shot = true
 	_timer.timeout.connect(_next)
 	add_child(_timer)
@@ -85,10 +89,9 @@ func _set_words(title: String, line: String, col: Color) -> void:
 
 
 func _fit() -> void:
-	var a := UiTheme.text_width(self, _title.text, UiTheme.HEAD)
-	var b := UiTheme.text_width(self, _line.text, UiTheme.SMALL)
-	_card.size = Vector2(maxf(a, b) + SIDE * 2, 84)
-	_title.position = Vector2(roundf((_card.size.x - a) / 2.0), 10)
-	_line.position = Vector2(roundf((_card.size.x - b) / 2.0), 46)
-	_card.position = Vector2(roundf((size.x - _card.size.x) / 2.0), TOP)
+	var wide := maxf(UiTheme.text_width(self, _title.text, 24), UiTheme.text_width(self, _line.text, UiTheme.SMALL))
+	var w := clampf(wide + SIDE * 2 + 2.0, LEAST, MOST)
+	var y := UiTheme.stack([_title, _line] as Array[Label], Vector2(SIDE, 8), w - SIDE * 2, 0.0)
+	_card.size = Vector2(w, y + 9.0)
+	_card.position = Vector2(roundf((size.x - w) / 2.0), TOP)
 	_card.queue_redraw()

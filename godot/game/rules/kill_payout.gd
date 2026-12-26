@@ -79,5 +79,7 @@ static func _world_reactions(s: GameState, m: MobModel, p: PlayerModel) -> void:
 			p.hp = minf(p.max_hp(), p.hp + h)
 			s.events.emit(&"healed", {"player": p.id, "amount": h})
 	p.kills[m.type] = int(p.kills.get(m.type, 0)) + 1
+	if not p.first_kill.has(m.type):
+		p.first_kill[m.type] = Time.get_date_string_from_system(true)
 	for f in s.world_reactions:
 		f.call(s, m, p)

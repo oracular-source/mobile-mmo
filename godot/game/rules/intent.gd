@@ -46,9 +46,12 @@ static func stone() -> Intent:
 	return _named(Kind.STONE, &"")
 
 
-## Next (1) or Back (-1): the next monster nearby, nearest first (targeting.gd).
-static func target_step(dir: int) -> Intent:
-	return _named(Kind.TARGET_STEP, &"", dir)
+## Next (1) or Back (-1): the next monster nearby, nearest first (targeting.gd). sees: the Tab key instead, which reaches
+## everything on the screen; half the view in map px.
+static func target_step(dir: int, sees := Vector2.ZERO) -> Intent:
+	var i := _named(Kind.TARGET_STEP, &"", dir)
+	i.at = sees
+	return i
 
 
 ## The Spells page: put a learned ability on a bar slot (loadout.gd). "" empties it.
@@ -161,10 +164,12 @@ static func auto_attack(want: bool) -> Intent:
 	return i
 
 
-static func sit(want: bool) -> Intent:
+## drop_cast: the Sit button, which also lets go of the spell you are casting.
+static func sit(want: bool, drop_cast := false) -> Intent:
 	var i := Intent.new()
 	i.kind = Kind.SIT
 	i.on = want
+	i.slot = 1 if drop_cast else 0
 	return i
 
 

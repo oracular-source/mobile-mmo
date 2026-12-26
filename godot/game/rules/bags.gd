@@ -31,7 +31,11 @@ static func item(id: StringName) -> ItemDef:
 ## Puts items in a square (onto a stack if they stack). No room: they wait in `over` and nothing is ever lost.
 ## Gear keeps the level of what dropped it; junk, keys and orbs have none. keep: a reward that is never turned to dust.
 static func give(s: GameState, p: PlayerModel, id: StringName, n: int, lv: int, keep := false) -> void:
+	Journal.found(s, p, id)
 	if not keep and Services.breaks_on_pickup(s, p, id, n):
+		return
+	if not keep and left_behind(p, id):
+		s.events.emit(&"left_behind", {"player": p.id, "id": id})
 		return
 	var it := item(id)
 	var entry := {"id": id, "n": n, "lv": lv if it and it.slot != &"" else 0}
@@ -40,6 +44,15 @@ static func give(s: GameState, p: PlayerModel, id: StringName, n: int, lv: int, 
 		p.over.append(entry)
 	s.events.emit(&"loot", {"player": p.id, "id": id, "n": n, "lv": entry.lv, "full": full})
 	s.events.emit(&"bags_changed", {"player": p.id})
+
+
+## Settings, Pick up (combat.js:581 leftBehind): junk, or junk and white gear, stays on the ground. Never anything better,
+## never a kind you starred; what the stone would turn to dust is dust first.
+static func left_behind(p: PlayerModel, id: StringName) -> bool:
+	if p.pick_up == &"all" or p.keep.has(id):
+		return false
+	var it := item(id)
+	return it != null and (it.rarity == &"junk" or p.pick_up == &"nowhite" and it.rarity == &"common" and it.slot != &"")
 
 
 ## Buying and presents: straight into your squares, or refused when they are full (false, and you are told). Never dust.

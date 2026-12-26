@@ -50,11 +50,9 @@ static var _defs: Dictionary = {}        # item id -> ItemDef or null
 static var _styles: Dictionary = {}
 
 
-## Level-gap colour (EverQuest "con"): grey well below you, then green, blue, white (even), yellow, red.
+## Level-gap colour (EverQuest "con", js/fx.js con): green two or more below you, blue, white (even), yellow, red.
 static func con(gap: int) -> Color:
-	if gap <= -3:
-		return Color("#9a9a9a")
-	return [Color("#7ee081"), Color("#8fb8ff"), Color.WHITE, Color("#ffe066"), Color("#ff6b5b")][clampi(gap + 2, 0, 4)]
+	return [Color("#5fbf5f"), Color("#5fa8ff"), Color("#f2f2f2"), Color("#ffd23f"), Color("#ff4d4d")][clampi(gap + 2, 0, 4)]
 
 
 static func rarity_color(rarity: StringName) -> Color:
@@ -183,7 +181,11 @@ class TouchButton:
 			queue_redraw()
 	var font_size := BODY
 	var main := false                    # the panel's one important button
-	var mark := &"":                     # a drawn sign instead of words: x, back
+	var due := false:                    # something waits behind it: gold words, gold edge
+		set(v):
+			due = v
+			queue_redraw()
+	var mark := &"":                     # a drawn sign: x and back instead of words; open and shut (a small arrow) before them
 		set(v):
 			mark = v
 			queue_redraw()
@@ -224,13 +226,18 @@ class TouchButton:
 			draw_line(c + Vector2(9, -9), c + Vector2(-9, 9), INK, 3.0, true)
 		elif mark == &"back":
 			draw_polyline(PackedVector2Array([c + Vector2(6, -12), c + Vector2(-6, 0), c + Vector2(6, 12)]), INK, 3.5, true)
+		elif mark == &"open" or mark == &"shut":
+			var at := Vector2(34, size.y / 2.0)
+			var arrow := PackedVector2Array([Vector2(-7, -5), Vector2(7, -5), Vector2(0, 7)])
+			draw_colored_polygon(Transform2D(-PI / 2.0 if mark == &"shut" else 0.0, at) * arrow, FRESH if due else DIM)
 
 	func _draw() -> void:
 		var fill := (MAIN_DOWN if _down else MAIN) if main else (BUTTON_DOWN if _down else BUTTON)
-		draw_style_box(UiTheme.box(fill, BONE if main else IRON), Rect2(Vector2.ZERO, size))
+		draw_style_box(UiTheme.box(fill, Color("#8a7a4a") if due else BONE if main else IRON), Rect2(Vector2.ZERO, size))
 		_sign()
 		if text != "":
 			var font := get_theme_default_font()
 			var w := UiTheme.text_width(self, text, font_size)
 			var y := (size.y + font.get_ascent(font_size) - font.get_descent(font_size)) / 2.0
-			draw_string(font, Vector2((size.x - w) / 2.0, y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color.WHITE if main else INK)
+			var x := 60.0 if mark == &"open" or mark == &"shut" else (size.x - w) / 2.0
+			draw_string(font, Vector2(x, y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, FRESH if due else Color.WHITE if main else INK)

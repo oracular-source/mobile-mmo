@@ -41,13 +41,7 @@ func _process(delta: float) -> void:
 func _spot(what: StringName) -> Rect2:
 	if hud.has_method(&"spot"):
 		return hud.call(&"spot", what)
-	for w: Variant in [hud.get(&"bank"), hud.bag]:           # the bank's own Close, else the bags'
-		if w != null and w.has_method(&"spot"):
-			var r: Rect2 = w.call(&"spot", what)
-			if r.has_area():
-				r.position += (w as Control).position        # a window slides down to make room for a talk
-				return r
-	return Rect2()
+	return hud.bag.spot(what)
 
 
 func _draw() -> void:
@@ -72,11 +66,11 @@ func _on_event(kind: StringName, d: Dictionary) -> void:
 	match d.what:
 		&"stone":
 			hud.banner.show_words("Seeing Stone", "The wizard can reach you now", orb)
-			hud.call(&"_say", "The wizard gives you a Seeing Stone. It sits at the start of your quest line, under your health.")
+			hud.call(&"say", "The wizard gives you a Seeing Stone. It sits at the start of your quest line, under your health.", orb)
 		&"ring":
 			hud.banner.show_words(UiTheme.item_name(d.id), "A ring from the wizard, in your bags", UiTheme.rarity_color(&"common"))
 		&"ring_worn":
-			hud.call(&"_say", "You put on the +2 %s." % UiTheme.item_name(d.id))
+			hud.call(&"say", "You put on the +2 %s." % UiTheme.item_name(d.id))
 		&"orbs":
 			if not hud.bag.is_open():
 				hud.banner.show_words("2 Enchant Orbs", "In your bags", orb)

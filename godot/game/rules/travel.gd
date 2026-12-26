@@ -151,7 +151,9 @@ static func place(s: GameState, p: PlayerModel, at: Vector2) -> void:
 	p.steer = Vector2.ZERO
 	p.wp = {}
 	p.target_id = -1
-	p.auto_attack = false
+	p.auto_attack = p.auto_always
+	p.held_id = -1
+	p.prev_id = -1
 	p.cast = {}
 	p.queued = {}
 	p.late_hits.clear()

@@ -8,8 +8,8 @@ extends Control
 signal tapped                            # on the panel: next line
 signal picked(button: int)
 
-const TOP := 148.0                       # page px: under the bars and the Dev button; the quest line may lower it (`top`)
-const SIDE := 12.0
+const TOP := 220.0                       # page px: under your frame, effects and quest line; a pet lowers it (`top`)
+const SIDE := 8.0
 const FRAME := 98.0                      # the portrait's square, edge included
 const PAD := 11.0
 const BUTTON_H := 80.0

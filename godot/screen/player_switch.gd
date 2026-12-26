@@ -85,6 +85,7 @@ static func switch(slice: Node, cls_id: StringName) -> void:
 	slice.hud.set_me(id)
 	slice.router.me = id
 	slice.router.let_go()
+	slice.router.send_options()
 	slice.sound.set_me(id)
 	if s.map.id != area or old == null:
 		slice.show_area()                      # the other character was elsewhere: its area, behind the veil

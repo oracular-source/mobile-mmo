@@ -132,6 +132,17 @@ func body_at(frame: int) -> Vector2:
 	return Vector2(_frames[frame][0][1], _frames[frame][0][2])
 
 
+## How much room one frame takes with what the hands hold (your picture in the bags is as large as fits).
+func frame_rect(frame: int, sheets: Dictionary) -> Rect2:
+	var out := Rect2(body_at(frame), body_rect(frame).size)
+	for c: String in sheets:
+		var s: Dictionary = _sheets[sheets[c]]
+		for part: Variant in s.frames.get(str(frame), []):
+			if part is Array:
+				out = out.merge(Rect2(Vector2(part[1], part[2]), s.pics[int(part[0])].size))
+	return out
+
+
 ## Draws the gear of one frame on `on`, over the body: each part in the frame's order. sheets: {"w": name, "o": name}.
 func draw_gear(on: CanvasItem, frame: int, sheets: Dictionary) -> void:
 	var n := {"w": 0, "o": 0}

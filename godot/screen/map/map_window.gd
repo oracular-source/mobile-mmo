@@ -11,7 +11,7 @@ signal pins_sized(size: String)
 
 const PANEL_W := 700.0
 const SIDE := 14.0
-const FLOOR := BagWindow.FLOOR
+const FLOOR := 146.0                      # page px kept free at the bottom: the action bar
 const HEAD := 84.0
 const LEGEND := 92.0
 const MOST := 940.0                      # so a talk still fits above it
@@ -34,6 +34,8 @@ var pin_size := "S":
 		if _size:
 			_size.text = "Pins " + v
 var _panel: Control
+var _back := UiTheme.TouchButton.new()   # only when you came from the Menu
+var _back_to := Callable()
 var _title: Label
 var _share: Label
 var _tabs := MapTabs.new()
@@ -58,6 +60,12 @@ func setup(s: GameState, player_id: int) -> void:
 	add_child(_panel)
 	_title = UiTheme.label(_panel, UiTheme.TITLE, UiTheme.INK)
 	_title.position = Vector2(SIDE + 4, 22)
+	_back.mark = &"back"
+	_back.size = Vector2(82, 72)
+	_back.position = Vector2(8, 8)
+	_back.visible = false
+	_back.pressed.connect(func() -> void: _back_to.call())
+	_panel.add_child(_back)
 	_share = UiTheme.label(_panel, UiTheme.SMALL, UiTheme.DIM)
 	var shut := _button("Close", close)
 	shut.size = Vector2(130, 72)
@@ -89,6 +97,15 @@ func setup(s: GameState, player_id: int) -> void:
 	_level = UiTheme.label(_panel, UiTheme.BODY, UiTheme.INK)
 	_sub = UiTheme.label(_panel, UiTheme.SMALL, UiTheme.DIM, true)
 	s.events.listen(_on_event)
+
+
+## Shows a Back arrow that does this; an empty Callable takes it away.
+func back_to(where: Callable) -> void:
+	_back_to = where
+	_back.visible = where.is_valid()
+	_title.position.x = SIDE + 4 + (84.0 if _back.visible else 0.0)
+	if is_open():
+		_refresh()
 
 
 func _button(text: String, press: Callable) -> UiTheme.TouchButton:

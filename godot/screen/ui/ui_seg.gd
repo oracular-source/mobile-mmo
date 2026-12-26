@@ -8,6 +8,8 @@ const H := 75.0
 const GAP := 8.0
 
 var font_size := 25
+var weights: Array = []                  # how wide each is against the others; empty = all the same
+var quiet := false                       # tabs: the ones that are off are only an outline
 var due := -1                            # this one pulses gold: something waits behind it
 var _choices: Array = []                 # [value, words]
 var _on: Variant
@@ -39,9 +41,19 @@ func value() -> Variant:
 	return _on
 
 
+## Where choice i stands.
+func box(i: int) -> Rect2:
+	return _box(i)
+
+
 func _box(i: int) -> Rect2:
-	var w := (size.x - GAP * (_choices.size() - 1)) / _choices.size()
-	return Rect2(i * (w + GAP), 0, w, size.y)
+	var room := size.x - GAP * (_choices.size() - 1)
+	if weights.is_empty():
+		var w := room / _choices.size()
+		return Rect2(i * (w + GAP), 0, w, size.y)
+	var all: float = weights.reduce(func(a: float, b: float) -> float: return a + b, 0.0)
+	var before: float = weights.slice(0, i).reduce(func(a: float, b: float) -> float: return a + b, 0.0)
+	return Rect2(room * before / all + i * GAP, 0, room * float(weights[i]) / all, size.y)
 
 
 func _process(_d: float) -> void:
@@ -54,8 +66,8 @@ func _draw() -> void:
 	for i in _choices.size():
 		var r := _box(i)
 		var on: bool = _choices[i][0] == _on
-		var edge := UiTheme.FRESH.darkened(0.25 - 0.25 * sin(Time.get_ticks_msec() / 190.0)) if i == due else UiTheme.BONE if on else UiTheme.IRON
-		draw_style_box(UiTheme.box(UiTheme.BUTTON_DOWN if on or i == _down else UiTheme.BUTTON, edge), r)
+		var edge := UiTheme.FRESH.darkened(0.25 - 0.25 * sin(Time.get_ticks_msec() / 190.0)) if i == due else UiTheme.BONE if on else UiTheme.IRON_DIM if quiet else UiTheme.IRON
+		draw_style_box(UiTheme.box(UiTheme.BUTTON_DOWN if on or i == _down else Color.TRANSPARENT if quiet else UiTheme.BUTTON, edge), r)
 		var text := str(_choices[i][1])
 		var w := UiTheme.text_width(self, text, font_size)
 		var y := r.size.y / 2.0 + (font.get_ascent(font_size) - font.get_descent(font_size)) / 2.0

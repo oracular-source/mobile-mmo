@@ -6,8 +6,8 @@ extends Control
 
 signal respawn_pressed
 
-const PANEL_W := 480.0
-const SIDE := 26.0
+const PANEL_W := 412.0                   # css #deathUI: 220 wide
+const SIDE := 20.0
 const FALL_S := 1.6                      # his fall, then a moment lying there, before the panel covers anything
 const CLEAR := 110.0                     # page px kept clear above the middle of the screen, where he lies
 const TIP := "You lost your soul. Go back to where you fell to reclaim it."
@@ -41,8 +41,8 @@ func setup(s: GameState, player_id: int) -> void:
 	_button = UiTheme.TouchButton.new()
 	_button.main = true
 	_button.text = "Respawn"
-	_button.font_size = UiTheme.TITLE
-	_button.size = Vector2(PANEL_W - SIDE * 2, 96)
+	_button.font_size = 24
+	_button.size = Vector2(PANEL_W - SIDE * 2, 82)
 	_button.pressed.connect(func() -> void: respawn_pressed.emit())
 	_panel.add_child(_button)
 	s.events.listen(_on_event)
@@ -139,7 +139,7 @@ func _line(font_size: int, color: Color) -> Label:
 
 ## Stacks the lines that have something to say; the panel is as tall as they need. Runs once per death.
 func _fit() -> void:
-	var y := UiTheme.stack([_title, _killer, _soul, _tip], Vector2(SIDE, 20), PANEL_W - SIDE * 2, 12)
+	var y := UiTheme.stack([_title, _killer, _soul, _tip], Vector2(SIDE, 15), PANEL_W - SIDE * 2, 6)
 	_button.position = Vector2(SIDE, y + 10)
 	_panel.size = Vector2(PANEL_W, y + 10 + _button.size.y + SIDE)
 	_panel.queue_redraw()

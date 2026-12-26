@@ -68,7 +68,10 @@ godot --headless --path godot -s res://game/tests/sim_class.gd -- --cls druid,mo
 | `../world/area_store.gd` | The one door to an area's map and its walk grid (worked out beforehand: `tools/godot_bake_areas.sh`). |
 | `../save/` | Saving, a listener: `save_schema.gd` owns every key and upgrade step, `save_file.gd` the file and its backup, `save_keeper.gd` when to write. |
 | `explored.gd`, `places.gd` | What each player has seen of every area (one byte a tile, a circle round you as you step onto a new tile; saved as text, a map of another size starts dark), and what the map knows of each area. Test: `tests/explored_test.gd`. |
+| `loadout.gd` | The eight buttons, and skill choices: `pick_fork` (first pick free, swapping by a fire), `fork_due`, `fork_name`, `near_fire` (`GameMap.fires`). Events `fork_picked`, `fork_refused`. Test: `tests/forks_test.gd`. |
 | `town/quests.gd` | The wizard's quest line and the Seeing Stone: kill credit, turning in, his gift, the level 10 call. `goal(p)` is the quest line's text, `marks(p)` where the map should point (map px), `glows(p)` when the stone pulses. Steps and numbers: `data/town.json`. Test: `tests/quests_test.gd`. |
+| `targeting.gd` | Next, Back, Tab, what happens when your target dies (off / pick / hit), and `option`: the settings the rules must know, as text. Without them a player behaves as the sims always did. Test: `tests/targeting_test.gd` (1 s). |
+| `loadout.gd` | What is on the eight buttons: `assign`, `swap`; the main one must always hold a spell. |
 | `summon.gd` | Calling a named back with its key (`GameMap.summons`, from the map's `named` lines). |
 | `progress.gd` | Level-ups, a new character, souls coming back. |
 

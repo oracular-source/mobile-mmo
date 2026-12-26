@@ -1,13 +1,18 @@
 extends Node
 ## The one input router: touch, mouse and keys become Intents for the Authority. Nothing else on the screen writes the
-## game. Drag anywhere = an invisible joystick; a quick tap on the ground = walk there; a tap on a monster = target it
-## and switch auto-attack on (web input.js: the monster under the press is picked when the press lands); action-bar
-## buttons and keys 1-8 = cast that slot; a tap on a townsperson = talk to them; X = your horse; M = the map; WASD / arrows walk; two fingers spread or squeezed (or the mouse wheel) = zoom.
+## game. Three ways to walk (Settings, Movement; js/input.js), one at a time so they can't trip each other: "joy" drag anywhere =
+## an invisible joystick, "tap" a quick tap on the ground = walk there, "hold" = walk toward your finger. In all of them a tap on
+## a monster = target it (the one under the press as it lands; Auto then swings if it's on), a tap on a townsperson = talk to
+## them, two fingers spread or squeezed (or the mouse wheel) = zoom; the buttons under the thumbs are bar/. Keys: the spell and
+## pet keys (settings/key_binds.gd), Tab and Shift+Tab = next and last target, Z = sit, C or B = bags, X = your horse, M = the
+## map, Esc = close, let go, WASD / arrows = walk.
 
 const TAP_MS := 400
 const TAP_SLOP := 20.0            # screen px a tap may slide
 const PINCH_AT := 20.0            # screen px two fingers must spread or squeeze before it is a pinch (js/input.js)
 const FOLK_R := 12.0              # map px round a townsperson's middle that count as them
+const HOLD_MS := 180              # hold to walk: a press longer than this walks instead of tapping
+const HOLD_STOP := 5.0            # map px from your finger: there
 const STEER_AT := 12.0            # screen px before a drag steers (24 when the press landed on a monster)
 
 var state: GameState
@@ -16,12 +21,15 @@ var me := -1
 var actors: Node                  # actors.gd (mob_at)
 var hud: Control                  # hud.gd (covers, presses)
 var zoom: ViewZoom
+var move := "joy"                 # Settings, Movement
 var _fingers := {}                # touch index -> screen spot, fingers on the world only (not on a button)
 var _spread0 := 0.0               # how far apart two fingers landed
 var _pinching := false
 var _joy := -1                    # touch index steering, -1 = none
 var _start := Vector2.ZERO
+var _at := Vector2.ZERO           # where that finger is now
 var _t0 := 0
+var _taps := {}                   # other fingers down: index -> [spot, when, monster, townsperson]
 var _hit: MobModel = null         # the monster under the press
 var _folk := &""                  # the townsperson under the press
 var _eat := false                 # a window was open: this tap only closes it
@@ -37,7 +45,11 @@ func setup(s: GameState, a: Authority, player_id: int, act: Node, h: Control, z:
 	actors = act
 	hud = h
 	zoom = z
-	h.slot_pressed.connect(cast_slot)
+	h.bar.asked.connect(_send)
+	h.settings.changed.connect(func(key: StringName) -> void:
+		if key in GameSettings.FOR_RULES:
+			_send_option(key))
+	send_options()
 	h.respawn_pressed.connect(func() -> void: _send(Intent.respawn()))
 	h.summon_pressed.connect(func() -> void: _send(Intent.summon()))
 	h.leave_run_pressed.connect(func() -> void: _send(Intent.leave_run()))
@@ -47,16 +59,15 @@ func setup(s: GameState, a: Authority, player_id: int, act: Node, h: Control, z:
 	h.talk_panel.picked.connect(func(i: int) -> void: _send(Intent.talk(&"pick", i)))
 	h.windows.changed.connect(func(win: StringName, picked: StringName) -> void: _send(Intent.window(win, picked)))
 	# Town life: each window's own requests (Intent.service, turn_in, stone, stable, mount) go here, a line each.
-	for w: Control in [h.bag, h.bank]:
-		w.service_pressed.connect(func(what: StringName, square: int, slot: StringName) -> void: _send(Intent.service(what, square, slot)))
+	h.bag.service_pressed.connect(func(what: StringName, square: int, slot: StringName) -> void: _send(Intent.service(what, square, slot)))
 	h.stone_pressed.connect(func() -> void: _send(Intent.stone()))
 	h.stone.turn_in_pressed.connect(func(part: StringName) -> void: _send(Intent.turn_in(part)))
 	h.stone.make_orb_pressed.connect(func() -> void: _send(Intent.service(&"make_orb")))
 	h.stone.auto_pressed.connect(func(lv: int) -> void: _send(Intent.service(&"auto_dust", lv)))
-	h.mount.pressed.connect(func() -> void: _send(Intent.mount()))
 	h.stable.buy_pressed.connect(func() -> void: _send(Intent.stable(&"buy")))
 	h.stable.coat_pressed.connect(func(c: StringName) -> void: _send(Intent.stable(&"coat", c)))
-	h.stable.auto_pressed.connect(func(on: bool) -> void: _send(Intent.option(&"auto_mount", on)))
+	h.menu.slot_picked.connect(func(slot: int, id: StringName) -> void: _send(Intent.set_slot(slot, id)))
+	h.menu.fork_pressed.connect(func(level: int, side: StringName) -> void: _send(Intent.pick_fork(level, side)))
 	h.dev_pressed.connect(func(what: String) -> void: _send(Intent.dev(what)))
 
 
@@ -69,10 +80,36 @@ func walk_to(map_pos: Vector2) -> void:
 	_send(Intent.tap_ground(map_pos))
 
 
-## Pick a monster: target it and swing at it automatically.
+## Pick a monster. Whether you then swing at it by yourself is the Auto setting's business.
 func pick(m: MobModel) -> void:
 	_send(Intent.set_target(m.id))
-	_send(Intent.auto_attack(true))
+
+
+## Tells the rules the settings they must know: at the start, and whenever another character is played (player_switch.gd).
+func send_options() -> void:
+	for key in GameSettings.FOR_RULES:
+		_send_option(key)
+
+
+func _send_option(key: StringName) -> void:
+	_send(Intent.option_value(key, str(hud.settings.at(key))))
+
+
+## Half the view in map px: how far the Tab key looks.
+func _sees() -> Vector2:
+	return get_viewport().get_visible_rect().size / get_viewport().get_canvas_transform().get_scale() / 2.0
+
+
+## The Esc key, one thing at a time (js/input.js escKey): the open window, the sword's panel, arranging, your target.
+func _escape() -> void:
+	if hud.windows.is_open():
+		hud.windows.close()
+	elif hud.bar.fold():
+		pass
+	elif hud.bar.arranging:
+		hud.bar.arrange(false)
+	else:
+		_send(Intent.set_target(-1))
 
 
 ## The townsperson under a map spot (js/input.js:89): within 12 px of their middle. They win over a monster standing there
@@ -95,6 +132,7 @@ func _to_map(screen_pos: Vector2) -> Vector2:
 ## The world changed under the fingers (a new area): let go of everything.
 func let_go() -> void:
 	_joy = -1
+	_taps.clear()
 	_vec = Vector2.ZERO
 	_last_dir = Vector2.ZERO                     # the rules dropped the held direction too; a held key sends it afresh
 	_hit = null
@@ -149,14 +187,24 @@ func _unhandled_input(e: InputEvent) -> void:
 			_joy = e.index
 			_eat = hud.windows.is_open()
 			_start = e.position
+			_at = e.position
 			_t0 = Time.get_ticks_msec()
 			_vec = Vector2.ZERO
-			var p := state.player(me)
-			var up := p != null and not p.dead
-			_folk = folk_at(_to_map(e.position)) if up else &""
-			_hit = actors.mob_at(_to_map(e.position)) if up and _folk == &"" else null
+			var under := _under(e.position)
+			_hit = under[0]
+			_folk = under[1]
+		elif e.pressed and not hud.covers(e.position):     # another finger while the thumb steers: a quick tap targets or talks
+			_taps[e.index] = [e.position, Time.get_ticks_msec()] + _under(e.position)
+		elif not e.pressed and _taps.has(e.index):
+			var tap: Array = _taps[e.index]
+			_taps.erase(e.index)
+			if Time.get_ticks_msec() - tap[1] < TAP_MS and e.position.distance_to(tap[0]) < TAP_SLOP:
+				if tap[3] != &"":
+					_send(Intent.tap_folk(tap[3]))
+				elif tap[2] and not tap[2].dead:
+					pick(tap[2])
 		elif not e.pressed and e.index == _joy:
-			var quick := Time.get_ticks_msec() - _t0 < TAP_MS
+			var quick := Time.get_ticks_msec() - _t0 < (HOLD_MS if move == "hold" else TAP_MS)
 			if _vec == Vector2.ZERO and quick and e.position.distance_to(_start) < TAP_SLOP:
 				if _eat:
 					pass
@@ -164,24 +212,66 @@ func _unhandled_input(e: InputEvent) -> void:
 					_send(Intent.tap_folk(_folk))
 				elif _hit and not _hit.dead:
 					pick(_hit)
-				else:
+				elif move == "tap" or Summon.over(state, state.player(me), _to_map(_start)):
 					walk_to(_to_map(_start))
 			_joy = -1
 			_vec = Vector2.ZERO
 			_hit = null
 			_folk = &""
 	elif e is InputEventScreenDrag and e.index == _joy:
+		_at = e.position
 		var v: Vector2 = e.position - _start
-		if v.length() > (STEER_AT * 2.0 if _hit else STEER_AT):
+		if move != "tap" and v.length() > (STEER_AT * 2.0 if _hit else STEER_AT):
 			_vec = v.normalized()
 	elif e is InputEventKey and e.pressed and not e.echo:
 		var k: int = e.physical_keycode
-		if k >= KEY_1 and k <= KEY_8:
-			cast_slot(k - KEY_1)
+		var slot := KeyBinds.hit(hud.settings, KeyBinds.SPELLS, e)
+		var pet := KeyBinds.hit(hud.settings, KeyBinds.PETS, e)
+		if hud.settings.work.takes_key(e):          # a row on the Settings page waits for a key
+			pass
+		elif slot >= 0:
+			cast_slot(slot)
+		elif pet >= 0:
+			hud.bar.pet_key(pet)
+		elif e.ctrl_pressed or e.meta_pressed or e.alt_pressed:
+			pass                                     # the browser's own
+		elif k == KEY_TAB:
+			_send(Intent.target_step(-1 if e.shift_pressed else 1, _sees()))
+		elif k == KEY_ESCAPE:
+			_escape()
+		elif k == KEY_Z:
+			hud.bar.sit()
+		elif k == KEY_C or k == KEY_B:
+			if hud.windows.is_open(&"bags"):
+				hud.windows.close()
+			else:
+				hud.windows.open(&"bags")
 		elif k == KEY_M:
 			hud.toggle_map()
 		elif k == KEY_X:
 			_send(Intent.mount())
+
+
+## What a finger landed on: [the monster, the townsperson].
+func _under(at: Vector2) -> Array:
+	var p := state.player(me)
+	if p == null or p.dead:
+		return [null, &""]
+	var who := folk_at(_to_map(at))
+	return [actors.mob_at(_to_map(at)) if who == &"" else null, who]
+
+
+## Hold to walk: the way to where your finger is, once it has been down for more than a tap.
+func _toward_finger(p: PlayerModel) -> Vector2:
+	if _joy == -1 or (_vec == Vector2.ZERO and Time.get_ticks_msec() - _t0 <= HOLD_MS):
+		return Vector2.ZERO
+	var v := _to_map(_at) - (p.pos() - Vector2(0, 6))
+	return v if v.length() > HOLD_STOP else Vector2.ZERO
+
+
+## The joystick while it steers: [where the thumb landed, where it is], screen px; [] = not now (settings/drag_stick.gd).
+func steering() -> Array:
+	return [_start, _at] if _joy != -1 and _vec != Vector2.ZERO else []
 
 
 ## Once per rules tick, before the step: a held direction (keys or joystick) asks to walk a little ahead.
@@ -194,7 +284,7 @@ func before_step() -> void:
 		if Input.is_physical_key_pressed(pair[0]):
 			v += pair[1]
 	if v == Vector2.ZERO:
-		v = _vec
+		v = _toward_finger(p) if move == "hold" else _vec
 	# Send only when the direction changes: the rules keep walking it every tick.
 	var d := v.normalized() if v != Vector2.ZERO else Vector2.ZERO
 	if d.distance_to(_last_dir) > 0.02:

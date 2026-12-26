@@ -27,15 +27,15 @@ godot --headless --path godot res://screen/tests/input_check.tscn       # real t
 | `slice.gd`, `slice.tscn` | The one GameState + HostAuthority (crossroads map, spawns, the Warrior at the start), the fixed 1/30 s clock, wiring, camera zoom. |
 | `view_zoom.gd` | How close the view is: pinch, wheel, glide, whole steps (render.js zoomSteps). |
 | `soul_view.gd` | Your souls on the ground and the soul rushing back into you. |
-| `bag_window.gd`, `loot_card.gd`, `death_panel.gd` | Bags, the card for a good drop, the death panel; the HUD owns them. |
-| `bag_window.gd` (town part), `bank_window.gd` | The card's buttons (Enchant, Wear with +N, Sell, Star, Break down or Smelt, Destroy); with nothing picked the same place holds what you can do with all of it. The bank: 24 squares over your 16, a tap moves. Both: `open close is_open top spot(what)`, signals `opened closed picked service_pressed`; `top()` is where the window starts, `spot` where the tour glows. |
+| `loot_card.gd`, `death_panel.gd` | The card for a good drop, the death panel; the HUD owns them. |
+| `bags/` | One window, three tabs (Gear & bags, Bank, Journal), under the frames down to the foot of the page. `bags_window.gd`: tabs, what is picked, the card at the foot, every request to the rules; `open_tab(name)`, `spot(what)` for the tour's glow, `use_portrait(frames)`. Pages: `gear_page.gd`, `bank_page.gd`, `journal_page.gd` (facts: `rules/journal.gd`). Parts: `item_card.gd`, `bag_squares.gd`, `bag_doll.gd` (you, in your gear), `flow_text.gd`, `item_words.gd`, `tap_area.gd`. `bag_button.gd` goes once the portraits are in. Check: `tests/bags_shots.tscn` (`--class magician`). |
 | `town_words.gd`, `act_button.gd`, `outside_tap.gd` | The log and banner words for `service`, `service_refused`, `dusted`, wearing; a button with a second line and a red kind, laid out in rows (`flow`); "a quick tap outside closes it". |
 | `tests/shops_shots.tscn` | Trades with everyone in Town 1 by real touches and saves pictures. |
 | `hero_set.gd`, `hero_body.gdshader` | A class's pictures (`assets/<class>/`, `tools/godot_export_hero.py`): every move in 8 directions, painted by palette, weapons and off hands as their own sheets; `acts.json` says which clip each ability plays (per level 10+ choice and what the hands hold), so ActorView has no class code. Only the class being played is kept loaded. |
 | `player_switch.gd` | Switching class without restarting: saves you, swaps the character in through the save, re-wires every listener holding `me` (HUD, router, ring, souls, pops, sound, keeper, perf). The start class is the last one played (Settings `class`). |
-| `class_picker.gd` | The temporary class picker (Dev menu → Class): 14 tiles, picture, name, role, saved level. The Grave-iron character select replaces it (MENU1). |
+| `start/start_screen.gd` | The start screen: pick a class, Play, delete a character, What's new (`tools/godot_export_changes.py`). The world stands still behind it and nothing is saved until Play. Also from the Dev menu. MENU1 redesigns it later. |
 | `quest_line.gd` | The Seeing Stone and the current quest under your health; also the quest line's log lines and banners. `tap_me` = the tour's "tap this" pulse. |
-| `stone_window.gd` | The stone's window: turn in, make an orb, auto-disenchant. `rect()` = where it stands (the talk panel goes above it). |
+| `stone_window.gd` | The stone's window: turn in, make an orb, auto-disenchant. |
 | `seeing_stone.gd`, `stone_eye.gd`, `stone_stand.gd` | The stone's picture (`assets/stone/`, `tools/godot_export_stone.py`) and its one shared eye; the one over your head when there's news; the big one's eye in Town 1. Pictures and touch checks: `tests/quest_shots.tscn`. |
 | `tour_glow.gd` | The wizard's tour: the pulsing edge round what to tap next (`Tutorial.hint`, found by the windows' `spot(what)`), the words when he hands you something. New characters get the tour unless `PlayerSwitch.tours` is off (it is in `screen/tests/` scenes). |
 | `tests/tour_shots.tscn` | Plays the tour with real touches on whatever glows and saves pictures. |
@@ -43,10 +43,10 @@ godot --headless --path godot res://screen/tests/input_check.tscn       # real t
 | `hero_set.gd`, `hero_body.gdshader` | The player's pictures: every move in 8 directions, painted by palette, weapons and shields as their own sheets. |
 | `../sound/` | Sound, a listener (its README has the map): effects, ambience, music. |
 | `talk_panel.gd` | What a townsperson says: portrait, name, line (italics for what they do), "Tap to go on", buttons. Shows `p.talk`; sends `Intent.talk`. |
-| `hud_windows.gd` | The one place for windows: which is open, `open_window` from the rules, `Intent.window` back, room for the talk panel (a window it can't fit above slides down; the loot card, banner and top questions slide under it). A new window: `windows.add(&"bank", bank)` in hud.gd. Its own requests become Intents in `input_router.gd` setup. |
+| `hud_windows.gd` | The one place for windows: which is open, `open_window` from the rules, `Intent.window` back, room for the talk panel (a window it can't fit above slides down; the loot card, banner and top questions slide under it). A new window: `windows.add(&"stable", stable)` in hud.gd; one with tabs: `add_tabs`. A window that fills the page (`UiWindow.top_y`) starts lower under a talk. Its own requests become Intents in `input_router.gd` setup. |
 | `ui_theme.gd` | One home for UI colours and sizes (the Grave-iron UI later changes it here). |
 | `dev_menu.gd` | The test buttons (FPS report, +1 level, finish quest step, tunnel/crossroads, die, start over); they send `Intent.dev`. |
-| `input_router.gd` | All input -> Intents: drag = joystick, quick tap = walk there, tap a townsperson = `Intent.tap_folk` (they win over a monster at the same spot, as in the web), tap a monster = target + auto-attack, bar buttons and keys 1-8 = cast_slot, WASD / arrows, respawn. |
+| `input_router.gd` | All input -> Intents: drag = joystick, quick tap = walk there (only with Settings, Movement on tap), tap a townsperson = `Intent.tap_folk` (they win over a monster at the same spot, as in the web), tap a monster = target + auto-attack, bar buttons and keys 1-8 = cast_slot, Tab, Z, C / B, X, M, Esc, Shift+1-6; tells the rules the settings they need (`send_options`), WASD / arrows, respawn. |
 | `world_view.gd` | The area's pictures in the pilot's draw order: ground, fog, floor layer, y-sorted things and characters, darkness, glow, flicker, flames, overlay. See-through trees. |
 | `area_water.gd`, `area_water.gdshader` | The water that always moves (see "Moving water" below); a child of the ground picture. |
 | `flames.gd` | Flames drawn after the darkness (copied from the pilot). |
@@ -59,7 +59,11 @@ godot --headless --path godot res://screen/tests/input_check.tscn       # real t
 | `ring.gd` | The target ring under your target. |
 | `bars.gd` | Small health bars over anyone hurt. |
 | `pops.gd` | Floating numbers and words (hits, crits, misses, heals, Stunned, Level N!), a monster's hit timed to its bite frame. |
-| `hud.gd`, `hud_bar.gd`, `action_slot.gd` | The portrait HUD: FPS and build id, your health, target frame (con colour), XP bar and level, 8-button action bar with cooldown sweep, log lines (XP, coin, loot, level up, death), respawn button. |
+| `hud.gd` | The portrait HUD: makes and places everything here, opens any window by name (`open`). |
+| `frames/` | The top of the screen, 1 for 1 with the web game. `top_frames.gd` holds the parts and says how far down they reach (`left_bottom`, `right_bottom`; hud_windows.gd moves the quest line, minimap and talk by it), `portrait_rect()`, signal `portrait_pressed`. `unit_frame.gd` one frame, `own_face.gd` your portrait in your armour, `portraits.gd` the monsters' (`tools/godot_export_portraits.py`), `effects.gd` the list of what is on you or your target (a new effect gets its line there), `fx_row.gd` the icons, `pet_row.gd`, `own_cast.gd`, `fps_badge.gd` (FPS and build id at the minimap). Pictures and touch checks: `tests/frames_shots.tscn`. |
+| `bar/action_bar.gd` | Everything under the thumbs: eight spells, Back / Next, Sit, pet buttons and pictures, sword, Menu, Mount, arranging (`arrange(on)`), the new-spell glow. Asks with `asked(Intent)`; says `menu_pressed`, `log_pressed`, `said`. `spot(what, n)` = where one stands. Draws in four layers (plates and pictures, shades, words, what moves), each only when it changed. |
+| `bar/bar_layout.gd`, `bar_paint.gd`, `bar_button.gd`, `sword_panel.gd` | Where the buttons stand per size, hand and layout (grid or round pad), in the web's css px; how they are drawn (plain rectangles, so the bar is a few draw calls); one button's state; Pick next / Auto / Chat log. |
+| `tests/bar_shots.tscn` | Plays all of that with real touches and saves pictures. Rules half: `game/tests/targeting_test.gd`. |
 | `../version.gd` | The one build stamp (`BuildStamp.ID`), written by `tools/godot_export_web.py`. |
 | `fx/` | Effects and small life, a listener (see "Effects" below). |
 | `tests/fx_shots.tscn` | The Godot half of `tools/godot_fx_compare.py`: effects side by side with the web game. |
@@ -177,10 +181,31 @@ The Grave-iron UI look (MENU1); Town 1's garden gate that swings and the orb's e
 ## The shared window parts (`screen/ui/`)
 Every window and page is built from these, so the look lives in one place (`ui_theme.gd`) and a page is a short list of lines.
 - `ui_window.gd` **UiWindow**: plate, title, Close, Back, a body that scrolls, warm-up, closing on a tap outside. Extend it, write `_build` and `_fill`.
-- `ui_page.gd` **UiPage**: fills the body from the top: `text head button choice slider add done`. `ui_scroll.gd`, `ui_seg.gd` (a row of choices, tabs), `ui_slider.gd`.
+- `ui_page.gd` **UiPage**: fills the body from the top: `text head pair pair_button note button choice slider add done`. `ui_scroll.gd`, `ui_seg.gd` (a row of choices, tabs), `ui_slider.gd`.
 - `ui_icons.gd` **UiIcons**: the web's small pictures by shape and colour, on one sheet (`tools/godot_export_ui.py`).
 - `../settings.gd` **GameSettings**: every setting, web names and defaults; `at put changed`.
 - Sizes: `UiTheme.CSS` page px per web css px (1.875). Web pictures and exact boxes to lay beside it: `python3 tools/ui_ref.py --out /tmp/uiref`. Check: `tests/ui_kit_shots.tscn`.
+
+- `ui_rows.gd` **UiRows**: a table of words (label, text) or a list with dots. `drag_tap.gd` **DragTap**: a thing you tap, or pick up and carry; in a sliding page up and down still slides.
+- A window opened from inside another: `hud.windows.open_with_back(id, to)`; the window needs `back_to(Callable)` (every UiWindow has it).
+
+## Settings and the chat (`screen/settings/`)
+- `settings_page.gd` **SettingsPage.fill(window, page)**: the rows. `settings_work.gd` **SettingsWork** (made by slice.gd, `settings.work`): hands every
+  value to whoever does it (sound, music, zoom, pins, names, walking, the drag stick). A new setting: `settings.gd` DEFAULTS, a row, a line in `_apply()`.
+  The ones the rules must know go in through `input_router.gd` (`Targeting.option`).
+- `key_binds.gd` which key casts what on a computer. `target_name.gd` the name over your target (never in `screen/tests/` scenes unless
+  `TargetName.allowed`). `drag_stick.gd` the visible stick.
+- `hud.say(text, colour, kind)` puts a line in the chat: `chat.gd` keeps the last 300 and shows the last 5 at the bottom left, `chat_log.gd` is the
+  Chat log window (`hud.chat_log.toggle()`; not one of `hud.windows`: the game goes on under it). kind `&"fight"` = only in that window.
+- `chat_words.gd` what is said about each event and its colour (bosses and rooms: `boss_words.gd`).
+- **Check:** `tests/settings_shots.tscn`.
+
+## The Menu (`screen/menu/`)
+`hud.open(&"menu")`, or a page: spells, skills, maps, group, settings, help.
+- `menu_window.gd` **MenuWindow**: the pages. Signals `slot_picked` and `fork_pressed` become Intents in input_router.gd, `arrange_pressed` is the action bar's, `go_out` (Bags, Map, Quests) is hud.gd's.
+- `spell_card.gd` **SpellCard** over it; its words are `spell_info.gd` **SpellInfo**, worked out from AbilityDef and the rules' formulas. After changing an ability kind, run `python3 tools/godot_spellinfo_compare.py` (every ability, web against Godot; nothing listed = the same).
+- `menu_tile.gd`, `spell_chip.gd`, `bar_copy.gd`, `fork_card.gd` the pieces; `help_words.gd` Help; `menu_words.gd` the log and banner words for levels and skill choices.
+- Picking a side: `Loadout.pick_fork` (rules), `fork_due`, `near_fire`. Checks: `tests/menu_shots.tscn`, `game/tests/forks_test.gd`.
 
 ## Minimap and map (`screen/map/`)
 - **Pictures and places:** `python3 tools/godot_export_map.py` writes `assets/map/<area>.png` (the web map's own ground, 16 px a tile), `marks.png`

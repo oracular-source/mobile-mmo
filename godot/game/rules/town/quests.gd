@@ -231,18 +231,23 @@ static func stone_tapped(s: GameState, p: PlayerModel) -> void:
 			Talk.open(s, p, speaker(s, p), [say], {"win": &"stone"})
 
 
-## Off until the level 10+ skill choice and the map are in Godot: his words send you to both. Whoever builds the choice
-## turns it on (and calls everyone past level 10 who was never called).
-static var calls_at_ten := false
-
-
 ## You just reached a level (Progress.level_ups): at 10 the stone calls once about the skill choice, and waits for your tap.
 static func reached(s: GameState, p: PlayerModel, lv: int) -> void:
-	if not calls_at_ten or lv != CALL_LEVEL or not p.stone.orb or p.stone.ten or p.fork_pick.has(lv) or not p.cls.forks.any(func(f: ForkDef) -> bool: return f.level == lv):
+	if lv != CALL_LEVEL or not _to_call(p):
 		return
 	p.stone.ten = 1
 	s.events.emit(&"stone_calls", {"player": p.id})
 	changed(s, p)
+
+
+## A character that passed level 10 before Godot had skill choices was never called: it finds the stone calling as it loads.
+static func call_late(p: PlayerModel) -> void:
+	if p.lvl >= CALL_LEVEL and _to_call(p):
+		p.stone.ten = 1
+
+
+static func _to_call(p: PlayerModel) -> bool:
+	return p.stone.orb > 0 and p.stone.ten == 0 and not p.fork_pick.has(CALL_LEVEL) and Loadout.fork_at(p, CALL_LEVEL) != null
 
 
 static func changed(s: GameState, p: PlayerModel) -> void:

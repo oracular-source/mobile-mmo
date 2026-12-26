@@ -1,12 +1,12 @@
 class_name DevMenu
 extends Control
-## The test buttons, folded behind one small "Dev" button at the right, under your target's bar: the FPS report, a level up, a trip, a
+## The test buttons, folded behind one small "Dev" button at the right, under the minimap: the FPS report, a level up, a trip, a
 ## death, a fresh start. They ask the rules through the same door as every tap (Intent.dev), so nothing is faked here.
 
-const ITEMS := [["report", "Copy FPS report"], ["class", "Class"], ["level", "+1 level"], ["gear", "Give me gear"], ["horse", "Horse"], ["bosses", "Bosses"], ["quest", "Finish quest step"], ["tour", "Wizard's tour"], ["trip", "Tunnel / crossroads"], ["die", "Die here"], ["mute", "Sound on / off"],
-	["over", "Start over"]]
+const ITEMS := [["report", "Copy FPS report"], ["class", "Class"], ["level", "+1 level"], ["gear", "Give me gear"], ["horse", "Horse"], ["bosses", "Bosses"], ["quest", "Finish quest step"], ["tour", "Wizard's tour"], ["trip", "Tunnel / crossroads"], ["die", "Die here"], ["over", "Start over"]]
 const SIZE := Vector2(250, 54)
-const TOP := Vector2(636, MountButton.TOP)   # under the minimap, right of Mount
+const BTN := Vector2(66, 46)
+const TOP := Vector2(720 - Minimap.RIGHT - BTN.x, Minimap.AT_Y + Minimap.SIZE.y + 24.0)   # under the minimap and the build id
 
 var hud: Control
 var _toggle: Button
@@ -17,11 +17,11 @@ var _sure := false                # "Start over" was pressed once
 func setup(h: Control) -> void:
 	hud = h
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_toggle = _button("Dev", TOP, Vector2(76, 64))
+	_toggle = _button("Dev", TOP, BTN)
 	_toggle.modulate.a = 0.7
 	_toggle.pressed.connect(func() -> void: _open(not _list[0].visible))
 	for i in ITEMS.size():
-		var b := _button(ITEMS[i][1], TOP + Vector2(76 - SIZE.x, 70 + i * (SIZE.y + 6)), SIZE)
+		var b := _button(ITEMS[i][1], TOP + Vector2(BTN.x - SIZE.x, 52 + i * (SIZE.y + 6)), SIZE)
 		b.pressed.connect(_press.bind(String(ITEMS[i][0]), b))
 		_list.append(b)
 	_open(false)
@@ -64,16 +64,13 @@ func _press(what: String, b: Button) -> void:
 				_open(false)
 		"class":
 			_open(false)
-			hud.open_picker()
+			hud.open_start()
 		"bosses":
 			_open(false)
 			hud.bosses.open()
 		"trip":
 			hud.dev_pressed.emit("goto:crossroads" if hud.state.map.id == "rat_tunnel" else "goto:rat_tunnel")
 			_open(false)
-		"mute":
-			hud.mute_pressed.emit()
-			b.text = "Sound: off" if hud.muted else "Sound: on"
 		"over":
 			if _sure:
 				hud.start_over.emit()

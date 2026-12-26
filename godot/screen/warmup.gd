@@ -53,6 +53,8 @@ func _draw() -> void:
 		if d == null:                            # looks with no picture set of their own
 			continue
 		var s: SpriteSet = d
+		if s.sheet == null:                      # a called-up pet: loose pictures
+			continue
 		for t in _textures(s):
 			draw_texture(t, Vector2(x, 200))
 			x = fmod(x + 4.0, 200.0)
@@ -65,4 +67,4 @@ func _hero() -> Array:
 
 ## A monster's pictures are all one sheet (sprite_set.gd): showing the sheet readies every one of them.
 func _textures(s: SpriteSet) -> Array:
-	return [s.sheet]
+	return [s.sheet] if s.sheet else []      # a pet is a few small pictures of its own

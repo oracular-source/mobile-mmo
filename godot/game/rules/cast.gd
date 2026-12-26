@@ -144,6 +144,15 @@ static func try_cast(s: GameState, p: PlayerModel, a: AbilityDef, source: Source
 	return &""
 
 
+## A second tap on the spell that is already waiting takes it back (combat.js cast "unqueued").
+static func unqueue(s: GameState, p: PlayerModel, ab_id: StringName) -> bool:
+	if p.queued.is_empty() or (p.queued.a as AbilityDef).id != ab_id:
+		return false
+	p.queued = {}
+	s.events.emit(&"unqueued", {"player": p.id, "ability": ab_id})
+	return true
+
+
 ## Which waits a cast starts (combat.js:692). Rapid Fire halves Shoot's; a Monk's combo shortens a skill's.
 static func _start_clocks(s: GameState, p: PlayerModel, a: AbilityDef) -> void:
 	if a.off_gcd:
@@ -235,6 +244,7 @@ static func tick(s: GameState, p: PlayerModel, dt: float, moving: bool) -> void:
 			var q: AbilityDef = p.queued.a
 			p.queued = {}
 			try_cast(s, p, q, Source.AUTO)
+	Targeting.tick(s, p)
 	_auto_swing(s, p)
 
 
@@ -250,6 +260,8 @@ static func _auto_swing(s: GameState, p: PlayerModel) -> void:
 		return
 	var t := s.mob(p.target_id)
 	if t == null or t.dead or t.mez > 0.0 or t.lost > 0.0 or p.hidden():   # not out of Hide, not at a confused one
+		return
+	if t.id == p.held_id or (t.root > 0.0 and not p.auto_root):   # picked for you: it waits for your tap (targeting.gd)
 		return
 	var a := p.main_attack()
 	if a.mana > 0.0 and p.mp <= p.max_mp() * MANA_KEPT:

@@ -1,5 +1,90 @@
 {
  "_source": "tools/godot_export_town.py",
+ "journal": [
+  {
+   "area": "Crossroads",
+   "mobs": [
+    [
+     "ironshell",
+     "named"
+    ]
+   ]
+  },
+  {
+   "area": "Rat tunnel",
+   "mobs": [
+    [
+     "gnaw",
+     "named"
+    ],
+    [
+     "palerat",
+     "rare"
+    ]
+   ]
+  },
+  {
+   "area": "Sunken Graveyard",
+   "mobs": [
+    [
+     "bride",
+     "rare"
+    ]
+   ]
+  },
+  {
+   "area": "Crypt",
+   "mobs": [
+    [
+     "boss1",
+     "boss"
+    ]
+   ]
+  },
+  {
+   "area": "Wolfwood",
+   "mobs": [
+    [
+     "boarboss",
+     "named"
+    ],
+    [
+     "greyfang",
+     "named"
+    ],
+    [
+     "oldscar",
+     "rare"
+    ]
+   ]
+  },
+  {
+   "area": "Ruined Chapel",
+   "mobs": [
+    [
+     "acolyte",
+     "rare"
+    ]
+   ]
+  },
+  {
+   "area": "Dungeon 1",
+   "mobs": [
+    [
+     "prior",
+     "named"
+    ],
+    [
+     "bellringer",
+     "named"
+    ],
+    [
+     "iris",
+     "boss"
+    ]
+   ]
+  }
+ ],
  "quests": [
   {
    "id": "tunnel",
@@ -229,7 +314,7 @@
       "text": "Rat tails, beetle shells, old bones. Your junk is my treasure. Sell it here."
      },
      {
-      "text": "Your bags are down there, bottom right. When new loot comes in, they'll tell you.",
+      "text": "Your bags are on your portrait. When new loot comes in, it'll tell you.",
       "bag": 1
      },
      {
@@ -273,7 +358,7 @@
       "give": "ring"
      },
      {
-      "text": "Tap your bags, bottom right.",
+      "text": "Tap your picture, top left. That opens your bags.",
       "do": "bags"
      },
      {
@@ -396,7 +481,7 @@
      },
      {
       "who": "bank",
-      "text": "Tap a thing to leave it with me, tap again to take it back. Close it when you're done.",
+      "text": "Tap a thing to leave it with me, tap again to take it back. The cross closes it.",
       "give": "bank",
       "do": "shut"
      },

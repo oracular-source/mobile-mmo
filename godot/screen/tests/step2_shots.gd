@@ -24,6 +24,7 @@ func _boot() -> void:
 	slice = load("res://screen/slice.tscn").instantiate()
 	slice.keeper = SaveKeeper.new(SaveFile.new(FILE))
 	add_child(slice)
+	slice.settings.put(&"move", "tap")          # a tap on the ground walks
 
 
 func _wait(s: float) -> void:
@@ -118,7 +119,7 @@ func _run() -> void:
 	var at0 := p.pos()
 	s.mobs.clear()
 	p.auto_attack = false
-	_tap(Vector2(360, 420))
+	_tap(Vector2(360, 150))
 	await _wait(0.4)
 	_check(not slice.hud.bag.is_open() and p.pos().distance_to(at0) < 1.0, "a tap outside closes the bags and doesn't walk")
 	# Gnawbone and his rats.

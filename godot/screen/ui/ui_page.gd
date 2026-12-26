@@ -8,6 +8,7 @@ extends RefCounted
 
 const HEAD_GAP := 22.0
 const GAP := 8.0
+const BODY := 26
 const SIDE_W := 322.0                    # a short choice stands beside its words this wide (web 172 px)
 
 var scroll: UiScroll
@@ -50,6 +51,57 @@ func line() -> void:
 	r.color = UiTheme.IRON_DIM
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add(r, 2.0)
+
+
+## Words on the left and what goes with them on the right, a thin line under both (css .qrow). Returns both labels.
+func pair(words: String, beside: String, color := UiTheme.INK, words_color := UiTheme.INK) -> Array[Label]:
+	var r := UiTheme.label(scroll.content, BODY, color)
+	r.text = beside
+	var w := UiTheme.text_width(r, beside, BODY)
+	r.position = Vector2(width - w, y + 8.0)
+	var l := _beside(words, w, 60.0)
+	l.add_theme_color_override("font_color", words_color)
+	return [l, r]
+
+
+## The same with a gold-edged button there: something waits for you.
+func pair_button(words: String, on_button: String, press: Callable) -> UiTheme.TouchButton:
+	var b := UiTheme.TouchButton.new()
+	b.text = on_button
+	b.font_size = BODY
+	b.due = true
+	b.pressed.connect(press)
+	scroll.content.add_child(b)
+	b.size = Vector2(UiTheme.text_width(b, on_button, BODY) + 46.0, 82.0)
+	b.position = Vector2(width - b.size.x, y + 7.0)
+	_beside(words, b.size.x, 98.0)
+	return b
+
+
+func _beside(words: String, taken: float, least: float) -> Label:
+	var l := UiTheme.label(scroll.content, BODY, UiTheme.INK, true)
+	l.text = words
+	var h := UiTheme.stack([l] as Array[Label], Vector2(0, y), width - taken - 15.0, 0.0) - y
+	var tall := maxf(least, h + 16.0)
+	l.position.y = y + roundf((tall - h) / 2.0)
+	y += tall
+	line()
+	y -= GAP
+	return l
+
+
+## Words on a plate of their own (css .gemtip).
+func note(words: String) -> void:
+	var plate := Panel.new()
+	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	plate.add_theme_stylebox_override("panel", UiTheme.box(UiTheme.WELL_FULL, UiTheme.IRON))
+	scroll.content.add_child(plate)
+	var l := UiTheme.label(scroll.content, 24, UiTheme.INK, true)
+	l.text = words
+	var end := UiTheme.stack([l] as Array[Label], Vector2(15, y + 12.0), width - 30.0, 0.0) + 12.0
+	plate.position = Vector2(0, y)
+	plate.size = Vector2(width, end - y)
+	y = end + GAP
 
 
 func button(words: String, press: Callable, main := false, h := 82.0) -> UiTheme.TouchButton:

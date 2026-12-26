@@ -42,7 +42,6 @@ func _said() -> Array:
 
 
 func _initialize() -> void:
-	Quests.calls_at_ten = true
 	s = GameState.new(RulesTuning.load_default())
 	a = HostAuthority.new(s)
 	a.dev = true

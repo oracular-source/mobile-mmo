@@ -32,6 +32,7 @@ var _songs := {}
 var _cur: Song
 var _area: Song
 var _fight := ""
+var _allowed := true                 # Settings, Music
 
 
 func setup(b: Dictionary) -> void:
@@ -46,7 +47,7 @@ func enter(area: String, soon := []) -> void:
 	_go(_area)
 	for k: String in soon:
 		var s := _song(board.songs[k])
-		if s.player.stream == null and not s.fetching:
+		if _allowed and s.player.stream == null and not s.fetching:
 			_fetch(s)
 
 
@@ -56,6 +57,25 @@ func fight(piece: String) -> void:
 		return
 	_fight = piece
 	_go(_song(board.songs[piece]) if piece != "" else _area)
+
+
+## Music on or off. Off: it fades, and no song is fetched any more.
+func allow(yes: bool) -> void:
+	if yes == _allowed:
+		return
+	_allowed = yes
+	if yes:
+		hear()
+	elif _cur and _cur.on:
+		_cur.on = false
+		_cur.left = now
+		_fade(_cur, 0.0, FADE_OUT)
+
+
+## Starts the song now if this is one of the quiet stretches, so there is something to judge the slider by.
+func hear() -> void:
+	if _cur and not _cur.on:
+		_cur.next = now
 
 
 func _go(s: Song) -> void:
@@ -101,7 +121,7 @@ func tick(delta: float) -> void:
 					s.player.stream_paused = true
 			s.player.volume_linear = s.level
 	var c := _cur
-	if c == null or c.on:
+	if c == null or c.on or not _allowed:
 		return
 	if c.player.stream == null:
 		if not c.fetching and now >= c.next - BREATH:

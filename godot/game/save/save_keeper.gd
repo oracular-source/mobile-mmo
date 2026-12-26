@@ -7,12 +7,13 @@ extends RefCounted
 const SOON := 1.0
 const EVERY := 10.0
 const KEEP := [&"mob_killed", &"loot", &"bags_changed", &"worn_changed", &"level_up", &"died", &"respawned", &"soul_back", &"area_changed", &"bar_opened", &"souls_moved", &"chest_opened",
-	&"town_changed", &"quest_changed", &"tut_changed", &"horse_changed"]
+	&"town_changed", &"quest_changed", &"tut_changed", &"horse_changed", &"fork_picked"]
 
 var file: SaveFile
 var data: Dictionary
 var state: GameState
 var me := -1
+var hold := false                    # the start screen is open and nobody plays yet: nothing is written
 var _wait := EVERY
 
 
@@ -57,7 +58,7 @@ func set_setting(k: String, v: Variant) -> void:
 func save_now() -> void:
 	_wait = EVERY
 	var p := state.player(me) if state else null
-	if p == null:
+	if p == null or hold:
 		return
 	data.version = SaveSchema.VERSION
 	data.build = BuildStamp.ID
@@ -72,4 +73,5 @@ func save_now() -> void:
 func forget(cls: StringName) -> void:
 	data.characters.erase(String(cls))
 	file.write(data)
-	state = null                                 # nothing more is saved from the character that was just let go
+	if state and state.player(me) and state.player(me).cls.id == cls:
+		state = null                             # nothing more is saved from the character that was just let go

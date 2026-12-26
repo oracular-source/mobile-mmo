@@ -8,7 +8,8 @@ const NEAR := 260.0                  # game px: only a fighting big one this clo
 const PLAIN := Vector2(122, 19)      # page px (the web's 66 x 10 and 100 x 14)
 const LARGE := Vector2(185, 26)
 const EDGE := 11.0
-const TOP := 158.0                   # clear of the health bars up top (page px)...
+const TOP := 158.0                   # clear of the top frames (page px); one stuck to a side stays under the minimap...
+const UNDER_MAP := Minimap.AT_Y + Minimap.SIZE.y + 6.0
 const BOTTOM := 340.0                # ...and of the log and the buttons
 
 const FRAME := Color("#0b0a0f")
@@ -20,6 +21,7 @@ const SHINE := Color("#ee8a3a")
 var state: GameState
 var actors: Node
 var hud: Control
+var names: TargetName                # its name over your target: the bar goes above it
 var _drew := false
 
 
@@ -57,11 +59,13 @@ func _bar(m: MobModel, c: Dictionary, v: ActorView) -> void:
 	var sz := (LARGE if big else PLAIN) * u
 	var on := get_viewport().canvas_transform * (v.feet() + Vector2(0, -v.height()))
 	var y := on.y - EDGE * u - sz.y
+	if names and names.over() == m.id:
+		y -= TargetName.LIFT * get_viewport().canvas_transform.x.x + 12.0 * u
 	var top := maxf(TOP, hud.windows.below + 6.0)      # and of someone talking
 	var x := on.x
 	var you := state.player(hud.me)
 	if big and m.state == &"chase" and you and m.dist_to(you) < NEAR:
-		y = clampf(y, top * u, view.y - BOTTOM * u) if x < sz.x / 2.0 or x > view.x - sz.x / 2.0 or on.y > view.y else maxf(top * u, y)
+		y = clampf(y, maxf(top, UNDER_MAP) * u, view.y - BOTTOM * u) if x < sz.x / 2.0 or x > view.x - sz.x / 2.0 or on.y > view.y else maxf(top * u, y)
 		x = clampf(x, sz.x / 2.0 + EDGE * u, view.x - sz.x / 2.0 - EDGE * u)
 	var at := Vector2(x - sz.x / 2.0, y).round()
 	var r := Rect2(at, sz.round())

@@ -25,7 +25,8 @@ var slow_tile := PackedByteArray()   # w * h, 1 = wading ground (fx.js moveTowar
 var pillar_tile := PackedByteArray()  # w * h, 1 = a wall tile that is a single pillar (heavy_at names it)
 var covers: Array[Dictionary] = []   # {rect, name}: heavy things that stop the Bellringer's toll (heavy_at)
 var display_name: String = ""
-var enter_text: String = ""          # what the log says when you walk in
+var enter_text: String = ""          # what the log says when you walk in...
+var text_color := Color("#9fd8c0")   # ...in the area's own colour (js/area.js AREA_TINT text)
 var holes: Array[Vector2] = []       # rat holes in the walls: the open floor just below each
 var exits: Array = []                # the ways out (area.json exits: to, at, trigger_tiles or pit_px, arrive_px)
 var exit_tiles: Dictionary = {}      # Vector2i tile -> index in exits
@@ -47,6 +48,7 @@ var lockins: Array = []
 var bars: Array = []
 var finale: Dictionary = {}          # {x0, y0, x1, y1, ring} in tiles; empty = no finale here
 var out_stairs: Dictionary = {}      # {tx, ty}; empty = none
+var fires: Array[Vector3] = []       # campfires and shrines: x, y, how near counts as beside it (loadout.gd near_fire)
 var _under: Dictionary = {}          # shut tile -> its pixels as built, put back when it opens
 var _slow0 := PackedByteArray()      # wading ground as built
 var summons: Array[Dictionary] = []  # where a key calls a named back (summon.gd): {type, spawn, key, object, tiles: Rect2i}
@@ -94,6 +96,11 @@ static func from_area(area: RefCounted, zone_id: String) -> GameMap:
 	for o: Dictionary in area.objects:
 		if HEAVY.has(o.kind):                        # its box, a little inside its tiles (world.js:822)
 			m.covers.append({"name": HEAVY[o.kind], "rect": Rect2(o.tile[0] * T + 3, o.tile[1] * T + 4, o.size[0] * T - 6, o.size[1] * T - 4)})
+		elif o.kind == "shrine":                     # js/area.js:243 A.rests
+			m.fires.append(Vector3(o.tile[0] * T + 16, o.tile[1] * T + 8, 44.0))
+	for f: Dictionary in area.flames:
+		if int(f.get("camp", 0)) > 0:
+			m.fires.append(Vector3(f.x, f.y, 48.0))
 	m.spawns = area.spawns
 	for n: Dictionary in area.named:
 		if n.summon == "" or n.key == "":
@@ -108,6 +115,7 @@ static func from_area(area: RefCounted, zone_id: String) -> GameMap:
 	m.display_name = area.name
 	var enter: Variant = area.info.get("enter")
 	m.enter_text = enter if enter is String else ""
+	m.text_color = Color(str(area.info.get("tint_def", {}).get("text", "#9fd8c0")))
 	for h: Dictionary in area.rat_holes:
 		m.holes.append(Vector2(h.x, h.y))
 	m.exits = area.exits

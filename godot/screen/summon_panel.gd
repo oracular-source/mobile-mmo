@@ -6,10 +6,11 @@ extends Control
 
 signal summon_pressed
 
-const PANEL_W := 680.0
-const SIDE := 22.0
-const TOP := Banner.TOP                       # page px: under the bars and the loot card, over the pile
-const BUTTON_H := 80.0
+const PANEL_W := 525.0                   # css #promptUI: 280 wide
+const SIDE := 19.0
+const TOP := Minimap.AT_Y + Minimap.SIZE.y + 6.0   # page px: under the minimap
+const BUTTON_H := 82.0
+const GAP := 11.0
 const WALK_OFF := 32.0                   # map px from where it was asked (world.js:238 promptWatch: 2 tiles)
 
 ## js/world.js:304 SUMMON_TEXT, by the object on the map: `hint` with no key in your bags, `act` as you lay it down.
@@ -42,7 +43,7 @@ func setup(s: GameState, player_id: int) -> void:
 	_panel.visible = false
 	_panel.draw.connect(func() -> void: UiTheme.draw_panel(_panel))
 	add_child(_panel)
-	_title = UiTheme.label(_panel, UiTheme.TITLE, UiTheme.FRESH, true)
+	_title = UiTheme.label(_panel, 24, UiTheme.INK, true)
 	_line = UiTheme.label(_panel, UiTheme.BODY, UiTheme.INK, true)
 	for l: Label in [_title, _line]:
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -142,15 +143,15 @@ func _button(text: String, main: bool) -> UiTheme.TouchButton:
 	var b := UiTheme.TouchButton.new()
 	b.main = main
 	b.text = text
-	b.font_size = UiTheme.HEAD
-	b.size = Vector2((PANEL_W - SIDE * 2 - UiTheme.PAD) / 2.0, BUTTON_H)
+	b.font_size = 26
+	b.size = Vector2((PANEL_W - SIDE * 2 - GAP) / 2.0, BUTTON_H)
 	_panel.add_child(b)
 	return b
 
 
 func _fit() -> void:
-	var y := UiTheme.stack([_title, _line], Vector2(SIDE, 18), PANEL_W - SIDE * 2, 8) + 10
+	var y := UiTheme.stack([_title, _line], Vector2(SIDE, 14), PANEL_W - SIDE * 2, 4) + 10
 	_yes.position = Vector2(SIDE, y)
-	_no.position = Vector2(SIDE + _yes.size.x + UiTheme.PAD, y)
+	_no.position = Vector2(SIDE + _yes.size.x + GAP, y)
 	_panel.size = Vector2(PANEL_W, y + BUTTON_H + SIDE)
 	_panel.queue_redraw()

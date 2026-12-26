@@ -25,6 +25,7 @@ def main() -> int:
     if subprocess.run(["bash", str(ROOT / "tools" / "godot_bake_areas.sh")]).returncode != 0:
         print("walk grids failed", file=sys.stderr)
         return 1
+    subprocess.run([sys.executable, str(ROOT / 'tools' / 'godot_export_changes.py')], check=True)   # the start screen's What's new
     name = f"slice-{build}"
     r = subprocess.run(["godot", "--headless", "--path", str(GODOT), "--export-release", "Web", str(OUT / f"{name}.html")])
     if r.returncode != 0 or not (OUT / f"{name}.wasm").exists():

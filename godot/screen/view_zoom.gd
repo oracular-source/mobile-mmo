@@ -45,6 +45,11 @@ func chosen() -> int:
 	return _want
 
 
+## The whole step it stands on, or is gliding to (Settings, Zoom).
+func want() -> int:
+	return clampi(_want, farthest(), closest()) if _want > 0 else normal()
+
+
 func pinch_start(gap: float) -> void:
 	_d0 = maxf(1.0, gap)
 	_z0 = now
@@ -62,16 +67,17 @@ func pinch_move(gap: float) -> void:
 
 func pinch_end() -> void:
 	if absf(now - _s0) < STAY:
-		_go(int(_s0))
+		go(int(_s0))
 	else:
-		_go(ceili(now - STAY) if now > _s0 else floori(now + STAY))
+		go(ceili(now - STAY) if now > _s0 else floori(now + STAY))
 
 
 func nudge(by: int) -> void:
-	_go((int(_to) if _left > 0.0 else roundi(now)) + by)
+	go((int(_to) if _left > 0.0 else roundi(now)) + by)
 
 
-func _go(step: int) -> void:
+## Glides to a whole step and keeps it.
+func go(step: int) -> void:
 	step = clampi(step, farthest(), closest())
 	_want = 0 if step == normal() else step
 	_from = now

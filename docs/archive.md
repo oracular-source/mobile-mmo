@@ -31,6 +31,10 @@ Moved out of `docs/board.md` on Nov 24 to keep the board short (every chat reads
 | ~~**Settings cleanup**~~ (built v0.35, owner picked A: one Menu window with Spells and Settings tabs; Settings in four groups: Controls, Combat, Display, Game) | H | S | done |
 
 ## Older changelog
+
+- **Art 2 Dec 20** **The boar cave in Wolfwood and the Boar Boss fight: a charge you sidestep, skid and open 2 s, stunned 3 s on rock; Curled Tusk key, Wallowed Boots** (BOAR1, 2 helpers).
+- **Code Dec 20** **BAL3 tiers: one damage dial per class (Ranger +55%, SK +32%, Warrior -12%, Bard and Shaman -15%...); Wizard mana bar +25%** (his yes to all 4).
+- Art 1 Dec 24: torches and candles stay bright when anyone stands near them (flmNear, v0.947)
 - Art 1 Dec 23: the Drowned Prior's room: the stone floor comes back clean when the water drains, only the old pool stays damp (PRIOR4)
 - Art 2 Dec 20: the crypt's exit in Wolfwood is a worn stone doorway with an iron gate; new fire bowls, torches and coffins in the crypt, a finer floor in the Skeleton King's rooms (CRYPTDOOR1, CRYPT3)
 - Art 1 Dec 20: the gem cutter's stall: striped awning, big crystals on a step, stones that sparkle, a flickering lamp; the street lantern hangs over him (STALL1)

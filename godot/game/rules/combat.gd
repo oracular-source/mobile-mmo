@@ -249,7 +249,7 @@ static func player_die(s: GameState, p: PlayerModel, m: MobModel) -> void:
 	p.goal = Vector2.INF
 	p.target_id = -1
 	p.sit = false
-	p.auto_attack = false
+	p.auto_attack = p.auto_always
 	Pets.owner_died(s, p)
 	Feign.stand(s, p)
 	p.decoy = null

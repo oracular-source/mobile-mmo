@@ -44,7 +44,6 @@ func _fight(s: GameState, type: StringName) -> void:
 	var p := s.player(slice.me)
 	var t := 0.0
 	var began: float = slice.sound.voices.now
-	var last := ""
 	var over := 0.0                      # real seconds since he fell: his last sounds come on their own clock
 	while t < SECS[type] or over < 2.5:
 		if t >= SECS[type]:
@@ -65,10 +64,9 @@ func _fight(s: GameState, type: StringName) -> void:
 			slice.auth.step(GameState.TICK)
 			t += GameState.TICK
 		await get_tree().process_frame
-		for l: Array in slice.hud._lines:
-			if l[0] != last and not l[0] in said:
-				said.append(l[0])
-				last = l[0]
+		for l: Chat.Line in slice.hud.chat.lines:
+			if l.kind != &"fight" and not l.text in said:
+				said.append(l.text)
 		for id: String in slice.sound.voices._defs:
 			if slice.sound.voices._defs[id].clock.at > began:
 				heard[id] = true

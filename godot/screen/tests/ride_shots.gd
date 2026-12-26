@@ -76,7 +76,8 @@ func _stable() -> void:
 	Travel.place(s, p, Vector2(470, 190))
 	await get_tree().create_timer(3.4).timeout
 	await _screen("paddock.png")
-	await _tap(slice.hud.mount)
+	var bar: ActionBar = slice.hud.bar
+	bar._press(0, bar.spot(&"mount").get_center())
 	var film: Array[Image] = []
 	for i in 10:
 		film.append(await _cut())

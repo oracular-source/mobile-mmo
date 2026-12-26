@@ -76,8 +76,12 @@ func _apply(p: PlayerModel, it: Intent) -> void:
 			if m == null:
 				m = Pets.charmed_mob(p, it.target_id)   # your charmed one can be picked, to break the charm
 			p.target_id = m.id if m and not m.dead else -1
+			p.held_id = -1
 		Intent.Kind.CAST_SLOT:
 			if it.slot >= 0 and it.slot < p.loadout.size() and p.loadout[it.slot] != &"":
+				p.held_id = -1                         # a spell you tap lets Auto go on the one picked for you
+				if Cast.unqueue(s, p, p.loadout[it.slot]):
+					return
 				Cast.try_cast(s, p, p.ability(p.loadout[it.slot]), Cast.Source.TAP)
 		Intent.Kind.CAST_ABILITY:
 			if it.target_id >= 0:
@@ -91,6 +95,8 @@ func _apply(p: PlayerModel, it: Intent) -> void:
 			p.sit = it.on
 			if p.sit:
 				p.goal = Vector2.INF
+				if it.slot == 1:
+					p.cast = {}
 		Intent.Kind.WEAR:
 			Gear.wear(s, p, it.slot)
 		Intent.Kind.UNWEAR:
@@ -125,7 +131,7 @@ func _apply(p: PlayerModel, it: Intent) -> void:
 		Intent.Kind.MOUNT:
 			Mounts.toggle(s, p)
 		Intent.Kind.TARGET_STEP:
-			Targeting.step(s, p, it.slot)
+			Targeting.step(s, p, it.slot, it.at)
 		Intent.Kind.SET_SLOT:
 			Loadout.assign(s, p, it.slot, it.ability_id)
 		Intent.Kind.SWAP_SLOTS:

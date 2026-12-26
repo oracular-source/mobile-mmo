@@ -3,7 +3,7 @@ extends Control
 ## The good-drop card near the top: an item better than common shows its picture and name for a moment; more than one
 ## waits its turn (fx.js banner). Never takes a touch. Hears events only; nothing runs per frame.
 
-const TOP := 180.0                        # under the quest line, left of the minimap
+const TOP := 344.0                        # under your cast bar, left of the minimap
 const ROOM := 100.0                       # what it takes up: the next thing starts this much lower
 const HOLD := 2.6                         # seconds, the web game's; shorter while others wait
 const HOLD_BUSY := 1.8

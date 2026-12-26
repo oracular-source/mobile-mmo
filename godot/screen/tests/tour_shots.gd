@@ -12,6 +12,8 @@ func _run() -> void:
 	PlayerSwitch.tours = true
 	_boot()
 	await _wait(1.2)
+	slice.hud.start.visible = false                  # a new save opens on the start screen, which holds the world still
+	await _wait(0.5)
 	await _shot("0_hello")
 	var p: PlayerModel = slice.state.player(slice.me)
 	var t0 := Time.get_ticks_msec()

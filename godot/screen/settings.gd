@@ -9,14 +9,18 @@ signal changed(key: StringName)
 const DEFAULTS := {&"scheme": "grid", &"left": false, &"gridSize": "S", &"padSize": "M", &"flick": "normal", &"nextTgt": "pick",
 	&"autoCast": true, &"autoRoot": true, &"mezPick": "target", &"move": "joy", &"showJoy": false, &"minimap": true, &"pins": "S",
 	&"mobNames": true, &"fps": true, &"fxRows": 1, &"pickUp": "all", &"autoMount": true, &"sound": true, &"allVol": 70, &"sfxVol": 70,
-	&"mobVol": 70, &"othVol": 70, &"ambVol": 80, &"talkVol": 70, &"musVol": 80, &"music": true}
+	&"mobVol": 70, &"othVol": 70, &"ambVol": 80, &"talkVol": 70, &"musVol": 80, &"music": true, &"spellKeys": [], &"petKeys": []}     # no keys = the usual ones (settings/key_binds.gd)
 const FOR_RULES: Array[StringName] = [&"nextTgt", &"autoCast", &"autoRoot", &"mezPick", &"pickUp", &"autoMount"]
 
+var work: SettingsWork                    # who makes them do their thing (settings/settings_work.gd)
 var _keeper: SaveKeeper
 
 
 func _init(keeper: SaveKeeper) -> void:
 	_keeper = keeper
+	if keeper.data.settings.has("mute"):         # the Dev menu's switch, before there was a Settings page
+		keeper.data.settings["sound"] = not bool(keeper.data.settings.mute)
+		keeper.data.settings.erase("mute")
 
 
 func at(key: StringName) -> Variant:

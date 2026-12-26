@@ -23,6 +23,13 @@ var cds: Dictionary = {}             # ability id -> seconds left
 var gcd: float = 0.0                 # the skills' shared wait (skills only; the main attack has its own clock)
 var swing_t: float = 0.0             # seconds to the next main-attack swing
 var auto_attack: bool = false
+var auto_always: bool = false        # Settings "Auto": what auto_attack goes back to after a death or a trip (targeting.gd)
+var auto_root: bool = true           # Settings: Auto also swings at a rooted one
+var next_tgt: StringName = &"off"    # Settings "When my target dies": off, pick (select it, wait), hit (and attack)
+var prev_id: int = -1                # your target a tick ago, to notice it died
+var held_id: int = -1                # picked for you, so Auto waits until you tap it or cast
+var tab_seen: Array[int] = []        # the Tab key: who you've been round already, and when you last pressed it
+var tab_at: float = -INF
 var pose_ability: StringName          # which ability the swing or cast pose belongs to (the screen picks its pictures)
 var cast: Dictionary = {}            # a cast bar: {a, target, time}; empty = not casting
 var queued: Dictionary = {}          # a tapped skill waiting for the wait to end: {a, until}
@@ -83,17 +90,19 @@ var souls: Array[Dictionary] = []    # {area, x, y, xp, born}: XP left where you
 var soul_told: bool = false          # the one-time "you lost your soul" tip has been shown
 var death: Dictionary = {}           # the last "died" event while you lie there (who, what it cost); empty = alive
 var kills: Dictionary = {}           # journal: monster type -> kills
+var first_kill: Dictionary = {}      # journal: monster type -> the day of the first one, "2026-12-25"
 var copper: int = 0
 var bags: Array[Dictionary] = Bags.empty()   # 16 squares: {} or {id, n, lv}; only bags.gd changes them
 var worn: Dictionary = {}            # slot -> {id, n, lv, e}; only gear.gd and town/services.gd change it
 var stats: Dictionary = {}           # stat -> the sum of what is worn (gear.gd refresh)
 var tricks: Array = []               # the tricks of worn pinks that work for this class
 var over: Array[Dictionary] = []     # items waiting for a free square
-var loot_mem: Dictionary = {"first": {}, "dry": {}, "blue_at": {}}
+var loot_mem: Dictionary = {"first": {}, "dry": {}, "blue_at": {}, "got": {}}   # got: blues and pinks that ever reached you (journal.gd)
 # --- town life (rules/town/) ---
 var bank: Array[Dictionary] = Bags.empty_bank()   # 24 squares, shared by every character on this phone (save_keeper.gd)
 var dust: int = 0                    # orb dust: a counter like copper, never a bag square
 var keep: Dictionary = {}            # starred item kinds {id: 1}: never sold, broken down or turned to dust
+var pick_up := &"all"                 # what you take off the ground: all, nojunk, nowhite (Settings, Pick up)
 var auto_dust: int = 0               # the stone breaks gear as you pick it up: 0 off, 1 white, 2 up to green, 3 up to blue
 var stone: Dictionary = {"orb": 0, "gift": 0, "seen": 0, "gem_tip": 0, "ten": 0}   # the Seeing Stone (state.js wiz)
 var quest: Dictionary = {"step": 0, "b": 0, "s": 0, "b_in": 0, "s_in": 0, "seen": 0}   # quest.js: kills counted, parts turned in

@@ -18,6 +18,8 @@ static func line(kind: StringName, d: Dictionary) -> String:
 			return _done(d)
 		&"service_refused":
 			return refused(d)
+		&"journal_found":
+			return "Journal: %s added to your collection." % UiTheme.item_name(d.id)
 		&"dusted":
 			return "Your orb breaks the %s into %d dust." % [UiTheme.item_name(d.id), d.dust]
 		&"worn_changed":

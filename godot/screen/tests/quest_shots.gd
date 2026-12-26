@@ -68,7 +68,7 @@ func _run() -> void:
 	await _tap(_on(line, Vector2(0.1, 0.4)))
 	_check(win.is_open() and p.window == &"stone" and p.quest.seen == 1, "tapping the stone opens its window")
 	await _shot("2_first_time")
-	print("window top on this page: ", win.rect().position.y)
+	print("window top on this page: ", win._panel.position.y)
 	p.stone.gem_tip = 1
 	p.quest.s = 4
 	p.dust = 12
@@ -94,11 +94,11 @@ func _run() -> void:
 	await _shot("6b_news")
 	await _tap(_on(line, Vector2(0.1, 0.4)))
 	await _shot("7_ready")
-	await _tap(_on(win._rows[1].button))
+	await _tap(_on(win._turn_in[Quests.PARTS[1]]))
 	_check(p.quest.s_in == 1, "Turn in hands the side task in")
 	await _wait(0.3)
 	await _shot("8_one_in")
-	await _tap(_on(win._rows[0].button))
+	await _tap(_on(win._turn_in[Quests.PARTS[0]]))
 	_check(p.quest.step == 1 and Talk.is_open(p), "the second closes the step and he talks")
 	await _shot("9_next_step")
 	p.quest = {"step": 5, "b": 0, "s": 0, "b_in": 0, "s_in": 0, "seen": 0}
@@ -106,7 +106,7 @@ func _run() -> void:
 	Quests.changed(s, p)
 	await _wait(3.5)
 	await _shot("10_all_done")
-	await _tap(Vector2(360, 330) * hud.ui)
+	await _tap(Vector2(360, 420) * hud.ui)               # between the talk and the window
 	_check(not win.is_open() and not p.has_goal(), "a tap on the world closes it and doesn't walk")
 	p.stone.ten = 1
 	Quests.changed(s, p)

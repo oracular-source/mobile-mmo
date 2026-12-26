@@ -61,6 +61,12 @@ func to(y: float) -> void:
 	_place()
 
 
+## What was above went away or came in: moves along with it, without stopping a flick.
+func slip(by: float) -> void:
+	_y += by
+	_place()
+
+
 ## Brings a stretch of the content into view (a slot that was just picked).
 func show_part(from: float, height: float) -> void:
 	to(clampf(_y, from + height - size.y, from))

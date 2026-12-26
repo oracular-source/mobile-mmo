@@ -70,8 +70,9 @@ static func pack(s: GameState, p: PlayerModel) -> Dictionary:
 		"soul_told": p.soul_told,
 		"dust": p.dust, "keep": _text_keys(p.keep), "auto_dust": p.auto_dust,
 		"stone": p.stone.duplicate(), "quest": p.quest.duplicate(), "tut": p.tut.duplicate(true), "horse": p.horse.duplicate(),
-		"kills": _text_keys(p.kills), "explored": Explored.pack(p),
-		"loot_mem": {"first": _text_keys(p.loot_mem.first), "dry": _text_keys(p.loot_mem.dry), "blue_at": _text_keys(p.loot_mem.blue_at)},
+		"kills": _text_keys(p.kills), "first_kill": _text_keys(p.first_kill), "explored": Explored.pack(p),
+		"loot_mem": {"first": _text_keys(p.loot_mem.first), "dry": _text_keys(p.loot_mem.dry), "blue_at": _text_keys(p.loot_mem.blue_at),
+			"got": _text_keys(p.loot_mem.got)},
 	}
 
 
@@ -112,13 +113,16 @@ static func unpack(s: GameState, cls: ClassDef, d: Dictionary) -> PlayerModel:
 	p.keep = _counts(_dict(d, "keep"))
 	p.auto_dust = clampi(int(d.get("auto_dust", 0)), 0, 3)
 	_fill(p.stone, _dict(d, "stone"))
+	Quests.call_late(p)
 	_fill(p.quest, _dict(d, "quest"))
 	_fill(p.tut, _dict(d, "tut"))
 	_fill(p.horse, _dict(d, "horse"))
 	p.kills = _counts(_dict(d, "kills"))
+	for k: String in _dict(d, "first_kill"):
+		p.first_kill[StringName(k)] = str(d.first_kill[k])
 	Explored.unpack(p, _dict(d, "explored"))
 	var mem := _dict(d, "loot_mem")
-	p.loot_mem = {"first": _counts(_dict(mem, "first")), "dry": _counts(_dict(mem, "dry")), "blue_at": {}}
+	p.loot_mem = {"first": _counts(_dict(mem, "first")), "dry": _counts(_dict(mem, "dry")), "blue_at": {}, "got": _counts(_dict(mem, "got"))}
 	for k: String in _dict(mem, "blue_at"):
 		p.loot_mem.blue_at[StringName(k)] = float(mem.blue_at[k])
 	_stand(s, p, d)

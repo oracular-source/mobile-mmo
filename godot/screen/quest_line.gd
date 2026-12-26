@@ -6,20 +6,25 @@ extends Control
 ## Drawn only when its words, its frame or its eye change.
 
 signal tapped                             # the stone: open its window (or the wizard answers)
-signal said(text: String)
+signal said(text: String, color: Color)
 signal big(title: String, line: String, col: Color)
 
-const AT := Vector2(4, 88)                # page px, right under the health bar
-const H := 84.0
+const AT := Vector2(8, TopFrames.QUEST_Y)   # page px, under your effects; more rows of them push it down (hud_windows.gd)
+const H := 60.0
 const PX := 4.0                           # page px per stone pixel (the web's 2 css px); calling at level 10: 5.5
 const PX_CALL := 5.5
 const FONT := 24
 const FLASH := 1.6                        # 8 quick steps (css stoneflash)
 const TEAL := Color("#8fe6de")
-const MAX_W := 496.0                      # clear of the minimap
+const MAX_W := 700.0
 
 var state: GameState
 var me := -1
+var room := MAX_W:                        # less when your target has more rows of effects beside it
+	set(v):
+		if v != room:
+			room = v
+			read()
 var tap_me := false                       # the wizard's tour: "tap this"
 var _text := ""
 var _due := false
@@ -66,7 +71,7 @@ func read() -> void:
 		flash()
 	_due = due
 	_call = Quests.calling(p) and not Tutorial.on(p)
-	_w = minf(UiTheme.text_width(self, _text, FONT), MAX_W - _words_x())
+	_w = minf(UiTheme.text_width(self, _text, FONT), room - _words_x())
 	size = Vector2(_words_x() + _w + 16.0, H)
 	_drawn = []
 
@@ -126,22 +131,22 @@ func _on_event(kind: StringName, d: Dictionary) -> void:
 		&"quest_changed", &"tut_changed":
 			read()
 		&"quest_progress":
-			said.emit("%s: %d/%d" % [d.text, d.n, d.of])
+			said.emit("%s: %d/%d" % [d.text, d.n, d.of], Color("#c9b6ff"))
 		&"quest_done":
 			big.emit("Quest complete", "%s: turn it in at the Seeing Stone" % d.text, orb)
-			said.emit("%s: done! Open the Seeing Stone to turn it in." % d.text)
+			said.emit("%s: done! Open the Seeing Stone to turn it in." % d.text, orb)
 			_news()
 		&"quest_turned_in":
 			if int(d.xp) > 0:
-				said.emit("Quest turned in: %s. You gain %d experience!" % [d.text, d.xp])
+				said.emit("Quest turned in: %s. You gain %d experience!" % [d.text, d.xp], Color("#c9a227"))
 			_news()
 		&"quest_step":
 			big.emit("Quest line", "%s: done" % d.name, orb)
 		&"stone_given":
 			big.emit("Seeing Stone", "Tap it at the top to open it", orb)
-			said.emit("The wizard gives you a Seeing Stone. Tap it at the top of the screen to open it.")
+			said.emit("The wizard gives you a Seeing Stone. Tap it at the top of the screen to open it.", orb)
 		&"dev_said":
-			said.emit(d.text)
+			said.emit(d.text, UiTheme.WARN)
 
 
 func _news() -> void:

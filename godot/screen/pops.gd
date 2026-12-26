@@ -74,6 +74,9 @@ func _on_event(kind: StringName, d: Dictionary) -> void:
 		&"dusted":
 			if d.player == me:
 				_add(0.0, me, "+%d dust" % d.dust, UiTheme.rarity_color(&"orb"), 20)
+		&"fork_refused":
+			if d.player == me and d.why == &"no_fire":
+				_add(0.0, me, "Swap at a campfire", Color("#ffb347"), 20)
 		&"quest_turned_in":
 			if d.player == me and int(d.xp) > 0:
 				_add(0.0, me, "+%d XP" % d.xp, Color("#c9a227"), 30)

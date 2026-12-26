@@ -35,10 +35,10 @@ func _run() -> void:
 	await get_tree().create_timer(1.5).timeout
 	s = slice.state
 	# the picker, as the Dev menu opens it
-	slice.hud.open_picker()
+	slice.hud.open_start()
 	await _frames(3)
 	await _save_screen("picker.png")
-	slice.hud.picker.visible = false
+	slice.hud.start.visible = false
 	slice.zoom.setup(get_viewport().get_visible_rect().size, 9)
 	slice.get_node("HUD").visible = false
 	slice.pops.visible = false
