@@ -205,9 +205,9 @@ func _heard(kind: StringName, d: Dictionary) -> void:
 			if d.friend < 0:
 				_say("Your heals go to you again.", FRIEND)
 			else:
-				_say("Your heals go to the %s. Tap them again to heal yourself." % _class(d.friend), FRIEND)
+				_say("Your heals go to %s. Tap them again to heal yourself." % _who(d.friend), FRIEND)
 		&"friend_refused":
-			_say({&"away": "They are not in this area.", &"down": "The %s is down." % _class(d.friend)}.get(d.why, "You have no heal to give a friend yet."), SOFT)
+			_say({&"away": "They are not in this area.", &"down": "%s is down." % _cap(_who(d.friend))}.get(d.why, "You have no heal to give a friend yet."), SOFT)
 		&"mob_killed":
 			_say("You have slain %s!" % state.monster_def(d.type).display_name, GOLD)
 			if int(d.xp) > 0:
@@ -261,9 +261,10 @@ func _heard(kind: StringName, d: Dictionary) -> void:
 
 # ---------- Friends (friends.gd) ----------
 
-func _class(pid: int) -> String:
+## Their name, or "the Cleric" while they have none.
+func _who(pid: int) -> String:
 	var q := state.player(pid)
-	return q.cls.display_name if q else "friend"
+	return "your friend" if q == null else q.char_name if q.char_name != "" else "the " + q.cls.display_name
 
 
 ## A slow heal, a song or holy ground trickles in: that only floats.
@@ -273,23 +274,23 @@ func _whole_heal(pid: int, label: String) -> bool:
 
 
 func _for_friend(kind: StringName, d: Dictionary) -> void:
-	var who := _class(d.player)
+	var who := _who(d.player)
 	match kind:
 		&"healed":
 			if _whole_heal(hud.me, d.label):
-				_say("%s%s heals the %s for %d." % [d.label, " crits and" if d.crit else "", who, d.amount], GOOD, &"fight")
+				_say("%s%s heals %s for %d." % [d.label, " crits and" if d.crit else "", who, d.amount], GOOD, &"fight")
 		&"hot_on", &"buff_on":
-			_say("%s is on the %s%s." % [d.name, who, "" if d.secs >= 9999.0 else " (%ds)" % roundi(d.secs)], GOOD if kind == &"hot_on" else TAN)
+			_say("%s is on %s%s." % [d.name, who, "" if d.secs >= 9999.0 else " (%ds)" % roundi(d.secs)], GOOD if kind == &"hot_on" else TAN)
 
 
 func _from_friend(kind: StringName, d: Dictionary) -> void:
-	var who := _class(d.by)
+	var who := _who(d.by)
 	match kind:
 		&"healed":
 			if _whole_heal(d.by, d.label):
-				_say("The %s's %s heals you for %d." % [who, d.label, d.amount], GOOD, &"fight")
+				_say("%s's %s heals you for %d." % [_cap(who), d.label, d.amount], GOOD, &"fight")
 		&"hot_on", &"buff_on":
-			_say("The %s's %s is on you%s." % [who, d.name, "" if d.secs >= 9999.0 else " (%ds)" % roundi(d.secs)], GOOD if kind == &"hot_on" else TAN)
+			_say("%s's %s is on you%s." % [_cap(who), d.name, "" if d.secs >= 9999.0 else " (%ds)" % roundi(d.secs)], GOOD if kind == &"hot_on" else TAN)
 
 
 func _table(row: Array, d: Dictionary) -> void:

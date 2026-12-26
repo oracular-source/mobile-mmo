@@ -23,6 +23,8 @@ travels field by field. Everyone in Dungeon 1 is on one floor. Ids come from one
 Rules touched: `PlayerModel.visitor`, `KillPayout._friend` (everyone in the area is paid; the event has `shared`, so looks and sounds of the kill play once),
 `SaveSchema.unpack_here`, `PlayerTick`'s walk in three steps, `HostAuthority.walk_intent`, `DungeonRun.settle / close / rehear`, `rules/group_size.gd`.
 
+**For each other** (`rules/friends.gd`): `PlayerModel.ally_id` = who your heals go to; `cast_for` = who the spell you started is for. `healed`, `hot_on` and `buff_on` carry `by`.
+
 Checks: `godot --headless --path godot -s res://game/tests/together_test.gd` (rules and wire: a perfect and a slow line, all 14 classes, splitting up, the dungeon);
 `godot --headless --path godot res://screen/tests/together_screen.tscn` (two whole games on screen: every area, six bosses; 3 min; `-- --out DIR` under xvfb for pictures).
 In browsers: two Chrome windows with `window.orenNetOpts` pointing at a local `peer` server.
