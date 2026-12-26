@@ -1,7 +1,8 @@
 class_name WorldWind
 extends Node2D
 ## The wind of one outdoor area (js/wind.js): now and then a gust crosses the screen from the west as a wavy front, and what it
-## reaches answers in turn: trees and bushes sway, grass leans, leaves blow along. In between it's nearly still. A bush also rustles
+## reaches answers in turn. Calmer than the web game (owner, Dec 25: "winds rolling through like certain trees ... a little too much
+## and too often"): a gust is a winding ribbon, not the whole screen, and comes a third as often (LANE, CALM). In it: trees and bushes sway, grass leans, leaves blow along. In between it's nearly still. A bush also rustles
 ## when somebody walks through it. Looks only: its own dice (randf). Everything comes from assets/<area>/wind.png + wind.json
 ## (tools/godot_export_wind.py <area>); an area without them is still.
 ##
@@ -17,10 +18,12 @@ const LEAN_SOFT: Array[int] = [1, 1, 0, 1, 1, 0, 1, 0, 0, 0]      # how far gras
 const LEAN: Array[int] = [1, 2, 2, 1, 2, 2, 1, 1, 0, 1]
 const BRUSH_STEP := 0.075
 const CELL := 48.0
+const CALM := 3.0                       # this many times longer between gusts than the web game's `every`
+const LANE := 0.15                       # half a gust's height, as a share of the screen's
 
 var over := Over.new()                   # leaves in the air, over everyone (WorldView puts it there)
 var strength := 0.0                      # this gust's
-var steady := false                      # tests: every roll of the dice lands in the middle
+var steady := false                      # tests: every roll of the dice lands in the middle, and a gust takes the whole screen like the web's
 
 var _state: GameState
 var _world: WorldView
@@ -48,6 +51,8 @@ var _gust := 0
 var _from := 0.0
 var _began := 0.0
 var _wave := 0.0
+var _lane_y := 0.0                       # the middle of this gust's ribbon
+var _lane_h := 0.0                       # half its height
 var _to_drop := 0
 var _drop_x := 0.0
 var _next := 0.0
@@ -219,7 +224,7 @@ func start(s: GameState) -> void:
 	_live.clear()
 	_was.clear()
 	_on = false
-	_next = _time + _roll(6, 16)
+	_next = _time + _roll(20, 50)
 	_loose = _time + _roll(3, 8)
 
 
@@ -266,9 +271,19 @@ func _arrives(x: float, y: float) -> float:
 	return _began + (x - _from + 11.0 * sin(y / 31.0 + _wave) + 6.0 * sin(y / 13.0 + _wave * 2.0)) / _speed
 
 
+## The middle of the ribbon at x: it winds a little as it goes.
+func _lane(x: float) -> float:
+	return _lane_y + _lane_h * 0.5 * sin(x / 70.0 + _wave)
+
+
+## Is a spot in this gust's way?
+func _in_lane(x: float, y: float) -> bool:
+	return steady or absf(y - _lane(x)) < _lane_h
+
+
 ## How hard it blows at a spot, 0-1, whatever the gust's strength.
 func at(x: float, y: float) -> float:
-	if not _on:
+	if not _on or not _in_lane(x, y):
 		return 0.0
 	var t := _time - _arrives(x, y)
 	if t < 0.0:
@@ -296,7 +311,9 @@ func gust(k := 0.0) -> void:
 	_from = _view.position.x - 34.0
 	_began = _time
 	_wave = _roll(0, 6)
-	_to_drop = _many
+	_lane_y = _view.position.y + _roll(0.2, 0.85) * _view.size.y
+	_lane_h = LANE * _view.size.y
+	_to_drop = _many if steady else ceili(_many * LANE * 2.0)
 	_drop_x = _from
 
 
@@ -311,7 +328,7 @@ func tick(dt: float) -> void:
 	if _on:
 		_cross()
 	elif _time > _loose:                       # between gusts: one loose leaf
-		_loose = _time + _roll(6, 13)
+		_loose = _time + _roll(6, 13) * (1.0 if steady else 2.0)
 		_one_leaf()
 	_brushes()
 	var i := _act.size()
@@ -345,6 +362,8 @@ func _cross() -> void:
 			if t.gust == _gust or t.look.frames.is_empty() or t.x1 < seen.position.x or t.x0 > seen.end.x or t.y1 < seen.position.y or t.y0 > seen.end.y:
 				continue
 			t.gust = _gust
+			if not _in_lane((t.x0 + t.x1) / 2.0, t.foot):
+				continue
 			var when := _arrives((t.x0 + t.x1) / 2.0, t.foot) + _roll(-0.05, 0.1)
 			if when < _time - 1.2:             # walked into view well behind the front: it's over there
 				continue
@@ -353,15 +372,15 @@ func _cross() -> void:
 			if t.look.sheds and _roll(0, 1) < 0.4:
 				t.shed_at = when + 0.3
 	while _to_drop > 0 and x > _drop_x:
-		_drop_x += (_view.size.x + 30.0) / _many * _roll(0.6, 1.4)
+		_drop_x += (_view.size.x + 30.0) / (_many if steady else ceili(_many * LANE * 2.0)) * _roll(0.6, 1.4)
 		_to_drop -= 1
 		var at_x := x + _roll(0, 16)
-		var at_y := _view.position.y + _roll(0.1, 0.95) * _view.size.y
+		var at_y := _view.position.y + _roll(0.1, 0.95) * _view.size.y if steady else _lane(at_x) + _roll(-0.9, 0.9) * _lane_h
 		if not _wet(at_x, at_y) and not _state.map.blocked(at_x - _origin.x, at_y - _origin.y):
 			_drop(_leaf, at_x, at_y)
 	if x > _view.end.x + 210.0:
 		_on = false
-		_next = _time + _roll(_every.x, _every.y)
+		_next = _time + _roll(_every.x, _every.y) * (1.0 if steady else CALM)
 
 
 func _sway(t: WindTree, seq: PackedInt32Array, when: float, step: float, side := 1) -> void:
@@ -549,7 +568,7 @@ func _draw_grass() -> void:
 	var i := _tuft_x.bsearch(maxf(_view.position.x, x - 1.5 * _speed - 20.0) - 4.0)
 	while i < _tuft_x.size() and _tuft_x[i] <= minf(_view.end.x + 4.0, x + 20.0) and n < TUFTS:
 		var ty := _tufts[i * 5 + 1]
-		if ty > _view.position.y - 6.0 and ty < _view.end.y + 6.0:
+		if ty > _view.position.y - 6.0 and ty < _view.end.y + 6.0 and _in_lane(_tuft_x[i], ty):
 			var u := floori((_time - _arrives(_tuft_x[i], ty)) / TUFT_STEP)
 			if u >= 0 and u < 10 and lean[u] > 0:
 				_lean[n * 2] = i
@@ -572,7 +591,7 @@ func _draw_grass() -> void:
 ## The dead bushes painted in the ground: a bent one, with the ground under it, goes over the painted one.
 func _draw_flats() -> void:
 	for f in _flats:
-		if not _view.intersects(Rect2(f.at, Vector2(40, 36))):
+		if not _view.intersects(Rect2(f.at, Vector2(40, 36))) or not _in_lane(f.at.x + 20.0, f.at.y + 25.0):
 			continue
 		var u := floori((_time - _arrives(f.at.x + 20.0, f.at.y + 25.0) - f.late) / 0.1)
 		if u < 0 or u >= _full.size() or _full[u] == 0:
