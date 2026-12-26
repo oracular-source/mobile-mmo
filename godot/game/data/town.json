@@ -1,0 +1,603 @@
+{
+ "_source": "tools/godot_export_town.py",
+ "quests": [
+  {
+   "id": "tunnel",
+   "lvl": 6,
+   "name": "Rats under the crossroads",
+   "intro": "Rats are pouring out of the big tunnel under the crossroads. Something down there is feeding them. Find it.",
+   "boss": {
+    "kinds": [
+     "gnaw"
+    ],
+    "n": 1,
+    "text": "Kill Old Gnawbone",
+    "mark": {
+     "area": "rat_tunnel",
+     "x": 34,
+     "y": 29
+    }
+   },
+   "side": {
+    "kinds": [
+     "trat",
+     "brat"
+    ],
+    "n": 10,
+    "text": "Kill 10 tunnel rats",
+    "mark": {
+     "area": "rat_tunnel",
+     "x": 11,
+     "y": 8
+    }
+   },
+   "done": "You did well. But something stranger is stirring in the graveyard: the dead won't stay down."
+  },
+  {
+   "id": "crypt",
+   "lvl": 8,
+   "name": "The restless crypt",
+   "intro": "Skeletons walk in the Sunken Graveyard's crypt. Clear them out and find whoever wears the crown.",
+   "boss": {
+    "kinds": [
+     "boss1"
+    ],
+    "n": 1,
+    "text": "Kill the Skeleton King",
+    "mark": {
+     "area": "crypt",
+     "x": 21,
+     "y": 7
+    }
+   },
+   "side": {
+    "kinds": [
+     "cskel"
+    ],
+    "n": 10,
+    "text": "Kill 10 crypt skeletons",
+    "mark": {
+     "area": "crypt",
+     "x": 14,
+     "y": 25
+    }
+   },
+   "done": "The King is dust, but someone raised him. The trail runs east, through Wolfwood."
+  },
+  {
+   "id": "wolf",
+   "lvl": 10,
+   "name": "The blighted wood",
+   "intro": "The beasts of Wolfwood have turned. A great grey wolf leads them. Thin the pack and bring him down.",
+   "boss": {
+    "kinds": [
+     "greyfang"
+    ],
+    "n": 1,
+    "text": "Kill Greyfang",
+    "mark": {
+     "area": "wolfwood",
+     "x": 28,
+     "y": 7
+    }
+   },
+   "side": {
+    "kinds": [
+     "wolf",
+     "boar"
+    ],
+    "n": 10,
+    "text": "Kill 10 blight wolves or boars",
+    "mark": {
+     "area": "wolfwood",
+     "x": 30,
+     "y": 38
+    }
+   },
+   "done": "Past the wood, a cult has taken the old chapel. They're the ones raising the dead."
+  },
+  {
+   "id": "chapel",
+   "lvl": 12,
+   "name": "Ash on the altar",
+   "intro": "Fen cultists hold the Ruined Chapel. Break them, and find Brother Tallow, who births their fire.",
+   "boss": {
+    "kinds": [
+     "acolyte"
+    ],
+    "n": 1,
+    "text": "Kill Brother Tallow",
+    "mark": {
+     "area": "chapel",
+     "x": 13,
+     "y": 10
+    }
+   },
+   "side": {
+    "kinds": [
+     "zealot",
+     "ashcaller",
+     "chanter"
+    ],
+    "n": 10,
+    "text": "Kill 10 fen cultists",
+    "mark": {
+     "area": "chapel",
+     "x": 14,
+     "y": 31
+    }
+   },
+   "done": "Tallow served Brother Iris. He waits below the chapel. End this."
+  },
+  {
+   "id": "malrec",
+   "lvl": 14,
+   "name": "Brother Iris",
+   "intro": "Brother Iris raises the dead from beneath the chapel. Go down and stop him.",
+   "boss": {
+    "kinds": [
+     "iris"
+    ],
+    "n": 1,
+    "text": "Kill Brother Iris",
+    "mark": {
+     "area": "dungeon1_f2",
+     "x": 16,
+     "y": 4
+    }
+   },
+   "side": null,
+   "done": "Iris is gone... but he wasn't working alone. Something gave him orders. Rest for now. I'll call you."
+  }
+ ],
+ "quest_xp": 0.5,
+ "quest_split": {
+  "boss": 0.6666666666666666,
+  "side": 0.3333333333333333
+ },
+ "quest_cap": {
+  "boss": 0.6666666666666666,
+  "side": 0.3333333333333333
+ },
+ "tut": {
+  "hi": [
+   "Well, well, well. Looks like we have another one.",
+   "Where are you from?",
+   "Doesn't matter. Nobody ever does.",
+   "I've lost count how many wandering souls this week. Must be the rift."
+  ],
+  "ask": "Are you familiar with how things work around here?",
+  "askBtn": [
+   "I know",
+   "Show me"
+  ],
+  "skip": [
+   "Good. Saves us both a walk.",
+   "Your Seeing Stone. And a ring, already enchanted. Don't say I never gave you anything.",
+   "Rats. Crossroads. Good luck."
+  ],
+  "stone": [
+   "Here. A Seeing Stone. I can talk to you through it, wherever you wander.",
+   "Don't lick it.",
+   "Come on. I'll show you round town, then I've got a job for you. It involves rats."
+  ],
+  "walk": [
+   {
+    "at": 2,
+    "text": "Keep up. I'm old, not slow."
+   },
+   {
+    "at": 6.3,
+    "text": "The dead have started getting up again. Very rude of them."
+   }
+  ],
+  "walkRead": 4,
+  "lost": "Town's the other way. The one with the buildings.",
+  "lostTown": "I'm over here. Pointy hat. Hard to miss.",
+  "nag": "This way.",
+  "tour": [
+   {
+    "goal": "Meet Marrow",
+    "way": [
+     [
+      20.6,
+      2.4
+     ],
+     [
+      20.6,
+      6.6
+     ],
+     [
+      18.4,
+      7.5
+     ],
+     [
+      15.6,
+      8.5
+     ],
+     [
+      14.2,
+      8.7
+     ]
+    ],
+    "lines": [
+     {
+      "text": "Marrow. Buys anything. And I do mean anything."
+     },
+     {
+      "who": "marrow",
+      "text": "Rat tails, beetle shells, old bones. Your junk is my treasure. Sell it here."
+     },
+     {
+      "text": "Your bags are on your portrait. When new loot comes in, it'll tell you.",
+      "bag": 1
+     },
+     {
+      "who": "marrow",
+      "text": "Come back with full bags! Or don't. I'll be here. I'm always here."
+     }
+    ]
+   },
+   {
+    "goal": "See the gem cutter",
+    "teach": 1,
+    "way": [
+     [
+      16.2,
+      8.8
+     ],
+     [
+      16.4,
+      11.4
+     ],
+     [
+      15.1,
+      11.9
+     ]
+    ],
+    "lines": [
+     {
+      "text": "This is the gem cutter. Can spot a flaw from across the square. Yours, too."
+     },
+     {
+      "who": "gems",
+      "text": "The gem cutter eyes you up and down.",
+      "act": 1
+     },
+     {
+      "who": "gems",
+      "text": "Bring me an orb, I'll make your gear stronger. That's enchanting. That's the job."
+     },
+     {
+      "text": "Here. A ring. Nothing fancy. Let's get it on you.",
+      "give": "ring"
+     },
+     {
+      "text": "Tap your picture, top left. That opens your bags.",
+      "do": "bags"
+     },
+     {
+      "text": "Now tap the ring, then Equip.",
+      "do": "equip"
+     },
+     {
+      "text": "Suits you. And two orbs. The cutter will show you.",
+      "give": "orbs"
+     },
+     {
+      "who": "gems",
+      "text": "Tap the ring you're wearing, then Enchant.",
+      "open": "Now tap Enchant.",
+      "do": "ench1"
+     },
+     {
+      "who": "gems",
+      "text": "Plus one. Feel that? No? Do it again.",
+      "do": "ench2"
+     },
+     {
+      "who": "gems",
+      "text": "Plus two. Now you're dangerous. To rats.",
+      "give": "close"
+     },
+     {
+      "who": "gems",
+      "text": "Those two were on the wizard. After this it's an orb and some coin each time."
+     }
+    ]
+   },
+   {
+    "goal": "Meet the smith",
+    "way": [
+     [
+      17.3,
+      12
+     ],
+     [
+      17.4,
+      15.1
+     ],
+     [
+      15.9,
+      15.9
+     ]
+    ],
+    "lines": [
+     {
+      "text": "This is the smith. Don't touch anything that's glowing."
+     },
+     {
+      "who": "smith",
+      "text": "Nothing for me to do for you yet. Come back later."
+     }
+    ]
+   },
+   {
+    "goal": "Meet the stable master",
+    "way": [
+     [
+      17.4,
+      15.1
+     ],
+     [
+      17.4,
+      12.2
+     ],
+     [
+      21.6,
+      12.4
+     ],
+     [
+      22.2,
+      10.2
+     ],
+     [
+      25.3,
+      10.7
+     ]
+    ],
+    "lines": [
+     {
+      "text": "This is the stable master. Want a horse someday? Here's who you see."
+     },
+     {
+      "who": "stable",
+      "text": "Time saved traveling is worth its weight in gold!"
+     },
+     {
+      "who": "stable",
+      "text": "Save up enough coin and one of these fine steeds could be yours."
+     }
+    ]
+   },
+   {
+    "goal": "Meet the banker",
+    "bank": 1,
+    "way": [
+     [
+      23.6,
+      8.8
+     ],
+     [
+      22.2,
+      7.2
+     ]
+    ],
+    "lines": [
+     {
+      "text": "This is the banker."
+     },
+     {
+      "who": "bank",
+      "text": "I keep what you can't carry. Best part of the job? People hand me their gold, and some of them never come back."
+     },
+     {
+      "text": "Go on, have a look inside."
+     },
+     {
+      "who": "bank",
+      "text": "Tap a thing to leave it with me, tap again to take it back. The ✕ closes it.",
+      "give": "bank",
+      "do": "shut"
+     },
+     {
+      "text": "That's everyone. Now, that job. The crossroads is crawling with rats. Sell their junk to Marrow."
+     },
+     {
+      "text": "I'll speak through the stone when I need you. Go on. Everyone starts with rats."
+     }
+    ]
+   }
+  ],
+  "home": [
+   [
+    21.4,
+    7.6
+   ],
+   [
+    18.4,
+    7.4
+   ],
+   [
+    17.6,
+    6.4
+   ]
+  ],
+  "ten": [
+   "Feel that? You've grown. There's a choice waiting for you: a new skill.",
+   "Pick it from your Menu. Change your mind at any campfire. They're on your map."
+  ],
+  "you": [
+   21.6,
+   27.1
+  ],
+  "him": [
+   23.1,
+   27
+  ],
+  "cross": [
+   [
+    23.1,
+    27
+   ],
+   [
+    25.4,
+    29.3
+   ],
+   [
+    25.8,
+    32
+   ],
+   [
+    25.8,
+    41
+   ],
+   [
+    25.6,
+    44.4
+   ]
+  ],
+  "alone": [
+   [
+    25.6,
+    48.6
+   ],
+   [
+    22.6,
+    48.4
+   ]
+  ],
+  "wait": 64,
+  "go": 40,
+  "far": 190,
+  "farT": 2.5,
+  "ring": {
+   "int": [
+    "wizard",
+    "necro",
+    "enchanter",
+    "magician",
+    "druid",
+    "cleric",
+    "shaman"
+   ]
+  }
+ },
+ "folk": {
+  "smith": {
+   "name": "Smith",
+   "job": "Town smith",
+   "lines": [
+    "Iron, fire and patience. That's the whole trade.",
+    "Lost a fight? Go find your soul before it gets cold out there.",
+    "Mind the sparks.",
+    "The dog's not for sale. I've been asked."
+   ]
+  },
+  "gems": {
+   "name": "Gem cutter",
+   "job": "Enchants your gear (orbs, +1 to +5)",
+   "lines": [
+    "An orb, a steady hand and a good eye. That's all enchanting is.",
+    "Plus five is as far as any steel will take it. I've tried.",
+    "Hold still, the light's just right."
+   ]
+  },
+  "bank": {
+   "name": "Banker",
+   "job": "Keeps your bank",
+   "lines": [
+    "Your things are safe with me. Safer than with you, out there.",
+    "Deposits, withdrawals. No questions asked. Well, a few.",
+    "Heads I keep it, tails you lose.",
+    "Every coin counted. Twice, on a slow day."
+   ]
+  },
+  "marrow": {
+   "name": "Marrow the Peddler",
+   "job": "Buys junk, sells orbs",
+   "lines": [
+    "Rat whiskers, beetle shells, old bones... bring them to me, I buy it all.",
+    "They say Old Gnawbone ate a whole cart once. Wheels and all.",
+    "Orbs? I've a few. Not cheap, mind.",
+    "One person's junk is another person's... also junk. But I'll buy it."
+   ]
+  },
+  "wizard": {
+   "name": "The wizard",
+   "job": "Main quest",
+   "lines": [
+    "Ah, you're up. The dead won't stay buried; your stone will call you when I need you.",
+    "Horses? Ask the stable master. I just keep him in business.",
+    "Mind the stone. It bites.",
+    "Another one fell out of the sky this morning. You lot are multiplying.",
+    "Don't stand in the fire. People always stand in the fire.",
+    "That's my tower. Lovely inside, I'm told. I mostly sit out here."
+   ],
+   "pace": 34
+  },
+  "fisher": {
+   "name": "Old Wick",
+   "job": "Fishes the crossroads creek",
+   "lines": [
+    "Shh. You'll scare the fish.",
+    "Big beetle lives out past the marsh, north-west, by a still pond. Shell like an anvil. I don't fish there any more.",
+    "Twenty years on this creek. Caught a boot once. Good boot."
+   ]
+  },
+  "stable": {
+   "name": "Stable master",
+   "job": "Sells horses",
+   "lines": [
+    "Fine steeds, every one. Not cheap. Worth every coin.",
+    "Mind the back end of that one. She kicks."
+   ]
+  },
+  "digger": {
+   "name": "The gravedigger",
+   "job": "Digs the graves",
+   "lines": [
+    "Folk keep on about some floating eye. Never seen it. Seen plenty of the dead get up, though.",
+    "Dig 'em down, they climb back up. Job for life."
+   ]
+  }
+ },
+ "shop": {
+  "enchStep": 0.03,
+  "enchMax": 5,
+  "enchFee": [
+   20,
+   40,
+   80,
+   120,
+   200
+  ],
+  "moveFee": 15,
+  "orbPrice": 1000,
+  "dustPerOrb": 40,
+  "dust": {
+   "common": 2,
+   "uncommon": 5,
+   "rare": 16,
+   "named": 35
+  },
+  "smithDust": {
+   "rare": 20,
+   "named": 60
+  },
+  "smithCopper": {
+   "rare": 1,
+   "named": 2
+  },
+  "autoRar": {
+   "common": 1,
+   "uncommon": 2,
+   "rare": 3
+  }
+ },
+ "horse": {
+  "price": 7000,
+  "autoMount": 1.5,
+  "puff": 0.5
+ }
+}

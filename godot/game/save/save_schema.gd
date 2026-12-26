@@ -6,18 +6,24 @@ extends RefCounted
 ## To change what is saved: raise VERSION, write the new shape in pack/unpack, and add an upgrade step below that turns
 ## the version before it into the new one. Never edit an old step: someone's phone may still hold that version.
 ##
-##   { version, build, last: "warrior", settings: {zoom}, gates: {id: 1}, characters: { warrior: {level, xp, ...} } }
+##   { version, build, last: "warrior", settings: {zoom}, gates: {id: 1}, bank: [24 squares], characters: { warrior: {level, xp, ...} } }
 
-const VERSION := 2
+const VERSION := 3
 
 
 static func fresh() -> Dictionary:
-	return {"version": VERSION, "build": BuildStamp.ID, "last": "", "settings": {}, "gates": {}, "characters": {}}
+	return {"version": VERSION, "build": BuildStamp.ID, "last": "", "settings": {}, "gates": {}, "bank": [], "characters": {}}
 
 
 ## version -> the step that makes the next version out of it. Runs oldest first.
 static func _steps() -> Dictionary:
-	return {1: _v1_to_v2}
+	return {1: _v1_to_v2, 2: _v2_to_v3}
+
+
+## 3 (Dec 25): town life: the bank, dust, starred items, the stone, quests, the wizard's tour, the horse, enchants (`e` on an item).
+## All start empty, which unpack already reads as "none yet": characters from before never had the tour, so they skip it.
+static func _v2_to_v3(d: Dictionary) -> Dictionary:
+	return d
 
 
 ## 2 (Dec 20, step 3): gear can be worn. Nobody was wearing anything before.
@@ -57,6 +63,8 @@ static func pack(s: GameState, p: PlayerModel) -> Dictionary:
 		"copper": p.copper, "bags": p.bags.map(_pack_item), "over": p.over.map(_pack_item), "worn": _pack_worn(p),
 		"souls": p.souls.map(func(q: Dictionary) -> Dictionary: return {"area": q.area, "x": q.x, "y": q.y, "xp": q.xp}),
 		"soul_told": p.soul_told,
+		"dust": p.dust, "keep": _text_keys(p.keep), "auto_dust": p.auto_dust,
+		"stone": p.stone.duplicate(), "quest": p.quest.duplicate(), "tut": p.tut.duplicate(true), "horse": p.horse.duplicate(),
 		"kills": _text_keys(p.kills),
 		"loot_mem": {"first": _text_keys(p.loot_mem.first), "dry": _text_keys(p.loot_mem.dry), "blue_at": _text_keys(p.loot_mem.blue_at)},
 	}
@@ -95,6 +103,13 @@ static func unpack(s: GameState, cls: ClassDef, d: Dictionary) -> PlayerModel:
 		if q is Dictionary and AreaStore.has(str(q.get("area", ""))) and int(q.get("xp", 0)) > 0:
 			p.souls.append({"area": str(q.area), "x": float(q.x), "y": float(q.y), "xp": int(q.xp), "born": -INF})
 	p.soul_told = bool(d.get("soul_told", false))
+	p.dust = maxi(0, int(d.get("dust", 0)))
+	p.keep = _counts(_dict(d, "keep"))
+	p.auto_dust = clampi(int(d.get("auto_dust", 0)), 0, 3)
+	_fill(p.stone, _dict(d, "stone"))
+	_fill(p.quest, _dict(d, "quest"))
+	_fill(p.tut, _dict(d, "tut"))
+	_fill(p.horse, _dict(d, "horse"))
 	p.kills = _counts(_dict(d, "kills"))
 	var mem := _dict(d, "loot_mem")
 	p.loot_mem = {"first": _counts(_dict(mem, "first")), "dry": _counts(_dict(mem, "dry")), "blue_at": {}}
@@ -132,13 +147,43 @@ static func _pack_worn(p: PlayerModel) -> Dictionary:
 
 
 static func _pack_item(b: Dictionary) -> Dictionary:
-	return {} if b.is_empty() else {"id": String(b.id), "n": b.n, "lv": b.lv}
+	if b.is_empty():
+		return {}
+	var out := {"id": String(b.id), "n": b.n, "lv": b.lv}
+	if int(b.get("e", 0)) > 0:
+		out.e = b.e
+	return out
 
 
 static func _item(b: Variant) -> Dictionary:
 	if not b is Dictionary or not b.has("id") or Bags.item(StringName(str(b.id))) == null:
 		return {}
-	return {"id": StringName(str(b.id)), "n": maxi(1, int(b.get("n", 1))), "lv": maxi(0, int(b.get("lv", 0)))}
+	var out := {"id": StringName(str(b.id)), "n": maxi(1, int(b.get("n", 1))), "lv": maxi(0, int(b.get("lv", 0)))}
+	if int(b.get("e", 0)) > 0:                       # only enchanted things carry the key
+		out.e = mini(int(b.e), int(TownData.shop().enchMax))
+	return out
+
+
+## Saved values over the fresh ones, only for keys that still exist and with the same kind of value (JSON makes whole numbers decimals).
+static func _fill(into: Dictionary, saved: Dictionary) -> void:
+	for k: String in into:
+		var v: Variant = saved.get(k)
+		if into[k] is int and (v is float or v is int):
+			into[k] = int(v)
+		elif typeof(v) == typeof(into[k]):
+			into[k] = v
+
+
+static func pack_bank(bank: Array[Dictionary]) -> Array:
+	return bank.map(_pack_item)
+
+
+static func unpack_bank(saved: Variant) -> Array[Dictionary]:
+	var out := Bags.empty_bank()
+	if saved is Array:
+		for i in mini(saved.size(), out.size()):
+			out[i] = _item(saved[i])
+	return out
 
 
 static func _dict(d: Dictionary, k: String) -> Dictionary:

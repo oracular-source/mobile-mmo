@@ -13,6 +13,16 @@ static func empty() -> Array[Dictionary]:
 	return out
 
 
+const BANK_SIZE := 24                # state.js BANK_SIZE
+
+
+static func empty_bank() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for i in BANK_SIZE:
+		out.append({})
+	return out
+
+
 static func item(id: StringName) -> ItemDef:
 	var path := "res://game/data/generated/items/%s.tres" % id
 	return load(path) if ResourceLoader.exists(path) else null
@@ -21,6 +31,8 @@ static func item(id: StringName) -> ItemDef:
 ## Puts items in a square (onto a stack if they stack). No room: they wait in `over` and nothing is ever lost.
 ## Gear keeps the level of what dropped it; junk, keys and orbs have none.
 static func give(s: GameState, p: PlayerModel, id: StringName, n: int, lv: int) -> void:
+	if Services.breaks_on_pickup(s, p, id, n):
+		return
 	var it := item(id)
 	var entry := {"id": id, "n": n, "lv": lv if it and it.slot != &"" else 0}
 	var full := not _place(p, entry, it)

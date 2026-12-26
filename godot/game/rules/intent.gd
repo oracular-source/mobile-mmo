@@ -3,7 +3,8 @@ extends RefCounted
 ## What a player asks for. Touch, keys, a bot or a guest's network message all become these and go to the Authority,
 ## which checks and applies them inside the tick. Nothing else changes a player.
 
-enum Kind { MOVE_TO, STEER, STOP, SET_TARGET, CAST_SLOT, CAST_ABILITY, AUTO_ATTACK, SIT, RESPAWN, WEAR, UNWEAR, PET, OPTION, DEV, SUMMON, LEAVE_RUN }
+enum Kind { MOVE_TO, STEER, STOP, SET_TARGET, CAST_SLOT, CAST_ABILITY, AUTO_ATTACK, SIT, RESPAWN, WEAR, UNWEAR, PET, OPTION, DEV, SUMMON, LEAVE_RUN,
+	TAP_FOLK, TALK, WINDOW, SERVICE, TURN_IN, STONE, MOUNT, STABLE }
 
 var kind: Kind
 var at: Vector2 = Vector2.ZERO
@@ -11,6 +12,56 @@ var target_id: int = -1
 var slot: int = 0
 var ability_id: StringName
 var on: bool = false
+var gear_slot: StringName
+
+
+## Tap a townsperson: talk to them, walking up first if they're far (town/folk.gd).
+static func tap_folk(who: StringName) -> Intent:
+	return _named(Kind.TAP_FOLK, who)
+
+
+## The talk panel: "next" (a tap on it), "pick" (button 0 or 1), "close".
+static func talk(what: StringName, pick := -1) -> Intent:
+	return _named(Kind.TALK, what, pick)
+
+
+## Which window is open now and what is picked in it (the tour's lessons watch this; closing one ends its talk). "" = none.
+static func window(name: StringName, picked: StringName = &"") -> Intent:
+	return _named(Kind.WINDOW, name, 0, picked)
+
+
+## Something a townsperson or the stone does with your things (town/services.gd ACTS lists them): a bag or bank square, or a worn slot.
+static func service(what: StringName, square := -1, worn_slot: StringName = &"") -> Intent:
+	return _named(Kind.SERVICE, what, square, worn_slot)
+
+
+## Hand in a part of the quest: "boss" or "side".
+static func turn_in(part: StringName) -> Intent:
+	return _named(Kind.TURN_IN, part)
+
+
+## Tap the Seeing Stone (or the quest line under your health).
+static func stone() -> Intent:
+	return _named(Kind.STONE, &"")
+
+
+## The Mount button: call your horse, or send it off.
+static func mount() -> Intent:
+	return _named(Kind.MOUNT, &"")
+
+
+## The stable master's window: "buy", or "coat" with the coat's name.
+static func stable(what: StringName, coat: StringName = &"") -> Intent:
+	return _named(Kind.STABLE, what, 0, coat)
+
+
+static func _named(k: Kind, what: StringName, n := 0, extra: StringName = &"") -> Intent:
+	var i := Intent.new()
+	i.kind = k
+	i.ability_id = what
+	i.slot = n
+	i.gear_slot = extra
+	return i
 
 
 ## A finger tap on the ground: like move_to, but a tapped hole means "go down it", and a tap on a tree, a wall or water

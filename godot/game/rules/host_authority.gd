@@ -22,6 +22,9 @@ func step(dt: float) -> void:
 			_apply(p, pair[1])
 	for pid: int in s.players:
 		PlayerTick.tick(s, s.players[pid], dt)
+		Talk.tick(s, s.players[pid])
+		Tutorial.tick(s, s.players[pid], dt)
+	Folk.tick(s, dt)
 	GroundEffects.tick(s, dt)
 	for sp in s.spawns:
 		if sp.mob == null and sp.timer < INF:
@@ -53,6 +56,7 @@ func _apply(p: PlayerModel, it: Intent) -> void:
 			if p.stun_t <= 0.0:
 				p.exit_tap = Travel.tapped_pit(s.map, it.at) if it.on else -1
 				p.goal = s.paths.nearest_open(p, it.at) if it.on else it.at
+				p.folk_goal = &""
 				p.sit = false
 				p.stuck_t = 0.0
 		Intent.Kind.STEER:
@@ -102,6 +106,23 @@ func _apply(p: PlayerModel, it: Intent) -> void:
 				Combat.respawn(s, p)
 		Intent.Kind.LEAVE_RUN:
 			s.run.leave(s, p)
+		Intent.Kind.TAP_FOLK:
+			Folk.tapped(s, p, it.ability_id)
+		Intent.Kind.TALK:
+			Talk.answer(s, p, it.ability_id, it.slot)
+		Intent.Kind.WINDOW:
+			p.window = it.ability_id
+			p.window_pick = it.gear_slot
+		Intent.Kind.SERVICE:
+			Services.act(s, p, it.ability_id, it.slot, it.gear_slot)
+		Intent.Kind.TURN_IN:
+			Quests.turn_in(s, p, it.ability_id)
+		Intent.Kind.STONE:
+			Quests.stone_tapped(s, p)
+		Intent.Kind.MOUNT:
+			Mounts.toggle(s, p)
+		Intent.Kind.STABLE:
+			Mounts.act(s, p, it.ability_id, it.gear_slot)
 		Intent.Kind.DEV:
 			if dev:
 				_dev(p, String(it.ability_id))

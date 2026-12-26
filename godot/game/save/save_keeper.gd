@@ -6,7 +6,8 @@ extends RefCounted
 
 const SOON := 1.0
 const EVERY := 10.0
-const KEEP := [&"mob_killed", &"loot", &"bags_changed", &"worn_changed", &"level_up", &"died", &"respawned", &"soul_back", &"area_changed", &"bar_opened", &"souls_moved", &"chest_opened"]
+const KEEP := [&"mob_killed", &"loot", &"bags_changed", &"worn_changed", &"level_up", &"died", &"respawned", &"soul_back", &"area_changed", &"bar_opened", &"souls_moved", &"chest_opened",
+	&"town_changed", &"quest_changed", &"tut_changed", &"horse_changed"]
 
 var file: SaveFile
 var data: Dictionary
@@ -31,6 +32,7 @@ func follow(s: GameState, player_id: int) -> void:
 	me = player_id
 	s.gates = data.gates if data.get("gates") is Dictionary else {}   # shared: a gate unbarred is in the next write
 	data.gates = s.gates
+	s.player(player_id).bank = SaveSchema.unpack_bank(data.get("bank"))
 	if not s.events.listeners.has(_on_event):   # a class switch follows the new character on the same game
 		s.events.listen(_on_event)
 
@@ -60,6 +62,7 @@ func save_now() -> void:
 	data.version = SaveSchema.VERSION
 	data.build = BuildStamp.ID
 	data.last = String(p.cls.id)
+	data.bank = SaveSchema.pack_bank(p.bank)
 	data.characters[String(p.cls.id)] = SaveSchema.pack(state, p)
 	if not file.write(data):
 		push_warning("the save could not be written")

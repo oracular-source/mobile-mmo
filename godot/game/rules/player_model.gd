@@ -85,11 +85,26 @@ var death: Dictionary = {}           # the last "died" event while you lie there
 var kills: Dictionary = {}           # journal: monster type -> kills
 var copper: int = 0
 var bags: Array[Dictionary] = Bags.empty()   # 16 squares: {} or {id, n, lv}; only bags.gd changes them
-var worn: Dictionary = {}            # slot -> {id, n, lv}; only gear.gd changes it
+var worn: Dictionary = {}            # slot -> {id, n, lv, e}; only gear.gd and town/services.gd change it
 var stats: Dictionary = {}           # stat -> the sum of what is worn (gear.gd refresh)
 var tricks: Array = []               # the tricks of worn pinks that work for this class
 var over: Array[Dictionary] = []     # items waiting for a free square
 var loot_mem: Dictionary = {"first": {}, "dry": {}, "blue_at": {}}
+# --- town life (rules/town/) ---
+var bank: Array[Dictionary] = Bags.empty_bank()   # 24 squares, shared by every character on this phone (save_keeper.gd)
+var dust: int = 0                    # orb dust: a counter like copper, never a bag square
+var keep: Dictionary = {}            # starred item kinds {id: 1}: never sold, broken down or turned to dust
+var auto_dust: int = 0               # the stone breaks gear as you pick it up: 0 off, 1 white, 2 up to green, 3 up to blue
+var stone: Dictionary = {"orb": 0, "gift": 0, "seen": 0, "gem_tip": 0, "ten": 0}   # the Seeing Stone (state.js wiz)
+var quest: Dictionary = {"step": 0, "b": 0, "s": 0, "b_in": 0, "s_in": 0, "seen": 0}   # quest.js: kills counted, parts turned in
+var tut: Dictionary = {"s": "", "n": 0, "called": {}}   # the wizard's tour: its step ("" = never had one, "done"), which stop
+var horse: Dictionary = {"own": 0, "coat": "chestnut", "saddle": "violet"}
+var riding: bool = false             # on it right now (not saved); only town/mounts.gd changes it
+var talk: Dictionary = {}            # who is talking to you (town/talk.gd)
+var chatter: int = 0                 # whose turn it is among a townsperson's usual lines
+var folk_goal: StringName            # the townsperson you tapped and are walking up to
+var window: StringName               # the window you have open: bags, bank, stone, stable; empty = none (Intent.window)
+var window_pick: StringName          # what is picked in it: a worn slot, or the id of a bag item
 
 
 func stat(k: StringName) -> float:

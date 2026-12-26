@@ -70,6 +70,8 @@ static func tick(s: GameState, p: PlayerModel, dt: float) -> void:
 			s.events.emit(&"decoy_off", {"player": p.id})
 	Progress.soul_tick(s, p)
 	Summon.tick(s, p)
+	Folk.walk_up(s, p)
+	Mounts.tick(s, p, dt)
 	Pets.tick(s, p, dt)
 	Travel.tick(s, p, dt)
 	if not p.casting() and not p.lying:

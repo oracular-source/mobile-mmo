@@ -20,6 +20,7 @@ var grounds: Array[Dictionary] = []  # circles and traps on the floor (ground_ef
 var timers: Array[Dictionary] = []   # {at, kind, data}: game-time timers (no Timer nodes, no setTimeout)
 var travel: Dictionary = {}          # a trip asked for this tick {player, to, at}; Travel.apply carries it out after it
 var _areas: Dictionary = {}          # area id -> [GameMap, Pathing]: areas already loaded, for walking back in
+var folk: Array[FolkModel] = []      # townsfolk in this area (town/folk.gd)
 var hazards: Array[Dictionary] = []  # rings of fire on the ground (behaviours/fire_ways.gd)
 var world_reactions: Array[Callable] = []   # kill payout's last step: quest credit, seals, a finale (s, mob, player)
 var next_id: int = 1
@@ -31,10 +32,12 @@ var gates: Dictionary = {}           # gates unbarred for good, for every charac
 func _init(t: RulesTuning) -> void:
 	tuning = t
 	world_reactions.append(AreaRooms.killed)
+	world_reactions.append(Quests.killed)
 
 
 func set_map(m: GameMap) -> void:
 	map = m
+	folk.clear()
 	rooms = null
 	paths = Pathing.new(m, tuning.wade)
 	paths.warm()
@@ -62,6 +65,7 @@ func enter_area(id: String) -> bool:
 	timers.clear()
 	grounds.clear()
 	hazards.clear()
+	Folk.enter(self)
 	load_spawns()
 	run.enter(self)
 	for sp in spawns:

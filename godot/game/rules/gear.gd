@@ -24,7 +24,7 @@ static func item_stats(b: Dictionary) -> Dictionary:
 	for k in STATS:
 		var v: float = it.get(k)
 		if v != 0.0:
-			out[k] = v * level_share(int(b.get("lv", 0)))
+			out[k] = v * level_share(int(b.get("lv", 0))) * (1.0 + int(b.get("e", 0)) * float(TownData.shop().enchStep))
 	return out
 
 

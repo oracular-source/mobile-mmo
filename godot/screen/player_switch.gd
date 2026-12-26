@@ -28,6 +28,7 @@ static func load_player(s: GameState, keeper: SaveKeeper, cls_id: StringName) ->
 		s.enter_area(SaveSchema.START_AREA)
 		p = Progress.new_player(s, cls, 1, s.map.start)
 		Combat.arrive_safe(s, p)             # a fresh arrival, as the web game's load does
+		Tutorial.start(s, p, not keeper.data.characters.is_empty())
 	else:
 		p = SaveSchema.unpack(s, cls, saved)
 	keeper.set_setting("class", String(cls.id))

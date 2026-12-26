@@ -545,6 +545,7 @@ def build(d):
         for iid, it in d['ITEMS'].items():
             if it['rar'] in ('common', 'uncommon', 'rare') and in_pool(iid, it) and for_me(it, cid, C, d['WPN_OF']):
                 item_ids.add(iid)
+    item_ids.update(i for i in d['ITEMS'] if i.startswith('tring_'))   # the wizard's ring (his tour)
     for iid in sorted(item_ids):
         it = d['ITEMS'][iid]
         t = TresFile('ItemDef')
