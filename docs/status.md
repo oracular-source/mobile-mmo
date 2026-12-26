@@ -39,7 +39,6 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 - Godot 1 Dec 24: build s2612241045: all 14 classes with pets and songs and a class picker, all of Zone 1's areas and monsters, hit effects and world life (5 helpers)
 - Code Dec 24: the passive's little marks beside the Shadow Knight, Cleric, Paladin and Bard are gone; skill picks evened out (Warrior, Paladin, Cleric, Wizard; Bash into Cleave pays 30%); levelling slower in levels 4-9, quests give less XP, Skeleton King level 9, horse 7,000 gold (SKBUG1, BAL3, PACE3)
 - Sound Dec 24: the boar cave got its own song, ambience and the Boar boss's charge sounds; three darker music box voices to pick from (MUS15)
-- Art 2 Dec 24: new horses in 8 directions and 4 colours, picked at the stable master; the paddock horses walk (HR1)
 
 ## Showcases
 - Each area of work keeps its own showcase page (`tools/showcase/lane.py <lane>`, slugs in `tools/showcase/lanes.json`; Character, Mounts and Animation have one; Mounts' v0.223 round approved, others get one on their next clip). Send the owner that page's link.
