@@ -3,8 +3,10 @@
 // Full history: the start screen shows the newest 4 days, changelog.html (linked from there) shows every day.
 // Never delete old days; add new ones at the top.
 const CHANGES=[
+  {date:'Dec 26',items:[
+    'New version (Godot): play together on two phones. Menu, Group: one taps Host, the other taps Join and the 4 letters. Go anywhere, together or apart; in the same area you fight the same monsters (tougher for two), bosses and Dungeon 1 included, and you both get the experience and your own loot.',
+  ]},
   {date:'Dec 25',items:[
-    'New version (Godot): a first test of playing together. Two phones at the crossroads, same monsters, and you both get the experience and your own loot. Menu, Group: one taps Host, the other taps Join and the 4 letters.',
     'Brother Iris leaves behind a proper oak chest now, like every other chest, with the gold showing when you open it.',
     'Call Old Gnawbone, the Skeleton King or the Boar Boss with their key and they come out fighting, straight at you.',
     'Brother Iris\'s two items now wait in the last chest. If you leave without opening it, you still get them.',

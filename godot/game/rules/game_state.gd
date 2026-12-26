@@ -23,8 +23,9 @@ var _areas: Dictionary = {}          # area id -> [GameMap, Pathing]: areas alre
 var folk: Array[FolkModel] = []      # townsfolk in this area (town/folk.gd)
 var hazards: Array[Dictionary] = []  # rings of fire on the ground (behaviours/fire_ways.gd)
 var world_reactions: Array[Callable] = []   # kill payout's last step: quest credit, seals, a finale (s, mob, player)
-var held: bool = false               # playing together: the ways out are shut, everyone stays in this area (the MPGODOT1 pilot)
-var next_id: int = 1
+var worlds: Worlds                    # playing together: every area somebody is in (worlds.gd); null = alone
+var group_n: int = 1                 # how many players the monsters here are tuned for (group_size.gd)
+var ids: Array[int] = [1]            # the last id given out; worlds share one count, so nobody's id is anybody else's
 var run := DungeonRun.new()          # the dungeon trip, and what every area's rooms remember (rules/dungeon/)
 var rooms: AreaRooms                 # this area's doors, chests and water; null on a bare map (the sim's arena)
 var gates: Dictionary = {}           # gates unbarred for good, for every character (saved)
@@ -75,9 +76,67 @@ func enter_area(id: String) -> bool:
 	return true
 
 
+## Another world of the same game (worlds.gd): one clock, one count of ids, one memory of what areas remember.
+func share(o: GameState) -> void:
+	time = o.time
+	tick_n = o.tick_n
+	ids = o.ids
+	_areas = o._areas
+	gates = o.gates
+	run.rooms_of = o.run.rooms_of
+
+
+## Everything in another world, whoever is there included, is here now, and that one is empty.
+func take_all(o: GameState) -> void:
+	map = o.map
+	paths = o.paths
+	mobs = o.mobs
+	spawns = o.spawns
+	timers = o.timers
+	grounds = o.grounds
+	hazards = o.hazards
+	folk = o.folk
+	rooms = o.rooms
+	run = o.run
+	travel = {}
+	group_n = o.group_n
+	for pid: int in o.players:
+		players[pid] = o.players[pid]
+	o.players = {}
+	o.mobs = []
+	o.spawns = []
+	o.timers = []
+	o.grounds = []
+	o.hazards = []
+	o.folk = []
+	o.rooms = null
+	o.group_n = 1
+	o.run = DungeonRun.new()
+	o.run.rooms_of = run.rooms_of
+
+
+## Every area as if never walked into: coming into a friend's game, and home again.
+func forget_areas() -> void:
+	if run.on:
+		events.listeners.erase(run._hear)
+	_areas = {}
+	rooms = null
+	run = DungeonRun.new()
+
+
+## Is that area a floor of the dungeon?
+func has_instance(id: String) -> bool:
+	if not _areas.has(id):
+		var m := AreaStore.load_map(id, tuning)
+		if m == null:
+			return false
+		_areas[id] = [m, AreaStore.load_paths(m, tuning)]
+	return (_areas[id][0] as GameMap).instance
+
+
 func new_id() -> int:
-	next_id += 1
-	return next_id
+	ids[0] += 1
+	return ids[0]
 
 
 func player(pid: int) -> PlayerModel:
@@ -151,6 +210,7 @@ func spawn(sp: SpawnPoint) -> MobModel:
 	m.wy = sp.y
 	m.wt = rng.rr(1, 4)
 	m.boss = Bosses.make(sp.type)
+	GroupSize.scale(self, m)
 	sp.mob = m
 	IdleWays.placed(self, m)
 	mobs.append(m)

@@ -35,8 +35,8 @@ static func fill(w: MenuWindow, pg: UiPage) -> void:
 		pg.text("You are in your friend's game.", 27, UiTheme.INK, 12.0)
 	if party.note != "" and party.now == Party.ON:
 		pg.text(party.note, 24, UiTheme.FRESH, 12.0)
-	for p in party.friends():
-		pg.pair(p.cls.display_name, "Level %d" % p.lvl)
+	for f: Dictionary in party.friends():
+		pg.pair("%s, level %d" % [name_of(f), f.lvl], place_of(f))
 	pg.y += 10.0
 	pg.button("Close my game" if party.is_host() else "Leave", party.leave)
 
@@ -47,14 +47,14 @@ static func _off(w: MenuWindow, pg: UiPage, party: Party) -> void:
 	if typing:
 		_keys(w, pg, party)
 		return
-	pg.text("A first test: two phones at the crossroads, walking and fighting the same monsters. You both get the XP and your own loot.", 25, UiTheme.INK, 16.0)
+	pg.text("Two phones, any area, together or apart. In the same area you fight the same monsters (tougher for two), and you both get the XP and your own loot.", 25, UiTheme.INK, 16.0)
 	pg.button("Host", party.host, true)
 	pg.button("Join", func() -> void:
 		typing = true
 		typed = ""
 		party.note = ""
 		w.stale())
-	pg.text("Not yet: other areas, townsfolk, healing each other, more than two. Monsters are as tough as when you play alone.", 22, UiTheme.DIM)
+	pg.text("In the dungeon everyone takes the stairs together. Not yet: healing each other, and more than two players. If you join, the townsfolk wait until you are home.", 22, UiTheme.DIM)
 
 
 static func _keys(w: MenuWindow, pg: UiPage, party: Party) -> void:
@@ -81,3 +81,11 @@ static func _keys(w: MenuWindow, pg: UiPage, party: Party) -> void:
 	pg.button("Back", func() -> void:
 		typing = false
 		w.stale())
+
+
+static func name_of(f: Dictionary) -> String:
+	return (load(PlayerSwitch.CLASSES % f.cls) as ClassDef).display_name
+
+
+static func place_of(f: Dictionary) -> String:
+	return str(Places.of(f.area).get("name", f.area))

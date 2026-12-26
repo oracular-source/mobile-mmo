@@ -252,6 +252,35 @@ func restore() -> void:
 	slow_tile = _slow0.duplicate()
 
 
+## What is shut and flooded now, against as built (a friend's phone copies it: net/).
+func shut_now() -> Array:
+	return _under.keys()
+
+
+func slow_now() -> PackedInt32Array:
+	var out := PackedInt32Array()
+	if slow_tile != _slow0:
+		for i in slow_tile.size():
+			if slow_tile[i] != _slow0[i]:
+				out.append(i)
+	return out
+
+
+func be_shut(tiles: Array) -> void:
+	for t: Vector2i in _under.keys():
+		if not tiles.has(t):
+			open_tiles(Rect2i(t, Vector2i.ONE))
+	for t: Vector2i in tiles:
+		shut_tiles(Rect2i(t, Vector2i.ONE))
+
+
+func be_slow(differ: PackedInt32Array) -> void:
+	slow_tile = _slow0.duplicate()
+	for i in differ:
+		if i >= 0 and i < slow_tile.size():
+			slow_tile[i] = 1 - slow_tile[i]
+
+
 func _changed(r: Rect2i) -> void:
 	version += 1
 	changes.append(r)

@@ -4,8 +4,8 @@ extends RefCounted
 ## and where you arrive; the swap itself happens between ticks (`apply`), never while players and monsters are being
 ## thought for. The screen hears `area_changed` and draws the new place.
 ##
-## One GameState is one area's live world. Solo, the state changes area with you. When friends can be in different areas,
-## the host keeps one GameState per area and hands the player over here; nothing else has to know.
+## One GameState is one area's live world. Solo, the state changes area with you. Playing together, the host keeps one per area
+## somebody is in, and worlds.gd hands players over; nothing else has to know.
 
 const GUARD_S := 1.0                 # the exit you arrive by sleeps this long, so you can't flicker in and out
 const RIM_REACH := 6.0               # path.js RIM: px from the hole's edge
@@ -27,9 +27,6 @@ static func tick(s: GameState, p: PlayerModel, dt: float) -> void:
 		return
 	p.at_exit = ex
 	if ex < 0 or ex == p.exit_guard:
-		return
-	if s.held:
-		s.events.emit(&"together_stay", {"player": p.id})
 		return
 	var e: Dictionary = s.map.exits[ex]
 	if AreaStore.has(e.to):
@@ -107,16 +104,30 @@ static func apply(s: GameState) -> void:
 	var p := s.player(t.player)
 	if p == null or p.dead:                          # something caught you on the doorstep: you stay
 		return
-	go(s, p, t.to, t.at, t)
+	if s.worlds:                                     # playing together: maybe only you go (worlds.gd)
+		s.worlds.trip(s, p, t)
+	else:
+		go(s, p, t.to, t.at, t)
 
 
 ## Puts the player into an area. `by`: the exit there you come out of ("" = the way back to where you were, or its start).
 static func go(s: GameState, p: PlayerModel, to: String, by := "", how := {}) -> bool:
-	var was := {"at": p.pos(), "steer": p.steer, "goal": p.goal}
-	var from := s.map.id if s.map else ""
-	var chased := s.map != null and Combat.in_combat(s, p)
+	var was := leaving(s, p)
 	if not s.enter_area(to):
 		return false
+	land(s, p, was, to, by, how)
+	return true
+
+
+## What a player carries over from where they were.
+static func leaving(s: GameState, p: PlayerModel) -> Dictionary:
+	return {"at": p.pos(), "steer": p.steer, "goal": p.goal, "from": s.map.id if s.map else "", "chased": s.map != null and Combat.in_combat(s, p)}
+
+
+## Stands a player in the area this GameState is in now, by the way in. to "": not the place they set out for (friends are
+## on another floor), so at its start.
+static func land(s: GameState, p: PlayerModel, was: Dictionary, to: String, by := "", how := {}) -> void:
+	var from: String = was.from if to != "" else ""
 	var ex := -1
 	for i in s.map.exits.size():
 		var e: Dictionary = s.map.exits[i]
@@ -142,8 +153,7 @@ static func go(s: GameState, p: PlayerModel, to: String, by := "", how := {}) ->
 	p.at_summon = -1
 	p.exit_guard_t = s.time
 	Combat.arrive_safe(s, p)
-	s.events.emit(&"area_changed", {"player": p.id, "area": to, "from": from, "chased": chased, "joined": joined, "shift": how.get("shift", Vector2.ZERO)})
-	return true
+	s.events.emit(&"area_changed", {"player": p.id, "area": s.map.id, "from": was.from, "chased": was.chased, "joined": joined, "shift": how.get("shift", Vector2.ZERO)})
 
 
 ## Stands the player at a spot with nothing carried over from where they were: no target, walk, cast or stun.

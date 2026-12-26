@@ -10,8 +10,8 @@ const HOME: Array[StringName] = [&"id", &"cls", &"abilities", &"bank", &"explore
 	&"at_exit", &"at_summon", &"rim_t", &"folk_goal", &"ride_idle", &"ride_hp", &"ride_area", &"arrive_t", &"wrath", &"mana_drain", &"x", &"y"]
 # Only their own phone needs these.
 const OWN: Array[StringName] = [&"bags", &"over", &"copper", &"loot_mem", &"kills", &"first_kill", &"keep", &"stone", &"quest", &"dust", &"auto_dust",
-	&"souls", &"soul_told", &"talk", &"chatter", &"window", &"window_pick", &"cds", &"gcd", &"swing_t", &"loadout", &"queued", &"xp", &"death",
-	&"auto_attack", &"auto_always", &"auto_root", &"next_tgt", &"held_id", &"mez_nearest_add", &"pick_up", &"stats", &"tricks", &"xp_frozen"]
+	&"souls", &"soul_told", &"talk", &"chatter", &"window", &"window_pick", &"cds", &"gcd", &"swing_t", &"queued", &"xp", &"death",
+	&"auto_attack", &"auto_always", &"auto_root", &"next_tgt", &"held_id", &"mez_nearest_add", &"pick_up", &"tricks", &"xp_frozen"]
 const MOB_HOME: Array[StringName] = [&"id", &"def", &"type", &"sp", &"boss", &"wt", &"wx", &"wy", &"atk", &"parked", &"mem", &"arr_calm", &"arr_d", &"flee_t",
 	&"flee_to", &"fear_t", &"fear_to", &"on_death", &"pdmg", &"odmg", &"calm", &"at_pull", &"was_held", &"wp", &"walk", &"x", &"y", &"cast_break"]
 const PET_HOME: Array[StringName] = [&"id", &"wp", &"walk", &"charmed", &"x", &"y", &"atk", &"bash_t", &"taunt_t"]
@@ -20,7 +20,11 @@ const OWN_EVENTS: Array[StringName] = [&"loot", &"bags_changed", &"worn_changed"
 	&"cast_failed", &"bar_changed", &"bar_refused", &"bar_opened", &"fork_picked", &"fork_refused", &"no_targets", &"unqueued", &"walk_stuck", &"explored",
 	&"place_found", &"open_window", &"close_window", &"talk_line", &"talk_closed", &"tut_changed", &"tut_gift", &"stone_calls", &"stone_given", &"journal_found",
 	&"dev_said", &"dusted", &"left_behind", &"service", &"service_refused", &"horse_changed", &"horse_refused", &"mount_refused", &"summon_spot", &"summon_refused",
-	&"soul_back", &"souls_moved", &"together_stay", &"exit_closed", &"build_up"]
+	&"soul_back", &"souls_moved", &"exit_closed", &"build_up", &"run_done", &"chest_shut", &"bar_stuck"]
+
+# What rooms, the dungeon run and the finale say about themselves; the rest of their fields point at things.
+const ROOM_PARTS := ["seals", "locks", "bars", "chests"]
+const RUN: Array[StringName] = [&"on", &"t0", &"chest", &"stairs", &"keep"]
 
 static var _lists := {}
 
@@ -125,3 +129,67 @@ static func unpack_intent(a: Variant) -> Intent:
 	i.on = a[5]
 	i.gear_slot = StringName(str(a[6]))
 	return i
+
+
+## The state of a place besides who is in it: doors, chests, water, the run, the finale; and each boss's own script. All of it plain
+## fields, so a boss or a room written later travels too.
+static func place(s: GameState) -> Dictionary:
+	var out := {"shut": s.map.shut_now(), "slow": s.map.slow_now()}
+	if s.rooms:
+		for part: String in ROOM_PARTS:
+			out[part] = (s.rooms.get(part) as Array).map(plain)
+		out["flood"] = plain(s.rooms.flood)
+	var r := {}
+	for f in RUN:
+		r[f] = enc(s.run.get(f))
+	out["run"] = r
+	out["finale"] = plain(s.run.finale) if s.run.finale else {}
+	return out
+
+
+static func plain(o: Object) -> Dictionary:
+	var out := {}
+	for f in fields(o, []):
+		var v: Variant = o.get(f)
+		if v is Object and not v is MobModel or v is Callable:
+			continue
+		out[f] = enc(v)
+	return out
+
+
+static func put_all(o: Object, d: Dictionary, s: GameState) -> void:
+	for f: Variant in d:
+		var v: Variant = dec(d[f], s, null)
+		if v is MobModel:
+			o.set(f, v)
+		elif v != null:
+			put(o, f, v)
+
+
+static func put_place(d: Dictionary, s: GameState) -> void:
+	if d.has("shut"):
+		s.map.be_shut(d.shut)
+	if d.has("slow"):
+		s.map.be_slow(d.slow)
+	if s.rooms:
+		for part: String in ROOM_PARTS:
+			if not d.has(part):
+				continue
+			var mine: Array = s.rooms.get(part)
+			if part == "chests":                     # a boss may leave one that wasn't there
+				while mine.size() < d[part].size():
+					mine.append(RoomChest.new())
+			for i in mini(mine.size(), d[part].size()):
+				put_all(mine[i], d[part][i], s)
+		if d.has("flood"):
+			put_all(s.rooms.flood, d.flood, s)
+	if d.has("run"):
+		put_all(s.run, d.run, s)
+	if d.has("finale"):
+		if d.finale.is_empty():
+			s.run.finale = null
+		else:
+			if s.run.finale == null:
+				s.run.finale = Finale.new()
+				s.run.finale.flood = s.rooms.flood if s.rooms else Flood.new(s.map)
+			put_all(s.run.finale, d.finale, s)

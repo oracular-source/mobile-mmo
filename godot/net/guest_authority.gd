@@ -11,10 +11,11 @@ const SNAP := 48.0
 const MINE_POSES: Array[StringName] = [&"idle", &"walk", &"sit"]   # these we decide ourselves
 ## Our own requests the host doesn't take yet: townsfolk, the stone and the Dev buttons wait until we're home.
 const LATER: Array[Intent.Kind] = [Intent.Kind.TAP_FOLK, Intent.Kind.TALK, Intent.Kind.SERVICE, Intent.Kind.TURN_IN, Intent.Kind.STONE, Intent.Kind.STABLE,
-	Intent.Kind.SUMMON, Intent.Kind.LEAVE_RUN, Intent.Kind.DEV]
+	Intent.Kind.DEV]
 
 var link: NetLink
 var me: int
+var roster: Array = []               # everybody in the game, wherever they are (HostSession.roster)
 var quiet := 0.0                     # seconds since the host's last word
 var _inbox: Array = []
 var _seq := 0
@@ -60,7 +61,7 @@ func submit(player_id: int, it: Intent) -> void:
 
 func _here(p: PlayerModel) -> Array:
 	var walking := not p.dead and (p.steer != Vector2.ZERO or p.has_goal())
-	return [_seq, p.pos(), walking, p.heading if walking else Vector2.ZERO]
+	return [_seq, p.pos(), walking, p.heading if walking else Vector2.ZERO, p.exit_tap]
 
 
 func step(dt: float) -> void:
@@ -73,6 +74,10 @@ func step(dt: float) -> void:
 			_own(m[1], m[2])
 		elif m[0] == "all" and m.size() == 2:
 			_all(m[1])
+		elif m[0] == "area" and m.size() == 6:
+			_area(m)
+		elif m[0] == "who" and m.size() == 2:
+			roster = m[1]
 	_host_t += dt
 	var off := _host_t - s.time
 	s.time = _host_t if absf(off) > 0.5 else s.time + dt + clampf(off * 0.1, -dt * 0.5, dt)
@@ -169,7 +174,37 @@ func _own(c: Dictionary, events: Array) -> void:
 			p.steer = Vector2.ZERO
 			p.wp = {}
 		else:
+			if e[0] == &"bar_opened":                # we lifted it: open for good in our own game too
+				state.gates[str(e[1].id)] = 1
 			state.events.emit(e[0], NetCodec.dec(e[1], state, p))
+
+
+## Our character walked into another area: that one's map, empty, and then the host's word for what is in it. The event makes the
+## screen draw it, as when playing alone.
+## ["area", which, the host's clock, where we stand, which jump this is, the trip as area_changed tells it]
+func _area(m: Array) -> void:
+	var s := state
+	var p := s.player(me)
+	var steer := p.steer
+	enter(s, m[1])
+	s.players = {me: p}
+	_aim.clear()
+	_seq = m[4]
+	_host_t = m[2]
+	s.time = m[2]
+	Travel.place(s, p, m[3])
+	if m[5].get("joined", false):                    # over a joined border: still walking the way we were
+		p.steer = steer
+	s.events.emit(&"area_changed", m[5])
+
+
+## That area, with nobody in it: its monsters and what has been opened there are the host's to tell.
+static func enter(s: GameState, area: String) -> bool:
+	s.forget_areas()
+	if not s.enter_area(area):
+		return false
+	s.mobs.clear()
+	return true
 
 
 func _all(d: Dictionary) -> void:
@@ -182,6 +217,16 @@ func _all(d: Dictionary) -> void:
 		_pet(id, d.q[id])
 	for id: int in d.get("gone", []):
 		_gone(id)
+	if d.has("only"):
+		var keep: Array = d.only
+		var had: Array = state.players.keys() + state.mobs.map(func(m: MobModel) -> int: return m.id)
+		for pid: int in state.players:
+			had.append_array(state.players[pid].pets.map(func(q: PetModel) -> int: return q.id))
+		for id: int in had:
+			if not keep.has(id):
+				_gone(id)
+	if d.has("place"):
+		NetCodec.put_place(d.place, state)
 	for k: String in ["grounds", "hazards"]:
 		if d.has(k):
 			(state.get(k) as Array).assign(NetCodec.dec(d[k], state, null))
@@ -244,7 +289,10 @@ func _mob(id: int, c: Dictionary) -> void:
 		m.y = c.at.y
 		state.mobs.append(m)
 	for f: StringName in c:
-		if not f in [&"type", &"sp", &"at"] and not f in NetCodec.MOB_HOME:
+		if f == &"boss":
+			if m.boss:
+				NetCodec.put_all(m.boss, c[f], state)
+		elif not f in [&"type", &"sp", &"at"] and not f in NetCodec.MOB_HOME:
 			NetCodec.put(m, f, NetCodec.dec(c[f], state, null))
 	_to(m, c)
 

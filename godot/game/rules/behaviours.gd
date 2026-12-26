@@ -339,6 +339,7 @@ static func _stroll(s: GameState, m: MobModel, dt: float) -> void:
 static func _go_home(s: GameState, m: MobModel, dt: float) -> void:
 	if s.paths.path_to(m, m.hx, m.hy, m.speed() * 1.6, dt) or Vector2(m.x - m.hx, m.y - m.hy).length() < 3.0:
 		m.state = &"idle"
+		GroupSize.scale(s, m)
 		m.hp = m.maxhp
 		m.root = 0.0
 		m.snare = 0.0

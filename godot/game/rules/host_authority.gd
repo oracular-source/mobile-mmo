@@ -171,14 +171,13 @@ func _dev(p: PlayerModel, what: String) -> void:
 		Combat.player_die(s, p, null)
 	elif what == "quest":
 		DevTools.finish_quest(s, p)
+	elif s.worlds and (what == "tour" or what.begins_with("boss:")):   # these rebuild areas under a friend's feet
+		s.events.emit(&"together_wait", {"player": p.id})
 	elif what == "tour":
 		DevTools.tour(s, p)
 	elif what.begins_with("boss:"):
 		DevTools.boss(s, p, StringName(what.trim_prefix("boss:")))
 	elif what.begins_with("goto:"):
-		if s.held:
-			s.events.emit(&"together_stay", {"player": p.id})
-			return
 		s.travel = {"player": p.id, "to": what.trim_prefix("goto:"), "at": ""}
 
 

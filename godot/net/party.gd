@@ -2,11 +2,10 @@ class_name Party
 extends Node
 ## Playing together, as the game's main scene and the Group page see it: Host, Join, Leave, who is here and what to say about it.
 ## Holds the line (NetLink) and whichever half this phone is: HostSession (the game runs here) or GuestAuthority (it runs there).
-## MPGODOT1's pilot: two phones, the crossroads, walking and fighting. slice.gd makes one and steps the rules through it.
+## MPGODOT1: two phones for now, any area, together or apart. slice.gd makes one and steps the rules through it.
 
 signal changed                       # the Group page has something new to show
 
-const AREA := "crossroads"           # the pilot's one area
 const QUIET_S := 6.0                 # the host hasn't spoken: say so
 const GONE_S := 30.0                 # ...and this long: home
 
@@ -29,10 +28,8 @@ func setup(s: Node) -> void:
 	slice.state.events.listen(func(kind: StringName, d: Dictionary) -> void:
 		if d.get("player", -1) != slice.me:
 			return
-		if kind == &"together_stay":
-			slice.hud.say("You are playing together: this test stays at the crossroads. Leave the group to travel (Menu, Group).", UiTheme.FRESH)
-		elif kind == &"together_wait":
-			slice.hud.say("That waits until you are back in your own game. This test is for walking and fighting.", UiTheme.FRESH))
+		if kind == &"together_wait":
+			slice.hud.say("That waits until you play alone again.", UiTheme.FRESH))
 
 
 func works() -> bool:
@@ -47,23 +44,16 @@ func is_host() -> bool:
 	return _host != null
 
 
-## Everyone else in the game with you.
-func friends() -> Array[PlayerModel]:
-	var out: Array[PlayerModel] = []
-	if now == ON:
-		for pid: int in slice.state.players:
-			if pid != slice.me:
-				out.append(slice.state.players[pid])
-	return out
+## Everyone else in the game, wherever they are: {pid, cls, lvl, k (health, 0 to 1), dead, area}.
+func friends() -> Array:
+	var all: Array = _host.roster if _host else _guest.roster if _guest else []
+	return all.filter(func(f: Dictionary) -> bool: return f.pid != slice.me)
 
 
 # ---------- What the Group page asks ----------
 
 func host() -> void:
 	if now != OFF:
-		return
-	if slice.state.map.id != AREA:
-		_say_bad("Walk to the crossroads first: this test only works there.")
 		return
 	_start(OPENING, "Opening your game...")
 	_link.host()
@@ -128,7 +118,7 @@ func step(dt: float) -> void:
 		_host.before_step(dt)
 	slice.auth.step(dt)
 	if _host:
-		_host.after_step()
+		_host.after_step(dt)
 
 
 func _process(_delta: float) -> void:
@@ -235,11 +225,10 @@ func _into(m: Array) -> void:
 	var s: GameState = slice.state
 	var p := s.player(slice.me)
 	Talk.close(s, p)                             # the wizard was in the middle of a sentence: he waits at home
-	if not s.enter_area(m[2]):
+	if not GuestAuthority.enter(s, m[2]):
 		leave("That area isn't on this phone.", true)
 		return
 	s.players.clear()
-	s.mobs.clear()                               # the host's monsters come instead
 	p.pets.clear()
 	p.decoy = null
 	Travel.place(s, p, m[4])
@@ -267,6 +256,7 @@ func _home() -> void:
 	var cls: StringName = s.player(slice.me).cls.id
 	s.players.clear()
 	s.mobs.clear()
+	s.forget_areas()
 	slice.auth = HostAuthority.new(s)
 	slice.auth.dev = true
 	slice.router.auth = slice.auth

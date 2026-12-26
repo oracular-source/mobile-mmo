@@ -63,6 +63,7 @@ func _ready() -> void:
 	settings = GameSettings.new(keeper)
 	hud.settings = settings
 	hud.menu.party = party
+	hud.frames.party = party
 	hud.setup(state, me)
 	hud.start_over.connect(_start_over)
 	hud._saved_levels = func() -> Dictionary:

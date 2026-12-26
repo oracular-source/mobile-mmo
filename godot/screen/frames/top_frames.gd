@@ -17,6 +17,7 @@ const SLOP := 24.0
 var state: GameState
 var me := -1
 var settings: GameSettings
+var party: Party                         # who you play together with (net/party.gd)
 var you := UnitFrame.new(true)
 var foe := UnitFrame.new(false)
 var your_fx := FxRow.new()
@@ -116,7 +117,8 @@ func refresh() -> void:
 	you.sync()
 	casting.show_player(p)
 	pet.show_pet(state, p.pets[0] if not p.pets.is_empty() else null)
-	friend.show_friend(_friend())
+	var f: Array = party.friends() if party else []
+	friend.show_friend(f[0] if not f.is_empty() else {}, state.player(f[0].pid) if not f.is_empty() else null)
 	var t := state.mob(p.target_id)
 	var has := t != null and not t.dead
 	if has != foe.visible:
@@ -211,11 +213,3 @@ func _touched(e: InputEvent) -> void:
 func _on_event(kind: StringName, d: Dictionary) -> void:
 	if d.get("player", -1) == me and (kind == &"loot" or kind == &"tut_gift" and d.what in [&"ring", &"orbs", &"bag_mark"]):
 		you.set_loot(true)
-
-
-## The other one in the game (two phones for now).
-func _friend() -> PlayerModel:
-	for id: int in state.players:
-		if id != me:
-			return state.players[id]
-	return null

@@ -1,8 +1,13 @@
 [
  {
+  "date": "Dec 26",
+  "items": [
+   "New version (Godot): play together on two phones. Menu, Group: one taps Host, the other taps Join and the 4 letters. Go anywhere, together or apart; in the same area you fight the same monsters (tougher for two), bosses and Dungeon 1 included, and you both get the experience and your own loot."
+  ]
+ },
+ {
   "date": "Dec 25",
   "items": [
-   "New version (Godot): a first test of playing together. Two phones at the crossroads, same monsters, and you both get the experience and your own loot. Menu, Group: one taps Host, the other taps Join and the 4 letters.",
    "Brother Iris leaves behind a proper oak chest now, like every other chest, with the gold showing when you open it.",
    "Call Old Gnawbone, the Skeleton King or the Boar Boss with their key and they come out fighting, straight at you.",
    "Brother Iris's two items now wait in the last chest. If you leave without opening it, you still get them."
@@ -62,63 +67,6 @@
    "Trees everywhere: their black outline is now their own dark green or brown, so people and monsters stand out more.",
    "The crypt: every coffin redrawn, new open coffins and big stone tombs with carved knights and ladies, and a new throne room with a carved stone throne, purple banners and matching pillars.",
    "The Skeleton King's rug: a royal runner with a gold border and a crown, worn thin where people walk, holes through to the floor, a corner flipped over and a fold where it was dragged."
-  ]
- },
- {
-  "date": "Dec 20",
-  "items": [
-   "Wolfwood: the way out of the crypt is now a worn stone doorway in a torn-open bank, with an iron gate hanging open and stairs going down.",
-   "Crypt: new fire bowls, wall torches and coffins, and a finer stone floor in the Skeleton King's rooms.",
-   "Town 1: the gem cutter has a proper stall, with a striped awning, big crystals, cut stones that sparkle now and then, and a flickering lamp.",
-   "Crypt: a new floor and walls. Big worn stones, cracked and uneven, with a few spots of bare earth, with real stone blocks in the walls.",
-   "The town has a real garden: a fenced plot by the well with beans, lavender, cabbages, carrots and a scarecrow, and a worn path leading to its gate.",
-   "New bushes, boulders, stones and hand carts: yellow gorse and blossom at the crossroads, dead and dying bushes in the graveyard, craggy and mossy boulders, and carts loaded with sacks, earth or firewood.",
-   "Wolfwood and the woods round the graveyard: far fewer trees, spread out so each one stands on its own, and you can cross between the crossroads, the graveyard and Wolfwood almost anywhere, not just on the road. Ironshell's pond keeps a ring of trees round it.",
-   "Old Gnawbone: you no longer have to stand under him. He keeps his distance to match his size, you can hit him from further out, and his target ring goes round his whole body.",
-   "New sound mix: the game now starts on a hand-tuned balance (your own hits and spells much softer, monsters a bit softer, music and ambience fuller), and every volume slider has room to go up or down. Your volume sliders were reset once to the new starting points.",
-   "Fallen logs and candles got a love pass: a mossy log by the crossroads campfire, split hollow logs in Wolfwood, a tree blown over in the graveyard, and melted candles, iron holders and candles on skulls round the chapel, the crypt steps and the monastery.",
-   "Ruined Chapel: the chapel itself is redrawn. A stone archway with a watching eye painted over the door, one door hanging open on stairs going down.",
-   "Ruined Chapel: far fewer trees, spread out, and a small cult camp round a fire in the west wood.",
-   "Town 1: the woods round the town are thinned out so you can see the whole wall; a wooden fence runs out from it on both sides. The bank's barrels sit up against the bank, clear of the lantern.",
-   "Crossroads: Gnawbone's hole is now a mudslide going down into the dark, and the signpost has a board for each road.",
-   "The stable in town got a love pass: a wood shingle roof with a hay loft over a stone ground floor, and the horses now look straight at you with their heads out over their stall doors, lifting and shaking their heads when they snort.",
-   "Crossroads: far fewer trees, spread out so each one stands on its own; rats now roam the woods off the roads.",
-   "The first horse is a little slower (1.4 times walking speed, was 1.6), so later mounts have room to feel faster.",
-   "Ironshell's Bracers are now a pink, like the other named monsters' drops.",
-   "The Boar Boss lives at the back of the new boar cave in Wolfwood. When he paws the ground and lowers his tusks, step out of his path: if he misses he skids and stands winded for a moment, and if he runs into rock he is stunned. Any thornback boar can drop a Curled Tusk to call him back early. He can drop the Wallowed Boots.",
-   "The crooked lanterns in Wolfwood and by Gnawbone's sinkhole are lit again: a tree standing in front was hiding their flame. Their glow is brighter too.",
-   "Class balance: the classes are now much closer in how fast they kill. Pure damage classes (Wizard, Rogue, Ranger, Monk) kill fastest, hybrids a little slower, tanks and the Cleric slower but hard to kill. Ranger (+55%) and Shadow Knight (+32%) hit much harder; Rogue, Wizard and Magician a little harder; Bard, Shaman and Enchanter a little softer; Warrior 12% softer. Heals and songs are unchanged.",
-   "Wizard: a bigger mana bar (25% more), so a long boss fight like Old Gnawbone doesn't leave you dry.",
-   "Campfires got a love pass: four different fire pits (a stone ring, a low pit, river stones and an old mossy pit) with livelier flames, at the crossroads, the chapel camp, Town 1 and the Wolfwood hunters' camp, where the stew pot now hangs on three long sticks clear of the fire.",
-   "Mana: in a fight, mana now comes back a little slower, so casters run dry after about a minute of nonstop casting instead of never. Sit between fights (or mid-fight, if the tank has it) to fill back up. Out of a fight it refills as fast as before.",
-   "Druid and Wizard: spells hit 12% harder, so running dry sooner doesn't leave them behind.",
-   "Warrior: Defensive Stance is now a switch. Tap it to go between Battle Stance (you hit harder) and Defensive Stance (you take 25% less damage and hold the monsters' attention twice as well). 3 seconds between swaps.",
-   "Warrior: Shield Bash and the stance fire the moment you tap them, even mid-swing, so you choose when the stun lands.",
-   "Warrior: Hamstring also slows the enemy's swings and makes it bleed. In Battle Stance, Cleave hits stunned enemies 20% harder, so Shield Bash into Cleave pays off.",
-   "Warrior: the level 14 choices work with the switch: Iron Stance makes Defensive block more (35%), Retaliation hits back at whatever strikes you in Defensive.",
-   "Enchanter: Animate Blade comes at level 2 (was 3), so your sword is out early and steals speed from what Mind Lash slows.",
-   "Brother Iris has his own fight music: a creepy monks' mass over a heartbeat, and when his second arms come out it warps and gets heavier, all the way through the flood.",
-   "The way up to the Ruined Chapel opens up: fewer pines along the road, dead oaks among them, a cult camp by the fire below the wall and more packs on the way, easiest first.",
-   "At the Ring of Ash by the Ruined Chapel, Brother Tallow and his chanters now hold a rite: they stand round the circle chanting, censers raised and embers rising, and only notice you when you walk right up. Pull them and the chant breaks off.",
-   "Every class now gets a hitting skill before its defensive ones, then they alternate, so levelling never brings two quiet skills in a row. Classes that changed: Druid, Warrior, Rogue, Necromancer, Wizard, Magician, Ranger, Shaman and Bard. Menu → Spells shows the level for each.",
-   "Warrior: Cleave comes at level 3 (was 9), so Shield Bash into Cleave is there from the start. Then Bandage 5, Hamstring 7, Defensive Stance 8, Throw Stone 9.",
-   "Rogue: Hide comes at level 1 and Backstab at 2, since Backstab needs Hide.",
-   "Monk: Palm Strike's quicker next skill is a little less quick (1.05s, was 1.0), and every Monk hit is a little stronger, so a Monk who doesn't weave Palm Strike in isn't left far behind.",
-   "Bard: Dirge hits about 10% softer.",
-   "Enchanter: Mind Lash slows the enemy's attacks a little (10% for 6s), so your summon steals speed from level 1. Slow Mind stays the big slow.",
-   "The way up to the Ruined Chapel opens up: fewer pines along the road, dead oaks among them, a cult camp by the fire below the wall and more packs on the way, easiest first. Brother Tallow now leads a rite at the Ring of Ash.",
-   "You can delete a character to start that class over: pick it on the start screen and tap Delete under Play, then tap again to confirm. Only that class is wiped; your bank and settings stay.",
-   "The Skeleton King has his own fight music: a fast, tense loop with bat-wing flutters that kicks in when he comes for you, and the crypt's song comes back after.",
-   "Brother Tallow's Ember Brand now plays from every side he faces, and the fen chanter stops a step further off so his swinging censer no longer hangs into you.",
-   "Druid: Thornlash hits 20% harder on a snared or slowed enemy (was 15%).",
-   "Enchanter: your summon steals more speed from what you slow: up to 70% faster attacks (was 50%).",
-   "The crypt has its own song now, Wingbeat: eerie and a little playful, with new instruments of its own (a bone marimba, a tomb drum, a low plucked bass and soft hollow pipes), a little over four minutes.",
-   "Dungeon 1 has a new song, Drowned nave: slow and ominous, with its own sunken, watery instruments, on both floors, nearly five minutes.",
-   "Monsters above your level are tougher for spells and pets: for each level a monster is above you, your spells, damage over time and your pet do 10% less. Melee hits stay the same. The spell card says so.",
-   "Levelling up plays a little music-box climb with the confetti.",
-   "The crossroads songbirds chirp now (two different calls), now and then on their perches and when they fly off, instead of cawing like crows.",
-   "The Ruined Chapel has a new song, Ash hymn: a slow, uneasy procession with its own new instruments (a breathy reed, a singing bowl, a soft harp and a wordless voice), nearly five minutes.",
-   "The Ruined Chapel's cultists now turn and walk every way: the chanter, mender, summoner, deacon and Brother Tallow; the ashcaller walks with real steps."
   ]
  }
 ]

@@ -25,6 +25,7 @@ var rooms_of: Dictionary = {}        # area id -> AreaRooms, outdoor areas too (
 var home: String = ""                # the floor you came in by
 var _door: Dictionary = {}           # where that floor leads back out: {to, at}
 var _asked: Dictionary = {}          # player id -> where they stood when the way out asked
+var _shut: Array = []                # the floors of a run that is over
 var _heard: Array = []               # events since the last tick
 
 
@@ -67,17 +68,39 @@ func _start(s: GameState) -> void:
 
 
 func _end(s: GameState) -> void:
+	for pid: int in s.players:
+		settle(s, s.players[pid])
+	close(s)
+
+
+func _floors() -> Array:
+	return rooms_of.keys().filter(func(id: String) -> bool: return rooms_of[id].map.instance)
+
+
+## One player is out, standing in the area outside now: what waited for them in there comes along.
+func settle(s: GameState, p: PlayerModel) -> void:
+	if not chest.is_empty() and chest.items.has(p.id) and not chest.opened.has(p.id):   # walked out past the last chest
+		chest.opened[p.id] = s.time
+		for id: StringName in chest.items[p.id]:
+			Bags.give(s, p, id, 1, CHEST_LEVEL, true)
+	_souls_out(s, _floors() if on else _shut, p)
+	_asked.erase(p.id)
+
+
+## The run goes on in another GameState (worlds.gd).
+func rehear(from: GameState, to: GameState) -> void:
+	from.events.listeners.erase(_hear)
+	to.events.listen(_hear)
+
+
+## Nobody is left inside: everything in there as built again. s: where it was run.
+func close(s: GameState) -> void:
 	on = false
-	for pid: int in chest.get("items", {}):   # walked out past the last chest: what was in it comes with you
-		if s.players.has(pid) and not chest.opened.has(pid):
-			for id: StringName in chest.items[pid]:
-				Bags.give(s, s.players[pid], id, 1, CHEST_LEVEL, true)
+	_shut = _floors()
 	s.events.listeners.erase(_hear)
-	var floors: Array = rooms_of.keys().filter(func(id: String) -> bool: return rooms_of[id].map.instance)
-	for id: String in floors:
+	for id: String in _shut:
 		rooms_of[id].map.restore()
 		rooms_of.erase(id)
-	_souls_out(s, floors)
 	tally = {}
 	chest = {}
 	stairs = {}
@@ -87,20 +110,19 @@ func _end(s: GameState) -> void:
 
 
 ## combat.js:464 soulSettle: souls left in there wait by the door outside, since the place you fell is gone.
-func _souls_out(s: GameState, floors: Array) -> void:
+func _souls_out(s: GameState, floors: Array, p: PlayerModel) -> void:
 	for e: Dictionary in s.map.exits:
 		if e.to != home:
 			continue
-		for pid: int in s.players:
-			var n := 0
-			for q: Dictionary in s.players[pid].souls:
-				if q.area in floors:
-					q.area = s.map.id
-					q.x = e.arrive_px[0]
-					q.y = e.arrive_px[1]
-					n += 1
-			if n > 0:
-				s.events.emit(&"souls_moved", {"player": pid, "n": n})
+		var n := 0
+		for q: Dictionary in p.souls:
+			if q.area in floors:
+				q.area = s.map.id
+				q.x = e.arrive_px[0]
+				q.y = e.arrive_px[1]
+				n += 1
+		if n > 0:
+			s.events.emit(&"souls_moved", {"player": p.id, "n": n})
 		return
 
 

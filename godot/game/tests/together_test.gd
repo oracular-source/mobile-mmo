@@ -32,6 +32,8 @@ func _initialize() -> void:
 		_blink_and_die()
 		_bytes()
 		_refused()
+		_apart()
+		_dungeon()
 		_leave()
 	_no_entry()
 	for id: StringName in PlayerSwitch.ORDER:
@@ -92,7 +94,12 @@ func _me() -> PlayerModel:
 
 
 func _them() -> PlayerModel:
-	return hs.player(guest.me)
+	return _world().player(guest.me)
+
+
+## The guest's area, as the host runs it.
+func _world() -> GameState:
+	return host.worlds.of(guest.me)
 
 
 func _tick() -> void:
@@ -103,7 +110,7 @@ func _tick() -> void:
 			host.closed(n[1])
 	host.before_step(T)
 	ha.step(T)
-	host.after_step()
+	host.after_step(T)
 	for n: Array in line_g.take():
 		if n[0] != "data":
 			continue
@@ -111,7 +118,7 @@ func _tick() -> void:
 		if m[0] == "welcome":
 			var p: PlayerModel = gs.players.values()[0]
 			gs.players.clear()
-			gs.mobs.clear()
+			GuestAuthority.enter(gs, m[2])
 			p.id = m[1]
 			p.x = m[4].x
 			p.y = m[4].y
@@ -203,7 +210,7 @@ func _place(to: Vector2) -> void:
 	host._before[guest.me] = _them().pos()
 	_them().x = to.x
 	_them().y = to.y
-	host.after_step()
+	host.after_step(0.0)
 
 
 func _blink_and_die() -> void:
@@ -236,23 +243,130 @@ func _refused() -> void:
 	line_g.send(0, PackedByteArray([1, 2, 3]))
 	_run(1.0)
 	ok(_them().lvl == lv and hs.players.size() == 2, "a guest's Dev button and broken packets do nothing")
-	var hole: Dictionary = hs.map.exits[0]
-	hs.travel = {}
-	hp.at_exit = -1
-	ok(hs.held, "the ways out are shut while together")
-	if hole.has("arrive_px"):
-		hp.x = hole.arrive_px[0]
-		hp.y = hole.arrive_px[1]
+
+
+func _same_world(what: String) -> void:
+	var w := _world()
+	ok(gs.map.id == w.map.id and gs.mobs.size() == w.mobs.size() and gs.players.size() == w.players.size() and _me().pos().distance_to(_them().pos()) < 1.0,
+		"%s: the guest's phone shows it (%s, %d of %d monsters)" % [what, gs.map.id, gs.mobs.size(), w.mobs.size()])
+
+
+func _go(s: GameState, pid: int, to: String, at := "") -> void:
+	s.player(pid).dead = false
+	s.travel = {"player": pid, "to": to, "at": at}
+	_run(1.5)
+
+
+## Each in their own area, together again either way round, over a real border and by their own feet.
+func _apart() -> void:
+	ok(hs.group_n == 2 and hs.mobs.any(func(m: MobModel) -> bool: return m.gn == 2), "monsters here are tuned for two")
+	var idle: MobModel = hs.mobs.filter(func(m: MobModel) -> bool: return m.gn == 2)[0]
+	ok(is_equal_approx(idle.maxhp, (idle.def.hp + idle.def.hp_per_level * idle.lv) * 1.9), "...with 1.9 times the health")
+	var hole: Dictionary = hs.map.exits.filter(func(e: Dictionary) -> bool: return e.name == "sinkhole")[0]
+	var mid := Vector2(hole.pit_center[0], hole.pit_center[1])
+	_place(hs.paths.nearest_open(_them(), mid + Vector2(-40, 10)))
+	_run(0.6)
+	guest.submit(guest.me, Intent.tap_ground(mid))
+	ok(_run(8.0, func() -> bool: return gs.map.id == "rat_tunnel"), "the guest taps the sinkhole and drops into the tunnel alone")
+	_run(1.0)
+	_same_world("down there")
+	ok(hs.map.id == "crossroads" and hs.players.size() == 1 and hs.group_n == 1, "the host is still at the crossroads, alone")
+	ok(host.worlds.others.size() == 1 and _count(heard_g, &"area_changed") > 0, "two areas run at once")
+	var rat: MobModel = _world().mobs[0]
+	rat.maxhp = 300.0
+	rat.hp = 300.0
+	_place(rat.pos() + Vector2(14, 0))
+	_run(0.5)
+	var n := _count(heard_h, &"hit")
+	guest.submit(guest.me, Intent.set_target(rat.id))
+	guest.submit(guest.me, Intent.cast_slot(0))
+	ok(_run(6.0, func() -> bool: return rat.hp < 300.0), "the guest fights there on their own")
+	_run(0.5)
+	ok(_count(heard_h, &"hit") == n, "...and the host's phone shows nothing of it")
+	ok(guest.roster.size() == 2 and guest.roster.any(func(f: Dictionary) -> bool: return f.area == "rat_tunnel"), "both know where the other is")
+	_go(hs, hp.id, "rat_tunnel", "mouth")
+	ok(_world() == hs and hs.players.size() == 2 and host.worlds.others.is_empty() and hs.mob(rat.id) == rat, "the host follows: the same tunnel, the same rat")
+	_same_world("together below")
+	_go(hs, hp.id, "crossroads", "sinkhole")
+	ok(hs.map.id == "crossroads" and _world() != hs and _world().map.id == "rat_tunnel" and _world().mob(rat.id) == rat, "the host leaves first: the guest's fight goes on")
+	_same_world("still below")
+	_go(_world(), guest.me, "crossroads", "sinkhole")
+	ok(_world() == hs and host.worlds.others.is_empty(), "the guest comes up after")
+	_same_world("up again")
+	_go(_world(), guest.me, "wolfwood")
+	_go(_world(), guest.me, "chapel")
+	_go(hs, hp.id, "wolfwood")
+	ok(host.worlds.others.size() == 1 and hs.map.id == "wolfwood" and gs.map.id == "chapel", "wandering apart, areas nobody is in stop")
+	_same_world("in the chapel")
+	var seen := {}
+	for w in host.worlds.all():
+		for id: int in w.players.keys() + w.mobs.map(func(m: MobModel) -> int: return m.id):
+			if seen.has(id):
+				ok(false, "id %d is two things" % id)
+			seen[id] = true
+
+
+## One dungeon for everybody, doors, water and bosses included.
+func _dungeon() -> void:
+	_go(_world(), guest.me, "dungeon1")
+	ok(_world().run.on and gs.run.on and not hs.run.on, "the guest's run starts without the host")
+	_go(hs, hp.id, "chapel")
+	_go(hs, hp.id, "dungeon1")
+	ok(_world() == hs and hs.run.on and hs.run.tally != null and host.worlds.others.is_empty(), "the host joins that run")
+	_same_world("in the dungeon")
+	ok(gs.map.shut_now().size() == hs.map.shut_now().size() and gs.rooms.seals.size() == hs.rooms.seals.size(), "the same doors are shut")
+	var lock: LockedRoom = hs.rooms.locks[0]
+	var inside := hs.paths.nearest_open(hp, Vector2(lock.room.get_center()) * 16.0 + Vector2(0, 40))
+	hp.x = inside.x
+	hp.y = inside.y
+	_place(inside)
+	for p: PlayerModel in [hp, _them()]:
+		p.arriving = true
+		p.arrive_t = hs.time + 60.0
+	ok(_run(3.0, func() -> bool: return lock.shut), "both inside: the door drops")
+	_run(2.0)
+	ok(gs.map.is_shut(lock.door.position.x, lock.door.position.y) and gs.rooms.locks[0].shut, "the portcullis drops on both")
+	ok(gs.rooms.flood.wet.size() > 0 and gs.map.slow_now() == hs.map.slow_now(), "the water rises on both")
+	lock._lift(hs, false)
+	hp.y = lock.door.end.y * 16.0 + 40.0
+	_run(0.3)
+	var prior: MobModel = hs.mobs.filter(func(m: MobModel) -> bool: return m.type == &"prior")[0]
+	prior.boss.cast = {"kind": &"grasp", "name": "Grasp of the Deep", "dur": 3.0, "t": 0.0, "spots": [Vector2(10, 10)]}
+	host._send(host._rooms[hs])
+	for i in 8:
+		for q: Array in line_g.take():
+			if q[0] == "data" and bytes_to_var(q[2])[0] != "no":
+				guest.data(bytes_to_var(q[2]))
+	guest.step(T)
+	ok(gs.mob(prior.id).boss.cast.get("name", "") == "Grasp of the Deep", "a boss's own move reaches the guest")
+	prior.boss.cast = {}
+	_go(_world(), guest.me, "dungeon1_f2")
+	ok(hs.map.id == "dungeon1_f2" and hs.players.size() == 2, "one takes the stairs, both go down")
+	_same_world("on the second floor")
+	_them().souls.append({"area": "dungeon1", "x": 5.0, "y": 5.0, "xp": 9, "born": 0.0})
+	hs.travel = {"player": guest.me, "to": "chapel", "at": ""}
+	_run(1.5)
+	ok(gs.map.id == "chapel" and hs.run.on and hs.map.id == "dungeon1_f2", "the guest walks out; the host's run goes on")
+	ok(_them().souls[-1].area == "chapel", "their soul waits outside for them")
+	_go(_world(), guest.me, "dungeon1")
+	ok(_world() == hs, "going back in, they come to the floor the host is on")
+	_go(hs, hp.id, "chapel")
+	ok(_world().run.on and not hs.run.on and _world().map.id == "dungeon1_f2", "the host walks out; the guest's run goes on")
+	_same_world("alone in the dungeon")
+	_go(_world(), guest.me, "chapel")
+	ok(_world() == hs and not hs.run.on and host.worlds.others.is_empty(), "out as well: the run is over")
+	ok(not hs.run.rooms_of.has("dungeon1"), "...and the dungeon is as built again")
+	_same_world("together in the chapel")
 
 
 func _leave() -> void:
 	var packed := SaveSchema.pack(gs, _me())
-	ok(int(packed.copper) == _them().copper and str(packed.area) == "crossroads", "what the guest saves is what they earned")
+	ok(int(packed.copper) == _them().copper and str(packed.area) == _world().map.id, "what the guest saves is what they earned")
 	line_g.send(0, var_to_bytes(["bye"]))
 	_run(1.0)
 	ok(hs.players.size() == 1 and host.guests.is_empty(), "the guest leaves; the host plays on")
 	host.close()
-	ok(not hs.held and hs.events.listeners.size() == 1, "nothing of it stays behind")
+	ok(hs.worlds == null and hs.group_n == 1 and hs.events.listeners.size() == 1, "nothing of it stays behind")
 
 
 func _no_entry() -> void:

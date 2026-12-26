@@ -635,6 +635,8 @@ Done in v0.21 (Paladin starter, Enchanter/Shaman early kills), the class picker 
 
 
 ## Changelog moved from the board (Nov 30, Code chat)
+- **v0.939** **The Skeleton King's second look: 8 directions, two-handed chop, his own rib thrown, crypt bats, new death with sword and crown sounds** (Art 2, KING2, 1 helper).
+- Art 2 Dec 24: the dead in the cistern and the Prior's fight are drowned monks, in 8 directions
 - **Art 2 Dec 20** **Trees spread out in Wolfwood, round the graveyard and on the crossroads' north side; the borders open to walk across; a ring of trees round Ironshell's pond** (THIN1 done).
 - Art 2 Dec 24: every tree sways in the wind, the Skeleton King's sword lies in full view, the Boar Boss drops to his belly
 - **v0.745** **The Prior's stray water box gone** (Art 1, PB8, his note).
