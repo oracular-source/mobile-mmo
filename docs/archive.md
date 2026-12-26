@@ -2320,3 +2320,7 @@ ROAD2. **The crossroads' dirt (and maybe grass) after the rat tunnel's dirt (own
 ## Lines moved Dec 26 (Godot 2, PURP1 pinks)
 - Godot 1 Dec 25: Godot: playing together, first test: two phones at the crossroads, Host / Join with 4 letters, same monsters, both paid (build s2612260628)
 - **Godot 2 Dec 25** **The new start screen: campfire, stone title, new character page, names** (MENU1, build s2612260707).
+
+## Moved Dec 26 (Godot 1, XPGODOT1)
+- **Godot 1 Dec 26** **Playing together in every area, together or apart, Dungeon 1 and its bosses too; monsters tougher for two** (MPGODOT1, build s2612260700).
+- Art 2 Dec 26: Godot: the black horse's legs are black, with a thin pale ankle and grey hooves

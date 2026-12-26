@@ -55,6 +55,7 @@ const SAY := {
 	&"dodged": ["You dodge {name}'s attack.", SOFT, &"fight"],
 	&"warded": ["Your ward blocks {name}'s hit.", Color("#fff3c4"), &"fight"],
 	&"place_found": ["Added to your map: {name}.", Color("#9fd8c0")],
+	&"warmed": ["The fire's warmth speeds your rest.", Color("#ffb347")],
 	&"soul_back": ["You take back your soul. {xp} experience returns.", SOUL],
 	&"exit_closed": ["That way isn't in the Godot build yet.", SOFT],
 }

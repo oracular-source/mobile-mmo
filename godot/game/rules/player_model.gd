@@ -18,6 +18,7 @@ var mp: float = 0.0
 var dead: bool = false
 var dead_at: float = 0.0
 var sit: bool = false
+var warmed: bool = false             # sitting by a fire (player_tick.gd): said once each time you sit down there
 var buffs: Dictionary = {}           # buff id -> seconds left
 var stance_x: float = 0.0            # Iron Stance's share (fork), 0 = the default
 var stance_hit: float = 0.0

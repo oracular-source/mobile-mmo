@@ -133,7 +133,7 @@ static func toughness(t: RulesTuning, d: MonsterDef, lv: int) -> float:
 		return 1.0
 	var s := t.std_mob
 	var ehp: float = (d.hp + d.hp_per_level * lv) / (1.0 - d.armor) / (s.hp + s.hpl * lv)
-	var hit: float = (d.damage + d.damage_per_level * lv) / (s.dmg + s.dmgl * lv)
+	var hit: float = (d.damage + d.damage_per_level * lv) / (s.dmg + s.dmgl * lv) / float(d.params.get("atkX", 1.0))   # atkX: a slow biter (the crypt bats)
 	return clampf(sqrt(ehp * hit), t.tough_range.x, t.tough_range.y)
 
 

@@ -28,6 +28,23 @@ func _initialize() -> void:
 	p = Progress.new_player(s, load("res://game/data/generated/classes/magician.tres"), 9, Vector2(328, 420))
 	ok(Loadout.fork_due(p) == null, "nothing to choose at level 9")
 	ok(Loadout.near_fire(s, p), "beside the crossroads campfire")
+	var rest := func(at: Vector2) -> float:
+		var was := p.pos()
+		p.x = at.x
+		p.y = at.y
+		p.sit = true
+		p.hp = 1.0
+		for i in 30:
+			a.step(GameState.TICK)
+		var got_back := p.hp - 1.0
+		p.sit = false
+		p.x = was.x
+		p.y = was.y
+		return got_back
+	var by: float = rest.call(p.pos())
+	var off: float = rest.call(p.pos() + Vector2(0, 60))
+	ok(absf(by / off - 2.0) < 0.05, "sitting by the fire rests you twice as fast (%.1f against %.1f)" % [by, off])
+	ok(Rules.xp_pay(s.tuning, 6, s.monster_def(&"cbat"), 6, "crypt") == 8, "a crypt bat bites slowly, and pays like it")
 	p.y += 60.0
 	ok(not Loadout.near_fire(s, p), "60 px further off is not beside it")
 	var got := _pick(10, &"a")

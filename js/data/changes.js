@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 26',items:[
+    'Godot: sitting by a campfire, or the chapel shrine, rests you twice as fast. Crypt bats pay a little less experience, as they should.',
     'New version (Godot): small pools lie between the reeds in the marsh, by the creek and round the graveyard\'s pond, and the puddles in the rat tunnel and Dungeon 1 ripple now. In the crypt, about half the holes in the floor are loose dirt on the stones instead. The old skulls in its corners are proper bone piles.',
     'New version (Godot): the Drowned Prior and the Bellringer each have a pink of their own now, the Prior\'s Sodden Hood and the Bell-bronze Ring. Plain stats, any class, and easier to get than their purples.',
     'New version (Godot): the creek now runs in from the east, past the graveyard and away to the south, and some of it leaks through the broken fence into the graveyard\'s pond. There\'s a new little bridge on the graveyard road, and the map shows the creek and the ponds.',

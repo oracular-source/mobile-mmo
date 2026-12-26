@@ -27,14 +27,18 @@ static func tick(s: GameState, p: PlayerModel, dt: float) -> void:
 		if t and not t.dead and t.pos().distance_to(p.pos()) < 40.0 and t.pos() != p.pos():
 			p.face = (t.pos() - p.pos()).normalized()
 	var fight := Combat.in_combat(s, p)
+	var fire := 2.0 if p.sit and Loadout.near_fire(s, p) else 1.0   # update.js:65: sitting by a campfire doubles your rest
+	if fire > 1.0 and not p.warmed:
+		s.events.emit(&"warmed", {"player": p.id})
+	p.warmed = fire > 1.0
 	if not fight:
 		p.ls_used = false                            # Last Stand comes back once the fight is over
 		var mx := p.max_hp()
-		p.hp = minf(mx, p.hp + mx * (0.12 if p.sit else 0.05) * dt)   # out of a fight: ~5% a second, 12% sitting
+		p.hp = minf(mx, p.hp + mx * (0.12 if p.sit else 0.05) * fire * dt)   # out of a fight: ~5% a second, 12% sitting
 		var mm := p.max_mp()
-		p.mp = minf(mm, p.mp + mm * (0.12 if p.sit else 0.05) * dt)
+		p.mp = minf(mm, p.mp + mm * (0.12 if p.sit else 0.05) * fire * dt)
 	elif p.cls.has_mana:                             # in a fight mana trickles back, four times as fast sitting
-		p.mp = minf(p.max_mp(), p.mp + Rules.fight_regen(s.tuning, p) * (4.0 if p.sit else 1.0) * dt)
+		p.mp = minf(p.max_mp(), p.mp + Rules.fight_regen(s.tuning, p) * (4.0 if p.sit else 1.0) * fire * dt)
 	if p.ally_id >= 0 and s.player(p.ally_id) == null:   # they went somewhere else
 		p.ally_id = -1
 	HealKinds.tick_hots(s, p, dt)

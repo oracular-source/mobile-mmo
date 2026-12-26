@@ -23,6 +23,10 @@ func think(_forced: MobModel = null) -> void:
 			if can(&"hide"):
 				use(&"hide")
 			return
+		if not knows(&"backstab"):                  # it comes at level 2: open with Stab (sim.js:253)
+			if near(t, 14.0) and can(&"stab"):
+				use(&"stab", t)
+			return
 		if near(t, 14.0) and can(&"backstab"):
 			use(&"backstab", t)
 		elif fight.has(t) and p.dist_to(t) <= 18.0 and not ready(&"backstab") and can(&"stab"):
