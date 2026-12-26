@@ -108,8 +108,8 @@ the frames) and an entry in `fx_kinds.gd`; weapon hit marks follow the class's w
   the areas' small life: `python3 tools/godot_life_compare.py --out /tmp/life`; films for a GIF: tests/life_shots.tscn;
   draw calls: tests/draw_count.tscn (Dec 24: campfire 122 vs 119 hidden; 6-monster fight 158 vs 156).
 ## Wind (wind/)
-`WorldWind` (made by `WorldView`, ticked by slice.gd) is js/wind.js for one area, calmer (owner, Dec 25): a gust is a winding ribbon about a third of the screen high
-(`LANE`), three times rarer than the web's (`CALM`); in it trees and bushes answer, grass leans, leaves, bushes rustling when somebody walks through. `WindTree` is one tree. Areas without `wind.json` are still.
+`WorldWind` (made by `WorldView`, ticked by slice.gd) is js/wind.js for one area, calmer (owner, Dec 25): four times rarer (`CALM`), and everything
+it passes answers with one slow small lean (`SOFT`, `SLOW`): trees, bushes, grass, leaves, bushes rustling when somebody walks through. `WindTree` is one tree. Areas without `wind.json` are still.
 - **Pictures:** `assets/<area>/wind.png` + `wind.json`, painted by the web game itself: `python3 tools/godot_export_wind.py <area>...` (no name:
   all five). **Run it after re-exporting an area** (export_area, then pack_atlas, then this). Trees are matched by the picture's name in things.json, so moved
   trees need nothing; a new picture stands still (drawn from things_atlas.png) until it is run.
