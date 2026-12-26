@@ -26,6 +26,7 @@ Build was renamed **Code**; Playtest became **Desk** (notes, ideas, design talks
 ## Last shipped (newest first; last 15, older lines in `docs/archive.md`)
 - Godot 2 Dec 26: Godot: the special line on every pink item works, most did nothing before (build s2612260819)
 - Art 2 Dec 26: Godot: every road and path in Zone 1 has the mudslide's dirt, and the grass a small touch-up (build s2612260819)
+- Art 2 Dec 26: Godot: every road and path in Zone 1 has the mudslide's dirt, and the grass a small touch-up (build s2612260826)
 - Godot 1 Dec 26: Godot: hit numbers: big is a crit, orange is your main attack's extra, no "!"; small signs of a readied extra are back (build s2612260806)
 - Godot 2 Dec 26: Godot: a proper PC screen: one spell row with keys, windows on the right, hover cards, right-click and drag for gear, a UI size slider (build s2612260754)
 - Art 1 Dec 26: Godot: about 140 redrawn props, no black outlines: graveyard, hunter camp, chapel yard, crypt, Gnawbone's den, bridge, paddock (OLD3)

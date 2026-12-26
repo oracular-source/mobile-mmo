@@ -348,7 +348,7 @@ Older entries are in `docs/archive.md` (Desk trim, Dec 14).
 
 ## Changelog
 Last 15 entries, newest first; older ones are in `docs/archive.md`.
-- **Art 2 Dec 26** **Godot: roads like Gnawbone's mudslide and a small grass pass in all of Zone 1** (ROAD2, build s2612260819).
+- **Art 2 Dec 26** **Godot: roads like Gnawbone's mudslide and a small grass pass in all of Zone 1** (ROAD2, build s2612260826).
 - **v0.980** Draft: the creek's current as level ripples instead of long streaks (Art 1, WATER3, his note "looks like it's falling"; showcase only).
 - **Godot 2 Dec 26** **Every pink's trick works in Godot** (PINK1, build s2612260819).
 - **Godot 1 Dec 26** **Hit numbers by his rule: big = crit, orange = your main attack's extra, no "!"** (HITNUM3, build s2612260806).
