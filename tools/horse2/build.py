@@ -74,6 +74,9 @@ def side(pose, coat, tack=None, grow=0):
         if C['s']:                                                               # the bay's dark lower legs
             for n in ('fh', 'ff', 'nh', 'nf'):
                 s, h, kn = Q['legs'][n]; put({p for p in s if p[1] >= 17 and p not in Q['body'] and g[p[1] + dY][p[0]] in (C['C'], C['c'], C['L'], C['d'])}, C['s'])
+        if C.get('a'):
+            for n in ('fh', 'ff', 'nh', 'nf'):
+                s, h, kn = Q['legs'][n]; put({p for p in ankle(s, h) if p not in Q['body'] and g[p[1] + dY][p[0]] in (C['C'], C['c'], C['L'], C['d'])}, C['a'] if n[0] == 'n' else C['H'])   # the far pair's ankles a step darker
         if coat == 'grey': put({p for p in Q['body'] if (p[0] * 7 + p[1] * 3) % 11 == 0 and 9 <= p[1] <= 12 and p[0] < 21}, C['c'])
         if bl is not None and C['b']: put({p for p in bl if p in Q['head'] and p not in Q['eye'] | Q['muzzle'] | Q['forelock']}, C['b'])
         if tack: tack(g, Q)
@@ -169,6 +172,7 @@ def turned(view, pose, coat, tacked=False):
                 if len(xs) > 1 and y >= HT - 11: put({((max(xs) if view in ('s', 'n') and max(xs) < CX[view] else min(xs)), y)}, C['c'])
             put({kn}, C['L'])
         if C['s']: put({p for p in s if p[1] >= max(q[1] for q in h) - 6 and p[1] >= HT - 10}, C['s'])
+        if C.get('a'): put(ankle(s, h), C['H'] if far else C['a'])
         put(h, C['H'])
     # tail, away from you: behind everything when it comes toward you, over the rump when it goes away
     sw, ty, lt = pose.get('tail', 0), pose.get('tipy', 0), pose.get('lift', 0)
@@ -330,6 +334,10 @@ N_HEAD = (3, """
 .........mM..........""")
 def grid(t, dy):
     y0, s = t; return {(x, y0 + dy + k): ch for k, r in enumerate(s.strip('\n').split('\n')) for x, ch in enumerate(r) if ch != '.'}
+ANKLE = 2                                                                        # how tall a white ankle is
+def ankle(s, h):
+    """The band of leg just above the hoof, on a planted, bent or lifted leg alike: what touches the hoof, or the next pixel up."""
+    return {p for p in s if any(abs(p[0] - q[0]) <= 1 and abs(p[1] - q[1]) <= ANKLE - (p[0] != q[0]) for q in h)}
 def leg_ns(view, kind, sgn, beat, by, near):
     """One leg from straight on: (skin, hoof, lit knee, top row). It only shortens and lifts; planted it is one straight column."""
     j, _ = (B.FRONT if kind == 'front' else B.HIND)[beat]; hx, hy = j[-1]; lift = max(0, 23 - hy)
@@ -361,8 +369,9 @@ def straight(view, pose, coat, tacked=False):
         sk, hf, kn, lift = leg_ns(view, kindn, s, L[(kindn, s)], by, True); put(sk, C['C'])
         put({p for p in sk if p[0] == max(q[0] for q in sk if q[1] == p[1])}, C['c'])   # lit from the left
         if C['s']: put({p for p in sk if p[1] >= 25}, C['s'])
+        if C.get('a') and lift < 2: put(ankle(sk, hf), C['a'])
         put({kn} & sk, C['L']); put(hf, C['H'])
-        if view == 's' and lift < 2: put({p for p in hf if p[1] == max(q[1] for q in hf)}, '#5a5450' if dk else '#b4afa4' if coat == 'black' else '#4a3c30')     # the toe catches the light: he steps toward you, never out to the side (owner, Dec 24: "like a duck")
+        if view == 's' and lift < 2: put({p for p in hf if p[1] == max(q[1] for q in hf)}, '#5a5450' if dk else '#8a857c' if coat == 'black' else '#4a3c30')     # the toe catches the light: he steps toward you, never out to the side (owner, Dec 24: "like a duck")
         if lift > 1: put({p for p in sk if p[1] >= max(q[1] for q in sk) - 1}, C['s'] or C['c'])                          # folded under: in shade
     if view == 'n':                                                              # the tail: off the top of the rump, full in the middle, over the hocks
         sw, ty, lt = pose.get('tail', 0), pose.get('tipy', 0), pose.get('lift', 0); T = {}; n = 12

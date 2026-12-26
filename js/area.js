@@ -3838,8 +3838,42 @@ function gyMood(A,d32,W,H){
     const soil=r>g+3,k=1-(soil?SOIL:GRASS)*f,l=(r*0.3+g*0.59+b*0.11),s=GREY*f;
     const R=Math.round((r+(l-r)*s)*k),G=Math.round((g+(l-g)*s)*k),B=Math.round((b+(l-b)*s)*k);
     d32[i]=(c&0xff000000)|(B<<16)|(G<<8)|R}}
+/* ---------- ROAD3, the road in the rat tunnel's dirt (Art 2 PILOT, Dec 26; only with ?road3=1, only the crossroads) ----------
+   Owner, Dec 24: "redo the dirt ... based off of the tunnel ... to Gnawbone"; Dec 20: "I do like that more muddy almost". The same steps
+   as tun2Px (js/tunnel2.js): close earths in soft blobs, trodden paler where feet go, scrapes, clods and pebbles in little groups, damp.
+   One colour range slides from the road's brown to the tunnel's own as you near the sinkhole, so the two meet without a line.
+   Kept from his road notes (Dec 18-19): no groove down the middle, no cobbles or rocks, soft ragged edges, warm dirt with a fine grain. */
+const ROAD3=typeof location!=='undefined'&&/[?&]road3=1\b/.test(location.search);
+function g3Road(A,types,at,d32,W,H){
+  const ri=types.indexOf('road'),pi=types.indexOf('dirt_path'),N=W*H,notR=new Uint8Array(N);for(let i=0;i<N;i++)if(at[i]!==ri&&at[i]!==pi)notR[i]=1;
+  const dE=g2Dist(notR,W,H,20),hx=39.5*T,hy=23*T;
+  const rgb=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16));
+  const FAR={base:['#50402f','#574635','#5e4c3a','#64513e'],worn:['#6b5742','#725d47','#7a634c'],damp:['#423426','#483a2b','#4e3f2f'],st:['#8a7862','#6a5a48'],cl:['#75604a','#57462f'],pit:['#2b2118']};
+  const HOLE={base:['#372b20','#3e3124','#453729','#4b3c2d'],worn:['#4e3e2c','#554430','#5a4934'],damp:['#2a2119','#2f251b','#34291e'],st:['#5d5244','#494036'],cl:['#514230','#3b2f22'],pit:['#19130d']};
+  const STEPS=12,PAL=[];for(let q=0;q<=STEPS;q++){const o={};for(const k in FAR)o[k]=FAR[k].map((h,i)=>{const a=rgb(h),b=rgb(HOLE[k][i]),v=a.map((c,j)=>Math.round(c+(b[j]-c)*q/STEPS));return((255<<24)|(v[2]<<16)|(v[1]<<8)|v[0])>>>0});PAL.push(o)}
+  const big=noiseGrid(W+64,H+64,40,1001),mid=noiseGrid(W+64,H+64,14,1002),sml=noiseGrid(W+64,H+64,4.5,1003),wet=noiseGrid(W+64,H+64,24,1004),jit=noiseGrid(W+64,H+64,2.5,1005);
+  const near=(x,y)=>{const d=(Math.hypot(x-hx,(y-hy)*1.2)/T-2.5+(mid(x,y)-0.5)*2.5)/9;return d<=0?1:d>=1?0:1-d*d*(3-2*d)}; // 1 at the hole, 0 from about 11 tiles out
+  const pal=(x,y)=>PAL[Math.round(near(x,y)*STEPS)],creep=[G2P.worn.map(tun2Pack),G2P.dry.map(tun2Pack)];
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(notR[i])continue;const P=pal(x,y),yy=y*1.35,path=at[i]===pi;
+    const b=big(x,yy),m=mid(x,yy),s=sml(x,yy),e=dE[i],ed=(path?0.8:1.3)+m*(path?2:3.4)+(jit(x,y)-0.5)*1.4;
+    if(e<ed&&e<(path?3:4.5)){d32[i]=creep[b>0.5?0:1][(s*3.99)|0];continue}           // grass creeping in, as today
+    let v=b*0.5+m*0.5+(s-0.5)*0.26,c=P.base[v<0.38?0:v<0.5?1:v<0.62?2:3];
+    if(e<ed+(path?0.7:2.2))c=P.base[0];                                                        // a soft broken lip under the grass
+    else{const w=m*0.6+big(x+90,yy+40)*0.55+(s-0.5)*0.2;if(e>(path?3:5)&&w>0.6)c=P.worn[w>0.76&&s>0.4?2:w>0.67?1:0]; // trodden: patches, never a line
+      const q=wet(x+13,yy)+(s-0.5)*0.22+near(x,y)*0.1;if(e>3&&q>0.76)c=P.damp[q>0.87?0:q>0.81?1:2]}                       // damp hollows, more of them by the hole
+    d32[i]=c}
+  const ok=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&!notR[y*W+x]&&dE[y*W+x]>2;
+  for(let gy=0;gy<H/6;gy++)for(let gx=0;gx<W/8;gx++){const q=ah(gx,gy,1010);if(q>0.55)continue;                                // scrapes: a lit dab over a dark one
+    const x=gx*8+Math.floor(ah(gx,gy,1011)*8),y=gy*6+Math.floor(ah(gx,gy,1012)*6),n=2+Math.floor(ah(gx,gy,1013)*4);
+    for(let k=0;k<n;k++){if(q<0.36&&ok(x+k,y))d32[y*W+x+k]=tun2Shade(d32[y*W+x+k],1.13);if((q>0.2||k>0)&&ok(x+k,y+1))d32[(y+1)*W+x+k]=tun2Shade(d32[(y+1)*W+x+k],0.82)}}
+  const put=(x,y,c)=>{if(ok(x,y))d32[y*W+x]=c};
+  for(let gy=0;gy<H/11;gy++)for(let gx=0;gx<W/11;gx++){const q=ah(gx,gy,1020),x=gx*11+Math.floor(ah(gx,gy,1021)*11),y=gy*11+Math.floor(ah(gx,gy,1022)*11);if(!ok(x,y))continue; // clods and pebbles, kicked to the sides
+    if(q>(dE[y*W+x]<7?0.5:0.16))continue;const P=pal(x,y),n=1+Math.floor(ah(gx,gy,1023)*4);
+    for(let k=0;k<n;k++){const px=x+Math.floor((ah(gx+k,gy,1024)-0.5)*10),py=y+Math.floor((ah(gx,gy+k,1025)-0.5)*7),z=ah(gx+k*7,gy,1026),C=z<0.35?P.st:P.cl;
+      put(px,py,C[0]);if(z>0.12)put(px+1,py,z>0.6?C[0]:C[1]);if(z>0.75){put(px,py-1,C[0]);put(px+2,py,C[1])}put(px,py+1,P.pit[0]);if(z>0.12)put(px+1,py+1,P.pit[0])}}
+}
 function g2Road(A,types,at,d32,W,H){
-  if(!g2RoadOn(A))return;const ri=types.indexOf('road'),pi=types.indexOf('dirt_path');if(ri<0&&pi<0)return;
+  if(!g2RoadOn(A))return;if(ROAD3&&A.id==='crossroads')return g3Road(A,types,at,d32,W,H);const ri=types.indexOf('road'),pi=types.indexOf('dirt_path');if(ri<0&&pi<0)return;
   const pack=h=>(255<<24)|(parseInt(h.slice(5,7),16)<<16)|(parseInt(h.slice(3,5),16)<<8)|parseInt(h.slice(1,3),16);
   const C={base:['#5f4d3d','#5c4b3b','#614f3e','#5d4c3c'].map(pack),dust:['#75604d','#77624f','#735f4c','#76614e'].map(pack),
     damp:['#6a5644','#685543','#6b5745','#695644'].map(pack),grit:pack('#5d4b3b'),wet:pack('#4e3f32'),scuff:pack('#7e6955'),pit:pack('#43352a'),lit:pack('#74604d'),peb:pack('#8c7c6a'),peb2:pack('#6f6152'),

@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 26',items:[
+    'The black horse has black legs now, with just a thin pale band above each hoof.',
     'New version (Godot): play together on two phones. Menu, Group: one taps Host, the other taps Join and the 4 letters. Go anywhere, together or apart; in the same area you fight the same monsters (tougher for two), bosses and Dungeon 1 included, and you both get the experience and your own loot.',
   ]},
   {date:'Dec 25',items:[

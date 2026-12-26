@@ -1,5 +1,26 @@
 [
  {
+  "version": "v0.977",
+  "date": "2026-12-26",
+  "lane": "art2",
+  "tag": "Road",
+  "file": "v0.977-road-tunnel-dirt.gif",
+  "title": "DRAFT: the road to Gnawbone's hole: today on top, tunnel dirt below",
+  "note": "Darker and muddier the closer you get to the hole, paler back at the crossroads. The grass is unchanged; it looks right beside it.",
+  "ask": [
+   "1. Use this dirt for every road and path in Zone 1? My pick: yes, and leave the grass as it is."
+  ]
+ },
+ {
+  "version": "v0.977",
+  "date": "2026-12-26",
+  "lane": "art2",
+  "tag": "Horses",
+  "file": "v0.977-horse-black.gif",
+  "title": "FIXED: the black horse has black legs",
+  "note": "A thin off-white ankle just above each hoof, and grey hooves so his feet still read."
+ },
+ {
   "file": "v0.956-old3-graveb-belltower.gif",
   "title": "DRAFT: Graveyard: the bell tower (old left, new right)",
   "version": "v0.956",
@@ -297,7 +318,9 @@
   "note": "Real game, true light. His back runs away behind him, all four legs show, hooves point straight ahead, and a lifted leg folds up under him.",
   "ask": [
    "1. Are the front and back views right now, hooves included? My pick: yes."
-  ]
+  ],
+  "passed": true,
+  "answered": true
  },
  {
   "version": "v0.951",
@@ -306,7 +329,8 @@
   "tag": "Horses",
   "file": "v0.951-horse-colours.gif",
   "title": "IN GAME: the four horses you can ride, black one bottom right",
-  "note": "Chestnut, bay, grey, and the new black with an off-white mane, tail, blaze and socks. Same ride, same speed."
+  "note": "Chestnut, bay, grey, and the new black with an off-white mane, tail, blaze and socks. Same ride, same speed.",
+  "passed": true
  },
  {
   "version": "v0.951",
@@ -315,7 +339,8 @@
   "tag": "Horses",
   "file": "v0.951-horse-picker.png",
   "title": "IN GAME: pick your horse at the stable master",
-  "note": "Tap a picture to change it, as often as you like. Your friends see your colour too. Saddle colours can go here later."
+  "note": "Tap a picture to change it, as often as you like. Your friends see your colour too. Saddle colours can go here later.",
+  "passed": true
  },
  {
   "version": "v0.951",
@@ -324,7 +349,8 @@
   "tag": "Horses",
   "file": "v0.951-horse-paddock.gif",
   "title": "FIXED: the paddock horses really walk now",
-  "note": "You were right, they never got anywhere: an old rule cancelled every step because the two stood too close together. Now each step covers ground."
+  "note": "You were right, they never got anywhere: an old rule cancelled every step because the two stood too close together. Now each step covers ground.",
+  "passed": true
  },
  {
   "version": "v0.950",
@@ -343,7 +369,8 @@
   "tag": "Your notes",
   "file": "v0.950-monk-prior.gif",
   "title": "FIXED: the Drowned Prior's fight, with drowned monks",
-  "note": "The skeleton and the zombie beside him are gone; the dead he raises are monks too."
+  "note": "The skeleton and the zombie beside him are gone; the dead he raises are monks too.",
+  "passed": true
  },
  {
   "version": "v0.950",
@@ -352,7 +379,8 @@
   "tag": "Your notes",
   "file": "v0.950-monk-cistern.gif",
   "title": "FIXED: the cistern, all six are drowned monks",
-  "note": "Two of them were skeletons; now everyone in the pool room is a monk."
+  "note": "Two of them were skeletons; now everyone in the pool room is a monk.",
+  "passed": true
  },
  {
   "version": "v0.950",
@@ -361,7 +389,8 @@
   "tag": "Your notes",
   "file": "v0.950-boar-tail.gif",
   "title": "FIXED: the Boar Boss wiggles his tail as he dies",
-  "note": "He drops to his belly, the tail flicks up and down three times, each slower, then goes limp."
+  "note": "He drops to his belly, the tail flicks up and down three times, each slower, then goes limp.",
+  "passed": true
  },
  {
   "version": "v0.947",
@@ -4286,7 +4315,8 @@
   "tag": "Monsters in 8 directions",
   "file": "v0.626-bride-ingame.mp4",
   "title": "LIVE: the Weeping Bride",
-  "note": "In the game. She turns to you and glides in all 8 directions, and the long claws come out when she attacks."
+  "note": "In the game. She turns to you and glides in all 8 directions, and the long claws come out when she attacks.",
+  "passed": true
  },
  {
   "version": "v0.626",
@@ -4295,7 +4325,8 @@
   "tag": "Monsters in 8 directions",
   "file": "v0.626-bride-wail.mp4",
   "title": "LIVE: the Bride's wail",
-  "note": "In the game. At half health she wails and two of her dead climb out of the ground, now with their own 8 directions too."
+  "note": "In the game. At half health she wails and two of her dead climb out of the ground, now with their own 8 directions too.",
+  "passed": true
  },
  {
   "version": "v0.624",
@@ -4848,7 +4879,8 @@
   "ask": [
    "Are these the middle ground you wanted? I'd ship them as they are. Answer \"ship\", \"longer\" or \"shorter\"."
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.620",
@@ -4857,7 +4889,8 @@
   "tag": "Monsters in 8 directions",
   "file": "v0.620-king-headless-ingame.mp4",
   "title": "LIVE: the Skeleton King, headless",
-  "note": "In the game. The head looks where he walks, and at you when he attacks."
+  "note": "In the game. The head looks where he walks, and at you when he attacks.",
+  "passed": true
  },
  {
   "version": "v0.620",
@@ -4866,7 +4899,8 @@
   "tag": "Monsters in 8 directions",
   "file": "v0.620-king-ingame.mp4",
   "title": "LIVE: the Skeleton King, head on",
-  "note": "In the game. He turns to you from every side, for his Bone Throw too."
+  "note": "In the game. He turns to you from every side, for his Bone Throw too.",
+  "passed": true
  },
  {
   "version": "v0.620",
@@ -4875,7 +4909,8 @@
   "tag": "Monsters in 8 directions",
   "file": "v0.620-king-stroll.mp4",
   "title": "LIVE: the King strolling, head pop and all",
-  "note": "In the game. Out of a fight he keeps popping his head off as he walks, now in every direction."
+  "note": "In the game. Out of a fight he keeps popping his head off as he walks, now in every direction.",
+  "passed": true
  },
  {
   "version": "v0.620",
@@ -4884,7 +4919,8 @@
   "tag": "Monsters in 8 directions",
   "file": "v0.620-corpse-ingame.mp4",
   "title": "LIVE: the shambling corpse",
-  "note": "In the game. The two-armed grab, the shamble and his sag, in every direction."
+  "note": "In the game. The two-armed grab, the shamble and his sag, in every direction.",
+  "passed": true
  },
  {
   "version": "v0.620",
@@ -4897,7 +4933,8 @@
   "ask": [
    "Is that often enough to notice, or should it look around more? I'd leave it."
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.620",
@@ -4906,7 +4943,8 @@
   "tag": "The Seeing Stone",
   "file": "v0.620-orb-live.gif",
   "title": "LIVE: the eye in the stone, your pick",
-  "note": "In the game. It's also in the wizard's window and on the banner when he gives it to you."
+  "note": "In the game. It's also in the wizard's window and on the banner when he gives it to you.",
+  "passed": true
  },
  {
   "version": "v0.615",
@@ -5151,7 +5189,8 @@
   "tag": "The Seeing Stone as pixel art",
   "file": "v0.612-orb-a.gif",
   "title": "TAKE A: plain stone, chunky pixels",
-  "note": "Draft, not in the game. Its pixels are the same size as your portrait's. Two seconds at rest, then the pulse you'd see when a quest is ready to turn in. No blur anywhere: the pulse is three drawn pictures."
+  "note": "Draft, not in the game. Its pixels are the same size as your portrait's. Two seconds at rest, then the pulse you'd see when a quest is ready to turn in. No blur anywhere: the pulse is three drawn pictures.",
+  "passed": true
  },
  {
   "version": "v0.612",
@@ -5164,7 +5203,8 @@
   "ask": [
    "Should the wizard's stone have an eye at all? It would hint that it's tied to the eye inside Malrec."
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.612",
@@ -5173,7 +5213,8 @@
   "tag": "The Seeing Stone as pixel art",
   "file": "v0.612-orb-c.gif",
   "title": "TAKE C: held by an iron claw",
-  "note": "Draft, not in the game. The same smaller pixels, with a claw in the iron grey of the frame above it."
+  "note": "Draft, not in the game. The same smaller pixels, with a claw in the iron grey of the frame above it.",
+  "passed": true
  },
  {
   "version": "v0.612",
@@ -5182,7 +5223,8 @@
   "tag": "The Seeing Stone as pixel art",
   "file": "v0.612-orb-today.gif",
   "title": "TODAY: the smooth one",
-  "note": "In the game now, to compare with."
+  "note": "In the game now, to compare with.",
+  "passed": true
  },
  {
   "version": "v0.612",
@@ -5198,7 +5240,8 @@
    "v0.612-orb-b.gif",
    "v0.612-orb-c.gif"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.612",
@@ -5207,7 +5250,8 @@
   "tag": "Item pictures",
   "file": "v0.612-king-items.gif",
   "title": "The last 19 item pictures",
-  "note": "In the game. Names before, pictures after (16 fit in one bag). The Skeleton King's old pieces in his bone and violet, and Greyfang's Ruff. None of these drop any more, so only older characters have them."
+  "note": "In the game. Names before, pictures after (16 fit in one bag). The Skeleton King's old pieces in his bone and violet, and Greyfang's Ruff. None of these drop any more, so only older characters have them.",
+  "passed": true
  },
  {
   "version": "v0.602",
@@ -5350,7 +5394,8 @@
   "ask": [
    "Does the sword arm stay put now, and is his chest turned far enough?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.597",
@@ -5359,7 +5404,8 @@
   "tag": "Monsters in 8 directions",
   "file": "v0.597-king-headless-walk.gif",
   "title": "ROUND 2: the Skeleton King, headless, walking",
-  "note": "The same fixes with his head off. The head he holds up looks the way he walks."
+  "note": "The same fixes with his head off. The head he holds up looks the way he walks.",
+  "passed": true
  },
  {
   "version": "v0.597",
@@ -5368,7 +5414,8 @@
   "tag": "Monsters in 8 directions",
   "file": "v0.597-king-stand.gif",
   "title": "ROUND 2: the Skeleton King, standing",
-  "note": "The same new shoulders and chest."
+  "note": "The same new shoulders and chest.",
+  "passed": true
  },
  {
   "version": "v0.597",
@@ -5377,7 +5424,8 @@
   "tag": "Monsters in 8 directions",
   "file": "v0.597-king-attack.gif",
   "title": "ROUND 2: the Skeleton King, swinging",
-  "note": "You liked the swing, so it moves the same. Only his side-on body changed, to match the walk."
+  "note": "You liked the swing, so it moves the same. Only his side-on body changed, to match the walk.",
+  "passed": true
  },
  {
   "version": "v0.597",
@@ -5386,7 +5434,8 @@
   "tag": "Monsters in 8 directions",
   "file": "v0.597-king-headless-attack.gif",
   "title": "ROUND 2: the Skeleton King, headless swing",
-  "note": "Same swing. Your pick: when he attacks, the head looks right at the player. He turns to face you to rip his head off and to die (your OK)."
+  "note": "Same swing. Your pick: when he attacks, the head looks right at the player. He turns to face you to rip his head off and to die (your OK).",
+  "passed": true
  },
  {
   "version": "v0.597",
@@ -5395,7 +5444,8 @@
   "tag": "Monsters in 8 directions",
   "file": "v0.597-king-headless-stand.gif",
   "title": "ROUND 2: the Skeleton King, headless, standing",
-  "note": "All eight ways."
+  "note": "All eight ways.",
+  "passed": true
  },
  {
   "version": "v0.597",
@@ -5408,7 +5458,8 @@
   "ask": [
    "Do the shoulders fix him walking away from you?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.597",
@@ -5421,7 +5472,8 @@
   "ask": [
    "Does the grab away from you (top left) read?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.597",
@@ -5430,7 +5482,8 @@
   "tag": "Monsters in 8 directions",
   "file": "v0.597-corpse-stand.gif",
   "title": "ROUND 2: the shambling corpse, standing",
-  "note": "He sags and his head lolls (your OK)."
+  "note": "He sags and his head lolls (your OK).",
+  "passed": true
  },
  {
   "version": "v0.597",
@@ -5443,7 +5496,8 @@
   "ask": [
    "Dainty enough, and do the claws show?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.592",
@@ -5478,7 +5532,8 @@
   "ask": [
    "Does the gate feel like one place now?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.597",
@@ -5487,7 +5542,8 @@
   "tag": "Borders, 1 for 1",
   "file": "v0.592-wolfwood-walk.mp4",
   "title": "LIVE: graveyard up to Wolfwood and back",
-  "note": "The stretch of path you used to skip is there now. Same trees, road and light on both sides, and you see the wolves before you cross."
+  "note": "The stretch of path you used to skip is there now. Same trees, road and light on both sides, and you see the wolves before you cross.",
+  "passed": true
  },
  {
   "version": "v0.592",
@@ -5496,7 +5552,8 @@
   "tag": "Monsters in 8 directions",
   "file": "v0.592-corpse-walk.gif",
   "title": "DRAFT: the shambling corpse, walking",
-  "note": "Laid out like a compass: top walks away from you, bottom toward you. One good leg steps, the bare foot drags. Bottom right is today's picture, unchanged."
+  "note": "Laid out like a compass: top walks away from you, bottom toward you. One good leg steps, the bare foot drags. Bottom right is today's picture, unchanged.",
+  "passed": true
  },
  {
   "version": "v0.592",
@@ -5509,7 +5566,8 @@
   "ask": [
    "One-armed claw, or should he grab with both arms?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.592",
@@ -5522,7 +5580,8 @@
   "ask": [
    "Keep the sag and head loll, or should he stand still?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.592",
@@ -5531,7 +5590,8 @@
   "tag": "Monsters in 8 directions",
   "file": "v0.592-king-walk.gif",
   "title": "DRAFT: the Skeleton King, walking",
-  "note": "Sword in his right hand now, so facing you he is today's picture flipped. From behind you see the whole cape."
+  "note": "Sword in his right hand now, so facing you he is today's picture flipped. From behind you see the whole cape.",
+  "passed": true
  },
  {
   "version": "v0.592",
@@ -5540,7 +5600,8 @@
   "tag": "Monsters in 8 directions",
   "file": "v0.592-king-attack.gif",
   "title": "DRAFT: the Skeleton King, swinging",
-  "note": "Four directions, at game speed."
+  "note": "Four directions, at game speed.",
+  "passed": true
  },
  {
   "version": "v0.592",
@@ -5553,7 +5614,8 @@
   "ask": [
    "When he walks away from you, should the head look forward (as drawn) or back at you?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.592",
@@ -5566,7 +5628,8 @@
   "ask": [
    "He would turn to face you to rip his head off and to die, since those are only drawn from the front. Fine?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.592",
@@ -5575,7 +5638,8 @@
   "tag": "Monsters in 8 directions",
   "file": "v0.592-king-headless-stand.gif",
   "title": "DRAFT: the Skeleton King, headless, standing",
-  "note": "All eight ways."
+  "note": "All eight ways.",
+  "passed": true
  },
  {
   "version": "v0.592",
@@ -5588,7 +5652,8 @@
   "ask": [
    "From behind she is a plain veil. Leave it, or add something like a ribbon or dead roses?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.592",
@@ -5597,7 +5662,8 @@
   "tag": "Monsters in 8 directions",
   "file": "v0.592-bride-attack.gif",
   "title": "DRAFT: the Weeping Bride, clawing",
-  "note": "Both hands, right hand leading. Left side is her own drawing, not a mirror."
+  "note": "Both hands, right hand leading. Left side is her own drawing, not a mirror.",
+  "passed": true
  },
  {
   "version": "v0.592",
@@ -5606,7 +5672,8 @@
   "tag": "Monsters in 8 directions",
   "file": "v0.592-bride-stand.gif",
   "title": "DRAFT: the Weeping Bride, standing",
-  "note": "Her tear and tatters in every view."
+  "note": "Her tear and tatters in every view.",
+  "passed": true
  },
  {
   "version": "v0.589",
@@ -5669,7 +5736,8 @@
   "tag": "The bell tower",
   "file": "v0.587-bell-live.mp4",
   "title": "LIVE: your bell, between middle and slow",
-  "note": "Four rings, one every swing, 1.65 seconds apart. Sound on; it is louder here than in the game."
+  "note": "Four rings, one every swing, 1.65 seconds apart. Sound on; it is louder here than in the game.",
+  "passed": true
  },
  {
   "version": "v0.586",
@@ -5678,7 +5746,8 @@
   "tag": "The bell tower",
   "file": "v0.586-bell-quick.mp4",
   "title": "DRAFT 1, quick: 7 short rings",
-  "note": "One ring every swing, 0.8 seconds apart. This is the one you leaned toward. Sound on; all three are louder here than in the game."
+  "note": "One ring every swing, 0.8 seconds apart. This is the one you leaned toward. Sound on; all three are louder here than in the game.",
+  "passed": true
  },
  {
   "version": "v0.586",
@@ -5687,7 +5756,8 @@
   "tag": "The bell tower",
   "file": "v0.586-bell-middle.mp4",
   "title": "DRAFT 2, middle: 5 rings",
-  "note": "One ring every swing, 1.2 seconds apart. Each ring lasts a bit longer."
+  "note": "One ring every swing, 1.2 seconds apart. Each ring lasts a bit longer.",
+  "passed": true
  },
  {
   "version": "v0.586",
@@ -5696,7 +5766,8 @@
   "tag": "The bell tower",
   "file": "v0.586-bell-slow.mp4",
   "title": "DRAFT 3, slow: 3 long rings",
-  "note": "One ring every swing, 2.1 seconds apart. The long ring you know; the bell swings slowly to match it."
+  "note": "One ring every swing, 2.1 seconds apart. The long ring you know; the bell swings slowly to match it.",
+  "passed": true
  },
  {
   "version": "v0.586",
@@ -5713,7 +5784,8 @@
    "v0.586-bell-middle.mp4",
    "v0.586-bell-slow.mp4"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.586",
@@ -5726,7 +5798,8 @@
   "ask": [
    "Does the swing away from you (top left) read now?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.586",
@@ -5735,7 +5808,8 @@
   "tag": "Monsters in 8 directions",
   "file": "v0.586-skel-ingame.mp4",
   "title": "LIVE: the crypt skeleton in the game",
-  "note": "He walks all eight ways and swings up, down, left or right. You jump from side to side on purpose."
+  "note": "He walks all eight ways and swings up, down, left or right. You jump from side to side on purpose.",
+  "passed": true
  },
  {
   "version": "v0.585",
@@ -5748,7 +5822,8 @@
   "ask": [
    "Happy with him? Then the rest of the undead get the same: the shambling corpse, the Skeleton King and the Weeping Bride."
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.585",
@@ -5761,7 +5836,8 @@
   "ask": [
    "He holds his sword in his left hand, as in today's picture. Keep him left-handed, or right-handed like the players?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.585",
@@ -5774,7 +5850,8 @@
   "ask": [
    "Does the swing away from you (top left) read as a hit?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.585",
@@ -5787,7 +5864,8 @@
   "ask": [
    "Does this one feel like one place too?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.585",
@@ -5796,7 +5874,8 @@
   "tag": "1 for 1 borders",
   "file": "v0.585-graveyard-back.mp4",
   "title": "LIVE: and back to the crossroads",
-  "note": "The road, the trees and the lantern are in view before you cross. You can also wade over along the creek."
+  "note": "The road, the trees and the lantern are in view before you cross. You can also wade over along the creek.",
+  "passed": true
  },
  {
   "version": "v0.585",
@@ -5809,7 +5888,8 @@
   "ask": [
    "Big enough a swing, or wilder?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.582",
@@ -6116,7 +6196,8 @@
   "ask": [
    "Is it clear enough that you cannot fight them until you cross?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.578",
@@ -6125,7 +6206,8 @@
   "tag": "1 for 1 borders",
   "file": "v0.578-border-mobs-chase.gif",
   "title": "LIVE: a wolf chases you out",
-  "note": "You cross back and it turns round and walks home to its pack. Before, it vanished."
+  "note": "You cross back and it turns round and walks home to its pack. Before, it vanished.",
+  "passed": true
  },
  {
   "version": "v0.578",
@@ -6138,7 +6220,8 @@
   "ask": [
    "Does it feel like one place, like the crossroads one?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.578",
@@ -6147,7 +6230,8 @@
   "tag": "Town windows",
   "file": "v0.578-mount-button.png",
   "title": "LIVE: the Mount button, placeholder",
-  "note": "Slim, under the sword and Menu, only once you own a horse. Left: on foot. Middle: riding, with a light edge. Right: phone held sideways."
+  "note": "Slim, under the sword and Menu, only once you own a horse. Left: on foot. Middle: riding, with a light edge. Right: phone held sideways.",
+  "passed": true
  },
  {
   "version": "v0.578",
@@ -6160,7 +6244,8 @@
   "ask": [
    "Does his window match the rest now?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.578",
@@ -6173,7 +6258,8 @@
   "ask": [
    "The \"Hear the wizard again\" button repeats the quest story. Keep it?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.578",
@@ -6182,7 +6268,8 @@
   "tag": "The wizard's walk",
   "file": "v0.578-wizwalk-views.gif",
   "title": "His old walk is back",
-  "note": "Feet and limp exactly as they were before the change."
+  "note": "Feet and limp exactly as they were before the change.",
+  "passed": true
  },
  {
   "version": "v0.573",
@@ -6244,7 +6331,8 @@
    "Is this what you meant? Then Wolfwood to the chapel is next.",
    "Wolves still appear about 5 steps ahead the moment you cross. Should you see them before you get there?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.570",
@@ -6253,7 +6341,8 @@
   "tag": "1 for 1 borders",
   "file": "v0.570-border-back.gif",
   "title": "LIVE: and back to the crossroads",
-  "note": "The bridge and the creek are in view before you cross."
+  "note": "The bridge and the creek are in view before you cross.",
+  "passed": true
  },
  {
   "version": "v0.570",
@@ -6266,7 +6355,8 @@
   "ask": [
    "The stable master talks in the panel and also has a quote inside his window. Take out the quote in the window?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.570",
@@ -6275,7 +6365,8 @@
   "tag": "Deer and rabbits",
   "file": "v0.570-rabbit.gif",
   "title": "LIVE: a rabbit hides and comes back",
-  "note": "Bolts into the trees, hides, hops back out, sniffs, settles. Filmed brighter than the game; time away shortened."
+  "note": "Bolts into the trees, hides, hops back out, sniffs, settles. Filmed brighter than the game; time away shortened.",
+  "passed": true
  },
  {
   "version": "v0.570",
@@ -6288,7 +6379,8 @@
   "ask": [
    "In the real game at night: should deer and rabbits be a touch lighter?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.570",
@@ -6301,7 +6393,8 @@
   "ask": [
    "Is the limp strong enough going up and down the screen?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.570",
@@ -6310,7 +6403,8 @@
   "tag": "The wizard's walk",
   "file": "v0.570-wizwalk-views.gif",
   "title": "All four ways together",
-  "note": "East and west have not changed."
+  "note": "East and west have not changed.",
+  "passed": true
  },
  {
   "version": "v0.564",
@@ -6491,7 +6585,8 @@
    "His lines also stay in the chat log, as today. Keep that, or panel only?",
    "Happy with it? Then everyone else in town gets the same panel."
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.559",
@@ -6504,7 +6599,8 @@
   "ask": [
    "Does his walk look right, so Code can build the tutorial on it?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.559",
@@ -6517,7 +6613,8 @@
   "ask": [
    "When he stops he always turns to face you. Fine?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.559",
@@ -6530,7 +6627,8 @@
   "ask": [
    "Do the crows show up well enough in the dark graveyard?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.559",
@@ -6539,7 +6637,8 @@
   "tag": "Crows",
   "file": "v0.559-crow-ground.gif",
   "title": "LIVE: a crow on the ground",
-  "note": "Crossroads. Its shadow stays on the ground as it climbs. Time away shortened."
+  "note": "Crossroads. Its shadow stays on the ground as it climbs. Time away shortened.",
+  "passed": true
  },
  {
   "version": "v0.559",
@@ -6552,7 +6651,8 @@
   "ask": [
    "The sitting crow is the old picture. Redraw it to match the new flying ones?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.559",
@@ -6565,7 +6665,8 @@
   "ask": [
    "Clear enough, or a touch darker?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.559",
@@ -6578,7 +6679,8 @@
   "ask": [
    "Does it feel like one place now, so the other entrances get the same treatment?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.559",
@@ -6587,7 +6689,8 @@
   "tag": "Zone entrances",
   "file": "v0.559-entrance-back.gif",
   "title": "LIVE: and walking back",
-  "note": "Same road, same trees, the other way."
+  "note": "Same road, same trees, the other way.",
+  "passed": true
  },
  {
   "version": "v0.545",
@@ -6898,7 +7001,8 @@
   "tag": "Rare spawns",
   "file": "v0.531-rares-lit.gif",
   "title": "Rare spawns: lit like before, no glowing shadow",
-  "note": "The Weeping Bride, the Ashen Acolyte, the Pale Rat and Old Scar. The rim is gone; the old soft light is back; only the glowing oval over the shadow was removed."
+  "note": "The Weeping Bride, the Ashen Acolyte, the Pale Rat and Old Scar. The rim is gone; the old soft light is back; only the glowing oval over the shadow was removed.",
+  "passed": true
  },
  {
   "version": "v0.530",
@@ -6911,7 +7015,8 @@
   "ask": [
    "Is the rim the right strength, or softer?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.530",
@@ -6920,7 +7025,8 @@
   "tag": "Zone edges",
   "file": "v0.530-edge-graveyard-east.gif",
   "title": "Graveyard, the road east: before and after",
-  "note": "The road to the Crossroads runs on; the flipped copies of the paths below the fence are gone."
+  "note": "The road to the Crossroads runs on; the flipped copies of the paths below the fence are gone.",
+  "passed": true
  },
  {
   "version": "v0.530",
@@ -6929,7 +7035,8 @@
   "tag": "Zone edges",
   "file": "v0.530-edge-road-west.gif",
   "title": "Crossroads, the road west: before and after",
-  "note": "The other side of the same border. Road and creek sit on the same line on both sides."
+  "note": "The other side of the same border. Road and creek sit on the same line on both sides.",
+  "passed": true
  },
  {
   "version": "v0.530",
@@ -6938,7 +7045,8 @@
   "tag": "Zone edges",
   "file": "v0.530-edge-creek.gif",
   "title": "Crossroads, the creek toward the graveyard: before and after",
-  "note": "The Marsh water seeps on west into the graveyard, as picked in the geography pass."
+  "note": "The Marsh water seeps on west into the graveyard, as picked in the geography pass.",
+  "passed": true
  },
  {
   "version": "v0.530",
@@ -6947,7 +7055,8 @@
   "tag": "Zone edges",
   "file": "v0.530-edge-wolfwood-north.gif",
   "title": "Wolfwood, the road to the chapel: before and after",
-  "note": "The road now bends west past the border, the way it does inside the Ruined Chapel."
+  "note": "The road now bends west past the border, the way it does inside the Ruined Chapel.",
+  "passed": true
  },
  {
   "version": "v0.530",
@@ -6956,7 +7065,8 @@
   "tag": "Zone edges",
   "file": "v0.530-edge-rat-den.gif",
   "title": "Gnawbone's den: before and after",
-  "note": "The upside-down second den below the map is gone; solid dark rock instead."
+  "note": "The upside-down second den below the map is gone; solid dark rock instead.",
+  "passed": true
  },
  {
   "file": "v0.529-rat-tunnel-wade.gif",
@@ -7041,7 +7151,8 @@
    "Does it now read as \"I can't go there\"? If yes, I do the same for the other outdoor areas.",
    "Is the tree line natural enough, or too much of a wall?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.526",
@@ -7054,7 +7165,8 @@
   "ask": [
    "Does the bending road read as the way out?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.526",
@@ -7063,7 +7175,8 @@
   "tag": "Pilot: zone edges",
   "file": "v0.526-edgewest.gif",
   "title": "Chapel, west side: before and after",
-  "note": "The second copy of the path on the far left is gone."
+  "note": "The second copy of the path on the far left is gone.",
+  "passed": true
  },
  {
   "version": "v0.526",
@@ -7076,7 +7189,8 @@
   "ask": [
    "The glow also lit her up, so the Weeping Bride is dimmer now. Right, or should a ghost keep a light of her own?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "file": "v0.521-town-stall.gif",
@@ -7210,8 +7324,8 @@
   "lane": "animation",
   "note": "Your v0.226 notes, fixed. Attacks: skeletons one sword per frame, Greyfang bite with a wind-up, Old Scar whole, Prior's lantern stays on his arm. Weapons now tilt as clean straight lines (Magician, Warrior, Paladin, Shaman); Paladin mace head tilts all the way, spear tip keeps its shape. Rogue: right stab forward, left dagger reverse grip stabbing down, much slower (0.7 s). Deaths: Gnawbone's head full size, wolves collapse whole with faces down, Greyfang and Old Scar shut jaw and eye, boar fixed, corpse sinks fully.",
   "ask": [
-   "Weapons: do they read as tilted now? The Magician's cast leans the scepter out to 45° (was 20°): too far?",
-   "Biggest scepters (cup and starry orb) had to be redrawn at the 45° tilt: do they still look like themselves?",
+   "Weapons: do they read as tilted now? The Magician's cast leans the scepter out to 45\u00b0 (was 20\u00b0): too far?",
+   "Biggest scepters (cup and starry orb) had to be redrawn at the 45\u00b0 tilt: do they still look like themselves?",
    "Rogue: does the reverse-grip down stab read, and is the new speed right? Once you OK it, Stab goes back to two real hits.",
    "Greyfang's bite: reads now, or should his head lift more like Gnawbone's?",
    "Cleric sideways swat (draft from last round): make it his real attack, or keep the pummel?"
@@ -12499,7 +12613,7 @@
   "date": "2026-11-29",
   "tag": "Character",
   "lane": "animation",
-  "note": "The main dagger now stabs forward. Then the off hand lifts and stabs down at a 45° angle, so the tip lands in the enemy's body, not the ground. He now carries the main dagger in his back hand when standing, so nothing swaps hands. Backstab, Gouge and his other weapon moves use the same forward jab.",
+  "note": "The main dagger now stabs forward. Then the off hand lifts and stabs down at a 45\u00b0 angle, so the tip lands in the enemy's body, not the ground. He now carries the main dagger in his back hand when standing, so nothing swaps hands. Backstab, Gouge and his other weapon moves use the same forward jab.",
   "answered": null,
   "ask": null
  },
@@ -13288,7 +13402,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Mend → open palm raised upright at the chest (a monk's salute), eyes shut, one slow breath (rises a pixel). 0.8 s, no hit. Instant heal, so the heal still lands on the press. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game.",
+  "note": "Mend \u2192 open palm raised upright at the chest (a monk's salute), eyes shut, one slow breath (rises a pixel). 0.8 s, no hit. Instant heal, so the heal still lands on the press. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game.",
   "answered": null,
   "ask": null
  },
@@ -13299,7 +13413,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Flying Kick → crouch, leap in with the front knee chambered, flying side kick at hip height (the hit, held longest), land low in guard. 0.42 s, one hit. The leap covers ground like the dash. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game.",
+  "note": "Flying Kick \u2192 crouch, leap in with the front knee chambered, flying side kick at hip height (the hit, held longest), land low in guard. 0.42 s, one hit. The leap covers ground like the dash. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game.",
   "answered": null,
   "ask": null
  },
@@ -13310,7 +13424,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Tiger Leap → same leap, but a flying knee with both hands reaching in like claws (pouncing). 0.42 s, one hit, a little meaner than the plain kick. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game.",
+  "note": "Tiger Leap \u2192 same leap, but a flying knee with both hands reaching in like claws (pouncing). 0.42 s, one hit, a little meaner than the plain kick. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game.",
   "answered": null,
   "ask": null
  },
@@ -13321,7 +13435,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Crane Kick → the flying side kick, then he lands in the crane stance (standing on one leg, knee up, arms spread like wings) as the stun goes off around him. 0.72 s, one hit. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game.",
+  "note": "Crane Kick \u2192 the flying side kick, then he lands in the crane stance (standing on one leg, knee up, arms spread like wings) as the stun goes off around him. 0.72 s, one hit. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game.",
   "answered": null,
   "ask": null
  },
@@ -13332,7 +13446,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Feign Death → staggers back with an arm flung up, knees go, and he drops flat on his back, head away from the mob (today he just crouches like sitting). Lies there until he moves; then up through the crouch. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game.",
+  "note": "Feign Death \u2192 staggers back with an arm flung up, knees go, and he drops flat on his back, head away from the mob (today he just crouches like sitting). Lies there until he moves; then up through the crouch. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game.",
   "answered": null,
   "ask": null
  },
@@ -13343,7 +13457,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Perfect Split → the same fall; when he stands up he springs straight into an open-palm thrust, which is when the kept mob gets stunned. No damage (stun only). True speed, one loop = one 1.5 s swing gap. Draft only, not in the game.",
+  "note": "Perfect Split \u2192 the same fall; when he stands up he springs straight into an open-palm thrust, which is when the kept mob gets stunned. No damage (stun only). True speed, one loop = one 1.5 s swing gap. Draft only, not in the game.",
   "answered": null,
   "ask": null
  },
@@ -13354,7 +13468,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Still Water → the same fall, but he lies with his hands folded on his chest and breathes slowly (chest rises a pixel every half second) while health comes back. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game.",
+  "note": "Still Water \u2192 the same fall, but he lies with his hands folded on his chest and breathes slowly (chest rises a pixel every half second) while health comes back. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game.",
   "answered": null,
   "ask": null
  },
@@ -13365,7 +13479,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Leg Sweep → drops low with a hand down, sweeps the front leg along the ground and hooks the ankle (the hit and the stun), back up into guard. 0.38 s, one hit. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game.",
+  "note": "Leg Sweep \u2192 drops low with a hand down, sweeps the front leg along the ground and hooks the ankle (the hit and the stun), back up into guard. 0.38 s, one hit. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game.",
   "answered": null,
   "ask": null
  },
@@ -13376,7 +13490,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Flurry → five quick alternating punches at different heights: front, cross with the scroll, front low, cross high, front. 0.55 s. Mismatch: in the game all five hits land at once on the press; to match this the hits would need beats like Rogue Stab. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game.",
+  "note": "Flurry \u2192 five quick alternating punches at different heights: front, cross with the scroll, front low, cross high, front. 0.55 s. Mismatch: in the game all five hits land at once on the press; to match this the hits would need beats like Rogue Stab. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game.",
   "answered": null,
   "ask": null
  },
@@ -13387,7 +13501,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Hundred Fists → the front fist alone fires seven even faster punches, every 0.05 s, leaving pale after-image fists so it looks like a hundred. 0.46 s. Same mismatch as Flurry: the seven hits land at once today. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game.",
+  "note": "Hundred Fists \u2192 the front fist alone fires seven even faster punches, every 0.05 s, leaving pale after-image fists so it looks like a hundred. 0.46 s. Same mismatch as Flurry: the seven hits land at once today. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game.",
   "answered": null,
   "ask": null
  },
@@ -13398,7 +13512,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Whirling Flurry → he spins, punching the mob in front, then turning to punch behind him, six times (each turn shows a square-on beat). 0.62 s. Six punches spread across nearby mobs like the data; same mismatch: the hits land at once today. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game.",
+  "note": "Whirling Flurry \u2192 he spins, punching the mob in front, then turning to punch behind him, six times (each turn shows a square-on beat). 0.62 s. Six punches spread across nearby mobs like the data; same mismatch: the hits land at once today. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game.",
   "answered": null,
   "ask": null
  },
@@ -13409,7 +13523,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Deflect → crossed-arm block in front of the face, a circling parry with the front palm, a bat-away with the scroll hand (scroll upright like a baton), then settles in a high guard. 0.6 s, no hit (Deflect deals no damage, so no counter punch). True speed, one loop = one 1.5 s swing gap. Draft only, not in the game.",
+  "note": "Deflect \u2192 crossed-arm block in front of the face, a circling parry with the front palm, a bat-away with the scroll hand (scroll upright like a baton), then settles in a high guard. 0.6 s, no hit (Deflect deals no damage, so no counter punch). True speed, one loop = one 1.5 s swing gap. Draft only, not in the game.",
   "answered": null,
   "ask": null
  },
@@ -13420,7 +13534,7 @@
   "date": "2026-11-29",
   "tag": "Draft: Monk moves",
   "lane": "animation",
-  "note": "Dragon Strike → the long coil (leans back, knee pulled up high, fist cocked at the hip), then a flat-footed push kick at the belly that throws the mob back (the knockback), held longest. 0.5 s, one big hit. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game.",
+  "note": "Dragon Strike \u2192 the long coil (leans back, knee pulled up high, fist cocked at the hip), then a flat-footed push kick at the belly that throws the mob back (the knockback), held longest. 0.5 s, one big hit. True speed, one loop = one 1.5 s swing gap. Draft only, not in the game.",
   "answered": null,
   "ask": null
  },
@@ -13453,7 +13567,7 @@
    "Casts: I gave the aimed hold (staff tipped at the target) to every spell cast at an enemy, including DoTs, roots, slows, mez, charm and fear. Area spells with no target (Frost Nova, Color Flash) get the raised-high hold. OK?",
    "Empty off hand: casting, the palm sits open on top. Standing, it's a flat palm turned up at the side. Does the standing one read, or should it match the casting one?",
    "Druid's crook: the hook now curls forward on top (it used to curl back behind his head and read as a bent pole), with the glow in the hook. Reads as a shepherd's staff?",
-   "Magician's scepter: straight at 45° on every look now?",
+   "Magician's scepter: straight at 45\u00b0 on every look now?",
    "Bare-handed punches: only the main attack cycles straight, body shot, cross (any class with a shield or off-hand item skips the cross). Other bare-handed abilities still use one plain punch for now. Fine?"
   ],
   "answered": true
@@ -13879,7 +13993,7 @@
    "Greyfang: neck back to normal; the whole wolf rears up and springs in instead. Better? (On the hit his front legs sit tucked under his chest; want them pushed onto your chest?)",
    "Casts: offensive = fast shake, steady hold, fast shake, snap; defensive = raised high, slow steady shake with the glow pulsing in time. Different enough? (The Necromancer clip is a demo: he has no long cast at an enemy today, so Plague is filmed as if it took 2.5 s. Fireball is the real example.)",
    "Off hand while casting: the hand is now one pixel on top of the raised sleeve (crop sheet). Is that the fix you meant?",
-   "Crook: glow now sits on the end of the hook with no hard pixel. On long casts the leaf at the tip lights up bright green (that's the leaf being lit, not a painted pixel). OK, or move the glow just past the leaf into open air? Looks 3–4 also have a small gem inside the hook: keep or remove?",
+   "Crook: glow now sits on the end of the hook with no hard pixel. On long casts the leaf at the tip lights up bright green (that's the leaf being lit, not a painted pixel). OK, or move the glow just past the leaf into open air? Looks 3\u20134 also have a small gem inside the hook: keep or remove?",
    "Punches: robed classes punch with their sleeve, fist bigger on the hit. Warrior, Paladin and Shadow Knight stay bare-armed with the old 2x2 fist. Give them the bigger fist too?",
    "Monk: Crane Kick is now two real hits at half damage each (same total), so both kicks land. OK?"
   ],
@@ -14192,7 +14306,7 @@
   "tag": "Animation: cast hold",
   "file": "v0.257-cast-summon-magician-upright.gif",
   "title": "Magician: Summon Earth, scepter upright for the summon wave",
-  "note": "Left v0.253 (the scepter tilted at 45° while waving), right new: the scepter stands straight up and sways side to side in front of him, like the Necromancer's staff (upright = defensive). His other casts keep the 45° hold.",
+  "note": "Left v0.253 (the scepter tilted at 45\u00b0 while waving), right new: the scepter stands straight up and sways side to side in front of him, like the Necromancer's staff (upright = defensive). His other casts keep the 45\u00b0 hold.",
   "answered": null,
   "ask": null
  },
@@ -14364,7 +14478,7 @@
   "tag": "Animation: cast hold",
   "file": "v0.267-magician-like-necro.gif",
   "title": "Magician: scepter held and cast exactly like the Necromancer's staff",
-  "note": "Left before, right new. Standing: scepter straight up. Summon Earth: raised upright, slow side-to-side wave, upright lift. Elemental Lash: tipped at the target at the Necromancer's angle. Flame Shield (buff): straight up and hold. No 45° tilt anywhere.",
+  "note": "Left before, right new. Standing: scepter straight up. Summon Earth: raised upright, slow side-to-side wave, upright lift. Elemental Lash: tipped at the target at the Necromancer's angle. Flame Shield (buff): straight up and hold. No 45\u00b0 tilt anywhere.",
   "answered": null,
   "ask": null
  },
@@ -14398,7 +14512,7 @@
   "date": "2026-11-29",
   "tag": "Showcase video",
   "lane": "showcase",
-  "note": "52 s vertical, music back on (owner: keep the teaser soundtrack). Group fight on Gnawbone (real bots as multiplayer players) → Monk alone → Monk vs wolves → gear tiers → horses → dynamic spells (Magician summon, Frost Bolt, Druid heal, Bard songs) → group walk → group on Greyfang, the Bellringer and the Drowned Prior → Oren's Heart. Malrec held back until his pass.",
+  "note": "52 s vertical, music back on (owner: keep the teaser soundtrack). Group fight on Gnawbone (real bots as multiplayer players) \u2192 Monk alone \u2192 Monk vs wolves \u2192 gear tiers \u2192 horses \u2192 dynamic spells (Magician summon, Frost Bolt, Druid heal, Bard songs) \u2192 group walk \u2192 group on Greyfang, the Bellringer and the Drowned Prior \u2192 Oren's Heart. Malrec held back until his pass.",
   "answered": null,
   "ask": null
  },
@@ -14668,7 +14782,8 @@
    "Does it read as a horse coming toward you?",
    "Bay: its dark mane barely shows on the dark coat. Fine, or lighten it a touch?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.274",
@@ -14683,7 +14798,8 @@
    "Bay: black tail plus black legs make the bottom half dark. Right for a bay, or lighten the tail a little?",
    "Grey: are the rump dapples too busy?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.274",
@@ -14697,7 +14813,8 @@
    "The horse's head covers the rider's chest. Fine, or sit the rider higher so more of the body shows?",
    "OK without reins on this view?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.274",
@@ -14711,7 +14828,8 @@
    "Does each rider's back read as the same character?",
    "Weapons swap to the other side from behind (like real life). Keep, or keep them on the same side as the front?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.274",
@@ -14725,7 +14843,8 @@
    "Is 60 degrees the right point to switch, or should it go front/back sooner?",
    "The switch is instant (no in-between turning frame). Fine?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.274",
@@ -14736,7 +14855,8 @@
   "title": "How the turns will work (Wizard)",
   "note": "Same loop with the Wizard, to see a tall hat from both sides.",
   "answered": true,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.274",
@@ -14756,7 +14876,8 @@
    "v0.274-horse-turning-druid.gif",
    "v0.274-horse-turning-wizard.gif"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.275",
@@ -14771,7 +14892,8 @@
    "Bay: black tail plus black legs make the bottom half dark. Right for a bay, or lighten the tail?",
    "Grey: are the rump dapples too busy?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.275",
@@ -14785,7 +14907,8 @@
    "Does each rider's back read as the same character?",
    "Weapons swap to the other side from behind (like real life). Keep, or keep them on the same side as the front?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.275",
@@ -14796,7 +14919,8 @@
   "title": "Turning loop with the new back view",
   "note": "The same loop as before (east, straight down, shallow diagonal, steep up) with take 2 of the back view.",
   "answered": true,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "file": "v0.278-king-full.gif",
@@ -14854,7 +14978,8 @@
   "title": "In the game: horses walking toward you",
   "note": "Built (owner OK). Paddock horses use the front view when they walk mostly down the screen; grazing, swishing and looking at you stay side-on.",
   "answered": true,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.283",
@@ -14865,7 +14990,8 @@
   "title": "In the game: horses walking away",
   "note": "Built. The grey's tail is darker now with no dapples beside it, so its outline doesn't get lost (owner).",
   "answered": true,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.283",
@@ -14878,7 +15004,8 @@
   "ask": [
    "Do the legs read as legs now?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.283",
@@ -14891,7 +15018,8 @@
   "ask": [
    "Every class's back look right? (Warrior, Enchanter, Shadow Knight, Shaman got fixes)"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.283",
@@ -14900,9 +15028,10 @@
   "tag": "Horses north/south",
   "file": "v0.283-horse-turning-warrior.gif",
   "title": "Turning: front, side and back",
-  "note": "Front/back only when heading steeper than 60°, side-on again under 50°; fights, attacks and casts stay side-on. Same rule in the game for your mount and the paddock horses.",
+  "note": "Front/back only when heading steeper than 60\u00b0, side-on again under 50\u00b0; fights, attacks and casts stay side-on. Same rule in the game for your mount and the paddock horses.",
   "answered": true,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.284",
@@ -14915,7 +15044,8 @@
   "ask": [
    "Do the legs read as a rider straddling the horse now?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.284",
@@ -14928,7 +15058,8 @@
   "ask": [
    "Anything still look cut off from behind?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "date": "2026-11-30",
@@ -15002,7 +15133,8 @@
   "title": "Before: Malrec today (filmed in the game)",
   "note": "How he looks and swings in the live game now, for comparison.",
   "answered": null,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.288",
@@ -15017,7 +15149,8 @@
    "Keep the cult sigil on the back of his mantle, or plain?",
    "Lantern hanging from the crook (now) or caged on top of the staff (old)?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.288",
@@ -15028,7 +15161,8 @@
   "title": "Idle",
   "note": "Updated after your notes: no changing pixels along the bottom of the robe; sigil off his back. Breathes (hood and shoulders rise a pixel), the candle steadies, leans and flares, the hem stirs, the demon glow stirs, eyes flash once.",
   "answered": null,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.288",
@@ -15039,7 +15173,8 @@
   "title": "Walk",
   "note": "Updated after your notes: he bobs like his idle (whole body down/up a pixel, robe squashes and stretches a row); no feet, bottom of the robe stays still. Two frames like other monsters: the front of the hem lifts and a boot toe shows; the staff stays planted.",
   "answered": null,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.288",
@@ -15052,7 +15187,8 @@
   "ask": [
    "Enough with no motion arc, or one faint plain grey arc on the strike?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.288",
@@ -15065,7 +15201,8 @@
   "ask": [
    "On the hit, lean in as now, or lunge harder (robe hem stepping too) for a heavier feel?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.288",
@@ -15076,7 +15213,8 @@
   "title": "Ash Bolt (cast)",
   "note": "Offensive cast rule: fast shake, hold aimed at you while the lantern builds an ember glow in three steps, shake again, then he thrusts the staff and the bolt bursts from the lantern (not his chest).",
   "answered": null,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.288",
@@ -15087,7 +15225,8 @@
   "title": "Rite of Mending (cast)",
   "note": "Defensive cast rule: staff raised high, slow sway with a gold pulse; on release the lantern flares, his gold edges light a beat and gold specks fall over him.",
   "answered": null,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.288",
@@ -15101,7 +15240,8 @@
    "It now takes about 0.9 s (today 0.5 s), so the wisp breaks free half a second later. OK, or keep it quick?",
    "At the peak, does the small ember under his eyes read as a glow, or as a mouth?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.288",
@@ -15112,7 +15252,8 @@
   "title": "Entrance, take A (side-on)",
   "note": "New: the room starts darker (candles out, lantern a coal) and he kneels praying. When you come in range his head lifts, he rises, the lantern flares, his eyes ignite and the candles relight in a ripple from the altar toward you. About 2 s; nothing pauses.",
   "answered": null,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.288",
@@ -15123,7 +15264,8 @@
   "title": "Entrance, take B (back turned)",
   "note": "Same, but he kneels with his back to you facing the altar (fits the real room), rises and turns to face you before his eyes spark. Needs a back view of him (drawn).",
   "answered": null,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.288",
@@ -15137,7 +15279,8 @@
    "The wisp: right amount of hint, subtler (just two eyes in smoke), or linger longer?",
    "Should the empty robes stay on the floor while the Prior and Bellringer come back for the finale, or fade when it starts?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.288",
@@ -15154,7 +15297,8 @@
    "v0.288-malrec-entrance-new.gif",
    "v0.288-malrec-entrance-b.gif"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.288",
@@ -15173,7 +15317,8 @@
    "v0.288-malrec-candlewake-new.gif",
    "v0.288-malrec-death-new.gif"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "date": "2026-11-30",
@@ -15423,7 +15568,8 @@
    "v0.288-malrec-swing-target.gif",
    "v0.288-malrec-candlewake-new.gif"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.295",
@@ -15456,7 +15602,7 @@
   "file": "v0.295-horse-automount.gif",
   "tag": "mount",
   "title": "Knocked off, then back on by itself",
-  "note": "Riding into a beetle: its first hit knocks you off. Kill it, stay out of fights for 3 seconds and you climb back on by yourself (Settings → Game → Auto-mount turns it off).",
+  "note": "Riding into a beetle: its first hit knocks you off. Kill it, stay out of fights for 3 seconds and you climb back on by yourself (Settings \u2192 Game \u2192 Auto-mount turns it off).",
   "answered": null,
   "ask": null
  },
@@ -15696,7 +15842,8 @@
   "title": "Malrec in game: idle and walk",
   "note": "His new body in the real sanctum: breathing idle, then he walks at you with the whole-body bob (no feet or hem stepping, the robe bottom never changes). True speed.",
   "answered": null,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.308",
@@ -15709,7 +15856,8 @@
   "ask": [
    "Does the long overhead hold feel right in a real fight, or should the smack come a touch sooner?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.308",
@@ -15720,7 +15868,8 @@
   "title": "Malrec in game: Ash Bolt",
   "note": "2 s cast with the lantern shaking, then the snap: the bolt now leaves from the front of the lantern, not his chest.",
   "answered": null,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.308",
@@ -15731,7 +15880,8 @@
   "title": "Malrec in game: Rite of Mending",
   "note": "The 2 s heal cast: lantern raised high, gold glow pulsing, then the flare as the heal lands.",
   "answered": null,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.308",
@@ -15742,7 +15892,8 @@
   "title": "Malrec in game: Candle Wake",
   "note": "The new 0.94 s pose (eyes only, no mouth ember). Gold motes leave his lantern at the peak, arc to the candle, its flame stretches and splits as the wisp tears free (wisp now comes at 0.94 s, was 0.5 s).",
   "answered": null,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.308",
@@ -15753,7 +15904,8 @@
   "title": "Malrec in game: death, robes stay",
   "note": "He falls into the empty robes heap and it stays on the floor (no fade) while the finale starts; it goes when you leave the floor. Enlarged x3 (long clip).",
   "answered": null,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "file": "v0.308-malrec-entrance.gif",
@@ -15764,7 +15916,8 @@
   "tag": "Boss: Malrec",
   "note": "Take A built into the game. The sanctum starts dark, candles out, his lantern low; he kneels praying until you're about 3.5 tiles away, then lifts his head, his eyes light, he rises, the lantern flares and the candles relight in a ripple out toward you, then he and his deacons turn on you. Slowed a little from the draft (2.6 s; candle ripple 0.24-0.3 s per step). He can't be targeted while it plays; once per run. The prayer and rise are drawn on his new 31x31 body; in this clip he drops back to the old body once standing, until the new body lands with the rest of the Malrec pass.",
   "answered": null,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.308",
@@ -15778,7 +15931,8 @@
    "Can you tell which soul becomes which boss (bronze/orange = Bellringer, teal/pale = Prior)?",
    "Speed: about 3 s from his fall to the bosses moving. Right, slower or faster?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.308",
@@ -15792,7 +15946,8 @@
    "Is the eye weird enough (unsettling, not cute)? Bigger, smaller, more veins?",
    "Its flee: stare, shudder, zip away. Good, or should it sink back into the robes instead?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.313",
@@ -15805,7 +15960,8 @@
   "ask": [
    "Eye size right now?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.313",
@@ -15818,7 +15974,8 @@
   "ask": [
    "Does the overhead hold read now, no jitter?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.313",
@@ -15831,7 +15988,8 @@
   "ask": [
    "Straight-up staff read right for Candle Wake?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.310",
@@ -15842,7 +16000,7 @@
   "title": "Malrec's finale: the water stays",
   "note": "The sanctum floods when Malrec falls (already in since v0.79: rises over 60 s, slows you, drags you toward the Prior). New: after the Bellringer and the Prior fall, the water stays while the stairs out rise. Filmed after the full rise, god mode. Owner (19:15): fill the full room (done in v0.311) and keep the robes on the ground.",
   "ask": [
-   "The water slows you to 60% speed (a 40% slow). Keep it that hard, or soften it to about 20–25%?",
+   "The water slows you to 60% speed (a 40% slow). Keep it that hard, or soften it to about 20\u201325%?",
    "A dry ring of stone stays round the middle of the room. Keep it as a safe spot, or flood wall to wall?"
   ],
   "answered": true
@@ -15885,7 +16043,8 @@
    "Take A or B (or neither)?",
    "Eye size inside the hood right?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.319",
@@ -15899,7 +16058,8 @@
    "A1 or A2?",
    "Hood opened enough?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.319",
@@ -15912,7 +16072,8 @@
   "ask": [
    "This one?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.319",
@@ -15926,7 +16087,8 @@
    "Eye reads in the fight?",
    "Empty sleeve on the staff reads?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.319",
@@ -15939,7 +16101,8 @@
   "ask": [
    "Lantern back in place, floating?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.319",
@@ -15952,7 +16115,8 @@
   "ask": [
    "Eye opening on the rise?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.319",
@@ -15965,7 +16129,8 @@
   "ask": [
    "Eye leaving the hood reads?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.322",
@@ -15979,7 +16144,8 @@
    "Take A or take B?",
    "A: is the eye's burst dramatic enough, or should it hang a moment before the souls come?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.322",
@@ -15992,7 +16158,8 @@
   "ask": [
    "B: does the hood floating off read, or does it need to go higher or float away?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.322",
@@ -16005,7 +16172,8 @@
   "ask": [
    "Sway eerie enough (bigger, slower, or just right)?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.322",
@@ -16018,7 +16186,8 @@
   "ask": [
    "Eye-then-light order reads?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.324",
@@ -16031,7 +16200,8 @@
   "ask": [
    "Light waking with the eye feels right?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.324",
@@ -16042,7 +16212,8 @@
   "title": "Death: take A, now the only one",
   "note": "Take A is baked in (the A/B switch is gone): he kneels, the eye bursts out and shoots up, the souls tear out of the kneeling robes, then the robes fold. Bosses back at 3 s as before. Real game, true speed, x5.",
   "answered": null,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.325",
@@ -16053,7 +16224,8 @@
   "title": "Entrance: lantern dark, light fades up with the eye",
   "note": "The lantern is fully dark while he prays. As the eye opens the light fades up from nothing, climbing smoothly to the flare as the candles light. Real game, true speed, x5.",
   "answered": null,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.333",
@@ -16080,7 +16252,8 @@
    "Raised empty sleeve reads as holding it up with the Force?",
    "Staff gap and bob: enough air to read as floating, or float it further out or bob it more?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.336",
@@ -16093,7 +16266,8 @@
   "ask": [
    "Swing still reads with nothing touching the staff?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.336",
@@ -16104,7 +16278,8 @@
   "title": "Ash Bolt with the floating staff",
   "note": "Same rule in his casts: the sleeve points, the staff hangs just past it, and the bolt still leaves from the lantern. Real game, true speed, x4.",
   "answered": null,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.336",
@@ -16118,7 +16293,8 @@
    "Lantern on the floor, then floating up as he rises: right?",
    "Sleeve raised while he kneels in prayer: OK, or should it rest until he rises?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.336",
@@ -16131,7 +16307,8 @@
   "ask": [
    "Eye glancing at each boss as it summons: reads?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.336",
@@ -16139,12 +16316,13 @@
   "lane": "art2",
   "tag": "Map fix",
   "file": "v0.336-map-fix1.png",
-  "title": "Map fix: crossroads → graveyard road lines up",
+  "title": "Map fix: crossroads \u2192 graveyard road lines up",
   "note": "Before (left) / after (right), the graveyard's edge on the left of each half, the crossroads on the right. The road already met, but the creek met the edge 4 rows apart and the woods didn't match. Now the graveyard's east strip matches the crossroads tile for tile: one straight road, the creek turns east into the crossroads marsh, woods on both sides. Real game, x3.",
   "ask": [
    "Border reads as one place now?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.336",
@@ -16152,10 +16330,11 @@
   "lane": "art2",
   "tag": "Map fix",
   "file": "v0.336-map-fix2.png",
-  "title": "Map fix: crypt ↔ Wolfwood exit easy to walk into",
+  "title": "Map fix: crypt \u2194 Wolfwood exit easy to walk into",
   "note": "Before: the crypt's way out was one bare floor tile in a corner, and only one tile under the Wolfwood tunnel mouth worked. After (right two pictures): two-wide stairs cut into the crypt tunnel's end wall, and both tiles under the Wolfwood mouth work (wooden steps). Real game, x3.",
   "answered": null,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.336",
@@ -16168,7 +16347,8 @@
   "ask": [
    "Was this the 'altar' you meant? If you meant something inside the chapel (the stone coffin in Dungeon 1's first room looks like one), tell me and I'll move that instead."
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.336",
@@ -16179,7 +16359,8 @@
   "title": "Map fix: the floating owl sits on a tree",
   "note": "Before: the owl stood on open ground. After: it perches on the lowest branch of the fir nearby. Real game, x3.",
   "answered": null,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.341",
@@ -16192,7 +16373,8 @@
   "ask": [
    "Arms-down hooded figure with the staff floating beside him: right?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.341",
@@ -16205,7 +16387,8 @@
   "ask": [
    "Does the swing read with only the staff moving and the eye looking up then down?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.341",
@@ -16216,7 +16399,8 @@
   "title": "Round 2 Ash Bolt: body still",
   "note": "Same in his casts: the body stays put, and the staff and lantern lift on their own; the bolt still leaves from the lantern. Real game, true speed, x4.",
   "answered": null,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.341",
@@ -16229,7 +16413,8 @@
   "ask": [
    "Staff lying on the floor, then swinging up with the lantern: right?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.341",
@@ -16243,7 +16428,8 @@
    "Look order and timing right (each boss look is about half a second)?",
    "Veins and the drip: enough, or a touch more/less?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.346",
@@ -16256,7 +16442,8 @@
   "ask": [
    "Does the floating staff's over-the-top swing read now?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.346",
@@ -16269,7 +16456,8 @@
   "ask": [
    "Arm wiggle while casting: right size?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.346",
@@ -16282,7 +16470,8 @@
   "ask": [
    "Staff rising slowly with the light: right speed?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.346",
@@ -16295,7 +16484,8 @@
   "ask": [
    "Hanging veins with blood dripping from the tips: what you meant?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.351",
@@ -16309,7 +16499,8 @@
    "Strike speed now: right, or slower still?",
    "Does any frame still read upside down?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.351",
@@ -16323,7 +16514,8 @@
    "Pick a casting tell: A (eye burns), B (hood rim glows) or C (embers from the sleeves)? Or a mix?",
    "Keep the arm wiggle under it, or drop it?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.351",
@@ -16334,7 +16526,8 @@
   "title": "Casting tell B: the hood rim glows",
   "note": "While a cast bar fills, the gold rim of his hood brightens and pulses, with a white light running round it. Arm wiggle still underneath. Ash Bolt, then Rite of Mending. Real game, true speed, x4.",
   "answered": true,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.351",
@@ -16345,7 +16538,8 @@
   "title": "Casting tell C: embers rise from the sleeves",
   "note": "While a cast bar fills, small gold and orange embers rise out of both sleeve ends and drift up. Arm wiggle still underneath. Ash Bolt, then Rite of Mending. Real game, true speed, x4.",
   "answered": true,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.351",
@@ -16359,7 +16553,8 @@
    "Eye ends on you and holds: right?",
    "Darker vein roots: blend in now?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.351",
@@ -16370,7 +16565,7 @@
   "title": "Blight wolf walking a loop, all 8 directions",
   "note": "Draft, not in the game: side-on along the flats, the new diagonals on the corners, front walking down, back walking up. Turns use the game rule idea (side under 25 degrees, diagonal 25-65, front/back above). Owner (Dec 7): not reading yet, \"a new animal every time\" as it turns; full notes on the board (W4), redrawn in round 2.",
   "ask": [
-   "Do the turns flow (side → diagonal → front/back), or does any direction jump out?"
+   "Do the turns flow (side \u2192 diagonal \u2192 front/back), or does any direction jump out?"
   ],
   "answered": true
  },
@@ -16479,7 +16674,8 @@
   "ask": [
    "Does the crook land on you now, both sides?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.354",
@@ -16493,7 +16689,8 @@
    "Sleeve lift: big enough, or bigger/higher still?",
    "Lantern glow while charging: right amount?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.354",
@@ -16506,7 +16703,8 @@
   "ask": [
    "Vein roots softer now?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.356",
@@ -16647,7 +16845,8 @@
   "ask": [
    "Sleeve height natural now?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.359",
@@ -16660,7 +16859,8 @@
   "ask": [
    "Sleeves read as coming from his shoulders now, gold lines consistent?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.365",
@@ -16673,7 +16873,8 @@
   "ask": [
    "Sleeve length right now?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.365",
@@ -16687,7 +16888,8 @@
    "Breath calm enough as a flat 1 px rise across his back?",
    "Give the trap tail a tiny twitch where it meets the body?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.365",
@@ -16700,7 +16902,8 @@
   "ask": [
    "Should the small rats breathe too? (makes their picture 1 px taller)"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.365",
@@ -16711,7 +16914,8 @@
   "title": "Pale Rat idle",
   "note": "Same loop as the tunnel rat in her white colours. Draft only, not in the game yet. Left: today's still picture. Right: the new idle loop (plays only while it stands still). True speed, x4.",
   "answered": null,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.365",
@@ -16726,7 +16930,8 @@
    "Belly breath too faint at real size?",
    "Want a tail flick too?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.365",
@@ -16739,7 +16944,8 @@
   "ask": [
    "Does the shell lift read as breathing, not bobbing?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.365",
@@ -16752,7 +16958,8 @@
   "ask": [
    "Handbell swing on every breath, or only every few breaths?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.365",
@@ -16766,7 +16973,8 @@
    "Keep the jaw sag (makes the mouth look longer)?",
    "Lantern dimming barely shows: make it stronger?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.365",
@@ -16779,7 +16987,8 @@
   "ask": [
    "Add the free arm swaying a pixel as a 4th motion?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.365",
@@ -16793,7 +17002,8 @@
    "Veil ripple is faint: OK, or swing it out more?",
    "Should her head dip a pixel when she sobs?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.365",
@@ -16816,7 +17026,8 @@
    "v0.365-idle-boss1.gif",
    "v0.365-idle-bride.gif"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.366",
@@ -16829,7 +17040,8 @@
   "ask": [
    "New tail read right? It's short: make the picture wider for a longer tail?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.366",
@@ -16842,7 +17054,8 @@
   "ask": [
    "Does the back breath read as breathing? If the boar still isn't working, skip him?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.366",
@@ -16855,7 +17068,8 @@
   "ask": [
    "Good to go in?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.366",
@@ -16868,7 +17082,8 @@
   "ask": [
    "Good to go in?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.366",
@@ -16882,7 +17097,8 @@
    "Lantern swing enough as is?",
    "Keep the weed drift and drip, or cut them?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.366",
@@ -16893,7 +17109,8 @@
   "title": "Skeleton King idle, take A: head scratch",
   "note": "Stands still, then his free arm comes up and scratches his skull three times and drops. Eye flicker, cloak and jaw gone. Draft round 2, not in the game yet. Left: today. Right: the new idle loop. True speed, x4.",
   "answered": null,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.366",
@@ -16904,7 +17121,8 @@
   "title": "Skeleton King idle, take B: head pop",
   "note": "Stands still, then his free arm lifts his head off his neck for half a second (violet light from the open neck) and sets it back. Draft round 2, not in the game yet. Left: today. Right: the new idle loop. True speed, x4.",
   "answered": null,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.366",
@@ -16917,7 +17135,8 @@
   "ask": [
    "Good to go in?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.366",
@@ -16932,7 +17151,8 @@
    "v0.366-idle-boss1-a.gif",
    "v0.366-idle-boss1-b.gif"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.366",
@@ -17076,7 +17296,8 @@
   "ask": [
    "Bone reads now? Good to go in (and the new bone on his walk too)?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.369",
@@ -17089,7 +17310,8 @@
   "ask": [
    "Breath visible enough to keep, or skip the boar?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.369",
@@ -17100,7 +17322,8 @@
   "title": "Tunnel rat idle, round 3 (in the game)",
   "note": "Smaller sniff: the nose tip just brightens a moment instead of lifting. Draft round 3. Left: today. Right: the new idle loop. True speed, x4.",
   "answered": null,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.369",
@@ -17111,7 +17334,8 @@
   "title": "Pale Rat idle, round 3 (in the game)",
   "note": "Same small sniff in her colours. Draft round 3. Left: today. Right: the new idle loop. True speed, x4.",
   "answered": null,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.369",
@@ -17122,7 +17346,8 @@
   "title": "Drowned Prior idle, round 3 (in the game)",
   "note": "The extra black pixel on the right glance is gone. Draft round 3. Left: today. Right: the new idle loop. True speed, x4.",
   "answered": null,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.368",
@@ -17194,7 +17419,8 @@
   "title": "Old Gnawbone idle (in the game)",
   "note": "Your call: bone out of his mouth, keep the rest. Breathing and the small sniff, today's tail. The bone is gone from every picture of him (walk, front/back, bite, death). Left: before. Right: in the game now. True speed, x4.",
   "answered": null,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.371",
@@ -17205,7 +17431,8 @@
   "title": "Drowned Prior idle: eyes fixed (in the game)",
   "note": "Your note: the whole eye was sliding on the right glance. Now the dark eye sockets never move; only the pale glow inside each socket shifts a pixel left, then right. Left: today. Right: in the game. True speed, x4.",
   "answered": null,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.371",
@@ -17339,7 +17566,8 @@
   "title": "Drowned Prior idle: one look and back (in the game)",
   "note": "Your note: the third glance (only one eye moved) is gone. He looks one way and back, then his jaw sags. Left: today. Right: in the game. True speed, x4.",
   "answered": null,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.379",
@@ -17352,7 +17580,8 @@
   "ask": [
    "Does it read as sniffing the ground? Good to go in?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.381",
@@ -17414,7 +17643,8 @@
   "title": "Drowned Prior: no seal, still lantern, no drip (in the game)",
   "note": "Your notes: the seal on his chest is gone (robe colour, in every picture of him: standing, walking, attacking, casting), the lantern no longer swings and the hem drip is gone. He keeps the one look and back, the jaw sag and the weed drift. Left: before. Right: in the game. True speed, x4.",
   "answered": null,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.383",
@@ -17428,7 +17658,8 @@
    "Does it read as nose in the dirt now? Good to go in?",
    "One in-between frame on the way down: smooth enough, or does it snap?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.382",
@@ -17746,7 +17977,8 @@
   "ask": [
    "Does the swing read now? It goes 2 px out but only 1 px in (his robe is in the way): OK?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.384",
@@ -17760,7 +17992,8 @@
    "Reads as a boar now? Good to go in?",
    "Draw the ear a pixel bigger so the wiggle shows more?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.387",
@@ -17773,7 +18006,8 @@
   "ask": [
    "Even enough now? Good to go in?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.387",
@@ -17787,7 +18021,8 @@
    "Good to go in?",
    "His standing picture has no tail, so it pops in on the flick: draw a small tail on him all the time?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.390",
@@ -17801,7 +18036,8 @@
    "Even both ways now? Good to go in?",
    "The left swing is a bit softer (dark lantern on his dark robe): push both sides to 2 px?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.390",
@@ -17815,7 +18051,8 @@
    "Reads as nose in the air? Good to go in?",
    "Lift a pixel higher (3 px)?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.385",
@@ -18113,7 +18350,8 @@
   "title": "Thornback boar idle (in the game)",
   "note": "Your call: the head stays still; only the ear wiggle and the tail flicks. The Prior's even lantern swing (v0.390 clip) went in too. True speed, x4.",
   "answered": null,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.391",
@@ -18621,7 +18859,8 @@
   "ask": [
    "Nest spot in the middle of the den: right?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.400",
@@ -18634,7 +18873,8 @@
   "ask": [
    "Reads as sitting on the lid now?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.400",
@@ -18647,7 +18887,8 @@
   "ask": [
    "Take A: the eye has a red iris and veins here; you picked a plain big white eye for the game. Keep the red, or make it plain white like in the game?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.400",
@@ -18658,7 +18899,8 @@
   "title": "Icon take B: the Necromancer",
   "note": "His real in-game casting frame, pixel for pixel, in his best Zone 1 gear (Cowl of Quiet Graves, Malrec's robe and staff), on a cold green glow.",
   "answered": true,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.400",
@@ -18669,7 +18911,8 @@
   "title": "Icon take C: Oren's Heart",
   "note": "A dark crimson heart with an ember burning inside it and soul smoke rising: ties to the name, least tied to the game's art.",
   "answered": true,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.400",
@@ -18682,7 +18925,8 @@
   "ask": [
    "Name on the home screen: \"Oren's Heart\" OK to use for now (working name, trademark search later)?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.403",
@@ -18693,7 +18937,8 @@
   "title": "Crypt coffin: candle gone (before | after)",
   "note": "Your call: candle off. The coffin by the dead robber (bottom left) is now wooden with its lid pried ajar: he died opening it.",
   "answered": null,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.403",
@@ -18704,7 +18949,8 @@
   "title": "Icon A1: take A, veinier",
   "note": "Your pick A with thicker, branching red veins creeping in from the edges and a bloodshot rim; red iris kept.",
   "answered": true,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.403",
@@ -18715,7 +18961,8 @@
   "title": "Icon A2: Malrec as he is in the game",
   "note": "His real in-game look (hood, the one eye, gold trim, crimson front) with the floating lantern beside him; veiny red eye.",
   "answered": true,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.403",
@@ -18726,7 +18973,8 @@
   "title": "Icon A3: the eye up close",
   "note": "Just the veiny eye filling the icon, the hood's gold edge framing it from above. Biggest and clearest at small size.",
   "answered": true,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.403",
@@ -18737,7 +18985,8 @@
   "title": "Icon A4: the eye leaving the hood",
   "note": "The finale moment: the eye floats up out of the hood with veins trailing down into it.",
   "answered": true,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.403",
@@ -18745,12 +18994,13 @@
   "lane": "art2",
   "tag": "Draft: app icon 2",
   "file": "draft-icon-r2-48px.png",
-  "title": "A1–A4 at real phone size (48 px)",
+  "title": "A1\u2013A4 at real phone size (48 px)",
   "note": "Left to right: A1, A2, A3, A4.",
   "ask": [
    "Which one: A1, A2, A3 or A4 (or mix: e.g. A3's eye in A1's hood)?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.404",
@@ -18761,7 +19011,8 @@
   "title": "Icon R3a: full hood, eye inside",
   "note": "Your A3 eye inside Malrec's whole hood (pointed gold tip, gold-trimmed edges, folds in the fabric), no lantern; hood only, gold collar line at the bottom.",
   "answered": true,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.404",
@@ -18772,7 +19023,8 @@
   "title": "Icon R3b: hood + collar + robe",
   "note": "Same hood and eye, pulled back a little to show his gold collar and the top of the crimson robe with the ember clasp.",
   "answered": true,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.404",
@@ -18783,7 +19035,8 @@
   "title": "Icon R3c: hood tilted, eye glaring down",
   "note": "The hood tips a little and the eye glares down at you.",
   "answered": true,
-  "ask": null
+  "ask": null,
+  "passed": true
  },
  {
   "version": "v0.404",
@@ -18796,7 +19049,8 @@
   "ask": [
    "Which one: R3a, R3b or R3c?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.402",
@@ -18930,7 +19184,8 @@
   "ask": [
    "Forge fire reads as inside the hearth now?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.404",
@@ -19051,7 +19306,8 @@
   "ask": [
    "Gaps read as a way into the glade?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.415",
@@ -19065,7 +19321,8 @@
    "Reads as his shed shell now?",
    "Too pale, or right for an old bleached shell?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.415",
@@ -19079,7 +19336,8 @@
    "Keep the roof, or go back to bare posts?",
    "Anything else on the well?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.412",
@@ -19258,7 +19516,8 @@
    "Robe is the one purple piece of clothing (casters). Keep the colour, or undyed grey like the rest?",
    "Any picture you can't name without the label?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.420",
@@ -19271,7 +19530,8 @@
   "ask": [
    "Rarity as the square's border colour: enough, or also a small coloured corner/dot?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.421",
@@ -19282,12 +19542,13 @@
   "title": "Item pictures round 2: every item its own picture (all 148)",
   "note": "Your round 1 notes: each item now has its own picture taken from how it looks on the character (weapon look tiers and boss colours, class gear colours, off-hand looks). White/green plain, blue in the class's Zone 1 colours, pink in the boss's colours (Skeleton King bone and violet, Malrec ash and ember, Drowned Prior sea green). Rings plain bands, pinks a gold band with a small stone; necklaces plain chains/cords. Redone: scepter (round head, no prongs), hide mantle (fur-collared cape), wolf pelt (rolled and tied). Border = rarity. Shown at 4x, grouped by slot. Owner (Dec 13 23:53): approved (\"this all looks good\"); Greyfang's Tooth made a pink necklace with a bigger tooth (was a ring); tiers kept low on purpose.",
   "ask": [
-   "Do the tiers step up the way you'd expect (e.g. Rusty Sword → Grave-iron → Gravewarden → Malrec's)?",
+   "Do the tiers step up the way you'd expect (e.g. Rusty Sword \u2192 Grave-iron \u2192 Gravewarden \u2192 Malrec's)?",
    "Scepter, hide mantle and wolf pelt read now?",
    "Cloaks are drawn from the back (a front view read as a coat): OK?",
    "Any item whose picture doesn't match how you picture it?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.428",
@@ -19367,7 +19628,8 @@
    "Does walking behind buildings (they fade) feel right, or would you rather some of them just block you like a wall?",
    "Is the fade strength OK (same as trees), or should buildings fade less?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.432",
@@ -19376,7 +19638,8 @@
   "tag": "Roofs",
   "file": "v0.432-roofs-stable.png",
   "title": "Town 1: behind the stable",
-  "note": "Before: standing on the thatch. Now: behind it, the stable fades."
+  "note": "Before: standing on the thatch. Now: behind it, the stable fades.",
+  "passed": true
  },
  {
   "version": "v0.432",
@@ -19385,7 +19648,8 @@
   "tag": "Roofs",
   "file": "v0.432-roofs-bell.png",
   "title": "Sunken Graveyard: behind the bell tower",
-  "note": "Before: standing on top of the tower. Now: behind it, faded. Same for the mausoleums, the crypt front and the shack."
+  "note": "Before: standing on top of the tower. Now: behind it, faded. Same for the mausoleums, the crypt front and the shack.",
+  "passed": true
  },
  {
   "version": "v0.432",
@@ -19394,7 +19658,8 @@
   "tag": "Roofs",
   "file": "v0.432-roofs-shack.png",
   "title": "Sunken Graveyard: behind the shack",
-  "note": "Before: standing on the shingles. Now: behind them, faded."
+  "note": "Before: standing on the shingles. Now: behind them, faded.",
+  "passed": true
  },
  {
   "version": "v0.433",
@@ -19851,12 +20116,13 @@
   "tag": "Dungeon 1",
   "file": "v0.445-cistern.gif",
   "title": "The cistern: walk in, the face-down dead get up",
-  "note": "New room on floor 2 between the stairs and the bell foundry (your route pick). Shallow pool you can wade (slows you), two pillars, two packs of the Prior's drowned dead, three lying face down at the pool's edge that splash up as you come close. Run (bots): 6.8–11 min, was 5.7–9.6.",
+  "note": "New room on floor 2 between the stairs and the bell foundry (your route pick). Shallow pool you can wade (slows you), two pillars, two packs of the Prior's drowned dead, three lying face down at the pool's edge that splash up as you come close. Run (bots): 6.8\u201311 min, was 5.7\u20139.6.",
   "ask": [
    "Does the cistern feel like it fits between the Prior and the Bellringer (enough to do, not too much)?",
    "Pool size and pillars OK, or more/less water?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.445",
@@ -19869,7 +20135,8 @@
   "ask": [
    "Do the lying bodies read as dead lying face down, or do they look too stiff/flat (like planks)?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "file": "v0.442-id3-ironshell-today.gif",
@@ -19931,7 +20198,8 @@
   "ask": [
    "Does the ambush read: corpses clawing up out of the water, the bone heap flying back together into a skeleton?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.452",
@@ -19944,7 +20212,8 @@
   "ask": [
    "Does the ambush feel right (all six at once, from either door)?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.452",
@@ -19957,7 +20226,8 @@
   "ask": [
    "Does the bone heap read before it rises, and does the reassembly read?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "file": "v0.454-id4-beetle-feelers.gif",
@@ -20054,7 +20324,8 @@
   "ask": [
    "Does the reverse read now?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.459",
@@ -20067,7 +20338,8 @@
   "ask": [
    "Hole size and how it closes OK?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.459",
@@ -20077,7 +20349,8 @@
   "file": "v0.459-cistern-ambush.gif",
   "title": "The whole ambush with the new rises",
   "note": "Walk in, all six rise (you liked all six at once).",
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "file": "v0.456-snd-eye-ac1.mp4",
@@ -20125,7 +20398,8 @@
   "ask": [
    "Agree with the list? Anything else you think reads as a shed?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.459",
@@ -20139,7 +20413,8 @@
    "Sizes OK, or the bank/tower even bigger?",
    "Stable horses with heads out over the stall doors, facing you: yes?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.459",
@@ -20149,7 +20424,8 @@
   "file": "v0.459-tb1-take-a.png",
   "title": "Take A: same ring, right sizes",
   "note": "Least change: today's wall and spots, every building resized where it stands. Tight: the bigger bank and stable squeeze the paddock and the square.",
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.459",
@@ -20159,7 +20435,8 @@
   "file": "v0.459-tb1-take-b.png",
   "title": "Take B: main street",
   "note": "Taller town. The gate opens onto a street down to the square: gem stall and smith on the left, bank on the right, the tower at the far end in its own garden, stable beside it, paddock across.",
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.459",
@@ -20169,7 +20446,8 @@
   "file": "v0.459-tb1-take-c.png",
   "title": "Take C: bigger town, two quarters",
   "note": "Wall pushed out about 4 tiles. North: a bigger market square (bank on it, two houses so it feels lived in). An inner hedge with an arch leads to the wizard's grounds: tower in a walled garden, orb at the arch, stable and paddock beside. Longest walk grows from ~14 s to ~18 s.",
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.459",
@@ -20187,7 +20465,8 @@
    "In any take, move Marrow's wagon beside the bank so the tour is a clean loop (west: gems, smith; east: bank, Marrow; south: tower, stable) instead of crossing the square twice?",
    "Want more houses or yards (washing line, chickens, a garden plot) so it feels like people live here, or keep it to the shops?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "file": "v0.461-p8-warrior-turntable.gif",
@@ -20314,7 +20593,8 @@
    "Keep the one townhouse, or cut it for a pure Diablo-style town (only places you use)?",
    "The tower's door faces away from the square here: turn it to face the square (north) in the redraw?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.467",
@@ -20324,7 +20604,8 @@
   "file": "v0.467-tb1-b-phone.png",
   "title": "Take B at phone zoom: gate, square, wizard's garden",
   "note": "What you'd see walking in: the gate and street, the square round the hearth, then the garden at the end. (The loose horse in the middle shot is a draft hiccup: it wandered out of the paddock.)",
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.467",
@@ -20334,7 +20615,8 @@
   "file": "v0.467-tb1-c-ingame.png",
   "title": "Take C built in the real game: two quarters",
   "note": "Same buildings and sizes. Built out, the inner wall cuts the town in two and leaves big empty lawns in both halves.",
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.467",
@@ -20349,7 +20631,8 @@
   "ask": [
    "Go with B? (Seeing them built, I've switched to B.)"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.470",
@@ -20363,7 +20646,8 @@
    "Is this the cozy you remember, with enough nooks?",
    "The south end is now just the well and the forge yard. Leave it quiet, or move something there?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.470",
@@ -20373,7 +20657,8 @@
   "file": "v0.470-tb1-mix-phone.png",
   "title": "In-between at phone zoom: the gate, then the square",
   "note": "Walking in, the tower and the bank frame the street; at the square the wizard and his orb are right on the stone.",
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.470",
@@ -20383,7 +20668,8 @@
   "file": "v0.470-tb1-today-ingame.png",
   "title": "Today's layout with the new buildings",
   "note": "Nothing moved except to fit: the bank, stable, forge and taller tower at the approved sizes. It fits, but only just. The stable is pressed against the tower, the taller tower looms right over the orb and the wizard, and its door still faces the back wall. The paddock lost a row.",
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.470",
@@ -20393,7 +20679,8 @@
   "file": "v0.470-tb1-today-phone.png",
   "title": "Today's layout with new buildings at phone zoom",
   "note": "The square and the south end, where it gets tight.",
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.470",
@@ -20408,7 +20695,8 @@
   "ask": [
    "In-between or today's layout with the new buildings? (My pick: the in-between.)"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.459",
@@ -20426,7 +20714,8 @@
    "In any take, move Marrow's wagon beside the bank so the tour is a clean loop (west: gems, smith; east: bank, Marrow; south: tower, stable) instead of crossing the square twice?",
    "Want more houses or yards (washing line, chickens, a garden plot) so it feels like people live here, or keep it to the shops?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "file": "v0.468-p8r3-warrior-turntable.gif",
@@ -20522,7 +20811,8 @@
   "ask": [
    "Anything else to move before I start redrawing the buildings for this layout?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.473",
@@ -20531,7 +20821,8 @@
   "tag": "Draft: Town 1 layout",
   "file": "v0.473-tb1-mix2-phone.png",
   "title": "Round 2 at phone zoom: gems and Marrow, smith and garden",
-  "note": "Left: tower, Marrow's corner, the gem stall under its lamp. Right: the smith's dirt yard, the garden by the well."
+  "note": "Left: tower, Marrow's corner, the gem stall under its lamp. Right: the smith's dirt yard, the garden by the well.",
+  "passed": true
  },
  {
   "file": "v0.480-snd-marsh-solo.mp4",
@@ -20711,7 +21002,8 @@
   "ask": [
    "Anything left for the last pass, or is this the layout?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.477",
@@ -20721,7 +21013,8 @@
   "file": "v0.477-tb1-mix3-phone.png",
   "title": "Round 3 at phone zoom",
   "note": "Left: wizard by his tower, Marrow, the gem stall and its lamp. Right: the well path and the garden.",
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.485",
@@ -20793,7 +21086,8 @@
   "tag": "Town 1",
   "file": "v0.488-tb1-live.png",
   "title": "Town 1's new layout, live in the game",
-  "note": "Your picked layout is the real Town 1 now: the round-3 draft as is. Buildings are today's art at the new sizes (bank 5 wide, 3-stall stable, taller tower) until the redraw."
+  "note": "Your picked layout is the real Town 1 now: the round-3 draft as is. Buildings are today's art at the new sizes (bank 5 wide, 3-stall stable, taller tower) until the redraw.",
+  "passed": true
  },
  {
   "file": "v0.489-gf5-greyfang-ingame.gif",
@@ -20815,7 +21109,8 @@
   "ask": [
    "Do the townsfolk spots feel right now?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.495",
@@ -21055,7 +21350,8 @@
   "ask": [
    "Spots right now?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.499",
@@ -21181,7 +21477,8 @@
    "Which bank: A, B or C (or mix parts, e.g. B's copper roof on A)?",
    "Anything on your pick you'd change before it goes in the game?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.508",
@@ -21191,7 +21488,8 @@
   "file": "v0.508-tb1-bank-a.png",
   "title": "Take A: Temple front",
   "note": "Three wide steps, four white columns, a peaked front with a big gold coin, bronze doors with gold studs, barred lit windows, slate roof with a gold ridge.",
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.508",
@@ -21201,7 +21499,8 @@
   "file": "v0.508-tb1-bank-b.png",
   "title": "Take B: Merchant guild hall",
   "note": "Pale dressed stone, a grand arched door up two steps, barred arched windows, lanterns under burgundy coin banners, green copper roof with a coin dormer and gold finials.",
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.508",
@@ -21211,7 +21510,8 @@
   "file": "v0.508-tb1-bank-c.png",
   "title": "Take C: Counting house with a vault tower",
   "note": "Heavy stone front, a round vault door in a deep arch, small barred windows, a tower with a gold dome and coin weathervane, a coin sign on an iron bracket.",
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.507",
@@ -21388,7 +21688,8 @@
   "ask": [
    "Flames read right now when you walk round fires and candles?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.519",
@@ -21398,7 +21699,8 @@
   "tag": "Flames",
   "title": "Dungeon 1 brazier (before | after)",
   "note": "The flame was on your head; now it sits behind you with just the tip over your hair.",
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.519",
@@ -21408,7 +21710,8 @@
   "tag": "Flames",
   "title": "Chapel book pyre (before | after)",
   "note": "Flame no longer on your chest.",
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.519",
@@ -21421,7 +21724,8 @@
   "ask": [
    "The beam now shows on every light shaft, so the rat tunnel and crypt shafts get it too. Keep it everywhere, or Dungeon 1 only?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.519",
@@ -21434,7 +21738,8 @@
   "ask": [
    "Toss reads right? The puff is faint at night; want it brighter?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.519",
@@ -21444,7 +21749,8 @@
   "tag": "Horses",
   "title": "Stable horses toss too",
   "note": "Same toss over the stall doors; the ear tips hide behind the wall at the top, so mostly the nose and puff show.",
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.519",
@@ -21457,7 +21763,8 @@
   "ask": [
    "Does he read as the stable master? Any change to his look or idle?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.519",
@@ -21470,7 +21777,8 @@
   "ask": [
    "Spot right?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.519",
@@ -21480,7 +21788,8 @@
   "tag": "Townsfolk",
   "title": "His horse panel",
   "note": "Tap him: one of his lines, then his panel. Before Malrec he says to save up; after Malrec there is a Buy button (12,000, same as before). The wizard no longer sells horses.",
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.523",
@@ -21528,7 +21837,8 @@
   "ask": [
    "Does the scare land, or should he wait until you're a step closer?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.533",
@@ -21541,7 +21851,8 @@
   "ask": [
    "Does he read as a gravedigger at a glance?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.533",
@@ -21552,7 +21863,8 @@
   "title": "His buried lockbox, behind the shed",
   "note": "In the game. 30 to 60 copper and a 1 in 4 chance of an Enchant Orb. No gear.",
   "ask": null,
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.533",
@@ -21565,7 +21877,8 @@
   "ask": [
    "Is the rock the right size, and does the climb back out look natural? If yes, every frog gets it."
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "file": "v0.534-ui1-fight.mp4",
@@ -21718,7 +22031,8 @@
   "title": "The lockbox by the graves, your reward for the two corpses",
   "note": "In the game. It stays shut until both are down.",
   "ask": null,
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.537",
@@ -21731,7 +22045,8 @@
   "ask": [
    "Is the croak small enough now?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.537",
@@ -21742,7 +22057,8 @@
   "title": "The gravedigger's shovel with a full handle",
   "note": "In the game. The handle crosses both sides of the shaft.",
   "ask": null,
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.541",
@@ -21756,7 +22072,8 @@
    "Amber, red or pale blue eyes?",
    "Is the mouth in the right spot now?"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.539",
@@ -21833,7 +22150,8 @@
   "title": "The ribbit, sound and mouth together",
   "note": "In the game. Press play with your sound on. Red eyes, three croaks.",
   "ask": null,
-  "answered": null
+  "answered": null,
+  "passed": true
  },
  {
   "version": "v0.545",
@@ -23076,7 +23394,8 @@
   "title": "LIVE: the fires never leave their circle",
   "note": "They go round a little faster (2.6 seconds a lap, was 3.2) and the two go opposite ways, crossing in front of him and behind. When he attacks, he picks whichever fire will reach you soonest and nudges its speed so it comes round to you right as the hit lands. As it passes, its circle swings out through you and straight back in, and it keeps going round. His arm rises and falls with it.",
   "ask": [],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.676",
@@ -23088,7 +23407,8 @@
   "title": "LIVE: the same, you standing low and to his side",
   "note": "The swing reaches out to wherever you stand.",
   "ask": [],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.675",
@@ -23996,7 +24316,8 @@
   "file": "v0.694-ash9-ingame.gif",
   "title": "LIVE: The ashcaller in the game, 8 directions",
   "note": "He's in. Filmed in the Ruined Chapel at the game's real brightness and speed. First he walks a loop so you see every direction, his whirl of ash still turning in his hand and trailing behind him as he moves. Then you step round him and he turns to face you and throws Ash Bolt from all 8 sides; the bolt now leaves from the fire in his hand instead of his chest. Last, his close-up fire swing from four sides. When he dies he still falls facing forward. His damage, cast time and range are unchanged.",
-  "ask": []
+  "ask": [],
+  "passed": true
  },
  {
   "version": "v0.706",
@@ -24148,7 +24469,8 @@
    "2. Cobbles at the crossing: right amount, more, or fewer? Recommendation: keep as is",
    "3. The groove: keep it as wide as this, or make it thinner, like a single foot trail? Recommendation: a touch thinner"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.715",
@@ -24158,7 +24480,8 @@
   "file": "v0.714-road1-r.gif",
   "title": "DRAFT (take 1, not used): Road pilot, the north road",
   "note": "The same flip on the straight road north toward the bridge. The old ruts that looked painted on are gone. In their place, a worn groove wanders down the middle and breaks now and then, with ragged grassy edges and little groups of stones near the sides. Filmed at true brightness.",
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.717",
@@ -24172,7 +24495,8 @@
    "1. Road take 2: is this the look (plain dirt, a little wear and tear, ragged edges)? If yes, it goes live in the crossroads together with the ground, then on the other roads. Recommendation: yes",
    "2. More or less wear: more dusty and damp patches, fewer, or keep as is? Recommendation: keep"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.717",
@@ -24182,7 +24506,8 @@
   "file": "v0.717-road2-r.gif",
   "title": "DRAFT (take 2): Road take 2, the north road",
   "note": "The straight road north. The old painted rut lines are gone; it's plain worn dirt with soft patches and ragged grassy edges. True brightness.",
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.717",
@@ -24195,7 +24520,8 @@
   "ask": [
    "3. The path to Gnawbone as the same dirt as the road: good? Recommendation: yes"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.717",
@@ -24232,7 +24558,8 @@
    "1. Road take 3: is this the look? If yes, it goes live in the crossroads together with the ground, then on the other roads. Recommendation: yes",
    "2. Grain: right amount, more, or less? Recommendation: keep"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.721",
@@ -24242,7 +24569,8 @@
   "file": "v0.721-road3-r.gif",
   "title": "DRAFT (take 3): Road take 3, the north road",
   "note": "The straight road north with the same grain and soft patches. True brightness.",
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.721",
@@ -24255,7 +24583,8 @@
   "ask": [
    "3. The path to Gnawbone as the same dirt as the road: good? Recommendation: yes"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.726",
@@ -24269,7 +24598,8 @@
    "1. Road take 4: is this the look (dark dirt, lighter patches, fine grain)? If yes, it goes live in the crossroads together with the ground, then on the other roads. Recommendation: yes",
    "2. The light patches: more of them, fewer, or keep as is? Recommendation: keep"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.726",
@@ -24279,7 +24609,8 @@
   "file": "v0.726-road4-r.gif",
   "title": "DRAFT: Road take 4, the north road",
   "note": "The straight road north: dark dirt with lighter patches and the fine grain. True brightness.",
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.726",
@@ -24292,7 +24623,8 @@
   "ask": [
    "3. The path to Gnawbone as the same dirt as the road: good? Recommendation: yes"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.726",
@@ -24332,7 +24664,8 @@
    "2. Stone size: keep, bigger, or smaller? Recommendation: keep",
    "3. The worn, lighter middle where people walk: keep, more, or less? Recommendation: keep"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.734",
@@ -24345,7 +24678,8 @@
   "ask": [
    "1. Town stone round 2: is this calm enough, with the right stone size? If yes, it goes live with the new grass, then the rest of the town's stone. Recommendation: yes"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.734",
@@ -24358,7 +24692,8 @@
   "ask": [
    "2. The stone forecourt up to the bank: good? Recommendation: yes"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.736",
@@ -24372,7 +24707,8 @@
    "1. Town stone round 3: is this the right amount of flair? If yes, it goes live in Town 1 with the new grass and the bank forecourt, then on the rest of the town's stone. Recommendation: yes",
    "2. Moss and sunken stones: keep, fewer, or more? Recommendation: keep"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.736",
@@ -24382,7 +24718,8 @@
   "file": "v0.736-cob3-k.gif",
   "title": "DRAFT: Town 1 stone round 3, up to the bank",
   "note": "The bank's stone forecourt with the same flair. Draft only, true brightness. Owner, Dec 19 01:10: \"this looks fantastic ... this is really coming together\"; keep it, but the whole missing stones didn't read: make them small broken patches in the same dirt as around it. Done and live.",
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "file": "v0.735-prior8-game-fight.mp4",
@@ -24425,7 +24762,8 @@
   "tag": "Town stone (Town 1), live",
   "file": "v0.739-cob4-t.gif",
   "title": "LIVE: Town 1 stone, the square",
-  "note": "Live now. Round 3's stones with your last note: the whole missing stones are gone. Instead, a few stones have a small broken patch in part of them, filled with the same dirt as the town's paths so they blend in. The new grass and dirt surround the square. The flip shows 'today', the old slabs, against 'new'. True brightness."
+  "note": "Live now. Round 3's stones with your last note: the whole missing stones are gone. Instead, a few stones have a small broken patch in part of them, filled with the same dirt as the town's paths so they blend in. The new grass and dirt surround the square. The flip shows 'today', the old slabs, against 'new'. True brightness.",
+  "passed": true
  },
  {
   "version": "v0.739",
@@ -24434,7 +24772,8 @@
   "tag": "Town stone (Town 1), live",
   "file": "v0.739-cob4-k.gif",
   "title": "LIVE: Town 1 stone, up to the bank",
-  "note": "Live now: the stone forecourt runs the bank's full width up to his steps. True brightness."
+  "note": "Live now: the stone forecourt runs the bank's full width up to his steps. True brightness.",
+  "passed": true
  },
  {
   "file": "v0.741-prior8-hit.mp4",
@@ -24511,7 +24850,8 @@
   "ask": [
    "1. These are the graveyard's dead-grass patches as they are now. Your 01:25 note (darker soil and grass, eased in from the crossroads) is the next pilot, on the border. Anything here to change besides that? Recommendation: no, go to the pilot"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.750",
@@ -24524,7 +24864,8 @@
   "ask": [
    "2. After the graveyard pilot, Wolfwood is next. Its floor is almost all pine needles, moss and grey blight, with very little grass, so it needs its own needles look. I'd pilot one spot by the crossroads road first. OK? Recommendation: yes"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.756",
@@ -24537,7 +24878,8 @@
   "ask": [
    "1. The lead-in from the crossroads: about right, too soft, or too strong? Recommendation: about right"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.756",
@@ -24547,7 +24889,8 @@
   "file": "v0.753-grd3-gymood-n.gif",
   "title": "DRAFT: the graveyard's gate, at full strength",
   "note": "At the gate the graveyard's ground has reached its full mood: the road and the grass inside the fence are darker and greyer than out on the crossroads. The two maps share their border, so there's no jump where one area hands over to the other. Draft only, true brightness. Owner, Dec 19 02:33: \"it all looks good\" (all 3 yes). Now live.",
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.756",
@@ -24561,7 +24904,8 @@
    "2. Inside the graveyard: is this dark enough, or go one step darker? Desk's rule is to carry the mood with several small things (ground, trees, birds, sound) rather than one big one, so I'd keep the ground at this level. Recommendation: keep",
    "3. If yes, it goes live in the graveyard and the crossroads' west end, and I start the Wolfwood needles pilot. Same lead-in idea for Wolfwood's sick side later? Recommendation: yes"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "file": "v0.760-bell8-hit.gif",
@@ -24724,7 +25068,8 @@
   "ask": [
    "1. The needles floor: right direction for Wolfwood? Recommendation: yes"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.772",
@@ -24739,7 +25084,8 @@
    "4. The moss: the new cushions and hollows, or today's speckles? Recommendation: cushions",
    "5. If yes, it goes live in all of Wolfwood (already built for the whole area), then the soft grey edge where the blight creeps in by the dead giant. Recommendation: yes, Wolfwood first"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.772",
@@ -24753,7 +25099,8 @@
    "6. Songbirds in the crossroads: keep them? Recommendation: yes",
    "7. Do they show up enough at dusk, or colours a touch stronger (still nothing neon)? Recommendation: keep as they are"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.772",
@@ -24767,7 +25114,8 @@
    "8. Which colours: robin, finch, blue-grey, or all three mixed? Recommendation: all three, mixed",
    "9. Size: about a crow's so they read on a phone, or smaller like real songbirds? Recommendation: keep this size"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.780",
@@ -24781,7 +25129,8 @@
    "10. The dark patches: about right? If you want a touch more, I'd add a few more rather than make them darker. Recommendation: about right",
    "12. If 10 and 11 are yes, the new floor and road go live across all of Wolfwood. Recommendation: yes"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.780",
@@ -24794,7 +25143,8 @@
   "ask": [
    "11. Do the leafy trees and bushes look clear of the pine carpet now? (The loose fallen needles across the whole floor stay.) Recommendation: yes"
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "file": "v0.782-slide.gif",
@@ -24817,7 +25167,8 @@
    "13. Sizes: most trees now 2.5 to 4 times a rider's height. About right, taller, or a bit shorter? Recommendation: about right.",
    "14. Any kind you don't like the look of (oak, birch, poplar, fir, spruce, pine, dead fir)? Recommendation: all keep; the small spruce is the weakest."
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.792",
@@ -24831,7 +25182,8 @@
    "15. Put the new trees live in the crossroads as they are? Recommendation: yes.",
    "16. The new crowns are a touch lighter than today's near-black trees, so the clumps read. Keep, or one step darker? Recommendation: keep."
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.792",
@@ -24844,7 +25196,8 @@
   "ask": [
    "17. The spruces are darker and bluer than the rest on purpose. Keep, or a step lighter? Recommendation: keep."
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.792",
@@ -24857,7 +25210,8 @@
   "ask": [
    "18. Next area: Wolfwood (with rusty needle clumps under the pines), then the graveyard? Recommendation: yes, Wolfwood next."
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "file": "v0.793-robeprior.gif",
@@ -24980,7 +25334,8 @@
   "ask": [
    "19. Wolfwood as a pine wood: live as it is? Recommendation: yes."
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.800",
@@ -24993,7 +25348,8 @@
   "ask": [
    "20. Can you see the rusty needle clumps under the pines, or should they be a step brighter? Recommendation: one step brighter if you have to look for them."
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.800",
@@ -25003,7 +25359,8 @@
   "file": "v0.800-tree1-wa.gif",
   "title": "DRAFT: Wolfwood, the south road from the crossroads",
   "note": "Where you ride in from the crossroads: the first tall pines by the lantern, the wood thickening behind them. Today vs new.",
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.800",
@@ -25016,7 +25373,8 @@
   "ask": [
    "21. The dead oaks: right vibe? Recommendation: yes; the small ones are the twiggiest, say if they should be stouter."
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.800",
@@ -25029,7 +25387,8 @@
   "ask": [
    "22. Graveyard trees live as they are? Recommendation: yes."
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.800",
@@ -25043,7 +25402,8 @@
   "note": "By the crypt: the big old dead oak you like is unchanged, with its owl; the trees round it are the new set. Today vs new.",
   "ask": [
    "23. You mentioned new things for \"the crypt\": did you mean the graveyard (done here), or the crypt underground (no trees down there; tell me what you picture)?"
-  ]
+  ],
+  "passed": true
  },
  {
   "file": "v0.801-bell-solid.gif",
@@ -25119,7 +25479,8 @@
   "tag": "Trees: graveyard live",
   "file": "v0.809-tree1-deadoaks8.gif",
   "title": "LIVE: the graveyard's dead oaks, 8 of each size",
-  "note": "Your notes: more variety, not all with a hole, and the extra ones branching their own way; then \"some look cut clean off\" and one \"looks like a tree growing into another tree\". Now 8 per size (large, medium, small rows): only 3 of 8 hollow; 4 of them twistier and reaching wider and lower; snapped limbs end in splinters of uneven length with pale broken wood, and nothing grows up out of a break any more. 2x bigger."
+  "note": "Your notes: more variety, not all with a hole, and the extra ones branching their own way; then \"some look cut clean off\" and one \"looks like a tree growing into another tree\". Now 8 per size (large, medium, small rows): only 3 of 8 hollow; 4 of them twistier and reaching wider and lower; snapped limbs end in splinters of uneven length with pale broken wood, and nothing grows up out of a break any more. 2x bigger.",
+  "passed": true
  },
  {
   "version": "v0.809",
@@ -25128,7 +25489,8 @@
   "tag": "Trees: graveyard live",
   "file": "v0.809-tree1-ga.gif",
   "title": "LIVE: dead oaks along the graveyard's east side, old vs new",
-  "note": "In the game now, true light, on a horse."
+  "note": "In the game now, true light, on a horse.",
+  "passed": true
  },
  {
   "version": "v0.809",
@@ -25137,7 +25499,8 @@
   "tag": "Trees: graveyard live",
   "file": "v0.809-tree1-gb.gif",
   "title": "LIVE: by the crypt, old vs new",
-  "note": "The big dead oak by the crypt is unchanged (you like it); the trees round it are the new set."
+  "note": "The big dead oak by the crypt is unchanged (you like it); the trees round it are the new set.",
+  "passed": true
  },
  {
   "version": "v0.814",
@@ -25146,7 +25509,8 @@
   "tag": "Trees: every area",
   "file": "v0.814-tree1-gb.gif",
   "title": "LIVE: the big dead oak by the crypt, redrawn",
-  "note": "Your note: the big oak needs changing too. Now a huge gnarled dead oak in the same style as the rest: a stout hollow trunk on root buttresses, heavy crooked limbs spreading wide, an old broken bough, fine twigs. The owl still sits on its low limb. Old vs new, true light."
+  "note": "Your note: the big oak needs changing too. Now a huge gnarled dead oak in the same style as the rest: a stout hollow trunk on root buttresses, heavy crooked limbs spreading wide, an old broken bough, fine twigs. The owl still sits on its low limb. Old vs new, true light.",
+  "passed": true
  },
  {
   "version": "v0.814",
@@ -25155,7 +25519,8 @@
   "tag": "Trees: every area",
   "file": "v0.814-tree1-wg.gif",
   "title": "LIVE: Wolfwood's dead giant, redrawn",
-  "note": "The pale dead giant in Wolfwood, redrawn the same way, still bleached and the tallest thing in the wood; its owl moved onto one of the new limbs. Old vs new. The chapel and Town 1 also have the new trees now, and the dead trees in the crossroads and Wolfwood's blight match the rest (dead firs in Wolfwood, it's a pine wood)."
+  "note": "The pale dead giant in Wolfwood, redrawn the same way, still bleached and the tallest thing in the wood; its owl moved onto one of the new limbs. Old vs new. The chapel and Town 1 also have the new trees now, and the dead trees in the crossroads and Wolfwood's blight match the rest (dead firs in Wolfwood, it's a pine wood).",
+  "passed": true
  },
  {
   "title": "DRAFT: the rest of the chapel cult in 8 directions (taken over from Art 2)",
@@ -25818,7 +26183,8 @@
   "ask": [
    "38. Boar cave goes through THIS cave (the west hillside, glowing eyes), and Greyfang's den stays the north one? Recommendation: yes.",
    "39. The mouth before you go in: a worn dirt path up to it, churned-up earth and tusk scrapes on the rock, the eyes kept as a boar peering out. Recommendation: yes, keep the eyes, they already say 'something lives here'."
-  ]
+  ],
+  "passed": true
  },
  {
   "version": "v0.829",
@@ -25827,7 +26193,8 @@
   "lane": "art2",
   "file": "v0.829-boar1-caveden.gif",
   "title": "BOAR1: Greyfang's den (today), for comparison",
-  "note": "North of the wood. OLD1 turns this into the walk-in den with a chest; it shouldn't look like the boar cave."
+  "note": "North of the wood. OLD1 turns this into the walk-in den with a chest; it shouldn't look like the boar cave.",
+  "passed": true
  },
  {
   "version": "v0.829",
@@ -25844,7 +26211,8 @@
    "41. Inside, which feel? A: an earthy burrow (dirt walls, roots through the ceiling, trampled mud and straw nests, rooted-up ground); B: a stone cave (grey rock, a puddle, boulders the boss can crash into); C: a mix, dirt floor and roots with a few big boulders and two or three thick root pillars. Recommendation: C, because his charge needs things to slam into and roots say 'forest boar'.",
    "42. Light: dark like Gnawbone's den with one soft light source (daylight from the mouth behind you, or glowing fungus)? Recommendation: daylight from the mouth plus a few glow caps, so it's not a copy of the rat den.",
    "43. Size: about 2/3 of Gnawbone's den, the boss's spot at the back, two boar packs on the way in. Recommendation: yes; enough open floor to dodge a charge, with 3-4 things to bait him into."
-  ]
+  ],
+  "passed": true
  },
  {
   "version": "v0.833",
@@ -25939,7 +26307,8 @@
   "ask": [
    "44. Where does the boar cave go? A (yellow): where Greyfang's den is now, north of the dead giant, past the level 11 packs; B (blue): tucked in the far north-east corner behind the level 11 packs past the chapel road, a short worn path off the road. Recommendation: B: it's tucked away, you go looking for it, and it's past the hardest packs.",
    "45. With the den gone, does spot A get anything new, or just trees and the hunter's things already on Greyfang's trail? Recommendation: just trees; the hunter's remains and Greyfang's prints stay."
-  ]
+  ],
+  "passed": true
  },
  {
   "file": "v0.838-boar1-room.gif",
@@ -25957,7 +26326,8 @@
    "48. The back: dark enough, or darker so you see less of what's going on? Recommendation: a step darker; the boss should still be visible as a shape.",
    "49. The boars' eyes: their normal red eyes (like outside), or dark so nothing glows in here? Recommendation: normal red: same boar as outside, and it helps you spot them in the dark.",
    "50. The middle root pillar between the way in and the boss: good spot (it's cover to bait his charge into)? Recommendation: yes."
-  ]
+  ],
+  "passed": true
  },
  {
   "version": "v0.840",
@@ -26839,7 +27209,8 @@
   "ask": [
    "1. Does the cave read right in the game, mouth and room, at its true darkness (check it on your phone too)? My pick: yes."
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.869",
@@ -26868,7 +27239,8 @@
    "2. His normal swing uses his head-down wind-up picture plus a little lunge, and his death is his stun pictures then a fade (neither was drawn for him): draw him a real swing and death next? My pick: yes, one small round.",
    "3. Play him yourself and tell me how the dodge feels on your phone (too easy, fair, too hard)? My pick: start with option B as built; I tune after your notes."
   ],
-  "answered": true
+  "answered": true,
+  "passed": true
  },
  {
   "version": "v0.872",

@@ -3,70 +3,25 @@
  "title": "Art 2 lane",
  "clips": [
   {
-   "version": "v0.951",
-   "date": "2026-12-24",
+   "version": "v0.977",
+   "date": "2026-12-26",
    "lane": "art2",
-   "tag": "Horses",
-   "file": "v0.951-horse-colours.gif",
-   "title": "IN GAME: the four horses you can ride, black one bottom right",
-   "note": "Chestnut, bay, grey, and the new black with an off-white mane, tail, blaze and socks. Same ride, same speed."
-  },
-  {
-   "version": "v0.951",
-   "date": "2026-12-24",
-   "lane": "art2",
-   "tag": "Horses",
-   "file": "v0.951-horse-picker.png",
-   "title": "IN GAME: pick your horse at the stable master",
-   "note": "Tap a picture to change it, as often as you like. Your friends see your colour too. Saddle colours can go here later."
-  },
-  {
-   "version": "v0.951",
-   "date": "2026-12-24",
-   "lane": "art2",
-   "tag": "Horses",
-   "file": "v0.951-horse-paddock.gif",
-   "title": "FIXED: the paddock horses really walk now",
-   "note": "You were right, they never got anywhere: an old rule cancelled every step because the two stood too close together. Now each step covers ground."
-  },
-  {
-   "version": "v0.950",
-   "date": "2026-12-24",
-   "lane": "art2",
-   "tag": "Riding horse",
-   "file": "v0.950-horse-straight.gif",
-   "title": "IN GAME: straight toward you and straight away: old horse left, new horse right",
-   "note": "Real game, true light. His back runs away behind him, all four legs show, hooves point straight ahead, and a lifted leg folds up under him.",
+   "tag": "Road",
+   "file": "v0.977-road-tunnel-dirt.gif",
+   "title": "DRAFT: the road to Gnawbone's hole: today on top, tunnel dirt below",
+   "note": "Darker and muddier the closer you get to the hole, paler back at the crossroads. The grass is unchanged; it looks right beside it.",
    "ask": [
-    "1. Are the front and back views right now, hooves included? My pick: yes."
+    "1. Use this dirt for every road and path in Zone 1? My pick: yes, and leave the grass as it is."
    ]
   },
   {
-   "version": "v0.950",
-   "date": "2026-12-24",
+   "version": "v0.977",
+   "date": "2026-12-26",
    "lane": "art2",
-   "tag": "Your notes",
-   "file": "v0.950-monk-prior.gif",
-   "title": "FIXED: the Drowned Prior's fight, with drowned monks",
-   "note": "The skeleton and the zombie beside him are gone; the dead he raises are monks too."
-  },
-  {
-   "version": "v0.950",
-   "date": "2026-12-24",
-   "lane": "art2",
-   "tag": "Your notes",
-   "file": "v0.950-monk-cistern.gif",
-   "title": "FIXED: the cistern, all six are drowned monks",
-   "note": "Two of them were skeletons; now everyone in the pool room is a monk."
-  },
-  {
-   "version": "v0.950",
-   "date": "2026-12-24",
-   "lane": "art2",
-   "tag": "Your notes",
-   "file": "v0.950-boar-tail.gif",
-   "title": "FIXED: the Boar Boss wiggles his tail as he dies",
-   "note": "He drops to his belly, the tail flicks up and down three times, each slower, then goes limp."
+   "tag": "Horses",
+   "file": "v0.977-horse-black.gif",
+   "title": "FIXED: the black horse has black legs",
+   "note": "A thin off-white ankle just above each hoof, and grey hooves so his feet still read."
   }
  ],
  "sub": "Only new work you haven't passed yet. Each question sits right under its clip. Once you pass something, it leaves this page."
