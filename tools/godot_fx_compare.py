@@ -42,14 +42,86 @@ SCENES = {
     'gems': {'area': 'town1', 'at': [244, 184], 'frames': [2, 30, 60, 90, 120, 150]},
     'drips': {'area': 'rat_tunnel', 'at': [216, 350], 'frames': [2, 60, 120, 180, 240, 300], 'look': [0, 20]},
 }
+# Spells (SPELLFX1). cast: press the real button, so a cast bar runs. lvl: looks grow with it.
+def spell(cls, ab, frames, mob=(44, 4), staff='oakstaff', **more):
+    return dict(MOVE, cls=cls, ab=ab, gear={'weapon': staff} if staff else {}, frames=frames, mob=['beetle', *mob] if mob else None, look=[22, 0] if mob else [0, 0]) | more
+
+
+SPELLS = {
+    'bolt_frost': spell('wizard', 'frost', [4, 10, 14, 17, 20, 24, 30]),
+    'bolt_frost_n': spell('wizard', 'frost', [4, 10, 14, 17, 20, 24, 30], mob=(0, -44)),
+    'bolt_fireball': spell('wizard', 'fireball', [20, 60, 110, 122, 126, 130, 138], cast=1),
+    'bolt_tap': spell('necro', 'tap', [4, 10, 14, 17, 20, 24, 30], staff=None),
+    'glow_heal': spell('cleric', 'gheal', [6, 40, 90, 140, 152, 156, 160], mob=None, staff=None, cast=1),
+    'glow_root': spell('druid', 'root', [6, 16, 30, 38, 42, 48, 60], staff='mosscrook', cast=1),
+    'glow_ward': spell('shaman', 'ward', [6, 30, 60, 88, 94, 98, 110], mob=None, staff=None, cast=1),
+    'spark_plague': spell('necro', 'plague', [4, 10, 16, 20, 26, 40], staff=None),
+}
+SCENES.update(SPELLS)
+# What spells leave on the ground: just learned (its level) and 16. pet: that one stands by you first. away: you
+# step off it at once, so it can be seen.
+GROUND = {
+    'ground_consec': spell('paladin', 'consec', [10, 20, 24, 30, 45, 80], mob=None, staff=None, lvl=7),
+    'ground_consec16': spell('paladin', 'consec', [16, 22, 28, 38, 50, 80], mob=None, staff='imace', lvl=16),
+    'ground_nova': spell('wizard', 'nova', [12, 18, 22, 28, 40, 54], mob=(20, 10), look=[0, 0], lvl=7),
+    'ground_nova16': spell('wizard', 'nova', [12, 18, 22, 28, 40, 54], mob=(20, 10), look=[0, 0], lvl=16),
+    'ground_fwall': spell('wizard', 'fwall', [10, 16, 22, 34, 60, 90], mob=(36, 4), look=[30, 4], lvl=11),
+    'ground_fwall16': spell('wizard', 'fwall', [16, 22, 34, 60, 440, 470], mob=(4, 34), look=[4, 30], lvl=16),
+    'ground_totem': spell('shaman', 'totem', [10, 18, 24, 40, 70, 100], mob=None, staff=None, lvl=8, away=[16, -6], look=[-16, 6]),
+    'ground_volley': spell('ranger', 'volley', [2, 10, 20, 40, 60, 80], staff=None, lvl=9),
+    'ground_trap': spell('ranger', 'trap', [2, 10, 20, 40, 60, 80], mob=None, staff=None, lvl=8, away=[16, -6], look=[-16, 6]),
+    'ground_snap': spell('ranger', 'trap', [2, 6, 12, 20, 30, 45], mob=(8, 0), staff=None, lvl=8),
+    'ground_boom': spell('magician', 'detonate', [2, 10, 14, 18, 24, 36], mob=None, staff='tinscep', pet=['fire', -12, 4], lvl=9),
+}
+SCENES.update(GROUND)
+# Thrown, shot and sung. more: others already fighting him, [type, dx, dy]; with: what a level 10+ choice adds to the move.
+THROWN = {
+    'thrown_arrow': spell('ranger', 'shoot', [6, 9, 12, 14, 17, 24, 34], mob=(36, 4), staff='hbow'),
+    'thrown_arrow_n': spell('ranger', 'shoot', [6, 9, 12, 14, 17, 24, 34], mob=(12, -22), staff='hbow'),
+    'thrown_rock': spell('ranger', 'shoot', [2, 5, 8, 11, 14, 20, 26], mob=(36, 4), staff=None),
+    'thrown_ensnare': spell('ranger', 'ensnare', [6, 9, 12, 14, 17, 22, 28], mob=(36, 4), staff='hbow'),
+    'thrown_ensnare_bare': spell('ranger', 'ensnare', [10, 14, 18, 22, 25, 30, 36], mob=(36, 4), staff=None),
+    'thrown_volley': spell('ranger', 'volley', [10, 18, 28, 40, 54, 60, 66, 80, 114, 122], mob=(36, 4), staff='hbow'),
+    'thrown_volley_bare': spell('ranger', 'volley', [10, 14, 18, 22, 26, 30, 36], mob=(36, 4), staff=None),
+    'thrown_knife': spell('rogue', 'knife', [10, 20, 24, 28, 31, 34, 37, 42, 48], mob=(34, 4), staff='dagger', more=[['beetle', 40, -14], ['beetle', 22, 18]]),
+    'thrown_knife_bare': spell('rogue', 'knife', [6, 11, 14, 18, 22, 25, 30], mob=(34, 4), staff=None),
+    'thrown_stab': spell('rogue', 'stab', [3, 6, 10, 16, 28, 31, 35, 40], mob=(16, 0), staff='dagger'),
+    'thrown_flurry': spell('monk', 'flurry', [3, 6, 10, 15, 21, 27, 32, 40], mob=(16, 0), staff=None),
+    'thrown_kick': spell('monk', 'fkick', [3, 6, 9, 12, 16, 22, 28], mob=(40, 0), staff=None),
+    'thrown_twin': spell('necro', 'tap', [1, 4, 7, 10, 14, 20], mob=(20, 6), staff=None, more=[['beetle', 38, -14]], **{'with': {'twin': 0.5}}),
+    'thrown_recoil': spell('ranger', 'disengage', [1, 4, 7, 10, 14, 20], mob=(20, 6), staff='hbow', **{'with': {'recoil': 5}}),
+    'song_start': spell('bard', 'dirge', [2, 8, 14, 20, 30, 45, 60, 72], mob=None, staff='rapier'),
+}
+SCENES.update(THROWN)
+# What stays round you or your pet, each as learned and at level 16 (_16). pet: [the ability that calls it, dx, dy], out before he
+# casts; soak: a hit lands on his shield right after this frame (one of `frames`).
+SELF = {
+    'bubble': spell('wizard', 'mshield', [8, 18, 24, 60, 64, 80], mob=None, lvl=9, soak=60),
+    'bones': spell('necro', 'bones', [8, 17, 24, 60, 64, 72, 80], mob=None, staff=None, lvl=11, soak=60),
+    'aura': spell('cleric', 'aura', [8, 17, 21, 26, 40, 80], mob=None, staff=None, lvl=11),
+    'bark': spell('druid', 'bark', [8, 20, 40, 55, 70, 85], mob=None, staff='mosscrook', lvl=9),
+    'burn': spell('magician', 'burnout', [16, 24, 34, 48, 60, 90, 120], mob=None, staff='tinscep', lvl=7, pet=['earth', 22, 4], look=[14, 0]),
+    'link': spell('magician', 'elink', [10, 18, 24, 32, 36, 60], mob=None, staff='tinscep', lvl=11, pet=['fire', 24, 6], look=[14, 0]),
+    'blink': spell('wizard', 'blink', [1, 4, 7, 10, 13, 16], mob=None, lvl=5, look=[-36, 0]),
+    'shroud': spell('necro', 'shroud', [14, 20, 26, 32, 38, 44], mob=None, staff=None, lvl=9, pet=['raise', 20, 4]),
+    'blood': spell('shadowknight', 'bdraw', [6, 14, 20, 24, 28, 34], mob=(20, 8), staff=None, lvl=9, look=[8, 0]),
+}
+SCENES.update({'self_' + k: q for k, q in SELF.items()})
+SCENES.update({'self_%s_16' % k: dict(q, lvl=16) for k, q in SELF.items()})
 STEP = """window.__cbs=[];window.requestAnimationFrame=cb=>{window.__cbs.push(cb);return 1};window.__ts=1000;
 window.__step=n=>{for(let i=0;i<n;i++){window.__ts+=1000/60;const L=window.__cbs;window.__cbs=[];L.forEach(f=>f(window.__ts))}}"""
 SETUP = """q=>{for(const s of['weapon','offhand','chest','head','legs']){delete inv.equip[s];if((q.gear||{})[s])inv.equip[s]=q.gear[s]}player.lvl=q.lvl||12;player.hp=maxHP(player.lvl);player.x=q.at[0];player.y=q.at[1];player.tx=null;
   player.target=null;player.pose=null;decoy=null;pet=null;player.buffs={};player.cds={};player.gcd=0;player.dir=1;player.p8v='se';settings.tutorial=false;
-  mobs.length=0;parts.length=0;fxo.length=0;floatText=()=>{};
+  mobs.length=0;parts.length=0;fxo.length=0;grounds.length=0;traps.length=0;moveHeld.length=0;floatText=()=>{};
   document.querySelectorAll('body *').forEach(e=>{if(e.tagName!=='CANVAS'&&!e.querySelector('canvas#c')&&e.id!=='view'&&!e.contains(cv))e.style.visibility='hidden'})}"""
 MOB = """q=>{mobs.length=0;if(!q.mob)return;const n=mobs.length;let m=spawn({type:q.mob[0],lv:[9,9],x:player.x+q.mob[1],y:player.y+q.mob[2],timer:0,mob:null,group:null});if(!mobs.includes(m))mobs.push(m);
-  m.x=player.x+q.mob[1];m.y=player.y+q.mob[2];m.stun=99;m.hp=m.maxhp=99999;player.target=m;m.dir=-1}"""
+  m.x=player.x+q.mob[1];m.y=player.y+q.mob[2];m.stun=99;m.hp=m.maxhp=99999;player.target=m;m.dir=-1;player.gcd=99; // no swing of his own before the press
+  for(const o of q.more||[]){const e=spawn({type:o[0],lv:[9,9],x:player.x+o[1],y:player.y+o[2],timer:0,mob:null,group:null});if(!mobs.includes(e))mobs.push(e);
+    e.x=player.x+o[1];e.y=player.y+o[2];e.stun=99;e.hp=e.maxhp=99999;e.dir=-1;e.state='chase';e.threat.p=5}}"""
+
+
+PET = """q=>{const a=ABI[q.pet[0]]||BASE_AB[q.pet[0]];raisePet(a.pet);pet.x=player.x+q.pet[1];pet.y=player.y+q.pet[2];parts.length=0}"""
+SOAK = """()=>{if(player.buffs.mshield>0)player.msHit=time;else{player.soakN--;boneBreak(player,player.soakN)}}"""
 
 
 def web(scenes, out):
@@ -76,9 +148,14 @@ def web(scenes, out):
                     pg.evaluate(SETUP, q)
                     pg.evaluate('__step(30)')
                     pg.evaluate(MOB, q)
+                    if q.get('pet'):
+                        pg.evaluate(PET, q)
                     pg.evaluate('__step(3)')
                     if 'ab' in q:
-                        ok = pg.evaluate("a=>{const s=BASE_AB[a];player.gcd=0;const n=player.target;applyAbility(s,n)}", q['ab'])
+                        ok = pg.evaluate("([a,w])=>{const s=Object.assign({},BASE_AB[a],w);const n=player.target;applyAbility(s,n);player.gcd=99}" if not q.get('cast') else
+                                    "([a])=>{player.mp=9999;player.gcd=0;player.cds={};const s=ABI[a];player.cast={a:s,time:0,t:player.target}}", [q['ab'], q.get('with', {})])
+                    if 'away' in q:
+                        pg.evaluate('d=>{player.x+=d[0];player.y+=d[1]}', q['away'])
                     if q.get('bite'):
                         pg.evaluate("()=>{const m=mobs[0];m.stun=0;m.atk=9;m.threat.p=99;m.state='chase';player.hp=1e6;animSwing(m,player)}")
                     if q.get('do') == 'level':
@@ -94,6 +171,8 @@ def web(scenes, out):
                         lx, ly = q.get('look', [0, 0])
                         x, y = round(c[0] + lx * Z - CELL * Z / 2), round(c[1] + (ly - 8) * Z - CELL * Z / 2)
                         shots.append(im.crop((x, y, x + CELL * Z, y + CELL * Z)))
+                        if q.get('soak') == f:
+                            pg.evaluate(SOAK)
                     rows[name] = shots
                 pg.close()
             b.close()

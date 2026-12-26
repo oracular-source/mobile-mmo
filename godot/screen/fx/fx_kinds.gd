@@ -27,9 +27,7 @@ static func kinds() -> Dictionary:
 ## ability id -> func(home, player, view, ability, target or null), called as the ability goes off.
 static func casts() -> Dictionary:
 	return {
-		&"throw": _throw_stone,
 		&"stance": _stomp,
-		&"wtaunt": func(h: FxHome, _p: PlayerModel, _v: ActorView, a: AbilityDef, t: MobModel) -> void: if t: h.specks.burst(h.spot(t) + Vector2(0, -8), a.color, 8),
 	}
 
 
@@ -49,22 +47,6 @@ static func marks() -> Array:
 
 
 # ---------- Abilities ----------
-
-## Throw Stone (js/anim.js stoneToss): a real stone leaves his hand when his arm comes over, and cracks on the target.
-const STONE_WAIT := 0.28
-const STONE_FLY := 0.18
-
-static func _throw_stone(h: FxHome, p: PlayerModel, v: ActorView, _a: AbilityDef, t: MobModel) -> void:
-	if t == null or v == null:
-		return
-	var f := h.play(&"stone", -STONE_WAIT, STONE_FLY + FxSheet.of("chips_0_r").life)
-	var d := (t.pos() - p.pos()).normalized()
-	f.who = t
-	f.from = h.spot(p) + Vector2(d.x * 7.0, -11.0 + d.y * 7.0)
-	f.flip = t.x < p.x
-	f.off = Vector2((1.0 if f.flip else -1.0) * maxf(0.0, h.half_width(t) - 3.0), -FxSheet.r(h.body_height(t) * 0.5))
-	h.stone = f
-
 
 ## Defensive Stance: he stamps, dust kicks up where his boots and the shield's edge land (js/anim.js stompDust).
 static func _stomp(h: FxHome, p: PlayerModel, v: ActorView, _a: AbilityDef, _t: MobModel) -> void:
@@ -144,19 +126,19 @@ class HitKind:
 			FxSheet.of("feet_ring").play(on, FxSheet.rv(f.at), f.t)
 
 
-## The stone in the air, then its chips. The hit it belongs to sets the size (fx_home.gd); a miss leaves the smallest.
+## The stone in the air (spells/thrown_looks.gd), then its chips. The hit it belongs to sets the size (fx_home.gd).
 class StoneKind:
 	extends FxKind
 
 	func draw(f: Fx, on: CanvasItem, _layer: int) -> void:
 		var to := f.at + f.off
-		var p := f.t / FxKinds.STONE_FLY
+		var p := f.t / f.fly
 		if p < 1.0:
 			FxSheet.of("stone").put(on, FxSheet.rv(f.from.lerp(to, p) - Vector2(0, sin(PI * p) * 5.0)), 0)
 			return
-		FxSheet.of("chips_%d_%s" % [f.tier, "l" if f.flip else "r"]).play(on, FxSheet.rv(to), f.t - FxKinds.STONE_FLY)
+		FxSheet.of("chips_%d_%s" % [f.tier, "l" if f.flip else "r"]).play(on, FxSheet.rv(to), f.t - f.fly)
 		if f.tier == 2:
-			FxSheet.of("feet_ring").play(on, FxSheet.rv(f.at), f.t - FxKinds.STONE_FLY)
+			FxSheet.of("feet_ring").play(on, FxSheet.rv(f.at), f.t - f.fly)
 
 
 ## Dust off a stamp: a low heap at each spot, the far ones behind him.

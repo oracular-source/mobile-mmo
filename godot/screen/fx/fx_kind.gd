@@ -7,6 +7,7 @@ extends RefCounted
 const FLOOR := 1                  # on the ground, under everyone
 const OVER := 2                   # over everyone, in the room's light (under the darkness)
 const LIT := 4                    # over the darkness: hits, sparks, anything that must read in the dark
+const GLOW := 8                   # light laid over the darkness, just under LIT: what is drawn here only brightens
 
 var layers := LIT
 

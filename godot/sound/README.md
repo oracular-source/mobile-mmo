@@ -22,7 +22,7 @@ web game's own sounds (`assets/sounds`) by the web game's own rules and numbers.
   decoded by the game as it plays; `audio/driver/output_latency.web` in project.godot must be about 200, or it drops out
   whenever a frame takes longer than ~45 ms (it doesn't delay the short sounds).
 - **Silent on purpose** (so is the web game): death, respawn, souls, sit, heal, taunt, stance, miss, footsteps, taps, the portcullis, gates, water rising and draining, chests (only their loot chimes).
-- **Off on purpose, as in the web game:** the area beds and zone hums (`AMB_GAME`: bed 0, loops 0), only the orb's hum plays (recorded as single swells). Gusts of wind make no sound there either.
+- **Off on purpose, as in the web game:** the area beds and zone hums (`AMB_GAME`: bed 0, loops 0), only the orb's hum plays (recorded as single swells). Gusts of wind make no sound there either; here a breeze rustles (`_breeze`, his yes Dec 25).
 - **Not in yet:** townsfolk talking (`sfxTalk`, comes with their talk panel), other players' sounds, and the garden gate's creak (the web has no sound for it either).
 
 Check: `godot --headless --path godot res://screen/tests/sound_check.tscn` (`-- --measure FILE`, then `python3 tools/godot_record_sounds.py --compare FILE`

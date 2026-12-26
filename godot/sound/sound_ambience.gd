@@ -6,9 +6,13 @@ extends RefCounted
 ## hammer lands, straw under a foot, the splash when anyone steps into the creek.
 
 const EVERY := 0.25                  # s between looks, like the web
+const BREEZE := [[-95.0, 0.5], [-25.0, 1.0], [70.0, 0.55]]     # where a gust rustles as it passes you: px across from you, how loud
 const WADE_NEAR := 80.0              # the splash carries 5 tiles
 
 var bell: Callable                   # (wait, gap, strokes): the graveyard bell is about to ring, so the screen can swing it
+var wind: WorldWind                  # this area's, null indoors
+var _rustled := 9                    # how many of BREEZE this gust has done
+var _origin_x := 0.0
 var state: GameState
 var voices: SoundVoices
 var _spots: Array = []
@@ -59,6 +63,28 @@ func enter(area: String) -> void:
 		l.at = -1.0
 
 
+## The area's wind (slice.gd, once it is on screen); origin: its ground picture's.
+func breeze_from(w: WorldWind, origin: Vector2) -> void:
+	wind = w
+	_origin_x = origin.x
+	_rustled = 9
+	if wind:
+		voices.want(["amb_leaves"])
+
+
+## A gust is heard crossing: faint on one side, at its fullest as it reaches you, faint on the other (owner, Dec 25: a very
+## quiet rustle that grows as it comes). The screen's own gust sets the time, so the leaves you see are the ones you hear.
+func _breeze() -> void:
+	if not is_instance_valid(wind) or not wind.blowing():
+		_rustled = 0
+		return
+	var front := wind.front() - _origin_x - voices.ear.x
+	while _rustled < BREEZE.size() and front >= BREEZE[_rustled][0]:
+		if front < BREEZE[_rustled][0] + 40.0:       # walked into it halfway: only what is still to come
+			voices.at("amb_leaves", voices.ear.x + BREEZE[_rustled][0], voices.ear.y, BREEZE[_rustled][1] * wind.strength)
+		_rustled += 1
+
+
 ## view: how much of the map is on screen (game px).
 func tick(me: int, view: Vector2) -> void:
 	for l in _later:
@@ -66,6 +92,7 @@ func tick(me: int, view: Vector2) -> void:
 			l.at = -1.0
 			voices.at(l.id, l.x, l.y, l.vol, l.pitch, l.reach)
 	_people()
+	_breeze()
 	if not _steps.is_empty():
 		_step(state.player(me))
 		for m in state.mobs:

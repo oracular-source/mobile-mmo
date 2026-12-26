@@ -10,6 +10,7 @@ var state: GameState
 var actors: Node
 var me := -1
 var ui := 1.0                     # HUD scale (hud.gd)
+var wait_for := Callable()        # (event, data) -> seconds until what he sent arrives, -1 = nothing flies (FxHome.number_wait)
 var _wait: Array = []             # [show at (game time), id, text, colour, size]
 var _live: Array = []             # [Label, world feet, height, age, id]
 
@@ -35,7 +36,7 @@ func _on_event(kind: StringName, d: Dictionary) -> void:
 	match kind:
 		&"hit":
 			if d.player == me:
-				_add(_lands(d.kind), d.mob, str(int(round(d.dmg))) + ("!" if d.crit else ""), Color("#ffe066") if d.crit else Color.WHITE, 30 if d.crit else 24)
+				_add(_lands(kind, d), d.mob, str(int(round(d.dmg))) + ("!" if d.crit else ""), Color("#ffe066") if d.crit else Color.WHITE, 30 if d.crit else 24)
 		&"hurt":
 			if d.player == me:
 				var v: ActorView = actors.view(d.mob)
@@ -43,10 +44,10 @@ func _on_event(kind: StringName, d: Dictionary) -> void:
 				_add(late, me, str(int(round(d.dmg))), Color("#ff6b5b"), 24)
 		&"miss":
 			if d.player == me:
-				_add(0.0, d.mob, "miss", Color("#b8b8b8"), 20)
+				_add(maxf(0.0, _flies(kind, d)), d.mob, "miss", Color("#b8b8b8"), 20)
 		&"healed":
 			if d.player == me:
-				_add(0.0, me, "+%d" % int(round(d.amount)), Color("#7ee081"), 24)
+				_add(maxf(0.0, _flies(kind, d)), me, "+%d" % int(round(d.amount)), Color("#7ee081"), 24)
 		&"calls_adds":
 			_add(0.0, d.mob, d.get("shout", "SQUEAL!"), Color("#ffb37a"), 30)
 		&"shouts":
@@ -81,14 +82,13 @@ func _on_event(kind: StringName, d: Dictionary) -> void:
 				_add(0.0, me, "Level %d!" % d.lv, Color("#ffd35a"), 34)
 
 
-## Your own number shows when the blow lands in the picture, not on the tap (the web's 0.2 s swing, 0.28 s skill).
-func _lands(kind: StringName) -> float:
-	var p := state.player(me)
-	if kind != &"direct" or p == null:
-		return 0.0
-	if p.pose_ability == &"throw":
-		return FxKinds.STONE_WAIT + FxKinds.STONE_FLY    # as the stone cracks on it
-	return 0.2 if not p.loadout.is_empty() and p.pose_ability == p.loadout[0] else 0.28
+## Your own number shows when the blow lands in the picture, not on the tap (FxHome knows when).
+func _lands(kind: StringName, d: Dictionary) -> float:
+	return maxf(0.0, _flies(kind, d))
+
+
+func _flies(kind: StringName, d: Dictionary) -> float:
+	return wait_for.call(kind, d) if wait_for.is_valid() else -1.0
 
 
 ## A word over someone's head right now, or over a spot on the ground picture (boss_words.gd).

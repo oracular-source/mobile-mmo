@@ -48,6 +48,7 @@ func _frames(n: int) -> void:
 
 func _scene(q: Dictionary, size: int, path: String) -> void:
 	s.mobs.clear()
+	s.grounds.clear()
 	p.lvl = int(q.get("lvl", 12))
 	p.worn = {}
 	for k: String in q.get("gear", {}):
@@ -69,7 +70,7 @@ func _scene(q: Dictionary, size: int, path: String) -> void:
 	p.x = q.at[0]
 	p.y = q.at[1]
 	await _frames(30)
-	if q.has("mob"):
+	if q.get("mob"):
 		var sp := SpawnPoint.new()
 		sp.type = StringName(q.mob[0])
 		sp.lv = Vector2i(9, 9)
@@ -81,13 +82,35 @@ func _scene(q: Dictionary, size: int, path: String) -> void:
 		m.hp = m.maxhp
 		m.dir = -1
 		p.target_id = m.id
+		for o: Array in q.get("more", []):          # others already fighting him
+			sp.x = p.x + o[1]
+			sp.y = p.y + o[2]
+			sp.type = StringName(o[0])
+			var e := s.spawn(sp)
+			e.stun = 99.0
+			e.maxhp = 99999.0
+			e.hp = e.maxhp
+			e.dir = -1
+			e.state = &"chase"
+			e.threat[p.id] = 5.0
+	if q.get("pet"):
+		Pets.summon(s, p, p.ability(StringName(q.pet[0])).params.get("pet", {}))
+		p.pets[0].x = p.x + q.pet[1]
+		p.pets[0].y = p.y + q.pet[2]
 	await _frames(3)
 	p.gcd = 0.0
 	p.swing_t = 0.0
 	if q.get("ab", "") == "charm":                 # no cast bar here: only what it looks like once it holds
 		Pets.charm(s, p, s.mobs[0], 30.0, 0.0)
 	elif q.has("ab"):
-		Cast.try_cast(s, p, p.ability(StringName(q.ab)), Cast.Source.AUTO)
+		var a := p.ability(StringName(q.ab))
+		var was := a.params
+		a.params = was.merged(q.get("with", {}), true)
+		Cast.try_cast(s, p, a, Cast.Source.AUTO)
+		a.params = was
+	if q.has("away"):
+		p.x += q.away[0]
+		p.y += q.away[1]
 	if q.get("bite"):
 		var m: MobModel = s.mobs[0]
 		m.stun = 0.0
@@ -109,4 +132,6 @@ func _scene(q: Dictionary, size: int, path: String) -> void:
 		var v: ActorView = slice.actors.view(p.id)
 		var c := get_viewport().canvas_transform * (v.position + Vector2(look[0], look[1] - 8))
 		strip.blit_rect(im, Rect2i(Vector2i(c.round()) - Vector2i(size, size) / 2, Vector2i(size, size)), Vector2i(i * size, 0))
+		if q.get("soak", -1) == q.frames[i]:           # a hit his shield takes
+			Defence.absorb(s, p, 5.0)
 	strip.save_png(path)

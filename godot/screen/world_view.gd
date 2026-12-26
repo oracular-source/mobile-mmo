@@ -179,7 +179,8 @@ static func _radial(offsets: Array, colors: Array, w: int, h: int) -> GradientTe
 
 
 ## Per frame: flicker, fog drift, see-through trees round `focus` (the player's feet, ground pixels).
-func animate(delta: float, focus: Vector2) -> void:
+## and round `target` (your target's, INF = none).
+func animate(delta: float, focus: Vector2, target := Vector2.INF) -> void:
 	var t := Time.get_ticks_msec() / 1000.0
 	var fl := 1.0 + 0.04 * sin(9.0 * t) + 0.02 * sin(23.0 * t)
 	var a: float = max(0.0, (fl - 0.95) * 3.0)
@@ -188,19 +189,21 @@ func animate(delta: float, focus: Vector2) -> void:
 		f[0].modulate.a = a * f[1] / 255.0
 	for s in _fog.get_children():
 		s.position.x = s.get_meta("x0") + 18.0 * sin(t * 0.15 + s.get_meta("ph"))
-	_fade(delta, focus)
+	_fade(delta, focus, target)
 
 
-## Trees and roofs go 40% see-through while you stand behind them (web game fade rule).
-func _fade(delta: float, p: Vector2) -> void:
-	var k := Vector2i(int(p.x) >> 6, int(p.y) >> 6)
+## Trees and roofs go 40% see-through while you, or your target, stand behind them (web game fade rule).
+func _fade(delta: float, you: Vector2, target: Vector2) -> void:
 	var want := {}
-	for e in _fade_cells.get(k, []):
-		var b: Array = e[1]
-		if p.y < e[2] and p.x >= b[0] - 6 and p.x <= b[2] + 6 and p.y > b[1] + 4 and p.y - 14 < b[3]:
-			want[e[0]] = true
-			if not _fading.has(e[0]):
-				_fading.append(e[0])
+	for p: Vector2 in [you, target]:
+		if p == Vector2.INF:
+			continue
+		for e in _fade_cells.get(Vector2i(int(p.x) >> 6, int(p.y) >> 6), []):
+			var b: Array = e[1]
+			if p.y < e[2] and p.x >= b[0] - 6 and p.x <= b[2] + 6 and p.y > b[1] + 4 and p.y - 14 < b[3]:
+				want[e[0]] = true
+				if not _fading.has(e[0]):
+					_fading.append(e[0])
 	var ease := 1.0 - pow(0.8, delta * 60.0)
 	for s in _fading.duplicate():
 		var goal := 0.4 if want.has(s) else 1.0

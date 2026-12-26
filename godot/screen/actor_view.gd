@@ -46,6 +46,8 @@ var _plays := -99.0               # a song's own move runs until then: the lute 
 var _swap_at := -99.0             # when his lute changed place
 var _frame := -1
 var _shift := Vector2.ZERO
+var _tip_clip := ""               # the move his staff's place is read from now, and its view and frame
+var _tip_at := Vector2i.ZERO
 var _shade := Vector2(0, 5)    # his shadow: x off the feet, half width
 # On his horse: other pictures of him (HeroSet.rider), the horse under him, and its neck and the reins in front.
 var _set: HeroSet                 # the pictures showing: _hero, or his rider's
@@ -113,6 +115,32 @@ func lies() -> bool:
 
 func view_dir() -> String:
 	return _d
+
+
+## Where the head of his staff is this frame (his hand when he holds none), ground px: spells light up and leave from there
+## (render.js castTip, boltTip). Read off the drawings (assets/fx/spells.json `tips`).
+func tip() -> Vector2:
+	var by: Dictionary = SpellLook.data().tips.get(String((model as PlayerModel).cls.id), {}).get(_tip_clip.get_slice("@", 0), {}) if _hero else {}   # its smaller sizes (bark@0) hold the staff the same
+	if by.is_empty():
+		return FxSheet.rv(position) + Vector2(6.0 * model.dir, -10.0 if not riding() else -16.0)
+	var q: Array = by.get(_hands.get("w", ""), by[""])[_tip_at.x]
+	return FxSheet.rv(position + _shift) + Vector2(q[mini(_tip_at.y, q.size() - 1)][0], q[mini(_tip_at.y, q.size() - 1)][1])
+
+
+## Seconds from the start of his move to each of its blows: most have one, after the wind-up; Stab, Flurry and the kicks have
+## their own (assets/fx/spells.json `hits`, js/anim.js poseHits).
+func lands_at() -> Array:
+	var hits: Array = SpellLook.data().hits.get(String((model as PlayerModel).cls.id), {}).get(_act, [])
+	if not hits.is_empty():
+		return hits
+	var c := _clip(_act) if _hero and _hero.clips.has(_act) else {}
+	return [float(c.t[0]) if c.get("t") is Array else 0.0]
+
+
+## The wind-up of an ability's move, asked for as it is cast (he may not have heard of it himself yet).
+func first_beat(ability: StringName) -> float:
+	var clip: String = _hero.act(model as PlayerModel, ability, _fight_mode).get("clip", "") if _hero else ""
+	return float(_clip(clip).t[0]) if _hero and _hero.clips.has(clip) else 0.0
 
 
 func held(hand: String) -> String:
@@ -259,7 +287,7 @@ func _heard(kind: StringName, d: Dictionary) -> void:
 		_turns += 1
 	if e.has("grow"):                         # a spell whose light grows with his level: its smaller sizes are clips too
 		var small := "%s@%d" % [clip, e.grow.filter(func(l: float) -> bool: return p.lvl >= l).size()]
-		clip = small if _hero.clips.has(small) else clip
+		clip = small if _has(small, _fight_mode) else clip    # Burnout differs only bare-handed
 	if not _hero.clips.has(clip):
 		return
 	var c := _clip(clip)
@@ -328,6 +356,7 @@ func _hold_frame(at: float, secs: float, kind: String) -> int:
 
 func _show_hero(p: PlayerModel) -> void:
 	act_beat = 0
+	_tip_clip = ""
 	_dress(p)
 	_hide(p)
 	_carry(p)
@@ -376,6 +405,8 @@ func _show_hero(p: PlayerModel) -> void:
 			else:
 				while k < c.at.size() - 1 and p.cast.time / a.cast_time >= float(c.at[k + 1]):
 					k += 1
+			_tip_clip = clip
+			_tip_at = Vector2i(vi, k)
 			_pose(c.f[_mode][vi][k][leg], Vector2(0, 5))
 			return
 	if not p.lying and not _lie.is_empty():      # up from Feign Death
@@ -405,6 +436,8 @@ func _show_hero(p: PlayerModel) -> void:
 				vi = (vi + int(c.turn[k])) & 7
 			act_beat = k
 			act_view = vi
+			_tip_clip = _act
+			_tip_at = Vector2i(vi, f)
 			if c.has("step"):                 # he backs away from where he faces
 				shift.x -= float(c.step[k]) * p.dir
 			_pose(c.f[_mode][vi][f][leg], Vector2(shift.x, 5), shift)

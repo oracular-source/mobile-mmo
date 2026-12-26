@@ -56,6 +56,30 @@ class Figure:
 			(n.material as ShaderMaterial).set_shader_parameter(&"seen", seen)
 			(n.material as ShaderMaterial).set_shader_parameter(&"violet", violet)
 
+	## Other colours than violet, dark to light (a blink's pale blue).
+	func tint(dark: Color, middle: Color, light: Color) -> void:
+		for n: CanvasItem in [body, gear]:
+			(n.material as ShaderMaterial).set_shader_parameter(&"dark", dark)
+			(n.material as ShaderMaterial).set_shader_parameter(&"middle", middle)
+			(n.material as ShaderMaterial).set_shader_parameter(&"light", light)
+
+	## Shows only this many pixels either side of his middle.
+	func narrow(px: float) -> void:
+		for n: Node2D in [body, gear]:
+			(n.material as ShaderMaterial).set_shader_parameter(&"mid_x", -n.position.x)
+			(n.material as ShaderMaterial).set_shader_parameter(&"half_width", px)
+
+	## Puts on what he wears and holds now.
+	func wear(v: ActorView) -> void:
+		if hero != v._hero:
+			hero = v._hero
+			body.texture = hero.body
+			frame = -1
+		if hands != v._hands:
+			hands = v._hands
+			gear.queue_redraw()
+		(body.material as ShaderMaterial).set_shader_parameter(&"palette", (v._body.material as ShaderMaterial).get_shader_parameter(&"palette"))
+
 
 ## Stands among the characters where the decoy is; its node's spot is the decoy's feet.
 class Double:
@@ -102,17 +126,10 @@ func show(p: PlayerModel, v: ActorView) -> void:
 	if d.decoy != p.decoy:
 		d.decoy = p.decoy
 		d.born = home.state.time
-		for f: Figure in [d.trail, d.me]:
-			f.hero = v._hero
-			f.frame = -1
-			f.body.texture = v._hero.body
 	d.visible = true
 	d.position = FxSheet.rv(home.spot(p.decoy)) - Vector2(0, BEHIND)          # it comes out from behind him
 	for f: Figure in [d.trail, d.me]:
-		if f.hands != v._hands:
-			f.hands = v._hands
-			f.gear.queue_redraw()
-		(f.body.material as ShaderMaterial).set_shader_parameter(&"palette", (v._body.material as ShaderMaterial).get_shader_parameter(&"palette"))
+		f.wear(v)
 	# fx: the moment in the move the double leaves him, the end of its first beat.
 	var t: float = home.state.time - d.born - v._hero.wind_up("phantasm")
 	d.trail.visible = false

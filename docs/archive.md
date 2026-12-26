@@ -2267,3 +2267,5 @@ ORB1. ✅ **The Seeing Stone with the eye, live v0.620** (owner's pick B): the q
 
 ## Status: Last shipped lines moved Dec 25 (Godot 2, GODOTMAP)
 - Art 1 Dec 24: Dungeon 1's props all redrawn, oak chests in every area, daylight indoors from its real source (D1PASS, LIGHT2)
+- **Code Dec 20** **BAL3 tiers: one damage dial per class (Ranger +55%, SK +32%, Warrior -12%, Bard and Shaman -15%...); Wizard mana bar +25%** (his yes to all 4).
+- Godot Dec 24: the Boar Boss, the Prior, the Bellringer and Brother Iris stop a stride off you with a ring round their whole body, like Gnawbone (RING1); Godot: the death panel waits for his fall

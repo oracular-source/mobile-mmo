@@ -3456,6 +3456,71 @@
    "ring": 0.136
   },
   {
+   "name": "amb_leaves",
+   "what": "a breeze in the leaves as a gust crosses you (sound_ambience.gd _breeze)",
+   "kind": "amb",
+   "recipe": "AMB_SOUNDS.amb_leaves",
+   "variants": 4,
+   "files": [
+    "amb_leaves_1.wav",
+    "amb_leaves_2.wav",
+    "amb_leaves_3.wav",
+    "amb_leaves_4.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -29.21,
+     "rms50_db": -40.46,
+     "pitch": 0.94,
+     "len_s": 1.654
+    },
+    {
+     "peak_db": -29.62,
+     "rms50_db": -40.51,
+     "pitch": 0.98,
+     "len_s": 1.654
+    },
+    {
+     "peak_db": -28.91,
+     "rms50_db": -40.1,
+     "pitch": 1.02,
+     "len_s": 1.653
+    },
+    {
+     "peak_db": -30.14,
+     "rms50_db": -40.39,
+     "pitch": 1.06,
+     "len_s": 1.655
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.056,
+   "baked_level": 0.056,
+   "play": {
+    "vol_wobble": 0,
+    "limits": {
+     "vol": 0.056,
+     "rev": 0.05
+    },
+    "reach": {
+     "range": 14,
+     "ref": null,
+     "roll": null
+    },
+    "dull_db": [
+     0.0,
+     0.4,
+     0.2,
+     -1.6,
+     -6.2
+    ],
+    "wall_db": -3.3
+   },
+   "ring": 1.6
+  },
+  {
    "name": "notice_skel",
    "what": "crypt skeleton: spots you",
    "kind": "mob",

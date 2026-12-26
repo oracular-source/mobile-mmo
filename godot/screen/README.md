@@ -91,9 +91,14 @@ ability, buff and monster mark shows. Another class's looks = a `rec(...)` line 
 the frames) and an entry in `fx_kinds.gd`; weapon hit marks follow the class's weapon by themselves. No glow on physical attacks.
 - **Pictures:** `assets/fx/fx.png` (one sheet, its pixel 0,0 white for loose specks) and `assets/<class>/blades.png` (what of his
   move lands on an enemy in front of him), both from `python3 tools/godot_export_fx.py`.
-- **Layers:** everything is drawn into three canvas items (on the ground / over everyone / over the darkness) from that one
-  sheet, so effects cost about three draw calls however much is going on. `SortBit`s stand among the characters (blade over the
+- **Layers:** everything is drawn into four canvas items (on the ground / over everyone / light / over the darkness) from that one
+  sheet, so effects cost about four draw calls however much is going on. `SortBit`s stand among the characters (blade over the
   enemy in front, wading water, rabbits, ground birds). Effects are pooled (`Fx`), specks are a fixed array pool, no particle nodes.
+- **Spells** (`fx/spells/`): one `SpellLook` per family (staff light, bolts, sparks, what stays round you, the ground, what is
+  thrown, songs), listed in `SpellLook.all()`. When an effect leaves his hand and where his staff's head is come from the web's
+  drawings: `assets/fx/spells.json`, `python3 tools/godot_export_spells.py` (after `godot_export_hero.py`). A fourth layer, GLOW, only
+  adds light. `number_wait` holds your damage number until what you threw arrives. Check: `tests/spells_check.tscn`; side by side
+  with the web: `tools/godot_fx_compare.py`; clips: `tools/godot_spell_film.py`.
 - **Moving lights** (`dark_lights.gd`): a rare's cold light, a boss's lantern; a shader on the darkness only while one is near.
 - **Small life** (`fx/life/`): `WorldLife` per area from `assets/<area>/life.json` (+ `water.png`, `nav.png`), written by
   `python3 tools/godot_export_life.py <area>...`. Birds, rabbits and deer (real cover, AStarGrid2D paths), frogs, leaping fish,

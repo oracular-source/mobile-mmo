@@ -68,10 +68,11 @@ func _ready() -> void:
 				out[StringName(c)] = int(keeper.data.characters[c].get("level", 1))
 		return out
 	hud.class_picked.connect(func(id: StringName) -> void: PlayerSwitch.switch(self, id))
+	add_child(fx)
+	fx.setup(state, actors, me)                # before the numbers: they ask it how long a hit is on its way
 	pops.setup(state, actors, me)
 	router.setup(state, auth, me, actors, hud, zoom)
-	add_child(fx)
-	fx.setup(state, actors, me)
+	pops.wait_for = fx.number_wait
 	words.setup(state, hud, pops, fx)
 	pops.add_child(cast_bars)
 	cast_bars.setup(state, actors, hud)
@@ -149,6 +150,7 @@ func show_area() -> void:
 	fx.new_area(world)
 	if world.wind:
 		world.wind.start(state)
+	sound.ambience.breeze_from(world.wind, world.origin)
 	# Shows every fight picture and number size once, nearly invisible, so the first swing doesn't freeze (warmup.gd).
 	var w := preload("res://screen/warmup.gd").new()
 	pops.add_child(w)
@@ -202,7 +204,8 @@ func _process(delta: float) -> void:
 	# (his reports Dec 20 16:38 and 17:00: diagonals worst). One whole-screen-pixel offset for everything, every frame.
 	var vs := get_viewport().get_visible_rect().size
 	get_viewport().canvas_transform = Transform2D(Vector2(z, 0), Vector2(0, z), (vs / 2.0 - (cam.position + fx.shaken(delta)) * z).round())
-	world.animate(delta, cam.position)
+	var foe := state.mob(state.player(me).target_id)
+	world.animate(delta, cam.position, foe.pos() + world.origin if foe and not foe.dead else Vector2.INF)
 	if world.wind:
 		world.wind.tick(delta)
 	fx.tick(delta)

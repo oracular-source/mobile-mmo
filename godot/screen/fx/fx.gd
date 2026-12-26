@@ -10,6 +10,7 @@ var off := Vector2.ZERO           # from `who`, when it follows someone
 var from := Vector2.ZERO
 var who: Actor                    # follows this one
 var by: ActorView                 # whose move it belongs to
+var fly := 0.0                    # seconds in the air, for what is thrown
 var tier := 0                     # 0 a normal hit, 1 big, 2 biggest
 var flip := false                 # facing left
 var n := 0

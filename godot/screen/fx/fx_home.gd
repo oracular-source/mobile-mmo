@@ -1,10 +1,11 @@
 class_name FxHome
 extends Node
 ## Where every effect lives: hits, thrown things, dust, what buffs look like, and the small life of the area (life/). Hears
-## GameState.events and reads the state; changes nothing. What there is to show is listed in fx_kinds.gd.
+## GameState.events and reads the state; changes nothing. What there is to show is listed in fx_kinds.gd; what spells look like
+## is in spells/ (one SpellLook per family, spells/spell_look.gd).
 ##
-## Cheap on phones: everything is drawn from one picture (fx_sheet.gd) into three layers, so all of it is three draw calls at
-## most, however much is going on: on the ground, over everyone, over the darkness. Things that must stand among the
+## Cheap on phones: everything is drawn from one picture (fx_sheet.gd) into a few layers, so all of it is four draw calls at
+## most, however much is going on: on the ground, over everyone, light, over the darkness. Things that must stand among the
 ## characters (a blade over the enemy in front of you, wading, animals) are SortBits. Effects come from a pool.
 
 const VIEW_PAD := 48.0            # px past the screen's edge that still count as in view
@@ -28,7 +29,10 @@ var sparks := Specks.new(true)
 var time := 0.0                   # seconds this has run: every loop's clock
 var _shake := Vector2.ZERO        # px, seconds left
 var view := Rect2()               # what is on screen, ground px
-var stone: Fx                     # the stone in the air whose size the hit decides
+var stone: Fx                     # the stone just thrown (spells/thrown_looks.gd): the hit of the same tick sizes it
+var _swings := {}                 # player id -> {at: when his move began, hit: monster ids it has struck}
+var _told := {}                   # the last hit heard, and how long its number waits
+var _told_wait := 0.0
 var _kinds := FxKinds.kinds()
 var _casts := FxKinds.casts()
 var _buffs := FxKinds.buffs()
@@ -41,6 +45,7 @@ var _blade := {}                  # SortBit -> [BladeSet, picture, where he stan
 var _wading := Wading.new()
 var _phantasm := Phantasm.new()
 var _looks := {}                  # monster id -> its BossLook (bosses/); -1 = this area's rooms
+var _spells: Array[SpellLook] = SpellLook.all()
 var _lives := {}                  # area id -> its WorldLife, kept as long as slice.gd keeps the area
 
 
@@ -62,13 +67,19 @@ func setup(s: GameState, a: Node, player_id: int) -> void:
 	FxSheet.of("stone")           # loads the sheet
 	for i in POOL:
 		_pool.append(Fx.new())
-	for id: int in [FxKind.FLOOR, FxKind.OVER, FxKind.LIT]:
+	for id: int in [FxKind.FLOOR, FxKind.OVER, FxKind.LIT, FxKind.GLOW]:
 		var l := Layer.new()
+		if id == FxKind.GLOW:
+			l.material = CanvasItemMaterial.new()
+			l.material.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 		l.home = self
 		l.id = id
 		_layers.append(l)
 	_wading.home = self
 	_phantasm.home = self
+	for q in _spells:
+		q.home = self
+		q.state = s
 	s.events.listen(_heard)
 
 
@@ -84,6 +95,7 @@ func new_area(w: WorldView) -> void:
 		_pool.append(f)
 	_live.clear()
 	stone = null
+	_swings.clear()
 	specks.n = 0
 	sparks.n = 0
 	for b in _blades:
@@ -100,7 +112,10 @@ func new_area(w: WorldView) -> void:
 	_put(_layers[0], 1)                                        # just over the ground picture
 	_put(_layers[1], world.sorted.get_index() + 1)             # over everyone, before the darkness
 	_put(lights, world.light.get_index() + 1)
+	_put(_layers[3], world.overlay.get_index())
 	_put(_layers[2], world.overlay.get_index())
+	for q in _spells:
+		q.new_area()
 	for id: String in _lives.keys():
 		if not is_instance_valid(_lives[id].world):
 			_lives.erase(id)
@@ -132,6 +147,8 @@ func _heard(kind: StringName, d: Dictionary) -> void:
 	_boss_looks()
 	for l: BossLook in _looks.values():
 		l.heard(kind, d)
+	for q in _spells:
+		q.heard(kind, d)
 	match kind:
 		&"cast":
 			var p := state.player(d.player)
@@ -140,7 +157,7 @@ func _heard(kind: StringName, d: Dictionary) -> void:
 				_casts[a.id].call(self, p, actors.view(p.id), a, state.mob(d.target))
 		&"hit":
 			if d.kind == &"direct":
-				_hit(state.player(d.player), state.mob(d.mob), d.dmg, d.crit)
+				_hit(d)
 		&"snared":
 			var m := state.mob(d.mob)
 			if m:
@@ -207,43 +224,72 @@ func _snare_colour(m: MobModel) -> Color:
 
 
 ## Your blow lands (js/anim.js swingHit): the mark of your weapon, sized by the hit next to your normal one; a crit is one
-## size up. It waits for the picture: the rules hit the moment you tap, his arm needs a wind-up.
-func _hit(p: PlayerModel, m: MobModel, dmg: float, crit: bool) -> void:
-	if p == null or m == null:
+## size up. It waits for the picture: the rules hit the moment you tap, but his arm needs a wind-up and an arrow must fly.
+## A move of several blows (Stab, Flurry) marks each as it lands. Your number waits just as long (number_wait).
+func _hit(d: Dictionary) -> void:
+	_told = d
+	_told_wait = 0.0
+	var p := state.player(d.player)
+	var m := state.mob(d.mob)
+	var a := p.ability(p.pose_ability) if p else null
+	var v: ActorView = actors.view(p.id) if p else null
+	if a == null or m == null or v == null:
 		return
-	var a := p.ability(p.pose_ability)
-	if a == null or p.pose_at != state.time:                       # only a swing that started this very tick
-		return
-	var tier := _size(p, m, dmg, crit)
-	if stone and stone.who == m and stone.t < 0.0:
+	var tier := _size(p, m, d.dmg, d.crit)
+	if stone and stone.who == m and stone.by == v and stone.t <= 0.0:
 		stone.tier = tier
-		stone.life = FxKinds.STONE_FLY + FxSheet.of("chips_%d_r" % tier).life
+		stone.life = stone.fly + FxSheet.of("chips_%d_r" % tier).life
 		stone = null
 		return
-	if not a.melee or a.params.has("beam"):
+	if not a.melee or not a.targeted and a.kind.id != &"cleave":   # a hop or a trap is no swing
 		return
-	var v: ActorView = actors.view(p.id)
-	var hero := HeroSet.of(p.cls.id)
-	if v == null or hero == null:
+	if not _swings.has(p.id) or _swings[p.id].at != p.pose_at:
+		_swings[p.id] = {"at": p.pose_at, "hit": []}
+	var hit: Array = _swings[p.id].hit                             # whom this swing has struck so far
+	var late := state.time - p.pose_at
+	if late > 0.0:                                                 # only the later blows of the same move
+		var beat: Array = a.params.get("beat", [])
+		if hit.size() >= beat.size() or late > beat[-1] + 0.05 or d.label != a.display_name:
+			return
+	var n := hit.count(m.id)
+	hit.append(m.id)
+	var weapon := _weapon(p, v, a, n)
+	if weapon == "":
 		return
-	var weapon := String(FxSheet.info.weapon.get(String(p.cls.id), "fist")) if v.holds("w") else "fist"
-	var d := (m.pos() - p.pos()).normalized()
+	var flies := _flies(&"hit", d)
+	var at := v.lands_at()
+	_told_wait = flies if flies >= 0.0 else maxf(0.0, (float(at[n]) if n < at.size() else float(at[0]) + n * 0.07) - late)
+	var way := (m.pos() - p.pos()).normalized()
 	var name := weapon
 	match weapon:
 		"fist": name = "%s_%d_%d" % [weapon, tier, randi() % 2]
-		"sword", "dagger": name = "%s_%d_%s" % [weapon, tier, "l" if d.x < 0.0 else "r"]
-		"bow": name = "%s_%d_%d" % [weapon, tier, posmod(roundi(d.angle() / (PI / 4.0)), 8)]
+		"sword", "dagger": name = "%s_%d_%s" % [weapon, tier, "l" if way.x < 0.0 else "r"]
+		"bow": name = "%s_%d_%d" % [weapon, tier, posmod(roundi(way.angle() / (PI / 4.0)), 8)]
 		_: name = "%s_%d" % [weapon, tier]
 	var sheet := FxSheet.of("hit_" + name) if FxSheet.info.sheets.has("hit_" + name) else null
 	if sheet == null:                                              # a staff or scepter has no mark of its own
 		return
-	var f := play(&"hit", -hero.wind_up(v.act), sheet.life)
+	var f := play(&"hit", -_told_wait, sheet.life)
 	f.sheet = sheet
 	f.who = m
 	f.n = 1 if weapon == "fist" and tier == 2 else 0
 	# Fists and mace heads land on the near side, cuts and stabs mid-body.
 	var near := 1.0 if weapon in ["fist", "mace", "rapier"] else 0.5 if weapon == "dagger" else 0.0
-	f.off = Vector2(-d.x * maxf(0.0, half_width(m) - 3.0) * near, -FxSheet.r(body_height(m) * 0.5))
+	f.off = Vector2(-way.x * maxf(0.0, half_width(m) - 3.0) * near, -FxSheet.r(body_height(m) * 0.5))
+
+
+## js/anim.js swingKind: what leaves the mark; "" = none (a thrown stone cracks by itself). n: blows on this one before it.
+func _weapon(p: PlayerModel, v: ActorView, a: AbilityDef, n: int) -> String:
+	var held := v.holds("w")
+	if a.params.has("shot"):
+		return "bow" if held else ""
+	if a.params.has("bow") and not held or a.id == &"throw":
+		return ""
+	if a.beam_color.a > 0.0:                                       # the knife, and Ensnaring Shot
+		return "dagger"
+	if n > 0 and a.params.has("swap2"):                            # Stab's second blow is the other hand
+		return "dagger" if v.holds("o") else "fist"
+	return String(FxSheet.info.weapon.get(String(p.cls.id), "fist")) if held else "fist"
 
 
 ## 0 a normal hit, 1 big (45% over your main attack's average), 2 biggest (2.4 times it).
@@ -288,12 +334,28 @@ func play(kind: StringName, at: float, life_s: float) -> Fx:
 	f.off = Vector2.ZERO
 	f.who = null
 	f.by = null
+	f.fly = 0.0
 	f.tier = 0
 	f.flip = false
 	f.n = 0
 	f.sheet = null
 	_live.append(f)
 	return f
+
+
+## How much later than the tap your number for this hit (or miss, or heal) should show: when what you sent arrives.
+## -1 = nothing to wait for (pops.gd, which hears each event after this).
+func number_wait(kind: StringName, d: Dictionary) -> float:
+	var w := _flies(kind, d)
+	return _told_wait if w < 0.0 and is_same(d, _told) else w
+
+
+func _flies(kind: StringName, d: Dictionary) -> float:
+	for q in _spells:
+		var w := q.number_wait(kind, d)
+		if w >= 0.0:
+			return w
+	return -1.0
 
 
 ## Where someone stands, in ground-picture pixels.
@@ -350,6 +412,8 @@ func tick(dt: float) -> void:
 			f.at = _drawn_at(f.who)
 		f.kind.tick(f, self)
 		i += 1
+	for q in _spells:                      # before the lights are gathered (_people)
+		q.tick(dt)
 	_boss_looks()
 	_people()
 	for id: int in _looks.keys():
@@ -424,6 +488,8 @@ func _people() -> void:
 			lights.add(v.position + Vector2(0, -10), 26, 26, 0)
 	for l: BossLook in _looks.values():
 		l.lights(lights)
+	for q in _spells:
+		q.lights(lights)
 	lights.finish()
 
 
@@ -467,6 +533,9 @@ func _busy(layer: int) -> bool:
 			return true
 	for l: BossLook in _looks.values():
 		if l.busy(layer):
+			return true
+	for q in _spells:
+		if q.busy(layer):
 			return true
 	if layer == FxKind.FLOOR:
 		return state.player(me).has_goal()
@@ -513,6 +582,9 @@ func _draw_layer(on: Layer) -> void:
 	for f in _live:
 		if f.t >= 0.0 and f.kind.layers & on.id:
 			f.kind.draw(f, on, on.id)
+	for q in _spells:
+		if q.busy(on.id):
+			q.draw(on, on.id)
 	for l: BossLook in _looks.values():
 		if l.busy(on.id):
 			l.draw(on, on.id)
@@ -520,7 +592,7 @@ func _draw_layer(on: Layer) -> void:
 
 ## Everything to show once at load, so the first hit doesn't make the phone stop to get it ready (warmup.gd).
 func warm() -> Array[Texture2D]:
-	var out: Array[Texture2D] = [DarkLights._stamp]
+	var out: Array[Texture2D] = [DarkLights._stamp, SpellLook.stamps()]
 	out.append_array(FxSheet.warm())
 	for id: int in state.players:
 		BladeSet.of(state.players[id].cls.id)

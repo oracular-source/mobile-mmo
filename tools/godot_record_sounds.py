@@ -92,6 +92,7 @@ PILOT = [
     dict(name='crit_plop', kind='crit', what='a frog lands in the water'),
     dict(name='amb_ww_owl', kind='crit', what='the owl in the birch hoots'),
     dict(name='spark_pop', kind='crit', what='the campfire throws up sparks'),
+    dict(name='amb_leaves', kind='amb', gust=1, what='a breeze in the leaves as a gust crosses you (sound_ambience.gd _breeze)'),
     # the bosses' rooms and Dungeon 1: whoever lives there, then the fights. Three takes each, two for what comes once a fight.
     *[dict(name='%s_%s' % (w, f), kind='mob', vol=None if w == 'attack' else 'MOB_CRY', takes=3, what='%s: %s' % (n, d))
       for f, n in (('skel', 'crypt skeleton'), ('boar', 'thornback boar'), ('dead', 'shambling or drowned corpse'), ('cult', 'cultist'))
@@ -248,7 +249,8 @@ INFO_JS = """([P,AR])=>{const out={};
     spot:{every:[P.on[0]+P.off[0],P.on[1]+P.off[1]],at:Z.at}};return}
   const R=recipe(s.of||s.name,s.kind);if(!R){out[s.name]=null;return}
   const o={recipe_vol:R.vol||1,len:sfxLen(R),dice:dice(R),limits:{}};KEEP.forEach(k=>{if(R[k]!=null)o.limits[k]=R[k]});
-  if(s.folk||s.steps){const E=s.steps?A.steps:AMB_FOLK[s.folk].find(E=>E.s===s.name);o.callVol=SFX_BASE*AMB_LEVEL;
+  if(s.gust){o.callVol=SFX_BASE*AMB_LEVEL;o.pitchRoll=[0.92,1.08];o.volRoll=null;o.reach=ambReach(s.name,{range:14});o.tier=null} // the web never plays it: Godot's wind does
+  else if(s.folk||s.steps){const E=s.steps?A.steps:AMB_FOLK[s.folk].find(E=>E.s===s.name);o.callVol=SFX_BASE*AMB_LEVEL;
    o.pitchRoll=s.steps?E.pitch:[0.97,1.03];o.volRoll=s.steps?E.vol:null;o.reach=ambReach(s.name,E);o.tier=AMB_TIER[s.name]||null}
   else if(s.kind==='amb'){const S=A.spots.find(S=>S.s===(s.of||s.name)&&(!s.at||S.at===s.at));o.spot={every:S.every,pitch:S.pitch||null,vol:S.vol||null,burst:S.burst||null,burstGap:S.burstGap||null,at:S.at};
    o.callVol=SFX_BASE*AMB_LEVEL*(A.spotVol||1);o.pitchRoll=S.pitch||null;o.volRoll=S.vol||null;o.reach=ambReach(s.name,S);o.tier=AMB_TIER[s.name]||null}
