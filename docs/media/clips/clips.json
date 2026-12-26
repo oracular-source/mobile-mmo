@@ -1,5 +1,32 @@
 [
  {
+  "version": "v0.991",
+  "date": "2026-12-26",
+  "lane": "animation",
+  "tag": "live",
+  "file": "v0.991-creek2-live-turn.gif",
+  "title": "IN GAME: the creek turns south past the graveyard",
+  "note": "The leak carries on to the left. Filmed in the Godot build, true light, 3x."
+ },
+ {
+  "version": "v0.991",
+  "date": "2026-12-26",
+  "lane": "animation",
+  "tag": "live",
+  "file": "v0.991-creek2-live-bridge.gif",
+  "title": "IN GAME: the new small bridge on the graveyard road",
+  "note": "The creek runs under it, heading south. Filmed in the Godot build, true light, 3x."
+ },
+ {
+  "version": "v0.991",
+  "date": "2026-12-26",
+  "lane": "animation",
+  "tag": "live",
+  "file": "v0.991-creek2-live-leak.gif",
+  "title": "IN GAME: the leak through the broken fence",
+  "note": "Thinner and slower than the creek. Filmed in the Godot build, true light, 3x."
+ },
+ {
   "version": "v0.987",
   "date": "2026-12-26",
   "lane": "art2",
@@ -18,6 +45,8 @@
   "date": "2026-12-26",
   "lane": "animation",
   "tag": "Creek",
+  "passed": true,
+  "answered": true,
   "title": "DRAFT: the creek passes the graveyard: question",
   "note": "Heading north instead would run it into Wolfwood, which you decided stays dry.",
   "ask": [
@@ -36,6 +65,8 @@
   "date": "2026-12-26",
   "lane": "animation",
   "tag": "Creek",
+  "passed": true,
+  "answered": true,
   "file": "v0.986-creek2-map-new.png",
   "title": "DRAFT: the creek's new way",
   "note": "In from the east, under the road bridge, south past the graveyard, under the graveyard road and out. A trickle leaks through the broken fence into the pond, which is why the graveyard is sunken."
@@ -45,6 +76,8 @@
   "date": "2026-12-26",
   "lane": "animation",
   "tag": "Creek",
+  "passed": true,
+  "answered": true,
   "file": "v0.986-creek2-map-today.png",
   "title": "DRAFT: the creek's way today",
   "note": "It starts out of nothing in the meadow, runs away east, and the other end stops in the pond."
@@ -54,6 +87,8 @@
   "date": "2026-12-26",
   "lane": "animation",
   "tag": "Creek",
+  "passed": true,
+  "answered": true,
   "file": "v0.986-creek2-turn.gif",
   "title": "DRAFT: where it turns south past the graveyard",
   "note": "The main creek turns down the screen; the leak carries on to the left. True light, 3x."
@@ -63,6 +98,8 @@
   "date": "2026-12-26",
   "lane": "animation",
   "tag": "Creek",
+  "passed": true,
+  "answered": true,
   "file": "v0.986-creek2-bridge.gif",
   "title": "DRAFT: the small bridge on the graveyard road",
   "note": "New. The creek runs under it, heading south. True light, 3x."
@@ -72,6 +109,8 @@
   "date": "2026-12-26",
   "lane": "animation",
   "tag": "Creek",
+  "passed": true,
+  "answered": true,
   "file": "v0.986-creek2-leak.gif",
   "title": "DRAFT: the leak through the broken fence",
   "note": "Thinner than today and slow, into the graveyard's pond. True light, 3x."

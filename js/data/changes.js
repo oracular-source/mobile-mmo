@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 26',items:[
+    'New version (Godot): the creek now runs in from the east, past the graveyard and away to the south, and some of it leaks through the broken fence into the graveyard\'s pond. There\'s a new little bridge on the graveyard road, and the map shows the creek and the ponds.',
     'Outdoors (Godot): no more black screen when you walk into the next area for the first time. It gets ready while you walk toward it. Monsters behind the line no longer blink as you step over.',
     'Outdoors you now see the monsters and townsfolk of the next area before you walk over (Godot), and they are the very same ones when you get there. What you killed stays dead for its usual time when you step over a border and back, and walking straight back has no black screen.',
     'New version (Godot): the rat tunnel\'s floor is churned, folded mud like the slide you come in by, and its old skulls are proper heaps of gnawed bones.',

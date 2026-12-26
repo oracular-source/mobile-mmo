@@ -2311,3 +2311,5 @@ ROAD2. **The crossroads' dirt (and maybe grass) after the rat tunnel's dirt (own
 - Godot 2 Dec 25: Godot: the minimap and the map, with a marker for your quest; Brother Iris's last chest is the oak one, in both games (build s2612260344)
 - **Godot 2 Dec 25** **The web game's whole interface in Godot: start screen, top frames, spell grid, Menu, Settings, chat log, bags, bank, Journal** (GODOTUI, build s2612260541, 5 helpers).
 - Godot 1 Dec 25: Godot: every spell and thrown weapon has its look (staff light, bolts, bubble, bones, Flame Wall, ice, holy ground, arrows, knives, a Bard's notes), your number lands with it, a breeze you can hear (build s2612260511, 3 helpers)
+- **Godot 1 Dec 25** **Playing together in Godot, first test: two phones at the crossroads, Host / Join with 4 letters** (MPGODOT1 pilot, build s2612260628).
+- Godot 2 Dec 25: Godot: the web game's whole interface: start screen, top frames, spell grid, Menu, Settings, chat log, bags, bank and Journal (build s2612260541)

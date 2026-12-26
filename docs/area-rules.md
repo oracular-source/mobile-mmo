@@ -801,7 +801,9 @@ One 16x16 picture **per item**, drawn from how that item looks on the character 
 ## Geography across borders (owner, Dec 14, GEO1)
 - Before laying out a new zone, sketch it as one piece of land: where roads, water and forest types run across every border. Both sides of a border match (trees, ground, water, road row).
 - Water needs a believable path: give it real thought, but it may come from or run off out of bounds (a lake, a stream off the edge) and be built around later.
-- Zone 1's story (take B): the Marsh is a spring-fed bog, the creek runs east out of the zone, the Marsh seeps into the Sunken Graveyard's flooded corner, Wolfwood is dry (the blight).
+- **Zone 1's story (owner, Dec 26, CREEK2; replaces take B's creek that sprang from the Marsh and ran east):** the creek comes in from the far east, runs west under the road bridge, turns south at the Sunken Graveyard, passes under its road and leaves the zone left of Town 1. A trickle leaks through the graveyard's broken fence into its pond: that's why it's sunken. The Marsh pond is spring-fed and stands alone; Wolfwood is dry (the blight).
+- **Running water starts somewhere and goes somewhere:** off the map at both ends, never out of nothing and never stopping in a pond. A pond beside it is fed by a thinner arm.
+- **A leak, how it's drawn:** the same water with its banks closed in (`waterField` in js/water2.js, under a tile wide), slow, few streaks. **A small bridge you cross sideways (`creek2Bridge`, js/creek2.js):** boards run up and down the screen, 3 px and a gap, three close browns; a low rail along the top and bottom edge on four posts; the boards' cut ends and a soft shadow on the water below.
 
 ## Hitboxes match the drawing (HB1, owner Dec 14)
 - Collision is a grid of 4 px cells, not whole tiles. Every new tile or prop gets a hitbox in `TILE_HIT` / `OBJECT_HIT` (js/data/tiles.js) fitted to its drawing: check it with `python3 tools/hitview.py <area> out/hit` (red = solid) before shipping.
@@ -850,7 +852,7 @@ Every live flame and glow (fires, candles, torches, braziers, censers, lamps, th
 
 ## Closed edges (ED1, owner OK'd the chapel Dec 14; every outdoor area since v0.530)
 - **Rule (owner):** if you can't walk there, it must not look like you can. Past a blocked edge show something that clearly stops you; never a flipped copy of the area's own paths.
-- **Follows the geography (owner, Dec 14 20:33):** what crosses a border is listed in the map's `edge` line (docs/map-format.md): each road and stream, following the line it really takes in the next area. The Marsh water runs west into the graveyard, the creek runs east out of the zone, Wolfwood has no water.
+- **Follows the geography (owner, Dec 14 20:33):** what crosses a border is listed in the map's `edge` line (docs/map-format.md): each road and stream, following the line it really takes in the next area. The creek comes in from the east, passes the graveyard (a leak runs in) and leaves south; Wolfwood has no water (CREEK2).
 - **How a wooded edge is drawn** (`edgeRoads`, `closeEdgeGen`, `edgeWoodsGen` in js/area.js): the first row of trees past the edge has no gaps and steps back 0-11 px in clumps so it isn't ruled; rows behind are 82-95% full and scattered about 5 px. Trees are picked from the edge's own mix, so they match across a border. Wild ground carries on; every other path, water, gravel or ash pixel becomes forest floor (needles and moss under firs, grass under leafy trees), darkening to 55% over 8 tiles.
 - **Caves and dungeons:** solid dark rock past the edge (the rat tunnel uses the plain earth from its west side).
 - **Outside a gate** leave a few open tiles beside the road (`clear`).
@@ -1309,7 +1311,7 @@ Replaces every older Skeleton King note above. Scripts: `tools/king2/draw.py` (k
 
 **Moving water outdoors (WATER1, `js/water2.js`; draft behind `?water2=1`).** The painted water stays; two loops of pictures lie on it, made while the area is built.
 - **Speed by place, measured mid-stream:** creek by the bridge about 14 px a second (3-4 along the banks), marsh meadow 3, the arm into the graveyard 4-5, the graveyard pond under 1.5 and fading to nothing. The Marsh pond only drifts 1.6 px a second.
-- **The current is worked out, not drawn:** springs feed the creek in the marsh meadow; most leaves east, some seeps west into the graveyard's pond (`east`, `west` in `W2`). It runs faster where the creek is narrow, slower on the banks, round bends and stones by itself. One grid serves both maps, so nothing breaks at the border.
+- **The current is worked out, not drawn:** it comes in from the far east and leaves south past the graveyard, about a seventh soaks into the graveyard's pond (CREEK2; before Dec 26: springs in the marsh meadow, out east) (`east`, `west` in `W2`). It runs faster where the creek is narrow, slower on the banks, round bends and stones by itself. One grid serves both maps, so nothing breaks at the border.
 - **Streaks:** 1 px thin lines, 3-15 px long (longer = faster), that are born, slide with the current and thin out inside one loop (32 pictures, 2.4 s). Trough `#0e1d27`, soft `#2c5163`, bright `#4a7887`, rare glint `#94b5b6`.
 - **Stones:** 3-8 px wide, light from the top left, wet at the foot, no outline; a light lip upstream and two broken lines of ripples trailing off downstream. The bridge gets the same ripples.
 - **Edge:** creeps about 1 px over the mud and slips back, each stretch in its own time; the pale line shows on under half of it (a full line reads as an outline). Creek 3.6 s, Marsh 8 s, graveyard 12 s.
