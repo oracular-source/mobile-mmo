@@ -9,6 +9,10 @@ const ORDER: Array[StringName] = [&"warrior", &"paladin", &"shadowknight", &"cle
 	&"magician", &"enchanter", &"rogue", &"ranger", &"monk", &"bard"]
 
 
+## New characters get the wizard's tour, except in the test scenes, which want a quiet crossroads (the web: never on ?debug).
+static var tours := not Array(OS.get_cmdline_args()).any(func(a: String) -> bool: return a.begins_with("res://screen/tests/"))
+
+
 static func has_class(id: StringName) -> bool:
 	return ResourceLoader.exists(CLASSES % id) and FileAccess.file_exists("res://assets/%s/hero.json" % id)
 
@@ -28,15 +32,26 @@ static func load_player(s: GameState, keeper: SaveKeeper, cls_id: StringName) ->
 		s.enter_area(SaveSchema.START_AREA)
 		p = Progress.new_player(s, cls, 1, s.map.start)
 		Combat.arrive_safe(s, p)             # a fresh arrival, as the web game's load does
-		Tutorial.start(s, p, not keeper.data.characters.is_empty())
+		if tours:
+			Tutorial.start(s, p, _been_through(keeper, cls.id))
 	else:
 		p = SaveSchema.unpack(s, cls, saved)
+		Tutorial.resume(s, p, _been_through(keeper, cls.id))
 	keeper.set_setting("class", String(cls.id))
 	HeroSet.keep_only([cls.id])               # one class's pictures in memory
 	for a in cls.abilities:                   # its pets' pictures ready before the first summon
 		if a.kind and a.kind.id == &"pet":
 			SpriteSet.get_set("res://assets/%s/%s.json" % [_pet_look(a), _pet_look(a)])
 	return p.id
+
+
+## Has another character on this phone had the wizard's tour (or is from before there was one)? Then he asks first.
+static func _been_through(keeper: SaveKeeper, but: StringName) -> bool:
+	for c: String in keeper.data.characters:
+		var d: Variant = keeper.data.characters[c]
+		if c != String(but) and d is Dictionary and str((d.get("tut", {}) as Dictionary).get("s", "")) in ["", "done"]:
+			return true
+	return false
 
 
 static func _pet_look(a: AbilityDef) -> String:

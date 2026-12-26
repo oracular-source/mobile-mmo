@@ -1,7 +1,7 @@
 class_name AreaBits
 extends Node2D
 ## What the web game draws by code round the monsters (js/render.js): rings of fire on the floor (gates: fx/bosses/rooms/,
-## cast bars: cast_bars.gd), bolts flying, and the townsfolk standing at their stations. Reads the state only.
+## cast bars: cast_bars.gd), bolts flying, and the townsfolk (GameState.folk: idle, walking, coming and going). Reads the state only.
 ## Ground-picture pixels, like everything in WorldView.
 
 const T := 16
@@ -14,8 +14,10 @@ var actors: Node
 var _floor := Node2D.new()                 # rings: under everyone
 var _over := Node2D.new()                  # bolts: over the darkness, so they read
 var _beams: Array = []                     # [from, to, colour, age]
-var _folk: Array = []                      # [Sprite2D, frames, seq, phase]
+var _folk := {}                            # FolkModel -> [holder, Sprite2D, phase]
+var _pics: Dictionary                      # folk.json
 var _sheet: Texture2D
+var _world: WorldView
 
 
 ## world: its WorldView (the folk stand in its depth sort).
@@ -28,7 +30,10 @@ func setup(world: WorldView, s: GameState, a: Node) -> void:
 	_floor.draw.connect(_draw_floor)
 	_over.draw.connect(_draw_over)
 	s.events.listen(_heard)
-	_add_folk(world)
+	_world = world
+	_pics = JSON.parse_string(FileAccess.get_file_as_string(FOLK))
+	_sheet = load(FOLK.get_base_dir().path_join(_pics.sheet))
+	_sync_folk()
 
 
 func _notification(what: int) -> void:
@@ -48,32 +53,63 @@ func _heard(kind: StringName, d: Dictionary) -> void:
 			_beams.append([from + origin, p.pos() + Vector2(0, -8) + origin, Color(d.col), 0.0])
 
 
-func _add_folk(world: WorldView) -> void:
-	var list: Array = state.map.npcs
-	if list.is_empty() or not FileAccess.file_exists(FOLK):
+## The townsfolk as the state has them now: who came gets a body, who left goes, everyone stands where they are.
+func _sync_folk() -> void:
+	if state.map.id != _world.area_id:       # the rules have left already; this picture waits for the veil
 		return
-	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(FOLK))
-	_sheet = load("res://assets/folk/" + str(d.sheet))
-	for i in list.size():
-		var n: Dictionary = list[i]
-		var k: Dictionary = d.kinds.get(n.kind, {})
-		if k.is_empty():
-			continue
-		var holder := Node2D.new()
-		holder.position = (Vector2(n.x, n.y) + origin).round()
-		var sh := Sprite2D.new()
-		sh.texture = _shadow(int(d.shadow_r))
-		sh.centered = false
-		sh.position = Vector2(-int(d.shadow_r), -1)
-		holder.add_child(sh)
-		var s := Sprite2D.new()
-		s.texture = _sheet
-		s.region_enabled = true
-		s.centered = false
-		s.offset = -Vector2(k.anchor[0], k.anchor[1])
-		holder.add_child(s)
-		world.sorted.add_child(holder)
-		_folk.append([s, k.frames, k.seq, i * 0.37 * 7.0])       # render.js: each starts on its own beat (ph)
+	for f: FolkModel in _folk.keys():
+		if not state.folk.has(f):
+			(_folk[f][0] as Node2D).queue_free()
+			_folk.erase(f)
+	for i in state.folk.size():
+		var f: FolkModel = state.folk[i]
+		if not _folk.has(f):
+			if not _pics.kinds.has(String(f.kind)):
+				continue
+			_folk[f] = _body(i * 0.37 * 7.0)       # render.js: each starts on its own beat (ph)
+		var v: Array = _folk[f]
+		var k: Dictionary = _pics.kinds[String(f.kind)]
+		var on_way := f.walking() and not f.hold
+		var walk: Dictionary = k.get("walk", {}) if on_way else {}
+		var seq: Array = walk.views[String(f.view)] if not walk.is_empty() else k.seq
+		var r: Array = k.frames[_frame(seq, f.walked if not walk.is_empty() else Time.get_ticks_msec() / 1000.0 + v[2])]
+		var s: Sprite2D = v[1]
+		var foot: Array = walk.get("anchor", k.anchor)
+		s.region_rect = Rect2(r[0], r[1], r[2], r[3])
+		s.offset = -Vector2(foot[0], foot[1])
+		var at: Vector2 = actors.folk_spot(f) + origin
+		(v[0] as Node2D).position = (at / ActorView.step).round() * ActorView.step if on_way else at.round()
+
+
+## [holder in the depth sort, picture, idle phase]
+func _body(phase: float) -> Array:
+	var r := int(_pics.shadow_r)
+	var holder := Node2D.new()
+	var sh := Sprite2D.new()
+	sh.texture = _shadow(r)
+	sh.centered = false
+	sh.position = Vector2(-r, -1)
+	holder.add_child(sh)
+	var s := Sprite2D.new()
+	s.texture = _sheet
+	s.region_enabled = true
+	s.centered = false
+	holder.add_child(s)
+	_world.sorted.add_child(holder)
+	return [holder, s, phase]
+
+
+## The picture of a [[frame, seconds]...] loop at `t`.
+static func _frame(seq: Array, t: float) -> int:
+	var whole := 0.0
+	for q: Array in seq:
+		whole += q[1]
+	t = fmod(t, whole)
+	for q: Array in seq:
+		if t < q[1]:
+			return int(q[0])
+		t -= q[1]
+	return int(seq[0][0])
 
 
 static func _shadow(r: int) -> ImageTexture:
@@ -85,18 +121,7 @@ static func _shadow(r: int) -> ImageTexture:
 
 
 func _process(delta: float) -> void:
-	var t := Time.get_ticks_msec() / 1000.0
-	for f: Array in _folk:
-		var seq: Array = f[2]
-		var at: float = fmod(t + f[3], SpriteSet._sum(seq.map(func(q: Array) -> float: return q[1])))
-		var k := 0
-		for q: Array in seq:
-			if at < q[1]:
-				k = int(q[0])
-				break
-			at -= q[1]
-		var r: Array = f[1][k]
-		(f[0] as Sprite2D).region_rect = Rect2(r[0], r[1], r[2], r[3])
+	_sync_folk()
 	for b: Array in _beams.duplicate():
 		b[3] += delta
 		if b[3] > BOLT_S:

@@ -14,6 +14,7 @@ const GOLD := Color("#ffd27a")
 const GOAL := Color("#c9a227")
 const PILLARS := {&"named": [Color("#ff9de2"), 4.0], &"rare": [Color("#5fa8ff"), 3.0], &"orb": [Color("#7fe0d8"), 2.2]}   # best first
 const POOL := 24
+const GIFTS := {&"stone": [&"orb", 14], &"ring": [&"common", 10]}   # the sparkle: colour, how many
 
 var state: GameState
 var actors: Node
@@ -140,9 +141,14 @@ func _heard(kind: StringName, d: Dictionary) -> void:
 				specks.burst(spot(m), _snare_colour(m), 8)
 		&"last_stand":
 			specks.burst(spot(state.player(d.player)) + Vector2(0, -8), GOLD, 18, true)
+		&"service":
+			_shopped(d)
 		&"level_up":
 			var f := play(&"cheer", 0.0, 2.1)
 			f.who = state.player(d.player)
+		&"tut_gift":                                           # the wizard hands you something (js/tutorial.js)
+			if d.player == me and GIFTS.has(d.what):
+				specks.burst(spot(state.player(me)) + Vector2(0, -12), UiTheme.rarity_color(GIFTS[d.what][0]), GIFTS[d.what][1], true)
 		&"died":
 			var p := state.player(d.player)
 			var f := play(&"thud", -0.32, 0.1)                 # as his body lands (hero.json dead, beats 0-2)
@@ -151,6 +157,39 @@ func _heard(kind: StringName, d: Dictionary) -> void:
 		&"mob_killed":
 			if d.player == me:
 				_good_drop(d)
+		&"mounted":
+			_poof(state.player(d.player))
+		&"dismounted":
+			if d.why != &"dead":
+				_poof(state.player(d.player))
+		&"horse_changed":
+			if d.what == &"coat" and state.player(d.player).riding:
+				_poof(state.player(d.player))
+
+
+## A horse comes, goes or changes colour in a cloud that covers it.
+func _poof(p: PlayerModel) -> void:
+	var sheet := HorsePics.of("poof")
+	var f := play(&"poof", 0.0, sheet.life)
+	f.sheet = sheet
+	f.at = _drawn_at(p)
+
+
+## The orb's light as an enchant lands (more of it at +3 and +5) or an orb is made, sparks off the smith's anvil (js/ui.js).
+func _shopped(d: Dictionary) -> void:
+	var at := spot(state.player(d.player)) + Vector2(0, -10)
+	var smith := Folk.here(state, &"smith")
+	match d.act:
+		&"enchant":
+			specks.burst(at, PILLARS[&"orb"][0], 30 if d.e >= 5 else 22 if d.e >= 3 else 16, true)
+		&"move_enchant":
+			specks.burst(at, PILLARS[&"orb"][0], 14, true)
+		&"make_orb":
+			specks.burst(at, PILLARS[&"orb"][0], 12, true)
+		&"smelt", &"smelt_all":
+			if smith:
+				specks.burst(smith.pos() + world.origin + Vector2(6, -6), Color("#ffb347"), 10, true)
+				specks.burst(smith.pos() + world.origin + Vector2(6, -6), Color("#ffe08a"), 6, true)
 
 
 func _snare_colour(m: MobModel) -> Color:
@@ -470,6 +509,8 @@ func warm() -> Array[Texture2D]:
 	for id: int in state.players:
 		BladeSet.of(state.players[id].cls.id)
 	out.append_array(BladeSet.warm())
+	if HorsePics.tex:
+		out.append(HorsePics.tex)
 	for l: BossLook in _looks.values():        # this area's bosses
 		out.append_array((l.get_script() as GDScript).call(&"warm"))
 	return out

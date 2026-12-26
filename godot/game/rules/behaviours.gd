@@ -268,7 +268,7 @@ static func tick_mob(s: GameState, m: MobModel, dt: float) -> void:
 static func _notice(s: GameState, m: MobModel) -> void:
 	for pid: int in s.players:
 		var p: PlayerModel = s.players[pid]
-		if p.dead or p.lying or p.hidden() or m.calm > 0.0 or m.lv <= p.lvl - 3:
+		if p.dead or p.lying or p.hidden() or m.calm > 0.0 or m.lv <= p.lvl - 3 or Tutorial.peaceful(s, p):
 			continue
 		if m.dist_to(p) < Rules.notice_range(s.tuning, m, p.lvl, s.map.zone) and not Combat.arrive_hold(s, m, p) \
 				and (s.map.zone == "arena" or s.map.sight_clear(m.x, m.y, p.x, p.y)):
@@ -281,7 +281,7 @@ static func _notice(s: GameState, m: MobModel) -> void:
 static func _notice_pets(s: GameState, m: MobModel) -> void:
 	for pid: int in s.players:
 		var p: PlayerModel = s.players[pid]
-		if p.pets.is_empty() or m.calm > 0.0 or m.lv <= p.lvl - 3 or Combat.arrive_hold(s, m, p):
+		if p.pets.is_empty() or m.calm > 0.0 or m.lv <= p.lvl - 3 or Combat.arrive_hold(s, m, p) or Tutorial.peaceful(s, p):
 			continue
 		for q in p.pets:
 			if m.dist_to(q) < Rules.notice_range(s.tuning, m, p.lvl, s.map.zone) * Pets.NOTICED_X \

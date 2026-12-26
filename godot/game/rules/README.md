@@ -62,10 +62,12 @@ godot --headless --path godot -s res://game/tests/sim_class.gd -- --cls druid,mo
 | `behaviours/` | Monster behaviours beyond chase-and-swing, one theme a file, each registered with one line in `behaviours.gd` `_build()`: `mob_spells.gd` (casters' bolts, the mender's heal, breaking a cast, a monster's spell hit, the wisp's mana burn), `camp_ways.gd` (Greyfang's howl, chapel camps shouting for the next camp, the chanter's song), `idle_ways.gd` (routes, a pack beside its leader, lying in wait and getting up, the rite at the Ring of Ash), `charge.gd` (the boar), `fire_ways.gd` (Ember Brand, Fire Ring, the wisps' blink, Tallow growing wisps). Their clocks live in `MobModel.mem`. |
 | `gates.gd` | Barred gates (the chapel's east gate, lifted from inside, for good) and seals that open when a named falls (the Prior's flooded stairs, the Bellringer's gate). The walk grid is baked with them shut; opening one re-works only the tiles round it (`Pathing._patch`). |
 | `dungeon_run.gd` | One visit to Dungeon 1: fresh when you come in from outside, kept between its two floors (the dead stay dead, opened seals stay open). |
-| `bags.gd` | 16 squares, stacks, what waits when they're full. The only file that changes `PlayerModel.bags`. |
+| `bags.gd` | 16 squares, stacks, what waits when they're full, squares crossing to the bank. The only file that changes `PlayerModel.bags`. `give` = loot (waits when full, the stone may break it; `keep` = never), `try_give` = buying and presents (refused when full). |
+| `town/services.gd` | Selling, orbs, enchants, dust, smelting, stars, the bank: every `Intent.service` act is listed at its top with who must be near. Says `service` when done, `service_refused` with a `why`, `dusted` for a pickup the stone broke. Prices: `TownData.shop()`. An enchant is `e` on the item, worn or in bags. Check: `services_test.gd` (1 s). |
 | `dungeon/` | What rooms do. `dungeon_run.gd`: one trip through an instance (its dead, clock, last chest, stairs out), and the only place that keeps or resets what areas remember. `area_rooms.gd`: one area's doors, chests, water. `seal.gd`, `locked_room.gd`, `barred_gate.gd`, `room_chest.gd`, `flood.gd`: one job each. |
 | `../world/area_store.gd` | The one door to an area's map and its walk grid (worked out beforehand: `tools/godot_bake_areas.sh`). |
 | `../save/` | Saving, a listener: `save_schema.gd` owns every key and upgrade step, `save_file.gd` the file and its backup, `save_keeper.gd` when to write. |
+| `town/quests.gd` | The wizard's quest line and the Seeing Stone: kill credit, turning in, his gift, the level 10 call. `goal(p)` is the quest line's text, `marks(p)` where the map should point (map px), `glows(p)` when the stone pulses. Steps and numbers: `data/town.json`. Test: `tests/quests_test.gd`. |
 | `summon.gd` | Calling a named back with its key (`GameMap.summons`, from the map's `named` lines). |
 | `progress.gd` | Level-ups, a new character, souls coming back. |
 
@@ -127,3 +129,17 @@ aren't in; the corpse's Grave Rag and summon keys are rolled but untested; tunin
 **Boss scripts (next job; until then each walks up and swings, pictures in place):** see the list in `behaviours/README.md`.
 **To do:** enchants, summoning Gnawbone with a paw, hidden chests; tap walks still may cross an exit tile; the other 13 classes' kinds and passives, pets, bosses' behaviours, joined borders, net as a listener, GUT/gdUnit4 tests for loot odds and souls.
 **To do:** enchants, hidden chests; tap walks still may cross an exit tile; the other 13 classes' kinds and passives, pets, bosses' behaviours, joined borders, net as a listener, GUT/gdUnit4 tests for loot odds and souls.
+
+## The wizard's tour (town/tutorial.gd, tour_model.gd)
+- Steps in `PlayerModel.tut` (saved), this session's odds and ends in `PlayerModel.tour` (not saved). `start` for a new character or
+  the Dev menu, `resume` after a load (both from `screen/player_switch.gd`), `tick` once a player tick after `Talk.tick`.
+- Asked by others: `on`, `goal` (quest line), `hint` (what to tap next), `mark` (map), `free_enchant`, `at_bank`, `peaceful` (monsters
+  leave you be), `folk_tapped`, `stone_tapped`. Events: `tut_changed`, `tut_gift`, `close_window`.
+- Friends: his body in `GameState.folk` is shared. Before two people play in one area, each tour needs its own wizard (kept in
+  `PlayerModel.tour`, ticked by `Folk`, drawn and tapped only by that player); the resident one in Town 1 stays for everyone else.
+- Check: `godot --headless --path godot -s res://game/tests/tour_test.gd` (a bot plays all of it; 3 s).
+## Your horse (`town/mounts.gd`, js/mount.js)
+Buying, calling, what gets you off, climbing back on after 1.5 calm seconds. The only file that changes `PlayerModel.riding`; riding
+changes one thing, `Rules.run_speed`. `Cast.try_cast` gets you off before anything else, as in the web. `p.horse.auto` (Intent.option
+`auto_mount`) is saved with the character. Events: `mounted dismounted mount_refused horse_refused horse_changed`. Numbers and colours:
+`data/town.json` `horse`. Check: `game/tests/mounts_test.gd`.

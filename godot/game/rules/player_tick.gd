@@ -9,6 +9,7 @@ const STUCK_END := 0.5               # update.js:39: a walk that stops getting a
 static func tick(s: GameState, p: PlayerModel, dt: float) -> void:
 	p.moved = false
 	if p.dead:
+		Mounts.off(s, p, &"dead")
 		return
 	if p.stun_t > 0.0:
 		p.stun_t = maxf(0.0, p.stun_t - dt)

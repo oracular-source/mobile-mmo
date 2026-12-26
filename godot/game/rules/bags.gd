@@ -1,7 +1,7 @@
 class_name Bags
 extends RefCounted
 ## What you carry: 16 squares, the pile waiting for a free square, copper on the player. The one place items go in or
-## out (loot, later: buying, quests, the bank), so stacking and "bags full" are decided once (combat.js giveItem, drainOver).
+## out (loot, buying, quests, the bank), so stacking and "bags full" are decided once (combat.js giveItem, drainOver).
 
 const SIZE := 16                     # state.js BAG_SIZE
 
@@ -29,9 +29,9 @@ static func item(id: StringName) -> ItemDef:
 
 
 ## Puts items in a square (onto a stack if they stack). No room: they wait in `over` and nothing is ever lost.
-## Gear keeps the level of what dropped it; junk, keys and orbs have none.
-static func give(s: GameState, p: PlayerModel, id: StringName, n: int, lv: int) -> void:
-	if Services.breaks_on_pickup(s, p, id, n):
+## Gear keeps the level of what dropped it; junk, keys and orbs have none. keep: a reward that is never turned to dust.
+static func give(s: GameState, p: PlayerModel, id: StringName, n: int, lv: int, keep := false) -> void:
+	if not keep and Services.breaks_on_pickup(s, p, id, n):
 		return
 	var it := item(id)
 	var entry := {"id": id, "n": n, "lv": lv if it and it.slot != &"" else 0}
@@ -42,15 +42,49 @@ static func give(s: GameState, p: PlayerModel, id: StringName, n: int, lv: int) 
 	s.events.emit(&"bags_changed", {"player": p.id})
 
 
+## Buying and presents: straight into your squares, or refused when they are full (false, and you are told). Never dust.
+static func try_give(s: GameState, p: PlayerModel, id: StringName, n: int) -> bool:
+	var entry := {"id": id, "n": n, "lv": 0}
+	if not _place(p, entry, item(id)):
+		s.events.emit(&"service_refused", {"player": p.id, "act": &"give", "why": &"bags_full"})
+		return false
+	s.events.emit(&"loot", {"player": p.id, "id": id, "n": n, "lv": 0, "full": false})
+	s.events.emit(&"bags_changed", {"player": p.id})
+	return true
+
+
+## Empties these squares; what waits moves in.
+static func clear(s: GameState, p: PlayerModel, squares: Array[int]) -> void:
+	for i in squares:
+		p.bags[i] = {}
+	drain(s, p)
+	s.events.emit(&"bags_changed", {"player": p.id})
+
+
+## One square across to the bank or back: onto its stack, else into the first empty square. False = no room.
+static func move(s: GameState, p: PlayerModel, from: Array[Dictionary], to: Array[Dictionary], square: int) -> bool:
+	if not _put(to, from[square], item(from[square].id)):
+		return false
+	from[square] = {}
+	drain(s, p)
+	s.events.emit(&"bags_changed", {"player": p.id})
+	return true
+
+
 static func _place(p: PlayerModel, entry: Dictionary, it: ItemDef) -> bool:
-	if it and it.stackable:
-		for b in p.bags:
+	return _put(p.bags, entry, it)
+
+
+## Only plain things stack: gear never does, whatever its record says, so an enchant can't vanish into a pile.
+static func _put(squares: Array[Dictionary], entry: Dictionary, it: ItemDef) -> bool:
+	if it and it.stackable and it.slot == &"" and not entry.has("e"):
+		for b in squares:
 			if b.get("id", &"") == entry.id:
 				b.n += entry.n
 				return true
-	for i in p.bags.size():
-		if p.bags[i].is_empty():
-			p.bags[i] = entry
+	for i in squares.size():
+		if squares[i].is_empty():
+			squares[i] = entry
 			return true
 	return false
 

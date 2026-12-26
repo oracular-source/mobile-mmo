@@ -9,6 +9,7 @@ web game's own sounds (`assets/sounds`) by the web game's own rules and numbers.
 | `sound_bosses.gd` | The boss fights: which event or picture makes which sound, and whose song plays (the King's, Brother Iris's two parts). |
 | `sound_voices.gd` | Every sound and the fixed pool of players: random takes, the web's limits, distance, walls, left/right; gets files ready a little each frame. |
 | `sound_ambience.gd` | Scenery: birds, campfire, creek, rats' claws, the far squeak; the splash when someone steps into the creek. |
+| `sound_talk.gd` | The townsfolk's mumble: 4 to 7 syllables of the speaker's own voice per line, stopped by the next line or the talk closing; nothing for what they do. |
 | `sound_music.gd` | Each area's song: fetched when needed, fades, quiet gaps, carries on if you're back within 2 minutes. |
 | `web_audio.gd` | The browser's rules: nothing before the first touch, quiet while the tab is hidden or the phone locked. |
 

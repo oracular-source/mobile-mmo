@@ -6,7 +6,7 @@ extends Node
 ##   var sound := SoundBoard.new();  add_child(sound)
 ##   sound.setup(state, me, actors.view)          # view.call(actor_id) -> ActorView or null
 ##   sound.listener_at(state.player(me).pos())    # once a frame
-##   sound.set_level("Music", 0.5)                # a slider: Master, Music, You, Monsters, Ambience
+##   sound.set_level("Music", 0.5)                # a slider: Master, Music, You, Monsters, Ambience, Talk
 ##
 ## Silent on purpose, as in the web game: death, respawn, souls, sitting, healing, taunt, stance, misses, footsteps, taps.
 
@@ -21,6 +21,7 @@ var voices := SoundVoices.new()
 var music := SoundMusic.new()
 var ambience := SoundAmbience.new()
 var bosses := SoundBosses.new()      # the boss fights' own sounds and music
+var talk := SoundTalk.new()          # the townsfolk's mumble
 var web := WebAudio.new()
 var _levels := {}
 var _weapon := "blade"
@@ -55,6 +56,7 @@ func setup(s: GameState, player_id: int, view_of: Callable) -> void:
 	music.setup(voices.board)
 	ambience.setup(s, voices)
 	bosses.setup(self)
+	talk.setup(voices)
 	for bus: String in voices.board.levels:
 		_levels[bus] = float(voices.board.levels[bus])
 	for i in 16:
@@ -93,6 +95,7 @@ func _process(delta: float) -> void:
 	if state == null or not web.awake:
 		return
 	bosses.tick()
+	talk.tick()
 	music.fight(bosses.song())
 	music.tick(delta)
 	for l in _later:
@@ -120,11 +123,14 @@ func _enter(area: String) -> void:
 			ids.append("gnaw_squeal")
 	for s: Dictionary in a.get("spots", []):
 		ids.append(s.s)
-	ids.append_array(["chime_blue", "chime_pink", "loot_orb", "loot_key"])
+	ids.append_array(["chime_blue", "chime_pink", "loot_orb", "loot_key", "loot_dust"])
+	if state.folk.size() > 0:
+		ids.append("coins")
 	ids.append_array(SoundBosses.READY.get(area, []))
 	voices.want(ids)
 	ambience.enter(area)
 	bosses.enter()
+	talk.enter(state)
 	music.enter(area, bosses.songs_of(a.get("mobs", [])))
 	for l in _later:
 		l.at = -1.0
@@ -141,6 +147,8 @@ func _on_event(kind: StringName, d: Dictionary) -> void:
 	if not web.awake:                # nobody can hear it yet
 		return
 	bosses.heard(kind, d)
+	if d.get("player", -1) == me:
+		talk.heard(kind, d)
 	match kind:
 		&"cast":
 			if d.player == me:
@@ -165,13 +173,25 @@ func _on_event(kind: StringName, d: Dictionary) -> void:
 				voices.at("gnaw_squeal", m.x, m.y)
 		&"chest_opened", &"final_chest_opened":
 			if d.player == me:
-				_chime(d.items, 0.0)
+				_chime(d.items, 0.0, kind == &"final_chest_opened")
+		&"service":
+			if d.player == me:
+				_service(d)
+		&"service_refused":
+			if d.player == me and d.why == &"bags_full":
+				voices.at_you("nope")
 		&"loot":
 			if d.player == me and d.full:
 				voices.at_you("nope")
 		&"cast_failed":
 			if d.player == me and d.why in [&"cooldown", &"mana", &"no_mana", &"bags_full"]:
 				voices.at_you("nope")
+		&"orb_given", &"stone_calls":        # the wizard's orb in your hands, the stone calling at level 10
+			if d.player == me:
+				voices.at_you("loot_orb")
+		&"tut_gift":
+			if d.player == me and d.what in [&"stone", &"ring", &"orbs"]:
+				_chime([&"orb1"], 0.0)
 		&"level_up":
 			if d.player == me:
 				voices.at_you("level_up")
@@ -210,6 +230,20 @@ func _bite(l: Later) -> void:
 	voices.at_you("hurt", float(voices.board.hurt_under) if own else 1.0)
 
 
+## Shops: coins change hands, an orb is made, the smith strikes (his anvil once it is recorded) and the dust falls.
+func _service(d: Dictionary) -> void:
+	match d.act:
+		&"sell", &"sell_junk", &"buy_orb":
+			if d.copper > 0:
+				voices.at_you("coins")
+		&"make_orb":
+			voices.at_you("loot_orb")
+		&"smelt", &"smelt_all":
+			if voices.board.sounds.has("amb_tw_anvil"):
+				voices.at_you("amb_tw_anvil")
+			voices.at_you("loot_dust")
+
+
 ## Only drops that matter chime, best one only, once the death cry is over; soon after one, only a better drop does.
 func _loot(d: Dictionary) -> void:
 	var t: Dictionary = voices.board.loot
@@ -220,12 +254,16 @@ func _loot(d: Dictionary) -> void:
 	_chime(d.get("items", []), maxf(wait, bosses.loot_after(d)))
 
 
-func _chime(items: Array, wait: float) -> void:
+## What the stone breaks as you pick it up is heard as dust (kept: a reward it never breaks).
+func _chime(items: Array, wait: float, kept := false) -> void:
+	var p := state.player(me)
 	var best := ""
 	var rank := 0
 	for id: StringName in items:
 		var it := Bags.item(id)
 		var l: Array = LOOT.get(it.rarity, []) if it else []
+		if it and p and not kept and Services.auto_breaks(p, id):
+			l = ["loot_dust", {&"rare": 5, &"uncommon": 2}.get(it.rarity, 1)]
 		if not l.is_empty() and l[1] > rank:
 			best = l[0]
 			rank = l[1]

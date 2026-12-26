@@ -9,6 +9,8 @@ var state: GameState
 var world: Node2D                 # world_view.gd
 var views := {}                   # model id -> ActorView
 var _bodies: Array[ActorView] = []
+var _folk_was := {}               # FolkModel -> where they stood before this tick
+var _alpha := 1.0
 
 
 func setup(s: GameState, w: Node2D) -> void:
@@ -33,9 +35,19 @@ func view(id: int) -> ActorView:
 func remember() -> void:
 	for v: ActorView in views.values():
 		v.remember()
+	_folk_was.clear()
+	for f in state.folk:
+		_folk_was[f] = f.pos()
+
+
+## Where a townsperson is drawn between two ticks (area_bits.gd), map px.
+func folk_spot(f: FolkModel) -> Vector2:
+	var was: Vector2 = _folk_was.get(f, f.pos())
+	return was.lerp(f.pos(), _alpha) if was.distance_to(f.pos()) < 24.0 else f.pos()
 
 
 func sync(delta: float, alpha := 1.0) -> void:
+	_alpha = alpha
 	for v: ActorView in views.values():
 		v.alpha = alpha
 	var seen := {}

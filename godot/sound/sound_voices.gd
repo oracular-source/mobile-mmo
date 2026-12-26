@@ -5,7 +5,7 @@ extends Node
 ## A fixed pool of players is made once; when all are busy a new sound is dropped, never queued, as in the web game.
 
 const DIR := "res://assets/sounds/"
-const BUSES := {"sfx": &"You", "mob": &"Monsters", "amb": &"Ambience", "crit": &"Ambience"}
+const BUSES := {"sfx": &"You", "mob": &"Monsters", "talk": &"Talk", "amb": &"Ambience", "crit": &"Ambience"}
 const FLAT := 10                     # players for sounds right at you
 const PLACED := 24                   # players for sounds somewhere on the map
 const WARM_MS := 2.0                 # how long a frame may spend getting files ready
@@ -150,15 +150,15 @@ func _process(delta: float) -> void:
 			_todo.pop_front()
 
 
-## A sound right at you (your own hits, a level up). True if it played.
-func at_you(id: String, vol := 1.0) -> bool:
+## A sound right at you (your own hits, a level up, someone talking to you). True if it played.
+func at_you(id: String, vol := 1.0, pitch := 1.0) -> bool:
 	var d := _allowed(id)
 	if d == null:
 		return false
 	var v := _free(_flat)
 	if v == null:
 		return false
-	_start(v, d, _wobbled(d, vol), 1.0)
+	_start(v, d, _wobbled(d, vol), pitch)
 	return true
 
 

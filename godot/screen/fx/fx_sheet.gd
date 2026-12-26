@@ -10,6 +10,7 @@ static var tex: Texture2D
 static var info := {}             # fx.json: `weapon` (class -> what its hits look like), `stomp` (class -> where dust rises)
 static var _all := {}
 
+var from: Texture2D            # another picture than the shared one (horse_pics.gd)
 var fps := 0.0
 var life := 0.0
 var _src: Array[Rect2] = []       # empty size = nothing drawn on that frame
@@ -54,7 +55,11 @@ func put(on: CanvasItem, at: Vector2, i: int, flip := false, tint := Color.WHITE
 		to.position.y = at.y - rows
 	if flip:
 		to.size.x = -to.size.x        # Godot's way to draw a piece mirrored
-	on.draw_texture_rect_region(tex, to, src, tint)
+	on.draw_texture_rect_region(from if from else tex, to, src, tint)
+
+
+func size() -> int:
+	return _src.size()
 
 
 func rows(i: int) -> int:

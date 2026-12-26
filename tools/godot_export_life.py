@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import godot_export_area as area
 
 ROOT = area.ROOT
-area.PORT = 8778
+area.PORT = int(os.environ.get('PORT', 8778))
 
 LIFE = r"""id=>{
 const A=AREAS[id],M=EDGE_STRIP,W=A.w*T,H=A.h*T,AT=AREA_TINT[A.tint],P=o=>({x:o.x+M,y:o.y+M});
@@ -36,6 +36,8 @@ const out={under:A.tint==='earth'||A.tint==='vault'?A.tint:'',dark:[...AT.col.sp
   mouths:A.objs.filter(o=>o.kind==='crypt_mouth').map(o=>[o.x*T+o.w*T/2+M,(o.y+o.h)*T-8+M]),
   pots:A.objs.filter(o=>o.kind==='campfire'&&o.opt==='pot').map(o=>[o.x*T+8+M,o.y*T-9+M]),
   foxfire:(A.fox||[]).map(f=>[f.x+M,f.y+M,f.ph]),dirt:[],
+  // the horses looking out of the stable's stalls: where the picture goes, and the building it is drawn with (things.json)
+  stalls:(A.stalls||[]).map((s,i)=>{const e=A.trees.find(t=>t.obj===s.obj);return{x:s.sx+M,y:s.wt+6+M,look:i%STABLE_STALLS.length===STALL3_BACK?'back':s.coat,on:[e.px+M,e.y+M]}}),
   water:[AP.water,AP.waterHi],flood:[AP.flood[1],AP.floodHi],glint:AP.glint};
 // Wall faces crumbs can fall from (js/world.js: open floor right under an earth wall or a rat hole).
 if(A.tint==='earth')for(let y=1;y<A.h;y++)for(let x=0;x<A.w;x++){const up=A.rows[y-1][x];if((up==='E'||up==='h')&&!blocked(x*T+8,y*T+4))out.dirt.push([x*T+8+M,y*T+4+M])}

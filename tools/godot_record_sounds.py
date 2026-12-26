@@ -41,7 +41,7 @@ RENAME = {'malrec': 'iris'}   # glossary names, as tools/godot_convert_data.py w
 LEAD = 0.3         # s of silence before the sound starts (tools/sound_measure.py: starting at 0 s reads attacks too quiet)
 
 # What is recorded (GODOT2: crossroads + Warrior first, then the rat tunnel, the bosses' rooms and Dungeon 1). kind: sfx = your own sounds (Sound slider "sfx"),
-# mob = monster voices (slider "mob"), amb = scenery spot sounds, crit = critter sounds (both on the Ambience slider).
+# mob = monster voices (slider "mob"), talk = townsfolk (slider "talk"), amb = scenery spot sounds, crit = critter sounds (both on the Ambience slider).
 # vol = the level the game's call adds on top of the recipe (baked in).
 PILOT = [
     # Warrior: every move that lands is a weapon hit (Strike, Shield Bash, Cleave, Hamstring, Retaliation all play the
@@ -111,9 +111,26 @@ PILOT = [
         ('boss_toll', 2, "the Bellringer's toll"), ('bell_gone', 1, 'the Bellringer howls and is gone'),
         ('candle_wake', 3, "a candle flares for Brother Iris"), ('ash_bolt', 3, 'fire let loose'), ('dead_rise', 1, 'his second arms tear out'),
         ('mob_mend', 2, 'a heal lands on a monster'), ('demon_chant', 1, 'the watching eye leaves the robes'))],
+    # the wolves, and the Weeping Bride (greyfang and oldscar play the wolf's files at their own pitch)
+    *[dict(name='%s_%s' % (w, f), kind='mob', vol=None if w == 'attack' else 'MOB_CRY', takes=3, what='%s: %s' % (n, d))
+      for f, n in (('wolf', 'blight wolf'), ('bride', 'the Weeping Bride')) for w, d in (('notice', 'spots you'), ('attack', 'hits you'), ('die', 'dies'))],
+    # scenery of the other areas (AMBIENCE): what each spot plays
+    *[dict(name=n, kind='amb', area=a, far=x, takes=3, what=d) for n, a, x, d in (
+        ('amb_ww_howl', 'wolfwood', True, 'a howl far off'), ('amb_ww_twig', 'wolfwood', False, 'a twig snaps'), ('tree_rustle', 'wolfwood', False, 'leaves rustle'),
+        ('crit_cricket', 'graveyard', False, 'crickets by the water'), ('amb_gy_lap', 'graveyard', False, 'water laps'), ('amb_gy_raven', 'graveyard', False, 'a raven in the dead oak'),
+        ('amb_gy_bell', 'graveyard', False, 'the bell tower'), ('amb_ch_finch', 'chapel', False, 'a finch'), ('amb_ch_bell', 'chapel', False, 'the fallen bell hums'),
+        ('amb_cy_bones', 'crypt', False, 'bones shift, from the nearest skeleton'),
+        ('amb_d1_lap', 'dungeon1', False, 'the cistern laps'), ('amb_d1_bell', 'dungeon1', True, 'a bell far below'), ('amb_d2_whisper', 'dungeon1', False, 'a cultist whispers'),
+        ('amb_d2_tick', 'dungeon1_f2', False, 'the bell mould ticks'), ('amb_d2_ember', 'dungeon1_f2', False, 'embers'), ('amb_d2_hiss', 'dungeon1_f2', False, 'metal hisses'),
+        ('amb_d2_swell', 'dungeon1_f2', True, 'a low swell far off'), ('amb_bc_snuffle', 'boar_cave', False, 'a boar snuffles'), ('amb_bc_bird', 'boar_cave', False, 'a bird outside'))],
+    dict(name='amb_tw_anvil', kind='amb', takes=3, what="the smith's hammer, as he smelts your gear"),
+    # townsfolk talking: one mumbled syllable each at their own pitch (TALK_VOICE); sound_talk.gd strings them into a line's mumble
+    *[dict(name='talk_' + k, of='talk_' + v, type=k, kind='talk', takes=3, what='%s: one syllable' % n) for k, v, n in (
+        ('smith', 'gravel', 'the smith'), ('gems', 'clear', 'the gem cutter'), ('bank', 'clear', 'the banker'), ('marrow', 'clear', 'Marrow'),
+        ('wizard', 'breath', 'the wizard'), ('fisher', 'breath', 'Old Wick'), ('stable', 'gravel', 'the stable master'), ('digger', 'gravel', 'the gravedigger'))],
 ]
 
-AREAS = ['crossroads', 'rat_tunnel', 'crypt', 'boar_cave', 'dungeon1', 'dungeon1_f2']   # the areas whose spots and music go into board.json
+AREAS = ['crossroads', 'rat_tunnel', 'town1', 'graveyard', 'crypt', 'wolfwood', 'boar_cave', 'chapel', 'dungeon1', 'dungeon1_f2']   # the areas whose spots and music go into board.json
 
 PAGE = """<!DOCTYPE html><html><body><script>var settings={sound:true},player={x:0,y:0};</script>
 <script src="js/data/sounds.js"></script><script src="js/data/chant_takes.js"></script><script src="js/data/music.js"></script><script src="js/audio.js"></script>
@@ -196,17 +213,17 @@ INFO_JS = """([P,AR])=>{const out={};
  const KEEP=['vol','jit','max','gap','cd','rev'];
  P.forEach(s=>{const R=recipe(s.of||s.name,s.kind),A=AMBIENCE[s.area||'crossroads'];if(!R){out[s.name]=null;return}
   const o={recipe_vol:R.vol||1,len:sfxLen(R),dice:dice(R),limits:{}};KEEP.forEach(k=>{if(R[k]!=null)o.limits[k]=R[k]});
-  if(s.kind==='amb'){const S=A.spots.find(S=>S.s===s.name);o.spot={every:S.every,pitch:S.pitch||null,vol:S.vol||null,burst:S.burst||null,burstGap:S.burstGap||null,at:S.at};
+  if(s.kind==='amb'){const S=A.spots.find(S=>S.s===s.name)||{};o.spot={every:S.every,pitch:S.pitch||null,vol:S.vol||null,burst:S.burst||null,burstGap:S.burstGap||null,at:S.at};
    o.callVol=SFX_BASE*AMB_LEVEL*(A.spotVol||1);o.pitchRoll=S.pitch||null;o.volRoll=S.vol||null;o.reach=ambReach(s.name,S);o.tier=AMB_TIER[s.name]||null}
   else if(s.kind==='crit'){const ks=Object.keys(AMB_CRITTER).filter(k=>AMB_CRITTER[k].s.indexOf(s.name)>=0),C=AMB_CRITTER[ks[0]];
    o.critters=ks;o.callVol=SFX_BASE*AMB_LEVEL;o.pitchRoll=C.pitch||null;o.volRoll=C.vol||null;o.reach=ambReach(C.s[0],C);o.tier=AMB_TIER[s.name]||null;
    o.critter={max:C.max||2,win:C.win||1,delay:C.delay||null,with:C.s,at:C.at||null,chance:C.p||null}}
-  else{const V=s.type?MOB_SFX[s.type]:{};o.typePitch=V.p||1;o.callMult=(s.vol==='MOB_CRY'?MOB_CRY:1)*(V.v||1);o.slider=s.kind==='mob'?'mobVol':'sfxVol'; // sfx(): SFX_BASE x slider x recipe vol x the call's vol
-   o.callVol=SFX_BASE*sfxVol(s.kind==='mob'?'mob':undefined)*(R.vol||1)*o.callMult;
+  else{const V=s.kind==='talk'?TALK_VOICE[s.type]:s.type?MOB_SFX[s.type]:{};o.typePitch=V.p||1;o.callMult=(s.vol==='MOB_CRY'?MOB_CRY:1)*(V.v||1);o.slider={mob:'mobVol',talk:'talkVol'}[s.kind]||'sfxVol'; // sfx(): SFX_BASE x slider x recipe vol x the call's vol
+   o.callVol=SFX_BASE*sfxVol(s.kind)*(R.vol||1)*o.callMult;
    if(s.kind==='mob'&&s.name!=='hurt')o.reach={range:MOB_SFX_FAR*2/16,ref:3,roll:0.4}}
   o.bakedLevel=s.kind==='amb'||s.kind==='crit'?o.callVol*(R.vol||1)*ambVolume():o.callVol; // everything multiplied into the layers' level
   out[s.name]=o});
- return {sounds:out,mob_sfx:MOB_SFX,amb_reach:AMB_REACH,amb_dist:AMB_DIST,amb_far:AMB_FAR,hurt_under:HURT_UNDER,mob_cry:MOB_CRY,
+ return {sounds:out,mob_sfx:MOB_SFX,amb_reach:AMB_REACH,amb_dist:AMB_DIST,amb_far:AMB_FAR,talk:{voices:TALK_VOICE,tune:TALK_TUNE},hurt_under:HURT_UNDER,mob_cry:MOB_CRY,
   areas:Object.fromEntries(AR.map(a=>[a,{spots:(AMBIENCE[a]||{}).spots||[],music:MUSIC[a]}])),pieces:MUSIC_PIECES,boss_music:BOSS_MUSIC,music_back:MUSIC_BACK,mix:SOUND_MIX,
   others:OTHERS,limit:SFX_LIMIT,sfx_master:SFX_MASTER,loot:{wait:LOOT_WAIT,beat:LOOT_BEAT,cd:LOOT_CD}}}"""
 
@@ -244,8 +261,8 @@ def record(listfile=None, new_only=False):
                      variants=len(files), files=files, takes=st, one_shot=True, loop=False,
                      random=('dice in the recipe' if I['dice'] else 'pitch roll at the call') if n > 1 else 'none: one fixed take',
                      base_volume=I['recipe_vol'], baked_level=round(I['bakedLevel'], 4),
-                     play=dict(vol_wobble=0.1 if s['kind'] in ('sfx', 'mob') else 0, limits=I['limits']))
-            if s['kind'] in ('sfx', 'mob'): e['play']['slider'] = I['slider']
+                     play=dict(vol_wobble=0.1 if s['kind'] in ('sfx', 'mob', 'talk') else 0, limits=I['limits']))
+            if s['kind'] in ('sfx', 'mob', 'talk'): e['play']['slider'] = I['slider']
             for k in ('reach', 'tier', 'volRoll', 'spot', 'critters', 'critter'):
                 if I.get(k) is not None: e['play'][{'volRoll': 'vol_roll'}.get(k, k)] = I[k]
             if I.get('reach') and not far:  # what the treble cut costs in level at 0, 1/4, 1/2, 3/4 and all of its reach, and behind a wall
@@ -339,11 +356,12 @@ def write_board(info, sounds, gains):
         areas[a] = dict(mobs=mobs, spots=spots, music=piece(info, gains, M))
     D = info['amb_dist']
     X = info['mix']   # each bus = one web slider; its level at the slider's default is what's in the files
-    levels = {bus: X[k]['def'] / 100 for bus, k in (('Master', 'allVol'), ('Music', 'musVol'), ('You', 'sfxVol'), ('Monsters', 'mobVol'), ('Ambience', 'ambVol'))}
+    levels = {bus: X[k]['def'] / 100 for bus, k in (('Master', 'allVol'), ('Music', 'musVol'), ('You', 'sfxVol'), ('Monsters', 'mobVol'), ('Ambience', 'ambVol'), ('Talk', 'talkVol'))}
     board = dict(made_by='tools/godot_record_sounds.py', tile=16, sounds=S, voices=voices, areas=areas, music_back=info['music_back'],
                  dist=dict(ref=D['ref'], roll=D['roll'], pan=D['pan'], edge=D['edge'], voices=D['voices'], wall=D['wallVol']),
                  levels=levels, songs={k: piece(info, gains, k) for k in ('king', 'iris', 'iris2')},
-                 boss_music={RENAME.get(k, k): v for k, v in info['boss_music'].items()}, hurt_under=info['hurt_under'], limit=info['limit'], loot=info['loot'])
+                 boss_music={RENAME.get(k, k): v for k, v in info['boss_music'].items()}, hurt_under=info['hurt_under'], limit=info['limit'], loot=info['loot'],
+                 talk=dict(tune=info['talk']['tune'], voices={k: dict(s='talk_' + k, pace=v['pace'], sing=v['sing'], word=v['word']) for k, v in info['talk']['voices'].items()}))
     with open(os.path.join(OUT, 'board.json'), 'w') as f: json.dump(board, f, separators=(',', ':'))
 
 

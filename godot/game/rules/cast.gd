@@ -67,6 +67,8 @@ static func check(s: GameState, p: PlayerModel, a: AbilityDef) -> StringName:
 
 ## combat.js:640 cast(): the gate, then commit. Returns "" when it went off (or started casting).
 static func try_cast(s: GameState, p: PlayerModel, a: AbilityDef, source: Source) -> StringName:
+	if a and not p.dead:
+		Mounts.cast_started(s, p)
 	a = _opener(p, a)
 	var why := check(s, p, a)
 	if why == &"" and a.toggle and p.buff(a.buff) > 0.0:

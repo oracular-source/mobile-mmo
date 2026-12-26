@@ -71,7 +71,7 @@ func _end(s: GameState) -> void:
 	for pid: int in chest.get("items", {}):   # walked out past the last chest: what was in it comes with you
 		if s.players.has(pid) and not chest.opened.has(pid):
 			for id: StringName in chest.items[pid]:
-				Bags.give(s, s.players[pid], id, 1, CHEST_LEVEL)
+				Bags.give(s, s.players[pid], id, 1, CHEST_LEVEL, true)
 	s.events.listeners.erase(_hear)
 	var floors: Array = rooms_of.keys().filter(func(id: String) -> bool: return rooms_of[id].map.instance)
 	for id: String in floors:
@@ -172,7 +172,7 @@ func _open_chest(s: GameState, p: PlayerModel) -> void:
 	p.copper += coin
 	s.events.emit(&"final_chest_opened", {"player": p.id, "x": chest.x, "y": chest.y, "coin": coin, "items": items})
 	for id: StringName in items:
-		Bags.give(s, p, id, 1, CHEST_LEVEL)
+		Bags.give(s, p, id, 1, CHEST_LEVEL, true)
 
 
 ## Intent.leave_run(): yes to the way out's question, still standing by it. Back out the way you came into the dungeon.

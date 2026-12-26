@@ -9,12 +9,14 @@ const DIR := "res://assets/%s/"
 const SHADER := preload("res://screen/hero_body.gdshader")
 
 static var _cache := {}
+static var _riders := {}
 
 var clips := {}                   # clip -> {f: {mode: frame numbers}, t: beat seconds, at / end (a cast), turn, free...}
 var acts := {}                    # ability -> level 10+ choice ("12a", "" = none) -> what he holds -> {clip | cycle, hold...} (acts.json)
 var hold := {}                    # the numbers of a cast hold: how long each part lasts, which frames it uses
 var items := {}                   # item id -> {slot, sheet} or {slot, part}; items that don't show aren't here
 var height := 18
+var hands := 0                    # a rider's: how low he holds the reins (horse_pics.gd draw_over)
 var body: Texture2D
 var _pics: Array = []             # body picture -> Rect2 on the sheet
 var _frames: Array = []           # frame -> [[body picture, x, y], order]
@@ -32,17 +34,29 @@ static func of(cls: StringName) -> HeroSet:
 	return _cache[cls]
 
 
+## The same class sitting on a horse (assets/<class>/ride.json, tools/godot_export_horse.py): one clip, `ride` [8 views].
+## Small, and only read once that character owns a horse.
+static func rider(cls: StringName) -> HeroSet:
+	if not _riders.has(cls):
+		var path := DIR % cls + "ride.json"
+		_riders[cls] = HeroSet.new(path) if FileAccess.file_exists(path) else null
+	return _riders[cls]
+
+
 ## Lets go of every class not being played, so one class's pictures are in memory, not fourteen.
 static func keep_only(ids: Array) -> void:
 	for c: StringName in _cache.keys():
 		if not ids.has(c):
 			_cache.erase(c)
+	for c: StringName in _riders.keys():
+		if not ids.has(c):
+			_riders.erase(c)
 
 
 ## Every loaded hero picture, for warmup.gd.
 static func warm() -> Array[Texture2D]:
 	var out: Array[Texture2D] = []
-	for h: HeroSet in _cache.values():
+	for h: HeroSet in _cache.values() + _riders.values():
 		if h:
 			out.append(h.body)
 			for s: Dictionary in h._sheets.values():
@@ -54,12 +68,16 @@ func _init(path: String) -> void:
 	var base := path.get_base_dir() + "/"
 	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
 	clips = d.clips
-	var how: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(base + "acts.json"))
-	acts = how.acts
-	hold = how.hold
+	var riding := path.ends_with("ride.json")
+	if riding:
+		hands = int(d.hands)
+	else:
+		var how: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(base + "acts.json"))
+		acts = how.acts
+		hold = how.hold
 	items = d.items
 	height = int(d.height)
-	body = load(base + "body.png")
+	body = load(base + ("ride.png" if riding else "body.png"))
 	_pics = _rects(d.body)
 	_frames = d.frames
 	_colours.resize(nearest_po2(d.palette.size() + 1))
@@ -67,7 +85,7 @@ func _init(path: String) -> void:
 		_colours[i + 1] = Color(d.palette[i])
 	_parts = d.parts
 	for n: String in d.sheets:        # small (a few KB each), so all are ready: a swap never waits for one
-		_sheets[n] = {"tex": load(base + n + ".png"), "pics": _rects(d.sheets[n].pics), "frames": d.sheets[n].frames}
+		_sheets[n] = {"tex": load(base + str(d.sheets[n].get("png", n)) + ".png"), "pics": _rects(d.sheets[n].pics), "frames": d.sheets[n].frames}
 
 
 static func _rects(a: Array) -> Array:

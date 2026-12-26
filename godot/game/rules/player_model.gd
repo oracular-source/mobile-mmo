@@ -98,8 +98,13 @@ var auto_dust: int = 0               # the stone breaks gear as you pick it up: 
 var stone: Dictionary = {"orb": 0, "gift": 0, "seen": 0, "gem_tip": 0, "ten": 0}   # the Seeing Stone (state.js wiz)
 var quest: Dictionary = {"step": 0, "b": 0, "s": 0, "b_in": 0, "s_in": 0, "seen": 0}   # quest.js: kills counted, parts turned in
 var tut: Dictionary = {"s": "", "n": 0, "called": {}}   # the wizard's tour: its step ("" = never had one, "done"), which stop
-var horse: Dictionary = {"own": 0, "coat": "chestnut", "saddle": "violet"}
-var riding: bool = false             # on it right now (not saved); only town/mounts.gd changes it
+var tour := TourModel.new()          # the tour this session: where he is, what he has handed over (not saved)
+var horse: Dictionary = {"own": 0, "coat": "chestnut", "saddle": "violet", "auto": 1}   # auto: climb on by yourself when calm
+var riding: bool = false             # on it right now (not saved); only town/mounts.gd changes it, and these four:
+var ride_idle: float = 0.0           # calm seconds so far
+var ride_hold: bool = false          # you sent it off by hand: it waits for your next fight
+var ride_hp: float = -1.0            # your health a tick ago, to notice a hit
+var ride_area: String = ""
 var talk: Dictionary = {}            # who is talking to you (town/talk.gd)
 var chatter: int = 0                 # whose turn it is among a townsperson's usual lines
 var folk_goal: StringName            # the townsperson you tapped and are walking up to

@@ -36,8 +36,12 @@
  "music_gain": {
   "crossroads": 0.20524,
   "tunnel": 0.20524,
+  "town": 0.20524,
+  "graveyard": 0.20525,
   "crypt": 0.20527,
+  "wolfwood": 0.20522,
   "boarcave": 0.20524,
+  "chapel": 0.20522,
   "dungeon": 0.20523,
   "king": 0.20526,
   "iris": 0.20523,
@@ -6146,6 +6150,2299 @@
     "wall_db": 0.7
    },
    "ring": 3.835
+  },
+  {
+   "name": "notice_wolf",
+   "what": "blight wolf: spots you",
+   "kind": "mob",
+   "recipe": "SOUNDS.notice_wolf",
+   "variants": 3,
+   "files": [
+    "notice_wolf_1.wav",
+    "notice_wolf_2.wav",
+    "notice_wolf_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -12.78,
+     "rms50_db": -26.45,
+     "pitch": 0.9667,
+     "len_s": 0.615
+    },
+    {
+     "peak_db": -12.43,
+     "rms50_db": -26.36,
+     "pitch": 1.0,
+     "len_s": 0.612
+    },
+    {
+     "peak_db": -13.17,
+     "rms50_db": -26.8,
+     "pitch": 1.0333,
+     "len_s": 0.616
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.58,
+   "baked_level": 0.2088,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.58,
+     "jit": 0.05,
+     "max": 2,
+     "gap": 0.4,
+     "rev": 0.06
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     -0.1,
+     0.2,
+     0.1,
+     0.3
+    ],
+    "wall_db": 0.7
+   },
+   "ring": 0.56
+  },
+  {
+   "name": "attack_wolf",
+   "what": "blight wolf: hits you",
+   "kind": "mob",
+   "recipe": "SOUNDS.attack_wolf",
+   "variants": 3,
+   "files": [
+    "attack_wolf_1.wav",
+    "attack_wolf_2.wav",
+    "attack_wolf_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -8.34,
+     "rms50_db": -24.98,
+     "pitch": 0.96,
+     "len_s": 0.202
+    },
+    {
+     "peak_db": -10.37,
+     "rms50_db": -26.02,
+     "pitch": 1.0,
+     "len_s": 0.205
+    },
+    {
+     "peak_db": -11.39,
+     "rms50_db": -26.45,
+     "pitch": 1.04,
+     "len_s": 0.206
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.638,
+   "baked_level": 0.2871,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.638,
+     "jit": 0.06,
+     "max": 2,
+     "gap": 0.08,
+     "rev": 0.04
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     -0.1,
+     0.1,
+     0.3,
+     0.3
+    ],
+    "wall_db": 0.7
+   },
+   "ring": 0.15
+  },
+  {
+   "name": "die_wolf",
+   "what": "blight wolf: dies",
+   "kind": "mob",
+   "recipe": "SOUNDS.die_wolf",
+   "variants": 3,
+   "files": [
+    "die_wolf_1.wav",
+    "die_wolf_2.wav",
+    "die_wolf_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -15.62,
+     "rms50_db": -24.27,
+     "pitch": 0.9667,
+     "len_s": 0.47
+    },
+    {
+     "peak_db": -15.61,
+     "rms50_db": -24.27,
+     "pitch": 1.0,
+     "len_s": 0.47
+    },
+    {
+     "peak_db": -15.46,
+     "rms50_db": -24.29,
+     "pitch": 1.0333,
+     "len_s": 0.47
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.308,
+   "baked_level": 0.1109,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.308,
+     "jit": 0.05,
+     "max": 2,
+     "gap": 0.1,
+     "rev": 0.06
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.0,
+     0.2,
+     0.5,
+     1.3
+    ],
+    "wall_db": 0.9
+   },
+   "ring": 0.42
+  },
+  {
+   "name": "notice_bride",
+   "what": "the Weeping Bride: spots you",
+   "kind": "mob",
+   "recipe": "SOUNDS.notice_bride",
+   "variants": 3,
+   "files": [
+    "notice_bride_1.wav",
+    "notice_bride_2.wav",
+    "notice_bride_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -18.0,
+     "rms50_db": -23.69,
+     "pitch": 0.98,
+     "len_s": 0.906
+    },
+    {
+     "peak_db": -18.36,
+     "rms50_db": -23.53,
+     "pitch": 1.0,
+     "len_s": 0.906
+    },
+    {
+     "peak_db": -18.17,
+     "rms50_db": -23.51,
+     "pitch": 1.02,
+     "len_s": 0.906
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.221,
+   "baked_level": 0.0796,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.221,
+     "jit": 0.03,
+     "max": 1,
+     "gap": 0.6,
+     "rev": 0.12
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.0,
+     0.1,
+     0.3,
+     1.0
+    ],
+    "wall_db": 1.7
+   },
+   "ring": 0.85
+  },
+  {
+   "name": "attack_bride",
+   "what": "the Weeping Bride: hits you",
+   "kind": "mob",
+   "recipe": "SOUNDS.attack_bride",
+   "variants": 3,
+   "files": [
+    "attack_bride_1.wav",
+    "attack_bride_2.wav",
+    "attack_bride_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -15.19,
+     "rms50_db": -26.21,
+     "pitch": 0.9733,
+     "len_s": 0.221
+    },
+    {
+     "peak_db": -15.61,
+     "rms50_db": -26.1,
+     "pitch": 1.0,
+     "len_s": 0.221
+    },
+    {
+     "peak_db": -15.23,
+     "rms50_db": -26.16,
+     "pitch": 1.0267,
+     "len_s": 0.221
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.298,
+   "baked_level": 0.1341,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.298,
+     "jit": 0.04,
+     "max": 1,
+     "gap": 0.08,
+     "rev": 0.1
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.2,
+     0.5,
+     1.0,
+     1.9
+    ],
+    "wall_db": -4.2
+   },
+   "ring": 0.165
+  },
+  {
+   "name": "die_bride",
+   "what": "the Weeping Bride: dies",
+   "kind": "mob",
+   "recipe": "SOUNDS.die_bride",
+   "variants": 3,
+   "files": [
+    "die_bride_1.wav",
+    "die_bride_2.wav",
+    "die_bride_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -21.86,
+     "rms50_db": -26.56,
+     "pitch": 0.98,
+     "len_s": 1.136
+    },
+    {
+     "peak_db": -21.7,
+     "rms50_db": -26.67,
+     "pitch": 1.0,
+     "len_s": 1.136
+    },
+    {
+     "peak_db": -21.7,
+     "rms50_db": -26.57,
+     "pitch": 1.02,
+     "len_s": 1.136
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.148,
+   "baked_level": 0.0533,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.148,
+     "jit": 0.03,
+     "max": 1,
+     "gap": 0.1,
+     "rev": 0.15
+    },
+    "slider": "mobVol",
+    "reach": {
+     "range": 24,
+     "ref": 3,
+     "roll": 0.4
+    },
+    "dull_db": [
+     0.0,
+     0.0,
+     0.2,
+     0.5,
+     1.2
+    ],
+    "wall_db": 1.3
+   },
+   "ring": 1.08
+  },
+  {
+   "name": "amb_ww_howl",
+   "what": "a howl far off",
+   "kind": "amb",
+   "recipe": "AMB_SOUNDS.amb_ww_howl",
+   "variants": 3,
+   "files": [
+    "amb_ww_howl_1.wav",
+    "amb_ww_howl_2.wav",
+    "amb_ww_howl_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -30.83,
+     "rms50_db": -35.91,
+     "pitch": 0.9667,
+     "len_s": 2.721
+    },
+    {
+     "peak_db": -29.51,
+     "rms50_db": -35.46,
+     "pitch": 1.0,
+     "len_s": 2.747
+    },
+    {
+     "peak_db": -30.71,
+     "rms50_db": -35.8,
+     "pitch": 1.0333,
+     "len_s": 2.748
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.078,
+   "baked_level": 0.078,
+   "play": {
+    "vol_wobble": 0,
+    "limits": {
+     "vol": 0.078,
+     "rev": 0.4
+    },
+    "reach": {
+     "range": 12,
+     "ref": null,
+     "roll": null
+    },
+    "spot": {
+     "every": [
+      45,
+      80
+     ],
+     "pitch": [
+      0.95,
+      1.05
+     ],
+     "vol": null,
+     "burst": null,
+     "burstGap": null,
+     "at": "far"
+    }
+   },
+   "ring": 2.05
+  },
+  {
+   "name": "amb_ww_twig",
+   "what": "a twig snaps",
+   "kind": "amb",
+   "recipe": "AMB_SOUNDS.amb_ww_twig",
+   "variants": 3,
+   "files": [
+    "amb_ww_twig_1.wav",
+    "amb_ww_twig_2.wav",
+    "amb_ww_twig_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -10.82,
+     "rms50_db": -31.04,
+     "pitch": 0.9417,
+     "len_s": 0.131
+    },
+    {
+     "peak_db": -10.77,
+     "rms50_db": -29.59,
+     "pitch": 1.025,
+     "len_s": 0.128
+    },
+    {
+     "peak_db": -10.23,
+     "rms50_db": -28.46,
+     "pitch": 1.1083,
+     "len_s": 0.152
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.621,
+   "baked_level": 0.621,
+   "play": {
+    "vol_wobble": 0,
+    "limits": {
+     "vol": 0.621,
+     "rev": 0.08
+    },
+    "reach": {
+     "range": 9,
+     "ref": 1,
+     "roll": 1
+    },
+    "tier": "near",
+    "spot": {
+     "every": [
+      18,
+      40
+     ],
+     "pitch": [
+      0.9,
+      1.15
+     ],
+     "vol": null,
+     "burst": null,
+     "burstGap": null,
+     "at": "tile:F,T"
+    },
+    "dull_db": [
+     0.0,
+     0.1,
+     0.8,
+     1.5,
+     0.0
+    ],
+    "wall_db": 1.4
+   },
+   "ring": 0.065
+  },
+  {
+   "name": "tree_rustle",
+   "what": "leaves rustle",
+   "kind": "amb",
+   "recipe": "AMB_SOUNDS.tree_rustle",
+   "variants": 3,
+   "files": [
+    "tree_rustle_1.wav",
+    "tree_rustle_2.wav",
+    "tree_rustle_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -31.83,
+     "rms50_db": -43.12,
+     "pitch": 0.9,
+     "len_s": 0.843
+    },
+    {
+     "peak_db": -29.33,
+     "rms50_db": -42.87,
+     "pitch": 1.0,
+     "len_s": 0.844
+    },
+    {
+     "peak_db": -31.2,
+     "rms50_db": -42.41,
+     "pitch": 1.1,
+     "len_s": 0.849
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.05,
+   "baked_level": 0.05,
+   "play": {
+    "vol_wobble": 0,
+    "limits": {
+     "vol": 0.05,
+     "rev": 0.04
+    },
+    "reach": {
+     "range": 9,
+     "ref": 1,
+     "roll": 1
+    },
+    "tier": "near",
+    "vol_roll": [
+     0.5,
+     1
+    ],
+    "spot": {
+     "every": [
+      8,
+      18
+     ],
+     "pitch": [
+      0.85,
+      1.15
+     ],
+     "vol": [
+      0.5,
+      1
+     ],
+     "burst": null,
+     "burstGap": null,
+     "at": "tile:F,T"
+    },
+    "dull_db": [
+     0.0,
+     0.5,
+     0.2,
+     -0.1,
+     -2.6
+    ],
+    "wall_db": -0.9
+   },
+   "ring": 0.8
+  },
+  {
+   "name": "crit_cricket",
+   "what": "crickets by the water",
+   "kind": "amb",
+   "recipe": "AMB_SOUNDS.crit_cricket",
+   "variants": 3,
+   "files": [
+    "crit_cricket_1.wav",
+    "crit_cricket_2.wav",
+    "crit_cricket_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -25.35,
+     "rms50_db": -39.72,
+     "pitch": 0.9717,
+     "len_s": 0.195
+    },
+    {
+     "peak_db": -25.47,
+     "rms50_db": -39.73,
+     "pitch": 1.015,
+     "len_s": 0.195
+    },
+    {
+     "peak_db": -25.55,
+     "rms50_db": -39.73,
+     "pitch": 1.0583,
+     "len_s": 0.195
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "pitch roll at the call",
+   "base_volume": 0.05,
+   "baked_level": 0.05,
+   "play": {
+    "vol_wobble": 0,
+    "limits": {
+     "vol": 0.05,
+     "rev": 0.08
+    },
+    "reach": {
+     "range": 3,
+     "ref": 0.5,
+     "roll": 2
+    },
+    "tier": "whisper",
+    "vol_roll": [
+     0.5,
+     1
+    ],
+    "spot": {
+     "every": [
+      1.5,
+      4
+     ],
+     "pitch": [
+      0.95,
+      1.08
+     ],
+     "vol": [
+      0.5,
+      1
+     ],
+     "burst": [
+      2,
+      4
+     ],
+     "burstGap": [
+      0.3,
+      0.45
+     ],
+     "at": "tile:~"
+    },
+    "dull_db": [
+     0.0,
+     1.1,
+     1.7,
+     -6.3,
+     -16.7
+    ],
+    "wall_db": -10.6
+   },
+   "ring": 0.139
+  },
+  {
+   "name": "amb_gy_lap",
+   "what": "water laps",
+   "kind": "amb",
+   "recipe": "AMB_SOUNDS.amb_gy_lap",
+   "variants": 3,
+   "files": [
+    "amb_gy_lap_1.wav",
+    "amb_gy_lap_2.wav",
+    "amb_gy_lap_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -21.63,
+     "rms50_db": -32.26,
+     "pitch": 0.9333,
+     "len_s": 1.041
+    },
+    {
+     "peak_db": -21.58,
+     "rms50_db": -32.35,
+     "pitch": 1.0,
+     "len_s": 1.023
+    },
+    {
+     "peak_db": -19.11,
+     "rms50_db": -31.83,
+     "pitch": 1.0667,
+     "len_s": 1.021
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.33,
+   "baked_level": 0.33,
+   "play": {
+    "vol_wobble": 0,
+    "limits": {
+     "vol": 0.33,
+     "rev": 0.08
+    },
+    "reach": {
+     "range": 5,
+     "ref": 0.75,
+     "roll": 1.2
+    },
+    "tier": "close",
+    "vol_roll": [
+     0.6,
+     1
+    ],
+    "spot": {
+     "every": [
+      2,
+      5
+     ],
+     "pitch": [
+      0.9,
+      1.1
+     ],
+     "vol": [
+      0.6,
+      1
+     ],
+     "burst": null,
+     "burstGap": null,
+     "at": "tile:~"
+    },
+    "dull_db": [
+     0.0,
+     -0.7,
+     -0.5,
+     -0.3,
+     0.0
+    ],
+    "wall_db": -0.0
+   },
+   "ring": 1.1
+  },
+  {
+   "name": "amb_gy_raven",
+   "what": "a raven in the dead oak",
+   "kind": "amb",
+   "recipe": "AMB_SOUNDS.amb_gy_raven",
+   "variants": 3,
+   "files": [
+    "amb_gy_raven_1.wav",
+    "amb_gy_raven_2.wav",
+    "amb_gy_raven_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -15.26,
+     "rms50_db": -26.66,
+     "pitch": 0.9433,
+     "len_s": 0.28
+    },
+    {
+     "peak_db": -14.67,
+     "rms50_db": -25.76,
+     "pitch": 0.99,
+     "len_s": 0.28
+    },
+    {
+     "peak_db": -16.05,
+     "rms50_db": -26.19,
+     "pitch": 1.0367,
+     "len_s": 0.277
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.8,
+   "baked_level": 0.8,
+   "play": {
+    "vol_wobble": 0,
+    "limits": {
+     "vol": 0.8,
+     "rev": 0.18
+    },
+    "reach": {
+     "range": 14,
+     "ref": null,
+     "roll": null
+    },
+    "spot": {
+     "every": [
+      20,
+      40
+     ],
+     "pitch": [
+      0.92,
+      1.06
+     ],
+     "vol": null,
+     "burst": [
+      1,
+      2
+     ],
+     "burstGap": [
+      0.5,
+      0.9
+     ],
+     "at": "obj:dead_oak tile:t"
+    },
+    "dull_db": [
+     0.0,
+     0.5,
+     0.5,
+     0.3,
+     1.2
+    ],
+    "wall_db": 0.6
+   },
+   "ring": 0.225
+  },
+  {
+   "name": "amb_gy_bell",
+   "what": "the bell tower",
+   "kind": "amb",
+   "recipe": "AMB_SOUNDS.amb_gy_bell",
+   "variants": 3,
+   "files": [
+    "amb_gy_bell_1.wav",
+    "amb_gy_bell_2.wav",
+    "amb_gy_bell_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -21.71,
+     "rms50_db": -29.67,
+     "pitch": 1.0,
+     "len_s": 2.456
+    },
+    {
+     "peak_db": -21.8,
+     "rms50_db": -29.54,
+     "pitch": 1.0,
+     "len_s": 2.456
+    },
+    {
+     "peak_db": -21.77,
+     "rms50_db": -29.5,
+     "pitch": 1.0,
+     "len_s": 2.456
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.1638,
+   "baked_level": 0.1638,
+   "play": {
+    "vol_wobble": 0,
+    "limits": {
+     "vol": 0.1638,
+     "rev": 0.29
+    },
+    "reach": {
+     "range": 45,
+     "ref": 4,
+     "roll": 0.9
+    },
+    "tier": "distant",
+    "spot": {
+     "every": [
+      45,
+      80
+     ],
+     "pitch": null,
+     "vol": null,
+     "burst": [
+      4,
+      4
+     ],
+     "burstGap": [
+      1.65,
+      1.65
+     ],
+     "at": "obj:bell_tower"
+    },
+    "dull_db": [
+     0.0,
+     0.2,
+     -0.1,
+     0.2,
+     0.8
+    ],
+    "wall_db": 0.5
+   },
+   "ring": 2.4
+  },
+  {
+   "name": "amb_ch_finch",
+   "what": "a finch",
+   "kind": "amb",
+   "recipe": "AMB_SOUNDS.amb_ch_finch",
+   "variants": 3,
+   "files": [
+    "amb_ch_finch_1.wav",
+    "amb_ch_finch_2.wav",
+    "amb_ch_finch_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -24.06,
+     "rms50_db": -34.28,
+     "pitch": 0.9367,
+     "len_s": 0.432
+    },
+    {
+     "peak_db": -24.05,
+     "rms50_db": -34.32,
+     "pitch": 1.01,
+     "len_s": 0.432
+    },
+    {
+     "peak_db": -24.13,
+     "rms50_db": -34.29,
+     "pitch": 1.0833,
+     "len_s": 0.432
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "pitch roll at the call",
+   "base_volume": 0.064,
+   "baked_level": 0.064,
+   "play": {
+    "vol_wobble": 0,
+    "limits": {
+     "vol": 0.064,
+     "rev": 0.08
+    },
+    "reach": {
+     "range": 9,
+     "ref": 1,
+     "roll": 1
+    },
+    "tier": "near",
+    "vol_roll": [
+     0.6,
+     1
+    ],
+    "spot": {
+     "every": [
+      9,
+      16
+     ],
+     "pitch": [
+      0.9,
+      1.12
+     ],
+     "vol": [
+      0.6,
+      1
+     ],
+     "burst": null,
+     "burstGap": null,
+     "at": "tile:T,F"
+    },
+    "dull_db": [
+     0.0,
+     0.3,
+     1.0,
+     2.0,
+     -3.1
+    ],
+    "wall_db": 1.3
+   },
+   "ring": 0.376
+  },
+  {
+   "name": "amb_ch_bell",
+   "what": "the fallen bell hums",
+   "kind": "amb",
+   "recipe": "AMB_SOUNDS.amb_ch_bell",
+   "variants": 3,
+   "files": [
+    "amb_ch_bell_1.wav",
+    "amb_ch_bell_2.wav",
+    "amb_ch_bell_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -17.22,
+     "rms50_db": -23.81,
+     "pitch": 0.98,
+     "len_s": 2.993
+    },
+    {
+     "peak_db": -16.34,
+     "rms50_db": -23.11,
+     "pitch": 1.0,
+     "len_s": 3.073
+    },
+    {
+     "peak_db": -15.99,
+     "rms50_db": -22.36,
+     "pitch": 1.02,
+     "len_s": 3.111
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "pitch roll at the call",
+   "base_volume": 0.07,
+   "baked_level": 0.07,
+   "play": {
+    "vol_wobble": 0,
+    "limits": {
+     "vol": 0.07,
+     "rev": 0.45
+    },
+    "reach": {
+     "range": 16,
+     "ref": 1.5,
+     "roll": 0.6
+    },
+    "tier": "far",
+    "spot": {
+     "every": [
+      35,
+      70
+     ],
+     "pitch": [
+      0.97,
+      1.03
+     ],
+     "vol": null,
+     "burst": null,
+     "burstGap": null,
+     "at": "obj:fallen_bell"
+    },
+    "dull_db": [
+     0.0,
+     -0.5,
+     0.2,
+     0.1,
+     0.6
+    ],
+    "wall_db": 0.2
+   },
+   "ring": 2.05
+  },
+  {
+   "name": "amb_cy_bones",
+   "what": "bones shift, from the nearest skeleton",
+   "kind": "amb",
+   "recipe": "AMB_SOUNDS.amb_cy_bones",
+   "variants": 3,
+   "files": [
+    "amb_cy_bones_1.wav",
+    "amb_cy_bones_2.wav",
+    "amb_cy_bones_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -12.51,
+     "rms50_db": -32.84,
+     "pitch": 0.9333,
+     "len_s": 0.724
+    },
+    {
+     "peak_db": -12.12,
+     "rms50_db": -32.56,
+     "pitch": 1.0,
+     "len_s": 0.722
+    },
+    {
+     "peak_db": -11.72,
+     "rms50_db": -32.36,
+     "pitch": 1.0667,
+     "len_s": 0.718
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "pitch roll at the call",
+   "base_volume": 0.56,
+   "baked_level": 0.56,
+   "play": {
+    "vol_wobble": 0,
+    "limits": {
+     "vol": 0.56,
+     "rev": 0.15
+    },
+    "reach": {
+     "range": 9,
+     "ref": 1,
+     "roll": 1
+    },
+    "tier": "near",
+    "spot": {
+     "every": [
+      6,
+      14
+     ],
+     "pitch": [
+      0.9,
+      1.1
+     ],
+     "vol": null,
+     "burst": null,
+     "burstGap": null,
+     "at": "mob:cskel,boss1"
+    },
+    "dull_db": [
+     0.0,
+     0.1,
+     0.2,
+     0.6,
+     1.1
+    ],
+    "wall_db": 0.8
+   },
+   "ring": 0.66
+  },
+  {
+   "name": "amb_d1_lap",
+   "what": "the cistern laps",
+   "kind": "amb",
+   "recipe": "AMB_SOUNDS.amb_d1_lap",
+   "variants": 3,
+   "files": [
+    "amb_d1_lap_1.wav",
+    "amb_d1_lap_2.wav",
+    "amb_d1_lap_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -22.5,
+     "rms50_db": -33.19,
+     "pitch": 0.9333,
+     "len_s": 0.967
+    },
+    {
+     "peak_db": -21.42,
+     "rms50_db": -32.7,
+     "pitch": 1.0,
+     "len_s": 0.969
+    },
+    {
+     "peak_db": -19.34,
+     "rms50_db": -31.14,
+     "pitch": 1.0667,
+     "len_s": 0.962
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.4,
+   "baked_level": 0.4,
+   "play": {
+    "vol_wobble": 0,
+    "limits": {
+     "vol": 0.4,
+     "rev": 0.2
+    },
+    "reach": {
+     "range": 5,
+     "ref": 0.75,
+     "roll": 1.2
+    },
+    "tier": "close",
+    "vol_roll": [
+     0.6,
+     1
+    ],
+    "spot": {
+     "every": [
+      3,
+      7
+     ],
+     "pitch": [
+      0.9,
+      1.1
+     ],
+     "vol": [
+      0.6,
+      1
+     ],
+     "burst": null,
+     "burstGap": null,
+     "at": "tile:z"
+    },
+    "dull_db": [
+     0.0,
+     0.3,
+     0.1,
+     0.4,
+     0.2
+    ],
+    "wall_db": 0.5
+   },
+   "ring": 1.0
+  },
+  {
+   "name": "amb_d1_bell",
+   "what": "a bell far below",
+   "kind": "amb",
+   "recipe": "AMB_SOUNDS.amb_d1_bell",
+   "variants": 3,
+   "files": [
+    "amb_d1_bell_1.wav",
+    "amb_d1_bell_2.wav",
+    "amb_d1_bell_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -31.05,
+     "rms50_db": -38.45,
+     "pitch": 0.9867,
+     "len_s": 2.644
+    },
+    {
+     "peak_db": -31.05,
+     "rms50_db": -38.57,
+     "pitch": 1.0,
+     "len_s": 2.656
+    },
+    {
+     "peak_db": -31.05,
+     "rms50_db": -38.14,
+     "pitch": 1.0133,
+     "len_s": 2.656
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "pitch roll at the call",
+   "base_volume": 0.21,
+   "baked_level": 0.21,
+   "play": {
+    "vol_wobble": 0,
+    "limits": {
+     "vol": 0.21,
+     "rev": 0.35
+    },
+    "reach": {
+     "range": 12,
+     "ref": null,
+     "roll": null
+    },
+    "spot": {
+     "every": [
+      45,
+      80
+     ],
+     "pitch": [
+      0.98,
+      1.02
+     ],
+     "vol": null,
+     "burst": null,
+     "burstGap": null,
+     "at": "far"
+    }
+   },
+   "ring": 2.6
+  },
+  {
+   "name": "amb_d2_whisper",
+   "what": "a cultist whispers",
+   "kind": "amb",
+   "recipe": "AMB_SOUNDS.amb_d2_whisper",
+   "variants": 3,
+   "files": [
+    "amb_d2_whisper_1.wav",
+    "amb_d2_whisper_2.wav",
+    "amb_d2_whisper_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -23.12,
+     "rms50_db": -34.35,
+     "pitch": 0.9333,
+     "len_s": 1.526
+    },
+    {
+     "peak_db": -23.69,
+     "rms50_db": -33.64,
+     "pitch": 1.0,
+     "len_s": 1.471
+    },
+    {
+     "peak_db": -22.48,
+     "rms50_db": -33.88,
+     "pitch": 1.0667,
+     "len_s": 1.524
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.6,
+   "baked_level": 0.6,
+   "play": {
+    "vol_wobble": 0,
+    "limits": {
+     "vol": 0.6,
+     "rev": 0.4
+    },
+    "reach": {
+     "range": 9,
+     "ref": 1,
+     "roll": 1
+    },
+    "tier": "near",
+    "vol_roll": [
+     0.6,
+     1
+    ],
+    "spot": {
+     "every": [
+      25,
+      50
+     ],
+     "pitch": [
+      0.9,
+      1.1
+     ],
+     "vol": [
+      0.6,
+      1
+     ],
+     "burst": null,
+     "burstGap": null,
+     "at": "mob:zealot,ashcaller,chanter,acolyte,mender,deacon,summoner"
+    },
+    "dull_db": [
+     0.0,
+     -0.0,
+     -0.2,
+     -0.1,
+     0.9
+    ],
+    "wall_db": 0.4
+   },
+   "ring": 1.75
+  },
+  {
+   "name": "amb_d2_tick",
+   "what": "the bell mould ticks",
+   "kind": "amb",
+   "recipe": "AMB_SOUNDS.amb_d2_tick",
+   "variants": 3,
+   "files": [
+    "amb_d2_tick_1.wav",
+    "amb_d2_tick_2.wav",
+    "amb_d2_tick_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -10.42,
+     "rms50_db": -29.75,
+     "pitch": 0.9,
+     "len_s": 0.136
+    },
+    {
+     "peak_db": -10.16,
+     "rms50_db": -30.0,
+     "pitch": 1.0,
+     "len_s": 0.142
+    },
+    {
+     "peak_db": -10.35,
+     "rms50_db": -30.64,
+     "pitch": 1.1,
+     "len_s": 0.136
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "pitch roll at the call",
+   "base_volume": 1.3,
+   "baked_level": 1.3,
+   "play": {
+    "vol_wobble": 0,
+    "limits": {
+     "vol": 1.3,
+     "rev": 0.1
+    },
+    "reach": {
+     "range": 9,
+     "ref": 1,
+     "roll": 1
+    },
+    "tier": "near",
+    "vol_roll": [
+     0.5,
+     1
+    ],
+    "spot": {
+     "every": [
+      12,
+      24
+     ],
+     "pitch": [
+      0.85,
+      1.15
+     ],
+     "vol": [
+      0.5,
+      1
+     ],
+     "burst": [
+      1,
+      3
+     ],
+     "burstGap": [
+      0.4,
+      1.5
+     ],
+     "at": "obj:bell_mold"
+    },
+    "dull_db": [
+     0.0,
+     0.3,
+     0.9,
+     1.6,
+     -1.5
+    ],
+    "wall_db": 1.0
+   },
+   "ring": 0.08
+  },
+  {
+   "name": "amb_d2_ember",
+   "what": "embers",
+   "kind": "amb",
+   "recipe": "AMB_SOUNDS.amb_d2_ember",
+   "variants": 3,
+   "files": [
+    "amb_d2_ember_1.wav",
+    "amb_d2_ember_2.wav",
+    "amb_d2_ember_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -22.24,
+     "rms50_db": -36.61,
+     "pitch": 0.9333,
+     "len_s": 0.992
+    },
+    {
+     "peak_db": -21.43,
+     "rms50_db": -35.57,
+     "pitch": 1.0,
+     "len_s": 1.002
+    },
+    {
+     "peak_db": -21.05,
+     "rms50_db": -35.98,
+     "pitch": 1.0667,
+     "len_s": 0.996
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.56,
+   "baked_level": 0.56,
+   "play": {
+    "vol_wobble": 0,
+    "limits": {
+     "vol": 0.56,
+     "rev": 0.08
+    },
+    "reach": {
+     "range": 9,
+     "ref": 1,
+     "roll": 1
+    },
+    "tier": "near",
+    "vol_roll": [
+     0.5,
+     1
+    ],
+    "spot": {
+     "every": [
+      1,
+      3
+     ],
+     "pitch": [
+      0.9,
+      1.1
+     ],
+     "vol": [
+      0.5,
+      1
+     ],
+     "burst": null,
+     "burstGap": null,
+     "at": "tile:K obj:brazier"
+    },
+    "dull_db": [
+     0.0,
+     0.1,
+     0.7,
+     1.0,
+     0.0
+    ],
+    "wall_db": 0.7
+   },
+   "ring": 0.95
+  },
+  {
+   "name": "amb_d2_hiss",
+   "what": "metal hisses",
+   "kind": "amb",
+   "recipe": "AMB_SOUNDS.amb_d2_hiss",
+   "variants": 3,
+   "files": [
+    "amb_d2_hiss_1.wav",
+    "amb_d2_hiss_2.wav",
+    "amb_d2_hiss_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -27.4,
+     "rms50_db": -35.99,
+     "pitch": 0.9333,
+     "len_s": 1.381
+    },
+    {
+     "peak_db": -25.29,
+     "rms50_db": -35.76,
+     "pitch": 1.0,
+     "len_s": 1.4
+    },
+    {
+     "peak_db": -23.58,
+     "rms50_db": -35.08,
+     "pitch": 1.0667,
+     "len_s": 1.389
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.12,
+   "baked_level": 0.12,
+   "play": {
+    "vol_wobble": 0,
+    "limits": {
+     "vol": 0.12,
+     "rev": 0.12
+    },
+    "reach": {
+     "range": 9,
+     "ref": 1,
+     "roll": 1
+    },
+    "tier": "near",
+    "spot": {
+     "every": [
+      25,
+      45
+     ],
+     "pitch": [
+      0.9,
+      1.1
+     ],
+     "vol": null,
+     "burst": null,
+     "burstGap": null,
+     "at": "tile:K"
+    },
+    "dull_db": [
+     0.0,
+     -0.1,
+     0.4,
+     1.3,
+     0.1
+    ],
+    "wall_db": 0.9
+   },
+   "ring": 1.35
+  },
+  {
+   "name": "amb_d2_swell",
+   "what": "a low swell far off",
+   "kind": "amb",
+   "recipe": "AMB_SOUNDS.amb_d2_swell",
+   "variants": 3,
+   "files": [
+    "amb_d2_swell_1.wav",
+    "amb_d2_swell_2.wav",
+    "amb_d2_swell_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -36.46,
+     "rms50_db": -43.75,
+     "pitch": 1.0,
+     "len_s": 3.557
+    },
+    {
+     "peak_db": -36.64,
+     "rms50_db": -43.7,
+     "pitch": 1.0,
+     "len_s": 3.557
+    },
+    {
+     "peak_db": -36.96,
+     "rms50_db": -43.97,
+     "pitch": 1.0,
+     "len_s": 3.556
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "pitch roll at the call",
+   "base_volume": 0.02,
+   "baked_level": 0.02,
+   "play": {
+    "vol_wobble": 0,
+    "limits": {
+     "vol": 0.02,
+     "rev": 0.4
+    },
+    "reach": {
+     "range": 12,
+     "ref": null,
+     "roll": null
+    },
+    "spot": {
+     "every": [
+      40,
+      70
+     ],
+     "pitch": [
+      1,
+      1
+     ],
+     "vol": null,
+     "burst": null,
+     "burstGap": null,
+     "at": "far"
+    }
+   },
+   "ring": 3.5
+  },
+  {
+   "name": "amb_bc_snuffle",
+   "what": "a boar snuffles",
+   "kind": "amb",
+   "recipe": "AMB_SOUNDS.amb_bc_snuffle",
+   "variants": 3,
+   "files": [
+    "amb_bc_snuffle_1.wav",
+    "amb_bc_snuffle_2.wav",
+    "amb_bc_snuffle_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -17.09,
+     "rms50_db": -30.61,
+     "pitch": 0.93,
+     "len_s": 0.698
+    },
+    {
+     "peak_db": -17.28,
+     "rms50_db": -30.39,
+     "pitch": 0.99,
+     "len_s": 0.705
+    },
+    {
+     "peak_db": -17.7,
+     "rms50_db": -30.33,
+     "pitch": 1.05,
+     "len_s": 0.703
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.23,
+   "baked_level": 0.23,
+   "play": {
+    "vol_wobble": 0,
+    "limits": {
+     "vol": 0.23,
+     "rev": 0.06
+    },
+    "reach": {
+     "range": 7,
+     "ref": null,
+     "roll": null
+    },
+    "vol_roll": [
+     0.7,
+     1
+    ],
+    "spot": {
+     "every": [
+      9,
+      18
+     ],
+     "pitch": [
+      0.9,
+      1.08
+     ],
+     "vol": [
+      0.7,
+      1
+     ],
+     "burst": null,
+     "burstGap": null,
+     "at": "mob:boar"
+    },
+    "dull_db": [
+     0.0,
+     -0.0,
+     0.1,
+     0.1,
+     0.4
+    ],
+    "wall_db": 0.4
+   },
+   "ring": 0.65
+  },
+  {
+   "name": "amb_bc_bird",
+   "what": "a bird outside",
+   "kind": "amb",
+   "recipe": "AMB_SOUNDS.amb_bc_bird",
+   "variants": 3,
+   "files": [
+    "amb_bc_bird_1.wav",
+    "amb_bc_bird_2.wav",
+    "amb_bc_bird_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -19.35,
+     "rms50_db": -31.98,
+     "pitch": 0.875,
+     "len_s": 0.241
+    },
+    {
+     "peak_db": -19.34,
+     "rms50_db": -31.99,
+     "pitch": 0.925,
+     "len_s": 0.241
+    },
+    {
+     "peak_db": -19.31,
+     "rms50_db": -32.03,
+     "pitch": 0.975,
+     "len_s": 0.241
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "pitch roll at the call",
+   "base_volume": 0.1,
+   "baked_level": 0.1,
+   "play": {
+    "vol_wobble": 0,
+    "limits": {
+     "vol": 0.1,
+     "rev": 0.08
+    },
+    "reach": {
+     "range": 6,
+     "ref": null,
+     "roll": null
+    },
+    "vol_roll": [
+     0.25,
+     0.45
+    ],
+    "spot": {
+     "every": [
+      18,
+      35
+     ],
+     "pitch": [
+      0.85,
+      1
+     ],
+     "vol": [
+      0.25,
+      0.45
+     ],
+     "burst": [
+      1,
+      2
+     ],
+     "burstGap": [
+      0.3,
+      0.6
+     ],
+     "at": "obj:cave_daylight"
+    },
+    "dull_db": [
+     0.0,
+     0.4,
+     1.3,
+     1.5,
+     -6.4
+    ],
+    "wall_db": -0.6
+   },
+   "ring": 0.185
+  },
+  {
+   "name": "amb_tw_anvil",
+   "what": "the smith's hammer, as he smelts your gear",
+   "kind": "amb",
+   "recipe": "AMB_SOUNDS.amb_tw_anvil",
+   "variants": 3,
+   "files": [
+    "amb_tw_anvil_1.wav",
+    "amb_tw_anvil_2.wav",
+    "amb_tw_anvil_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -12.78,
+     "rms50_db": -29.86,
+     "pitch": 1.0,
+     "len_s": 0.406
+    },
+    {
+     "peak_db": -13.08,
+     "rms50_db": -29.74,
+     "pitch": 1.0,
+     "len_s": 0.406
+    },
+    {
+     "peak_db": -12.62,
+     "rms50_db": -29.82,
+     "pitch": 1.0,
+     "len_s": 0.406
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.1692,
+   "baked_level": 0.1692,
+   "play": {
+    "vol_wobble": 0,
+    "limits": {
+     "vol": 0.1692,
+     "rev": 0.2
+    },
+    "reach": {
+     "range": 16,
+     "ref": 1.5,
+     "roll": 0.6
+    },
+    "tier": "far",
+    "spot": {
+     "every": null,
+     "pitch": null,
+     "vol": null,
+     "burst": null,
+     "burstGap": null,
+     "at": null
+    },
+    "dull_db": [
+     0.0,
+     0.2,
+     0.9,
+     1.3,
+     -1.4
+    ],
+    "wall_db": 0.7
+   },
+   "ring": 0.35
+  },
+  {
+   "name": "talk_smith",
+   "what": "the smith: one syllable",
+   "kind": "talk",
+   "recipe": "SOUNDS.talk_gravel",
+   "variants": 3,
+   "files": [
+    "talk_smith_1.wav",
+    "talk_smith_2.wav",
+    "talk_smith_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -11.93,
+     "rms50_db": -26.6,
+     "pitch": 0.784,
+     "len_s": 0.138
+    },
+    {
+     "peak_db": -13.03,
+     "rms50_db": -27.05,
+     "pitch": 0.8,
+     "len_s": 0.135
+    },
+    {
+     "peak_db": -12.93,
+     "rms50_db": -27.44,
+     "pitch": 0.816,
+     "len_s": 0.144
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.9,
+   "baked_level": 0.63,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.9,
+     "jit": 0.03,
+     "max": 4,
+     "rev": 0.05
+    },
+    "slider": "talkVol"
+   },
+   "type": "smith",
+   "family_sound": "talk_gravel",
+   "ring": 0.111
+  },
+  {
+   "name": "talk_gems",
+   "what": "the gem cutter: one syllable",
+   "kind": "talk",
+   "recipe": "SOUNDS.talk_clear",
+   "variants": 3,
+   "files": [
+    "talk_gems_1.wav",
+    "talk_gems_2.wav",
+    "talk_gems_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -13.61,
+     "rms50_db": -26.87,
+     "pitch": 1.47,
+     "len_s": 0.141
+    },
+    {
+     "peak_db": -13.36,
+     "rms50_db": -26.89,
+     "pitch": 1.5,
+     "len_s": 0.143
+    },
+    {
+     "peak_db": -13.11,
+     "rms50_db": -26.91,
+     "pitch": 1.53,
+     "len_s": 0.141
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.43,
+   "baked_level": 0.301,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.43,
+     "jit": 0.03,
+     "max": 4,
+     "rev": 0.05
+    },
+    "slider": "talkVol"
+   },
+   "type": "gems",
+   "family_sound": "talk_clear",
+   "ring": 0.058
+  },
+  {
+   "name": "talk_bank",
+   "what": "the banker: one syllable",
+   "kind": "talk",
+   "recipe": "SOUNDS.talk_clear",
+   "variants": 3,
+   "files": [
+    "talk_bank_1.wav",
+    "talk_bank_2.wav",
+    "talk_bank_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -12.14,
+     "rms50_db": -26.44,
+     "pitch": 1.176,
+     "len_s": 0.139
+    },
+    {
+     "peak_db": -11.96,
+     "rms50_db": -26.4,
+     "pitch": 1.2,
+     "len_s": 0.142
+    },
+    {
+     "peak_db": -11.78,
+     "rms50_db": -26.4,
+     "pitch": 1.224,
+     "len_s": 0.139
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.43,
+   "baked_level": 0.301,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.43,
+     "jit": 0.03,
+     "max": 4,
+     "rev": 0.05
+    },
+    "slider": "talkVol"
+   },
+   "type": "bank",
+   "family_sound": "talk_clear",
+   "ring": 0.072
+  },
+  {
+   "name": "talk_marrow",
+   "what": "Marrow: one syllable",
+   "kind": "talk",
+   "recipe": "SOUNDS.talk_clear",
+   "variants": 3,
+   "files": [
+    "talk_marrow_1.wav",
+    "talk_marrow_2.wav",
+    "talk_marrow_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -14.27,
+     "rms50_db": -27.0,
+     "pitch": 0.9604,
+     "len_s": 0.14
+    },
+    {
+     "peak_db": -14.05,
+     "rms50_db": -26.94,
+     "pitch": 0.98,
+     "len_s": 0.137
+    },
+    {
+     "peak_db": -13.82,
+     "rms50_db": -26.88,
+     "pitch": 0.9996,
+     "len_s": 0.141
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.43,
+   "baked_level": 0.301,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.43,
+     "jit": 0.03,
+     "max": 4,
+     "rev": 0.05
+    },
+    "slider": "talkVol"
+   },
+   "type": "marrow",
+   "family_sound": "talk_clear",
+   "ring": 0.089
+  },
+  {
+   "name": "talk_wizard",
+   "what": "the wizard: one syllable",
+   "kind": "talk",
+   "recipe": "SOUNDS.talk_breath",
+   "variants": 3,
+   "files": [
+    "talk_wizard_1.wav",
+    "talk_wizard_2.wav",
+    "talk_wizard_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -13.13,
+     "rms50_db": -29.33,
+     "pitch": 0.931,
+     "len_s": 0.154
+    },
+    {
+     "peak_db": -12.47,
+     "rms50_db": -28.69,
+     "pitch": 0.95,
+     "len_s": 0.158
+    },
+    {
+     "peak_db": -11.83,
+     "rms50_db": -28.26,
+     "pitch": 0.969,
+     "len_s": 0.156
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.97,
+   "baked_level": 0.679,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.97,
+     "jit": 0.03,
+     "max": 4,
+     "rev": 0.08
+    },
+    "slider": "talkVol"
+   },
+   "type": "wizard",
+   "family_sound": "talk_breath",
+   "ring": 0.111
+  },
+  {
+   "name": "talk_fisher",
+   "what": "Old Wick: one syllable",
+   "kind": "talk",
+   "recipe": "SOUNDS.talk_breath",
+   "variants": 3,
+   "files": [
+    "talk_fisher_1.wav",
+    "talk_fisher_2.wav",
+    "talk_fisher_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -9.38,
+     "rms50_db": -27.83,
+     "pitch": 0.784,
+     "len_s": 0.151
+    },
+    {
+     "peak_db": -11.47,
+     "rms50_db": -29.03,
+     "pitch": 0.8,
+     "len_s": 0.159
+    },
+    {
+     "peak_db": -13.44,
+     "rms50_db": -28.92,
+     "pitch": 0.816,
+     "len_s": 0.156
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.97,
+   "baked_level": 0.5432,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.97,
+     "jit": 0.03,
+     "max": 4,
+     "rev": 0.08
+    },
+    "slider": "talkVol"
+   },
+   "type": "fisher",
+   "family_sound": "talk_breath",
+   "ring": 0.131
+  },
+  {
+   "name": "talk_stable",
+   "what": "the stable master: one syllable",
+   "kind": "talk",
+   "recipe": "SOUNDS.talk_gravel",
+   "variants": 3,
+   "files": [
+    "talk_stable_1.wav",
+    "talk_stable_2.wav",
+    "talk_stable_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -6.53,
+     "rms50_db": -25.51,
+     "pitch": 1.274,
+     "len_s": 0.141
+    },
+    {
+     "peak_db": -7.71,
+     "rms50_db": -25.83,
+     "pitch": 1.3,
+     "len_s": 0.144
+    },
+    {
+     "peak_db": -8.85,
+     "rms50_db": -26.13,
+     "pitch": 1.326,
+     "len_s": 0.142
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.9,
+   "baked_level": 0.567,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.9,
+     "jit": 0.03,
+     "max": 4,
+     "rev": 0.05
+    },
+    "slider": "talkVol"
+   },
+   "type": "stable",
+   "family_sound": "talk_gravel",
+   "ring": 0.068
+  },
+  {
+   "name": "talk_digger",
+   "what": "the gravedigger: one syllable",
+   "kind": "talk",
+   "recipe": "SOUNDS.talk_gravel",
+   "variants": 3,
+   "files": [
+    "talk_digger_1.wav",
+    "talk_digger_2.wav",
+    "talk_digger_3.wav"
+   ],
+   "takes": [
+    {
+     "peak_db": -9.7,
+     "rms50_db": -27.73,
+     "pitch": 0.98,
+     "len_s": 0.138
+    },
+    {
+     "peak_db": -9.32,
+     "rms50_db": -27.54,
+     "pitch": 1.0,
+     "len_s": 0.144
+    },
+    {
+     "peak_db": -8.95,
+     "rms50_db": -27.32,
+     "pitch": 1.02,
+     "len_s": 0.141
+    }
+   ],
+   "one_shot": true,
+   "loop": false,
+   "random": "dice in the recipe",
+   "base_volume": 0.9,
+   "baked_level": 0.63,
+   "play": {
+    "vol_wobble": 0.1,
+    "limits": {
+     "vol": 0.9,
+     "jit": 0.03,
+     "max": 4,
+     "rev": 0.05
+    },
+    "slider": "talkVol"
+   },
+   "type": "digger",
+   "family_sound": "talk_gravel",
+   "ring": 0.089
   }
  ]
 }

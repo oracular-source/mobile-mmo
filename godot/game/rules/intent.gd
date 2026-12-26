@@ -72,7 +72,7 @@ static func tap_ground(p: Vector2) -> Intent:
 	return i
 
 
-## The developer panel's buttons: "level", "die", "goto:<area>", "boss:<type>". Refused unless the authority allows them.
+## The developer panel's buttons: "level", "die", "quest", "goto:<area>", "boss:<type>". Refused unless the authority allows them.
 static func dev(what: String) -> Intent:
 	var i := Intent.new()
 	i.kind = Kind.DEV

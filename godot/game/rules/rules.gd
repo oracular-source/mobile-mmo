@@ -92,9 +92,9 @@ static func spell_power(p: PlayerModel) -> float:
 	return (1.0 + p.stat(&"intelligence") * SPELL_PER_INT * float(p.cls.params.get("intX", 1.0))) * float(p.cls.params.get("spellX", 1.0))
 
 
-## state.js pSpeed: walking, sneaking or sprinting, px a second.
+## state.js pSpeed: walking, riding, sneaking or sprinting, px a second.
 static func run_speed(t: RulesTuning, p: PlayerModel) -> float:
-	return t.player_speed * (HIDE_X if p.hidden() else 1.0) * (SPRINT_X if p.buff(&"sprint") > 0.0 else 1.0)
+	return t.player_speed * (Mounts.speed() if p.riding else 1.0) * (HIDE_X if p.hidden() else 1.0) * (SPRINT_X if p.buff(&"sprint") > 0.0 else 1.0)
 
 
 ## A number an ability keeps in `params` as [base, per level], grown from the learn level (state.js at(arr, a)).

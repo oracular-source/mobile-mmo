@@ -65,8 +65,17 @@ func _on_event(kind: StringName, d: Dictionary) -> void:
 			_add(0.0, d.mob, state.mob(d.mob).def.display_name, Color("#ff9de2"), 30)
 		&"flees":
 			_add(0.0, d.mob, "flees!", Color("#ffb37a"), 20)
+		&"dismounted":
+			if d.player == me and d.why == &"hit":
+				_add(0.0, me, "Knocked off!", Color("#ffb37a"), 24)
 		&"stunned":
 			_add(0.0, d.mob, "Stunned", Color("#9fb4ee"), 20)
+		&"dusted":
+			if d.player == me:
+				_add(0.0, me, "+%d dust" % d.dust, UiTheme.rarity_color(&"orb"), 20)
+		&"quest_turned_in":
+			if d.player == me and int(d.xp) > 0:
+				_add(0.0, me, "+%d XP" % d.xp, Color("#c9a227"), 30)
 		&"level_up":
 			if d.player == me:
 				_add(0.0, me, "Level %d!" % d.lv, Color("#ffd35a"), 34)

@@ -72,6 +72,9 @@ func _ready() -> void:
 	words.setup(state, hud, pops, fx)
 	pops.add_child(cast_bars)
 	cast_bars.setup(state, actors, hud)
+	var eye := StoneEye.new()                  # the Seeing Stone over your head when it has news
+	pops.add_child(eye)
+	eye.setup(pops)
 	add_child(sound)
 	sound.setup(state, me, actors.view)
 	_mute(bool(keeper.data.settings.get("mute", false)))
@@ -120,6 +123,7 @@ func show_area() -> void:
 		var bits := AreaBits.new()               # gates, rings of fire, bolts, cast bars, townsfolk
 		world.add_child(bits)
 		bits.setup(world, state, actors)
+		StoneStand.add_to(world)
 	_areas.append(world)
 	while _areas.size() > KEEP_AREAS:
 		(_areas.pop_front() as WorldView).queue_free()

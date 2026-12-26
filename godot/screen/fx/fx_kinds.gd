@@ -20,6 +20,7 @@ static func kinds() -> Dictionary:
 		&"cheer": CheerKind.new(),
 		&"pillar": PillarKind.new(),
 		&"thud": ThudKind.new(),
+		&"poof": PoofKind.new(),
 	}
 
 
@@ -110,6 +111,17 @@ class SheetKind:
 
 	func draw(f: Fx, on: CanvasItem, _layer: int) -> void:
 		f.sheet.play(on, FxSheet.rv(f.at + f.off), f.t, f.flip)
+
+
+## The white cloud your horse comes and goes in (js/mount.js horsePuffDraw). It stays where it popped; you ride out of it.
+class PoofKind:
+	extends FxKind
+
+	func _init() -> void:
+		layers = OVER
+
+	func draw(f: Fx, on: CanvasItem, _layer: int) -> void:
+		f.sheet.play(on, FxSheet.rv(f.at), f.t)
 
 
 ## A weapon's mark on what it hit (js/anim.js impDraw), one look per weapon, three sizes. It rides on the body it hit.

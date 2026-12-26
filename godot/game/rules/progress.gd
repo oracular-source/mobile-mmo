@@ -17,6 +17,7 @@ static func level_ups(s: GameState, p: PlayerModel, quiet := false) -> Array[int
 		gained.append(p.lvl)
 		if not quiet:
 			emit_level(s, p, p.lvl)
+		Quests.reached(s, p, p.lvl)
 	return gained
 
 

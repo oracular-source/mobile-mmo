@@ -57,7 +57,9 @@ static func _make(kind: String) -> Critter:
 		"bat": return Air.Bat.new()
 		"eyes": return Air.Eyes.new()
 		"dog": return FarmDog.new()
-	return null                       # horses: with Town 1
+		"horse": return Horses.Paddock.new()
+		"stall": return Horses.Stall.new()
+	return null
 
 
 func build(w: WorldView, m: GameMap, sparks: Specks) -> void:
@@ -93,11 +95,18 @@ func build(w: WorldView, m: GameMap, sparks: Specks) -> void:
 				a.dir = 1 if randf() < 0.5 else -1
 				a.beat = randf() * 6.28
 				a.still = list == "past"
-				# birds and bubbling ponds count across the area (songbirds take turns in colour), the rest within their group
-				var nth: int = count.get(c.kind, 0) if c.kind in ["crow", "bubbles"] else i
+				# birds and bubbling ponds count across the area (songbirds and horses take turns in colour), the rest within their group
+				var nth: int = count.get(c.kind, 0) if c.kind in ["crow", "bubbles", "horse"] else i
 				count[c.kind] = count.get(c.kind, 0) + 1
 				a.setup(c, nth)
 				critters.append(a)
+	for q: Dictionary in _d.get("stalls", []):
+		var h := _make("stall")
+		h.life = self
+		h.home = Vector2(q.x, q.y)
+		h.at = h.home
+		h.setup(q, 0)
+		critters.append(h)
 	_drip_in = randf_range(0.5, 2)
 	_dirt_in = randf_range(3, 8)
 	for f: Array in _d.fires:

@@ -65,6 +65,14 @@ func hole_near(at: Vector2) -> Dictionary:
 	return best
 
 
+## The standing thing whose picture starts at x and is sorted at sort_y (things.json), null if there is none.
+func thing_at(spot: Vector2) -> Sprite2D:
+	for n in sorted.get_children():
+		if n is Sprite2D and n.position == spot + Vector2(0, 0.5):
+			return n
+	return null
+
+
 func _sprite(tex: Texture2D) -> Sprite2D:
 	var s := Sprite2D.new()
 	s.texture = tex

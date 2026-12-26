@@ -24,6 +24,7 @@ func step(dt: float) -> void:
 		PlayerTick.tick(s, s.players[pid], dt)
 		Talk.tick(s, s.players[pid])
 		Tutorial.tick(s, s.players[pid], dt)
+		Quests.tick(s, s.players[pid])
 	Folk.tick(s, dt)
 	GroundEffects.tick(s, dt)
 	for sp in s.spawns:
@@ -101,6 +102,8 @@ func _apply(p: PlayerModel, it: Intent) -> void:
 		Intent.Kind.OPTION:
 			if it.ability_id == &"mez_nearest_add":
 				p.mez_nearest_add = it.on
+			elif it.ability_id == &"auto_mount":
+				Mounts.set_auto(s, p, it.on)
 		Intent.Kind.RESPAWN:
 			if p.dead:
 				Combat.respawn(s, p)
@@ -139,8 +142,14 @@ func _dev(p: PlayerModel, what: String) -> void:
 		for id: StringName in [&"rsword", &"ishield", &"gwblade", &"kite", &"gravemail", &"gwhelm", &"barrowgreaves"]:
 			Bags.give(s, p, id, 1, 5)
 		Bags.give(s, p, &"severed_paw", 2, 1)          # to try calling Gnawbone
+	elif what == "horse":
+		DevTools.horse(s, p)
 	elif what == "die":
 		Combat.player_die(s, p, null)
+	elif what == "quest":
+		DevTools.finish_quest(s, p)
+	elif what == "tour":
+		DevTools.tour(s, p)
 	elif what.begins_with("boss:"):
 		DevTools.boss(s, p, StringName(what.trim_prefix("boss:")))
 	elif what.begins_with("goto:"):

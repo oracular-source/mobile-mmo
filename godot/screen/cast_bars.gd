@@ -57,10 +57,11 @@ func _bar(m: MobModel, c: Dictionary, v: ActorView) -> void:
 	var sz := (LARGE if big else PLAIN) * u
 	var on := get_viewport().canvas_transform * (v.feet() + Vector2(0, -v.height()))
 	var y := on.y - EDGE * u - sz.y
+	var top := maxf(TOP, hud.windows.below + 6.0)      # and of someone talking
 	var x := on.x
 	var you := state.player(hud.me)
 	if big and m.state == &"chase" and you and m.dist_to(you) < NEAR:
-		y = clampf(y, TOP * u, view.y - BOTTOM * u) if x < sz.x / 2.0 or x > view.x - sz.x / 2.0 or on.y > view.y else maxf(TOP * u, y)
+		y = clampf(y, top * u, view.y - BOTTOM * u) if x < sz.x / 2.0 or x > view.x - sz.x / 2.0 or on.y > view.y else maxf(top * u, y)
 		x = clampf(x, sz.x / 2.0 + EDGE * u, view.x - sz.x / 2.0 - EDGE * u)
 	var at := Vector2(x - sz.x / 2.0, y).round()
 	var r := Rect2(at, sz.round())

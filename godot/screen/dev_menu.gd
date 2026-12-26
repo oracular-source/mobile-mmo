@@ -1,12 +1,12 @@
 class_name DevMenu
 extends Control
-## The test buttons, folded behind one small "Dev" button under your health bar: the FPS report, a level up, a trip, a
+## The test buttons, folded behind one small "Dev" button at the right, under your target's bar: the FPS report, a level up, a trip, a
 ## death, a fresh start. They ask the rules through the same door as every tap (Intent.dev), so nothing is faked here.
 
-const ITEMS := [["report", "Copy FPS report"], ["class", "Class"], ["level", "+1 level"], ["gear", "Give me gear"], ["bosses", "Bosses"], ["trip", "Tunnel / crossroads"], ["die", "Die here"], ["mute", "Sound on / off"],
+const ITEMS := [["report", "Copy FPS report"], ["class", "Class"], ["level", "+1 level"], ["gear", "Give me gear"], ["horse", "Horse"], ["bosses", "Bosses"], ["quest", "Finish quest step"], ["tour", "Wizard's tour"], ["trip", "Tunnel / crossroads"], ["die", "Die here"], ["mute", "Sound on / off"],
 	["over", "Start over"]]
 const SIZE := Vector2(250, 54)
-const TOP := Vector2(12, 96)
+const TOP := Vector2(632, 96)          # the left side belongs to the quest line
 
 var hud: Control
 var _toggle: Button
@@ -21,7 +21,7 @@ func setup(h: Control) -> void:
 	_toggle.modulate.a = 0.7
 	_toggle.pressed.connect(func() -> void: _open(not _list[0].visible))
 	for i in ITEMS.size():
-		var b := _button(ITEMS[i][1], TOP + Vector2(0, 52 + i * (SIZE.y + 6)), SIZE)
+		var b := _button(ITEMS[i][1], TOP + Vector2(76 - SIZE.x, 52 + i * (SIZE.y + 6)), SIZE)
 		b.pressed.connect(_press.bind(String(ITEMS[i][0]), b))
 		_list.append(b)
 	_open(false)
@@ -58,9 +58,9 @@ func _press(what: String, b: Button) -> void:
 			if hud.perf:
 				DisplayServer.clipboard_set(hud.perf.text())
 				b.text = "Copied! Paste it in chat"
-		"level", "die", "gear":
+		"level", "die", "gear", "quest", "tour", "horse":
 			hud.dev_pressed.emit(what)
-			if what == "die":
+			if what in ["die", "tour"]:
 				_open(false)
 		"class":
 			_open(false)

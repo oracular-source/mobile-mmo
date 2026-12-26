@@ -5,6 +5,7 @@ extends Node2D
 ## No name over the head (owner rule). With no exported pictures it draws a coloured placeholder.
 
 const LOOK_SLOTS: Array[StringName] = [&"weapon", &"offhand", &"chest", &"head", &"legs"]   # the slots that show on a player
+const SADDLE := 12.0               # how much higher his head is on a horse
 const CALM_AFTER := 4.0            # seconds after his last blow a Bard takes his lute in hand again
 const SHEATH := 0.1               # ...with one quick beat as the rapier goes away or comes out
 const PLACEHOLDER := {&"rat": Color("#7a5a44"), &"beetle": Color("#3f5a3a"), &"ironshell": Color("#6d7076")}
@@ -44,6 +45,11 @@ var _swap_at := -99.0             # when his lute changed place
 var _frame := -1
 var _shift := Vector2.ZERO
 var _shade := Vector2(0, 5)    # his shadow: x off the feet, half width
+# On his horse: other pictures of him (HeroSet.rider), the horse under him, and its neck and the reins in front.
+var _set: HeroSet                 # the pictures showing: _hero, or his rider's
+var _under: Node2D
+var _over: Node2D
+var _horse := []                  # what those two show: [coat, view, picture]
 
 
 func setup(m: Actor, s: GameState, o: Vector2, sprites: SpriteSet) -> void:
@@ -66,7 +72,11 @@ func setup(m: Actor, s: GameState, o: Vector2, sprites: SpriteSet) -> void:
 		_body.material = paint
 		_shadow.visible = false
 		_gear = Node2D.new()
-		_gear.draw.connect(func() -> void: _hero.draw_gear(_gear, _frame, _hands))
+		_set = _hero
+		_gear.draw.connect(func() -> void: _set.draw_gear(_gear, _frame, _sheets()))
+		if (m as PlayerModel).horse.own:          # ready before he first climbs on
+			HeroSet.rider((m as PlayerModel).cls.id)
+			HorsePics.ready_up()
 		add_child(_gear)
 		s.events.listen(_heard)
 	if m is MobModel:
@@ -78,7 +88,7 @@ func setup(m: Actor, s: GameState, o: Vector2, sprites: SpriteSet) -> void:
 
 ## Picture height in game pixels: where bars and numbers sit, and the tap room.
 func height() -> float:
-	return float(_hero.height) if _hero else float(pics.height) if pics else 12.0
+	return float(_hero.height) + (SADDLE if riding() else 0.0) if _hero else float(pics.height) if pics else 12.0
 
 
 ## The side picture's width in game pixels (the web game's im.w), for the target ring.
@@ -301,8 +311,13 @@ func _show_hero(p: PlayerModel) -> void:
 		if k > 2:                         # lying: a longer weapon slides him a little (deathImgs centres the turned picture)
 			var q: Array = _hero.clips.dead.lie.get("%s|%s" % [_hands.get("w", ""), "l" if _mode.contains("l") else _hands.get("o", "")], [0, 0])
 			slide = Vector2(q[0] * (1 if p.dir >= 0 else -1), q[1])
+		_wear(_hero)
 		_pose(_side_frames(&"dead")[side][k], Vector2(x, [5, 5, 6, 8, 8][k]), slide)
 		return
+	if p.riding and HeroSet.rider(p.cls.id):
+		_show_rider(p, HeroSet.rider(p.cls.id))
+		return
+	_wear(_hero)
 	if p.sit:
 		_act = ""
 		_pose(_side_frames(&"sit")[side], Vector2(0, 5))
@@ -379,6 +394,60 @@ func _show_hero(p: PlayerModel) -> void:
 	_pose(_hero.clips.stand.f[_mode][vi][step if p.moved else 0], Vector2(_hero.clips.stand.fo["l" if _mode.contains("l") else "w" if _mode.contains("w") else ""][vi], 5))
 
 
+func riding() -> bool:
+	return _set != null and _set != _hero
+
+
+## On his horse (js/render.js drawMounted): the horse trots under him while he moves and he rides the bounce. In a fight he is
+## seen from the side, the way he faces.
+func _show_rider(p: PlayerModel, r: HeroSet) -> void:
+	_act = ""
+	_lie = {}
+	_wear(r)
+	if Combat.in_combat(state, p):
+		_d = "e" if p.dir >= 0 else "w"
+	else:
+		_pick_dir()
+	var i := HorsePics.trot(state.time, p.moved)
+	var now := [p.horse.coat, _d, i]
+	if now != _horse:
+		_horse = now
+		_under.queue_redraw()
+		_over.queue_redraw()
+	_pose(r.clips.ride.f[_mode][SpriteSet.ORDER.find(_d)], Vector2(0, HorsePics.shade(_d)), Vector2(0, HorsePics.bob(i)))
+
+
+## Puts on the pictures to show: his own, or his rider's with the horse round him.
+func _wear(s: HeroSet) -> void:
+	if s == _set:
+		return
+	_set = s
+	if _under == null:
+		_under = Node2D.new()
+		_over = Node2D.new()
+		_under.draw.connect(func() -> void: HorsePics.draw_under(_under, _horse[0], _horse[1], _horse[2]))
+		_over.draw.connect(func() -> void: HorsePics.draw_over(_over, _horse[0], _horse[1], _horse[2], _set.hands))
+		add_child(_under)
+		move_child(_under, 0)
+		add_child(_over)
+	_under.visible = riding()
+	_over.visible = riding()
+	_horse = []
+	_body.texture = s.body
+	_paint()
+
+
+## The sheet names of what his hands hold, in the pictures showing.
+func _sheets() -> Dictionary:
+	if not riding():
+		return _hands
+	var out := {}
+	for i in 2:
+		if _hands.has("wo"[i]):
+			out["wo"[i]] = _set.items[String(_worn[i])].sheet
+	return out
+
+
 ## Sitting and falling: some classes have them per weapon (a longer one keeps more of him when the bottom rows are cut).
 func _side_frames(clip: StringName) -> Array:
 	var c: Dictionary = _hero.clips[clip]
@@ -439,15 +508,25 @@ func _dress(p: PlayerModel) -> void:
 	if same:
 		return
 	_worn = LOOK_SLOTS.map(func(s: StringName) -> StringName: return p.worn.get(s, {}).get("id", &""))
-	var look: Array = _worn.map(func(id: StringName) -> Dictionary: return _hero.items.get(String(id), {}))
+	var look := _looks()
 	_hands = {}
 	for i in 2:
 		if look[i].has("sheet"):
 			_hands["wo"[i]] = look[i].sheet
 	_fight_mode = "".join(_hands.keys())
 	_mode = _fight_mode
+	_paint()
+
+
+func _looks() -> Array:
+	return _worn.map(func(id: StringName) -> Dictionary: return _set.items.get(String(id), {}))
+
+
+## His colours for what he wears, in the pictures showing.
+func _paint() -> void:
+	var look := _looks()
 	(_body.material as ShaderMaterial).set_shader_parameter("palette",
-		_hero.palette(look[2].get("part", ""), look[3].get("part", ""), look[4].get("part", ""), look[1].get("lute", "")))
+		_set.palette(look[2].get("part", ""), look[3].get("part", ""), look[4].get("part", ""), look[1].get("lute", "")))
 	_frame = -1
 
 
@@ -470,8 +549,8 @@ func _pose(f: float, shade: Vector2, shift := Vector2.ZERO) -> void:
 	_frame = frame
 	_shift = shift
 	_shade = shade
-	_body.region_rect = _hero.body_rect(frame)
-	_body.position = _hero.body_at(frame) + shift
+	_body.region_rect = _set.body_rect(frame)
+	_body.position = _set.body_at(frame) + shift
 	_gear.position = shift
 	_gear.queue_redraw()
 	queue_redraw()

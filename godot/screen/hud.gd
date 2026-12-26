@@ -10,6 +10,7 @@ signal leave_run_pressed
 signal dev_pressed(what: String)     # the developer menu asks the rules for something
 signal start_over
 signal mute_pressed
+signal stone_pressed                  # the quest line's stone
 signal class_picked(id: StringName)    # the class picker: play that class now
 
 const W := 720.0
@@ -40,14 +41,23 @@ var _slots: Array = []
 var _log: Label
 var _lines: Array = []            # [text, game time]
 var bag := BagWindow.new()
+var bank := BankWindow.new()
 var loot_card := LootCard.new()
 var death := DeathPanel.new()
 var summon := SummonPanel.new()
 var run_panel := RunPanel.new()
 var banner := Banner.new()
+var talk_panel := TalkPanel.new()
+var windows := HudWindows.new()   # which window is open; makes room for a talk
+var _said := {}                   # what people said that the log already had
+var stable := StableWindow.new()
+var mount := MountButton.new()
 var _dev: DevMenu
 var picker := ClassPicker.new()
+var stone := StoneWindow.new()
+var quest_line := QuestLine.new()
 var bosses := BossPicker.new()    # Dev menu: straight to a boss
+var glow := TourGlow.new()        # what the wizard wants tapped next
 var _place: Label                 # the area's name, shown for a moment as you arrive
 var perf: PerfReport
 var muted := false
@@ -89,13 +99,29 @@ func setup(s: GameState, player_id: int) -> void:
 	_place.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_place.add_theme_constant_override("outline_size", 10)
 	_place.modulate.a = 0.0
-	for c: Control in [banner, summon, run_panel, bag, loot_card, death]:       # death last: it sits on top
+	for c: Control in [quest_line, banner, mount, summon, run_panel, bag, bank, stone, stable, loot_card, talk_panel, death]:       # death last: it sits on top
 		add_child(c)
 		c.call(&"setup", s, player_id)
+	add_child(windows)
+	windows.setup(s, player_id, talk_panel, [loot_card, banner, summon, run_panel])
+	windows.add(&"bags", bag)
+	windows.add(&"bank", bank)
+	windows.add(&"stone", stone)
+	windows.add(&"stable", stable)
+	add_child(glow)
+	glow.setup(s, player_id, self)
 	add_child(picker)                                # over everything while it's open
 	picker.picked.connect(func(id: StringName) -> void: class_picked.emit(id))
 	add_child(bosses)
 	bosses.picked.connect(func(type: StringName) -> void: dev_pressed.emit("boss:" + type))
+	quest_line.tapped.connect(func() -> void:             # tapped again: closed
+		if stone.is_open():
+			stone.close()
+		else:
+			stone_pressed.emit())
+	quest_line.said.connect(_say)
+	quest_line.big.connect(banner.show_words)
+	stone.said.connect(_say)
 	death.respawn_pressed.connect(func() -> void: respawn_pressed.emit())
 	summon.summon_pressed.connect(func() -> void: summon_pressed.emit())
 	run_panel.leave_pressed.connect(func() -> void: leave_run_pressed.emit())
@@ -108,7 +134,10 @@ func covers(screen_pos: Vector2) -> bool:
 	for b in _slots:
 		if Rect2(b.position, b.size).has_point(p):
 			return true
-	return picker.visible or bosses.visible or bag.covers(p) or death.covers(p) or summon.covers(p) or run_panel.covers(p) or _dev.covers(p)
+	for c: Control in [talk_panel, bag, bank, stone, stable, death, summon, run_panel]:       # some slide down under a talk
+		if c.call(&"covers", p - c.position):
+			return true
+	return quest_line.covers(p) or mount.covers(p) or picker.visible or bosses.visible or _dev.covers(p)
 
 
 func layout(view: Vector2) -> void:
@@ -122,7 +151,7 @@ func layout(view: Vector2) -> void:
 	_xp.position = Vector2(11, y - 28)
 	_log.position = Vector2(14, y - 40 - LOG_ROWS * LOG_ROW_H)
 	_log.size = Vector2(590, LOG_ROWS * LOG_ROW_H)                 # the bag button stands to its right
-	for c: Control in [banner, summon, run_panel, bag, loot_card, death]:
+	for c: Control in [quest_line, banner, mount, summon, run_panel, bag, bank, stone, stable, loot_card, talk_panel, death]:
 		c.call(&"layout", size)
 	picker.layout(size)
 	bosses.layout(size)
@@ -135,9 +164,13 @@ func set_me(id: int) -> void:
 		b.me = id
 	_lines.clear()
 	_log.text = ""
-	for c: Control in [summon, run_panel, bag, loot_card, death]:
+	for c: Control in [mount, summon, run_panel, bag, bank, stone, stable, loot_card, death, glow]:
 		c.set(&"me", id)
-	bag.close()
+	windows.close()
+	windows.me = id
+	talk_panel.set_me(id)
+	_said.clear()
+	quest_line.set_me(id)
 	bag.call(&"_refresh")
 	death.call(&"hide_panel")
 
@@ -171,6 +204,8 @@ func refresh() -> void:
 		_tg_hp.set_bar(t.hp / t.maxhp, Color("#b83a2e"), "%d%%" % ceili(100.0 * t.hp / t.maxhp))
 	for b in _slots:
 		b.refresh()
+	windows.arrange(size)
+	_place.position.y = maxf(220.0, windows.below)
 	while not _lines.is_empty() and state.time - _lines[0][1] > LOG_LIFE:
 		_lines.pop_front()
 	var text := "\n".join(_lines.map(func(l: Array) -> String: return l[0]))
@@ -183,7 +218,7 @@ func refresh() -> void:
 ## Draws the bag, the loot card, the death and summon panels once, nearly invisible, so their first real showing costs nothing
 ## (his report, Dec 20 18:48: one 65 ms frame as he died). Called behind the black veil, after the first layout.
 func warm() -> void:
-	for c: Control in [banner, summon, run_panel, bag, loot_card, death]:
+	for c: Control in [banner, summon, run_panel, bag, bank, stone, stable, loot_card, talk_panel, death]:
 		c.call(&"warm")
 
 
@@ -229,7 +264,22 @@ func _on_event(kind: StringName, d: Dictionary) -> void:
 		return
 	if d.get("player", -1) != me:
 		return
+	_say(TownWords.line(kind, d))                 # what the townsfolk did with your things
+	var tb := TownWords.banner(kind, d)
+	if not tb.is_empty():
+		banner.show_words(tb[0], tb[1], tb[2])
+	var line_of := StableWindow.words(kind, d, state.player(me))
+	if line_of != "":
+		_say(line_of)
+	var big := StableWindow.banner(kind, d)
+	if not big.is_empty():
+		banner.show_words(big[0], big[1], big[2])
 	match kind:
+		&"talk_line":                          # every line once, however often they say it
+			var line: String = d.text if d.act else "%s says, \"%s\"" % [d.name, d.text]
+			if not _said.has(line):
+				_said[line] = true
+				_say(line)
 		&"summon_spot":
 			var line := SummonPanel.spot_line(state, d)
 			if line != "":
@@ -285,6 +335,8 @@ func _item(id: StringName) -> String:
 
 
 func _say(t: String) -> void:
+	if t == "":
+		return
 	if not _lines.is_empty() and _lines[-1][0] == t:
 		_lines[-1][1] = state.time                # the same line again just stays up longer
 		return

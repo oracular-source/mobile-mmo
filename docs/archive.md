@@ -849,6 +849,7 @@ M1. ✅ **Built v0.336 (1 helper): road border matched tile for tile, two-wide c
 
 
 ## Status: Last shipped lines moved Dec 14 (Desk trim)
+- Art 2 Dec 23: the Skeleton King redrawn in 8 directions: two-handed chop, his own rib thrown, crypt bats, a new death with sword and crown sounds (KING2)
 - **v0.610** **Taunt from behind hits the front of the shield** (Art 1, owner).
 - v0.553 Code: the quest orb: the orb starts the quest line, no orb button; effects on one row (UI1, owner)
 - v0.555 Sound: the Skeleton King growls when he spots you and his hits land heavy; takes for the Prior, Malrec and the cult (S17)

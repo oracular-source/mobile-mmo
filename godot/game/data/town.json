@@ -229,7 +229,7 @@
       "text": "Rat tails, beetle shells, old bones. Your junk is my treasure. Sell it here."
      },
      {
-      "text": "Your bags are on your portrait. When new loot comes in, it'll tell you.",
+      "text": "Your bags are down there, bottom right. When new loot comes in, they'll tell you.",
       "bag": 1
      },
      {
@@ -273,7 +273,7 @@
       "give": "ring"
      },
      {
-      "text": "Tap your picture, top left. That opens your bags.",
+      "text": "Tap your bags, bottom right.",
       "do": "bags"
      },
      {
@@ -396,7 +396,7 @@
      },
      {
       "who": "bank",
-      "text": "Tap a thing to leave it with me, tap again to take it back. The ✕ closes it.",
+      "text": "Tap a thing to leave it with me, tap again to take it back. Close it when you're done.",
       "give": "bank",
       "do": "shut"
      },
@@ -598,6 +598,25 @@
  "horse": {
   "price": 7000,
   "autoMount": 1.5,
-  "puff": 0.5
+  "puff": 0.5,
+  "speed": 1.4,
+  "coats": [
+   [
+    "chestnut",
+    "Chestnut"
+   ],
+   [
+    "bay",
+    "Bay"
+   ],
+   [
+    "grey",
+    "Grey"
+   ],
+   [
+    "black",
+    "Black"
+   ]
+  ]
  }
 }
