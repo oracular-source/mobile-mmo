@@ -66,12 +66,7 @@ func _ready() -> void:
 	hud.frames.party = party
 	hud.setup(state, me)
 	hud.start_over.connect(_start_over)
-	hud._saved_levels = func() -> Dictionary:
-		var out := {}
-		for c: String in keeper.data.characters:
-			if keeper.data.characters[c] is Dictionary:
-				out[StringName(c)] = int(keeper.data.characters[c].get("level", 1))
-		return out
+	hud._characters = _characters
 	hud.class_picked.connect(_play_as)
 	hud.delete_character.connect(_delete_character)
 	add_child(fx)
@@ -223,11 +218,36 @@ func _process(delta: float) -> void:
 
 
 ## Play, on the start screen: as who you are, or as another class.
-func _play_as(id: StringName) -> void:
+## words: the name just given to it, "" = none given (and it won't be asked again).
+func _play_as(id: StringName, words: String) -> void:
 	if id != state.player(me).cls.id:
 		party.leave("You left the group to change class.")
 	PlayerSwitch.switch(self, id)              # (does nothing if that's who you are)
 	keeper.hold = false
+	var p := state.player(me)
+	if words != "":
+		p.char_name = words
+	p.name_asked = true
+	HeroSet.keep_only(state.players.values().map(func(q: PlayerModel) -> StringName: return q.cls.id))   # the others left the fire
+	keeper.save_now()
+
+
+## Everyone you have made, for the start screen: class -> {level, name, asked, area, worn}.
+func _characters() -> Dictionary:
+	var out := {}
+	for c: String in keeper.data.characters:
+		var d: Variant = keeper.data.characters[c]
+		if d is Dictionary and PlayerSwitch.has_class(StringName(c)):
+			out[StringName(c)] = _card(d)
+	var p := state.player(me)
+	if p and not keeper.hold:                  # who you are this moment, not at the last save
+		out[p.cls.id] = _card(SaveSchema.pack(state, p))
+	return out
+
+
+func _card(d: Dictionary) -> Dictionary:
+	return {"level": int(d.get("level", 1)), "name": CharName.clean(str(d.get("name", ""))), "asked": bool(d.get("name_asked", false)),
+		"area": str(Places.of(str(d.get("area", ""))).get("name", "")), "worn": d.get("worn") if d.get("worn") is Dictionary else {}}
 
 
 ## The start screen's Delete: that class starts over at level 1 the next time it is played.
@@ -237,7 +257,7 @@ func _delete_character(id: StringName) -> void:
 	if state.player(me).cls.id == id:
 		get_tree().reload_current_scene()
 	else:
-		hud.start.set_levels(hud._saved_levels.call())
+		hud.start.set_characters(_characters())
 
 
 func _start_over() -> void:

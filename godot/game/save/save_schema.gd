@@ -60,7 +60,7 @@ static func upgrade(d: Variant, steps := _steps(), to := VERSION) -> Dictionary:
 ## One character. Fights aren't saved: you come back standing, out of combat, where you were.
 static func pack(s: GameState, p: PlayerModel) -> Dictionary:
 	return {
-		"level": p.lvl, "xp": p.xp, "hp": p.hp, "mp": p.mp, "dead": p.dead,
+		"name": p.char_name, "name_asked": p.name_asked, "level": p.lvl, "xp": p.xp, "hp": p.hp, "mp": p.mp, "dead": p.dead,
 		"area": s.map.id, "x": snappedf(p.x, 0.1), "y": snappedf(p.y, 0.1),
 		"clock": snappedf(s.time, 0.1),          # game time played: loot's bad-luck timers count in it
 		"loadout": p.loadout.map(func(a: StringName) -> String: return String(a)),
@@ -99,6 +99,8 @@ static func unpack_here(s: GameState, cls: ClassDef, d: Dictionary, later: float
 
 static func _read(s: GameState, cls: ClassDef, d: Dictionary) -> PlayerModel:
 	var p := Progress.new_player(s, cls, clampi(int(d.get("level", 1)), 1, s.tuning.level_cap), Vector2.ZERO)
+	p.char_name = CharName.clean(str(d.get("name", "")))
+	p.name_asked = bool(d.get("name_asked", false))
 	p.xp = maxi(0, int(d.get("xp", 0)))
 	var forks: Dictionary = _dict(d, "forks")
 	for lv: String in forks:

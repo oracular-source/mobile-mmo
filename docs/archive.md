@@ -31,7 +31,10 @@ Moved out of `docs/board.md` on Nov 24 to keep the board short (every chat reads
 | ~~**Settings cleanup**~~ (built v0.35, owner picked A: one Menu window with Spells and Settings tabs; Settings in four groups: Controls, Combat, Display, Game) | H | S | done |
 
 ## Older changelog
+- Art 1 Dec 24: you slide along slanted walls; rat tunnel passages wider; new hand lantern; altar eye and candles glow; broken urn (SLIDE2, TUN3, LAMP3, LEFT4, v0.951)
 
+- **v0.939** **The Skeleton King's second look: 8 directions, two-handed chop, his own rib thrown, crypt bats, new death with sword and crown sounds** (Art 2, KING2, 1 helper).
+- Art 2 Dec 24: the dead in the cistern and the Prior's fight are drowned monks, in 8 directions
 - **Art 2 Dec 20** **The boar cave in Wolfwood and the Boar Boss fight: a charge you sidestep, skid and open 2 s, stunned 3 s on rock; Curled Tusk key, Wallowed Boots** (BOAR1, 2 helpers).
 - **Code Dec 20** **BAL3 tiers: one damage dial per class (Ranger +55%, SK +32%, Warrior -12%, Bard and Shaman -15%...); Wizard mana bar +25%** (his yes to all 4).
 - Art 1 Dec 24: torches and candles stay bright when anyone stands near them (flmNear, v0.947)

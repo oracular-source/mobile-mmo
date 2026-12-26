@@ -107,7 +107,7 @@ func refresh() -> void:
 	var p := state.player(me)
 	if p == null or _warming:
 		return
-	you.title = p.cls.display_name
+	you.title = p.called()
 	you.level = p.lvl
 	you.hp = p.hp / p.max_hp()
 	var mm := p.max_mp()

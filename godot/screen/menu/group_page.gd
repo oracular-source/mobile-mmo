@@ -84,7 +84,7 @@ static func _keys(w: MenuWindow, pg: UiPage, party: Party) -> void:
 
 
 static func name_of(f: Dictionary) -> String:
-	return (load(PlayerSwitch.CLASSES % f.cls) as ClassDef).display_name
+	return f.name if f.get("name", "") != "" else (load(PlayerSwitch.CLASSES % f.cls) as ClassDef).display_name
 
 
 static func place_of(f: Dictionary) -> String:

@@ -177,8 +177,8 @@ func _came(p: PlayerModel) -> void:
 	HeroSet.of(p.cls.id)
 	now = ON
 	note = ""
-	slice.hud.say("%s (level %d) joined your game." % [p.cls.display_name, p.lvl], UiTheme.BETTER)
-	slice.hud.banner.show_words("%s joined" % p.cls.display_name, "You are playing together", UiTheme.BETTER)
+	slice.hud.say("%s (level %d) joined your game." % [p.called(), p.lvl], UiTheme.BETTER)
+	slice.hud.banner.show_words("%s joined" % p.called(), "You are playing together", UiTheme.BETTER)
 	changed.emit()
 
 

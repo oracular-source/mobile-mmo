@@ -9,7 +9,7 @@ signal leave_run_pressed
 signal dev_pressed(what: String)     # the developer menu asks the rules for something
 signal start_over
 signal stone_pressed                  # the quest line's stone
-signal class_picked(id: StringName)    # the start screen: play that class now
+signal class_picked(id: StringName, words: String)    # the start screen: play that class now
 signal delete_character(id: StringName)
 
 const W := 720.0
@@ -101,6 +101,9 @@ func _setup_windows() -> void:
 	windows.quest_line = quest_line
 	windows.settings = settings
 	windows.changed.connect(func(win: StringName, _picked: StringName) -> void:
+		if win == &"" and menu.only != &"":     # it was open over the start screen: back to its place
+			menu.only = &""
+			move_child(menu, talk_panel.get_index())
 		if win != &"":                       # a window opened over the buttons: done arranging
 			bar.arrange(false)
 		if win == &"bags":
@@ -129,7 +132,8 @@ func _wire() -> void:
 	death.respawn_pressed.connect(func() -> void: respawn_pressed.emit())
 	summon.summon_pressed.connect(func() -> void: summon_pressed.emit())
 	run_panel.leave_pressed.connect(func() -> void: leave_run_pressed.emit())
-	start.play.connect(func(id: StringName) -> void: class_picked.emit(id))
+	start.play.connect(func(id: StringName, words: String) -> void: class_picked.emit(id, words))
+	start.settings_pressed.connect(_settings_over_start)
 	start.delete_character.connect(func(id: StringName) -> void: delete_character.emit(id))
 	bosses.picked.connect(func(type: StringName) -> void: dev_pressed.emit("boss:" + type))
 	fps_badge.show_fps = settings.at(&"fps")
@@ -218,10 +222,19 @@ func set_pins(pin_size: String) -> void:
 func open_start(fresh := false) -> void:
 	var now := state.player(me).cls.id
 	windows.close()
-	start.open(&"" if fresh else now, now, _saved_levels.call() if _saved_levels.is_valid() else {})
+	if start.visible:
+		return
+	start.open(&"" if fresh else now, now, _characters.call() if _characters.is_valid() else {})
 
 
-var _saved_levels: Callable           # slice: class id -> level of its saved character
+var _characters: Callable             # slice: class id -> {level, name, asked, area, worn} of its character
+
+
+## Settings from the start screen: the Menu comes in front of it while that page is open.
+func _settings_over_start() -> void:
+	move_child(menu, start.get_index())
+	menu.only = &"settings"
+	menu.open_at(&"settings")
 
 
 func refresh() -> void:

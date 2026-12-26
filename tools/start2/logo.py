@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""The title "OREN'S EYE" drawn at game size (MENU1 draft): cut-stone letters, the O is the Seeing Stone's eye.
-python3 tools/start2/logo.py -> godot/screen/tests/start2/logo.png (4 frames: eye open, half, shut, looking aside)"""
+"""The title "OREN'S EYE" drawn at game size (MENU1): cut-stone letters, the O is the Seeing Stone's eye.
+python3 tools/start2/logo.py -> godot/assets/start/title.png (4 frames: eye open, half, shut, looking aside)"""
 import math, pathlib, random
 from PIL import Image
-OUT = pathlib.Path(__file__).resolve().parents[2] / 'godot/screen/tests/start2/logo.png'
+OUT = pathlib.Path(__file__).resolve().parents[2] / 'godot/assets/start/title.png'
 H = 26
 def grid(w): return [[0]*w for _ in range(H)]
 def rect(g, x, y, w, h):

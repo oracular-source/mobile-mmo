@@ -4,6 +4,8 @@ extends Actor
 ## and switching class is swapping cls and rebuilding the abilities.
 
 var cls: ClassDef
+var char_name := ""                   # what the player called this character, "" = nothing yet (char_name.gd: what may be in it)
+var name_asked := false              # it was asked for a name once and has none
 var visitor: bool = false            # a friend playing in this game (net/host_session.gd): their save and tour live on their phone
 var abilities: Dictionary = {}       # id -> AbilityDef as it is now (forks laid on top; the base record never changes)
 var loadout: Array[StringName] = []  # the 8 buttons; slot 0 is the main attack
@@ -123,6 +125,11 @@ var seen_from := Vector2i(-1, -1)    # the tile you last looked around from, and
 var seen_in: String = ""
 var window: StringName               # the window you have open: bags, bank, stone, stable, map; empty = none (Intent.window)
 var window_pick: StringName          # what is picked in it: a worn slot, or the id of a bag item
+
+
+## What everyone calls it: its name, or its class.
+func called() -> String:
+	return char_name if char_name != "" else cls.display_name
 
 
 func stat(k: StringName) -> float:

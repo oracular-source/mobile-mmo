@@ -260,7 +260,7 @@ func _tell_roster() -> void:
 	for s in worlds.all():
 		for pid: int in s.players:
 			var p: PlayerModel = s.players[pid]
-			roster.append({"pid": pid, "cls": p.cls.id, "lvl": p.lvl, "k": snappedf(p.hp / maxf(1.0, p.max_hp()), 0.01), "dead": p.dead, "area": s.map.id})
+			roster.append({"pid": pid, "name": p.char_name, "cls": p.cls.id, "lvl": p.lvl, "k": snappedf(p.hp / maxf(1.0, p.max_hp()), 0.01), "dead": p.dead, "area": s.map.id})
 	for who: int in guests:
 		link.send(who, var_to_bytes(["who", roster]))
 
@@ -393,4 +393,4 @@ func _out(who: int, why: String) -> void:
 	worlds.take_out(p)
 	_tell_roster()
 	if why != "" and left.is_valid():
-		left.call("%s %s." % [p.cls.display_name, why])
+		left.call("%s %s." % [p.called(), why])

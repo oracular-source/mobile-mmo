@@ -47,7 +47,7 @@ static func fill(window: UiWindow, pg: UiPage) -> void:
 	_group(pg, "Game")
 	_two(pg, "Help", func() -> void:
 		if window.has_method(&"go"):                 # the Menu's own Help page
-			window.call(&"go", &"help"), "Change class", func() -> void:
+			window.call(&"go", &"help"), "Change character", func() -> void:
 		window.close()
 		w.hud.open_start())
 	var at := pg.y

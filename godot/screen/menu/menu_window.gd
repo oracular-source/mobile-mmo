@@ -62,6 +62,8 @@ func _build() -> void:
 	add_child(_ghost)
 	_dress()
 
+var only := &""
+
 
 func open() -> void:
 	if not is_open():
@@ -144,8 +146,15 @@ func _watch(_delta: float) -> void:
 # ---------- The pages ----------
 
 ## What belongs to a page besides what slides: title, Back, tabs, the bar's copy.
+## The page the Back arrow goes to. only: the one page (and what's under it) it was opened for, from the start screen.
+func _up() -> StringName:
+	if only != &"":
+		return only if page != only else &""
+	return PAGES[page][1]
+
+
 func _dress() -> void:
-	var up: StringName = PAGES[page][1]
+	var up := _up()
 	title = PAGES[page][0]
 	back_to(go.bind(up) if up != &"" else Callable())
 	var spells := page == &"spells"
@@ -160,7 +169,7 @@ func _dress() -> void:
 
 ## Closing takes the Back arrow away; opening on a page below Home wants it again.
 func _turned() -> void:
-	var up: StringName = PAGES[page][1]
+	var up := _up()
 	back_to(go.bind(up) if up != &"" else Callable())
 
 
