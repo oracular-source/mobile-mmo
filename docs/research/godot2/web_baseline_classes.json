@@ -5,595 +5,596 @@
     {
      "abilities": {
       "dirge": 1.0,
-      "slash": 4.85
+      "slash": 4.94
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 15,
-      "mean": 11.15,
+      "max": 17,
+      "mean": 11.75,
       "min": 6,
-      "sd": 2.54
+      "sd": 2.27
      },
      "level": 2,
      "mob": "rat",
      "mobLv": 2,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 6,
-      "mean": 4.85,
+      "mean": 4.94,
       "min": 4,
-      "sd": 0.48
+      "sd": 0.53
      },
      "ttk": {
-      "max": 9.3,
-      "mean": 7.72,
+      "max": 10.13,
+      "mean": 7.87,
       "min": 6.27,
-      "sd": 0.74
+      "sd": 0.78
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "dirge": 1.0,
-      "slash": 8.3
+      "slash": 8.46
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 33,
-      "mean": 27.7,
-      "min": 24,
-      "sd": 2.67
+      "max": 39,
+      "mean": 28.31,
+      "min": 20,
+      "sd": 4.19
      },
      "level": 2,
      "mob": "beetle",
      "mobLv": 2,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 9,
-      "mean": 8.3,
+      "max": 12,
+      "mean": 8.46,
       "min": 7,
-      "sd": 0.56
+      "sd": 0.75
      },
      "ttk": {
-      "max": 13.83,
-      "mean": 12.78,
-      "min": 11.8,
-      "sd": 0.7
+      "max": 18.2,
+      "mean": 13.14,
+      "min": 10.7,
+      "sd": 1.09
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "chant": 1.0,
       "dirge": 1.0,
-      "slash": 4.95
+      "slash": 5.02
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 22,
-      "mean": 16.05,
-      "min": 11,
-      "sd": 3.54
+      "max": 25,
+      "mean": 16.01,
+      "min": 10,
+      "sd": 3.65
      },
      "level": 5,
      "mob": "rat",
      "mobLv": 5,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 6,
-      "mean": 4.95,
+      "mean": 5.02,
       "min": 4,
-      "sd": 0.59
+      "sd": 0.53
      },
      "ttk": {
       "max": 7.8,
-      "mean": 6.74,
+      "mean": 6.79,
       "min": 5.4,
-      "sd": 0.73
+      "sd": 0.62
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "chant": 1.0,
       "dirge": 1.0,
-      "slash": 8.6
+      "slash": 8.77
+     },
+     "deaths": 0,
+     "dmg_taken": {
+      "max": 53,
+      "mean": 39.16,
+      "min": 27,
+      "sd": 5.45
+     },
+     "level": 5,
+     "mob": "beetle",
+     "mobLv": 5,
+     "n": 1,
+     "runs": 100,
+     "swings": {
+      "max": 11,
+      "mean": 8.77,
+      "min": 7,
+      "sd": 0.79
+     },
+     "ttk": {
+      "max": 13.67,
+      "mean": 11.11,
+      "min": 9.3,
+      "sd": 0.94
+     },
+     "wins": 100
+    },
+    {
+     "abilities": {
+      "chant": 1.0,
+      "dirge": 1.0,
+      "slash": 4.99
+     },
+     "deaths": 0,
+     "dmg_taken": {
+      "max": 35,
+      "mean": 22.37,
+      "min": 15,
+      "sd": 5.01
+     },
+     "level": 8,
+     "mob": "rat",
+     "mobLv": 8,
+     "n": 1,
+     "runs": 100,
+     "swings": {
+      "max": 7,
+      "mean": 4.99,
+      "min": 4,
+      "sd": 0.56
+     },
+     "ttk": {
+      "max": 9.0,
+      "mean": 6.75,
+      "min": 5.37,
+      "sd": 0.64
+     },
+     "wins": 100
+    },
+    {
+     "abilities": {
+      "chant": 1.0,
+      "dirge": 1.0,
+      "slash": 8.69
+     },
+     "deaths": 0,
+     "dmg_taken": {
+      "max": 74,
+      "mean": 55.64,
+      "min": 40,
+      "sd": 7.15
+     },
+     "level": 8,
+     "mob": "beetle",
+     "mobLv": 8,
+     "n": 1,
+     "runs": 100,
+     "swings": {
+      "max": 11,
+      "mean": 8.69,
+      "min": 7,
+      "sd": 0.72
+     },
+     "ttk": {
+      "max": 14.47,
+      "mean": 11.06,
+      "min": 9.4,
+      "sd": 0.92
+     },
+     "wins": 100
+    },
+    {
+     "abilities": {
+      "chant": 1.0,
+      "dirge": 1.0,
+      "slash": 4.89
      },
      "deaths": 0,
      "dmg_taken": {
       "max": 51,
-      "mean": 39.65,
-      "min": 30,
-      "sd": 5.68
-     },
-     "level": 5,
-     "mob": "beetle",
-     "mobLv": 5,
-     "n": 1,
-     "runs": 20,
-     "swings": {
-      "max": 10,
-      "mean": 8.6,
-      "min": 8,
-      "sd": 0.58
-     },
-     "ttk": {
-      "max": 12.57,
-      "mean": 11.03,
-      "min": 10.07,
-      "sd": 0.86
-     },
-     "wins": 20
-    },
-    {
-     "abilities": {
-      "chant": 1.0,
-      "dirge": 1.0,
-      "slash": 4.95
-     },
-     "deaths": 0,
-     "dmg_taken": {
-      "max": 36,
-      "mean": 22.9,
-      "min": 16,
-      "sd": 6.19
-     },
-     "level": 8,
-     "mob": "rat",
-     "mobLv": 8,
-     "n": 1,
-     "runs": 20,
-     "swings": {
-      "max": 6,
-      "mean": 4.95,
-      "min": 4,
-      "sd": 0.59
-     },
-     "ttk": {
-      "max": 7.8,
-      "mean": 6.69,
-      "min": 5.4,
-      "sd": 0.7
-     },
-     "wins": 20
-    },
-    {
-     "abilities": {
-      "chant": 1.0,
-      "dirge": 1.0,
-      "slash": 8.5
-     },
-     "deaths": 0,
-     "dmg_taken": {
-      "max": 67,
-      "mean": 53.25,
-      "min": 45,
-      "sd": 6.51
-     },
-     "level": 8,
-     "mob": "beetle",
-     "mobLv": 8,
-     "n": 1,
-     "runs": 20,
-     "swings": {
-      "max": 10,
-      "mean": 8.5,
-      "min": 8,
-      "sd": 0.59
-     },
-     "ttk": {
-      "max": 12.47,
-      "mean": 10.87,
-      "min": 10.07,
-      "sd": 0.73
-     },
-     "wins": 20
-    },
-    {
-     "abilities": {
-      "chant": 1.0,
-      "dirge": 1.0,
-      "slash": 4.85
-     },
-     "deaths": 0,
-     "dmg_taken": {
-      "max": 49,
-      "mean": 32.5,
-      "min": 25,
-      "sd": 7.43
+      "mean": 32.14,
+      "min": 22,
+      "sd": 7.24
      },
      "level": 12,
      "mob": "rat",
      "mobLv": 12,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 6,
-      "mean": 4.85,
+      "max": 7,
+      "mean": 4.89,
       "min": 4,
-      "sd": 0.65
+      "sd": 0.63
      },
      "ttk": {
-      "max": 7.87,
-      "mean": 6.56,
-      "min": 5.4,
-      "sd": 0.8
+      "max": 9.0,
+      "mean": 6.62,
+      "min": 5.37,
+      "sd": 0.74
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "chant": 1.0,
       "dirge": 1.0,
-      "slash": 8.75
+      "slash": 8.66
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 92,
-      "mean": 78.2,
-      "min": 56,
-      "sd": 9.23
-     },
-     "level": 12,
-     "mob": "beetle",
-     "mobLv": 12,
-     "n": 1,
-     "runs": 20,
-     "swings": {
-      "max": 10,
-      "mean": 8.75,
-      "min": 8,
-      "sd": 0.54
-     },
-     "ttk": {
-      "max": 12.47,
-      "mean": 11.15,
-      "min": 10.07,
-      "sd": 0.68
-     },
-     "wins": 20
-    },
-    {
-     "abilities": {
-      "chant": 1.0,
-      "dirge": 1.0,
-      "slash": 8.35
-     },
-     "deaths": 0,
-     "dmg_taken": {
-      "max": 88,
-      "mean": 66.15,
+      "max": 103,
+      "mean": 76.96,
       "min": 50,
-      "sd": 8.42
+      "sd": 10.44
+     },
+     "level": 12,
+     "mob": "beetle",
+     "mobLv": 12,
+     "n": 1,
+     "runs": 100,
+     "swings": {
+      "max": 11,
+      "mean": 8.66,
+      "min": 7,
+      "sd": 0.74
+     },
+     "ttk": {
+      "max": 14.43,
+      "mean": 11.03,
+      "min": 8.9,
+      "sd": 0.95
+     },
+     "wins": 100
+    },
+    {
+     "abilities": {
+      "chant": 1.0,
+      "dirge": 1.0,
+      "slash": 8.47
+     },
+     "deaths": 0,
+     "dmg_taken": {
+      "max": 90,
+      "mean": 64.26,
+      "min": 46,
+      "sd": 8.65
      },
      "level": 8,
      "mob": "rat",
      "mobLv": 8,
      "n": 2,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 10,
-      "mean": 8.35,
+      "mean": 8.47,
       "min": 7,
-      "sd": 0.79
+      "sd": 0.73
      },
      "ttk": {
       "max": 12.6,
-      "mean": 10.72,
-      "min": 9.0,
-      "sd": 0.91
+      "mean": 10.9,
+      "min": 8.97,
+      "sd": 0.88
      },
-     "wins": 20
+     "wins": 100
     }
    ],
-   "game_version": "v0.909",
-   "seeds": 20
+   "game_version": "v0.975",
+   "seeds": 100
   },
   "cleric": {
    "duels": [
     {
      "abilities": {
-      "smite": 7.35
+      "smite": 7.24
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 25,
-      "mean": 16.8,
-      "min": 13,
-      "sd": 2.58
+      "max": 26,
+      "mean": 16.64,
+      "min": 12,
+      "sd": 2.77
      },
      "level": 2,
      "mob": "rat",
      "mobLv": 2,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 9,
-      "mean": 7.35,
+      "mean": 7.24,
       "min": 6,
-      "sd": 0.65
+      "sd": 0.71
      },
      "ttk": {
       "max": 13.8,
-      "mean": 11.32,
+      "mean": 11.16,
       "min": 9.3,
-      "sd": 0.98
+      "sd": 1.06
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
-      "mheal": 0.45,
-      "smite": 12.8
+      "mheal": 0.38,
+      "smite": 12.92
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 55,
-      "mean": 43.6,
-      "min": 33,
-      "sd": 6.84
+      "max": 62,
+      "mean": 44.22,
+      "min": 32,
+      "sd": 6.3
      },
      "level": 2,
      "mob": "beetle",
      "mobLv": 2,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 14,
-      "mean": 12.8,
+      "max": 16,
+      "mean": 12.92,
       "min": 11,
-      "sd": 1.03
+      "sd": 0.99
      },
      "ttk": {
-      "max": 22.67,
-      "mean": 20.04,
+      "max": 25.67,
+      "mean": 20.12,
       "min": 16.67,
-      "sd": 2.17
+      "sd": 2.06
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "hlight": 1.0,
       "renew": 1.0,
-      "smite": 6.15
+      "smite": 6.14
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 37,
-      "mean": 28.5,
-      "min": 24,
-      "sd": 3.89
+      "max": 44,
+      "mean": 29,
+      "min": 22,
+      "sd": 4.2
      },
      "level": 5,
      "mob": "rat",
      "mobLv": 5,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 7,
-      "mean": 6.15,
+      "max": 8,
+      "mean": 6.14,
       "min": 5,
-      "sd": 0.57
+      "sd": 0.66
      },
      "ttk": {
-      "max": 12.2,
-      "mean": 10.92,
+      "max": 13.7,
+      "mean": 10.91,
       "min": 9.2,
-      "sd": 0.86
+      "sd": 1.0
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "hlight": 1.0,
-      "renew": 1.95,
-      "smite": 11.65
+      "renew": 1.99,
+      "smite": 11.54
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 92,
-      "mean": 74.55,
+      "max": 93,
+      "mean": 74.21,
       "min": 48,
-      "sd": 8.75
+      "sd": 6.62
      },
      "level": 5,
      "mob": "beetle",
      "mobLv": 5,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 14,
-      "mean": 11.65,
+      "mean": 11.54,
       "min": 9,
-      "sd": 1.11
+      "sd": 0.93
      },
      "ttk": {
       "max": 24.2,
-      "mean": 20.6,
+      "mean": 20.5,
       "min": 15.2,
-      "sd": 1.86
+      "sd": 1.45
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "daze": 1.0,
       "hlight": 1.0,
-      "renew": 1.05,
-      "smite": 5.75
+      "renew": 1.01,
+      "smite": 5.63
      },
      "deaths": 0,
      "dmg_taken": {
       "max": 59,
-      "mean": 38.8,
+      "mean": 36.74,
       "min": 21,
-      "sd": 10.28
+      "sd": 7.86
      },
      "level": 8,
      "mob": "rat",
      "mobLv": 8,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 8,
-      "mean": 5.75,
+      "mean": 5.63,
       "min": 4,
-      "sd": 0.94
+      "sd": 0.7
      },
      "ttk": {
       "max": 16.7,
-      "mean": 11.9,
+      "mean": 11.66,
       "min": 9.2,
-      "sd": 1.62
+      "sd": 1.11
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "daze": 2.0,
       "hlight": 1.0,
       "renew": 2.0,
-      "smite": 10.8
+      "smite": 10.7
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 116,
-      "mean": 93.75,
-      "min": 79,
-      "sd": 10.54
+      "max": 129,
+      "mean": 91.42,
+      "min": 71,
+      "sd": 11.35
      },
      "level": 8,
      "mob": "beetle",
      "mobLv": 8,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 12,
-      "mean": 10.8,
-      "min": 10,
-      "sd": 0.6
+      "max": 13,
+      "mean": 10.7,
+      "min": 9,
+      "sd": 0.74
      },
      "ttk": {
-      "max": 24.2,
-      "mean": 22.4,
-      "min": 21.2,
-      "sd": 0.9
+      "max": 25.7,
+      "mean": 22.25,
+      "min": 19.7,
+      "sd": 1.11
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
-      "daze": 1.0,
+      "daze": 1.01,
       "hlight": 1.0,
-      "renew": 1.0,
-      "smite": 5.6
+      "renew": 1.01,
+      "smite": 5.55
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 77,
-      "mean": 52.25,
+      "max": 101,
+      "mean": 50.71,
       "min": 28,
-      "sd": 13.26
+      "sd": 11.79
      },
      "level": 12,
      "mob": "rat",
      "mobLv": 12,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 7,
-      "mean": 5.6,
+      "max": 8,
+      "mean": 5.55,
       "min": 4,
-      "sd": 0.86
+      "sd": 0.68
      },
      "ttk": {
-      "max": 13.7,
-      "mean": 11.6,
+      "max": 18.2,
+      "mean": 11.55,
       "min": 9.2,
-      "sd": 1.29
+      "sd": 1.17
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "daze": 2.0,
       "hlight": 1.0,
       "renew": 2.0,
-      "smite": 11.0
+      "smite": 10.86
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 158,
-      "mean": 130.95,
-      "min": 98,
-      "sd": 15.92
+      "max": 166,
+      "mean": 128.61,
+      "min": 79,
+      "sd": 15.96
      },
      "level": 12,
      "mob": "beetle",
      "mobLv": 12,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 13,
-      "mean": 11,
+      "max": 14,
+      "mean": 10.86,
       "min": 9,
-      "sd": 0.89
+      "sd": 0.96
      },
      "ttk": {
-      "max": 25.7,
-      "mean": 22.7,
+      "max": 27.2,
+      "mean": 22.49,
       "min": 19.7,
-      "sd": 1.34
+      "sd": 1.44
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "daze": 2.0,
+      "gheal": 0.05,
       "hlight": 1.0,
-      "renew": 2.0,
-      "smite": 12.15
+      "renew": 2.03,
+      "smite": 12.12
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 164,
-      "mean": 135.45,
-      "min": 114,
-      "sd": 14.12
+      "max": 244,
+      "mean": 136.93,
+      "min": 105,
+      "sd": 21.48
      },
      "level": 8,
      "mob": "rat",
      "mobLv": 8,
      "n": 2,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 13,
-      "mean": 12.15,
-      "min": 11,
-      "sd": 0.79
+      "max": 15,
+      "mean": 12.12,
+      "min": 10,
+      "sd": 1.03
      },
      "ttk": {
-      "max": 25.7,
-      "mean": 24.43,
-      "min": 22.7,
-      "sd": 1.19
+      "max": 34.2,
+      "mean": 24.51,
+      "min": 21.2,
+      "sd": 1.93
      },
-     "wins": 20
+     "wins": 100
     }
    ],
-   "game_version": "v0.909",
-   "seeds": 20
+   "game_version": "v0.975",
+   "seeds": 100
   },
   "druid": {
    "duels": [
     {
      "abilities": {
       "snare": 1.0,
-      "thorn": 5.15
+      "thorn": 5.1
      },
      "deaths": 0,
      "dmg_taken": {
@@ -606,25 +607,25 @@
      "mob": "rat",
      "mobLv": 2,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 6,
-      "mean": 5.15,
+      "max": 7,
+      "mean": 5.1,
       "min": 4,
-      "sd": 0.65
+      "sd": 0.54
      },
      "ttk": {
-      "max": 9.2,
-      "mean": 7.92,
+      "max": 10.7,
+      "mean": 7.85,
       "min": 6.2,
-      "sd": 0.98
+      "sd": 0.81
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "snare": 1.0,
-      "thorn": 9.15
+      "thorn": 8.83
      },
      "deaths": 0,
      "dmg_taken": {
@@ -637,26 +638,26 @@
      "mob": "beetle",
      "mobLv": 2,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 10,
-      "mean": 9.15,
+      "max": 11,
+      "mean": 8.83,
       "min": 8,
-      "sd": 0.73
+      "sd": 0.85
      },
      "ttk": {
-      "max": 15.2,
-      "mean": 13.92,
+      "max": 16.7,
+      "mean": 13.44,
       "min": 12.2,
-      "sd": 1.09
+      "sd": 1.27
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "rot": 1.0,
       "snare": 1.0,
-      "thorn": 4.1
+      "thorn": 4.16
      },
      "deaths": 0,
      "dmg_taken": {
@@ -669,165 +670,165 @@
      "mob": "rat",
      "mobLv": 5,
      "n": 1,
-     "runs": 20,
-     "swings": {
-      "max": 5,
-      "mean": 4.1,
-      "min": 3,
-      "sd": 0.44
-     },
-     "ttk": {
-      "max": 9.2,
-      "mean": 7.85,
-      "min": 6.2,
-      "sd": 0.65
-     },
-     "wins": 20
-    },
-    {
-     "abilities": {
-      "rot": 1.05,
-      "snare": 1.0,
-      "thorn": 6.15
-     },
-     "deaths": 0,
-     "dmg_taken": {
-      "max": 0,
-      "mean": 0,
-      "min": 0,
-      "sd": 0.0
-     },
-     "level": 5,
-     "mob": "beetle",
-     "mobLv": 5,
-     "n": 1,
-     "runs": 20,
-     "swings": {
-      "max": 9,
-      "mean": 6.15,
-      "min": 5,
-      "sd": 0.79
-     },
-     "ttk": {
-      "max": 16.7,
-      "mean": 11.0,
-      "min": 9.2,
-      "sd": 1.47
-     },
-     "wins": 20
-    },
-    {
-     "abilities": {
-      "root": 1.0,
-      "rot": 1.05,
-      "snare": 1.0,
-      "starfire": 0.95,
-      "thorn": 1.45
-     },
-     "deaths": 0,
-     "dmg_taken": {
-      "max": 0,
-      "mean": 0,
-      "min": 0,
-      "sd": 0.0
-     },
-     "level": 8,
-     "mob": "rat",
-     "mobLv": 8,
-     "n": 1,
-     "runs": 20,
-     "swings": {
-      "max": 4,
-      "mean": 1.45,
-      "min": 0,
-      "sd": 0.97
-     },
-     "ttk": {
-      "max": 11.7,
-      "mean": 7.9,
-      "min": 7.17,
-      "sd": 1.32
-     },
-     "wins": 20
-    },
-    {
-     "abilities": {
-      "root": 1.0,
-      "rot": 1.05,
-      "snare": 1.0,
-      "starfire": 0.95,
-      "thorn": 3.4
-     },
-     "deaths": 0,
-     "dmg_taken": {
-      "max": 0,
-      "mean": 0,
-      "min": 0,
-      "sd": 0.0
-     },
-     "level": 8,
-     "mob": "beetle",
-     "mobLv": 8,
-     "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 6,
-      "mean": 3.4,
-      "min": 2,
-      "sd": 1.16
-     },
-     "ttk": {
-      "max": 16.2,
-      "mean": 10.85,
-      "min": 8.7,
-      "sd": 1.68
-     },
-     "wins": 20
-    },
-    {
-     "abilities": {
-      "bark": 1.0,
-      "root": 1.0,
-      "rot": 1.05,
-      "snare": 1.0,
-      "starfire": 0.95,
-      "thorn": 1.45,
-      "thornskin": 1.0
-     },
-     "deaths": 0,
-     "dmg_taken": {
-      "max": 34,
-      "mean": 3.2,
-      "min": 0,
-      "sd": 9.62
-     },
-     "level": 12,
-     "mob": "rat",
-     "mobLv": 12,
-     "n": 1,
-     "runs": 20,
-     "swings": {
-      "max": 4,
-      "mean": 1.45,
-      "min": 1,
-      "sd": 0.97
+      "mean": 4.16,
+      "min": 3,
+      "sd": 0.52
      },
      "ttk": {
       "max": 10.7,
-      "mean": 7.79,
-      "min": 7.2,
-      "sd": 1.1
+      "mean": 7.94,
+      "min": 6.2,
+      "sd": 0.79
      },
-     "wins": 20
+     "wins": 100
+    },
+    {
+     "abilities": {
+      "rot": 1.02,
+      "snare": 1.0,
+      "thorn": 6.27
+     },
+     "deaths": 0,
+     "dmg_taken": {
+      "max": 0,
+      "mean": 0,
+      "min": 0,
+      "sd": 0.0
+     },
+     "level": 5,
+     "mob": "beetle",
+     "mobLv": 5,
+     "n": 1,
+     "runs": 100,
+     "swings": {
+      "max": 9,
+      "mean": 6.27,
+      "min": 5,
+      "sd": 0.71
+     },
+     "ttk": {
+      "max": 16.7,
+      "mean": 11.13,
+      "min": 9.2,
+      "sd": 1.19
+     },
+     "wins": 100
+    },
+    {
+     "abilities": {
+      "root": 1.0,
+      "rot": 1.01,
+      "snare": 1.0,
+      "starfire": 0.95,
+      "thorn": 1.33
+     },
+     "deaths": 0,
+     "dmg_taken": {
+      "max": 22,
+      "mean": 0.43,
+      "min": 0,
+      "sd": 3.01
+     },
+     "level": 8,
+     "mob": "rat",
+     "mobLv": 8,
+     "n": 1,
+     "runs": 100,
+     "swings": {
+      "max": 4,
+      "mean": 1.33,
+      "min": 0,
+      "sd": 0.86
+     },
+     "ttk": {
+      "max": 11.7,
+      "mean": 7.66,
+      "min": 7.17,
+      "sd": 0.94
+     },
+     "wins": 100
+    },
+    {
+     "abilities": {
+      "root": 1.0,
+      "rot": 1.02,
+      "snare": 1.0,
+      "starfire": 0.95,
+      "thorn": 3.28
+     },
+     "deaths": 0,
+     "dmg_taken": {
+      "max": 0,
+      "mean": 0,
+      "min": 0,
+      "sd": 0.0
+     },
+     "level": 8,
+     "mob": "beetle",
+     "mobLv": 8,
+     "n": 1,
+     "runs": 100,
+     "swings": {
+      "max": 6,
+      "mean": 3.28,
+      "min": 2,
+      "sd": 0.99
+     },
+     "ttk": {
+      "max": 16.2,
+      "mean": 10.6,
+      "min": 8.7,
+      "sd": 1.29
+     },
+     "wins": 100
     },
     {
      "abilities": {
       "bark": 1.0,
       "root": 1.0,
-      "rot": 1.05,
+      "rot": 1.04,
       "snare": 1.0,
-      "starfire": 0.9,
-      "thorn": 3.45,
+      "starfire": 0.97,
+      "thorn": 1.29,
+      "thornskin": 1.0
+     },
+     "deaths": 0,
+     "dmg_taken": {
+      "max": 41,
+      "mean": 1.88,
+      "min": 0,
+      "sd": 7.55
+     },
+     "level": 12,
+     "mob": "rat",
+     "mobLv": 12,
+     "n": 1,
+     "runs": 100,
+     "swings": {
+      "max": 5,
+      "mean": 1.29,
+      "min": 0,
+      "sd": 0.94
+     },
+     "ttk": {
+      "max": 11.7,
+      "mean": 7.73,
+      "min": 7.17,
+      "sd": 1.07
+     },
+     "wins": 100
+    },
+    {
+     "abilities": {
+      "bark": 1.0,
+      "root": 1.0,
+      "rot": 1.04,
+      "snare": 1.01,
+      "starfire": 0.95,
+      "thorn": 3.18,
       "thornskin": 1.0
      },
      "deaths": 0,
@@ -841,28 +842,28 @@
      "mob": "beetle",
      "mobLv": 12,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 7,
-      "mean": 3.45,
+      "mean": 3.18,
       "min": 2,
-      "sd": 1.12
+      "sd": 0.96
      },
      "ttk": {
       "max": 15.2,
-      "mean": 10.77,
-      "min": 9.2,
-      "sd": 1.3
+      "mean": 10.5,
+      "min": 8.7,
+      "sd": 1.21
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
-      "root": 1.1,
-      "rot": 2.05,
-      "snare": 2.0,
-      "starfire": 0.1,
-      "thorn": 6.65
+      "root": 1.07,
+      "rot": 2.13,
+      "snare": 1.92,
+      "starfire": 0.07,
+      "thorn": 6.62
      },
      "deaths": 0,
      "dmg_taken": {
@@ -875,31 +876,31 @@
      "mob": "rat",
      "mobLv": 8,
      "n": 2,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 8,
-      "mean": 6.65,
+      "max": 9,
+      "mean": 6.62,
       "min": 5,
-      "sd": 0.91
+      "sd": 0.92
      },
      "ttk": {
       "max": 30.43,
-      "mean": 24.61,
-      "min": 18.2,
-      "sd": 3.69
+      "mean": 24.22,
+      "min": 13.7,
+      "sd": 3.76
      },
-     "wins": 20
+     "wins": 100
     }
    ],
-   "game_version": "v0.909",
-   "seeds": 20
+   "game_version": "v0.975",
+   "seeds": 100
   },
   "enchanter": {
    "duels": [
     {
      "abilities": {
       "blade": 1.0,
-      "mlash": 5.85
+      "mlash": 6.01
      },
      "deaths": 0,
      "dmg_taken": {
@@ -912,218 +913,220 @@
      "mob": "rat",
      "mobLv": 2,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
+     "swings": {
+      "max": 8,
+      "mean": 6.01,
+      "min": 5,
+      "sd": 0.64
+     },
+     "ttk": {
+      "max": 10.7,
+      "mean": 7.87,
+      "min": 6.2,
+      "sd": 0.82
+     },
+     "wins": 100
+    },
+    {
+     "abilities": {
+      "blade": 1.0,
+      "mlash": 11.35
+     },
+     "deaths": 0,
+     "dmg_taken": {
+      "max": 0,
+      "mean": 0,
+      "min": 0,
+      "sd": 0.0
+     },
+     "level": 2,
+     "mob": "beetle",
+     "mobLv": 2,
+     "n": 1,
+     "runs": 100,
+     "swings": {
+      "max": 14,
+      "mean": 11.35,
+      "min": 9,
+      "sd": 1.06
+     },
+     "ttk": {
+      "max": 19.7,
+      "mean": 15.74,
+      "min": 12.43,
+      "sd": 1.57
+     },
+     "wins": 100
+    },
+    {
+     "abilities": {
+      "blade": 1.0,
+      "mlash": 5.87,
+      "slow": 0.01
+     },
+     "deaths": 0,
+     "dmg_taken": {
+      "max": 0,
+      "mean": 0,
+      "min": 0,
+      "sd": 0.0
+     },
+     "level": 5,
+     "mob": "rat",
+     "mobLv": 5,
+     "n": 1,
+     "runs": 100,
      "swings": {
       "max": 7,
-      "mean": 5.85,
+      "mean": 5.87,
       "min": 5,
-      "sd": 0.48
-     },
-     "ttk": {
-      "max": 9.2,
-      "mean": 7.63,
-      "min": 6.87,
-      "sd": 0.51
-     },
-     "wins": 20
-    },
-    {
-     "abilities": {
-      "blade": 1.0,
-      "mlash": 11.1
-     },
-     "deaths": 0,
-     "dmg_taken": {
-      "max": 0,
-      "mean": 0,
-      "min": 0,
-      "sd": 0.0
-     },
-     "level": 2,
-     "mob": "beetle",
-     "mobLv": 2,
-     "n": 1,
-     "runs": 20,
-     "swings": {
-      "max": 13,
-      "mean": 11.1,
-      "min": 10,
-      "sd": 0.83
-     },
-     "ttk": {
-      "max": 18.2,
-      "mean": 15.35,
-      "min": 13.7,
-      "sd": 1.24
-     },
-     "wins": 20
-    },
-    {
-     "abilities": {
-      "blade": 1.0,
-      "mlash": 5.7
-     },
-     "deaths": 0,
-     "dmg_taken": {
-      "max": 0,
-      "mean": 0,
-      "min": 0,
-      "sd": 0.0
-     },
-     "level": 5,
-     "mob": "rat",
-     "mobLv": 5,
-     "n": 1,
-     "runs": 20,
-     "swings": {
-      "max": 6,
-      "mean": 5.7,
-      "min": 5,
-      "sd": 0.46
-     },
-     "ttk": {
-      "max": 8.23,
-      "mean": 7.48,
-      "min": 6.5,
-      "sd": 0.48
-     },
-     "wins": 20
-    },
-    {
-     "abilities": {
-      "blade": 1.0,
-      "mlash": 10.6
-     },
-     "deaths": 0,
-     "dmg_taken": {
-      "max": 0,
-      "mean": 0,
-      "min": 0,
-      "sd": 0.0
-     },
-     "level": 5,
-     "mob": "beetle",
-     "mobLv": 5,
-     "n": 1,
-     "runs": 20,
-     "swings": {
-      "max": 13,
-      "mean": 10.6,
-      "min": 9,
-      "sd": 0.97
-     },
-     "ttk": {
-      "max": 18.2,
-      "mean": 14.63,
-      "min": 12.43,
-      "sd": 1.41
-     },
-     "wins": 20
-    },
-    {
-     "abilities": {
-      "blade": 1.0,
-      "mlash": 3.15,
-      "mrot": 1.0,
-      "slow": 1.0
-     },
-     "deaths": 0,
-     "dmg_taken": {
-      "max": 0,
-      "mean": 0,
-      "min": 0,
-      "sd": 0.0
-     },
-     "level": 8,
-     "mob": "rat",
-     "mobLv": 8,
-     "n": 1,
-     "runs": 20,
-     "swings": {
-      "max": 4,
-      "mean": 3.15,
-      "min": 3,
-      "sd": 0.36
-     },
-     "ttk": {
-      "max": 8.6,
-      "mean": 6.57,
-      "min": 6.2,
-      "sd": 0.66
-     },
-     "wins": 20
-    },
-    {
-     "abilities": {
-      "blade": 1.0,
-      "mlash": 5.1,
-      "mrot": 1.0,
-      "slow": 1.0
-     },
-     "deaths": 0,
-     "dmg_taken": {
-      "max": 0,
-      "mean": 0,
-      "min": 0,
-      "sd": 0.0
-     },
-     "level": 8,
-     "mob": "beetle",
-     "mobLv": 8,
-     "n": 1,
-     "runs": 20,
-     "swings": {
-      "max": 6,
-      "mean": 5.1,
-      "min": 5,
-      "sd": 0.3
-     },
-     "ttk": {
-      "max": 10.7,
-      "mean": 9.47,
-      "min": 9.2,
-      "sd": 0.51
-     },
-     "wins": 20
-    },
-    {
-     "abilities": {
-      "blade": 1.0,
-      "mlash": 3.15,
-      "mrot": 1.0,
-      "slow": 1.0
-     },
-     "deaths": 0,
-     "dmg_taken": {
-      "max": 0,
-      "mean": 0,
-      "min": 0,
-      "sd": 0.0
-     },
-     "level": 12,
-     "mob": "rat",
-     "mobLv": 12,
-     "n": 1,
-     "runs": 20,
-     "swings": {
-      "max": 4,
-      "mean": 3.15,
-      "min": 3,
-      "sd": 0.36
-     },
-     "ttk": {
-      "max": 7.7,
-      "mean": 6.48,
-      "min": 6.2,
       "sd": 0.54
      },
-     "wins": 20
+     "ttk": {
+      "max": 9.6,
+      "mean": 7.73,
+      "min": 6.2,
+      "sd": 0.68
+     },
+     "wins": 100
     },
     {
      "abilities": {
       "blade": 1.0,
-      "mlash": 5.1,
-      "mrot": 1.0,
+      "mlash": 10.72,
+      "slow": 0.01
+     },
+     "deaths": 0,
+     "dmg_taken": {
+      "max": 0,
+      "mean": 0,
+      "min": 0,
+      "sd": 0.0
+     },
+     "level": 5,
+     "mob": "beetle",
+     "mobLv": 5,
+     "n": 1,
+     "runs": 100,
+     "swings": {
+      "max": 14,
+      "mean": 10.72,
+      "min": 9,
+      "sd": 1.0
+     },
+     "ttk": {
+      "max": 19.7,
+      "mean": 14.83,
+      "min": 12.2,
+      "sd": 1.49
+     },
+     "wins": 100
+    },
+    {
+     "abilities": {
+      "blade": 1.0,
+      "mlash": 3.08,
+      "mrot": 1.01,
+      "slow": 1.0
+     },
+     "deaths": 0,
+     "dmg_taken": {
+      "max": 0,
+      "mean": 0,
+      "min": 0,
+      "sd": 0.0
+     },
+     "level": 8,
+     "mob": "rat",
+     "mobLv": 8,
+     "n": 1,
+     "runs": 100,
+     "swings": {
+      "max": 4,
+      "mean": 3.08,
+      "min": 3,
+      "sd": 0.27
+     },
+     "ttk": {
+      "max": 9.27,
+      "mean": 6.52,
+      "min": 6.2,
+      "sd": 0.55
+     },
+     "wins": 100
+    },
+    {
+     "abilities": {
+      "blade": 1.0,
+      "mlash": 5.07,
+      "mrot": 1.01,
+      "slow": 1.0
+     },
+     "deaths": 0,
+     "dmg_taken": {
+      "max": 0,
+      "mean": 0,
+      "min": 0,
+      "sd": 0.0
+     },
+     "level": 8,
+     "mob": "beetle",
+     "mobLv": 8,
+     "n": 1,
+     "runs": 100,
+     "swings": {
+      "max": 8,
+      "mean": 5.07,
+      "min": 5,
+      "sd": 0.35
+     },
+     "ttk": {
+      "max": 15.2,
+      "mean": 9.44,
+      "min": 9.2,
+      "sd": 0.7
+     },
+     "wins": 100
+    },
+    {
+     "abilities": {
+      "blade": 1.0,
+      "mlash": 3.07,
+      "mrot": 1.01,
+      "slow": 1.0
+     },
+     "deaths": 0,
+     "dmg_taken": {
+      "max": 0,
+      "mean": 0,
+      "min": 0,
+      "sd": 0.0
+     },
+     "level": 12,
+     "mob": "rat",
+     "mobLv": 12,
+     "n": 1,
+     "runs": 100,
+     "swings": {
+      "max": 4,
+      "mean": 3.07,
+      "min": 3,
+      "sd": 0.26
+     },
+     "ttk": {
+      "max": 10.63,
+      "mean": 6.47,
+      "min": 6.2,
+      "sd": 0.59
+     },
+     "wins": 100
+    },
+    {
+     "abilities": {
+      "blade": 1.0,
+      "mlash": 5.06,
+      "mrot": 1.01,
       "slow": 1.0
      },
      "deaths": 0,
@@ -1137,29 +1140,29 @@
      "mob": "beetle",
      "mobLv": 12,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 6,
-      "mean": 5.1,
+      "max": 7,
+      "mean": 5.06,
       "min": 5,
-      "sd": 0.3
+      "sd": 0.28
      },
      "ttk": {
-      "max": 10.7,
-      "mean": 9.43,
+      "max": 13.7,
+      "mean": 9.41,
       "min": 9.2,
-      "sd": 0.51
+      "sd": 0.58
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
-      "blade": 2.0,
+      "blade": 1.95,
       "charm": 1.0,
       "mez": 1.0,
-      "mlash": 4.3,
+      "mlash": 4.64,
       "mrot": 2.0,
-      "slow": 2.0
+      "slow": 1.95
      },
      "deaths": 0,
      "dmg_taken": {
@@ -1172,30 +1175,30 @@
      "mob": "rat",
      "mobLv": 8,
      "n": 2,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 5,
-      "mean": 4.3,
+      "max": 7,
+      "mean": 4.64,
       "min": 4,
-      "sd": 0.46
+      "sd": 0.71
      },
      "ttk": {
-      "max": 23.1,
-      "mean": 22.15,
-      "min": 22.03,
-      "sd": 0.32
+      "max": 23.53,
+      "mean": 22.03,
+      "min": 15.37,
+      "sd": 1.35
      },
-     "wins": 20
+     "wins": 100
     }
    ],
-   "game_version": "v0.909",
-   "seeds": 20
+   "game_version": "v0.975",
+   "seeds": 100
   },
   "magician": {
    "duels": [
     {
      "abilities": {
-      "lash": 8.85
+      "lash": 8.96
      },
      "deaths": 0,
      "dmg_taken": {
@@ -1208,56 +1211,56 @@
      "mob": "rat",
      "mobLv": 2,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 10,
-      "mean": 8.85,
-      "min": 8,
-      "sd": 0.85
+      "max": 12,
+      "mean": 8.96,
+      "min": 7,
+      "sd": 0.86
      },
      "ttk": {
-      "max": 14.73,
-      "mean": 13.01,
-      "min": 11.73,
-      "sd": 1.28
+      "max": 17.73,
+      "mean": 13.17,
+      "min": 10.23,
+      "sd": 1.29
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
-      "earth": 1.3,
-      "lash": 10.35
+      "earth": 1.16,
+      "lash": 10.31
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 7,
-      "mean": 5.95,
+      "max": 8,
+      "mean": 6.08,
       "min": 4,
-      "sd": 0.8
+      "sd": 0.95
      },
      "level": 2,
      "mob": "beetle",
      "mobLv": 2,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 12,
-      "mean": 10.35,
+      "mean": 10.31,
       "min": 9,
-      "sd": 0.65
+      "sd": 0.61
      },
      "ttk": {
       "max": 35.3,
-      "mean": 29.93,
-      "min": 26.3,
-      "sd": 2.69
+      "mean": 29.32,
+      "min": 24.4,
+      "sd": 2.21
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "fire": 1.0,
-      "lash": 4.75
+      "lash": 4.94
      },
      "deaths": 0,
      "dmg_taken": {
@@ -1270,25 +1273,26 @@
      "mob": "rat",
      "mobLv": 5,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 6,
-      "mean": 4.75,
+      "mean": 4.94,
       "min": 4,
-      "sd": 0.62
+      "sd": 0.53
      },
      "ttk": {
       "max": 8.73,
-      "mean": 7.24,
-      "min": 6.83,
-      "sd": 0.52
+      "mean": 7.52,
+      "min": 6.8,
+      "sd": 0.65
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "fire": 1.0,
-      "lash": 8.75
+      "lash": 8.98,
+      "mende": 0.01
      },
      "deaths": 0,
      "dmg_taken": {
@@ -1301,27 +1305,27 @@
      "mob": "beetle",
      "mobLv": 5,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 10,
-      "mean": 8.75,
-      "min": 8,
-      "sd": 0.7
+      "max": 11,
+      "mean": 8.98,
+      "min": 7,
+      "sd": 0.65
      },
      "ttk": {
-      "max": 14.9,
-      "mean": 12.94,
-      "min": 11.8,
-      "sd": 1.06
+      "max": 16.5,
+      "mean": 13.32,
+      "min": 11.7,
+      "sd": 1.0
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "burnout": 1.0,
       "fire": 1.0,
       "fshield": 1.0,
-      "lash": 3.9
+      "lash": 3.88
      },
      "deaths": 0,
      "dmg_taken": {
@@ -1334,27 +1338,27 @@
      "mob": "rat",
      "mobLv": 8,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 5,
-      "mean": 3.9,
+      "mean": 3.88,
       "min": 3,
-      "sd": 0.44
+      "sd": 0.38
      },
      "ttk": {
       "max": 8.77,
       "mean": 7.36,
       "min": 6.97,
-      "sd": 0.45
+      "sd": 0.41
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "burnout": 1.0,
       "fire": 1.0,
       "fshield": 1.0,
-      "lash": 7.45
+      "lash": 7.41
      },
      "deaths": 0,
      "dmg_taken": {
@@ -1367,25 +1371,25 @@
      "mob": "beetle",
      "mobLv": 8,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 9,
-      "mean": 7.45,
+      "mean": 7.41,
       "min": 7,
-      "sd": 0.59
+      "sd": 0.51
      },
      "ttk": {
       "max": 14.8,
-      "mean": 12.73,
+      "mean": 12.69,
       "min": 11.8,
-      "sd": 0.74
+      "sd": 0.65
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "burnout": 1.0,
-      "detonate": 0.8,
+      "detonate": 0.82,
       "fire": 1.0,
       "fshield": 1.0,
       "lash": 3.0
@@ -1401,7 +1405,7 @@
      "mob": "rat",
      "mobLv": 12,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 3,
       "mean": 3,
@@ -1412,9 +1416,9 @@
       "max": 7.27,
       "mean": 7.18,
       "min": 6.97,
-      "sd": 0.11
+      "sd": 0.1
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
@@ -1422,7 +1426,7 @@
       "detonate": 1.0,
       "fire": 1.0,
       "fshield": 1.0,
-      "lash": 5.3
+      "lash": 5.34
      },
      "deaths": 0,
      "dmg_taken": {
@@ -1435,27 +1439,27 @@
      "mob": "beetle",
      "mobLv": 12,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 7,
-      "mean": 5.3,
+      "mean": 5.34,
       "min": 5,
-      "sd": 0.56
+      "sd": 0.49
      },
      "ttk": {
       "max": 13.3,
-      "mean": 10.75,
-      "min": 10.3,
-      "sd": 0.84
+      "mean": 10.81,
+      "min": 10.27,
+      "sd": 0.74
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "burnout": 1.0,
       "fire": 1.0,
       "fshield": 1.0,
-      "lash": 9.55
+      "lash": 9.71
      },
      "deaths": 0,
      "dmg_taken": {
@@ -1468,393 +1472,393 @@
      "mob": "rat",
      "mobLv": 8,
      "n": 2,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 10,
-      "mean": 9.55,
+      "max": 11,
+      "mean": 9.71,
       "min": 9,
-      "sd": 0.5
+      "sd": 0.52
      },
      "ttk": {
-      "max": 16.5,
-      "mean": 15.64,
-      "min": 14.73,
-      "sd": 0.72
+      "max": 17.73,
+      "mean": 15.9,
+      "min": 14.7,
+      "sd": 0.8
      },
-     "wins": 20
+     "wins": 100
     }
    ],
-   "game_version": "v0.909",
-   "seeds": 20
+   "game_version": "v0.975",
+   "seeds": 100
   },
   "monk": {
    "duels": [
     {
      "abilities": {
       "fkick": 1.0,
-      "palm": 5.3
+      "palm": 5.26
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 20,
-      "mean": 16.1,
-      "min": 13,
-      "sd": 1.76
+      "max": 23,
+      "mean": 16.03,
+      "min": 10,
+      "sd": 2.13
      },
      "level": 2,
      "mob": "rat",
      "mobLv": 2,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 7,
-      "mean": 5.3,
+      "mean": 5.26,
       "min": 4,
-      "sd": 0.78
+      "sd": 0.69
      },
      "ttk": {
       "max": 10.87,
-      "mean": 8.34,
+      "mean": 8.26,
       "min": 6.37,
-      "sd": 1.19
+      "sd": 1.04
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "fkick": 1.0,
-      "palm": 10.0
+      "palm": 9.85
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 47,
-      "mean": 37.9,
-      "min": 30,
-      "sd": 3.9
+      "max": 49,
+      "mean": 37.83,
+      "min": 28,
+      "sd": 4.02
      },
      "level": 2,
      "mob": "beetle",
      "mobLv": 2,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 12,
-      "mean": 10,
+      "mean": 9.85,
       "min": 8,
-      "sd": 1.1
+      "sd": 0.96
      },
      "ttk": {
       "max": 18.47,
-      "mean": 15.37,
+      "mean": 15.14,
       "min": 12.37,
-      "sd": 1.65
+      "sd": 1.45
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "fkick": 1.0,
       "flurry": 1.0,
-      "palm": 3.4
+      "palm": 3.64
      },
      "deaths": 0,
      "dmg_taken": {
       "max": 33,
-      "mean": 23.2,
-      "min": 19,
-      "sd": 3.3
+      "mean": 22.87,
+      "min": 14,
+      "sd": 3.75
      },
      "level": 5,
      "mob": "rat",
      "mobLv": 5,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 5,
-      "mean": 3.4,
-      "min": 3,
-      "sd": 0.66
+      "mean": 3.64,
+      "min": 2,
+      "sd": 0.71
      },
      "ttk": {
       "max": 8.93,
-      "mean": 6.53,
-      "min": 5.93,
-      "sd": 0.99
+      "mean": 6.89,
+      "min": 4.43,
+      "sd": 1.07
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "fkick": 1.0,
       "flurry": 2.0,
-      "palm": 6.65
+      "palm": 6.61
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 66,
-      "mean": 55.25,
-      "min": 48,
-      "sd": 5.38
+      "max": 69,
+      "mean": 54.12,
+      "min": 42,
+      "sd": 5.62
      },
      "level": 5,
      "mob": "beetle",
      "mobLv": 5,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 8,
-      "mean": 6.65,
-      "min": 6,
-      "sd": 0.73
+      "mean": 6.61,
+      "min": 5,
+      "sd": 0.76
      },
      "ttk": {
-      "max": 14.6,
-      "mean": 12.98,
-      "min": 11.93,
-      "sd": 0.94
+      "max": 14.93,
+      "mean": 12.91,
+      "min": 11.2,
+      "sd": 0.9
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "dragon": 1.0,
       "fkick": 1.0,
       "flurry": 1.0,
-      "palm": 1.7
-     },
-     "deaths": 0,
-     "dmg_taken": {
-      "max": 48,
-      "mean": 25.75,
-      "min": 18,
-      "sd": 7.41
-     },
-     "level": 8,
-     "mob": "rat",
-     "mobLv": 8,
-     "n": 1,
-     "runs": 20,
-     "swings": {
-      "max": 4,
-      "mean": 1.7,
-      "min": 1,
-      "sd": 0.84
-     },
-     "ttk": {
-      "max": 8.5,
-      "mean": 5.66,
-      "min": 4.87,
-      "sd": 1.0
-     },
-     "wins": 20
-    },
-    {
-     "abilities": {
-      "dragon": 1.0,
-      "fkick": 1.0,
-      "flurry": 1.95,
-      "palm": 5.2
-     },
-     "deaths": 0,
-     "dmg_taken": {
-      "max": 93,
-      "mean": 66.45,
-      "min": 55,
-      "sd": 9.36
-     },
-     "level": 8,
-     "mob": "beetle",
-     "mobLv": 8,
-     "n": 1,
-     "runs": 20,
-     "swings": {
-      "max": 7,
-      "mean": 5.2,
-      "min": 4,
-      "sd": 0.93
-     },
-     "ttk": {
-      "max": 14.07,
-      "mean": 11.93,
-      "min": 10.57,
-      "sd": 1.03
-     },
-     "wins": 20
-    },
-    {
-     "abilities": {
-      "dragon": 0.65,
-      "fkick": 1.0,
-      "flurry": 1.0,
-      "palm": 2.5,
-      "sweep": 1.0
+      "palm": 1.81
      },
      "deaths": 0,
      "dmg_taken": {
       "max": 56,
-      "mean": 32.05,
-      "min": 25,
-      "sd": 7.3
+      "mean": 25.84,
+      "min": 16,
+      "sd": 7.11
      },
-     "level": 12,
+     "level": 8,
      "mob": "rat",
-     "mobLv": 12,
+     "mobLv": 8,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 4,
-      "mean": 2.5,
-      "min": 2,
-      "sd": 0.59
+      "max": 5,
+      "mean": 1.81,
+      "min": 1,
+      "sd": 0.78
      },
      "ttk": {
       "max": 10.0,
-      "mean": 7.48,
-      "min": 6.37,
-      "sd": 0.74
+      "mean": 5.77,
+      "min": 4.87,
+      "sd": 0.97
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "dragon": 1.0,
       "fkick": 1.0,
-      "flurry": 1.7,
-      "palm": 5.3,
-      "sweep": 2.0
+      "flurry": 1.98,
+      "palm": 4.99
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 116,
-      "mean": 74.8,
-      "min": 59,
-      "sd": 14.2
+      "max": 93,
+      "mean": 65.41,
+      "min": 50,
+      "sd": 8.52
+     },
+     "level": 8,
+     "mob": "beetle",
+     "mobLv": 8,
+     "n": 1,
+     "runs": 100,
+     "swings": {
+      "max": 8,
+      "mean": 4.99,
+      "min": 4,
+      "sd": 0.9
+     },
+     "ttk": {
+      "max": 15.57,
+      "mean": 11.8,
+      "min": 10.47,
+      "sd": 1.04
+     },
+     "wins": 100
+    },
+    {
+     "abilities": {
+      "dragon": 0.85,
+      "fkick": 1.0,
+      "flurry": 1.0,
+      "palm": 2.31,
+      "sweep": 1.0
+     },
+     "deaths": 0,
+     "dmg_taken": {
+      "max": 58,
+      "mean": 32.96,
+      "min": 19,
+      "sd": 7.87
+     },
+     "level": 12,
+     "mob": "rat",
+     "mobLv": 12,
+     "n": 1,
+     "runs": 100,
+     "swings": {
+      "max": 4,
+      "mean": 2.31,
+      "min": 2,
+      "sd": 0.5
+     },
+     "ttk": {
+      "max": 10.0,
+      "mean": 7.55,
+      "min": 5.93,
+      "sd": 0.58
+     },
+     "wins": 100
+    },
+    {
+     "abilities": {
+      "dragon": 1.0,
+      "fkick": 1.0,
+      "flurry": 1.58,
+      "palm": 5.46,
+      "sweep": 1.97
+     },
+     "deaths": 0,
+     "dmg_taken": {
+      "max": 117,
+      "mean": 76.73,
+      "min": 46,
+      "sd": 13.75
      },
      "level": 12,
      "mob": "beetle",
      "mobLv": 12,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 6,
-      "mean": 5.3,
+      "max": 7,
+      "mean": 5.46,
       "min": 5,
-      "sd": 0.46
+      "sd": 0.52
      },
      "ttk": {
-      "max": 15.27,
-      "mean": 14.01,
-      "min": 12.57,
-      "sd": 0.95
+      "max": 16.63,
+      "mean": 13.97,
+      "min": 11.07,
+      "sd": 0.99
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "dragon": 1.0,
-      "fkick": 2.0,
+      "fkick": 1.98,
       "flurry": 2.0,
       "mfeign": 1.0,
-      "palm": 5.85
+      "palm": 5.87
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 92,
-      "mean": 73.65,
+      "max": 103,
+      "mean": 74.64,
       "min": 58,
-      "sd": 7.66
+      "sd": 7.88
      },
      "level": 8,
      "mob": "rat",
      "mobLv": 8,
      "n": 2,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 8,
-      "mean": 5.85,
+      "max": 9,
+      "mean": 5.87,
       "min": 5,
-      "sd": 0.91
+      "sd": 0.92
      },
      "ttk": {
-      "max": 20.37,
-      "mean": 17.62,
-      "min": 15.67,
-      "sd": 1.14
+      "max": 21.87,
+      "mean": 17.59,
+      "min": 15.6,
+      "sd": 1.04
      },
-     "wins": 20
+     "wins": 100
     }
    ],
-   "game_version": "v0.909",
-   "seeds": 20
+   "game_version": "v0.975",
+   "seeds": 100
   },
   "necro": {
    "duels": [
     {
      "abilities": {
-      "plague": 1.05,
-      "tap": 6.4
+      "plague": 1.02,
+      "tap": 6.25
      },
      "deaths": 0,
      "dmg_taken": {
       "max": 31,
-      "mean": 19.6,
+      "mean": 18.98,
       "min": 15,
-      "sd": 3.02
+      "sd": 2.37
      },
      "level": 2,
      "mob": "rat",
      "mobLv": 2,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 9,
-      "mean": 6.4,
+      "mean": 6.25,
       "min": 6,
-      "sd": 0.73
+      "sd": 0.55
      },
      "ttk": {
       "max": 15.2,
-      "mean": 9.87,
+      "mean": 9.6,
       "min": 9.2,
-      "sd": 1.38
+      "sd": 0.97
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
-      "plague": 1.05,
-      "tap": 8.6
+      "plague": 1.02,
+      "tap": 8.57
      },
      "deaths": 0,
      "dmg_taken": {
       "max": 53,
-      "mean": 33.35,
-      "min": 26,
-      "sd": 5.73
+      "mean": 33.27,
+      "min": 25,
+      "sd": 4.83
      },
      "level": 2,
      "mob": "beetle",
      "mobLv": 2,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 12,
-      "mean": 8.6,
+      "mean": 8.57,
       "min": 8,
-      "sd": 0.97
+      "sd": 0.7
      },
      "ttk": {
       "max": 19.7,
-      "mean": 13.17,
+      "mean": 13.08,
       "min": 12.2,
-      "sd": 1.73
+      "sd": 1.16
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
-      "cdark": 1.0,
-      "plague": 1.0,
+      "cdark": 1.02,
+      "plague": 1.01,
       "raise": 1.0
      },
      "deaths": 0,
@@ -1868,7 +1872,7 @@
      "mob": "rat",
      "mobLv": 5,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 0,
       "mean": 0,
@@ -1876,17 +1880,17 @@
       "sd": 0.0
      },
      "ttk": {
-      "max": 12.2,
-      "mean": 11.13,
-      "min": 10.4,
-      "sd": 0.7
+      "max": 16.73,
+      "mean": 11.49,
+      "min": 9.2,
+      "sd": 0.99
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
-      "cdark": 1.0,
-      "plague": 1.0,
+      "cdark": 1.02,
+      "plague": 1.01,
       "raise": 1.0
      },
      "deaths": 0,
@@ -1900,7 +1904,7 @@
      "mob": "beetle",
      "mobLv": 5,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 0,
       "mean": 0,
@@ -1908,17 +1912,17 @@
       "sd": 0.0
      },
      "ttk": {
-      "max": 13.7,
-      "mean": 13.34,
+      "max": 19.73,
+      "mean": 13.43,
       "min": 12.2,
-      "sd": 0.62
+      "sd": 1.01
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
-      "cdark": 1.0,
-      "plague": 1.0,
+      "cdark": 1.01,
+      "plague": 1.01,
       "raise": 1.0
      },
      "deaths": 0,
@@ -1932,7 +1936,7 @@
      "mob": "rat",
      "mobLv": 8,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 0,
       "mean": 0,
@@ -1940,18 +1944,18 @@
       "sd": 0.0
      },
      "ttk": {
-      "max": 12.2,
-      "mean": 11.03,
-      "min": 10.4,
-      "sd": 0.68
+      "max": 15.73,
+      "mean": 11.02,
+      "min": 9.2,
+      "sd": 0.87
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
-      "cdark": 1.0,
-      "mendb": 0.15,
-      "plague": 1.0,
+      "cdark": 1.02,
+      "mendb": 0.13,
+      "plague": 1.01,
       "raise": 1.0
      },
      "deaths": 0,
@@ -1965,7 +1969,7 @@
      "mob": "beetle",
      "mobLv": 8,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 0,
       "mean": 0,
@@ -1973,17 +1977,17 @@
       "sd": 0.0
      },
      "ttk": {
-      "max": 13.7,
+      "max": 18.73,
       "mean": 13.27,
       "min": 12.2,
-      "sd": 0.66
+      "sd": 0.92
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
-      "cdark": 1.0,
-      "plague": 1.0,
+      "cdark": 1.02,
+      "plague": 1.02,
       "raise": 1.0
      },
      "deaths": 0,
@@ -1997,7 +2001,7 @@
      "mob": "rat",
      "mobLv": 12,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 0,
       "mean": 0,
@@ -2005,17 +2009,18 @@
       "sd": 0.0
      },
      "ttk": {
-      "max": 12.2,
-      "mean": 10.8,
-      "min": 10.4,
-      "sd": 0.6
+      "max": 15.8,
+      "mean": 10.77,
+      "min": 9.2,
+      "sd": 0.76
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
-      "cdark": 1.0,
-      "plague": 1.0,
+      "cdark": 1.02,
+      "mendb": 0.03,
+      "plague": 1.02,
       "raise": 1.0
      },
      "deaths": 0,
@@ -2029,7 +2034,7 @@
      "mob": "beetle",
      "mobLv": 12,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 0,
       "mean": 0,
@@ -2037,144 +2042,144 @@
       "sd": 0.0
      },
      "ttk": {
-      "max": 13.7,
-      "mean": 13.19,
+      "max": 20.77,
+      "mean": 13.16,
       "min": 12.2,
-      "sd": 0.69
+      "sd": 1.14
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
-      "cdark": 2.0,
+      "cdark": 1.99,
       "dread": 1.0,
-      "mendb": 1.0,
-      "plague": 2.0,
+      "mendb": 0.94,
+      "plague": 2.05,
       "raise": 1.0,
-      "tap": 1.75
+      "tap": 1.65
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 15,
-      "mean": 0.75,
+      "max": 51,
+      "mean": 1.48,
       "min": 0,
-      "sd": 3.27
+      "sd": 6.29
      },
      "level": 8,
      "mob": "rat",
      "mobLv": 8,
      "n": 2,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 3,
-      "mean": 1.75,
+      "max": 4,
+      "mean": 1.65,
       "min": 1,
-      "sd": 0.54
+      "sd": 0.7
      },
      "ttk": {
-      "max": 23.0,
-      "mean": 21.26,
-      "min": 19.73,
-      "sd": 0.74
+      "max": 24.83,
+      "mean": 21.16,
+      "min": 17.6,
+      "sd": 1.07
      },
-     "wins": 20
+     "wins": 100
     }
    ],
-   "game_version": "v0.909",
-   "seeds": 20
+   "game_version": "v0.975",
+   "seeds": 100
   },
   "paladin": {
    "duels": [
     {
      "abilities": {
-      "pstrike": 6.85
+      "pstrike": 6.62
      },
      "deaths": 0,
      "dmg_taken": {
       "max": 19,
-      "mean": 11.45,
-      "min": 9,
-      "sd": 2.5
+      "mean": 11.11,
+      "min": 8,
+      "sd": 1.82
      },
      "level": 2,
      "mob": "rat",
      "mobLv": 2,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 9,
-      "mean": 6.85,
+      "mean": 6.62,
       "min": 6,
-      "sd": 0.85
+      "sd": 0.76
      },
      "ttk": {
       "max": 13.8,
-      "mean": 10.57,
+      "mean": 10.23,
       "min": 9.3,
-      "sd": 1.28
+      "sd": 1.14
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
-      "pstrike": 11.85
+      "pstrike": 11.82
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 35,
-      "mean": 26.8,
-      "min": 21,
-      "sd": 4.21
+      "max": 41,
+      "mean": 26.87,
+      "min": 20,
+      "sd": 4.12
      },
      "level": 2,
      "mob": "beetle",
      "mobLv": 2,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 13,
-      "mean": 11.85,
-      "min": 11,
-      "sd": 0.79
+      "max": 15,
+      "mean": 11.82,
+      "min": 10,
+      "sd": 0.92
      },
      "ttk": {
-      "max": 19.67,
-      "mean": 17.94,
-      "min": 16.67,
-      "sd": 1.19
+      "max": 22.67,
+      "mean": 17.9,
+      "min": 15.17,
+      "sd": 1.38
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
-      "hbash": 1.1,
-      "pstrike": 6.1
+      "hbash": 1.08,
+      "pstrike": 6.2
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 27,
-      "mean": 15.55,
+      "max": 29,
+      "mean": 16.18,
       "min": 12,
-      "sd": 3.85
+      "sd": 4.01
      },
      "level": 5,
      "mob": "rat",
      "mobLv": 5,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 8,
-      "mean": 6.1,
+      "mean": 6.2,
       "min": 5,
-      "sd": 0.7
+      "sd": 0.6
      },
      "ttk": {
       "max": 15.3,
-      "mean": 11.1,
+      "mean": 11.22,
       "min": 9.3,
-      "sd": 1.39
+      "sd": 1.18
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
@@ -2183,205 +2188,205 @@
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 52,
-      "mean": 41.85,
+      "max": 57,
+      "mean": 41.6,
       "min": 32,
-      "sd": 5.32
+      "sd": 5.23
      },
      "level": 5,
      "mob": "beetle",
      "mobLv": 5,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 14,
       "mean": 11.05,
       "min": 10,
-      "sd": 1.12
+      "sd": 0.89
      },
      "ttk": {
       "max": 24.17,
       "mean": 19.74,
-      "min": 18.17,
-      "sd": 1.68
+      "min": 18.1,
+      "sd": 1.33
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "consec": 1.0,
-      "hbash": 1.0,
-      "pstrike": 5.35,
-      "smiteu": 1.05
+      "hbash": 1.01,
+      "pstrike": 5.18,
+      "smiteu": 1.02
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 33,
-      "mean": 24,
-      "min": 17,
-      "sd": 4.68
+      "max": 39,
+      "mean": 22.72,
+      "min": 12,
+      "sd": 6.16
      },
      "level": 8,
      "mob": "rat",
      "mobLv": 8,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 6,
-      "mean": 5.35,
-      "min": 5,
-      "sd": 0.48
+      "max": 7,
+      "mean": 5.18,
+      "min": 4,
+      "sd": 0.61
      },
      "ttk": {
-      "max": 13.7,
-      "mean": 11.3,
-      "min": 10.7,
-      "sd": 0.87
+      "max": 16.7,
+      "mean": 11.01,
+      "min": 9.2,
+      "sd": 1.07
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "consec": 1.0,
-      "hbash": 2.05,
-      "pstrike": 9.25,
-      "smiteu": 2.05
+      "hbash": 2.01,
+      "pstrike": 9.09,
+      "smiteu": 2.01
      },
      "deaths": 0,
      "dmg_taken": {
       "max": 94,
-      "mean": 56.55,
-      "min": 40,
-      "sd": 12.86
+      "mean": 53.52,
+      "min": 36,
+      "sd": 10.53
      },
      "level": 8,
      "mob": "beetle",
      "mobLv": 8,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 12,
-      "mean": 9.25,
-      "min": 8,
-      "sd": 1.13
+      "mean": 9.09,
+      "min": 7,
+      "sd": 0.98
      },
      "ttk": {
       "max": 27.2,
-      "mean": 20.23,
-      "min": 18.2,
-      "sd": 2.14
+      "mean": 19.87,
+      "min": 16.7,
+      "sd": 1.59
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "consec": 1.0,
-      "hbash": 1.35,
-      "pstrike": 4.35,
-      "smiteu": 2.0
+      "hbash": 1.23,
+      "pstrike": 4.19,
+      "smiteu": 1.9
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 49,
-      "mean": 37.05,
-      "min": 28,
-      "sd": 6.33
+      "max": 59,
+      "mean": 35.06,
+      "min": 16,
+      "sd": 8.29
      },
      "level": 12,
      "mob": "rat",
      "mobLv": 12,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 6,
-      "mean": 4.35,
+      "mean": 4.19,
       "min": 4,
-      "sd": 0.65
+      "sd": 0.48
      },
      "ttk": {
       "max": 15.2,
-      "mean": 11.75,
-      "min": 10.7,
-      "sd": 1.58
+      "mean": 11.18,
+      "min": 9.2,
+      "sd": 1.41
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "consec": 1.0,
-      "hbash": 2.1,
-      "pstrike": 8.9,
-      "smiteu": 2.45
+      "hbash": 2.11,
+      "pstrike": 8.82,
+      "smiteu": 2.31
      },
      "deaths": 0,
      "dmg_taken": {
       "max": 121,
-      "mean": 74.2,
-      "min": 56,
-      "sd": 13.17
+      "mean": 71.68,
+      "min": 51,
+      "sd": 12.35
      },
      "level": 12,
      "mob": "beetle",
      "mobLv": 12,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 10,
-      "mean": 8.9,
+      "max": 11,
+      "mean": 8.82,
       "min": 8,
-      "sd": 0.44
+      "sd": 0.55
      },
      "ttk": {
-      "max": 24.2,
-      "mean": 20.38,
+      "max": 25.7,
+      "mean": 20.06,
       "min": 18.2,
-      "sd": 1.46
+      "sd": 1.64
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "consec": 1.0,
-      "hbash": 2.0,
-      "pstrike": 10.15,
-      "smiteu": 2.0
+      "hbash": 2.03,
+      "pstrike": 10.37,
+      "smiteu": 2.03
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 118,
-      "mean": 89.35,
-      "min": 73,
-      "sd": 11.74
+      "max": 122,
+      "mean": 91.98,
+      "min": 63,
+      "sd": 12.46
      },
      "level": 8,
      "mob": "rat",
      "mobLv": 8,
      "n": 2,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 11,
-      "mean": 10.15,
+      "max": 12,
+      "mean": 10.37,
       "min": 9,
-      "sd": 0.65
+      "sd": 0.78
      },
      "ttk": {
-      "max": 22.7,
-      "mean": 21.43,
+      "max": 27.2,
+      "mean": 21.85,
       "min": 19.7,
-      "sd": 0.98
+      "sd": 1.44
      },
-     "wins": 20
+     "wins": 100
     }
    ],
-   "game_version": "v0.909",
-   "seeds": 20
+   "game_version": "v0.975",
+   "seeds": 100
   },
   "ranger": {
    "duels": [
     {
      "abilities": {
       "ensnare": 1.0,
-      "shoot": 4.0
+      "shoot": 4.05
      },
      "deaths": 0,
      "dmg_taken": {
@@ -2394,89 +2399,89 @@
      "mob": "rat",
      "mobLv": 2,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 6,
-      "mean": 4,
+      "max": 7,
+      "mean": 4.05,
       "min": 3,
-      "sd": 0.63
-     },
-     "ttk": {
-      "max": 9.2,
-      "mean": 6.2,
-      "min": 4.7,
-      "sd": 0.95
-     },
-     "wins": 20
-    },
-    {
-     "abilities": {
-      "ensnare": 1.0,
-      "shoot": 6.95
-     },
-     "deaths": 0,
-     "dmg_taken": {
-      "max": 0,
-      "mean": 0,
-      "min": 0,
-      "sd": 0.0
-     },
-     "level": 2,
-     "mob": "beetle",
-     "mobLv": 2,
-     "n": 1,
-     "runs": 20,
-     "swings": {
-      "max": 9,
-      "mean": 6.95,
-      "min": 6,
-      "sd": 0.74
-     },
-     "ttk": {
-      "max": 13.7,
-      "mean": 10.62,
-      "min": 9.2,
-      "sd": 1.11
-     },
-     "wins": 20
-    },
-    {
-     "abilities": {
-      "ensnare": 1.0,
-      "mark": 1.05,
-      "shoot": 3.15
-     },
-     "deaths": 0,
-     "dmg_taken": {
-      "max": 0,
-      "mean": 0,
-      "min": 0,
-      "sd": 0.0
-     },
-     "level": 5,
-     "mob": "rat",
-     "mobLv": 5,
-     "n": 1,
-     "runs": 20,
-     "swings": {
-      "max": 5,
-      "mean": 3.15,
-      "min": 3,
-      "sd": 0.48
+      "sd": 0.67
      },
      "ttk": {
       "max": 10.7,
-      "mean": 6.5,
-      "min": 6.2,
-      "sd": 1.02
+      "mean": 6.27,
+      "min": 4.7,
+      "sd": 1.0
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "ensnare": 1.0,
-      "mark": 1.05,
-      "shoot": 5.85
+      "shoot": 7.11
+     },
+     "deaths": 0,
+     "dmg_taken": {
+      "max": 0,
+      "mean": 0,
+      "min": 0,
+      "sd": 0.0
+     },
+     "level": 2,
+     "mob": "beetle",
+     "mobLv": 2,
+     "n": 1,
+     "runs": 100,
+     "swings": {
+      "max": 10,
+      "mean": 7.11,
+      "min": 6,
+      "sd": 0.84
+     },
+     "ttk": {
+      "max": 15.2,
+      "mean": 10.86,
+      "min": 9.2,
+      "sd": 1.25
+     },
+     "wins": 100
+    },
+    {
+     "abilities": {
+      "ensnare": 1.0,
+      "mark": 1.02,
+      "shoot": 3.22
+     },
+     "deaths": 0,
+     "dmg_taken": {
+      "max": 0,
+      "mean": 0,
+      "min": 0,
+      "sd": 0.0
+     },
+     "level": 5,
+     "mob": "rat",
+     "mobLv": 5,
+     "n": 1,
+     "runs": 100,
+     "swings": {
+      "max": 5,
+      "mean": 3.22,
+      "min": 2,
+      "sd": 0.5
+     },
+     "ttk": {
+      "max": 10.7,
+      "mean": 6.56,
+      "min": 4.7,
+      "sd": 0.85
+     },
+     "wins": 100
+    },
+    {
+     "abilities": {
+      "ensnare": 1.0,
+      "mark": 1.02,
+      "shoot": 6.03
      },
      "deaths": 0,
      "dmg_taken": {
@@ -2489,26 +2494,26 @@
      "mob": "beetle",
      "mobLv": 5,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 7,
-      "mean": 5.85,
+      "max": 8,
+      "mean": 6.03,
       "min": 5,
-      "sd": 0.57
+      "sd": 0.66
      },
      "ttk": {
       "max": 13.7,
-      "mean": 10.55,
+      "mean": 10.77,
       "min": 9.2,
       "sd": 1.05
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "ensnare": 1.0,
-      "mark": 1.1,
-      "shoot": 3.35,
+      "mark": 1.04,
+      "shoot": 3.22,
       "trap": 1.0
      },
      "deaths": 0,
@@ -2522,26 +2527,26 @@
      "mob": "rat",
      "mobLv": 8,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 4,
-      "mean": 3.35,
+      "max": 5,
+      "mean": 3.22,
       "min": 3,
-      "sd": 0.48
+      "sd": 0.46
      },
      "ttk": {
       "max": 10.5,
-      "mean": 8.18,
+      "mean": 7.89,
       "min": 7.5,
-      "sd": 0.88
+      "sd": 0.75
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "ensnare": 1.0,
-      "mark": 1.1,
-      "shoot": 6.35,
+      "mark": 1.04,
+      "shoot": 6.18,
       "trap": 1.0
      },
      "deaths": 0,
@@ -2555,27 +2560,27 @@
      "mob": "beetle",
      "mobLv": 8,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 7,
-      "mean": 6.35,
+      "max": 8,
+      "mean": 6.18,
       "min": 5,
       "sd": 0.57
      },
      "ttk": {
-      "max": 13.5,
-      "mean": 12.67,
+      "max": 15.0,
+      "mean": 12.33,
       "min": 10.5,
-      "sd": 0.88
+      "sd": 0.89
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "ensnare": 1.0,
-      "mark": 1.1,
+      "mark": 1.04,
       "rapid": 1.0,
-      "shoot": 3.35,
+      "shoot": 3.25,
       "trap": 1.0
      },
      "deaths": 0,
@@ -2589,25 +2594,25 @@
      "mob": "rat",
      "mobLv": 12,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 5,
-      "mean": 3.35,
+      "mean": 3.25,
       "min": 3,
-      "sd": 0.57
+      "sd": 0.5
      },
      "ttk": {
       "max": 9.8,
-      "mean": 7.95,
+      "mean": 7.79,
       "min": 7.53,
-      "sd": 0.65
+      "sd": 0.5
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
-      "ensnare": 1.0,
-      "mark": 1.15,
+      "ensnare": 1.01,
+      "mark": 1.05,
       "rapid": 1.0,
       "shoot": 6.2,
       "trap": 1.0
@@ -2623,26 +2628,26 @@
      "mob": "beetle",
      "mobLv": 12,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 7,
+      "max": 10,
       "mean": 6.2,
       "min": 5,
-      "sd": 0.68
+      "sd": 0.72
      },
      "ttk": {
-      "max": 15.07,
-      "mean": 10.32,
+      "max": 15.1,
+      "mean": 10.14,
       "min": 9.07,
-      "sd": 1.28
+      "sd": 0.99
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
-      "ensnare": 1.9,
-      "mark": 2.0,
-      "shoot": 6.55,
+      "ensnare": 1.88,
+      "mark": 2.09,
+      "shoot": 6.49,
       "trap": 1.0
      },
      "deaths": 0,
@@ -2656,24 +2661,24 @@
      "mob": "rat",
      "mobLv": 8,
      "n": 2,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 9,
-      "mean": 6.55,
-      "min": 6,
-      "sd": 0.86
+      "mean": 6.49,
+      "min": 5,
+      "sd": 0.73
      },
      "ttk": {
       "max": 24.03,
-      "mean": 16.58,
-      "min": 13.5,
-      "sd": 2.99
+      "mean": 16.46,
+      "min": 12.0,
+      "sd": 2.77
      },
-     "wins": 20
+     "wins": 100
     }
    ],
-   "game_version": "v0.909",
-   "seeds": 20
+   "game_version": "v0.975",
+   "seeds": 100
   },
   "rogue": {
    "duels": [
@@ -2681,129 +2686,129 @@
      "abilities": {
       "backstab": 1.0,
       "hide": 1.0,
-      "stab": 1.45
+      "stab": 1.34
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 7,
-      "mean": 2.7,
+      "max": 8,
+      "mean": 2.68,
       "min": 0,
-      "sd": 1.95
+      "sd": 1.82
      },
      "level": 2,
      "mob": "rat",
      "mobLv": 2,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 2,
-      "mean": 1.45,
-      "min": 1,
-      "sd": 0.5
+      "mean": 1.34,
+      "min": 0,
+      "sd": 0.51
      },
      "ttk": {
-      "max": 6.07,
-      "mean": 5.06,
-      "min": 3.83,
-      "sd": 0.63
+      "max": 6.53,
+      "mean": 4.93,
+      "min": 2.43,
+      "sd": 0.73
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "backstab": 1.0,
       "hide": 1.0,
-      "stab": 6.6
+      "stab": 6.48
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 24,
-      "mean": 17.95,
-      "min": 8,
-      "sd": 4.13
+      "max": 25,
+      "mean": 16.56,
+      "min": 4,
+      "sd": 4.79
      },
      "level": 2,
      "mob": "beetle",
      "mobLv": 2,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 8,
-      "mean": 6.6,
-      "min": 5,
-      "sd": 0.66
+      "mean": 6.48,
+      "min": 4,
+      "sd": 0.77
      },
      "ttk": {
-      "max": 14.53,
-      "mean": 12.7,
-      "min": 10.8,
-      "sd": 0.87
+      "max": 14.67,
+      "mean": 12.5,
+      "min": 8.83,
+      "sd": 1.05
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "backstab": 1.0,
       "hide": 1.0,
-      "stab": 1.0
+      "stab": 0.86
      },
      "deaths": 0,
      "dmg_taken": {
       "max": 8,
-      "mean": 3.7,
+      "mean": 3.77,
       "min": 0,
-      "sd": 3.1
+      "sd": 3.19
      },
      "level": 5,
      "mob": "rat",
      "mobLv": 5,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 2,
-      "mean": 1,
+      "mean": 0.86,
       "min": 0,
       "sd": 0.45
      },
      "ttk": {
-      "max": 5.63,
-      "mean": 4.36,
-      "min": 2.63,
-      "sd": 0.67
+      "max": 5.77,
+      "mean": 4.14,
+      "min": 2.37,
+      "sd": 0.8
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "backstab": 1.0,
       "hide": 1.0,
-      "stab": 6.2
+      "stab": 6.1
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 41,
-      "mean": 28.85,
-      "min": 14,
-      "sd": 6.42
+      "max": 42,
+      "mean": 26.33,
+      "min": 7,
+      "sd": 7.87
      },
      "level": 5,
      "mob": "beetle",
      "mobLv": 5,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 7,
-      "mean": 6.2,
-      "min": 5,
-      "sd": 0.51
-     },
-     "ttk": {
-      "max": 13.47,
-      "mean": 12.1,
-      "min": 10.8,
+      "max": 8,
+      "mean": 6.1,
+      "min": 4,
       "sd": 0.67
      },
-     "wins": 20
+     "ttk": {
+      "max": 14.3,
+      "mean": 11.95,
+      "min": 8.4,
+      "sd": 0.97
+     },
+     "wins": 100
     },
     {
      "abilities": {
@@ -2811,158 +2816,159 @@
       "evade": 0.6,
       "gouge": 0.6,
       "hide": 1.0,
-      "stab": 0.55
+      "stab": 0.37
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 11,
-      "mean": 3.65,
+      "max": 12,
+      "mean": 4.09,
       "min": 0,
-      "sd": 4.53
+      "sd": 4.62
      },
      "level": 8,
      "mob": "rat",
      "mobLv": 8,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 2,
-      "mean": 0.55,
+      "mean": 0.37,
       "min": 0,
-      "sd": 0.59
+      "sd": 0.5
      },
      "ttk": {
       "max": 8.63,
-      "mean": 5.34,
-      "min": 2.3,
-      "sd": 2.22
+      "mean": 5.05,
+      "min": 2.27,
+      "sd": 2.07
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
-      "backstab": 1.0,
+      "backstab": 1.01,
       "evade": 1.0,
-      "gouge": 1.1,
+      "gouge": 1.05,
       "hide": 1.0,
-      "stab": 5.7
+      "stab": 5.51
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 53,
-      "mean": 28.9,
-      "min": 19,
-      "sd": 9.62
+      "max": 60,
+      "mean": 28.96,
+      "min": 8,
+      "sd": 9.58
      },
      "level": 8,
      "mob": "beetle",
      "mobLv": 8,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 7,
-      "mean": 5.7,
-      "min": 5,
-      "sd": 0.56
+      "mean": 5.51,
+      "min": 3,
+      "sd": 0.64
      },
      "ttk": {
       "max": 17.97,
-      "mean": 14.5,
-      "min": 12.87,
-      "sd": 1.12
+      "mean": 14.18,
+      "min": 10.27,
+      "sd": 1.1
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
-      "backstab": 1.0,
-      "evade": 0.55,
-      "gouge": 0.55,
+      "backstab": 1.19,
+      "evade": 0.5,
+      "gouge": 0.5,
       "hide": 1.0,
-      "rend": 0.25,
-      "stab": 0.25
+      "rend": 0.23,
+      "stab": 0.04
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 16,
-      "mean": 4.55,
+      "max": 17,
+      "mean": 4.82,
       "min": 0,
-      "sd": 6.3
+      "sd": 6.42
      },
      "level": 12,
      "mob": "rat",
      "mobLv": 12,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 1,
-      "mean": 0.25,
+      "mean": 0.04,
       "min": 0,
-      "sd": 0.43
+      "sd": 0.2
      },
      "ttk": {
-      "max": 9.07,
-      "mean": 5.08,
-      "min": 2.3,
-      "sd": 2.44
+      "max": 9.3,
+      "mean": 4.87,
+      "min": 2.27,
+      "sd": 2.45
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
-      "backstab": 1.05,
+      "backstab": 1.93,
       "evade": 1.0,
-      "gouge": 1.1,
+      "gouge": 1.0,
       "hide": 1.0,
-      "rend": 1.05,
-      "stab": 3.95
+      "rend": 1.0,
+      "stab": 0.56
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 78,
-      "mean": 26.25,
+      "max": 50,
+      "mean": 14.17,
       "min": 0,
-      "sd": 16.67
+      "sd": 9.96
      },
      "level": 12,
      "mob": "beetle",
      "mobLv": 12,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 6,
-      "mean": 3.95,
-      "min": 3,
-      "sd": 0.59
+      "max": 4,
+      "mean": 0.56,
+      "min": 0,
+      "sd": 1.14
      },
      "ttk": {
-      "max": 19.03,
-      "mean": 13.32,
-      "min": 11.73,
-      "sd": 1.55
+      "max": 13.5,
+      "mean": 10.31,
+      "min": 8.27,
+      "sd": 1.13
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
-      "backstab": 1.25,
+      "backstab": 1.2,
       "evade": 1.0,
-      "gouge": 1.25,
+      "gouge": 1.4,
       "hide": 1.0,
+      "knife": 0.01,
       "stab": 5.95
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 40,
-      "mean": 27.85,
-      "min": 15,
-      "sd": 7.79
+      "max": 54,
+      "mean": 28.85,
+      "min": 0,
+      "sd": 10.46
      },
      "level": 8,
      "mob": "rat",
      "mobLv": 8,
      "n": 2,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 6,
       "mean": 5.95,
@@ -2970,83 +2976,83 @@
       "sd": 0.22
      },
      "ttk": {
-      "max": 17.77,
-      "mean": 15.54,
-      "min": 13.63,
-      "sd": 1.27
+      "max": 18.33,
+      "mean": 15.72,
+      "min": 13.27,
+      "sd": 1.17
      },
-     "wins": 20
+     "wins": 100
     }
    ],
-   "game_version": "v0.909",
-   "seeds": 20
+   "game_version": "v0.975",
+   "seeds": 100
   },
   "shadowknight": {
    "duels": [
     {
      "abilities": {
-      "sstrike": 5.85
+      "sstrike": 5.47
      },
      "deaths": 0,
      "dmg_taken": {
       "max": 18,
-      "mean": 12.1,
+      "mean": 11.46,
       "min": 8,
-      "sd": 2.51
+      "sd": 2.17
      },
      "level": 2,
      "mob": "rat",
      "mobLv": 2,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 8,
-      "mean": 5.85,
+      "mean": 5.47,
       "min": 5,
-      "sd": 0.85
+      "sd": 0.7
      },
      "ttk": {
       "max": 12.3,
-      "mean": 9.07,
-      "min": 7.8,
-      "sd": 1.28
+      "mean": 8.5,
+      "min": 7.77,
+      "sd": 1.05
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
-      "siphon": 0.95,
+      "siphon": 0.92,
       "sstrike": 9.15
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 35,
-      "mean": 28.2,
-      "min": 24,
-      "sd": 2.69
+      "max": 37,
+      "mean": 28.94,
+      "min": 22,
+      "sd": 3.15
      },
      "level": 2,
      "mob": "beetle",
      "mobLv": 2,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 11,
+      "max": 12,
       "mean": 9.15,
       "min": 8,
-      "sd": 0.85
+      "sd": 0.84
      },
      "ttk": {
-      "max": 18.17,
-      "mean": 15.32,
+      "max": 19.67,
+      "mean": 15.27,
       "min": 13.67,
-      "sd": 1.33
+      "sd": 1.35
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
-      "disease": 1.0,
+      "disease": 1.01,
       "minion": 1.0
      },
      "deaths": 0,
@@ -3060,7 +3066,7 @@
      "mob": "rat",
      "mobLv": 5,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 0,
       "mean": 0,
@@ -3068,48 +3074,48 @@
       "sd": 0.0
      },
      "ttk": {
-      "max": 15.2,
-      "mean": 14.99,
+      "max": 18.43,
+      "mean": 15.09,
       "min": 12.2,
-      "sd": 0.69
+      "sd": 0.6
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
-      "disease": 1.1,
+      "disease": 1.06,
       "minion": 1.0,
-      "sstrike": 1.1
+      "sstrike": 1.18
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 0,
-      "mean": 0,
+      "max": 9,
+      "mean": 0.41,
       "min": 0,
-      "sd": 0.0
+      "sd": 1.66
      },
      "level": 5,
      "mob": "beetle",
      "mobLv": 5,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 2,
-      "mean": 1.1,
+      "max": 3,
+      "mean": 1.18,
       "min": 0,
-      "sd": 0.44
+      "sd": 0.52
      },
      "ttk": {
-      "max": 20.7,
-      "mean": 18.15,
+      "max": 22.2,
+      "mean": 18.03,
       "min": 15.27,
-      "sd": 1.15
+      "sd": 0.95
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
-      "disease": 1.0,
+      "disease": 1.01,
       "minion": 1.0
      },
      "deaths": 0,
@@ -3123,7 +3129,7 @@
      "mob": "rat",
      "mobLv": 8,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 0,
       "mean": 0,
@@ -3131,48 +3137,48 @@
       "sd": 0.0
      },
      "ttk": {
-      "max": 15.2,
-      "mean": 14.93,
+      "max": 17.6,
+      "mean": 14.95,
       "min": 12.2,
-      "sd": 0.72
+      "sd": 0.66
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
-      "disease": 1.0,
+      "disease": 1.01,
       "minion": 1.0,
-      "sstrike": 0.4
+      "sstrike": 0.58
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 0,
-      "mean": 0,
+      "max": 8,
+      "mean": 0.08,
       "min": 0,
-      "sd": 0.0
+      "sd": 0.8
      },
      "level": 8,
      "mob": "beetle",
      "mobLv": 8,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 2,
-      "mean": 0.4,
+      "max": 3,
+      "mean": 0.58,
       "min": 0,
-      "sd": 0.58
+      "sd": 0.6
      },
      "ttk": {
-      "max": 19.27,
-      "mean": 18.17,
+      "max": 20.27,
+      "mean": 18.23,
       "min": 15.9,
-      "sd": 0.58
+      "sd": 0.6
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
-      "disease": 1.0,
+      "disease": 1.02,
       "minion": 1.0
      },
      "deaths": 0,
@@ -3186,7 +3192,7 @@
      "mob": "rat",
      "mobLv": 12,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 0,
       "mean": 0,
@@ -3194,391 +3200,394 @@
       "sd": 0.0
      },
      "ttk": {
-      "max": 15.2,
-      "mean": 14.81,
+      "max": 21.2,
+      "mean": 14.87,
       "min": 12.2,
-      "sd": 0.77
+      "sd": 0.94
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
-      "disease": 1.0,
-      "minion": 1.0
+      "disease": 1.02,
+      "minion": 1.0,
+      "sstrike": 0.09
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 0,
-      "mean": 0,
+      "max": 18,
+      "mean": 0.18,
       "min": 0,
-      "sd": 0.0
+      "sd": 1.79
      },
      "level": 12,
      "mob": "beetle",
      "mobLv": 12,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 0,
-      "mean": 0,
+      "max": 3,
+      "mean": 0.09,
       "min": 0,
-      "sd": 0.0
+      "sd": 0.4
      },
      "ttk": {
-      "max": 19.5,
-      "mean": 18.15,
+      "max": 24.27,
+      "mean": 18.34,
       "min": 15.9,
-      "sd": 0.59
+      "sd": 0.79
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
-      "disease": 2.0,
+      "disease": 2.02,
       "minion": 1.0,
-      "siphon": 1.05,
-      "sstrike": 3.45
+      "siphon": 1.07,
+      "sstrike": 3.4
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 70,
-      "mean": 55.45,
-      "min": 51,
-      "sd": 3.92
+      "max": 79,
+      "mean": 56.2,
+      "min": 50,
+      "sd": 5.47
      },
      "level": 8,
      "mob": "rat",
      "mobLv": 8,
      "n": 2,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 4,
-      "mean": 3.45,
-      "min": 3,
-      "sd": 0.5
+      "mean": 3.4,
+      "min": 2,
+      "sd": 0.53
      },
      "ttk": {
-      "max": 21.23,
-      "mean": 20.61,
-      "min": 19.7,
-      "sd": 0.74
+      "max": 23.27,
+      "mean": 20.66,
+      "min": 18.23,
+      "sd": 0.93
      },
-     "wins": 20
+     "wins": 100
     }
    ],
-   "game_version": "v0.909",
-   "seeds": 20
+   "game_version": "v0.975",
+   "seeds": 100
   },
   "shaman": {
    "duels": [
     {
      "abilities": {
-      "jab": 6.3,
-      "sicken": 1.05
+      "jab": 6.34,
+      "sicken": 1.02
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 21,
-      "mean": 17.3,
+      "max": 26,
+      "mean": 17.59,
       "min": 13,
-      "sd": 2.3
+      "sd": 2.66
      },
      "level": 2,
      "mob": "rat",
      "mobLv": 2,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 8,
-      "mean": 6.3,
+      "max": 9,
+      "mean": 6.34,
       "min": 6,
-      "sd": 0.56
-     },
-     "ttk": {
-      "max": 13.7,
-      "mean": 9.72,
-      "min": 9.2,
-      "sd": 1.09
-     },
-     "wins": 20
-    },
-    {
-     "abilities": {
-      "jab": 8.45,
-      "sicken": 1.05
-     },
-     "deaths": 0,
-     "dmg_taken": {
-      "max": 38,
-      "mean": 27.95,
-      "min": 22,
-      "sd": 4.62
-     },
-     "level": 2,
-     "mob": "beetle",
-     "mobLv": 2,
-     "n": 1,
-     "runs": 20,
-     "swings": {
-      "max": 11,
-      "mean": 8.45,
-      "min": 8,
-      "sd": 0.86
-     },
-     "ttk": {
-      "max": 18.2,
-      "mean": 12.95,
-      "min": 12.2,
-      "sd": 1.54
-     },
-     "wins": 20
-    },
-    {
-     "abilities": {
-      "jab": 4.45,
-      "sicken": 1.05,
-      "swarm": 1.0
-     },
-     "deaths": 0,
-     "dmg_taken": {
-      "max": 37,
-      "mean": 25.5,
-      "min": 19,
-      "sd": 5.08
-     },
-     "level": 5,
-     "mob": "rat",
-     "mobLv": 5,
-     "n": 1,
-     "runs": 20,
-     "swings": {
-      "max": 6,
-      "mean": 4.45,
-      "min": 4,
-      "sd": 0.59
-     },
-     "ttk": {
-      "max": 10.7,
-      "mean": 8.45,
-      "min": 7.7,
-      "sd": 1.01
-     },
-     "wins": 20
-    },
-    {
-     "abilities": {
-      "jab": 5.15,
-      "sicken": 1.05,
-      "swarm": 1.0
-     },
-     "deaths": 0,
-     "dmg_taken": {
-      "max": 49,
-      "mean": 35.8,
-      "min": 29,
-      "sd": 4.71
-     },
-     "level": 5,
-     "mob": "beetle",
-     "mobLv": 5,
-     "n": 1,
-     "runs": 20,
-     "swings": {
-      "max": 6,
-      "mean": 5.15,
-      "min": 5,
-      "sd": 0.36
-     },
-     "ttk": {
-      "max": 13.7,
-      "mean": 9.57,
-      "min": 9.2,
-      "sd": 1.05
-     },
-     "wins": 20
-    },
-    {
-     "abilities": {
-      "drowsy": 1.0,
-      "jab": 3.3,
-      "sicken": 1.05,
-      "swarm": 1.05,
-      "totem": 1.0
-     },
-     "deaths": 0,
-     "dmg_taken": {
-      "max": 48,
-      "mean": 33.65,
-      "min": 27,
-      "sd": 4.98
-     },
-     "level": 8,
-     "mob": "rat",
-     "mobLv": 8,
-     "n": 1,
-     "runs": 20,
-     "swings": {
-      "max": 5,
-      "mean": 3.3,
-      "min": 3,
-      "sd": 0.56
-     },
-     "ttk": {
-      "max": 13.7,
-      "mean": 9.87,
-      "min": 9.2,
-      "sd": 1.21
-     },
-     "wins": 20
-    },
-    {
-     "abilities": {
-      "drowsy": 1.0,
-      "jab": 4.2,
-      "sicken": 1.05,
-      "swarm": 1.05,
-      "totem": 1.0
-     },
-     "deaths": 0,
-     "dmg_taken": {
-      "max": 58,
-      "mean": 41.9,
-      "min": 32,
-      "sd": 7.36
-     },
-     "level": 8,
-     "mob": "beetle",
-     "mobLv": 8,
-     "n": 1,
-     "runs": 20,
-     "swings": {
-      "max": 6,
-      "mean": 4.2,
-      "min": 3,
-      "sd": 0.68
+      "sd": 0.62
      },
      "ttk": {
       "max": 15.2,
-      "mean": 11.3,
-      "min": 10.67,
-      "sd": 1.1
+      "mean": 9.74,
+      "min": 9.2,
+      "sd": 1.05
      },
-     "wins": 20
+     "wins": 100
+    },
+    {
+     "abilities": {
+      "jab": 8.39,
+      "sicken": 1.03
+     },
+     "deaths": 0,
+     "dmg_taken": {
+      "max": 54,
+      "mean": 28.27,
+      "min": 22,
+      "sd": 4.89
+     },
+     "level": 2,
+     "mob": "beetle",
+     "mobLv": 2,
+     "n": 1,
+     "runs": 100,
+     "swings": {
+      "max": 13,
+      "mean": 8.39,
+      "min": 7,
+      "sd": 0.87
+     },
+     "ttk": {
+      "max": 22.7,
+      "mean": 12.83,
+      "min": 10.7,
+      "sd": 1.53
+     },
+     "wins": 100
+    },
+    {
+     "abilities": {
+      "jab": 4.37,
+      "sicken": 1.02,
+      "swarm": 1.01
+     },
+     "deaths": 0,
+     "dmg_taken": {
+      "max": 40,
+      "mean": 24.93,
+      "min": 17,
+      "sd": 4.51
+     },
+     "level": 5,
+     "mob": "rat",
+     "mobLv": 5,
+     "n": 1,
+     "runs": 100,
+     "swings": {
+      "max": 7,
+      "mean": 4.37,
+      "min": 4,
+      "sd": 0.56
+     },
+     "ttk": {
+      "max": 13.7,
+      "mean": 8.3,
+      "min": 7.7,
+      "sd": 0.97
+     },
+     "wins": 100
+    },
+    {
+     "abilities": {
+      "jab": 5.12,
+      "sheal": 0.03,
+      "sicken": 1.02,
+      "swarm": 1.02
+     },
+     "deaths": 0,
+     "dmg_taken": {
+      "max": 53,
+      "mean": 36.88,
+      "min": 29,
+      "sd": 5.07
+     },
+     "level": 5,
+     "mob": "beetle",
+     "mobLv": 5,
+     "n": 1,
+     "runs": 100,
+     "swings": {
+      "max": 7,
+      "mean": 5.12,
+      "min": 5,
+      "sd": 0.38
+     },
+     "ttk": {
+      "max": 18.2,
+      "mean": 9.69,
+      "min": 9.2,
+      "sd": 1.53
+     },
+     "wins": 100
     },
     {
      "abilities": {
       "drowsy": 1.0,
-      "jab": 3.05,
-      "sicken": 1.05,
-      "swarm": 1.0,
+      "jab": 3.23,
+      "sicken": 1.03,
+      "swarm": 1.05,
+      "totem": 1.0
+     },
+     "deaths": 0,
+     "dmg_taken": {
+      "max": 60,
+      "mean": 33.45,
+      "min": 26,
+      "sd": 6.11
+     },
+     "level": 8,
+     "mob": "rat",
+     "mobLv": 8,
+     "n": 1,
+     "runs": 100,
+     "swings": {
+      "max": 5,
+      "mean": 3.23,
+      "min": 3,
+      "sd": 0.51
+     },
+     "ttk": {
+      "max": 15.2,
+      "mean": 9.75,
+      "min": 9.2,
+      "sd": 1.15
+     },
+     "wins": 100
+    },
+    {
+     "abilities": {
+      "drowsy": 1.01,
+      "jab": 4.19,
+      "sheal": 0.01,
+      "sicken": 1.03,
+      "swarm": 1.05,
+      "totem": 1.0
+     },
+     "deaths": 0,
+     "dmg_taken": {
+      "max": 69,
+      "mean": 42.03,
+      "min": 31,
+      "sd": 8.37
+     },
+     "level": 8,
+     "mob": "beetle",
+     "mobLv": 8,
+     "n": 1,
+     "runs": 100,
+     "swings": {
+      "max": 6,
+      "mean": 4.19,
+      "min": 3,
+      "sd": 0.54
+     },
+     "ttk": {
+      "max": 18.2,
+      "mean": 11.25,
+      "min": 9.2,
+      "sd": 1.35
+     },
+     "wins": 100
+    },
+    {
+     "abilities": {
+      "drowsy": 1.0,
+      "jab": 3.17,
+      "sicken": 1.03,
+      "swarm": 1.04,
       "totem": 1.0,
       "ward": 1.0
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 49,
-      "mean": 37.45,
-      "min": 31,
-      "sd": 5.61
+      "max": 59,
+      "mean": 36.75,
+      "min": 28,
+      "sd": 5.26
      },
      "level": 12,
      "mob": "rat",
      "mobLv": 12,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 4,
-      "mean": 3.05,
+      "max": 5,
+      "mean": 3.17,
       "min": 3,
-      "sd": 0.22
+      "sd": 0.43
      },
      "ttk": {
-      "max": 12.2,
-      "mean": 9.35,
+      "max": 13.7,
+      "mean": 9.57,
       "min": 9.2,
-      "sd": 0.65
+      "sd": 0.93
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
-      "drowsy": 1.05,
-      "jab": 3.9,
-      "sicken": 1.05,
-      "swarm": 1.0,
+      "drowsy": 1.02,
+      "jab": 4.03,
+      "sicken": 1.03,
+      "swarm": 1.04,
       "totem": 1.0,
       "ward": 1.0
      },
      "deaths": 0,
      "dmg_taken": {
       "max": 71,
-      "mean": 45,
-      "min": 34,
-      "sd": 9.72
+      "mean": 44.4,
+      "min": 33,
+      "sd": 7.32
      },
      "level": 12,
      "mob": "beetle",
      "mobLv": 12,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 4,
-      "mean": 3.9,
+      "max": 6,
+      "mean": 4.03,
       "min": 3,
-      "sd": 0.3
+      "sd": 0.57
      },
      "ttk": {
-      "max": 12.2,
-      "mean": 10.77,
+      "max": 15.2,
+      "mean": 11.03,
       "min": 9.2,
-      "sd": 0.58
+      "sd": 0.92
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
-      "drowsy": 2.0,
-      "jab": 2.35,
-      "sicken": 2.15,
-      "swarm": 2.15,
-      "totem": 1.0
+      "drowsy": 2.01,
+      "jab": 2.16,
+      "sicken": 2.14,
+      "swarm": 2.13,
+      "totem": 1.01
      },
      "deaths": 0,
      "dmg_taken": {
-      "max": 25,
-      "mean": 11.35,
-      "min": 8,
-      "sd": 3.51
+      "max": 34,
+      "mean": 10.99,
+      "min": 0,
+      "sd": 3.63
      },
      "level": 8,
      "mob": "rat",
      "mobLv": 8,
      "n": 2,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 3,
-      "mean": 2.35,
-      "min": 2,
-      "sd": 0.48
+      "mean": 2.16,
+      "min": 1,
+      "sd": 0.42
      },
      "ttk": {
-      "max": 27.2,
-      "mean": 21.24,
-      "min": 20.07,
-      "sd": 1.86
+      "max": 35.7,
+      "mean": 21.1,
+      "min": 18.57,
+      "sd": 1.99
      },
-     "wins": 20
+     "wins": 100
     }
    ],
-   "game_version": "v0.909",
-   "seeds": 20
+   "game_version": "v0.975",
+   "seeds": 100
   },
   "wizard": {
    "duels": [
     {
      "abilities": {
       "freeze": 1.0,
-      "frost": 6.2
+      "frost": 6.15
      },
      "deaths": 0,
      "dmg_taken": {
@@ -3591,25 +3600,25 @@
      "mob": "rat",
      "mobLv": 2,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 7,
-      "mean": 6.2,
+      "max": 8,
+      "mean": 6.15,
       "min": 5,
-      "sd": 0.6
+      "sd": 0.59
      },
      "ttk": {
-      "max": 10.7,
-      "mean": 9.5,
+      "max": 12.2,
+      "mean": 9.42,
       "min": 7.7,
-      "sd": 0.9
+      "sd": 0.88
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
-      "freeze": 1.55,
-      "frost": 10.7
+      "freeze": 1.61,
+      "frost": 10.8
      },
      "deaths": 0,
      "dmg_taken": {
@@ -3622,26 +3631,26 @@
      "mob": "beetle",
      "mobLv": 2,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 12,
-      "mean": 10.7,
+      "max": 13,
+      "mean": 10.8,
       "min": 9,
-      "sd": 0.84
+      "sd": 0.88
      },
      "ttk": {
-      "max": 19.7,
-      "mean": 17.08,
+      "max": 21.2,
+      "mean": 17.32,
       "min": 13.7,
-      "sd": 1.95
+      "sd": 1.98
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "freeze": 1.0,
-      "frost": 2.9,
-      "shatter": 0.95
+      "frost": 2.7,
+      "shatter": 0.97
      },
      "deaths": 0,
      "dmg_taken": {
@@ -3654,26 +3663,26 @@
      "mob": "rat",
      "mobLv": 5,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 6,
-      "mean": 2.9,
+      "mean": 2.7,
       "min": 2,
       "sd": 1.04
      },
      "ttk": {
-      "max": 9.2,
-      "mean": 5.97,
+      "max": 10.7,
+      "mean": 5.7,
       "min": 4.7,
-      "sd": 1.36
+      "sd": 1.44
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
-      "freeze": 1.2,
-      "frost": 7.25,
-      "shatter": 1.15
+      "freeze": 1.11,
+      "frost": 7.1,
+      "shatter": 1.08
      },
      "deaths": 0,
      "dmg_taken": {
@@ -3686,27 +3695,27 @@
      "mob": "beetle",
      "mobLv": 5,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 9,
-      "mean": 7.25,
-      "min": 6,
-      "sd": 0.94
+      "mean": 7.1,
+      "min": 5,
+      "sd": 0.84
      },
      "ttk": {
       "max": 16.7,
-      "mean": 13.1,
-      "min": 10.7,
-      "sd": 2.14
+      "mean": 12.63,
+      "min": 9.2,
+      "sd": 1.79
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "fireball": 1.0,
-      "freeze": 1.0,
-      "frost": 2.1,
-      "shatter": 0.95
+      "freeze": 0.94,
+      "frost": 2.02,
+      "shatter": 0.91
      },
      "deaths": 0,
      "dmg_taken": {
@@ -3719,27 +3728,27 @@
      "mob": "rat",
      "mobLv": 8,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 3,
-      "mean": 2.1,
+      "max": 4,
+      "mean": 2.02,
       "min": 1,
-      "sd": 0.44
+      "sd": 0.47
      },
      "ttk": {
-      "max": 8.2,
-      "mean": 6.77,
-      "min": 5.2,
-      "sd": 0.58
+      "max": 9.7,
+      "mean": 6.51,
+      "min": 3.7,
+      "sd": 0.96
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "fireball": 1.0,
-      "freeze": 1.1,
-      "frost": 4.95,
-      "shatter": 1.05
+      "freeze": 1.05,
+      "frost": 4.75,
+      "shatter": 1.01
      },
      "deaths": 0,
      "dmg_taken": {
@@ -3752,27 +3761,27 @@
      "mob": "beetle",
      "mobLv": 8,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 8,
-      "mean": 4.95,
-      "min": 3,
-      "sd": 1.36
+      "mean": 4.75,
+      "min": 2,
+      "sd": 1.1
      },
      "ttk": {
       "max": 17.2,
-      "mean": 11.35,
-      "min": 8.2,
-      "sd": 2.51
+      "mean": 10.92,
+      "min": 6.7,
+      "sd": 1.93
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "fireball": 1.0,
-      "freeze": 1.0,
-      "frost": 2.1,
-      "shatter": 0.95
+      "freeze": 0.94,
+      "frost": 2.02,
+      "shatter": 0.91
      },
      "deaths": 0,
      "dmg_taken": {
@@ -3785,27 +3794,27 @@
      "mob": "rat",
      "mobLv": 12,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 3,
-      "mean": 2.1,
+      "max": 4,
+      "mean": 2.02,
       "min": 1,
-      "sd": 0.44
+      "sd": 0.47
      },
      "ttk": {
-      "max": 8.2,
-      "mean": 6.77,
-      "min": 5.2,
-      "sd": 0.58
+      "max": 9.7,
+      "mean": 6.51,
+      "min": 3.7,
+      "sd": 0.96
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
       "fireball": 1.0,
-      "freeze": 1.2,
-      "frost": 4.75,
-      "shatter": 1.15
+      "freeze": 1.08,
+      "frost": 4.76,
+      "shatter": 1.04
      },
      "deaths": 0,
      "dmg_taken": {
@@ -3818,28 +3827,28 @@
      "mob": "beetle",
      "mobLv": 12,
      "n": 1,
-     "runs": 20,
+     "runs": 100,
      "swings": {
       "max": 7,
-      "mean": 4.75,
-      "min": 3,
-      "sd": 1.04
+      "mean": 4.76,
+      "min": 2,
+      "sd": 0.93
      },
      "ttk": {
       "max": 15.7,
-      "mean": 11.35,
-      "min": 8.2,
-      "sd": 2.41
+      "mean": 11.02,
+      "min": 6.7,
+      "sd": 1.79
      },
-     "wins": 20
+     "wins": 100
     },
     {
      "abilities": {
-      "fireball": 1.0,
-      "freeze": 1.55,
-      "frost": 6.05,
-      "nova": 0.15,
-      "shatter": 1.55
+      "fireball": 1.01,
+      "freeze": 1.59,
+      "frost": 6.2,
+      "nova": 0.23,
+      "shatter": 1.56
      },
      "deaths": 0,
      "dmg_taken": {
@@ -3852,24 +3861,24 @@
      "mob": "rat",
      "mobLv": 8,
      "n": 2,
-     "runs": 20,
+     "runs": 100,
      "swings": {
-      "max": 7,
-      "mean": 6.05,
+      "max": 9,
+      "mean": 6.2,
       "min": 3,
-      "sd": 1.24
+      "sd": 1.36
      },
      "ttk": {
-      "max": 17.2,
-      "mean": 14.65,
+      "max": 18.7,
+      "mean": 15.11,
       "min": 9.7,
-      "sd": 2.77
+      "sd": 2.71
      },
-     "wins": 20
+     "wins": 100
     }
    ],
-   "game_version": "v0.909",
-   "seeds": 20
+   "game_version": "v0.975",
+   "seeds": 100
   }
  },
  "what": "Web kill times per class for the Godot port check: tools/godot_web_baseline.py --cls all"

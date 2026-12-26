@@ -74,7 +74,8 @@ func _cast(p: PlayerModel, d: Dictionary) -> void:
 	var q := move(p, a.id)
 	var wait := float(q.get("fx", 0.0))
 	if ON_YOU.has(k) and not a.id in OWN:
-		_on(p, -6, a.color, 3 if q.get("faint", 0) else ON_YOU[k], true, wait)
+		var f := state.player(int(d.get("friend", -1)))      # it lands on the friend you picked
+		_on(f if f else p, -6, a.color, 3 if q.get("faint", 0) else ON_YOU[k], true, wait)
 	elif ON_IT.has(k):
 		var m := state.mob(int(d.target))
 		var w: Array = ON_IT[k]

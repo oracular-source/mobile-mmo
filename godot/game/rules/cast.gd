@@ -108,6 +108,9 @@ static func try_cast(s: GameState, p: PlayerModel, a: AbilityDef, source: Source
 				else:
 					Pets.release_charm(s, p, mine)
 					p.target_id = t.id
+	var friend := Friends.picked(s, p) if why == &"" and Friends.can_give(a) else null
+	if friend:
+		why = Friends.gate(s, p, friend)
 	if why != &"":
 		if source == Source.TAP:
 			if (why == &"busy" or why == &"swing") or (why == &"cooldown" and p.cds.get(a.id, 0.0) < 1.0):
@@ -119,6 +122,10 @@ static func try_cast(s: GameState, p: PlayerModel, a: AbilityDef, source: Source
 		p.dir = 1 if t.x > p.x else -1
 	if t and t.pos() != p.pos() and not p.moved:
 		p.face = (t.pos() - p.pos()).normalized()   # standing: turn to what you hit; walking keeps facing the way you go
+	if friend and friend.pos() != p.pos() and not p.moved:
+		p.face = (friend.pos() - p.pos()).normalized()
+		p.dir = 1 if friend.x >= p.x else -1
+	p.cast_for = friend.id if friend else -1
 	p.sit = false
 	if p.shroud and a.kind.id != &"feign":
 		Feign.stand(s, p)                            # any spell gets you up out of the Grave Shroud
@@ -180,7 +187,7 @@ static func _start_clocks(s: GameState, p: PlayerModel, a: AbilityDef) -> void:
 static func land(s: GameState, p: PlayerModel, a: AbilityDef, t: MobModel) -> void:
 	p.pose_ability = a.id
 	p.set_pose(&"swing" if a.melee else &"cast", s.time)
-	s.events.emit(&"cast", {"player": p.id, "ability": a.id, "target": t.id if t else -1})
+	s.events.emit(&"cast", {"player": p.id, "ability": a.id, "target": t.id if t else -1, "friend": p.cast_for if Friends.can_give(a) else -1})
 	var mult := Rules.power(p, a)
 	if a.melee and p.buff(&"stance") > 0.0 and p.stance_hit > 0.0:
 		mult *= p.stance_hit
@@ -226,6 +233,8 @@ static func tick(s: GameState, p: PlayerModel, dt: float, moving: bool) -> void:
 					s.events.emit(&"cast_failed", {"player": p.id, "ability": a.id, "why": &"target_gone"})
 				elif a.targeted and p.dist_to(t) > a.cast_range * 1.2:
 					s.events.emit(&"cast_failed", {"player": p.id, "ability": a.id, "why": &"out_of_range"})
+				elif p.cast_for >= 0 and _friend_gone(s, p) != &"":       # they walked off: it costs you nothing
+					s.events.emit(&"cast_failed", {"player": p.id, "ability": a.id, "why": _friend_gone(s, p)})
 				elif p.mp < cost:
 					s.events.emit(&"cast_failed", {"player": p.id, "ability": a.id, "why": &"no_mana"})
 				else:
@@ -246,6 +255,12 @@ static func tick(s: GameState, p: PlayerModel, dt: float, moving: bool) -> void:
 			try_cast(s, p, q, Source.AUTO)
 	Targeting.tick(s, p)
 	_auto_swing(s, p)
+
+
+## Why the friend this cast is for can't be reached any more; "" = they can.
+static func _friend_gone(s: GameState, p: PlayerModel) -> StringName:
+	var q := s.player(p.cast_for)
+	return &"friend_gone" if q == null or q.dead else Friends.gate(s, p, q)
 
 
 ## Close enough to hit it with the main attack right now? (The target ring brightens on this.)

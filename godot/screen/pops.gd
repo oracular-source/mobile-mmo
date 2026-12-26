@@ -46,8 +46,8 @@ func _on_event(kind: StringName, d: Dictionary) -> void:
 			if d.player == me:
 				_add(maxf(0.0, _flies(kind, d)), d.mob, "miss", Color("#b8b8b8"), 20)
 		&"healed":
-			if d.player == me:
-				_add(maxf(0.0, _flies(kind, d)), me, "+%d" % int(round(d.amount)), Color("#7ee081"), 24)
+			if d.player == me or d.get("by", -1) == me:      # a friend you heal shows it too
+				_add(maxf(0.0, _flies(kind, d)) if d.player == me else 0.0, d.player, "+%d" % int(round(d.amount)), Color("#7ee081"), 24)
 		&"calls_adds":
 			_add(0.0, d.mob, d.get("shout", "SQUEAL!"), Color("#ffb37a"), 30)
 		&"shouts":

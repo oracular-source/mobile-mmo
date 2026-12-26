@@ -5,7 +5,7 @@ extends RefCounted
 
 enum Kind { MOVE_TO, STEER, STOP, SET_TARGET, CAST_SLOT, CAST_ABILITY, AUTO_ATTACK, SIT, RESPAWN, WEAR, UNWEAR, PET, OPTION, DEV, SUMMON, LEAVE_RUN,
 	TAP_FOLK, TALK, WINDOW, SERVICE, TURN_IN, STONE, MOUNT, STABLE,
-	TARGET_STEP, SET_SLOT, SWAP_SLOTS, PICK_FORK, OPTION_VALUE }
+	TARGET_STEP, SET_SLOT, SWAP_SLOTS, PICK_FORK, OPTION_VALUE, FRIEND }
 
 var kind: Kind
 var at: Vector2 = Vector2.ZERO
@@ -74,6 +74,14 @@ static func pick_fork(level: int, side: StringName) -> Intent:
 ## A setting the rules must know (GameSettings.FOR_RULES), by its name, as text: "nextTgt" "pick", "autoCast" "true".
 static func option_value(what: StringName, value: String) -> Intent:
 	return _named(Kind.OPTION_VALUE, what, 0, StringName(value))
+
+
+## A tap on a friend, or on their row: your heals go to them, or back to you (friends.gd).
+static func friend(player_id: int) -> Intent:
+	var i := Intent.new()
+	i.kind = Kind.FRIEND
+	i.target_id = player_id
+	return i
 
 
 ## The Mount button: call your horse, or send it off.

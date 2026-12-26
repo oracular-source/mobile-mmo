@@ -125,6 +125,8 @@ func _apply(p: PlayerModel, it: Intent) -> void:
 			Loadout.pick_fork(s, p, it.slot, it.ability_id)
 		Intent.Kind.OPTION_VALUE:
 			Targeting.option(s, p, it.ability_id, String(it.gear_slot))
+		Intent.Kind.FRIEND:
+			Friends.tap(s, p, it.target_id)
 		Intent.Kind.STABLE:
 			Mounts.act(s, p, it.ability_id, it.gear_slot)
 		Intent.Kind.DEV:

@@ -80,12 +80,13 @@ func _both(to: String) -> void:
 
 func _run() -> void:
 	a = _boot("a", "warrior")
-	b = _boot("b", "wizard")
+	b = _boot("b", "cleric")
 	await _wait(1.0)
 	a.party.host()
 	await _wait(0.3)
 	b.party.join("TEST")
 	_ok(await _until(6.0, func() -> bool: return b.party.is_guest() and a.party.friends().size() == 1 and b.party.friends().size() == 1), "linked")
+	await _heal()
 	for area: String in ["graveyard", "crypt", "wolfwood", "boar_cave", "chapel", "crossroads", "town1", "crossroads", "rat_tunnel"]:
 		await _both(area)
 		_ok(b.state.map.id == area and b.state.mobs.size() == a.state.mobs.size() and b.actors.view(a.me) != null, "%s together" % area)
@@ -100,6 +101,47 @@ func _run() -> void:
 	_ok(a.state.worlds == null, "closed")
 	print("together on screen: %d failed" % fails)
 	get_tree().quit(1 if fails else 0)
+
+
+## The guest taps the host's row, then the host himself on the ground, through the real touch code; and heals him (rules/friends.gd).
+func _heal() -> void:
+	var hs: GameState = a.state
+	var h := hs.player(a.me)
+	var w := _them()
+	w.lvl = 12
+	w.rebuild_abilities()
+	w.sync_bar()
+	hs.players[w.id].x = h.x + 26.0
+	hs.players[w.id].y = h.y
+	for g: Dictionary in a.party._host.guests.values():
+		g.seq += 1
+		g.at = w.pos()
+		(a.party._host._own.get_or_add(w.id, []) as Array).append([&"@jump", {"seq": g.seq, "at": g.at}])
+	await _wait(1.0)
+	b.hud.frames.friend.pressed.emit(a.me)
+	await _wait(0.5)
+	_ok(w.ally_id == a.me and b.friend_ring.visible, "a tap on the row picks him, blue ring and all")
+	h.hp = h.max_hp() * 0.3
+	b.router.auth.submit(b.me, Intent.cast_ability(&"mheal"))
+	for i in 8:
+		await _wait(0.33)
+		await _shot("heal_%d" % i)
+	_ok(h.hp > h.max_hp() * 0.6, "the heal lands on him")
+	b.router.auth.submit(b.me, Intent.cast_ability(&"renew"))
+	await _wait(0.9)
+	_ok(b.state.player(a.me).hots.size() == 1, "and Renew")
+	await _shot("renew")
+	var q: PlayerModel = b.state.player(a.me)
+	var at: Vector2 = b.get_viewport().get_canvas_transform() * (q.pos() - Vector2(0, 9) + b.world.origin)
+	_ok(b.router._under(at)[2] == a.me, "a finger on him finds him")
+	for down: bool in [true, false]:
+		var e := InputEventScreenTouch.new()
+		e.index = 0
+		e.position = at
+		e.pressed = down
+		b.router._unhandled_input(e)
+	await _wait(0.5)
+	_ok(w.ally_id == -1 and not b.friend_ring.visible, "a tap on him lets go")
 
 
 func _boss(type: StringName) -> void:

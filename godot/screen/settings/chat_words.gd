@@ -58,8 +58,13 @@ const SAY := {
 	&"soul_back": ["You take back your soul. {xp} experience returns.", SOUL],
 	&"exit_closed": ["That way isn't in the Godot build yet.", SOFT],
 }
+const FRIEND := Color("#9fd8ff")
+const FRIENDLY: Array[StringName] = [&"healed", &"hot_on", &"buff_on"]   # what one player can do for another; "by" = who
 ## Why a tap did nothing. {A} = the ability.
 const REFUSED := {
+	&"friend_far": ["Your friend is out of range. Move closer.", RED],
+	&"friend_hidden": ["You can't see your friend from here.", RED],
+	&"friend_gone": ["Your friend can't be reached any more.", RED],
 	&"out_of_range": ["Out of range. Move closer.", RED],
 	&"no_target": ["No enemy nearby.", SOFT],
 	&"no_sight": ["You can't see your target from here.", RED],
@@ -151,6 +156,11 @@ func _ability(p: PlayerModel, label: String) -> AbilityDef:
 
 func _heard(kind: StringName, d: Dictionary) -> void:
 	if d.get("player", hud.me) != hud.me and kind != &"summoned":
+		if kind in FRIENDLY and d.get("by", -1) == hud.me:
+			_for_friend(kind, d)
+		return
+	if kind in FRIENDLY and d.get("by", hud.me) != hud.me:
+		_from_friend(kind, d)
 		return
 	var p := state.player(hud.me)
 	if p == null:
@@ -191,6 +201,13 @@ func _heard(kind: StringName, d: Dictionary) -> void:
 			_pets(kind, d, p)
 		&"cast_failed":
 			_refused(d, p)
+		&"friend_picked":
+			if d.friend < 0:
+				_say("Your heals go to you again.", FRIEND)
+			else:
+				_say("Your heals go to the %s. Tap them again to heal yourself." % _class(d.friend), FRIEND)
+		&"friend_refused":
+			_say({&"away": "They are not in this area.", &"down": "The %s is down." % _class(d.friend)}.get(d.why, "You have no heal to give a friend yet."), SOFT)
 		&"mob_killed":
 			_say("You have slain %s!" % state.monster_def(d.type).display_name, GOLD)
 			if int(d.xp) > 0:
@@ -240,6 +257,39 @@ func _heard(kind: StringName, d: Dictionary) -> void:
 		_:
 			if SAY.has(kind):
 				_table(SAY[kind], d)
+
+
+# ---------- Friends (friends.gd) ----------
+
+func _class(pid: int) -> String:
+	var q := state.player(pid)
+	return q.cls.display_name if q else "friend"
+
+
+## A slow heal, a song or holy ground trickles in: that only floats.
+func _whole_heal(pid: int, label: String) -> bool:
+	var q := state.player(pid)
+	return q != null and q.abilities.values().any(func(a: AbilityDef) -> bool: return a.display_name == label and a.kind.id == &"heal")
+
+
+func _for_friend(kind: StringName, d: Dictionary) -> void:
+	var who := _class(d.player)
+	match kind:
+		&"healed":
+			if _whole_heal(hud.me, d.label):
+				_say("%s%s heals the %s for %d." % [d.label, " crits and" if d.crit else "", who, d.amount], GOOD, &"fight")
+		&"hot_on", &"buff_on":
+			_say("%s is on the %s%s." % [d.name, who, "" if d.secs >= 9999.0 else " (%ds)" % roundi(d.secs)], GOOD if kind == &"hot_on" else TAN)
+
+
+func _from_friend(kind: StringName, d: Dictionary) -> void:
+	var who := _class(d.by)
+	match kind:
+		&"healed":
+			if _whole_heal(d.by, d.label):
+				_say("The %s's %s heals you for %d." % [who, d.label, d.amount], GOOD, &"fight")
+		&"hot_on", &"buff_on":
+			_say("The %s's %s is on you%s." % [who, d.name, "" if d.secs >= 9999.0 else " (%ds)" % roundi(d.secs)], GOOD if kind == &"hot_on" else TAN)
 
 
 func _table(row: Array, d: Dictionary) -> void:

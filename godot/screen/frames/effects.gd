@@ -28,8 +28,8 @@ static func on_you(s: GameState, p: PlayerModel) -> Array[Dictionary]:
 			var d := buff_look(s, b)
 			_add(out, b, d[0], d[1], d[2], left if left < LONG else 0.0)
 	for h in p.hots:                                      # Renew and its kind: the web game never showed these
-		var a := p.ability(h.id)
-		_add(out, "hot" + String(h.id), a.icon if a else &"renew", a.color if a else Color("#7dffa6"), h.name, h.t)
+		var a := _any(s, p, h.id)
+		_add(out, "hot%s%d" % [h.id, h.get("by", p.id)], a.icon if a else &"renew", a.color if a else Color("#7dffa6"), h.name, h.t)
 	if p.over_shield > 0.0:
 		_add(out, "over", "shield", Color("#9be37a"), "Shielded", p.over_shield_t)
 	var hold: float = p.cls.params.get("holdLine", 0.0)     # Warrior: how much Hold the Line is saving you
@@ -75,6 +75,15 @@ static func _mob(out: Array[Dictionary], q: Array) -> void:
 
 static func _add(out: Array[Dictionary], k: String, icon: String, col: Color, called: String, t: float, deb := false, stack := "") -> void:
 	out.append({"k": k, "icon": icon, "col": col, "name": called, "t": t, "stack": stack, "deb": deb, "oth": false})
+
+
+## Your ability of this id, or a friend's here who put it on you.
+static func _any(s: GameState, p: PlayerModel, id: StringName) -> AbilityDef:
+	var a := p.ability(id)
+	for pid: int in s.players:
+		if a == null:
+			a = (s.players[pid] as PlayerModel).ability(id)
+	return a
 
 
 ## A buff's icon, colour and name come from the ability that gives it, of any class here (a friend may have put it on you).

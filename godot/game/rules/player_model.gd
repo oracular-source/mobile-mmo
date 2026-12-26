@@ -30,6 +30,8 @@ var auto_always: bool = false        # Settings "Auto": what auto_attack goes ba
 var auto_root: bool = true           # Settings: Auto also swings at a rooted one
 var next_tgt: StringName = &"off"    # Settings "When my target dies": off, pick (select it, wait), hit (and attack)
 var prev_id: int = -1                # your target a tick ago, to notice it died
+var ally_id: int = -1                # the friend your heals go to (friends.gd), -1 = yourself
+var cast_for: int = -1               # ...and who the spell you started last was for
 var held_id: int = -1                # picked for you, so Auto waits until you tap it or cast
 var tab_seen: Array[int] = []        # the Tab key: who you've been round already, and when you last pressed it
 var tab_at: float = -INF

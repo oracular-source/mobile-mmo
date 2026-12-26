@@ -71,6 +71,9 @@ static func pulse(s: GameState, p: PlayerModel, a: AbilityDef, power: float, fin
 		"heal":
 			var h := Rules.js_round(Rules.ab_val(a, &"heal", p.lvl) * mult * power)
 			Combat.heal(s, p, h, a.display_name)
+			for f in Friends.near(s, p) if a.params.has("team") else []:
+				if f.hp < f.max_hp():
+					Combat.heal(s, f, maxi(1, Rules.js_round(h * float(a.params.team))), a.display_name, false, p.id)
 			var q := Pets.main_summon(p)
 			if q:
 				Pets.heal(s, q, h, a.display_name)
@@ -123,8 +126,8 @@ static func _slash(p: PlayerModel) -> float:
 ## Chant of Blades: a melee skill's wait is this share of the usual. Battle Tempo builds it up swing by swing.
 static func swing_wait(s: GameState, p: PlayerModel) -> float:
 	var chant := of_sort(p, "haste")
-	if chant == null:
-		return 1.0
+	if chant == null:                                 # a Bard beside you, at half strength
+		return 1.0 - (1.0 - float(s.tuning.raw.HASTE.chant)) * Friends.song_share(s, p, "haste")
 	var x := float(s.tuning.raw.HASTE.chant)
 	if chant.params.has("tempo"):
 		x -= TEMPO_X * p.tempo
@@ -134,10 +137,11 @@ static func swing_wait(s: GameState, p: PlayerModel) -> float:
 
 ## Song of Travel: how much faster you run (less in a fight, so it helps you get away without making you uncatchable).
 static func run_speed(s: GameState, p: PlayerModel) -> float:
-	if of_sort(p, "speed") == null:
+	var share := 1.0 if of_sort(p, "speed") else Friends.song_share(s, p, "speed")
+	if share <= 0.0:
 		return 1.0
 	var b: Dictionary = s.tuning.raw.BUFFX
-	return float(b.travelFight) if Combat.in_combat(s, p) else float(b.travel)
+	return 1.0 + ((float(b.travelFight) if Combat.in_combat(s, p) else float(b.travel)) - 1.0) * share
 
 
 ## Bladesong: while the chant plays, a swing also nicks one monster beside your target.

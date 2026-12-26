@@ -65,7 +65,7 @@ func set_me(id: int) -> void:
 
 
 func covers(p: Vector2) -> bool:
-	return portrait_rect().has_point(p) or your_fx.covers(p) or foe_fx.covers(p)
+	return portrait_rect().has_point(p) or your_fx.covers(p) or foe_fx.covers(p) or friend.covers(p)
 
 
 ## What a tap opens the bags with: all of your frame (page px).
@@ -118,7 +118,8 @@ func refresh() -> void:
 	casting.show_player(p)
 	pet.show_pet(state, p.pets[0] if not p.pets.is_empty() else null)
 	var f: Array = party.friends() if party else []
-	friend.show_friend(f[0] if not f.is_empty() else {}, state.player(f[0].pid) if not f.is_empty() else null)
+	var here := state.player(f[0].pid) if not f.is_empty() else null
+	friend.show_friend(f[0] if not f.is_empty() else {}, here, here != null and p.ally_id == here.id)
 	var t := state.mob(p.target_id)
 	var has := t != null and not t.dead
 	if has != foe.visible:

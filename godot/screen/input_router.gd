@@ -2,6 +2,7 @@ extends Node
 ## The one input router: touch, mouse and keys become Intents for the Authority. Nothing else on the screen writes the
 ## game. Three ways to walk (Settings, Movement; js/input.js), one at a time so they can't trip each other: "joy" drag anywhere =
 ## an invisible joystick, "tap" a quick tap on the ground = walk there, "hold" = walk toward your finger. In all of them a tap on
+## a friend = your heals go to them (friends.gd), a tap on
 ## a monster = target it (the one under the press as it lands; Auto then swings if it's on), a tap on a townsperson = talk to
 ## them, two fingers spread or squeezed (or the mouse wheel) = zoom; the buttons under the thumbs are bar/. Keys: the spell and
 ## pet keys (settings/key_binds.gd), Tab and Shift+Tab = next and last target, Z = sit, C or B = bags, X = your horse, M = the
@@ -11,6 +12,7 @@ const TAP_MS := 400
 const TAP_SLOP := 20.0            # screen px a tap may slide
 const PINCH_AT := 20.0            # screen px two fingers must spread or squeeze before it is a pinch (js/input.js)
 const FOLK_R := 12.0              # map px round a townsperson's middle that count as them
+const FRIEND_R := 11.0            # ...and round a friend (js/input.js peerAt)
 const HOLD_MS := 180              # hold to walk: a press longer than this walks instead of tapping
 const HOLD_STOP := 5.0            # map px from your finger: there
 const STEER_AT := 12.0            # screen px before a drag steers (24 when the press landed on a monster)
@@ -32,6 +34,7 @@ var _t0 := 0
 var _taps := {}                   # other fingers down: index -> [spot, when, monster, townsperson]
 var _hit: MobModel = null         # the monster under the press
 var _folk := &""                  # the townsperson under the press
+var _friend := -1                 # the friend under the press
 var _eat := false                 # a window was open: this tap only closes it
 var _vec := Vector2.ZERO          # joystick direction, zero = not steering
 var _last_dir := Vector2.ZERO     # the last steer sent
@@ -52,6 +55,7 @@ func setup(s: GameState, a: Authority, player_id: int, act: Node, h: Control, z:
 	send_options()
 	h.respawn_pressed.connect(func() -> void: _send(Intent.respawn()))
 	h.summon_pressed.connect(func() -> void: _send(Intent.summon()))
+	h.frames.friend.pressed.connect(func(id: int) -> void: _send(Intent.friend(id)))
 	h.leave_run_pressed.connect(func() -> void: _send(Intent.leave_run()))
 	h.bag.wear_pressed.connect(func(square: int) -> void: _send(Intent.wear(square)))
 	h.bag.unwear_pressed.connect(func(slot: StringName) -> void: _send(Intent.unwear(slot)))
@@ -137,6 +141,7 @@ func let_go() -> void:
 	_last_dir = Vector2.ZERO                     # the rules dropped the held direction too; a held key sends it afresh
 	_hit = null
 	_folk = &""
+	_friend = -1
 
 
 func _finger_gap() -> float:
@@ -193,6 +198,7 @@ func _unhandled_input(e: InputEvent) -> void:
 			var under := _under(e.position)
 			_hit = under[0]
 			_folk = under[1]
+			_friend = under[2]
 		elif e.pressed and not hud.covers(e.position):     # another finger while the thumb steers: a quick tap targets or talks
 			_taps[e.index] = [e.position, Time.get_ticks_msec()] + _under(e.position)
 		elif not e.pressed and _taps.has(e.index):
@@ -201,6 +207,8 @@ func _unhandled_input(e: InputEvent) -> void:
 			if Time.get_ticks_msec() - tap[1] < TAP_MS and e.position.distance_to(tap[0]) < TAP_SLOP:
 				if tap[3] != &"":
 					_send(Intent.tap_folk(tap[3]))
+				elif tap[4] >= 0:
+					_send(Intent.friend(tap[4]))
 				elif tap[2] and not tap[2].dead:
 					pick(tap[2])
 		elif not e.pressed and e.index == _joy:
@@ -210,6 +218,8 @@ func _unhandled_input(e: InputEvent) -> void:
 					pass
 				elif _folk != &"":
 					_send(Intent.tap_folk(_folk))
+				elif _friend >= 0:
+					_send(Intent.friend(_friend))
 				elif _hit and not _hit.dead:
 					pick(_hit)
 				elif move == "tap" or Summon.over(state, state.player(me), _to_map(_start)):
@@ -218,6 +228,7 @@ func _unhandled_input(e: InputEvent) -> void:
 			_vec = Vector2.ZERO
 			_hit = null
 			_folk = &""
+			_friend = -1
 	elif e is InputEventScreenDrag and e.index == _joy:
 		_at = e.position
 		var v: Vector2 = e.position - _start
@@ -252,13 +263,28 @@ func _unhandled_input(e: InputEvent) -> void:
 			_send(Intent.mount())
 
 
-## What a finger landed on: [the monster, the townsperson].
+## What a finger landed on: [the monster, the townsperson, the friend]. A friend and a monster close together: the nearer one.
 func _under(at: Vector2) -> Array:
 	var p := state.player(me)
 	if p == null or p.dead:
-		return [null, &""]
-	var who := folk_at(_to_map(at))
-	return [actors.mob_at(_to_map(at)) if who == &"" else null, who]
+		return [null, &"", -1]
+	var spot := _to_map(at)
+	var who := folk_at(spot)
+	if who != &"":
+		return [null, who, -1]
+	var m: MobModel = actors.mob_at(spot)
+	var f := _friend_at(spot, minf(FRIEND_R, spot.distance_to(m.pos() - Vector2(0, 9)) if m else FRIEND_R))
+	return [m if f < 0 else null, &"", f]
+
+
+func _friend_at(spot: Vector2, within: float) -> int:
+	var best := -1
+	for id: int in state.players:
+		var d := spot.distance_to(state.players[id].pos() - Vector2(0, 9))
+		if id != me and d < within:
+			within = d
+			best = id
+	return best
 
 
 ## Hold to walk: the way to where your finger is, once it has been down for more than a tap.

@@ -85,6 +85,16 @@ class BuffKind:
 	func apply(s: GameState, p: PlayerModel, a: AbilityDef, _t: MobModel, mult: float) -> void:
 		var secs := Rules.at(a, a.duration, p.lvl)
 		var q := a.params
+		var to := Friends.receiver(s, p) if Friends.can_give(a) else p
+		if to != p:                                      # Thornskin on a friend
+			to.buffs[a.buff] = maxf(to.buff(a.buff), secs)
+			to.thorns[a.buff] = {"name": a.display_name, "dmg": Rules.extra(a, "val", p.lvl) * mult}
+			s.events.emit(&"buff_on", {"player": to.id, "buff": a.buff, "secs": to.buffs[a.buff], "by": p.id, "name": a.display_name})
+			return
+		if a.buff in Friends.FOR_ALL:
+			for f in Friends.near(s, p):
+				f.buffs[a.buff] = maxf(f.buff(a.buff), secs)
+				s.events.emit(&"buff_on", {"player": f.id, "buff": a.buff, "secs": f.buffs[a.buff], "by": p.id, "name": a.display_name})
 		p.buffs[a.buff] = secs
 		if a.buff == &"stance":
 			p.stance_x = float(q.get("stanceX", 0.0))

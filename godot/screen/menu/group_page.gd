@@ -37,6 +37,8 @@ static func fill(w: MenuWindow, pg: UiPage) -> void:
 		pg.text(party.note, 24, UiTheme.FRESH, 12.0)
 	for f: Dictionary in party.friends():
 		pg.pair("%s, level %d" % [name_of(f), f.lvl], place_of(f))
+	if not party.friends().is_empty():
+		pg.text("Tap your friend, or their row under your health, to send them your heals. Tap again to heal yourself.", 22, UiTheme.DIM, 6.0)
 	pg.y += 10.0
 	pg.button("Close my game" if party.is_host() else "Leave", party.leave)
 
@@ -54,7 +56,7 @@ static func _off(w: MenuWindow, pg: UiPage, party: Party) -> void:
 		typed = ""
 		party.note = ""
 		w.stale())
-	pg.text("In the dungeon everyone takes the stairs together. Not yet: healing each other, and more than two players. If you join, the townsfolk wait until you are home.", 22, UiTheme.DIM)
+	pg.text("In the dungeon everyone takes the stairs together. Healers can heal a friend: tap them. Not yet: more than two players. If you join, the townsfolk wait until you are home.", 22, UiTheme.DIM)
 
 
 static func _keys(w: MenuWindow, pg: UiPage, party: Party) -> void:

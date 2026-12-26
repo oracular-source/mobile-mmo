@@ -44,6 +44,10 @@ ALL = ['paladin', 'shadowknight', 'cleric', 'druid', 'shaman', 'rogue', 'monk', 
 
 JS = r"""
 (o)=>{
+  // KILLSPEED1: the web's Rogue bot looks for a Backstab on the very tick its 6 s cooldown ends (four 1.5 s waits after the opener) and
+  // misses it by one tick, then Stabs instead. A tap waits that tick out (cast() queues it), so here the bot does too.
+  if(BOTS.rogue&&!BOTS.rogue.waits){const T0=BOTS.rogue.think;BOTS.rogue.waits=1;BOTS.rogue.think=function(st){const t=B.target();
+    if(t&&(t.stun>0||t.lost>0)&&player.cds.backstab>0&&player.cds.backstab<0.1&&!(player.gcd>0))return;return T0.call(this,st)}}
   const keep=simBegin(),C0=cast,H0=hurtPlayer,M0=hitMob;let on=false,cnt={},hits=0,dealt=0;
   cast=function(ab,q){const r=C0(ab,q);if(on&&r&&ab)cnt[ab.id]=(cnt[ab.id]||0)+1;return r};
   hurtPlayer=function(m){if(on)hits++;return H0(m)};

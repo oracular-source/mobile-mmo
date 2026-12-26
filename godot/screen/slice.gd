@@ -33,6 +33,7 @@ var cast_bars := CastBars.new()   # the spell over a caster's head
 var fx := FxHome.new()            # effects and small life (fx/)
 @onready var holder: Node2D = $World
 @onready var ring: Node2D = $World/Ring
+var friend_ring: Node2D = preload("res://screen/ring.gd").new()   # under the friend your heals go to
 @onready var bars: Node2D = $World/Bars
 @onready var actors: Node = $Actors
 @onready var router: Node = $Router
@@ -56,6 +57,12 @@ func _ready() -> void:
 	ring.state = state
 	ring.actors = actors
 	ring.me = me
+	friend_ring.state = state
+	friend_ring.actors = actors
+	friend_ring.me = me
+	friend_ring.friend = true
+	friend_ring.visible = false
+	holder.add_child(friend_ring)
 	bars.state = state
 	bars.actors = actors
 	souls.setup(state, actors, me)
@@ -118,7 +125,7 @@ func _add_veil() -> void:
 ## Puts the area the state is in on screen: built once, kept while it's one of the last few.
 func show_area() -> void:
 	_swap = false
-	for n: Node2D in [ring, bars, souls]:
+	for n: Node2D in [ring, friend_ring, bars, souls]:
 		n.reparent(holder, false)              # they live inside an area's layers; take them out before it goes
 	if world:
 		holder.remove_child(world)
@@ -145,6 +152,7 @@ func show_area() -> void:
 	pops.clear()
 	router.let_go()
 	ring.reparent(world.floor_layer, false)
+	friend_ring.reparent(world.floor_layer, false)
 	bars.reparent(world.overlay, false)
 	souls.reparent(world.overlay, false)
 	souls.new_area(world.origin)
@@ -213,6 +221,7 @@ func _process(delta: float) -> void:
 	fx.tick(delta)
 	sound.listener_at(state.player(me).pos())
 	ring.follow()
+	friend_ring.follow()
 	hud.refresh()
 	perf.frame((t1 - t0) / 1000.0, (Time.get_ticks_usec() - t1) / 1000.0)
 

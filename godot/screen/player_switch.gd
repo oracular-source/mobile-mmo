@@ -94,6 +94,7 @@ static func follow(slice: Node, id: int) -> void:
 	slice.me = id
 	slice.keeper.follow(s, id)
 	slice.ring.me = id
+	slice.friend_ring.me = id
 	slice.souls.me = id
 	slice.pops.me = id
 	slice.perf.me = id

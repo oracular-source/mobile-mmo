@@ -88,7 +88,7 @@ static func _tick_circle(s: GameState, p: PlayerModel, g: Dictionary, dt: float)
 			var q: PlayerModel = s.players[pid]
 			var part: float = 1.0 if pid == g.by else g.team
 			if part > 0.0 and not q.dead and q.pos().distance_to(at) <= g.r:
-				Combat.heal(s, q, maxi(1, Rules.js_round(g.heal * part)), g.name)
+				Combat.heal(s, q, maxi(1, Rules.js_round(g.heal * part)), g.name, false, g.by)
 	# Only monsters already in a fight: a circle never pulls.
 	var inside := s.mobs_within(at, g.r).filter(func(m: MobModel) -> bool: return m.state == &"chase")
 	inside.sort_custom(func(m: MobModel, o: MobModel) -> bool: return m.pos().distance_to(at) < o.pos().distance_to(at))

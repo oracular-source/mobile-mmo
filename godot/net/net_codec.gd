@@ -7,7 +7,7 @@ extends RefCounted
 # Never sent for a player: rebuilt from other fields, kept on their own phone, or the host's own notes.
 const HOME: Array[StringName] = [&"id", &"cls", &"abilities", &"bank", &"explored", &"seen_from", &"seen_in", &"tut", &"tour", &"pets", &"decoy",
 	&"tab_seen", &"tab_at", &"prev_id", &"goal", &"steer", &"wp", &"heading", &"stuck_t", &"walk", &"late_hits", &"exit_tap", &"exit_guard", &"exit_guard_t",
-	&"at_exit", &"at_summon", &"rim_t", &"folk_goal", &"ride_idle", &"ride_hp", &"ride_area", &"arrive_t", &"wrath", &"mana_drain", &"x", &"y"]
+	&"at_exit", &"at_summon", &"rim_t", &"folk_goal", &"ride_idle", &"ride_hp", &"ride_area", &"arrive_t", &"cast_for", &"wrath", &"mana_drain", &"x", &"y"]
 # Only their own phone needs these.
 const OWN: Array[StringName] = [&"bags", &"over", &"copper", &"loot_mem", &"kills", &"first_kill", &"keep", &"stone", &"quest", &"dust", &"auto_dust",
 	&"souls", &"soul_told", &"talk", &"chatter", &"window", &"window_pick", &"cds", &"gcd", &"swing_t", &"queued", &"xp", &"death",
@@ -20,7 +20,7 @@ const OWN_EVENTS: Array[StringName] = [&"loot", &"bags_changed", &"worn_changed"
 	&"cast_failed", &"bar_changed", &"bar_refused", &"bar_opened", &"fork_picked", &"fork_refused", &"no_targets", &"unqueued", &"walk_stuck", &"explored",
 	&"place_found", &"open_window", &"close_window", &"talk_line", &"talk_closed", &"tut_changed", &"tut_gift", &"stone_calls", &"stone_given", &"journal_found",
 	&"dev_said", &"dusted", &"left_behind", &"service", &"service_refused", &"horse_changed", &"horse_refused", &"mount_refused", &"summon_spot", &"summon_refused",
-	&"soul_back", &"souls_moved", &"exit_closed", &"build_up", &"run_done", &"chest_shut", &"bar_stuck"]
+	&"soul_back", &"souls_moved", &"exit_closed", &"build_up", &"friend_picked", &"friend_refused", &"run_done", &"chest_shut", &"bar_stuck"]
 
 # What rooms, the dungeon run and the finale say about themselves; the rest of their fields point at things.
 const ROOM_PARTS := ["seals", "locks", "bars", "chests"]

@@ -35,6 +35,8 @@ static func tick(s: GameState, p: PlayerModel, dt: float) -> void:
 		p.mp = minf(mm, p.mp + mm * (0.12 if p.sit else 0.05) * dt)
 	elif p.cls.has_mana:                             # in a fight mana trickles back, four times as fast sitting
 		p.mp = minf(p.max_mp(), p.mp + Rules.fight_regen(s.tuning, p) * (4.0 if p.sit else 1.0) * dt)
+	if p.ally_id >= 0 and s.player(p.ally_id) == null:   # they went somewhere else
+		p.ally_id = -1
 	HealKinds.tick_hots(s, p, dt)
 	for k: StringName in p.buffs:
 		p.buffs[k] = maxf(0.0, p.buffs[k] - dt)

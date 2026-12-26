@@ -162,9 +162,10 @@ static func hit_by_mob(s: GameState, m: MobModel, from: MobModel, credit: Player
 		KillPayout.kill(s, m, credit)
 
 
-static func heal(s: GameState, p: PlayerModel, amount: int, label: String, crit := false) -> void:
+## by: the player who did it, when it wasn't yourself.
+static func heal(s: GameState, p: PlayerModel, amount: int, label: String, crit := false, by := -1) -> void:
 	p.hp = minf(p.max_hp(), p.hp + amount)
-	s.events.emit(&"healed", {"player": p.id, "amount": amount, "crit": crit, "label": label})
+	s.events.emit(&"healed", {"player": p.id, "amount": amount, "crit": crit, "label": label, "by": by if by >= 0 else p.id})
 
 
 ## combat.js:234 hurtPlayerNow: a monster's melee hit on you, the class's defences, armour, a chance to break a cast.

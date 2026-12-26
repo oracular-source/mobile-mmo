@@ -38,6 +38,8 @@ func _initialize() -> void:
 	_no_entry()
 	for id: StringName in PlayerSwitch.ORDER:
 		_every_skill(id)
+	for id: StringName in [&"cleric", &"druid", &"shaman", &"paladin", &"bard", &"ranger", &"warrior", &"wizard"]:
+		_heals(id)
 	print("together checks: %d failed" % fails)
 	quit(1 if fails else 0)
 
@@ -409,3 +411,82 @@ func _every_skill(id: StringName) -> void:
 	host.close()
 	if fails == was:
 		print("     %s fine" % id)
+
+
+## A healer and a friend (rules/friends.gd): the guest heals the host, both hear it; then the two that reach everyone near, and a Bard.
+func _heals(id: StringName) -> void:
+	_meet(2, id)
+	var p := _them()
+	p.lvl = hs.tuning.level_cap
+	p.rebuild_abilities()
+	p.sync_bar()
+	_place(hp.pos() + Vector2(24, 0))
+	_run(0.5)
+	guest.submit(guest.me, Intent.friend(hp.id))
+	_run(0.5)
+	var gives := p.cls.abilities.filter(Friends.can_give)
+	if gives.is_empty():
+		ok(p.ally_id == -1 and _count(heard_g, &"friend_refused") == 1, "%s: nothing to give, and says so" % id)
+	else:
+		ok(_me().ally_id == hp.id and Friends.picked(hs, p) == hp, "%s: the friend is picked on both phones" % id)
+	for a: AbilityDef in p.cls.abilities:
+		var sings: bool = a.params.get("song", "") == "heal"
+		if not Friends.can_give(a) and not a.buff in Friends.FOR_ALL and not sings:
+			continue
+		_fresh(p)
+		hp.hp = hp.max_hp() * 0.3
+		hp.hots.clear()
+		hp.buffs.clear()
+		p.hp = p.max_hp() * 0.5
+		var was := hp.hp
+		var own := p.hots.size()
+		guest.submit(guest.me, Intent.cast_ability(a.id))
+		_run(a.cast_time + 0.6)
+		if a.buff != &"":
+			ok(hp.buff(a.buff) > 0.0 and gs.player(hp.id).buff(a.buff) > 0.0, "%s: %s is on the friend" % [id, a.id])
+			ok((p.buff(a.buff) > 0.0) == (a.buff in Friends.FOR_ALL), "%s: %s %s" % [id, a.id, "is on both" if a.buff in Friends.FOR_ALL else "isn't on the caster"])
+		elif a.kind.id == &"hot":
+			ok(hp.hots.size() == 1 and p.hots.size() == own, "%s: %s is on the friend only" % [id, a.id])
+			_run(2.5)
+			ok(heard_g.any(func(e: Array) -> bool: return e[0] == &"healed" and e[1].player == hp.id and e[1].by == p.id), "%s: %s heals them, by name" % [id, a.id])
+		else:
+			ok(hp.hp > was + hp.max_hp() * 0.02, "%s: %s heals the friend (%d to %d)" % [id, a.id, was, hp.hp])
+	if not gives.is_empty():
+		var a: AbilityDef = gives[0]
+		_fresh(p)
+		_place(hp.pos() + Vector2(24, 0))
+		hp.x -= 170.0                                # out of reach: nothing is spent
+		var mana := p.mp
+		p.loadout[1] = a.id                          # a tapped button: only that says why not
+		guest.submit(guest.me, Intent.cast_slot(1))
+		_run(0.4)
+		ok(p.mp >= mana and p.cds.get(a.id, 0.0) == 0.0 and heard_g.any(func(e: Array) -> bool: return e[0] == &"cast_failed" and e[1].why in [&"friend_far", &"friend_hidden"]),
+			"%s: too far away costs nothing and says why" % id)
+		hp.dead = true
+		p.hp = p.max_hp() * 0.4
+		_fresh(p)
+		var before := p.hp
+		guest.submit(guest.me, Intent.cast_ability(a.id))
+		_run(a.cast_time + 2.6)
+		ok(p.hp > before, "%s: with the friend down it heals you" % id)
+		hp.dead = false
+		guest.submit(guest.me, Intent.friend(hp.id))
+		_run(0.4)
+		ok(p.ally_id == -1 and _me().ally_id == -1, "%s: a second tap lets go" % id)
+	if id == &"bard":
+		_fresh(p)
+		p.songs.assign([&"travel", &"chant"])
+		hp.x = p.x + 20.0
+		ok(is_equal_approx(Songs.run_speed(hs, hp), 1.3) and is_equal_approx(Songs.swing_wait(hs, hp), 0.9), "bard: a friend runs and swings faster, at half strength")
+		hp.x = p.x + 200.0
+		ok(is_equal_approx(Songs.run_speed(hs, hp), 1.0), "bard: too far away to hear it")
+	line_g.send(0, var_to_bytes(["bye"]))
+	_run(0.5)
+	host.close()
+
+
+func _fresh(p: PlayerModel) -> void:
+	p.mp = p.max_mp()
+	p.cds.clear()
+	p.gcd = 0.0
+	p.swing_t = 0.0

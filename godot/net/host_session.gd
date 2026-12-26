@@ -17,7 +17,8 @@ const MAX := 2                       # two phones for now (NET.max is 8)
 ## What a friend may ask for. The rest (townsfolk, the stone, the Dev buttons) stays on their own phone's world.
 const MAY: Array[Intent.Kind] = [Intent.Kind.SET_TARGET, Intent.Kind.CAST_SLOT, Intent.Kind.CAST_ABILITY, Intent.Kind.AUTO_ATTACK, Intent.Kind.SIT,
 	Intent.Kind.RESPAWN, Intent.Kind.WEAR, Intent.Kind.UNWEAR, Intent.Kind.PET, Intent.Kind.OPTION, Intent.Kind.OPTION_VALUE, Intent.Kind.TARGET_STEP,
-	Intent.Kind.SET_SLOT, Intent.Kind.SWAP_SLOTS, Intent.Kind.PICK_FORK, Intent.Kind.MOUNT, Intent.Kind.WINDOW, Intent.Kind.SUMMON, Intent.Kind.LEAVE_RUN]
+	Intent.Kind.SET_SLOT, Intent.Kind.SWAP_SLOTS, Intent.Kind.PICK_FORK, Intent.Kind.MOUNT, Intent.Kind.WINDOW, Intent.Kind.SUMMON, Intent.Kind.LEAVE_RUN,
+	Intent.Kind.FRIEND]
 
 
 ## One area somebody is in, and what the friends in it have been told.
