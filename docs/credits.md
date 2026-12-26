@@ -69,3 +69,4 @@ Every asset in the game is listed here with its source and license.
 | Skeleton King's falling sword (js/data/king8.js `dsword`, tools/king2/moves.py) | Made for this game (Claude, Dec 24) | Original |
 | Hand lantern (js/data/handlantern.js, tools/handlantern/draw.py) | Made for this game (Claude, Dec 24) | Original |
 | OLD3 props: graveyard, hunter camp, chapel, crypt, rat tunnel, crossroads (js/data/o3_*.js, tools/old3/) | Made for this game (Claude, Dec 24) | Original |
+- **Title lettering "Oren's Eye" (draft, MENU1):** original, drawn by `tools/start2/logo.py`.
