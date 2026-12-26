@@ -169,6 +169,14 @@ The Grave-iron UI look (MENU1); Town 1's garden gate that swings and the orb's e
 
 `perf_report.gd`: the copyable FPS report. Each frame is filed as fight / walking / calm / dead; each second becomes a sample (fps, slowest frame, draw calls, objects, our own work, monsters near, spot). The HUD's "Copy FPS report" button puts the last 2 minutes on the clipboard as text.
 
+## The shared window parts (`screen/ui/`)
+Every window and page is built from these, so the look lives in one place (`ui_theme.gd`) and a page is a short list of lines.
+- `ui_window.gd` **UiWindow**: plate, title, Close, Back, a body that scrolls, warm-up, closing on a tap outside. Extend it, write `_build` and `_fill`.
+- `ui_page.gd` **UiPage**: fills the body from the top: `text head button choice slider add done`. `ui_scroll.gd`, `ui_seg.gd` (a row of choices, tabs), `ui_slider.gd`.
+- `ui_icons.gd` **UiIcons**: the web's small pictures by shape and colour, on one sheet (`tools/godot_export_ui.py`).
+- `../settings.gd` **GameSettings**: every setting, web names and defaults; `at put changed`.
+- Sizes: `UiTheme.CSS` page px per web css px (1.875). Web pictures and exact boxes to lay beside it: `python3 tools/ui_ref.py --out /tmp/uiref`. Check: `tests/ui_kit_shots.tscn`.
+
 ## Minimap and map (`screen/map/`)
 - **Pictures and places:** `python3 tools/godot_export_map.py` writes `assets/map/<area>.png` (the web map's own ground, 16 px a tile), `marks.png`
   (pins in white, tinted when drawn) and `game/data/places.json` (names, sizes, levels, pins). Run it again after an area's map changes;

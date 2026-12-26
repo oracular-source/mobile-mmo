@@ -183,23 +183,52 @@ class TouchButton:
 			queue_redraw()
 	var font_size := BODY
 	var main := false                    # the panel's one important button
+	var mark := &"":                     # a drawn sign instead of words: x, back
+		set(v):
+			mark = v
+			queue_redraw()
 	var _down := false
+	var _from := Vector2.ZERO
 
 	func _gui_input(e: InputEvent) -> void:
+		var in_scroll := UiScroll.around(self)               # inside a sliding page: a slide scrolls it instead
+		if e is InputEventScreenDrag and in_scroll:
+			accept_event()
+			var y: float = (get_global_transform() * e.position).y
+			if _down and absf(e.position.y - _from.y) > UiScroll.SLOP:
+				_down = false
+				queue_redraw()
+				in_scroll.hand_over(e.index, y)
+			else:
+				in_scroll.slide(e.index, y)
+			return
 		if not e is InputEventScreenTouch:
 			return
 		accept_event()
 		if e.pressed:
 			_down = true
-		elif _down:
-			_down = false
-			if Rect2(Vector2.ZERO, size).has_point(e.position):
-				pressed.emit()
+			_from = e.position
+		else:
+			if in_scroll:
+				in_scroll.let_go(e.index)
+			if _down:
+				_down = false
+				if Rect2(Vector2.ZERO, size).has_point(e.position):
+					pressed.emit()
 		queue_redraw()
+
+	func _sign() -> void:
+		var c := size / 2.0
+		if mark == &"x":
+			draw_line(c + Vector2(-9, -9), c + Vector2(9, 9), INK, 3.0, true)
+			draw_line(c + Vector2(9, -9), c + Vector2(-9, 9), INK, 3.0, true)
+		elif mark == &"back":
+			draw_polyline(PackedVector2Array([c + Vector2(6, -12), c + Vector2(-6, 0), c + Vector2(6, 12)]), INK, 3.5, true)
 
 	func _draw() -> void:
 		var fill := (MAIN_DOWN if _down else MAIN) if main else (BUTTON_DOWN if _down else BUTTON)
 		draw_style_box(UiTheme.box(fill, BONE if main else IRON), Rect2(Vector2.ZERO, size))
+		_sign()
 		if text != "":
 			var font := get_theme_default_font()
 			var w := UiTheme.text_width(self, text, font_size)
