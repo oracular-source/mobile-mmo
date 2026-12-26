@@ -417,12 +417,13 @@ function* closeEdgeGen(A,c,eg){
         RD=roads[s],bend=RD.map(r=>roadBend(r,d));
       if(d%8===7)yield; // never a long stop on a phone
       for(let i=0;i<L;i++){const [x,y]=at(i,d),o=y*w+x;let v=src[o];
-        if(d>wobs[i]){if(!wild(x,y)||wet(x+ox,y+oy))v=fl[((y%FH+FH)%FH)*FW+x%FW];
+        if(d>wobs[i]){if(!wild(x,y)||A.g3rim&&A.g3rim[(y+oy)*W+x+ox]||wet(x+ox,y+oy))v=fl[((y%FH+FH)%FH)*FW+x%FW];
           for(let q=0;q<RD.length;q++){const r=RD[q],j=Math.round(i-bend[q]);if(j<r.a-12||j>=r.b+12||j<0||j>=L)continue;
             const [rx,ry]=at(j,dr);if(r.kind==='water'?wet(rx+ox,ry+oy):!wild(rx,ry))v=src[ry*w+rx]}}
         if(dim<1)v=((v&0xff000000)|(((v>>>16&255)*dim)<<16)|(((v>>>8&255)*dim)<<8)|((v&255)*dim))>>>0;
         px[o]=v}}
-    g.putImageData(im,0,0);yield}}
+    g.putImageData(im,0,0);yield}
+  A.g3rim=null}
 const EDGE_DEPTH=22; // tiles of woods past each edge: half of the longest view (VIEW_LONG in js/render.js), zoomed all the way out
 function* edgeWoodsGen(A){ // pauses after each row of edge trees
   if(A.instance||A.tint==='earth'||A.tint==='crypt'||A.tint==='vault')return;
@@ -3838,61 +3839,80 @@ function gyMood(A,d32,W,H){
     const soil=r>g+3,k=1-(soil?SOIL:GRASS)*f,l=(r*0.3+g*0.59+b*0.11),s=GREY*f;
     const R=Math.round((r+(l-r)*s)*k),G=Math.round((g+(l-g)*s)*k),B=Math.round((b+(l-b)*s)*k);
     d32[i]=(c&0xff000000)|(B<<16)|(G<<8)|R}}
-/* ---------- ROAD3, the road in the rat tunnel's dirt (Art 2 PILOT, Dec 26; only with ?road3=1, only the crossroads) ----------
+/* ---------- ROAD3, the road in the rat tunnel's dirt (Art 2, Dec 26; owner: "Yes, both", every Zone 1 area with a road or grass) ----------
+   Live in Godot only: the tools/godot_export_*.py that draw areas open the game with ?road3=1&grass3=1; the web game keeps the old ground.
    Owner, Dec 24: "redo the dirt ... based off of the tunnel ... to Gnawbone"; Dec 20: "I do like that more muddy almost". The same steps
    as tun2Px (js/tunnel2.js): close earths in soft blobs, trodden paler where feet go, scrapes, clods and pebbles in little groups, damp.
    One colour range slides from the road's brown to the tunnel's own as you near the sinkhole, so the two meet without a line.
    Kept from his road notes (Dec 18-19): no groove down the middle, no cobbles or rocks, soft ragged edges, warm dirt with a fine grain. */
 const ROAD3=typeof location!=='undefined'&&/[?&]road3=1\b/.test(location.search);
-/* GRASS3 (Art 2 PILOT, Dec 26; ?grass3=1 with ?road3=1, only the crossroads). Owner, Dec 26: "a small pass on grass ... I don't want to go
+/* GRASS3 (Art 2, Dec 26; ?grass3=1 with ?road3=1). Owner, Dec 26: "a small pass on grass ... I don't want to go
    too far ... with the new passes onto buildings and everything, things are starting to look pretty different, so I want the ground ... to
    reflect that". What the new pieces have and the grass lacked is light: a lit top, a dark underside. So: the same patches in the same
    places at the same darkness, their colours pulled a little closer (they read as camouflage), short blades standing in loose drifts, blades
    crossing the hard edges between patches, and the bare spots in the road's own dirt. Each patch's far edge is lit and its near one shaded, so it
    reads as a low clump. (Two strengths were tried; in the game's light nobody could tell them apart.) */
 const GRASS3=typeof location!=='undefined'&&/[?&]grass3=1\b/.test(location.search);
-function g3Grass(A,d32,W,H,dirt){
-  const reg=A.g2reg;if(!reg)return;const mid=[38,49,37],PULL=[0,0.34,0.3,0.24,0,0.2,0,0];
-  const lerp=(c,k)=>{const f=(v,m)=>Math.round(v+(m-v)*k);return((255<<24)|(f((c>>16)&255,mid[2])<<16)|(f((c>>8)&255,mid[1])<<8)|f(c&255,mid[0]))>>>0};
-  const n1=noiseGrid(W+64,H+64,19,1101),n2=noiseGrid(W+64,H+64,6,1102),isG=i=>reg[i]>0&&reg[i]<6;
-  for(let i=0;i<W*H;i++){const g=reg[i];if(!g)continue;if(g>=6)d32[i]=g===7||n2(i%W,i/W|0)>0.55?dirt(i%W,i/W|0):tun2Shade(dirt(i%W,i/W|0),0.86);else if(PULL[g])d32[i]=lerp(d32[i],PULL[g])}
+// Every area's ground on one shared grid (where its corner lies from the crossroads', in tiles; the same steps as `join` in the map files),
+// so folds and patches carry straight on over a border. +96 keeps every number positive.
+const G3AT={crossroads:[0,0],graveyard:[-45,-5],wolfwood:[-31,-45],chapel:[-19,-82],town1:[5,42]};
+function g3Noise(X0,Y0,W,H,p,s){ // like noiseGrid, but it starts at X0,Y0; also covers y squeezed to 0.3 or stretched to 1.5 (outside that it gives nothing at all)
+  const a=Math.floor(X0/p),b=Math.floor(Y0*0.3/p),nx=Math.ceil((W+96)/p)+3,ny=Math.ceil(((Y0+H)*1.5+96)/p)+3-b,L=new Float32Array(nx*ny);
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)L[j*nx+i]=ah(i+a,j+b,s);
+  return (x,y)=>{const u=x/p-a,v=y/p-b,i=u|0,j=v|0,fx=u-i,fy=v-j,sx=fx*fx*(3-2*fx),sy=fy*fy*(3-2*fy),k=j*nx+i,q=L[k],r=L[k+1],c=L[k+nx],d=L[k+nx+1];
+    return q+(r-q)*sx+(c-q)*sy+(q-r-c+d)*sx*sy}}
+// Wolfwood and the chapel's wood have needles, not grass, and passed as they are: only their worn earth (5 worn, 6 bare) becomes the road's.
+function g3Needles(A,d32,W,H,X0,Y0,dirt){
+  const reg=A.n2reg;if(!reg)return;const n2=g3Noise(X0,Y0,W,H,6,1102),soil=g=>g===5||g===6;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,g=reg[i];if(!soil(g))continue;const c=dirt(x,y);d32[i]=g===6||n2(x+X0,y+Y0)>0.55?c:tun2Shade(c,0.86);
+    const up=y>0?reg[i-W]:0;if(up&&!soil(up)&&ah(x+X0,y+Y0,1111)<0.75)d32[i]=tun2Shade(d32[i],0.7)}} // the litter stands a little over it
+function g3Grass(A,d32,W,H,X0,Y0,dirt){
+  const reg=A.g2reg;if(!reg)return;const LIVE=[38,49,37],DEAD=[45,45,33],dd=A.g2dead,PULL=[0,0.34,0.3,0.24,0,0.2,0,0]; // dead grass (graveyard) is pulled to its own middle, never greener
+  const lerp=(c,k,mid)=>{const f=(v,m)=>Math.round(v+(m-v)*k);return((255<<24)|(f((c>>16)&255,mid[2])<<16)|(f((c>>8)&255,mid[1])<<8)|f(c&255,mid[0]))>>>0};
+  const n1=g3Noise(X0,Y0,W,H,19,1101),n2=g3Noise(X0,Y0,W,H,6,1102),isG=i=>reg[i]>0&&reg[i]<6;
+  for(let i=0;i<W*H;i++){const g=reg[i];if(!g)continue;if(g>=6)d32[i]=g===7||n2(i%W+X0,(i/W|0)+Y0)>0.55?dirt(i%W,i/W|0):tun2Shade(dirt(i%W,i/W|0),0.86);else if(PULL[g])d32[i]=lerp(d32[i],PULL[g],dd&&dd[i]?DEAD:LIVE)}
   for(let y=2;y<H-2;y++)for(let x=1;x<W-1;x++){const i=y*W+x,g=reg[i];if(!g)continue;const up=reg[i-W],dn=reg[i+W];
     if(up&&up!==g){ // a patch's edge: blades of the one behind reach over it, or its bare rim breaks up
-      const h=ah(x,y,1110);if(h<0.42&&up<6){d32[i]=d32[i-W];if(h<0.2)d32[i+W]=d32[i-W]}
+      const h=ah(x+X0,y+Y0,1110);if(h<0.42&&up<6){d32[i]=d32[i-W];if(h<0.2)d32[i+W]=d32[i-W]}
       else if(h<0.42)d32[i]=tun2Shade(d32[i],0.8);
       if((g===2||g===3)&&h>0.3)d32[i]=tun2Shade(d32[i],1.2)}
-    if(up>0&&up<6&&g>=6&&ah(x,y,1111)<0.75)d32[i]=tun2Shade(d32[i],0.7);     // grass stands over bare earth: a thin shade under it
-    if(dn&&dn!==g&&(g===2||g===3)&&ah(x,y,1112)<0.7)d32[i]=tun2Shade(d32[i],0.78)}
-  for(let gy=0;gy<H/4;gy++)for(let gx=0;gx<W/4;gx++){const x=gx*4+Math.floor(ah(gx,gy,1121)*4),y=gy*4+Math.floor(ah(gx,gy,1122)*4),i=y*W+x;if(x>=W-1||y>=H-3||!isG(i)||!isG(i+W*2))continue;
-    const g=reg[i],d=n1(x,y*1.5)+(g===2?0.12:g===3?0.05:g===1?-0.06:0);if(ah(gx,gy,1120)>(d-0.36)*1.7)continue; // drifts of blades, calm ground between them
-    const t=ah(gx,gy,1123)<0.4;d32[i]=tun2Shade(d32[i],t?1.48:1.34);d32[i+W]=tun2Shade(d32[i+W],1.18);if(t)d32[i+W-1]=tun2Shade(d32[i+W-1],1.15);d32[i+W*2]=tun2Shade(d32[i+W*2],0.76);if(t&&ah(gx,gy,1124)<0.5&&isG(i+W*2+1))d32[i+W*2+1]=tun2Shade(d32[i+W*2+1],0.8)}
+    if(up>0&&up<6&&g>=6&&ah(x+X0,y+Y0,1111)<0.75)d32[i]=tun2Shade(d32[i],0.7);     // grass stands over bare earth: a thin shade under it
+    if(dn&&dn!==g&&(g===2||g===3)&&ah(x+X0,y+Y0,1112)<0.7)d32[i]=tun2Shade(d32[i],0.78)}
+  const GX=X0/4,GY=Y0/4;
+  for(let gy=0;gy<H/4;gy++)for(let gx=0;gx<W/4;gx++){const x=gx*4+Math.floor(ah(gx+GX,gy+GY,1121)*4),y=gy*4+Math.floor(ah(gx+GX,gy+GY,1122)*4),i=y*W+x;if(x>=W-1||y>=H-3||!isG(i)||!isG(i+W*2))continue;
+    const g=reg[i],d=n1(x+X0,(y+Y0)*1.5)+(g===2?0.12:g===3?0.05:g===1?-0.06:0);if(ah(gx+GX,gy+GY,1120)>(d-0.36)*1.7)continue; // drifts of blades, calm ground between them
+    const t=ah(gx+GX,gy+GY,1123)<0.4;d32[i]=tun2Shade(d32[i],t?1.48:1.34);d32[i+W]=tun2Shade(d32[i+W],1.18);if(t)d32[i+W-1]=tun2Shade(d32[i+W-1],1.15);d32[i+W*2]=tun2Shade(d32[i+W*2],0.76);if(t&&ah(gx+GX,gy+GY,1124)<0.5&&isG(i+W*2+1))d32[i+W*2+1]=tun2Shade(d32[i+W*2+1],0.8)}
 }
 function g3Road(A,types,at,d32,W,H){
+  const X0=(G3AT[A.id][0]+96)*T,Y0=(G3AT[A.id][1]+96)*T; // everything random below reads the shared grid
   // Take 2: his reference is the mudslide at the hole's mouth ("that kind of detail", owner, Dec 26 00:44), so this is its own recipe
   // (tools/sink2/draw.py) laid flat: the same seven clays, 2 px crumbs of tone, slumped folds with a lit crest and a dark foot, clods on top.
   // Folds come in patches with trodden earth between them: all over, they would read as cobbles, which he turned down.
-  const ri=types.indexOf('road'),pi=types.indexOf('dirt_path'),N=W*H,notR=new Uint8Array(N);for(let i=0;i<N;i++)if(at[i]!==ri&&at[i]!==pi)notR[i]=1;
-  const dE=g2Dist(notR,W,H,20),hx=39*T,hy=23*T,E=['#1f181e','#2e2424','#413228','#574331','#6e563e','#8a6e50'].map(tun2Pack);
-  const big=noiseGrid(W+64,H+64,40,1001),mid=noiseGrid(W+64,H+64,15,1002),sml=noiseGrid(W+64,H+64,5,1003),bend=noiseGrid(W+64,H+64,22,1004),pat=noiseGrid(W+64,H+64,28,1005),jit=noiseGrid(W+64,H+64,2.5,1006);
+  const ri=types.indexOf('road'),pi=types.indexOf('dirt_path'),ga=types.indexOf('gate'),N=W*H,notR=new Uint8Array(N);for(let i=0;i<N;i++)if(at[i]!==ri&&at[i]!==pi&&at[i]!==ga)notR[i]=1; // a gate's threshold is the same dirt
+  const dE=g2Dist(notR,W,H,20),hx=(39+96)*T,hy=(23+96)*T,E=['#1f181e','#2e2424','#413228','#574331','#6e563e','#8a6e50'].map(tun2Pack);
+  const big=g3Noise(X0,Y0,W,H,40,1001),mid=g3Noise(X0,Y0,W,H,15,1002),sml=g3Noise(X0,Y0,W,H,5,1003),bend=g3Noise(X0,Y0,W,H,22,1004),pat=g3Noise(X0,Y0,W,H,28,1005),jit=g3Noise(X0,Y0,W,H,2.5,1006);
   const near=(x,y)=>{const d=Math.hypot(x-hx,(y-hy)*1.2)/T/9;return d>=1?0:1-d*d*(3-2*d)}; // 1 at the hole's mouth, 0 from 9 tiles out
-  const mud=(x,y,e)=>{const n=near(x,y),yy=y*1.4;let v=3.35+(big(x,yy)-0.5)*1.5+(mid(x,yy)-0.5)*1.5-n*0.35;   // trodden clay, soft light and dark
+  const mud=(px,py,e)=>{const x=px+X0,y=py+Y0,n=near(x,y),yy=y*1.4;let v=3.35+(big(x,yy)-0.5)*1.5+(mid(x,yy)-0.5)*1.5-n*0.35;   // trodden clay, soft light and dark
     const w=pat(x,yy)+n*0.22+(e<6?0.12:0)+(sml(x,y)-0.5)*0.2;                                               // where it has slumped: by the hole, at the sides, in patches
-    if(w>0.5){const q=(y+(bend(x,y)-0.5)*46+(mid(x+17,y)-0.5)*12+(sml(x,y)-0.5)*5)/7,f=q-Math.floor(q),br=ah(Math.floor(q),(x+Math.floor(q)*5)/9|0,1008); // each fold bends, and gives out every so often (straight ones read as planks)
+    if(w>0.5){const q=(y+(bend(x,y*0.32)-0.5)*46+(mid(x+17,y*0.5)-0.5)*12+(sml(x,y)-0.5)*5)/7,f=q-Math.floor(q),br=ah(Math.floor(q),(x+Math.floor(q)*5)/9|0,1008); // each fold bends, and gives out every so often (straight ones read as planks; y is squeezed so a fold never closes into a ring)
       if(br>0.3)v+=(f<0.24?0.95:f>0.8?-1.1:0)*Math.min(1,(w-0.5)*6)}
     return v+(ah(x>>1,y>>1,1007)-0.5)*(w>0.5?1.05:0.6)};
-  const col=v=>E[Math.max(1,Math.min(5,Math.round(v)))],creep=[G2P.worn.map(tun2Pack),G2P.dry.map(tun2Pack)];
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(notR[i])continue;const path=at[i]===pi,e=dE[i],yy=y*1.4,ed=(path?0.7:1.2)+mid(x+40,yy)*(path?1.8:3.2)+(jit(x,y)-0.5)*1.4;
-    if(e<ed&&e<(path?2.6:4.5)){d32[i]=creep[big(x,yy)>0.5?0:1][(sml(x,yy)*3.99)|0];continue}               // grass creeping in, as today
+  const col=v=>E[Math.max(1,Math.min(5,Math.round(v)))],wood=n2On(A),creep=wood?[N2P.worn.map(tun2Pack),N2P.rustbed.map(tun2Pack)]:[G2P.worn.map(tun2Pack),G2P.dry.map(tun2Pack)];
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(notR[i])continue;const path=at[i]===pi,e=dE[i],gx=x+X0,yy=(y+Y0)*1.4,ed=(path?0.7:1.2)+mid(gx+40,yy)*(path?1.8:3.2)+(jit(gx,y+Y0)-0.5)*1.4;
+    if(e<ed&&e<(path?2.6:4.5)){d32[i]=creep[big(gx,yy)>0.5?0:1][(sml(gx,yy)*3.99)|0];continue}               // grass creeping in, as today
     let v=mud(x,y,e);if(e<ed+(path?0.8:1.6))v-=y>0&&dE[i-W]<e?1.1:0.5;                                      // the bank it is worn down from: shade under the far edge
     d32[i]=col(v)}
-  if(GRASS3)g3Grass(A,d32,W,H,(x,y)=>tun2Shade(col(mud(x,y,3)-0.25),0.92));
+  if(GRASS3){const dirt=(x,y)=>tun2Shade(col(mud(x,y,3)-0.25),0.92);g3Grass(A,d32,W,H,X0,Y0,dirt);g3Needles(A,d32,W,H,X0,Y0,dirt);
+    // The worn rim beside a road, so the dark woods past the map's edge can leave it out with the road (closeEdgeGen); left in, it drew thin brown lines there.
+    const inR=notR.map(v=>1-v),dR=g2Dist(inR,W,H,10),g=A.g2reg,n=A.n2reg;A.g3rim=new Uint8Array(N);for(let i=0;i<N;i++)if(notR[i]&&dR[i]<9&&(g&&g[i]>=6||n&&(n[i]===5||n[i]===6)))A.g3rim[i]=1}
   const ok=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&!notR[y*W+x]&&dE[y*W+x]>2.5,put=(x,y,c)=>{if(ok(x,y))d32[y*W+x]=c};
-  for(let gy=0;gy<H/13;gy++)for(let gx=0;gx<W/13;gx++){const x=gx*13+Math.floor(ah(gx,gy,1021)*13),y=gy*13+Math.floor(ah(gx,gy,1022)*13);if(!ok(x,y))continue; // clods lying on it, most at the sides and by the hole
-    if(ah(gx,gy,1020)>(dE[y*W+x]<7?0.42:0.14)+near(x,y)*0.2)continue;const w=2+Math.floor(ah(gx,gy,1023)*3),h=w>2?2:1;
+  const CX=Math.floor(X0/13),CY=Math.floor(Y0/13);
+  for(let gy=CY;gy<(Y0+H)/13;gy++)for(let gx=CX;gx<(X0+W)/13;gx++){const x=gx*13+Math.floor(ah(gx,gy,1021)*13)-X0,y=gy*13+Math.floor(ah(gx,gy,1022)*13)-Y0;if(!ok(x,y))continue; // clods lying on it, most at the sides and by the hole
+    if(ah(gx,gy,1020)>(dE[y*W+x]<7?0.42:0.14)+near(x+X0,y+Y0)*0.2)continue;const w=2+Math.floor(ah(gx,gy,1023)*3),h=w>2?2:1;
     for(let j=0;j<=h;j++)for(let k=0;k<w;k++){if(j===h){if(k>0||w<3)put(x+k,y+j,E[1]);continue}put(x+k,y+j,j===0&&k<w-1?E[5]:E[3])}}
 }
 function g2Road(A,types,at,d32,W,H){
-  if(!g2RoadOn(A))return;if(ROAD3&&A.id==='crossroads')return g3Road(A,types,at,d32,W,H);const ri=types.indexOf('road'),pi=types.indexOf('dirt_path');if(ri<0&&pi<0)return;
+  if(!g2RoadOn(A))return;if(ROAD3&&G3AT[A.id])return g3Road(A,types,at,d32,W,H);const ri=types.indexOf('road'),pi=types.indexOf('dirt_path');if(ri<0&&pi<0)return;
   const pack=h=>(255<<24)|(parseInt(h.slice(5,7),16)<<16)|(parseInt(h.slice(3,5),16)<<8)|parseInt(h.slice(1,3),16);
   const C={base:['#5f4d3d','#5c4b3b','#614f3e','#5d4c3c'].map(pack),dust:['#75604d','#77624f','#735f4c','#76614e'].map(pack),
     damp:['#6a5644','#685543','#6b5745','#695644'].map(pack),grit:pack('#5d4b3b'),wet:pack('#4e3f32'),scuff:pack('#7e6955'),pit:pack('#43352a'),lit:pack('#74604d'),peb:pack('#8c7c6a'),peb2:pack('#6f6152'),

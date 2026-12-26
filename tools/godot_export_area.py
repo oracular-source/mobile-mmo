@@ -140,7 +140,7 @@ def main(area):
             ctx.add_init_script("try{localStorage.setItem('ashfen-class',JSON.stringify(%s))}catch(e){}" % json.dumps(CLS))
             pg = ctx.new_page()
             pg.on('pageerror', lambda e: errors.append(str(e)))
-            pg.goto(url + 'index.html?debug&old3=1&film&wind2=0&area=' + area, wait_until='load')
+            pg.goto(url + 'index.html?debug&old3=1&road3=1&grass3=1&film&wind2=0&area=' + area, wait_until='load')
             pg.wait_for_function('window.__game', timeout=20000)
             pg.evaluate('startGame()')
             # wind2=0: a gust passing during the export would leave a leaning tree in the pictures (the wind is live in Godot).
