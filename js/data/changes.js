@@ -4,6 +4,7 @@
 // Never delete old days; add new ones at the top.
 const CHANGES=[
   {date:'Dec 26',items:[
+    'New version (Godot): the special line on every pink item works now. Longer stuns, sleeps and roots, small heals, quicker cooldowns, a Spike Trap that snaps twice: most of them did nothing before. Look for the pink sparks and numbers.',
     'Hit numbers say more with less (Godot): a crit is a big number, an orange one means your main attack\'s extra kicked in. No more exclamation marks. Poison, songs and your pet show smaller, in their own colours.',
     'New version (Godot): a proper screen for playing on a computer. Your spells sit in one row at the bottom with their keys, frames and quest top left, minimap top right, windows open on the right and the game goes on beside them. Point at a spell or an item to see what it does; right-click, double-click or drag gear to wear it. Settings has a UI size slider.',
     'New version (Godot): nearly 140 things redrawn with more detail and no black outlines: the graveyard\'s bell tower, tombs and crypt entrance, the hunter\'s camp in Wolfwood, the chapel yard, Gnawbone\'s bone nest, the bridge and the paddock.',
