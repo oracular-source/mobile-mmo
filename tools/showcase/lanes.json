@@ -43,5 +43,10 @@
   "slug": "8970ce3e-8f56-4633-8a96-a34b58992c74",
   "title": "Godot 1 showcase",
   "page": "tools/showcase/godot/index.html"
+ },
+ "godot2": {
+  "slug": "6f3ddbbd-93db-49fe-a9e9-2e32d3e7c54d",
+  "title": "Godot 2 showcase",
+  "page": "tools/showcase/godot2/index.html"
  }
 }
