@@ -96,10 +96,10 @@ static func def_threat(p: PlayerModel) -> float:
 
 
 ## combat.js:112 hitMob for a player's hit. melee: a weapon skill, which the level-gap cut leaves whole (LVGAP.melee).
-## bonus: your setup paid off (a rooted target, a stance): the number shows it. pet: it was this pet of theirs that hit, so
+## bonus: your main attack's extra kicked in (a rooted target, a stance): the number is orange. sure_crit: Ambush, already doubled. pet: it was this pet of theirs that hit, so
 ## the threat is the pet's.
 static func hit_mob(s: GameState, m: MobModel, dmg: float, kind: StringName, label: String, p: PlayerModel, melee: bool = false,
-		bonus: bool = false, pet: PetModel = null) -> void:
+		bonus: bool = false, pet: PetModel = null, sure_crit := false) -> void:
 	if m.dead:
 		return
 	var t := s.tuning
@@ -129,7 +129,7 @@ static func hit_mob(s: GameState, m: MobModel, dmg: float, kind: StringName, lab
 		m.pet_hit = true
 	else:
 		m.threat[p.id] = m.threat.get(p.id, 0.0) + n * def_threat(p)
-	s.events.emit(&"hit", {"mob": m.id, "player": p.id, "dmg": n, "crit": crit, "kind": kind, "label": label, "bonus": bonus,
+	s.events.emit(&"hit", {"mob": m.id, "player": p.id, "dmg": n, "crit": crit or sure_crit, "kind": kind, "label": label, "bonus": bonus,
 		"pet": pet.id if pet else -1})
 	engage(s, m, p, pet)
 	if m.mez > 0.0 and m.mez_deep:

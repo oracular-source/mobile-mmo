@@ -78,7 +78,7 @@ static func pulse(s: GameState, p: PlayerModel, a: AbilityDef, power: float, fin
 			if q:
 				Pets.heal(s, q, h, a.display_name)
 		"dmg":
-			_hurt(s, p, a, mult * power, finale)
+			_hurt(s, p, a, mult * power, finale, power > 1.0 and not finale)
 		"discord":
 			for m in _in_reach(s, p, a):
 				m.discord = DISCORD_S
@@ -100,7 +100,7 @@ static func _in_reach(s: GameState, p: PlayerModel, a: AbilityDef) -> Array[MobM
 
 
 ## Dirge: only what is already fighting and awake. Ruin builds on a monster that stays near; Requiem heals you on a kill.
-static func _hurt(s: GameState, p: PlayerModel, a: AbilityDef, mult: float, finale: bool) -> void:
+static func _hurt(s: GameState, p: PlayerModel, a: AbilityDef, mult: float, finale: bool, boosted: bool) -> void:
 	var near := _in_reach(s, p, a).filter(Pets.awake_and_fighting)
 	var ruin := a.params.has("ruin")
 	if ruin:
@@ -113,7 +113,7 @@ static func _hurt(s: GameState, p: PlayerModel, a: AbilityDef, mult: float, fina
 			m.ruin = mini(RUIN_MAX, m.ruin + (0 if finale else 1))
 			x += RUIN_STEP * maxi(0, m.ruin - 1)
 		var roll := s.rng.rr(s.tuning.roll_soft.x, s.tuning.roll_soft.y)
-		Combat.hit_mob(s, m, Rules.ab_val(a, &"damage", p.lvl) * mult * x * roll * (1.0 - m.def.armor), &"song", a.display_name, p)
+		Combat.hit_mob(s, m, Rules.ab_val(a, &"damage", p.lvl) * mult * x * roll * (1.0 - m.def.armor), &"song", a.display_name, p, false, boosted)
 		if m.dead and a.params.has("requiem"):
 			Combat.heal(s, p, Rules.js_round(p.max_hp() * float(a.params.requiem)), a.display_name)
 

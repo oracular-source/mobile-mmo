@@ -16,6 +16,7 @@ const BONE := Color("#cfc8b2")
 const FIRE := Color("#ff9a4a")
 const GOLD := Color("#ffd27a")
 
+var _built := {}                   # player -> their build-up as last heard, so the burst comes once
 var _wait: Array = []              # [seconds left, on whom (Actor) or null, offset or spot, colour, how many, rising, cast at, mob id]
 
 
@@ -29,6 +30,12 @@ func heard(kind: StringName, d: Dictionary) -> void:
 			_cast(state.player(d.player), d)
 		&"miss":                                 # resisted: it never took hold
 			_wait = _wait.filter(func(w: Array) -> bool: return w[7] != d.mob or w[6] != state.time)
+		&"root_bites":                           # Thornlash on what your roots hold
+			_on(state.mob(d.mob), -6, HELD, 10, true, _late(state.player(d.player)))
+		&"build_up":                             # the last Strike it takes: the next hit on you, or your next Siphon, is ready
+			if d.kind in ["guard", "siphon"] and d.n >= d.max and _built.get(d.player, 0) < d.max:
+				_on(state.player(d.player), -14, Color(str(state.player(d.player).cls.passive.col)), 6, true)
+			_built[d.player] = d.n
 		&"taunted":
 			_on(state.mob(d.mob), -8, state.player(d.player).ability(state.player(d.player).pose_ability).color, 8, false)
 		&"shattered":

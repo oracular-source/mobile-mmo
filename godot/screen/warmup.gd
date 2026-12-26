@@ -5,8 +5,8 @@ extends Control
 ## death pictures. This shows all of them, nearly invisible, in a corner for the first few frames, then removes itself.
 
 const FRAMES := 4
-const SIZES := [20, 24, 30, 34]                  # pops.gd's sizes: miss/stunned, hits, crits, level-up
-const TEXT := "0123456789! miss Stunned Level +"
+const SIZES := [16, 20, 24, 30, 34, &"big", &"hit", &"num", &"small"]   # pops.gd's: its words, then its numbers
+const TEXT := "0123456789! miss Stunned Level GUARD +"
 
 var ui := 1.0
 var fx: FxHome
@@ -23,14 +23,9 @@ func setup(scale_ui: float, effects: FxHome) -> void:
 	add_child(dark)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	modulate.a = 0.02
-	for s: int in SIZES:
-		var l := Label.new()
-		l.text = TEXT
-		l.add_theme_font_size_override("font_size", int(s * ui))
-		l.add_theme_color_override("font_color", Color.WHITE)
-		l.add_theme_color_override("font_outline_color", Color.BLACK)
-		l.add_theme_constant_override("outline_size", int(6 * ui))
-		l.position = Vector2(0, s * 1.5 * SIZES.find(s))
+	for s: Variant in SIZES:
+		var l := Pops.label(TEXT, Color.WHITE, s, ui)
+		l.position = Vector2(0, 40.0 * SIZES.find(s))
 		add_child(l)
 
 

@@ -41,6 +41,8 @@ class HitKind:
 		var bonus := false                               # the number shows orange: your setup paid off
 		var held := _held_bonus(a, t)
 		if held > 1.0:
+			if a.params.has("vsRoot") and t.root > 0.0:
+				s.events.emit(&"root_bites", {"mob": t.id, "player": p.id})
 			mult *= held
 			bonus = true
 		if a.params.has("battleX") and not in_stance:
@@ -174,12 +176,13 @@ class BackstabKind:
 			p.kidney -= 1
 			open = true
 		var x := 3.0 if unseen else 2.0 if open else 1.0
-		if p.ambush_x > 0.0:
+		var sure := p.ambush_x > 0.0
+		if sure:
 			x *= p.ambush_x
 			p.ambush_x = 0.0
 		s.events.emit(&"backstab", {"player": p.id, "mob": t.id, "from_hide": unseen})
 		var roll := s.rng.rr(s.tuning.roll_soft.x, s.tuning.roll_soft.y)
-		Combat.hit_mob(s, t, Rules.ab_val(a, &"damage", p.lvl) * x * roll * (1.0 - t.def.armor) * mult, &"direct", a.display_name, p, a.melee, open)
+		Combat.hit_mob(s, t, Rules.ab_val(a, &"damage", p.lvl) * x * roll * (1.0 - t.def.armor) * mult, &"direct", a.display_name, p, a.melee, false, null, sure)
 
 
 ## Is its back to you, or is it stunned or confused by Evade? (combat.js:73 behind, openTo)
