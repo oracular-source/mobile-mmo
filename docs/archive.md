@@ -2287,3 +2287,6 @@ ORB1. ✅ **The Seeing Stone with the eye, live v0.620** (owner's pick B): the q
 - **v0.947** **Torches and candles stay bright when anyone stands near them** (Art 1; `flmNear`); LEFT4 drafted: five small Dungeon 1 leftovers (`?left4=1`).
 - Sound Dec 24: the boar cave got its own song, ambience and the Boar boss's charge sounds; three darker music box voices to pick from (MUS15)
 - Code Dec 24: the passive's little marks beside the Shadow Knight, Cleric, Paladin and Bard are gone; skill picks evened out (Warrior, Paladin, Cleric, Wizard; Bash into Cleave pays 30%); levelling slower in levels 4-9, quests give less XP, Skeleton King level 9, horse 7,000 gold (SKBUG1, BAL3, PACE3)
+- **v0.950** (Dec 24, Art 2) The drowned monk live in the cistern and the Prior's fight, instead of skeletons and corpses; the Boar Boss's tail wiggles as he dies. Draft: the new horse's front and back views redrawn by hand, hooves straight ahead (`?horse2=1`).
+- **v0.949** (Dec 24, Art 2, 4 helpers) Every tree and bush sways in a gust; the Skeleton King's sword falls clear and stays in view; the Boar Boss drops to his belly. Drafts: the riding horse and the drowned monk in 8 directions (`?new=1`).
+- Godot 1 Dec 24: build s2612241045: all 14 classes with pets and songs and a class picker, all of Zone 1's areas and monsters, hit effects and world life (5 helpers)
